@@ -28,5 +28,100 @@ go.work.sum
 .env
 
 # Editor/IDE
-# .idea/
-# .vscode/
+.idea/
+.vscode/
+
+#
+bin/
+logs/
+data/
+
+
+# ============================
+# AI 工具 & 辅助配置（已核验，无子目录冗余）
+# ============================
+
+# Claude / Claude Code
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Codex (OpenAI)
+.codex/
+.codex-desktop/
+AGENTS.md
+
+# ZCode (智谱AI)
+.zcode/
+
+# Cursor
+.cursor/
+.cursorignore
+.cursorindexingignore
+
+# Windsurf
+.windsurf/
+.codeiumignore
+
+# GitHub Copilot
+.copilot/
+.copilot-cache/
+
+# JetBrains AI Assistant / Junie
+.aiignore
+
+# Aider
+.aiderignore
+.aider*
+
+# Cline
+.clineignore
+
+# Gemini (Google)
+GEMINI.md
+.gemini/
+
+# Qwen (阿里)
+QWEN.md
+
+# Qoder / 通义灵码（已包含）
+.qoder/
+QODER.md          # 以防官方使用此顶级指令文件
+
+# CodeBuddy
+CODEBUDDY.md
+.codebuddy/
+
+# Kimi Code
+.kimi-code/
+
+# Trae（已包含）
+.trae/
+TRAE.md           # 以防官方使用此顶级指令文件
+
+# Zed
+.zed/
+
+# Roo
+.roo/
+
+# Crush
+CRUSH.md
+.crush/
+
+# 通用 / 跨工具标准
+.agent/
+.agentignore
+.agents/
+AGENT.md
+.noagents
+.uignore
+.llmignore
+
+# 其他 AI 临时文件
+ai_generated/
+ai-output/
+*.ai-generated
+*.ai-temp
+*.ai-cache
+
