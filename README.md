@@ -4,12 +4,10 @@
 
 ## 安装
 
-本包尚未正式发布。激活应用的 Python 环境后，从 GitHub 克隆源码并安装。
+使用 pip 从 PyPI 安装：
 
 ```bash
-git clone git@github.com:tiyee/wechat-sdk-python.git
-cd wechat-sdk-python
-python -m pip install .
+python -m pip install wechat-sdk-python
 ```
 
 ## 选择客户端
