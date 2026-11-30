@@ -1,0 +1,35 @@
+from typing import Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseResponse
+
+
+class GetOrderResponse(BaseResponse):
+    return_code: str = Field(description="返回状态码")
+    return_msg: str = Field(description="返回信息")
+    appid: str = Field(description="公众账号ID")
+    mch_id: str = Field(description="商户号")
+    nonce_str: str = Field(description="随机字符串")
+    sign: str = Field(description="签名")
+    result_code: str = Field(description="业务结果")
+    err_code: Optional[str] = Field(None, description="错误代码")
+    err_code_des: Optional[str] = Field(None, description="错误代码描述")
+    device_info: Optional[str] = Field(None, description="设备号")
+    openid: Optional[str] = Field(None, description="用户标识")
+    is_subscribe: Optional[str] = Field(None, description="该字段已废弃")
+    trade_type: Optional[str] = Field(None, description="交易类型")
+    trade_state: str = Field(description="交易状态")
+    bank_type: Optional[str] = Field(None, description="付款银行")
+    total_fee: Optional[str] = Field(None, description="标价金额")
+    settlement_total_fee: Optional[str] = Field(None, description="应结订单金额")
+    fee_type: Optional[str] = Field(None, description="标价币种")
+    cash_fee: Optional[str] = Field(None, description="现金支付金额")
+    cash_fee_type: Optional[str] = Field(None, description="现金支付币种")
+    coupon_fee: Optional[str] = Field(None, description="代金券金额")
+    coupon_count: Optional[str] = Field(None, description="代金券使用数量")
+    transaction_id: Optional[str] = Field(None, description="微信支付订单号")
+    attach: Optional[str] = Field(None, description="附加数据")
+    time_end: Optional[str] = Field(None, description="支付完成时间")
+    trade_state_desc: Optional[str] = Field(None, description="交易状态描述")
+    out_trade_no: str = Field(description="商户订单号")

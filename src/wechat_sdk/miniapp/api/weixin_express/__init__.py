@@ -1,0 +1,24 @@
+from typing import TYPE_CHECKING
+
+from wechat_sdk.miniapp.base_api import MiniAppAPI
+
+from .express_msg import ExpressMsgAPI
+from .express_return import ExpressReturnAPI
+from .express_search import ExpressSearchAPI
+from .freight import FreightAPI
+from .msgpush import MsgpushAPI
+from .same_city_distribution import SameCityDistributionAPI
+
+if TYPE_CHECKING:
+    from wechat_sdk.miniapp.client import MiniAppClient
+
+
+class WeixinExpressAPI(MiniAppAPI):
+    def __init__(self, client: "MiniAppClient") -> None:
+        super().__init__(client)
+        self.express_msg = ExpressMsgAPI(client)
+        self.express_return = ExpressReturnAPI(client)
+        self.express_search = ExpressSearchAPI(client)
+        self.freight = FreightAPI(client)
+        self.msgpush = MsgpushAPI(client)
+        self.same_city_distribution = SameCityDistributionAPI(client)

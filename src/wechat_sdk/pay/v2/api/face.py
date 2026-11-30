@@ -1,0 +1,103 @@
+from typing import Any, Callable, Union, overload
+
+import httpx
+
+from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.pay._resource import fields
+from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
+from wechat_sdk.pay.v2.models.face import GetWxPayFaceAuthInfoResponse
+
+
+class FaceAPI(V2Resource):
+    BASE_URL = "https://payapp.weixin.qq.com/"
+
+    @overload
+    def get_wxpayface_authinfo(
+        self,
+        *,
+        store_id: str,
+        store_name: str,
+        device_id: str,
+        rawdata: str,
+        response_decoder: Callable[[httpx.Response], DecodedT],
+        result_processor: Callable[[DecodedT], ResultT],
+        **options: Any,
+    ) -> ResultT: ...
+    @overload
+    def get_wxpayface_authinfo(
+        self,
+        *,
+        store_id: str,
+        store_name: str,
+        device_id: str,
+        rawdata: str,
+        result_processor: Callable[[dict[str, Any]], ResultT],
+        response_decoder: None = None,
+        **options: Any,
+    ) -> ResultT: ...
+    @overload
+    def get_wxpayface_authinfo(
+        self,
+        *,
+        store_id: str,
+        store_name: str,
+        device_id: str,
+        rawdata: str,
+        response_decoder: Callable[[httpx.Response], DecodedT],
+        result_processor: None = None,
+        **options: Any,
+    ) -> DecodedT: ...
+    @overload
+    def get_wxpayface_authinfo(
+        self,
+        *,
+        store_id: str,
+        store_name: str,
+        device_id: str,
+        rawdata: str,
+        response_decoder: None = None,
+        result_processor: None = None,
+        **options: Any,
+    ) -> GetWxPayFaceAuthInfoResponse: ...
+
+    @validate_request
+    def get_wxpayface_authinfo(
+        self,
+        *,
+        store_id: str,
+        store_name: str,
+        device_id: str,
+        rawdata: str,
+        **options: Any,
+    ) -> Union[GetWxPayFaceAuthInfoResponse, ResultT, DecodedT]:
+        """接口英文名：get_wxpayface_authinfo
+
+        该接口用于获取常规刷脸终端调用凭证。
+
+        :param store_id: 门店编号。
+        :type store_id: str
+        :param store_name: 门店名称。
+        :type store_name: str
+        :param device_id: 终端设备标识。
+        :type device_id: str
+        :param rawdata: 刷脸终端 SDK 返回的初始化数据。
+        :type rawdata: str
+        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
+        :type options: Any
+        :returns: 默认返回 GetWxPayFaceAuthInfoResponse 对象，包含 authinfo、expires_in。自定义处理时返回最后一个回调的结果。
+        :rtype: Union[GetWxPayFaceAuthInfoResponse, ResultT, DecodedT]
+
+        https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/android/facepay.html
+        """
+        return self._call(
+            "/face/get_wxpayface_authinfo",
+            fields(
+                store_id=store_id,
+                store_name=store_name,
+                device_id=device_id,
+                rawdata=rawdata,
+                **options,
+            ),
+            default_processor=response_parser(GetWxPayFaceAuthInfoResponse),
+        )

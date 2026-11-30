@@ -1,0 +1,378 @@
+import inspect
+import json
+import traceback
+from functools import partial
+from operator import attrgetter
+from pathlib import Path
+
+import httpx
+import pytest
+from account_contracts import check_route, mock_account
+
+from wechat_sdk import WeChatAPIError, WeChatTransportError
+from wechat_sdk.official_account import OfficialAccountClient
+
+mock_client = partial(mock_account, OfficialAccountClient)
+ROUTES = [
+    line.split("\t")
+    for line in (Path(__file__).parent / "fixtures/service_routes.txt")
+    .read_text()
+    .splitlines()
+    if line and not line.startswith("#")
+]
+
+
+def test_public_index():
+    entries = {row[0] for row in ROUTES}
+    groups = {name.rsplit(".", 1)[0] for name in entries}
+    assert len(ROUTES) == len(entries) == 209
+    assert len(groups) == 42
+    assert len({g.split(".")[0] for g in groups}) == 19
+    assert len({row[2] for row in ROUTES}) == 196
+    with OfficialAccountClient() as client:
+        methods = {
+            f"{group}.{name}"
+            for group in groups
+            for name, _ in inspect.getmembers(
+                attrgetter(group)(client), inspect.ismethod
+            )
+            if not name.startswith("_")
+        }
+    assert methods == entries
+
+
+@pytest.mark.parametrize(
+    "entry,verb,path,query,payload,response", ROUTES, ids=[row[0] for row in ROUTES]
+)
+def test_documented_route(entry, verb, path, query, payload, response):
+    check_route(
+        OfficialAccountClient,
+        "service",
+        entry,
+        verb,
+        path,
+        query,
+        payload,
+        json.loads(response),
+    )
+
+
+def test_stable_token_and_template_message():
+    calls = []
+    data = {"thing1": {"value": "取件通知"}}
+
+    def handler(request):
+        calls.append(
+            (
+                request.method,
+                request.url.path,
+                dict(request.url.params),
+                json.loads(request.content),
+            )
+        )
+        if len(calls) == 1:
+            return httpx.Response(
+                200, json={"access_token": "issued", "expires_in": 7200}
+            )
+        return httpx.Response(200, json={"errcode": 0, "msgid": 12345})
+
+    with mock_client(handler, stored_token=None) as client:
+        result = client.notify.template.sendtemplatemessage("user", "template", data)
+        assert result.msgid == 12345
+    assert calls == [
+        (
+            "POST",
+            "/cgi-bin/stable_token",
+            {},
+            {
+                "appid": "app",
+                "secret": "secret",
+                "grant_type": "client_credential",
+                "force_refresh": False,
+            },
+        ),
+        (
+            "POST",
+            "/cgi-bin/message/template/send",
+            {"access_token": "issued"},
+            {"touser": "user", "template_id": "template", "data": data},
+        ),
+    ]
+
+
+def test_template_error():
+    with mock_client(
+        lambda _: httpx.Response(
+            200, json={"errcode": 40037, "errmsg": "invalid template"}
+        )
+    ) as client:
+        with pytest.raises(WeChatAPIError) as error:
+            client.notify.template.sendtemplatemessage("user", "template", {})
+    assert error.value.code == 40037
+
+
+@pytest.mark.parametrize(
+    "entry,body",
+    [
+        (
+            "notify.template.sendtemplatemessage",
+            {"touser": "user", "template_id": "template", "data": {}},
+        ),
+        (
+            "notify.message.masssend",
+            {
+                "touser": ["user1", "user2"],
+                "msgtype": "text",
+                "text": {"content": "通知"},
+            },
+        ),
+        (
+            "nontaxpay.nontaxrefund",
+            {"order_id": "order", "reason": "重复缴费"},
+        ),
+        ("custommenu.deletemenu", {}),
+    ],
+)
+def test_mutations_submit_once(entry, body):
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        if entry == "custommenu.deletemenu":
+            raise httpx.ReadTimeout("response lost", request=request)
+        return httpx.Response(503)
+
+    with mock_client(handler, max_retries=2) as client:
+        with pytest.raises(WeChatTransportError):
+            attrgetter(entry)(client)(**body)
+    assert len(requests) == 1
+
+
+def test_oauth_flow_with_global_token():
+    queries = []
+
+    def handler(request):
+        queries.append(dict(request.url.params))
+        responses = {
+            "/sns/oauth2/access_token": {
+                "access_token": "user-token",
+                "expires_in": 7200,
+                "openid": "user",
+                "refresh_token": "refresh",
+            },
+            "/sns/oauth2/refresh_token": {
+                "access_token": "renewed",
+                "openid": "user",
+                "refresh_token": "refresh",
+                "expires_in": 7200,
+                "scope": "snsapi_userinfo",
+            },
+            "/sns/auth": {"errcode": 0},
+            "/sns/userinfo": {"nickname": "测试"},
+        }
+        return httpx.Response(200, json=responses[request.url.path])
+
+    with mock_client(handler) as client:
+        oauth = client.webdev.access
+        token = oauth.snsaccesstoken("code")
+        oauth.snsrefreshtoken(token.refresh_token)
+        oauth.snsauth(token.openid)
+        assert oauth.snsuserinfo(token.openid).nickname == "测试"
+    assert queries == [
+        {
+            "appid": "app",
+            "secret": "secret",
+            "code": "code",
+            "grant_type": "authorization_code",
+        },
+        {"appid": "app", "refresh_token": "refresh", "grant_type": "refresh_token"},
+        {
+            "access_token": "renewed",
+            "openid": "user",
+        },
+        {
+            "access_token": "renewed",
+            "openid": "user",
+        },
+    ]
+
+
+def test_oauth_exchange_timeout_is_redacted_and_never_retried():
+    calls = []
+    credentials = {"secret": "private-secret", "code": "private-code"}
+
+    def handler(request):
+        calls.append(request)
+        raise httpx.ReadTimeout(str(request.url), request=request)
+
+    with mock_client(handler, max_retries=2, secret_id=credentials["secret"]) as client:
+        with pytest.raises(WeChatTransportError) as error:
+            client.webdev.access.snsaccesstoken(credentials["code"])
+    trace = "".join(
+        traceback.format_exception(
+            type(error.value), error.value, error.value.__traceback__
+        )
+    )
+    assert len(calls) == 1
+    assert not any(value in trace for value in credentials.values())
+    assert error.value.__context__ is None
+
+
+@pytest.mark.parametrize("mime", ["text/plain", "text/csv", "application/octet-stream"])
+def test_bill_preserves_bytes_and_reports_json_errors(mime):
+    bill = "交易日期,金额\r\n".encode("gbk")
+    bodies = iter([bill, b'\xef\xbb\xbf{"errcode":"40001","errmsg":"invalid token"}'])
+
+    def handler(request):
+        return httpx.Response(200, content=next(bodies), headers={"Content-Type": mime})
+
+    with mock_client(handler, mch_id="merchant") as client:
+        download = client.nontaxpay.nontaxdownloadbill
+        assert download("20261120") == bill
+        with pytest.raises(WeChatAPIError) as error:
+            download("20261120")
+        assert error.value.code == 40001
+
+
+def test_onecode_download_after_finished():
+    calls = []
+
+    def handler(request):
+        calls.append(json.loads(request.content))
+        results = [
+            {"application_id": 7},
+            {
+                "status": "FINISH",
+                "code_generate_list": [{"code_start": 0, "code_end": 9999}],
+            },
+            {"buffer": "b2ZmbGluZQ=="},
+        ]
+        return httpx.Response(200, json=results[len(calls) - 1])
+
+    with mock_client(handler) as client:
+        api = client.onecode
+        application = api.intp_marketcode_applycode(10000, "batch").application_id
+        status = api.intp_marketcode_applycodequery(application_id=application)
+        assert status.status == "FINISH"
+        result = api.intp_marketcode_applycodedownload(
+            application, **status.code_generate_list[0].model_dump(exclude_unset=True)
+        )
+        assert result.buffer == "b2ZmbGluZQ=="
+    assert calls == [
+        {"code_count": 10000, "isv_application_id": "batch"},
+        {"application_id": 7},
+        {"application_id": 7, "code_start": 0, "code_end": 9999},
+    ]
+
+
+def test_mass_send_and_check_status():
+    calls = []
+
+    def handler(request):
+        calls.append((request.url.path, json.loads(request.content)))
+        return httpx.Response(
+            200,
+            json={"msg_id": 123} if len(calls) == 1 else {"msg_status": "SEND_SUCCESS"},
+        )
+
+    with mock_client(handler) as client:
+        msg = client.notify.message.masssend(
+            ["u1", "u2"], "text", text={"content": "公告"}
+        )
+        status = client.notify.message.massmsgget(str(msg.msg_id))
+        assert status.msg_status == "SEND_SUCCESS"
+    assert calls == [
+        (
+            "/cgi-bin/message/mass/send",
+            {
+                "touser": ["u1", "u2"],
+                "msgtype": "text",
+                "text": {"content": "公告"},
+                "send_ignore_reprint": 0,
+            },
+        ),
+        ("/cgi-bin/message/mass/get", {"msg_id": "123"}),
+    ]
+
+
+def test_permanent_qr_omits_expiry():
+    def handler(request):
+        assert json.loads(request.content) == {
+            "action_name": "QR_LIMIT_STR_SCENE",
+            "action_info": {"scene": {"scene_str": "store"}},
+        }
+        return httpx.Response(200, json={"ticket": "permanent"})
+
+    with mock_client(handler) as client:
+        assert (
+            client.qrcode.qrcodes.createqrcode(
+                "QR_LIMIT_STR_SCENE", {"scene": {"scene_str": "store"}}
+            ).ticket
+            == "permanent"
+        )
+
+
+def test_followers_next_openid():
+    queries = []
+
+    def handler(request):
+        queries.append(dict(request.url.params))
+        openid, cursor = ("u1", "cursor") if len(queries) == 1 else ("u2", "")
+        return httpx.Response(
+            200, json={"data": {"openid": [openid]}, "next_openid": cursor}
+        )
+
+    with mock_client(handler) as client:
+        first = client.usermanage.userinfo.getfans()
+        last = client.usermanage.userinfo.getfans(next_openid=first.next_openid)
+    assert first.data.openid + last.data.openid == ["u1", "u2"]
+    assert last.next_openid == ""
+    assert queries == [
+        {"access_token": "stored"},
+        {"access_token": "stored", "next_openid": "cursor"},
+    ]
+
+
+def test_oauth_user_token_is_scoped_to_app_and_openid():
+    from wechat_sdk.core import MemoryTokenStore
+
+    store = MemoryTokenStore()
+    store.set("access_token", "account-token")
+    seen = []
+
+    def handler(request):
+        params = request.url.params
+        if request.url.path == "/sns/oauth2/access_token":
+            return httpx.Response(
+                200,
+                json={
+                    "openid": params["code"],
+                    "refresh_token": "refresh",
+                    "expires_in": 7200,
+                    "access_token": params["appid"] + "-" + params["code"],
+                },
+            )
+        seen.append((params["openid"], params["access_token"]))
+        return httpx.Response(200, json={})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        for app in ("a", "b"):
+            oauth = OfficialAccountClient(
+                app_id=app, secret_id="s", http_client=http, token_store=store
+            ).webdev.access
+            with pytest.raises(ValueError, match="OpenID"):
+                oauth.snsuserinfo("first")
+            for user in ("first", "second"):
+                oauth.snsaccesstoken(user)
+        for app in ("a", "b"):
+            oauth = OfficialAccountClient(
+                app_id=app, http_client=http, token_store=store
+            ).webdev.access
+            for user in ("first", "second"):
+                oauth.snsuserinfo(user)
+    assert seen == [
+        ("first", "a-first"),
+        ("second", "a-second"),
+        ("first", "b-first"),
+        ("second", "b-second"),
+    ]

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wechat-sdk-python"
+version = "0.0.1"
+description = "A Python SDK foundation for WeChat APIs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "TiyeeJiang" }]
+keywords = ["wechat", "weixin", "sdk", "api"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "httpx>=0.27,<1",
+    "cryptography>=41,<46",
+    "typing-extensions>=4.6",
+    "pydantic>=2.11,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/tiyee/wechat-py"
+Repository = "https://github.com/tiyee/wechat-py"
+Issues = "https://github.com/tiyee/wechat-py/issues"
+
+[dependency-groups]
+dev = ["pytest>=8,<9", "ruff>=0.11,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wechat_sdk"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

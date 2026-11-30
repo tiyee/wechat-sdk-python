@@ -1,0 +1,83 @@
+import base64
+import json
+import re
+
+import httpx
+import pytest
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+
+from wechat_sdk.pay.aipay import PayAPIError, X402Client, X402Credential
+from wechat_sdk.pay.aipay.exceptions import X402APIError, X402SystemError
+
+
+def test_x402_uses_developer_key_and_exact_bytes(monkeypatch):
+    private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    monkeypatch.setattr("wechat_sdk.pay.utils._payment.time.time", lambda: 123)
+    monkeypatch.setattr(
+        "wechat_sdk.pay.utils._payment.secrets.token_hex", lambda n: "testnonce"
+    )
+    required = {
+        "skill_info": {"skill_id": "test", "skill_version": "1"},
+        "pay_type": "GOODS_PAY",
+        "pay_mode": "AUTH_AND_PAY",
+        "expires_at": "900",
+        "pay_items": [
+            {
+                "product_id": "1",
+                "pay_data": {"type": "code_url", "value": "weixin://pay/test"},
+            }
+        ],
+    }
+    statuses = iter([200, 401, 400, 500])
+
+    def respond(req):
+        assert str(req.url) == "https://aipay.wxpapp.weixin.qq.com/aipay/preorder"
+        auth = req.headers["authorization"]
+        assert auth.startswith(
+            'SKILLHUB-SHA256-RSA2048 developer_platform="SKILLHUB",developer_id="dev",pub_key_id="key",nonce_str="testnonce",timestamp="123"'
+        )
+        sig = re.search(r'signature="([^"]+)"', auth)[1]
+        private_key.public_key().verify(
+            base64.b64decode(sig),
+            b"POST\n/aipay/preorder\n123\ntestnonce\n" + req.content + b"\n",
+            padding.PKCS1v15(),
+            hashes.SHA256(),
+        )
+        assert json.loads(req.content) == {"payment_required": required}
+        status = next(statuses)
+        return httpx.Response(
+            status,
+            json={
+                200: {"payment_code": "once"},
+                401: {"code": "SIGN_ERROR", "message": "bad key"},
+                400: {"code": "PARAM_ERROR", "message": "expired"},
+                500: {"code": "SYSTEM_ERROR", "message": "busy"},
+            }[status],
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        with X402Client(
+            credential=X402Credential("dev", "key", private_key), http_client=http
+        ) as aipay:
+            assert aipay.preorder.prepay(payment_required=required).model_dump(
+                exclude_unset=True
+            ) == {"payment_code": "once"}
+            for code in ["SIGN_ERROR", "PARAM_ERROR"]:
+                with pytest.raises(PayAPIError, match=code) as caught:
+                    aipay.preorder.prepay(payment_required=required)
+                assert isinstance(caught.value, X402APIError)
+            with pytest.raises(X402SystemError, match="SYSTEM_ERROR"):
+                aipay.preorder.prepay(payment_required=required)
+
+
+def test_x402_errcode_precedes_prepay_model_validation():
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    response = httpx.Response(200, json={"errcode": 42, "errmsg": "denied"})
+    with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as http:
+        client = X402Client(
+            credential=X402Credential("dev", "key", key), http_client=http
+        )
+        with pytest.raises(X402APIError) as caught:
+            client.preorder.prepay(payment_required={})
+        assert (caught.value.errcode, caught.value.errmsg) == (42, "denied")

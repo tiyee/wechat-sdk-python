@@ -1,0 +1,105 @@
+"""公众号服务端调用示例。直接运行本文件可离线回放模板消息发送流程。"""
+
+from typing import Any, Dict, Iterator, Optional
+
+import httpx
+
+from wechat_sdk.core import MemoryTokenStore
+from wechat_sdk.core.models import AccessTokenResponse
+from wechat_sdk.official_account import OfficialAccountClient
+from wechat_sdk.official_account.models.public import FreePublishGetResponse
+from wechat_sdk.official_account.models.wedata.news import GetArticlereadResponse
+
+
+def get_credentials(appid: str, secret: str) -> AccessTokenResponse:
+    """返回 access_token 和 expires_in，供调用方缓存。"""
+    with OfficialAccountClient(app_id=appid, secret_id=secret) as client:
+        return client.base.getstableaccesstoken()
+
+
+def publish_article(
+    client: OfficialAccountClient, title: str, content: str, cover_id: str
+) -> str:
+    """用永久封面素材创建并提交草稿，返回用于查询状态的 publish_id。"""
+    article = {
+        "article_type": "news",
+        "title": title,
+        "content": content,
+        "thumb_media_id": cover_id,
+    }
+    draft = client.draftbox.draftmanage.draft_add(articles=[article])
+    if not draft.media_id:
+        raise ValueError("草稿响应缺少 media_id")
+    job = client.public.freepublish_submit(media_id=draft.media_id)
+    if job.publish_id is None:
+        raise ValueError("发布响应缺少 publish_id")
+    return str(job.publish_id)
+
+
+def publication_status(
+    client: OfficialAccountClient, publish_id: str
+) -> FreePublishGetResponse:
+    return client.public.freepublish_get(publish_id=publish_id)
+
+
+def followers(client: OfficialAccountClient) -> Iterator[str]:
+    """按微信返回的游标读取下一页，包括空列表的情况。"""
+    cursor: Optional[str] = None
+    while True:
+        page = client.usermanage.userinfo.getfans(next_openid=cursor)
+        if page.data and page.data.openid:
+            yield from page.data.openid
+        cursor = page.next_openid
+        if not cursor:
+            return
+
+
+def daily_reads(token: str, day: str) -> GetArticlereadResponse:
+    """按 YYYY-MM-DD 日期查询已开放的每日阅读指标。"""
+    store = MemoryTokenStore()
+    store.set("access_token", token)
+    with OfficialAccountClient(token_store=store) as client:
+        return client.wedata.news.getarticleread(begin_date=day, end_date=day)
+
+
+def send_template(
+    client: OfficialAccountClient,
+    openid: str,
+    template_id: str,
+    data: Dict[str, Any],
+) -> int:
+    """返回微信受理消息时分配的 msgid。"""
+    message = client.notify.template.sendtemplatemessage(openid, template_id, data)
+    if not isinstance(message.msgid, int):
+        raise ValueError("模板消息响应缺少整数 msgid")
+    return message.msgid
+
+
+def offline_example() -> int:
+    def wechat(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/cgi-bin/stable_token":
+            return httpx.Response(
+                200, json={"access_token": "demo-token", "expires_in": 7200}
+            )
+        if request.url.path == "/cgi-bin/message/template/send":
+            return httpx.Response(
+                200, json={"errcode": 0, "errmsg": "ok", "msgid": 12345}
+            )
+        raise AssertionError(f"Unexpected endpoint: {request.url.path}")
+
+    with (
+        httpx.Client(transport=httpx.MockTransport(wechat)) as http,
+        OfficialAccountClient(
+            app_id="demo-app", secret_id="demo-secret", http_client=http
+        ) as client,
+    ):
+        return send_template(
+            client,
+            "demo-openid",
+            "demo-template",
+            {"thing1": {"value": "取件通知"}},
+        )
+
+
+if __name__ == "__main__":
+    print(offline_example())

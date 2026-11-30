@@ -1,0 +1,104 @@
+from typing import List, Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONObject
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+
+
+class InvoicebxgetinvoiceUserInfoInfo(BaseResponse):
+    name: Optional[str] = Field(None, description="项目的名称")
+    num: Optional[int] = Field(None, description="项目的数量")
+    unit: Optional[str] = Field(None, description="项目的单位，如个")
+    price: Optional[int] = Field(None, description="项目的单价")
+
+
+class InvoicebxgetinvoiceUserInfo(BaseResponse):
+    fee: Optional[int] = Field(None, description="发票的金额，以分为单位")
+    title: Optional[str] = Field(None, description="发票的抬头")
+    billing_time: Optional[int] = Field(
+        None, description="发票的开票时间，为10位时间戳（utc+8）"
+    )
+    billing_no: Optional[str] = Field(None, description="发票的发票号码")
+    billing_code: Optional[str] = Field(None, description="发票的发票代码")
+    info: Optional[list[InvoicebxgetinvoiceUserInfoInfo]] = Field(
+        None, description="商品详情结构"
+    )
+    fee_without_tax: Optional[int] = Field(None, description="不含税金额，以分为单位")
+    tax: Optional[JSONNumber] = Field(None, description="税额，以分为单位")
+    pdf_url: Optional[str] = Field(None, description="这张发票对应的PDF_URL")
+    trip_pdf_ur: Optional[str] = Field(
+        None, description="其它消费凭证附件对应的URL，如行程单、水单等"
+    )
+    check_code: Optional[str] = Field(
+        None, description="校验码，发票pdf右上角，开票日期下的校验码"
+    )
+    buyer_number: Optional[str] = Field(None, description="购买方纳税人识别号")
+    buyer_address_and_phone: Optional[str] = Field(None, description="购买方地址、电话")
+    buyer_bank_account: Optional[str] = Field(None, description="购买方开户行及账号")
+    seller_number: Optional[str] = Field(None, description="销售方纳税人识别号")
+    seller_address_and_phone: Optional[str] = Field(
+        None, description="销售方地址、电话"
+    )
+    seller_bank_account: Optional[str] = Field(None, description="销售方开户行及账号")
+    remarks: Optional[str] = Field(None, description="备注，发票右下角初")
+    cashier: Optional[str] = Field(None, description="收款人，发票左下角处")
+    maker: Optional[str] = Field(None, description="开票人，发票下方处")
+    reimburse_status: Optional[str] = Field(None, description="发票报销状态")
+    detail: Optional[str] = Field(None, description="明细")
+    order_id: Optional[str] = Field(None, description="订单标识")
+
+
+class InvoicebxgetinvoiceResponse(BaseResponse):
+    card_id: Optional[str] = Field(None, description="发票id")
+    begin_time: Optional[int] = Field(None, description="发票的有效期起始时间")
+    end_time: Optional[int] = Field(None, description="发票的有效期截止时间")
+    openid: Optional[str] = Field(None, description="用户标识")
+    type: Optional[str] = Field(None, description="发票的类型，如广东增值税普通发票")
+    payee: Optional[str] = Field(None, description="发票的收款方")
+    detail: Optional[str] = Field(None, description="发票详情")
+    user_info: Optional[InvoicebxgetinvoiceUserInfo] = Field(
+        None, description="用户可在发票票面看到的主要信息"
+    )
+
+
+class InvoiceReimburseGetInvoiceBatchItemList(BaseResponse):
+    card_id: Optional[str] = Field(None, description="发票id")
+    begin_time: Optional[int] = Field(None, description="发票的有效期起始时间")
+    end_time: Optional[int] = Field(None, description="发票的有效期截止时间")
+    openid: Optional[str] = Field(None, description="用户标识")
+    type: Optional[str] = Field(None, description="发票的类型，如广东增值税普通发票")
+    payee: Optional[str] = Field(None, description="发票的收款方")
+    detail: Optional[str] = Field(None, description="发票详情")
+    user_info: Optional[InvoicebxgetinvoiceUserInfo] = Field(
+        None, description="用户可在发票票面看到的主要信息"
+    )
+
+
+class InvoiceReimburseGetInvoiceBatchResponse(BaseResponse):
+    item_list: Optional[list[InvoiceReimburseGetInvoiceBatchItemList]] = Field(
+        None, description="发票信息"
+    )
+
+
+class InvoicebxgetinvoiceRequest(BaseRequest):
+    card_id: str = Field(description="卡券 ID。")
+    encrypt_code: str = Field(description="加密的卡券码。")
+
+
+class InvoicebxupdatainvoicestatusRequest(BaseRequest):
+    card_id: str = Field(description="卡券 ID。")
+    encrypt_code: str = Field(description="加密的卡券码。")
+    reimburse_status: str = Field(description="发票报销状态。")
+
+
+class InvoiceReimburseGetInvoiceBatchRequest(BaseRequest):
+    item_list: List[JSONObject] = Field(
+        description="待查询的发票列表，每项包含 card_id（发票卡券 ID）和 encrypt_code（发票卡券的加密代码），均为字符串。"
+    )
+
+
+class InvoicereimburseupdatestatusbatchRequest(BaseRequest):
+    openid: str = Field(description="用户openid。")
+    reimburse_status: str = Field(description="发票报销状态。")
+    invoice_list: List[JSONObject] = Field(description="发票列表。")

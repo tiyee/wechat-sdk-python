@@ -1,0 +1,50 @@
+from typing import Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseRequest, BaseResponse
+
+
+class GetReturnOrderParams(BaseRequest):
+    out_order_no: str = Field(max_length=64, min_length=1, description="商户分账单号")
+
+
+class CreateReturnOrderResponse(BaseResponse):
+    order_id: str = Field(max_length=64, description="微信分账单号")
+    out_order_no: str = Field(max_length=64, description="商户分账单号")
+    out_return_no: str = Field(max_length=64, description="商户回退单号")
+    return_id: str = Field(max_length=64, description="微信回退单号")
+    return_mchid: str = Field(max_length=32, description="回退商户号")
+    amount: int = Field(description="回退金额，单位为分")
+    description: str = Field(max_length=80, description="回退描述")
+    result: str = Field(description="回退结果")
+    fail_reason: Optional[str] = Field(None, description="失败原因")
+    create_time: str = Field(description="创建时间")
+    finish_time: str = Field(description="完成时间")
+
+
+class GetReturnOrderResponse(BaseResponse):
+    order_id: str = Field(max_length=64, description="微信分账单号")
+    out_order_no: str = Field(max_length=64, description="商户分账单号")
+    out_return_no: str = Field(max_length=64, description="商户回退单号")
+    return_id: str = Field(max_length=64, description="微信回退单号")
+    return_mchid: str = Field(max_length=32, description="回退商户号")
+    amount: int = Field(description="回退金额，单位为分")
+    description: str = Field(max_length=80, description="回退描述")
+    result: str = Field(description="回退结果")
+    fail_reason: Optional[str] = Field(None, description="失败原因")
+    create_time: str = Field(description="创建时间")
+    finish_time: str = Field(description="完成时间")
+
+
+class CreateReturnOrderRequest(BaseRequest):
+    order_id: Optional[str] = Field(
+        None, description="微信分账单号，与 out_order_no 二选一。"
+    )
+    out_order_no: Optional[str] = Field(
+        None, description="商户分账单号，与 order_id 二选一。"
+    )
+    out_return_no: str = Field(description="商户回退单号。")
+    return_mchid: str = Field(description="回退商户号。")
+    amount: int = Field(description="回退金额，单位为分。")
+    description: str = Field(description="回退描述。")

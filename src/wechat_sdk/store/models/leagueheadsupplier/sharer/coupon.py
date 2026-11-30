@@ -1,0 +1,246 @@
+from typing import List, Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONValue
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+
+
+class GetPromotecooperativecouponlistCoupons(BaseResponse):
+    coupon_id: Optional[str] = Field(None, description="券的 id")
+    from_head_supplier_appid: Optional[str] = Field(None, description="券的来源机构")
+
+
+class GetPromotecooperativecouponlistResponse(BaseResponse):
+    next_key: Optional[str] = Field(
+        None, description="分页参数，第一页为空，后面请求返回上一次请求返回的 next_key"
+    )
+    coupons: Optional[list[GetPromotecooperativecouponlistCoupons]] = Field(
+        None, description="券信息，推客的绑定参数列表"
+    )
+    has_more: Optional[bool] = Field(
+        None, description="是否还有更多，如果返回为true，表示"
+    )
+
+
+class GetPromoteCouponDetailCouponCouponInfoDiscountInfoDiscountCondition(BaseResponse):
+    product_cnt: Optional[JSONNumber] = Field(
+        None, description="优惠券使用条件, 满 x 件商品可用"
+    )
+    product_price: Optional[int] = Field(
+        None, description="优惠券使用条件, 价格满 x 可用，单位分"
+    )
+    product_ids: Optional[list[JSONValue]] = Field(
+        None, description="优惠券使用条件, 指定商品 id 可用"
+    )
+
+
+class GetPromoteCouponDetailCouponCouponInfoDiscountInfo(BaseResponse):
+    discount_condition: Optional[
+        GetPromoteCouponDetailCouponCouponInfoDiscountInfoDiscountCondition
+    ] = Field(None, description="折扣条件")
+    discount_num: Optional[int] = Field(
+        None, description="优惠券折扣数 * 1000, 例如 5.1折-> 5100"
+    )
+    discount_fee: Optional[int] = Field(
+        None, description="优惠券减少金额, 单位分, 例如0.5元-> 50"
+    )
+    is_can_up: Optional[bool] = Field(None, description="是否可膨胀")
+    can_up_times: Optional[JSONNumber] = Field(None, description="膨胀最大倍数")
+    discount_limit: Optional[int] = Field(None, description="最大优惠金额【单位分】")
+
+
+class GetPromoteCouponDetailCouponCouponInfoReceiveInfo(BaseResponse):
+    start_time: Optional[int] = Field(None, description="优惠券领用开始时间")
+    end_time: Optional[int] = Field(None, description="优惠券领用结束时间")
+    limit_num_one_person: Optional[int] = Field(None, description="单人限领张数")
+    total_num: Optional[int] = Field(None, description="优惠券领用总数")
+
+
+class GetPromoteCouponDetailCouponCouponInfoValidInfo(BaseResponse):
+    valid_type: Optional[int] = Field(
+        None, description="优惠券有效期类型，枚举值详情请参考下文"
+    )
+    valid_day_num: Optional[int] = Field(
+        None, description="优惠券有效天数，valid_type=2时才有意义"
+    )
+    start_time: Optional[int] = Field(
+        None, description="优惠券有效期开始时间，valid_type=1时才有意义"
+    )
+    end_time: Optional[int] = Field(
+        None, description="优惠券有效期结束时间，valid_type=1时才有意义"
+    )
+
+
+class GetPromoteCouponDetailCouponCouponInfoExtInfo(BaseResponse):
+    valid_time: Optional[int] = Field(None, description="优惠券失效时间")
+    invalid_time: Optional[int] = Field(None, description="优惠券有效时间")
+
+
+class GetPromoteCouponDetailCouponCouponInfo(BaseResponse):
+    name: Optional[str] = Field(None, description="优惠券名称")
+    discount_info: Optional[GetPromoteCouponDetailCouponCouponInfoDiscountInfo] = Field(
+        None, description="折扣信息"
+    )
+    receive_info: Optional[GetPromoteCouponDetailCouponCouponInfoReceiveInfo] = Field(
+        None, description="领用信息"
+    )
+    valid_info: Optional[GetPromoteCouponDetailCouponCouponInfoValidInfo] = Field(
+        None, description="有效信息"
+    )
+    ext_info: Optional[GetPromoteCouponDetailCouponCouponInfoExtInfo] = Field(
+        None, description="额外信息"
+    )
+
+
+class GetPromoteCouponDetailCouponStockInfo(BaseResponse):
+    issued_num: Optional[int] = Field(None, description="优惠券剩余量")
+    receive_num: Optional[int] = Field(None, description="优惠券领用但未使用量")
+    used_num: Optional[int] = Field(None, description="优惠券已用量")
+
+
+class GetPromoteCouponDetailCoupon(BaseResponse):
+    coupon_id: Optional[str] = Field(None, description="券的 id")
+    type: Optional[int] = Field(None, description="优惠券类型")
+    status: Optional[int] = Field(None, description="优惠券状态")
+    create_time: Optional[int] = Field(None, description="优惠券创建时间")
+    update_time: Optional[int] = Field(None, description="优惠券更新时间")
+    coupon_info: Optional[GetPromoteCouponDetailCouponCouponInfo] = Field(
+        None, description="优惠券信息"
+    )
+    stock_info: Optional[GetPromoteCouponDetailCouponStockInfo] = Field(
+        None, description="库存信息"
+    )
+    shop_appid: Optional[str] = Field(None, description="优惠券所属店铺id")
+
+
+class GetPromoteCouponDetailResponse(BaseResponse):
+    coupon: Optional[GetPromoteCouponDetailCoupon] = Field(
+        None, description="券信息，推客的绑定参数列表"
+    )
+    next_key: Optional[str] = Field(
+        None, description="分页参数，第一页为空，后面请求返回上一次请求返回的 next_key"
+    )
+    has_more: Optional[bool] = Field(None, description="是否还有更多")
+
+
+class GetPromoteCouponPromoterShareLinkResponse(BaseResponse):
+    promoter_share_link: Optional[str] = Field(
+        None, description="小程序内嵌微信小店优惠券的推广参数"
+    )
+
+
+class GetPromoteCouponQrCodeResponse(BaseResponse):
+    qrcode_url: Optional[str] = Field(None, description="二维码的链接内容")
+
+
+class GetPromoteCouponShortLinkResponse(BaseResponse):
+    short_link: Optional[str] = Field(None, description="短链")
+
+
+class GetPromotePublishCouponListCoupons(BaseResponse):
+    coupon_id: Optional[str] = Field(None, description="券的 id")
+
+
+class GetPromotePublishCouponListResponse(BaseResponse):
+    next_key: Optional[str] = Field(
+        None, description="分页参数，第一页为空，后面请求返回上一次请求返回的next_key"
+    )
+    coupons: Optional[list[GetPromotePublishCouponListCoupons]] = Field(
+        None, description="券信息，推客的绑定参数列表"
+    )
+    has_more: Optional[bool] = Field(None, description="是否还有更多")
+
+
+class GetCouponToHeadSupplierList(BaseResponse):
+    coupon_id: Optional[str] = Field(None, description="券id")
+    to_head_supplier_appid: Optional[str] = Field(None, description="券的接收机构")
+    give_time: Optional[int] = Field(None, description="发放时间")
+
+
+class GetCouponToHeadSupplierResponse(BaseResponse):
+    list: Optional[List[GetCouponToHeadSupplierList]] = Field(
+        None, description="券信息的列表"
+    )
+    page_context: Optional[str] = Field(None, description="下一页的翻页参数")
+    total_count: Optional[int] = Field(None, description="总数")
+
+
+class GetPromotecooperativecouponlistRequest(BaseRequest):
+    shop_appid: Optional[str] = Field(
+        None, description="店铺id，填了只返回属于该店铺的券。"
+    )
+    next_key: Optional[str] = Field(
+        None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
+    )
+    page_size: int = Field(le=200, description="券数量，不能超过 200。")
+    is_from_head_supplier: Optional[bool] = Field(
+        None, description="是否查询这个机构提供的券。"
+    )
+    from_head_supplier_appid: Optional[str] = Field(
+        None,
+        description="查询特定机构提供的券，仅在is_from_head_supplier为true的情况下有效。",
+    )
+
+
+class GetPromoteCouponDetailRequest(BaseRequest):
+    coupon_id: str = Field(description="券id。")
+    from_head_supplier_appid: Optional[str] = Field(
+        None, description="来源的机构，该机构通过“分发优惠券给其他机构”接口给予优惠券。"
+    )
+
+
+class GetPromoteCouponPromoterShareLinkRequest(BaseRequest):
+    coupon_id: str = Field(description="券id。")
+    sharer_appid: Optional[str] = Field(
+        None, description="推客的 appid，不传时生成只带机构参数的推广参数。"
+    )
+    from_head_supplier_appid: Optional[str] = Field(
+        None,
+        description="来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。",
+    )
+
+
+class GetPromoteCouponQrCodeRequest(BaseRequest):
+    coupon_id: str = Field(description="券id。")
+    sharer_appid: Optional[str] = Field(
+        None, description="推客的 appid，不传时生成只带机构参数的券短链。"
+    )
+    from_head_supplier_appid: Optional[str] = Field(
+        None,
+        description="来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。",
+    )
+
+
+class GetPromoteCouponShortLinkRequest(BaseRequest):
+    coupon_id: str = Field(description="券id。")
+    sharer_appid: Optional[str] = Field(
+        None, description="推客的 appid，不传时生成只带机构参数的券短链。"
+    )
+    from_head_supplier_appid: Optional[str] = Field(
+        None,
+        description="来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予本机构优惠券。",
+    )
+
+
+class GetPromotePublishCouponListRequest(BaseRequest):
+    shop_appid: Optional[str] = Field(
+        None, description="店铺id，填了只返回属于该店铺的券。"
+    )
+    next_key: Optional[str] = Field(
+        None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
+    )
+    page_size: int = Field(le=200, description="券数量，不能超过 200。")
+
+
+class SetCouponToHeadsupplierRequest(BaseRequest):
+    to_head_supplier_appid: str = Field(description="优惠券的接收机构appid。")
+    coupon_id: str = Field(
+        description="优惠券id，注意只能是商家给予的定向券，获取方式：获取定向券ID列表。"
+    )
+
+
+class GetCouponToHeadSupplierRequest(BaseRequest):
+    to_head_supplier_appid: str = Field(description="券的接收机构。")
+    limit: int = Field(description="一页数量。")
+    page_context: str = Field(description="翻页参数，第一页放空。")

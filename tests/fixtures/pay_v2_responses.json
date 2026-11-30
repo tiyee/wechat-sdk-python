@@ -1,0 +1,96 @@
+{
+  "/payitil/report": {
+    "return_msg": "OK"
+  },
+  "/pay/refundquery": {
+    "return_msg": "OK",
+    "nonce_str": "test-nonce",
+    "transaction_id": "wx-order",
+    "total_fee": "100",
+    "cash_fee": "100",
+    "refund_count": "1",
+    "refund_fee": "100",
+    "coupon_refund_fee": "100",
+    "out_trade_no": "order001"
+  },
+  "/mmpaymkttransfers/sendredpack": {
+    "mch_billno": "bill001",
+    "wxappid": "wx",
+    "re_openid": "user",
+    "total_amount": "100",
+    "send_listid": "red001"
+  },
+  "/mmpaymkttransfers/gethbinfo": {
+    "mch_billno": "bill001",
+    "detail_id": "red001",
+    "status": "RECEIVED",
+    "send_type": "API",
+    "hb_type": "NORMAL",
+    "total_num": "1",
+    "total_amount": "100",
+    "send_time": "2026-11-20 12:00:00"
+  },
+  "/pay/orderquery": {
+    "return_msg": "OK",
+    "nonce_str": "test-nonce",
+    "trade_state": "NOTPAY",
+    "out_trade_no": "order001"
+  },
+  "/pay/micropay": {
+    "return_msg": "OK",
+    "nonce_str": "test-nonce",
+    "openid": "user",
+    "is_subscribe": "N",
+    "trade_type": "MICROPAY",
+    "bank_type": "CMC",
+    "total_fee": "125",
+    "cash_fee": "125",
+    "transaction_id": "wx-order",
+    "time_end": "20141030133525",
+    "out_trade_no": "order001"
+  },
+  "/tools/authcodetoopenid": {
+    "nonce_str": "test-nonce",
+    "openid": "user"
+  },
+  "/secapi/pay/reverse": {
+    "return_msg": "OK",
+    "nonce_str": "test-nonce"
+  },
+  "/secapi/pay/refund": {
+    "return_msg": "OK",
+    "nonce_str": "test-nonce",
+    "transaction_id": "wx-order",
+    "refund_id": "2007752501201407033233368018",
+    "refund_fee": "100",
+    "total_fee": "100",
+    "cash_fee": "100",
+    "out_trade_no": "order001",
+    "out_refund_no": "out_refund_no-test"
+  },
+  "/cgi-bin/mch/customs/customdeclareorder": {
+    "sign_type": "MD5",
+    "state": "UNDECLARED",
+    "transaction_id": "wx-order",
+    "modify_time": "20091227091010",
+    "cert_check_result": "UNCHECKED",
+    "verify_department": "UNIONPAY",
+    "verify_department_trade_id": "2018112288340107038204310100000"
+  },
+  "/cgi-bin/mch/customs/customdeclarequery": {
+    "transaction_id": "wx-order",
+    "count": "1",
+    "verify_department": "UNIONPAY",
+    "verify_department_trade_id": "2018112288340107038204310100000"
+  },
+  "/cgi-bin/mch/newcustoms/customdeclareredeclare": {
+    "sign_type": "MD5",
+    "state": "UNDECLARED",
+    "transaction_id": "wx-order",
+    "modify_time": "20091227091010"
+  },
+  "/face/get_wxpayface_authinfo": {
+    "return_msg": "OK",
+    "nonce_str": "test-nonce"
+  }
+}

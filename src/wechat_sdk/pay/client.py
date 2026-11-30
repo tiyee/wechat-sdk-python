@@ -1,0 +1,305 @@
+"""Authenticated WeChat Pay API v3 client using RSA credentials."""
+
+import hashlib
+import mimetypes
+from copy import deepcopy
+from functools import partial
+from pathlib import Path
+from typing import Any, Callable, Mapping, Optional, Sequence, overload
+
+import httpx
+
+from wechat_sdk.core.request import RequestParser, parse_body
+from wechat_sdk.core.responses import ResultT
+
+from .._transport import ClientSession, check_unsigned_gateway, send_http
+from ._resource import PayResource
+from .api import PayResources
+from .exceptions import PayAPIError, PayNetworkError, PaySystemError
+from .frontend import PayFrontend
+from .models.merchant_service.images import UploadImageMetadata
+from .notifications import Notifications
+from .response_decoder import ResponseDecoder
+from .result_processor import PAY_SYSTEM_CODES, ResultProcessor
+from .sign import (
+    MerchantCredential,
+    PayCryptoError,
+    PlatformCredential,
+    decrypt_resource,
+)
+from .utils._payment import signature_input
+
+
+class PayV3Client(PayResources, ClientSession):
+    """Sign API v3 requests and verify WeChat Pay responses.
+
+    Supply the current encryption key first, followed by other trusted keys
+    for signature verification during rotation. Downloads verify the file digest.
+    """
+
+    api_class = PayResource
+    api_error = PayAPIError
+    system_codes = PAY_SYSTEM_CODES
+    network_error = PayNetworkError
+    system_error = PaySystemError
+
+    def __init__(
+        self,
+        *,
+        merchant: MerchantCredential,
+        platforms: Sequence[PlatformCredential],
+        app_id: Optional[str] = None,
+        wechatpay_serial: Optional[str] = None,
+        api_v3_key: Optional[bytes] = None,
+        timeout: float = 10.0,
+        http_client: Optional[httpx.Client] = None,
+    ) -> None:
+        if api_v3_key is not None and (
+            not isinstance(api_v3_key, bytes) or len(api_v3_key) != 32
+        ):
+            raise ValueError("Expected a 32-byte API v3 key")
+        if not platforms:
+            raise ValueError("At least one trusted platform credential is required")
+        self.merchant = merchant
+        self.platforms = {p.identifier: p for p in platforms}
+        if len(self.platforms) != len(platforms):
+            raise ValueError("Duplicate platform credential identifier")
+        if wechatpay_serial is not None and wechatpay_serial not in self.platforms:
+            raise PayCryptoError("Unknown encryption credential")
+        self._encryption_platform = (
+            self.platforms[wechatpay_serial]
+            if wechatpay_serial is not None
+            else platforms[0]
+        )
+        self.api_v3_key = api_v3_key
+        self.app_id = app_id
+        self.mch_id = merchant.mchid
+        super().__init__(
+            timeout=timeout,
+            http_client=http_client,
+        )
+        self.response_decoder = ResponseDecoder(self)
+        self.result_processor = ResultProcessor(self)
+
+        self._init_resources(self)
+        self.frontend = PayFrontend(self)
+        self.notifications = Notifications(self)
+
+    def sign(self, message: bytes) -> str:
+        return self.merchant.sign(message)
+
+    def encrypt_sensitive(self, value: str) -> str:
+        return self._encryption_platform.encrypt_sensitive(value)
+
+    def decrypt_sensitive(self, ciphertext: str) -> str:
+        return self.merchant.decrypt_sensitive(ciphertext)
+
+    def decrypt_resource(self, resource: dict) -> bytes:
+        if self.api_v3_key is None:
+            raise ValueError("Configure api_v3_key on the client")
+        return decrypt_resource(resource, self.api_v3_key)
+
+    def verify_signature(self, headers: Mapping[str, str], body: bytes) -> None:
+        """Verify raw response or callback bytes; caller must prevent callback replay."""
+        headers = httpx.Headers(headers)
+        try:
+            serial = headers["Wechatpay-Serial"]
+            timestamp = headers["Wechatpay-Timestamp"]
+            nonce = headers["Wechatpay-Nonce"]
+            signature = headers["Wechatpay-Signature"]
+            platform = self.platforms[serial]
+        except KeyError as exc:
+            raise PayCryptoError(
+                "Missing signature header or unknown platform credential"
+            ) from exc
+        if (
+            not timestamp.isascii()
+            or not timestamp.isdigit()
+            or not nonce.isascii()
+            or "\n" in nonce
+        ):
+            raise PayCryptoError("Invalid signature headers")
+        platform.verify(
+            timestamp.encode("ascii")
+            + b"\n"
+            + nonce.encode("ascii")
+            + b"\n"
+            + body
+            + b"\n",
+            signature,
+        )
+
+    @overload
+    def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        result_processor: Callable[[Any], ResultT],
+        **options: Any,
+    ) -> ResultT: ...
+    @overload
+    def request(
+        self, method: str, path: str, *, result_processor: None = None, **options: Any
+    ) -> Any: ...
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        api=None,
+        response_decoder=None,
+        result_processor=None,
+        **kwargs: Any,
+    ) -> Any:
+        """Send a signed request and verify the exact response bytes before parsing."""
+        if any(k not in {"params", "json", "content", "headers"} for k in kwargs):
+            raise TypeError("Unsupported payment request option")
+        return self._send(
+            method,
+            (api or self.api_class)._url(path),
+            response_decoder=response_decoder,
+            result_processor=result_processor,
+            **kwargs,
+        )
+
+    def _send(
+        self,
+        method,
+        url: httpx.URL,
+        *,
+        signed_body=None,
+        unsigned_success=False,
+        response_decoder=None,
+        result_processor=None,
+        **kwargs,
+    ):
+        headers = httpx.Headers(kwargs.pop("headers", {}))
+        if "Authorization" in headers or "Host" in headers:
+            raise ValueError("Authorization and Host are managed by PayV3Client")
+        headers.setdefault("Accept", "application/json")
+        if "files" not in kwargs:
+            headers.setdefault("Content-Type", "application/json")
+        request = self._client.build_request(
+            method.upper(), url, headers=headers, **kwargs
+        )
+        if unsigned_success and url.query and "params" not in kwargs:
+            request.url = url
+        timestamp, nonce, message = signature_input(request, signed_body)
+        signature = self.sign(message)
+        request.headers["Authorization"] = (
+            'WECHATPAY2-SHA256-RSA2048 mchid="{}",nonce_str="{}",timestamp="{}",serial_no="{}",signature="{}"'.format(
+                self.merchant.mchid, nonce, timestamp, self.merchant.serial, signature
+            )
+        )
+        response = send_http(self, self._client.send, request, follow_redirects=False)
+        return self._handle_result(
+            response,
+            method=method,
+            url=url,
+            result_processor=result_processor,
+            unsigned_success=unsigned_success,
+            response_decoder=response_decoder,
+        )
+
+    def _parse_response(
+        self, response, path, *, unsigned_success=False, response_decoder=None
+    ):
+        check_unsigned_gateway(self, response, "wechatpay-")
+        if (
+            not unsigned_success
+            or not response.is_success
+            or "Wechatpay-Signature" in response.headers
+        ):
+            self.verify_signature(response.headers, response.content)
+        return self.result_processor.parse_response(response, response_decoder)
+
+    def _download(
+        self, url: httpx.URL, hash_type: str, hash_value: str, *, bill: bool
+    ) -> bytes:
+        algorithm = hash_type.lower()
+        if algorithm not in {"sha1", "sha256", "sm3"}:
+            raise ValueError("Unsupported download hash algorithm")
+        return self._send(
+            "GET",
+            url,
+            unsigned_success=True,
+            headers={"Accept": "*/*"},
+            response_decoder=partial(
+                self.response_decoder.download,
+                algorithm=algorithm,
+                hash_value=hash_value,
+                bill=bill,
+            ),
+        )
+
+    def _upload_image(
+        self,
+        url: httpx.URL,
+        filename: str,
+        file: bytes,
+        *,
+        result_processor: Callable[[dict[str, Any]], ResultT],
+    ) -> ResultT:
+        if (
+            Path(filename).suffix.lower() not in {".jpg", ".jpeg", ".png", ".bmp"}
+            or not 0 < len(file) <= 2 * 1024 * 1024
+        ):
+            raise ValueError("Expected a JPG, PNG or BMP image of at most 2 MiB")
+        metadata = UploadImageMetadata(
+            filename=filename, sha256=hashlib.sha256(file).hexdigest()
+        )
+        meta = metadata.model_dump_json().encode()
+        files = {
+            "meta": (None, meta, "application/json"),
+            "file": (filename, file, mimetypes.guess_type(filename)[0]),
+        }
+        return self._send(
+            "POST",
+            url,
+            files=files,
+            signed_body=meta,
+            result_processor=result_processor,
+        )
+
+    def _sensitive_request(
+        self,
+        method,
+        url,
+        values,
+        sensitive_fields,
+        *,
+        request_parser: Optional[RequestParser] = None,
+        result_processor: Callable[[dict[str, Any]], ResultT],
+    ) -> ResultT:
+        if request_parser is None:
+            values = deepcopy(values)
+        elif method == "GET":
+            raise ValueError("request_parser requires a request body")
+        else:
+            values = parse_body(values, request_parser)
+        for field in sensitive_fields:
+            *parents, child = field.split(".")
+            records = [values]
+            for parent in parents:
+                nested = []
+                for record in records:
+                    value = record.get(parent)
+                    if value is not None:
+                        nested.extend(value if isinstance(value, list) else [value])
+                records = nested
+            for record in records:
+                if record.get(child) is not None:
+                    record[child] = self.encrypt_sensitive(record[child])
+        return self._send(
+            method,
+            url,
+            headers={"Wechatpay-Serial": self._encryption_platform.identifier},
+            result_processor=result_processor,
+            **{"params" if method == "GET" else "json": values},
+        )
+
+
+# The original public name continues to select the V3 protocol.
+PayClient = PayV3Client

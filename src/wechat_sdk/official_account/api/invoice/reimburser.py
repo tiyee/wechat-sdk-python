@@ -1,0 +1,155 @@
+"""微信公众号 invoice/reimburser 接口。"""
+
+from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.responses import (
+    AccountResponse,
+    account_response_parser,
+    response_parser,
+)
+from wechat_sdk.official_account.models.invoice.reimburser import (
+    InvoicebxgetinvoiceRequest,
+    InvoicebxgetinvoiceResponse,
+    InvoicebxupdatainvoicestatusRequest,
+    InvoiceReimburseGetInvoiceBatchRequest,
+    InvoiceReimburseGetInvoiceBatchResponse,
+    InvoicereimburseupdatestatusbatchRequest,
+    StatusResponse,
+)
+
+from ....core.request import JSON
+from ...base_api import OfficialAccountAPI
+
+
+class ReimburserAPI(OfficialAccountAPI):
+    @validate_request
+    def invoicebxgetinvoice(
+        self, card_id: str, encrypt_code: str
+    ) -> AccountResponse[InvoicebxgetinvoiceResponse]:
+        """接口英文名：invoicebxgetinvoice
+
+        该接口用于查询用户提交报销的单张电子发票详情及 PDF 信息。
+
+        :param card_id: 卡券 ID。
+        :type card_id: str
+        :param encrypt_code: 加密的卡券码。
+        :type encrypt_code: str
+        :returns: InvoicebxgetinvoiceResponse 对象，包含 card_id、begin_time、end_time、openid 等字段。仅返回操作状态时为 StatusResponse。
+        :rtype: AccountResponse[InvoicebxgetinvoiceResponse]
+
+        适用账号：服务号（可调用）。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicebxgetinvoice.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicebxgetinvoice.md
+        自助打印页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicebxgetinvoice.html
+        自助打印 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicebxgetinvoice.md
+        """
+        return self._request(
+            "POST",
+            "/card/invoice/reimburse/getinvoiceinfo",
+            json=InvoicebxgetinvoiceRequest(
+                card_id=card_id, encrypt_code=encrypt_code
+            ).to_payload(),
+            result_processor=account_response_parser(InvoicebxgetinvoiceResponse),
+        )
+
+    @validate_request
+    def invoicebxupdatainvoicestatus(
+        self, card_id: str, encrypt_code: str, reimburse_status: str
+    ) -> StatusResponse:
+        """接口英文名：invoicebxupdatainvoicestatus
+
+        该接口用于锁定、解锁一张发票或将其标记为已报销。
+
+        :param card_id: 卡券 ID。
+        :type card_id: str
+        :param encrypt_code: 加密的卡券码。
+        :type encrypt_code: str
+        :param reimburse_status: 发票报销状态。
+        :type reimburse_status: str
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：服务号（可调用）。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicebxupdatainvoicestatus.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicebxupdatainvoicestatus.md
+        自助打印页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicebxupdatainvoicestatus.html
+        自助打印 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicebxupdatainvoicestatus.md
+        """
+        return self._request(
+            "POST",
+            "/card/invoice/reimburse/updateinvoicestatus",
+            json=InvoicebxupdatainvoicestatusRequest(
+                card_id=card_id,
+                encrypt_code=encrypt_code,
+                reimburse_status=reimburse_status,
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    @validate_request
+    def invoicereimbursegetinvoicebatch(
+        self, item_list: list[JSON]
+    ) -> AccountResponse[InvoiceReimburseGetInvoiceBatchResponse]:
+        """接口英文名：invoicereimbursegetinvoicebatch
+
+        该接口用于批量查询用户提交报销的电子发票详情及 PDF 信息。
+
+        :param item_list: 待查询的发票列表，每项包含 card_id（发票卡券 ID）和 encrypt_code（发票卡券的加密代码），均为字符串。
+        :type item_list: list[JSON]
+        :returns: InvoiceReimburseGetInvoiceBatchResponse 对象中的 item_list 表示发票信息。仅返回操作状态时为 StatusResponse。
+        :rtype: AccountResponse[InvoiceReimburseGetInvoiceBatchResponse]
+
+        适用账号：服务号（可调用）。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicereimbursegetinvoicebatch.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicereimbursegetinvoicebatch.md
+        自助打印页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicereimbursegetinvoicebatch.html
+        自助打印 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicereimbursegetinvoicebatch.md
+        """
+        return self._request(
+            "POST",
+            "/card/invoice/reimburse/getinvoicebatch",
+            json=InvoiceReimburseGetInvoiceBatchRequest(
+                item_list=item_list
+            ).to_payload(),
+            result_processor=account_response_parser(
+                InvoiceReimburseGetInvoiceBatchResponse
+            ),
+        )
+
+    @validate_request
+    def invoicereimburseupdatestatusbatch(
+        self, openid: str, reimburse_status: str, invoice_list: list[JSON]
+    ) -> StatusResponse:
+        """接口英文名：invoicereimburseupdatestatusbatch
+
+        该接口用于批量更新电子发票的报销状态。
+
+        :param openid: 用户openid。
+        :type openid: str
+        :param reimburse_status: 发票报销状态。
+        :type reimburse_status: str
+        :param invoice_list: 发票列表。
+            每个元素使用以下字段。
+
+            - card_id（str，发票卡券的card_id）
+            - encrypt_code（str，发票卡券的加密code，和card_id共同构成一张发票卡券的唯一标识）
+
+        :type invoice_list: list[JSON]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：服务号（可调用）。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicereimburseupdatestatusbatch.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicereimburseupdatestatusbatch.md
+        自助打印页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicereimburseupdatestatusbatch.html
+        自助打印 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicereimburseupdatestatusbatch.md
+        """
+        return self._request(
+            "POST",
+            "/card/invoice/reimburse/updatestatusbatch",
+            json=InvoicereimburseupdatestatusbatchRequest(
+                openid=openid,
+                reimburse_status=reimburse_status,
+                invoice_list=invoice_list,
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )

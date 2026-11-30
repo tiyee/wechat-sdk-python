@@ -1,0 +1,89 @@
+from typing import Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseResponse
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+from wechat_sdk.core.models.account import ImageUrlParams as ImageUrlParams
+from wechat_sdk.miniapp.models.img_ocr._shared import (
+    ImgAiCropImgSize,
+    ImgQrCodeCodeResultsPos,
+)
+
+
+class BankCardOcrResponse(BaseResponse):
+    number: Optional[str] = Field(None, description="银行卡号")
+    id: Optional[str] = Field(None, description="识别出的银行卡号")
+
+
+class BizLicenseOcrCertPosition(BaseResponse):
+    pos: Optional[ImgQrCodeCodeResultsPos] = Field(None, description="位置信息")
+
+
+class BizLicenseOcrResponse(BaseResponse):
+    reg_num: Optional[str] = Field(None, description="注册号")
+    serial: Optional[str] = Field(None, description="编号")
+    legal_representative: Optional[str] = Field(None, description="法定代表人姓名")
+    enterprise_name: Optional[str] = Field(None, description="企业名称")
+    type_of_organization: Optional[str] = Field(None, description="组成形式")
+    address: Optional[str] = Field(None, description="经营场所/企业住所")
+    type_of_enterprise: Optional[str] = Field(None, description="公司类型")
+    business_scope: Optional[str] = Field(None, description="经营范围")
+    registered_capital: Optional[str] = Field(None, description="注册资本")
+    paid_in_capital: Optional[str] = Field(None, description="实收资本")
+    valid_period: Optional[str] = Field(None, description="营业期限")
+    registered_date: Optional[str] = Field(None, description="注册日期/成立日期")
+    cert_position: Optional[BizLicenseOcrCertPosition] = Field(
+        None, description="营业执照位置"
+    )
+    img_size: Optional[ImgAiCropImgSize] = Field(None, description="图片大小")
+
+
+class CommocrItems(BaseResponse):
+    pos: Optional[ImgQrCodeCodeResultsPos] = Field(None, description="位置信息")
+
+
+class CommocrResponse(BaseResponse):
+    items: Optional[list[CommocrItems]] = Field(None, description="识别结果")
+    img_size: Optional[ImgAiCropImgSize] = Field(None, description="图片大小")
+
+
+class DrivinglicenseocrResponse(BaseResponse):
+    id_num: Optional[str] = Field(None, description="证号")
+    name: Optional[str] = Field(None, description="姓名")
+    sex: Optional[str] = Field(None, description="性别")
+    address: Optional[str] = Field(None, description="地址")
+    birth_date: Optional[str] = Field(None, description="出生日期")
+    issue_date: Optional[str] = Field(None, description="初次领证日期")
+    car_class: Optional[str] = Field(None, description="准驾车型")
+    valid_from: Optional[str] = Field(None, description="有效期限起始日")
+    valid_to: Optional[str] = Field(None, description="有效期限终止日")
+    official_seal: Optional[str] = Field(None, description="印章文构")
+
+
+class DrivingocrResponse(BaseResponse):
+    plate_num: Optional[str] = Field(None, description="车牌号码")
+    vehicle_type: Optional[str] = Field(None, description="车辆类型")
+    owner: Optional[str] = Field(None, description="所有人")
+    addr: Optional[str] = Field(None, description="住址")
+    use_character: Optional[str] = Field(None, description="使用性质")
+    model: Optional[str] = Field(None, description="品牌型号")
+    vin: Optional[str] = Field(None, description="车辆识别代号")
+    engine_num: Optional[str] = Field(None, description="发动机号码")
+    register_date: Optional[str] = Field(None, description="注册日期")
+    issue_date: Optional[str] = Field(None, description="发证日期")
+    plate_num_b: Optional[str] = Field(None, description="车牌号码")
+    record: Optional[str] = Field(None, description="号牌")
+    passengers_num: Optional[str] = Field(None, description="核定载人数")
+    total_quality: Optional[str] = Field(None, description="总质量")
+    prepare_quality: Optional[str] = Field(None, description="整备质量")
+
+
+class IdCardOcrResponse(BaseResponse):
+    type: Optional[str] = Field(None, description="正面或背面，Front / Back")
+    name: Optional[str] = Field(None, description="正面返回，姓名")
+    id: Optional[str] = Field(None, description="正面返回，身份证号")
+    valid_date: Optional[str] = Field(None, description="背面返回，有效期")
+    addr: Optional[str] = Field(None, description="正面返回，地址")
+    gender: Optional[str] = Field(None, description="正面返回，性别")
+    nationality: Optional[str] = Field(None, description="正面返回，民族")

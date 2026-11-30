@@ -1,0 +1,184 @@
+import base64
+import datetime
+import re
+
+import httpx
+import pytest
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from cryptography.x509.oid import NameOID
+
+from wechat_sdk.pay.client import PayClient
+from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
+
+
+@pytest.fixture(scope="module")
+def keys():
+    return (
+        rsa.generate_private_key(public_exponent=65537, key_size=2048),
+        rsa.generate_private_key(public_exponent=65537, key_size=2048),
+    )
+
+
+def cert(key, serial):
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "test")])
+    now = datetime.datetime.utcnow()
+    return (
+        x509.CertificateBuilder()
+        .subject_name(name)
+        .issuer_name(name)
+        .public_key(key.public_key())
+        .serial_number(serial)
+        .not_valid_before(now - datetime.timedelta(days=1))
+        .not_valid_after(now + datetime.timedelta(days=1))
+        .sign(key, hashes.SHA256())
+    )
+
+
+def test_credentials_from_files_and_encryption(tmp_path, keys):
+    merchant_key, platform_key = keys
+    merchant_cert = tmp_path / "merchant.pem"
+    merchant_cert.write_bytes(
+        cert(merchant_key, 123).public_bytes(serialization.Encoding.PEM)
+    )
+    private = tmp_path / "key.pem"
+    private.write_bytes(
+        merchant_key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        )
+    )
+    platform_cert = tmp_path / "platform.pem"
+    platform_cert.write_bytes(
+        cert(platform_key, 456).public_bytes(serialization.Encoding.PEM)
+    )
+    public = tmp_path / "public.pem"
+    public.write_bytes(
+        platform_key.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo
+        )
+    )
+    merchant = MerchantCredential.from_pem_files("123", merchant_cert, private)
+    platform = PlatformCredential.from_certificate_file(platform_cert)
+    other = PlatformCredential.from_public_key_file("PUB_KEY_ID_123", public)
+    assert merchant.serial == "7B" and platform.identifier == "1C8"
+    ciphertext = other.encrypt_sensitive("敏感信息")
+    assert (
+        platform_key.decrypt(
+            base64.b64decode(ciphertext),
+            padding.OAEP(
+                mgf=padding.MGF1(hashes.SHA1()), algorithm=hashes.SHA1(), label=None
+            ),
+        ).decode()
+        == "敏感信息"
+    )
+    ciphertext = merchant_key.public_key().encrypt(
+        b"hello",
+        padding.OAEP(
+            mgf=padding.MGF1(hashes.SHA1()), algorithm=hashes.SHA1(), label=None
+        ),
+    )
+    assert merchant.decrypt_sensitive(base64.b64encode(ciphertext).decode()) == "hello"
+    private.write_bytes(
+        platform_key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        )
+    )
+    with pytest.raises(PayCryptoError):
+        MerchantCredential.from_pem_files("123", merchant_cert, private)
+
+
+def test_request_signs_exact_bytes_and_verifies_response(keys):
+    merchant_key, platform_key = keys
+    merchant = MerchantCredential("123", "ABC", merchant_key)
+    platform = PlatformCredential("PUB_KEY_ID_123", platform_key.public_key())
+
+    def handler(req):
+        auth = dict(re.findall(r'(\w+)="([^"]+)"', req.headers["Authorization"]))
+        message = b"\n".join(
+            [
+                req.method.encode(),
+                req.url.raw_path,
+                auth["timestamp"].encode(),
+                auth["nonce_str"].encode(),
+                req.content,
+                b"",
+            ]
+        )
+        merchant_key.public_key().verify(
+            base64.b64decode(auth["signature"]),
+            message,
+            padding.PKCS1v15(),
+            hashes.SHA256(),
+        )
+        body = b'{"success":true}'
+        signature = base64.b64encode(
+            platform_key.sign(
+                b"123\nnonce\n" + body + b"\n", padding.PKCS1v15(), hashes.SHA256()
+            )
+        ).decode()
+        return httpx.Response(
+            200,
+            content=body,
+            headers={
+                "Wechatpay-Serial": platform.identifier,
+                "Wechatpay-Timestamp": "123",
+                "Wechatpay-Nonce": "nonce",
+                "Wechatpay-Signature": signature,
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        client = PayClient(merchant=merchant, platforms=[platform], http_client=http)
+        assert client.request("POST", "/v3/example?foo=bar", json={"name": "test"}) == {
+            "success": True
+        }
+        with pytest.raises(PayCryptoError):
+            client.verify_signature(
+                {
+                    "Wechatpay-Serial": platform.identifier,
+                    "Wechatpay-Timestamp": "123",
+                    "Wechatpay-Nonce": "nonce",
+                    "Wechatpay-Signature": "AAAA",
+                },
+                b"tampered",
+            )
+        with pytest.raises(PayCryptoError):
+            client.verify_signature({"Wechatpay-Serial": "unknown"}, b"{}")
+        with pytest.raises(ValueError):
+            client.request("GET", "//evil.example/path")
+
+
+def test_payment_resources_require_their_protocol_client(keys):
+    from wechat_sdk.pay import PayV2Client, PayV3Client
+    from wechat_sdk.pay.api.certificates import CertificatesAPI
+    from wechat_sdk.pay.api.transactions import TransactionsAPI
+    from wechat_sdk.pay.frontend import PayFrontend
+    from wechat_sdk.pay.notifications import Notifications
+    from wechat_sdk.pay.v2.api.micropay import MicropayAPI
+    from wechat_sdk.pay.v2.api.secapi import SecapiAPI
+    from wechat_sdk.pay.v2.frontend import PayV2Frontend
+
+    merchant_key, platform_key = keys
+    assert PayClient is PayV3Client
+    with (
+        PayV2Client(appid="wx", mchid="123", api_key="v2-key") as v2,
+        PayV3Client(
+            merchant=MerchantCredential("123", "A1", merchant_key),
+            platforms=[PlatformCredential("B1", platform_key.public_key())],
+        ) as v3,
+    ):
+        assert v2.micropay.client is v2
+        assert v3.transactions.native.client is v3
+        for resource in (SecapiAPI, MicropayAPI, PayV2Frontend):
+            with pytest.raises(TypeError, match="requires PayV2Client"):
+                resource(v3)
+        for resource in (TransactionsAPI, CertificatesAPI, PayFrontend, Notifications):
+            with pytest.raises(TypeError, match="requires PayV3Client"):
+                resource(v2)
+        with pytest.raises(AttributeError):
+            v3.transactions.native.client = v2

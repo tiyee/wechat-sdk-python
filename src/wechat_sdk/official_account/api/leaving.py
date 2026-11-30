@@ -1,0 +1,322 @@
+"""微信公众号 leaving 接口。"""
+
+from typing import Optional
+
+from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.responses import (
+    AccountResponse,
+    account_response_parser,
+    response_parser,
+)
+from wechat_sdk.official_account.models.leaving import (
+    ClosecommentRequest,
+    DelcommentRequest,
+    DelreplycommentRequest,
+    ElectcommentRequest,
+    ListCommentRequest,
+    ListCommentResponse,
+    OpenArticleCommentRequest,
+    ReplycommentRequest,
+    StatusResponse,
+    UnelectcommentRequest,
+)
+
+from ..base_api import OfficialAccountAPI
+
+
+class LeavingAPI(OfficialAccountAPI):
+    @validate_request
+    def closecomment(
+        self,
+        msg_data_id: int,
+        *,
+        index: Optional[int] = 0,
+    ) -> StatusResponse:
+        """接口英文名：closecomment
+
+        该接口用于关闭指定群发文章的留言功能。
+
+        :param msg_data_id: 群发返回的msg_data_id。
+        :type msg_data_id: int
+        :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。
+        :type index: Optional[int]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：公众号（仅认证）、服务号（仅认证）。
+        官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_closecomment.html
+        Markdown：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_closecomment.md
+        服务号页面：https://developers.weixin.qq.com/doc/service/api/leaving/api_closecomment.html
+        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/leaving/api_closecomment.md
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/comment/close",
+            json=ClosecommentRequest(msg_data_id=msg_data_id, index=index).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    @validate_request
+    def delcomment(
+        self,
+        msg_data_id: int,
+        user_comment_id: int,
+        *,
+        index: Optional[int] = 0,
+    ) -> StatusResponse:
+        """接口英文名：delcomment
+
+        该接口用于删除指定文章中的一条留言。
+
+        :param msg_data_id: 群发返回的msg_data_id。
+        :type msg_data_id: int
+        :param user_comment_id: 评论id。
+        :type user_comment_id: int
+        :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。
+        :type index: Optional[int]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：公众号（仅认证）、服务号（仅认证）。
+        官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_delcomment.html
+        Markdown：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_delcomment.md
+        服务号页面：https://developers.weixin.qq.com/doc/service/api/leaving/api_delcomment.html
+        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/leaving/api_delcomment.md
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/comment/delete",
+            json=DelcommentRequest(
+                msg_data_id=msg_data_id, index=index, user_comment_id=user_comment_id
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    @validate_request
+    def delreplycomment(
+        self,
+        msg_data_id: int,
+        user_comment_id: int,
+        *,
+        index: Optional[int] = 0,
+    ) -> StatusResponse:
+        """接口英文名：delreplycomment
+
+        该接口用于删除公众号对指定留言的回复。
+
+        :param msg_data_id: 群发返回的msg_data_id。
+        :type msg_data_id: int
+        :param user_comment_id: 评论id。
+        :type user_comment_id: int
+        :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。
+        :type index: Optional[int]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：公众号（仅认证）、服务号（仅认证）。
+        官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_delreplycomment.html
+        Markdown：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_delreplycomment.md
+        服务号页面：https://developers.weixin.qq.com/doc/service/api/leaving/api_delreplycomment.html
+        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/leaving/api_delreplycomment.md
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/comment/reply/delete",
+            json=DelreplycommentRequest(
+                msg_data_id=msg_data_id, index=index, user_comment_id=user_comment_id
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    @validate_request
+    def electcomment(
+        self,
+        msg_data_id: int,
+        user_comment_id: int,
+        *,
+        index: Optional[int] = 0,
+    ) -> StatusResponse:
+        """接口英文名：electcomment
+
+        该接口用于将指定文章中的一条留言设为精选。
+
+        :param msg_data_id: 群发返回的msg_data_id。
+        :type msg_data_id: int
+        :param user_comment_id: 用户评论id。
+        :type user_comment_id: int
+        :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。
+        :type index: Optional[int]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：公众号（仅认证）、服务号（仅认证）。
+        官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_electcomment.html
+        Markdown：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_electcomment.md
+        服务号页面：https://developers.weixin.qq.com/doc/service/api/leaving/api_electcomment.html
+        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/leaving/api_electcomment.md
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/comment/markelect",
+            json=ElectcommentRequest(
+                msg_data_id=msg_data_id, index=index, user_comment_id=user_comment_id
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    @validate_request
+    def listcomment(
+        self,
+        msg_data_id: int,
+        begin: int,
+        count: int,
+        type: int,
+        *,
+        index: Optional[int] = 0,
+    ) -> AccountResponse[ListCommentResponse]:
+        """接口英文名：listComment
+
+        该接口用于分页查询指定群发文章的留言。
+
+        :param msg_data_id: 群发返回的msg_data_id。
+        :type msg_data_id: int
+        :param begin: 起始位置。
+        :type begin: int
+        :param count: 获取数目（>=50会被拒绝）。
+        :type count: int
+        :param type: type=0 普通评论&精选评论 type=1 普通评论 type=2 精选评论。
+        :type type: int
+        :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认返回该msg_data_id的第一篇图文。
+        :type index: Optional[int]
+        :returns: ListCommentResponse 对象，包含 comment、total。仅返回操作状态时为 StatusResponse。
+        :rtype: AccountResponse[ListCommentResponse]
+
+        适用账号：公众号（仅认证）、服务号（仅认证）。
+        官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_listcomment.html
+        Markdown：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_listcomment.md
+        服务号页面：https://developers.weixin.qq.com/doc/service/api/leaving/api_listcomment.html
+        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/leaving/api_listcomment.md
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/comment/list",
+            json=ListCommentRequest(
+                msg_data_id=msg_data_id,
+                index=index,
+                begin=begin,
+                count=count,
+                type=type,
+            ).to_payload(),
+            result_processor=account_response_parser(ListCommentResponse),
+        )
+
+    @validate_request
+    def openarticlecomment(
+        self,
+        msg_data_id: int,
+        *,
+        index: Optional[int] = 0,
+    ) -> StatusResponse:
+        """接口英文名：openArticleComment
+
+        该接口用于开启指定群发文章的留言功能。
+
+        :param msg_data_id: 群发返回的msg_data_id。
+        :type msg_data_id: int
+        :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。
+        :type index: Optional[int]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：公众号（仅认证）、服务号（仅认证）。
+        官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_openarticlecomment.html
+        Markdown：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_openarticlecomment.md
+        服务号页面：https://developers.weixin.qq.com/doc/service/api/leaving/api_openarticlecomment.html
+        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/leaving/api_openarticlecomment.md
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/comment/open",
+            json=OpenArticleCommentRequest(
+                msg_data_id=msg_data_id, index=index
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    @validate_request
+    def replycomment(
+        self,
+        msg_data_id: int,
+        user_comment_id: int,
+        content: str,
+        *,
+        index: Optional[int] = 0,
+    ) -> StatusResponse:
+        """接口英文名：replycomment
+
+        该接口用于以公众号身份回复指定文章中的留言。
+
+        :param msg_data_id: 群发返回的msg_data_id。
+        :type msg_data_id: int
+        :param user_comment_id: 评论id。
+        :type user_comment_id: int
+        :param content: 回复内容。
+        :type content: str
+        :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。
+        :type index: Optional[int]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：公众号（仅认证）、服务号（仅认证）。
+        官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_replycomment.html
+        Markdown：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_replycomment.md
+        服务号页面：https://developers.weixin.qq.com/doc/service/api/leaving/api_replycomment.html
+        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/leaving/api_replycomment.md
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/comment/reply/add",
+            json=ReplycommentRequest(
+                msg_data_id=msg_data_id,
+                index=index,
+                user_comment_id=user_comment_id,
+                content=content,
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    @validate_request
+    def unelectcomment(
+        self,
+        msg_data_id: int,
+        user_comment_id: int,
+        *,
+        index: Optional[int] = 0,
+    ) -> StatusResponse:
+        """接口英文名：unelectcomment
+
+        该接口用于取消指定留言的精选状态。
+
+        :param msg_data_id: 群发返回的msg_data_id。
+        :type msg_data_id: int
+        :param user_comment_id: 用户评论id。
+        :type user_comment_id: int
+        :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。
+        :type index: Optional[int]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：公众号（仅认证）、服务号（仅认证）。
+        官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_unelectcomment.html
+        Markdown：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_unelectcomment.md
+        服务号页面：https://developers.weixin.qq.com/doc/service/api/leaving/api_unelectcomment.html
+        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/leaving/api_unelectcomment.md
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/comment/unmarkelect",
+            json=UnelectcommentRequest(
+                msg_data_id=msg_data_id, index=index, user_comment_id=user_comment_id
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )

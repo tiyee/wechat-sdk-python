@@ -1,0 +1,19 @@
+from typing import List, Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject, JSONValue
+
+
+class H5PrepayResponse(BaseResponse):
+    h5_url: str = Field(max_length=512, description="支付跳转链接")
+
+
+class H5PrepayRequest(BaseRequest):
+    combine_appid: str = Field(description="combine_appid")
+    combine_out_trade_no: str = Field(description="合单商户订单号。")
+    combine_mchid: str = Field(description="combine_mchid")
+    scene_info: Optional[JSONObject] = Field(None, description="场景信息。")
+    sub_orders: List[JSONValue] = Field(description="商品单信息。")
+    time_expire: Optional[str] = Field(None, description="支付结束时间。")
+    notify_url: str = Field(description="商户回调地址。")

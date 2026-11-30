@@ -1,0 +1,12 @@
+"""微信公众号 webdev 接口分组。"""
+
+from ....core import BaseWeChatClient
+from .access import AccessAPI
+from .js import JSAPI
+
+
+class Webdev:
+    def __init__(self, client: BaseWeChatClient) -> None:
+        self.access = AccessAPI(client)
+        self.js = JSAPI(client)
+        self.jssdk = self.js

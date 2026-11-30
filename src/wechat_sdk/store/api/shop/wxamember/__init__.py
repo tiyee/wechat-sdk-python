@@ -1,0 +1,13 @@
+from typing import TYPE_CHECKING
+
+from .shop import ShopAPI
+from .wxa import WxaAPI
+
+if TYPE_CHECKING:
+    from wechat_sdk.store.client import StoreClient
+
+
+class Wxamember:
+    def __init__(self, client: "StoreClient") -> None:
+        self.shop = ShopAPI(client)
+        self.wxa = WxaAPI(client)

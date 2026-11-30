@@ -1,0 +1,75 @@
+from typing import List, Optional, Union
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+from wechat_sdk.miniapp.models.minidrama._shared import AuthorizeCopyrightResult
+from wechat_sdk.miniapp.models.minidrama._shared import (
+    GetAuthorizedObjectsResponse as GetAuthorizedObjectsResponse,
+)
+
+
+class AuthorizedRamaParams(BaseRequest):
+    drama_id: list[int] = Field(description="授权的剧目ID")
+    authorized: Optional[str] = Field(None, description="被授权方小程序id")
+    authz_expire_time: Optional[int] = Field(0, description="不传或者传0，表示永久有效")
+    authorized_appid: Optional[str] = Field(None, description="被授权的小程序 AppID")
+
+
+class AuthorizedRamaResponse(BaseResponse):
+    result: Optional[list[AuthorizeCopyrightResult]] = Field(
+        None, description="剧目的授权结果"
+    )
+
+
+class DeauthorizeDramaResult(BaseResponse):
+    drama_id: Optional[int] = Field(None, description="授权剧目 id")
+    errcode: Optional[Union[int, str]] = Field(None, description="该剧目授权时的错误码")
+    errmsg: Optional[Union[JSONNumber, str]] = Field(
+        None, description="该剧目授权时的错误原因"
+    )
+
+
+class DeauthorizeDramaResponse(BaseResponse):
+    result: Optional[list[DeauthorizeDramaResult]] = Field(
+        None, description="剧目的解除授权结果"
+    )
+
+
+class GetAuthorizeObjectsObjects(BaseResponse):
+    drama_id: Optional[int] = Field(None, description="授权的剧目ID")
+    authorized_appid: Optional[str] = Field(None, description="被授权方小程序id")
+    authorized_time: Optional[int] = Field(None, description="授权时间戳")
+    authz_expire_time: Optional[int] = Field(None, description="授权到期时间戳")
+
+
+class GetAuthorizeObjectsResponse(BaseResponse):
+    total_count: Optional[int] = Field(None, description="当前查询条件下的记录总数")
+    objects: Optional[list[GetAuthorizeObjectsObjects]] = Field(
+        None, description="授权信息"
+    )
+
+
+class DeauthorizeDramaRequest(BaseRequest):
+    drama_id: List[int] = Field(description="解除授权剧目ID。")
+    authorized_appid: str = Field(description="被授权方小程序id。")
+
+
+class GetAuthorizedObjectsRequest(BaseRequest):
+    authorizer_appid: Optional[str] = Field(None, description="授权方小程序id。")
+    offset: Optional[int] = Field(None, description="偏移值，分页请求用。")
+    limit: Optional[int] = Field(
+        100, le=1000, description="分页大小，默认100，最大值为1000。"
+    )
+
+
+class GetAuthorizeObjectsRequest(BaseRequest):
+    drama_id: Optional[int] = Field(None, description="查询的剧目ID。")
+    authorized_appid: Optional[str] = Field(
+        None, description="查询的被授权方小程序id。"
+    )
+    offset: Optional[int] = Field(None, description="偏移值，分页请求用。")
+    limit: Optional[int] = Field(
+        100, le=1000, description="分页大小，默认100，最大值为1000。"
+    )

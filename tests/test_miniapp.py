@@ -1,0 +1,573 @@
+import hashlib
+import hmac
+import inspect
+import json
+import keyword
+import re
+from io import BytesIO
+from operator import attrgetter
+from pathlib import Path
+
+import httpx
+import pytest
+from account_contracts import (
+    PNG,
+    account_credentials,
+    mock_account,
+    parts,
+    response_data,
+)
+from pydantic import ValidationError
+
+from wechat_sdk.core import WeChatAPIError, WeChatTransportError
+from wechat_sdk.miniapp import MiniAppClient
+from wechat_sdk.miniapp.events import Callback, parse_event
+
+FIXTURES = Path(__file__).parent / "fixtures"
+SERVER = "https://developers.weixin.qq.com/miniprogram/dev/server/"
+
+
+def read_cases(filename):
+    return [json.loads(line) for line in (FIXTURES / filename).read_text().splitlines()]
+
+
+ROUTES = read_cases("miniapp_routes.jsonl")
+EVENTS = read_cases("miniapp_events.jsonl")
+
+
+@pytest.mark.parametrize(
+    "method, args, field",
+    [
+        ("getrecentaverageusage", {"spuId": ""}, "spuId"),
+        ("getrecentaverageusage", {"spuId": "   "}, "spuId"),
+        ("getusagedetail", {"spuId": "spu", "offset": -1, "limit": 1}, "offset"),
+        ("getusagedetail", {"spuId": "spu", "offset": 0, "limit": 21}, "limit"),
+        ("getusagedetail", {"spuId": "spu", "offset": 0, "limit": "20"}, "limit"),
+    ],
+)
+def test_charge_rejects_invalid_query_before_http(method, args, field):
+    with mock_account(
+        MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
+    ) as client:
+        with pytest.raises(ValidationError) as caught:
+            getattr(client.charge, method)(**args)
+        assert caught.value.errors()[0]["loc"] == (field,)
+
+
+def test_plan_coverage():
+    inventory = (
+        FIXTURES.parents[1] / "docs/微信小程序服务端文档页面清单.md"
+    ).read_text()
+    paths = set(re.findall(r"  - MD：" + re.escape(SERVER) + r"(.+)", inventory))
+    active = {
+        p
+        for p in paths
+        if (p.startswith("API/") and "/api_" in p) or p.startswith("ad/")
+    }
+    events = {p for p in paths if p.startswith("event_push/")}
+    assert len(ROUTES) == len(active) == 437
+    assert len(EVENTS) == len(events) == 32
+    assert {row["document"] for row in ROUTES} == active
+    assert {row[0] for row in EVENTS} == events
+
+
+def test_session_key_query_validates_the_signature_method_before_http():
+    with mock_account(
+        MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
+    ) as client:
+        with pytest.raises(ValidationError, match="sig_method"):
+            client.user_info.internet.getuserencryptkey(
+                "user", "signature", sig_method="md5"
+            )
+
+
+def test_callback_check_rejects_unknown_operator_before_http():
+    with mock_account(
+        MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
+    ) as client:
+        with pytest.raises(ValidationError, match="check_operator"):
+            client.open_api_mgnt.callbackcheck("ping", "unknown")
+
+
+def test_json_body_is_validated_before_virtual_payment_signing(monkeypatch):
+    with mock_account(
+        MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
+    ) as client:
+        monkeypatch.setattr(
+            client, "_xpay", lambda *a, **kw: pytest.fail("unexpected signing")
+        )
+        with pytest.raises(ValidationError, match="upload_item"):
+            client.virtual_payment.start_upload_goods([{"id": object()}], 0)
+
+
+def test_service_market_body_preserves_wire_alias_and_nested_json():
+    bodies = []
+
+    def handle(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={"errcode": 0})
+
+    with mock_account(MiniAppClient, handle) as client:
+        data = {"count": 0, "items": [], "cursor": None}
+        client.wx_service_market.invokeservice(
+            "service", "api", data, "id", async_=False
+        )
+        client.wx_service_market.invokeservice("service", "api", data, "id")
+        with pytest.raises(ValidationError):
+            client.wx_service_market.invokeservice(
+                "service", "api", {"x": float("nan")}, "id"
+            )
+
+    expected = {"service": "service", "api": "api", "data": data, "client_msg_id": "id"}
+    assert bodies == [{**expected, "async": False}, expected]
+
+
+@pytest.mark.parametrize("case", ROUTES, ids=[r["method"] for r in ROUTES])
+def test_public_route(case):
+    doc, entry, official = case["document"], case["method"], case["official"]
+    verb, path, query, body, files = (
+        case[k] for k in ("verb", "path", "query", "body", "files")
+    )
+    response = case["response"]
+    binary = response == "@binary"
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        assert (request.method, request.url.path) == (verb, path)
+        expected = dict(query)
+        if entry.startswith("ad."):
+            expected = {
+                k: json.dumps(v, separators=(",", ":"))
+                if isinstance(v, (dict, list))
+                else v
+                for k, v in expected.items()
+            }
+        assert sorted(request.url.params.multi_items()) == sorted(
+            httpx.QueryParams(expected).multi_items()
+        )
+        if files:
+            form = parts(request)
+            assert form.keys() == body.keys()
+            for k, v in body.items():
+                assert form[k].get_payload(decode=True) == (
+                    PNG if k in files else str(v).encode()
+                )
+        elif body is not None:
+            assert request.headers["content-type"] == "application/json"
+            assert json.loads(request.content) == body
+        else:
+            assert not request.content
+        return (
+            httpx.Response(200, content=PNG)
+            if binary
+            else httpx.Response(200, json=response)
+        )
+
+    kwargs = {**query, **((body or {}).get("PostData", body) or {})}
+    config = account_credentials(entry, kwargs)
+    with mock_account(MiniAppClient, handler, **config) as client:
+        method = attrgetter(entry)(client)
+        header, purpose, details = inspect.getdoc(method).split("\n\n", 2)
+        assert header == "接口英文名：" + official
+        assert purpose.startswith("该接口用于") and purpose.endswith("。")
+        assert SERVER + doc in details and SERVER + doc[:-3] + ".html" in details
+        assert "access_token" not in inspect.signature(method).parameters
+        kwargs.pop("access_token", None)
+        kwargs.pop("grant_type", None)
+        kwargs.update((k, BytesIO(PNG)) for k in files)
+        result = method(
+            **{k + "_" if keyword.iskeyword(k) else k: v for k, v in kwargs.items()}
+        )
+        assert response_data(result) == (PNG if binary else response)
+        assert all(not kwargs[k].closed for k in files)
+    assert len(seen) == 1
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        {"openid": "user", "session_key": "key"},
+        {"openid": "user", "session_key": "key", "unionid": "union"},
+    ],
+)
+def test_login(response):
+    def handler(request):
+        assert dict(request.url.params) == {
+            "appid": "app",
+            "secret": "secret",
+            "js_code": "once",
+            "grant_type": "authorization_code",
+        }
+        assert not request.content
+        return httpx.Response(200, json=response)
+
+    with mock_account(MiniAppClient, handler) as client:
+        assert (
+            client.user_login.code2session("once").model_dump(exclude_unset=True)
+            == response
+        )
+
+
+@pytest.mark.parametrize("failure", ["timeout", "503", "invalid-code", "malformed"])
+def test_login_failures(failure):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        if failure == "timeout":
+            raise httpx.ReadTimeout("private-url", request=request)
+        if failure == "invalid-code":
+            return httpx.Response(
+                200, json={"errcode": 40029, "errmsg": "invalid js_code"}
+            )
+        return httpx.Response(503 if failure == "503" else 200, content=b"unavailable")
+
+    with mock_account(
+        MiniAppClient, handler, max_retries=2, secret_id="private-secret"
+    ) as client:
+        with pytest.raises(
+            WeChatAPIError if failure == "invalid-code" else WeChatTransportError
+        ) as caught:
+            client.user_login.code2session("once")
+    assert len(calls) == 1
+    assert "private-secret" not in str(caught.value)
+    if failure == "invalid-code":
+        assert caught.value.code == 40029
+
+
+def test_stable_token_used_for_phone():
+    def handler(request):
+        if request.url.path == "/cgi-bin/stable_token":
+            assert not request.url.params
+            assert json.loads(request.content) == {
+                "appid": "app",
+                "secret": "secret",
+                "grant_type": "client_credential",
+                "force_refresh": False,
+            }
+            return httpx.Response(200, json={"access_token": "new", "expires_in": 7200})
+        assert dict(request.url.params) == {"access_token": "new"}
+        assert json.loads(request.content) == {"code": "phone-code"}
+        return httpx.Response(200, json={"phone_info": {"phoneNumber": "test"}})
+
+    with mock_account(MiniAppClient, handler, stored_token=None) as client:
+        assert (
+            client.user_info.phone_number.getphonenumber(
+                "phone-code"
+            ).phone_info.phoneNumber
+            == "test"
+        )
+
+
+def test_signed_virtual_payment():
+    def handler(request):
+        body = request.content
+        assert json.loads(body) == {"openid": "用户", "env": 0, "user_ip": "127.0.0.1"}
+        assert (
+            request.url.params["pay_sig"]
+            == hmac.new(
+                b"app-key", b"/xpay/query_user_balance&" + body, hashlib.sha256
+            ).hexdigest()
+        )
+        assert (
+            request.url.params["signature"]
+            == hmac.new(b"session-key", body, hashlib.sha256).hexdigest()
+        )
+        return httpx.Response(200, json={"balance": 7})
+
+    with mock_account(MiniAppClient, handler, app_key="app-key") as client:
+        assert client.virtual_payment.query_user_balance(
+            "用户", 0, "127.0.0.1", session_key="session-key"
+        ).model_dump(exclude_unset=True) == {"balance": 7}
+
+
+@pytest.mark.parametrize("case", EVENTS, ids=[e[1] for e in EVENTS])
+def test_callback_replay(case):
+    path, name, payload, result = case
+    event = parse_event(json.dumps(payload))
+    assert (
+        event.name == name and event.spec.document == path and event.payload == payload
+    )
+    reply = event.reply(**result)
+    if reply != b"success":
+        data = json.loads(reply)
+        assert data["ToUserName"] == payload["FromUserName"]
+        assert data["FromUserName"] == payload["ToUserName"]
+        assert all(data[k] == v for k, v in result.items())
+        if name == "add_waybill":
+            assert (
+                data["Token"] == payload["Token"]
+                and data["OrderID"] == payload["OrderID"]
+            )
+
+
+def test_callback_rejects_invalid_signatures_and_unknown_events():
+    callback = Callback("token")
+    with pytest.raises(ValueError, match="signature"):
+        callback.receive(b"{}", timestamp="123", nonce="abc", signature="invalid")
+    with pytest.raises(ValueError, match="Unknown"):
+        parse_event('{"Event":"unknown"}')
+
+
+def test_callback_xml():
+    event = parse_event(
+        "<xml><Event>USER_INFO_MODIFIED</Event><items>1</items><items>2</items></xml>"
+    )
+    assert event.name == "user_info_modified"
+    assert event.payload["items"] == ["1", "2"] and event.reply() == b"success"
+
+
+def test_download_json_error():
+    with mock_account(
+        MiniAppClient,
+        lambda r: httpx.Response(
+            200, content=b'{"errcode":40001}', headers={"Content-Type": "image/png"}
+        ),
+    ) as client:
+        with pytest.raises(WeChatAPIError) as caught:
+            client.qrcode_link.qr_code.getunlimitedqrcode("scene")
+        assert caught.value.code == 40001
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        "express.express_by_business.addorder",
+        "open_api_mgnt.clearquota",
+        "kf_mgnt.kf_message.cancelkfadmin",
+        "virtual_payment.refund_order",
+        "virtual_payment.create_withdraw_order",
+    ],
+)
+def test_mutation_timeout_sends_once(entry):
+    calls = []
+
+    def timeout(request):
+        calls.append(request)
+        raise httpx.ReadTimeout("connection lost", request=request)
+
+    case = next(row for row in ROUTES if row["method"] == entry)
+    kwargs = {**case["query"], **(case["body"] or {})}
+    kwargs.pop("access_token", None)
+    config = account_credentials(entry, kwargs)
+    with mock_account(MiniAppClient, timeout, max_retries=3, **config) as client:
+        with pytest.raises(WeChatTransportError):
+            attrgetter(entry)(client)(**kwargs)
+    assert len(calls) == 1
+
+
+def test_subscribe_message_api_error():
+    def response(request):
+        assert json.loads(request.content) == {
+            "touser": "user",
+            "template_id": "template",
+            "data": {"thing1": {"value": "包裹已发货"}},
+            "lang": "zh_CN",
+        }
+        return httpx.Response(
+            200, json={"errcode": 43101, "errmsg": "user refuse to accept the msg"}
+        )
+
+    with mock_account(MiniAppClient, response) as client:
+        with pytest.raises(WeChatAPIError) as error:
+            client.mp_message_management.subscribe_message.sendmessage(
+                "template", "user", {"thing1": {"value": "包裹已发货"}}
+            )
+    assert error.value.code == 43101
+
+
+def test_b2b_and_delivery_client_signatures_and_legacy_arguments():
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(200, json={"errcode": 0})
+
+    with mock_account(
+        MiniAppClient,
+        handler,
+        mch_id="1230000109",
+        app_key="virtual-key",
+        b2b_app_key="12345",
+        delivery_secrets={"test_shop_id": "test_app_secrect"},
+    ) as client:
+        bills = client.b2b.bill
+        bills.getorder(out_trade_no="订单1234")
+        sent = requests[-1]
+        assert (
+            sent.url.params["pay_sig"]
+            == hmac.digest(
+                b"12345", b"/retail/B2b/getorder&" + sent.content, "sha256"
+            ).hex()
+        )
+        assert json.loads(sent.content)["out_trade_no"] == "订单1234"
+        bills.delprofitsharingaccount("old", "MERCHANT_ID", "123")
+        assert requests[-1].url.params["pay_sig"] == "old"
+        delivery = client.immediate_delivery.deliver_by_business
+        delivery.abnormalconfirm("test_shop_id", "test_shop_order_id", "w", shop_no="s")
+        assert (
+            json.loads(requests[-1].content)["delivery_sign"]
+            == "a93d8d6bae9a9483c1b1d4e8670e7f6226ec94cb"
+        )
+        delivery.abnormalconfirm("test_shop_id", "order", "w", "old", "s")
+        assert json.loads(requests[-1].content)["delivery_sign"] == "old"
+        with pytest.raises(ValueError, match="delivery secret"):
+            delivery.getlocalorder("unknown", "order")
+    assert len(requests) == 4
+
+
+def test_b2b_official_signature_vector():
+    assert (
+        MiniAppClient._payment_signature(
+            "12345",
+            b"/retail/B2b/getorder",
+            b'{"mchid": "1230000109","out_trade_no": "1217752501201407033233368018"}',
+        )
+        == "2cb3e9fda4da9774f0c6f747bbf6c56e9045969d9921db7344fffdc945c1dc23"
+    )
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        "user_login.checksessionkey",
+        "user_login.resetusersessionkey",
+        "user_info.internet.getuserencryptkey",
+    ],
+)
+def test_user_signature_uses_key_for_current_session(entry):
+    def handler(request):
+        assert (
+            request.url.params["signature"]
+            == hmac.digest(b"user-key", b"", "sha256").hex()
+        )
+        assert (
+            "session_key" not in request.url.params
+            and b"user-key" not in request.content
+        )
+        return httpx.Response(200, json={"errcode": 0})
+
+    with mock_account(MiniAppClient, handler) as client:
+        method = attrgetter(entry)(client)
+        method("u", session_key="user-key")
+        with pytest.raises(ValueError, match="session_key"):
+            method("u")
+
+
+def test_query_identifiers_and_plugin_action_before_http():
+    bodies = []
+
+    def handler(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={"errcode": 0})
+
+    with mock_account(MiniAppClient, handler) as client:
+        query = client.kf_mgnt.kf_management.getbusiness
+        for kwargs in (
+            {},
+            {"business_id": "id", "account_name": "name"},
+            {"business_id": ""},
+        ):
+            with pytest.raises(ValidationError):
+                query(**kwargs)
+        query(account_name="name")
+        plugin = client.plugin_management.manageplugin
+        plugin("list")
+        for action in ("apply", "update", "unbind"):
+            with pytest.raises(ValidationError, match="plugin_appid"):
+                plugin(action)
+        with pytest.raises(ValidationError, match="reason"):
+            plugin("apply", "wx")
+    assert bodies == [{"account_name": "name"}, {"action": "list"}]
+
+
+def test_media_details_reject_non_json_success():
+    with mock_account(
+        MiniAppClient, lambda _: httpx.Response(200, content=b"binary")
+    ) as client:
+        with pytest.raises(WeChatTransportError):
+            client.minidrama.vod_media.getmedia(12)
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://sample.tcb.qcloud.la.example.org/a",
+        "http://sample.tcb.qcloud.la/a",
+        "https://user@sample.tcb.qcloud.la/a",
+        "https://sample.tcb.qcloud.la:8080/a",
+    ],
+)
+def test_cloud_download_validates_every_returned_file(url):
+    links = [
+        {"download_url": ""},
+        {"download_url": "https://sample.tcb.qcloud.la/a"},
+        {"download_url": url},
+    ]
+    with mock_account(
+        MiniAppClient, lambda _: httpx.Response(200, json={"file_list": links})
+    ) as client:
+        with pytest.raises(WeChatTransportError, match="download URL"):
+            client.cloudbase.storage.getdownloadtcbfilelink(
+                env="env", file_list=[{"fileid": "f"}]
+            )
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        case
+        for case in ROUTES
+        if (case["method"].startswith("b2b.bill.") and "pay_sig" in case["query"])
+        or (
+            "delivery_sign" in (case["body"] or {})
+            and case["method"].startswith("immediate_delivery.")
+        )
+    ],
+    ids=lambda case: case["method"],
+)
+def test_all_merchant_signatures_use_wire_payload(case):
+    body = case["body"]
+    entry = case["method"]
+    args = dict(body)
+    config = account_credentials(entry, args)
+    is_b2b = entry.startswith("b2b.")
+    if not is_b2b:
+        del args["delivery_sign"]
+
+    def handler(request):
+        sent = json.loads(request.content)
+        if is_b2b:
+            assert sent == body
+            assert (
+                request.url.params["pay_sig"]
+                == hmac.digest(
+                    b"merchant-key",
+                    case["path"].encode() + b"&" + request.content,
+                    "sha256",
+                ).hex()
+            )
+        else:
+            expected = hashlib.sha1(
+                (body["shopid"] + body["shop_order_id"] + "carrier-key").encode()
+            ).hexdigest()
+            assert sent == {**body, "delivery_sign": expected}
+        return httpx.Response(200, json={"errcode": 0})
+
+    with mock_account(
+        MiniAppClient,
+        handler,
+        **config,
+        b2b_app_key="merchant-key",
+        delivery_secrets={body.get("shopid", ""): "carrier-key"},
+    ) as client:
+        attrgetter(entry)(client)(**args)
+
+
+def test_media_details_require_media_info_in_business_response():
+    with mock_account(
+        MiniAppClient, lambda _: httpx.Response(200, json={"unrelated": 1})
+    ) as client:
+        with pytest.raises(ValidationError, match="media_info"):
+            client.minidrama.vod_media.getmedia(12)

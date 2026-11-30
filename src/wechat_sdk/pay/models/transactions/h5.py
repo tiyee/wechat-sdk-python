@@ -1,0 +1,26 @@
+from typing import Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
+from wechat_sdk.pay.models.transactions.requests import OrderAmount, OrderDetail
+
+
+class H5PrepayResponse(BaseResponse):
+    h5_url: str = Field(max_length=256, description="支付跳转链接")
+
+
+class H5PrepayRequest(BaseRequest):
+    appid: str = Field(description="调用账号的 AppID")
+    mchid: str = Field(description="调用账号的商户号")
+    description: str = Field(description="商品描述。")
+    out_trade_no: str = Field(description="商户订单号。")
+    time_expire: Optional[str] = Field(None, description="交易结束时间。")
+    attach: Optional[str] = Field(None, description="商户数据包。")
+    notify_url: str = Field(description="商户回调地址。")
+    goods_tag: Optional[str] = Field(None, description="订单优惠标记。")
+    support_fapiao: Optional[bool] = Field(None, description="电子发票入口开放标识。")
+    amount: OrderAmount = Field(description="订单金额。")
+    detail: Optional[OrderDetail] = Field(None, description="商品详情。")
+    scene_info: JSONObject = Field(description="场景信息。")
+    settle_info: Optional[JSONObject] = Field(None, description="结算信息。")

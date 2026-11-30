@@ -1,0 +1,945 @@
+from typing import List, Optional, Union
+
+from pydantic import Field
+
+from wechat_sdk.core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    JSONObject,
+    JSONValue,
+    RequestObject,
+)
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+from wechat_sdk.core.models.account import ProductQualification
+from wechat_sdk.store.models._shared import ProductSkuFields
+from wechat_sdk.store.models.shop.channels_shop_product._shared import (
+    GetGiftProductProductAttrs,
+)
+
+
+class AddProductData(BaseResponse):
+    product_id: Optional[Union[int, str]] = Field(None, description="商品 ID")
+    create_time: Optional[str] = Field(
+        None, description="创建时间，格式为 YYYY-MM-DD hh:mm:ss"
+    )
+
+
+class AddProductResponse(BaseResponse):
+    data: Optional[AddProductData] = Field(None, description="接口返回的业务数据")
+
+
+class GetProductProductDescInfo(BaseResponse):
+    imgs: Optional[list[str]] = Field(
+        None, max_length=20, description="商品详情图片(最多20张)"
+    )
+    desc: Optional[str] = Field(None, description="商品详情文字")
+
+
+class GetProductProductExpressInfo(BaseResponse):
+    template_id: Optional[str] = Field(None, description="运费模板ID")
+    weight: Optional[JSONNumber] = Field(None, description="商品重量，单位克")
+    express_type: Optional[int] = Field(None, description="是否开启“偏远地区中转集运”")
+
+
+class GetProductProductLimitedInfo(BaseResponse):
+    period_type: Optional[int] = Field(
+        None,
+        description="限购周期类型，0无限购，1按自然日限购，2按自然周限购，3按自然月限购",
+    )
+    limited_buy_num: Optional[int] = Field(None, description="限购数量")
+
+
+class GetProductProductExtraService(BaseResponse):
+    seven_day_return: Optional[JSONNumber] = Field(
+        None,
+        description="是否支持七天无理由退货，0-不支持七天无理由，1-支持七天无理由，2-支持七天无理由(定制商品除外)，3-支持七天无理由(使用后不支持)",
+    )
+    pay_after_use: Optional[JSONNumber] = Field(
+        None, description="先用后付，0-不支持先用后付，1-支持先用后付"
+    )
+    freight_insurance: Optional[JSONNumber] = Field(
+        None, description="是否支持运费险，0-不支持运费险，1-支持运费险"
+    )
+    damage_guarantee: Optional[JSONNumber] = Field(
+        None, description="是否支持坏损包退，0-不支持坏损包退，1-支持坏损包退"
+    )
+    fake_one_pay_three: Optional[JSONNumber] = Field(
+        None, description="是否支持假一赔三，0-不支持假一赔三，1-支持假一赔三"
+    )
+    exchange_support: Optional[JSONNumber] = Field(None, description="是否支持换货")
+    onsite_installation: Optional[JSONNumber] = Field(
+        None, description="是否支持上门安装，0-不支持，1-商家上门安装"
+    )
+
+
+class GetProductProductCats(BaseResponse):
+    cat_id: Optional[Union[int, str]] = Field(
+        None, description="商家需要先申请可使用类目"
+    )
+
+
+class GetProductProductCatsV2(BaseResponse):
+    cat_id: Optional[Union[int, str]] = Field(
+        None, description="新类目树--商家需要先申请可使用类目"
+    )
+
+
+class GetProductProductSkusSkuAttrs(BaseResponse):
+    attr_key: Optional[str] = Field(None, description="属性键key（属性自定义用）")
+    attr_value: Optional[str] = Field(None, description="属性值（属性自定义用）")
+
+
+class GetProductProductSkusSkuDeliverInfo(BaseResponse):
+    stock_type: Optional[int] = Field(None, description="sku库存情况")
+    full_payment_presale_delivery_type: Optional[int] = Field(
+        None,
+        description="sku发货节点，该字段仅对stock_type=1有效。0:付款后n天发货，1:预售结束后n天发货",
+    )
+    presale_begin_time: Optional[int] = Field(
+        None,
+        description="sku预售周期开始时间，秒级时间戳，该字段仅对delivery_type=1有效",
+    )
+    presale_end_time: Optional[int] = Field(
+        None,
+        description="sku预售周期结束时间，秒级时间戳，该字段仅对delivery_type=1有效",
+    )
+    full_payment_presale_delivery_time: Optional[int] = Field(
+        None, description="sku发货时效"
+    )
+    spot_after_presale_end: Optional[JSONNumber] = Field(
+        None,
+        description="是否在预售结束后自动转为现货，该字段仅对delivery_type=1有效。0: 否, 1: 是",
+    )
+
+
+class GetProductProductSkus(BaseResponse):
+    sku_id: Optional[Union[int, str]] = Field(None, description="skuID")
+    out_sku_id: Optional[str] = Field(None, description="外部平台自定义skuID")
+    thumb_img: Optional[str] = Field(None, description="sku小图")
+    sale_price: Optional[int] = Field(None, description="售卖价格，以分为单位")
+    stock_num: Optional[int] = Field(None, description="sku库存")
+    sku_code: Optional[str] = Field(None, description="商家自定义的sku编码")
+    sku_attrs: Optional[list[GetProductProductSkusSkuAttrs]] = Field(
+        None, description="sku属性"
+    )
+    status: Optional[int] = Field(None, description="sku状态，类似商品状态")
+    sku_deliver_info: Optional[GetProductProductSkusSkuDeliverInfo] = Field(
+        None, description="sku预售信息"
+    )
+    bar_code: Optional[str] = Field(None, description="sku条形码")
+
+
+class GetProductProductAfterSaleInfo(BaseResponse):
+    after_sale_address_id: Optional[str] = Field(
+        None, description="商品的售后地址id，可使用获取地址详情"
+    )
+
+
+class GetProductProductProductQuaInfos(BaseResponse):
+    qua_id: Optional[int] = Field(
+        None,
+        description="商品资质id，对应获取类目信息中的字段 product_qua_list[].qua_id",
+    )
+    qua_url: Optional[list[str]] = Field(None, description="商品资质图片列表")
+
+
+class GetProductProductSizeChartSpecificationListValueList(BaseResponse):
+    key: Optional[str] = Field(None, description="尺码值")
+    value: Optional[str] = Field(None, description="尺码属性值")
+    left: Optional[str] = Field(None, description="尺码属性值的左边界")
+    right: Optional[str] = Field(None, description="尺码属性值的右边界")
+
+
+class GetProductProductSizeChartSpecificationList(BaseResponse):
+    name: Optional[str] = Field(None, description="尺码属性名称")
+    unit: Optional[str] = Field(None, description="尺码属性值的单位")
+    is_range: Optional[bool] = Field(None, description="尺码属性值是否为区间")
+    value_list: Optional[list[GetProductProductSizeChartSpecificationListValueList]] = (
+        Field(None, description="尺码值与尺码属性值的映射列表")
+    )
+
+
+class GetProductProductSizeChart(BaseResponse):
+    enable: Optional[bool] = Field(None, description="是否启用尺码表")
+    specification_list: Optional[list[GetProductProductSizeChartSpecificationList]] = (
+        Field(None, description="尺码表")
+    )
+
+
+class GetProductProductTimingOnsaleInfo(BaseResponse):
+    status: Optional[int] = Field(None, description="状态枚举")
+    onsale_time: Optional[int] = Field(
+        None, description="开售时间，秒级时间戳，0为未配置时间"
+    )
+    is_hide_price: Optional[int] = Field(None, description="是否隐藏价格")
+    task_id: Optional[int] = Field(None, description="待开售任务ID，可用于请求立即开售")
+
+
+class GetProductProductHeadVideos(BaseResponse):
+    video_url: Optional[str] = Field(None, description="视频url")
+
+
+class GetProductProductSpuDeliverInfo(BaseResponse):
+    sku_deliver_info: Optional[dict[str, JSONValue]] = Field(
+        None, description="sku预售配置"
+    )
+    is_spu_range: Optional[JSONNumber] = Field(None, description="是否生效")
+
+
+class GetProductProductSupplySource(BaseResponse):
+    supply_source: Optional[JSONNumber] = Field(None, description="供货来源")
+    third_party_source_id: Optional[int] = Field(None, description="第三方货源id")
+
+
+class GetProductProductChannelInfo(BaseResponse):
+    channel_role: Optional[JSONNumber] = Field(
+        None, description="商品渠道角色：0-普通商品，1-主品，2-渠道品"
+    )
+    master_product_id: Optional[str] = Field(
+        None, description="主品商品 id ，仅渠道品（channel_role=2）返回有效值"
+    )
+
+
+class GetProductProductFaceActivation(BaseResponse):
+    is_open: Optional[JSONNumber] = Field(
+        None, description="是否开启当面激活：0-关闭，1-开启"
+    )
+    collect_standard_id: Optional[int] = Field(
+        None,
+        description="当面激活信息采集标准：0-未配置，1-外包装采集SN码、开机后采集SN码，2-外包装采集SN码、开机后采集IMEI码，3-外包装采集SN码、设备/机身SN码（不开机）",
+    )
+
+
+class GetProductProduct(BaseResponse):
+    product_id: Optional[Union[int, str]] = Field(None, description="小店内部商品ID")
+    out_product_id: Optional[str] = Field(None, description="外部平台自定义商品ID")
+    title: Optional[str] = Field(None, description="标题")
+    sub_title: Optional[str] = Field(None, description="副标题")
+    head_imgs: Optional[list[str]] = Field(
+        None, max_length=9, description="主图,多张,列表,最多9张,每张不超过2MB"
+    )
+    desc_info: Optional[GetProductProductDescInfo] = Field(None, description="商品详情")
+    deliver_method: Optional[JSONNumber] = Field(
+        None,
+        description="发货方式：0-快递发货；1-无需快递，手机号发货；3-无需快递，可选发货账号类型，默认为0，若为无需快递，则无需填写运费模版id",
+    )
+    deliver_acct_type: Optional[list[JSONNumber]] = Field(
+        None,
+        description="发货账号：1-微信openid；2-QQ号；3-手机号；4-邮箱。只有deliver_method=3时，本参数有意义。且当发货账号为微信、QQ和邮箱时，需要更新订单接口读取详情字段，详情参考订单接口的说明",
+    )
+    express_info: Optional[GetProductProductExpressInfo] = Field(
+        None, description="运费信息"
+    )
+    aftersale_desc: Optional[str] = Field(None, description="售后说明")
+    limited_info: Optional[GetProductProductLimitedInfo] = Field(
+        None, description="限购信息"
+    )
+    extra_service: Optional[GetProductProductExtraService] = Field(
+        None, description="额外服务"
+    )
+    status: Optional[int] = Field(
+        None, description="商品线上状态，edit_product和product都会返回该字段"
+    )
+    edit_status: Optional[int] = Field(
+        None, description="商品草稿状态，以edit_product字段返回的值为准，product不返回"
+    )
+    min_price: Optional[int] = Field(None, description="商品 SKU 最小价格（单位：分）")
+    cats: Optional[list[GetProductProductCats]] = Field(
+        None, description="商品类目（旧）"
+    )
+    cats_v2: Optional[list[GetProductProductCatsV2]] = Field(
+        None, description="新类目树--商家需要先申请可使用类目"
+    )
+    attrs: Optional[list[GetGiftProductProductAttrs]] = Field(
+        None, description="属性键key（属性自定义用）"
+    )
+    spu_code: Optional[str] = Field(None, description="商家自定义的商品编码")
+    brand_id: Optional[int] = Field(None, description="品牌id，无品牌为“2100000000”")
+    skus: Optional[list[GetProductProductSkus]] = Field(None, description="sku信息")
+    product_type: Optional[int] = Field(
+        None,
+        description="商品类型。1: 小店普通自营商品；2: 福袋抽奖商品；3: 直播间闪电购商品。注意: 福袋抽奖、直播间闪电购类型的商品为只读数据，不支持编辑、上架操作，不支持用data_type=2的参数获取",
+    )
+    edit_time: Optional[int] = Field(
+        None,
+        description='商品草稿最近一次修改时间，指定获取草稿数据的时候才会返回，"data_type"字段控制',
+    )
+    after_sale_info: Optional[GetProductProductAfterSaleInfo] = Field(
+        None, description="商品售后信息"
+    )
+    src_product_id: Optional[int] = Field(
+        None,
+        description="当商品类型位福袋抽奖商品（即product_type==2）且该抽奖商品由橱窗的自营商品导入生成时有值",
+    )
+    product_qua_infos: Optional[list[GetProductProductProductQuaInfos]] = Field(
+        None, description="商品资质列表"
+    )
+    size_chart: Optional[GetProductProductSizeChart] = Field(
+        None, description="尺码信息"
+    )
+    hide_in_window: Optional[JSONNumber] = Field(
+        None, description="是否在店铺首页隐藏。0：不隐藏；1：隐藏"
+    )
+    timing_onsale_info: Optional[GetProductProductTimingOnsaleInfo] = Field(
+        None, description="商品待开售信息"
+    )
+    short_title: Optional[str] = Field(None, description="短标题")
+    total_sold_num: Optional[int] = Field(None, description="销量")
+    release_mode: Optional[JSONNumber] = Field(
+        None, description="发布模式，0: 普通模式；1: 极简模式"
+    )
+    head_videos: Optional[GetProductProductHeadVideos] = Field(
+        None, description="商品头图视频，如果没有上传则不返回"
+    )
+    spu_deliver_info: Optional[GetProductProductSpuDeliverInfo] = Field(
+        None, description="spu维度的sku预售配置"
+    )
+    supply_source: Optional[GetProductProductSupplySource] = Field(
+        None, description="供货货品信息"
+    )
+    sub_status: Optional[int] = Field(None, description="商品子状态")
+    vertical_head_imgs: Optional[list[JSONValue]] = Field(
+        None, max_length=1, description="3:4主图，最多1张，尺寸比例要求3:4"
+    )
+    white_bg_imgs: Optional[list[JSONValue]] = Field(
+        None, max_length=1, description="纯色底图，最多1张，尺寸比例要求1:1"
+    )
+    channel_info: Optional[GetProductProductChannelInfo] = Field(
+        None, description="商品渠道角色信息，仅灰度内商家返回该字段"
+    )
+    face_activation: Optional[GetProductProductFaceActivation] = Field(
+        None, description="当面激活服务信息，仅已开启当面激活的商品返回该字段"
+    )
+
+
+class GetProductSaleLimitInfo(BaseResponse):
+    is_limited: Optional[JSONNumber] = Field(
+        None, description="是否受到管控，商品存在售卖限制时，固定返回1"
+    )
+    title: Optional[str] = Field(None, description="售卖限制标题")
+    sub_title: Optional[str] = Field(None, description="售卖限制描述")
+
+
+class GetProductInfoScoreSubScoreList(BaseResponse):
+    audit_remark: Optional[str] = Field(None, description="审核备注")
+    busi_data_field_api: Optional[str] = Field(None, description="商品信息字段名")
+    field_name: Optional[str] = Field(None, description="字段描述")
+
+
+class GetProductInfoScore(BaseResponse):
+    score_level: Optional[JSONNumber] = Field(None, description="商品信息质量总分等级")
+    sub_score_list: Optional[list[GetProductInfoScoreSubScoreList]] = Field(
+        None, description="商品信息质量子项"
+    )
+
+
+class GetProductCmpPriceInfoSkuResultList(BaseResponse):
+    sku_id: Optional[int] = Field(None, description="skuID")
+    is_expensive_warning: Optional[bool] = Field(None, description="是否被检测为高价")
+
+
+class GetProductCmpPriceInfo(BaseResponse):
+    status: Optional[int] = Field(None, description="检测状态")
+    sku_result_list: Optional[list[GetProductCmpPriceInfoSkuResultList]] = Field(
+        None, description="sku高价预警检测结果"
+    )
+
+
+class GetProductAuditInfo(BaseResponse):
+    user_strategy_flag_list: Optional[list[JSONNumber]] = Field(
+        None, description="提审携带的策略开关列表"
+    )
+
+
+class GetProductResponse(BaseResponse):
+    product: Optional[GetProductProduct] = Field(
+        None, description="商品线上数据，入参data_type==2时不返回该字段"
+    )
+    edit_product: Optional[dict[str, JSONValue]] = Field(
+        None, description="商品草稿数据，入参data_type==1时不返回该字段"
+    )
+    sale_limit_info: Optional[GetProductSaleLimitInfo] = Field(
+        None,
+        description="当日售卖上限提醒，当店铺受到售卖管控时返回，没有返回本字段表示没有无额外限制",
+    )
+    info_score: Optional[GetProductInfoScore] = Field(None, description="商品信息质量")
+    cmp_price_info: Optional[GetProductCmpPriceInfo] = Field(
+        None, description="商品高价预警"
+    )
+    audit_info: Optional[GetProductAuditInfo] = Field(None, description="审核信息")
+
+
+class GetProductListResponse(BaseResponse):
+    product_ids: Optional[list[str]] = Field(None, description="商品 id 列表")
+    next_key: Optional[str] = Field(
+        None, description="本次翻页的上下文，用于请求下一页"
+    )
+    total_num: Optional[int] = Field(None, description="商品总数")
+
+
+class UpdateProductData(BaseResponse):
+    product_id: Optional[Union[int, str]] = Field(None, description="小店内部商品 ID")
+    update_time: Optional[str] = Field(
+        None, description="更新时间，格式为 YYYY-MM-DD hh:mm:ss"
+    )
+
+
+class UpdateProductResponse(BaseResponse):
+    data: Optional[UpdateProductData] = Field(None, description="商品信息")
+
+
+class GetProducth5UrlResponse(BaseResponse):
+    product_h5url: Optional[str] = Field(None, description="商品 H5 短链")
+
+
+class GetProductTagLinkResponse(BaseResponse):
+    product_taglink: Optional[str] = Field(
+        None, description="商品微信口令（只支持微信内打开）"
+    )
+
+
+class GetProductQrCodeResponse(BaseResponse):
+    product_qrcode: Optional[str] = Field(None, description="商品二维码链接")
+
+
+class GetProductSchemeResponse(BaseResponse):
+    openlink: Optional[str] = Field(None, description="商品跳转 scheme 码")
+
+
+class ProductClassifyCategoriesCatsCatInfo(BaseResponse):
+    cat_id: Optional[Union[str, int]] = Field(None, description="类目 id")
+
+
+class ProductClassifyCategoriesCats(BaseResponse):
+    cat_info: Optional[ProductClassifyCategoriesCatsCatInfo] = Field(
+        None, description="类目信息"
+    )
+    has_permission: Optional[bool] = Field(None, description="是否有该类目的权限")
+
+
+class ProductClassifyCategories(BaseResponse):
+    cats: Optional[
+        Union[ProductClassifyCategoriesCats, list[ProductClassifyCategoriesCats]]
+    ] = Field(None, description="推荐的多个多级类目信息，每个类目中包含商家是否有权限")
+
+
+class ProductClassifyResponse(BaseResponse):
+    categories: Optional[list[ProductClassifyCategories]] = Field(
+        None, description="推荐的多个多级类目信息，每个类目中包含商家是否有权限"
+    )
+    wrong_cat: Optional[bool] = Field(
+        None, description="是否类目错放，请求类型为 2 时才返回该字段"
+    )
+
+
+class ExternalProductMapPingResponse(BaseResponse):
+    external_attribute_name: Optional[str] = Field(None, description="外部商品属性 key")
+    external_attribute_value: Optional[str] = Field(None, description="外部商品属性值")
+    internal_attribute_name: Optional[str] = Field(None, description="内部商品属性 key")
+    internal_attribute_value: Optional[list[str]] = Field(
+        None, description="内部商品属性值, 可能为多选"
+    )
+
+
+class CategoryprecheckResponse(BaseResponse):
+    all_pass: Optional[bool] = Field(None, description="检查类目是否可用")
+    fail_reasons: Optional[list[JSONValue]] = Field(
+        None, description="校验不通过的原因（可能为多个）"
+    )
+
+
+class GetProductAuditStrategyAuditStrategy(BaseResponse):
+    hide_err_field_flag: Optional[JSONNumber] = Field(
+        None, description="隐藏商品信息上架， 1=打开， 2=关闭"
+    )
+    hit_duplicated_flag: Optional[JSONNumber] = Field(
+        None, description="可上架相似品， 1=打开， 2=关闭"
+    )
+    hit_low_risk_rule_flag: Optional[JSONNumber] = Field(
+        None, description="命中低风险规则可上架， 1=打开， 2=关闭"
+    )
+
+
+class GetProductAuditStrategyResponse(BaseResponse):
+    audit_strategy: Optional[GetProductAuditStrategyAuditStrategy] = Field(
+        None, description="上架策略"
+    )
+
+
+class GetProductAuditQuotaAuditQuota(BaseResponse):
+    block_status: Optional[int] = Field(
+        None,
+        description="是否已被限制，为 1 时提审商品会变为提审 quota 不足状态、需要腾出 quota。0=不限制，1=限制",
+    )
+    avail_quota: Optional[JSONNumber] = Field(
+        None, description="可用配额，用尽时提审商品会变为提审 quota 不足状态"
+    )
+    total_quota: Optional[int] = Field(None, description="总配额")
+    unlimited_type: Optional[int] = Field(
+        None,
+        description="是否不限制提审，为 1 时不限制、其他参数可忽略。0=正常判断，1=不受限",
+    )
+    audit_total_quota: Optional[int] = Field(None, description="审核总配额")
+    audit_total_remaining: Optional[int] = Field(None, description="审核剩余配额")
+    new_product_total_quota: Optional[int] = Field(
+        None, description="店铺维度, 新增商品时审核总配额"
+    )
+    new_product_remaining: Optional[JSONNumber] = Field(
+        None, description="店铺维度, 新增商品时审核剩余配额"
+    )
+    entity_policy_active: Optional[JSONNumber] = Field(
+        None, description="同一主体开设的店铺，新增商品时提审限额是否生效"
+    )
+    entity_pool_total_quota: Optional[int] = Field(
+        None,
+        description="同一主体开设的店铺, 新增商品时提审总额度，与 entity_policy_active 同时返回",
+    )
+    entity_pool_remaining: Optional[JSONNumber] = Field(
+        None, description="同一主体开设的店铺, 新增商品时提审剩余额度"
+    )
+
+
+class GetProductAuditQuotaResponse(BaseResponse):
+    audit_quota: Optional[GetProductAuditQuotaAuditQuota] = Field(
+        None, description="审核额度"
+    )
+
+
+class ExternalProductMapPingNewAttributes(BaseResponse):
+    key: Optional[str] = Field(None, description="属性 key")
+    value: Optional[str] = Field(None, description="属性值")
+
+
+class ExternalProductMapPingNewResponse(BaseResponse):
+    attributes: Optional[list[ExternalProductMapPingNewAttributes]] = Field(
+        None, description="映射属性结果"
+    )
+
+
+class ProductbrandrecommendResponse(BaseResponse):
+    brand_id: Optional[int] = Field(None, description="品牌 id")
+    brand_name_chinese: Optional[str] = Field(None, description="品牌中文名称")
+    brand_name_english: Optional[str] = Field(None, description="品牌英文名称")
+
+
+class AddProductThirdPartySourceResponse(BaseResponse):
+    third_party_source_id: Optional[int] = Field(None, description="货源id")
+
+
+class GetProductrestrictedinfoDataRestrictedInfoListSceneInfo(BaseResponse):
+    scene: Optional[JSONNumber] = Field(
+        None,
+        description="受限场景：1=直播间，2=短视频，3=店铺主页及达人橱窗，4=搜索，5=广告，6=订单及卡片，7=优选联盟，8=商品推荐，9=商品售卖，10=隐藏不合规信息",
+    )
+    source: Optional[JSONNumber] = Field(
+        None,
+        description="策略来源：1=上架策略-低风险，2=上架策略-相似品，3=上架策略-隐藏图片，4=试运营类目，5=橱窗隐藏，6=极简模式，7=售卖限制，8=库存限制（优选联盟观察期）",
+    )
+
+
+class GetProductrestrictedinfoDataRestrictedInfoList(BaseResponse):
+    product_id: Optional[int] = Field(None, description="商品ID")
+    scene_info: Optional[
+        list[GetProductrestrictedinfoDataRestrictedInfoListSceneInfo]
+    ] = Field(None, description="受限场景列表（同场景多来源保留全部条目）")
+
+
+class GetProductrestrictedinfoData(BaseResponse):
+    restricted_info_list: Optional[
+        list[GetProductrestrictedinfoDataRestrictedInfoList]
+    ] = Field(None, description="商品受限信息列表，按请求 product_ids 顺序对齐")
+
+
+class GetProductrestrictedinfoResponse(BaseResponse):
+    data: Optional[GetProductrestrictedinfoData] = Field(
+        None, description="接口返回的业务数据"
+    )
+
+
+class AddProductRequest(BaseRequest):
+    out_product_id: Optional[str] = Field(
+        None,
+        max_length=128,
+        description="商家自定义商品 ID ，小店后台不作任何唯一性约束，开发者自行保证，一旦添加成功后该字段无法修改，最多 128 字符。",
+    )
+    title: str = Field(
+        min_length=1,
+        max_length=60,
+        description="商品标题须含 1 至 60 个有效字符。每个汉字、字母或数字计一个字符，标题不能仅由数字或英文字母组成。",
+    )
+    sub_title: Optional[str] = Field(
+        None, max_length=18, description="副标题，最多 18 字符。"
+    )
+    short_title: Optional[str] = Field(
+        None,
+        max_length=20,
+        description="商品短标题，最多 20 字符，用在礼物单等场景的对外展示上，如果没有填写该字段，默认展示商品标题 title 字段的内容。",
+    )
+    head_imgs: List[JSONValue] = Field(
+        min_length=3,
+        max_length=9,
+        description="主图，多张，列表，最少 3 张（食品饮料和生鲜类目商品最少 4 张），最多 9 张。",
+    )
+    deliver_method: Optional[int] = Field(
+        0,
+        description="发货方式： 0-快递发货，1-无需快递，手机号发货，3-无需快递，可选发货账号类型，默认为 0 ，若为无需快递，则无需填写运费模版 id。",
+    )
+    deliver_acct_type: Optional[List[int]] = Field(
+        None, description="发货账号： 1-微信 openid ，2-QQ 号，3-手机号，4-邮箱。"
+    )
+    desc_info: Optional[JSONObject] = Field(None, description="商品详情。")
+    cats: Optional[List[JSONObject]] = Field(
+        None,
+        description="商品类目，大小恒等于 3 （一二三级类目），商品上架后不可修改一级类目。",
+    )
+    cats_v2: Optional[List[JSONObject]] = Field(
+        None, description="商品类目，新类目树结构，商品上架后不可修改一级类目。"
+    )
+    attrs: Optional[List[JSONObject]] = Field(
+        None,
+        description="商品参数，部分类目有必填的参数，具体参考获取类目信息中的字段 attr.product_attr_list[].is_required。",
+    )
+    spu_code: Optional[str] = Field(None, description="商家编码。")
+    brand_id: Optional[str] = Field(
+        None, description="品牌 id ，无品牌为“2100000000”。"
+    )
+    qualifications: Optional[List[JSONValue]] = Field(
+        None, description="已废弃，该字段被 product_qua_infos 代替。"
+    )
+    product_qua_infos: Optional[List[RequestObject[ProductQualification]]] = Field(
+        None, description="商品资质列表，取代 qualifications 字段。"
+    )
+    express_info: Optional[JSONObject] = Field(None, description="运费信息。")
+    aftersale_desc: Optional[str] = Field(None, description="售后说明。")
+    limited_info: Optional[JSONObject] = Field(None, description="限购信息。")
+    extra_service: Optional[JSONObject] = Field(
+        None,
+        description="额外服务配置。平台可按商品类目修正不符合规则的服务选项，如关闭该类目不支持的运费险。",
+    )
+    skus: List[RequestObject[ProductSkuFields]] = Field(
+        min_length=1,
+        max_length=500,
+        description="商品 SKU ，长度最少为 1 ，最大为 500。",
+    )
+    listing: Optional[int] = Field(
+        0, description="添加完成后是否立即上架。 1=是，0=否；默认 0。"
+    )
+    after_sale_info: Optional[JSONObject] = Field(None, description="售后/退货地址。")
+    size_chart: Optional[JSONObject] = Field(None, description="尺码表。")
+    hide_in_window: Optional[int] = Field(
+        None, description="是否在店铺首页隐藏。 0=不隐藏，1=隐藏。"
+    )
+    release_mode: Optional[int] = Field(
+        None, description="发布模式。 0=普通模式，1=极简模式。"
+    )
+    timing_onsale_info: Optional[JSONObject] = Field(
+        None, description="商品待开售信息。"
+    )
+    head_videos: Optional[JSONObject] = Field(
+        None, description="商品头图视频，最多上传 1 个。"
+    )
+    spu_deliver_info: Optional[JSONObject] = Field(
+        None, description="spu 维度配置全部 sku 预售规则。"
+    )
+    supply_source: Optional[JSONObject] = Field(
+        None, description="供货货品（商品来源）信息。"
+    )
+    vertical_head_imgs: Optional[List[JSONValue]] = Field(
+        None, max_length=1, description="3:4主图，最多1张，尺寸比例要求3:4。"
+    )
+    white_bg_imgs: Optional[List[JSONValue]] = Field(
+        None, max_length=1, description="纯色底图，最多1张，尺寸比例要求1:1。"
+    )
+    channel_info: Optional[JSONObject] = Field(
+        None,
+        description="商品渠道角色信息，仅灰度内商家传入有效，其他商家传入时该字段被忽略。",
+    )
+    face_activation: Optional[JSONObject] = Field(
+        None, description="当面激活服务设置。"
+    )
+
+
+class DeleteproductRequest(BaseRequest):
+    product_id: str = Field(description="商品 ID （赠品 ID ）。")
+
+
+class GetProductRequest(BaseRequest):
+    product_id: str = Field(description="商品ID。")
+    data_type: Optional[int] = Field(
+        1,
+        description="默认取1 1:获取线上数据 2:获取草稿数据 3:同时获取线上和草稿数据（注意：上架过的商品才有线上数据）。",
+    )
+
+
+class GetProductListRequest(BaseRequest):
+    status: Optional[int] = Field(
+        None,
+        description="商品状态，不填默认拉全部商品（不包含从未上架的草稿和回收站商品）。",
+    )
+    page_size: int = Field(10, le=30, description="每页数量（默认 10 ，不超过 30 ）。")
+    next_key: Optional[str] = Field(
+        None, description="由上次请求返回，记录翻页的上下文。"
+    )
+    master_product_id: Optional[str] = Field(None, description="主品商品 id。")
+
+
+class UpdateProductRequest(BaseRequest):
+    product_id: Optional[str] = Field(None, description="小店内部商品 ID。")
+    title: str = Field(
+        min_length=1,
+        max_length=60,
+        description="商品标题须含 1 至 60 个有效字符。每个汉字、字母或数字计一个字符，标题不能仅由数字或英文字母组成。",
+    )
+    sub_title: Optional[str] = Field(
+        None, max_length=18, description="副标题，最多 18 字符。"
+    )
+    short_title: Optional[str] = Field(
+        None,
+        max_length=20,
+        description="商品短标题，最多 20 字符，用在礼物单等场景的对外展示上，如果没有填写该字段，默认展示商品标题 title 字段的内容。",
+    )
+    head_imgs: List[JSONValue] = Field(
+        min_length=3,
+        max_length=9,
+        description="主图，多张，列表，最少 3 张（食品饮料和生鲜类目商品最少 4 张），最多 9 张。",
+    )
+    deliver_method: Optional[int] = Field(
+        0,
+        description="发货方式： 0-快递发货，1-无需快递，手机号发货，3-无需快递，可选发货账号类型，默认为 0 ，若为无需快递，则无需填写运费模版 id。",
+    )
+    deliver_acct_type: Optional[List[int]] = Field(
+        None, description="发货账号： 1-微信 openid ，2-QQ 号，3-手机号，4-邮箱。"
+    )
+    desc_info: Optional[JSONObject] = Field(None, description="商品详情。")
+    cats: Optional[List[JSONObject]] = Field(
+        None,
+        description="商品类目，大小恒等于 3 （一二三级类目），商品上架后不可修改一级类目。",
+    )
+    cats_v2: Optional[List[JSONObject]] = Field(
+        None, description="商品类目，新类目树结构，商品上架后不可修改一级类目。"
+    )
+    attrs: Optional[List[JSONObject]] = Field(
+        None,
+        description="商品参数，部分类目有必填的参数，具体参考获取类目信息中的字段 attr.product_attr_list[].is_required。",
+    )
+    spu_code: Optional[str] = Field(None, description="商家编码。")
+    brand_id: Optional[str] = Field(
+        None, description="品牌 id ，无品牌为“2100000000”。"
+    )
+    qualifications: Optional[List[JSONValue]] = Field(
+        None, description="已废弃，该字段被 product_qua_infos 代替。"
+    )
+    product_qua_infos: Optional[List[RequestObject[ProductQualification]]] = Field(
+        None, description="商品资质列表，取代 qualifications 字段。"
+    )
+    express_info: Optional[JSONObject] = Field(None, description="运费信息。")
+    aftersale_desc: Optional[str] = Field(None, description="售后说明。")
+    limited_info: Optional[JSONObject] = Field(None, description="限购信息。")
+    extra_service: Optional[JSONObject] = Field(None, description="额外服务。")
+    skus: List[RequestObject[ProductSkuFields]] = Field(
+        min_length=1,
+        max_length=500,
+        description="商品 SKU ，长度最少为 1 ，最大为 500。",
+    )
+    listing: Optional[int] = Field(
+        0, description="添加完成后是否立即上架。 1=是，0=否；默认 0。"
+    )
+    after_sale_info: Optional[JSONObject] = Field(None, description="售后/退货地址。")
+    size_chart: Optional[JSONObject] = Field(None, description="尺码表。")
+    hide_in_window: Optional[int] = Field(
+        None, description="是否在店铺首页隐藏。 0=不隐藏，1=隐藏。"
+    )
+    timing_onsale_info: Optional[JSONObject] = Field(
+        None, description="商品待开售信息。"
+    )
+    release_mode: Optional[int] = Field(
+        None, description="发布模式。 0=普通模式，1=极简模式。"
+    )
+    head_videos: Optional[JSONObject] = Field(
+        None, description="商品头图视频，最多上传 1 个。"
+    )
+    spu_deliver_info: Optional[JSONObject] = Field(
+        None, description="spu 维度配置全部 sku 预售规则。"
+    )
+    supply_source: Optional[JSONObject] = Field(
+        None, description="供货货品（商品来源）信息。"
+    )
+    vertical_head_imgs: Optional[List[JSONValue]] = Field(
+        None, max_length=1, description="3:4主图，最多1张，尺寸比例要求3:4。"
+    )
+    white_bg_imgs: Optional[List[JSONValue]] = Field(
+        None, max_length=1, description="纯色底图，最多1张，尺寸比例要求1:1。"
+    )
+    channel_info: Optional[JSONObject] = Field(
+        None,
+        description="商品渠道角色信息，仅灰度内商家传入有效，其他商家传入时该字段被忽略。",
+    )
+    face_activation: Optional[JSONObject] = Field(
+        None, description="当面激活服务设置。"
+    )
+
+
+class UpdateproductauditfreeRequest(BaseRequest):
+    product_id: int = Field(description="平台生成的 id。")
+    spu_code: Optional[str] = Field(None, description="商品编码。")
+    skus: List[RequestObject[ProductSkuFields]] = Field(
+        description="需要进行更新的 sku。"
+    )
+    limited_info: Optional[JSONObject] = Field(None, description="限购信息。")
+    express_info: Optional[JSONObject] = Field(None, description="运费信息。")
+    extra_service: Optional[JSONObject] = Field(None, description="附加服务信息。")
+    deliver_method: Optional[int] = Field(
+        0,
+        description="发货方式，若为无需快递（仅对部分类目开放），则无需填写运费模版 id 。 0=快递发货（默认）， 1=无需快递。",
+    )
+    hide_in_window: Optional[int] = Field(
+        None, description="是否在店铺首页隐藏。 0=不隐藏，1=隐藏。"
+    )
+    timing_onsale_info: Optional[JSONObject] = Field(
+        None, description="商品待开售信息。"
+    )
+    spu_deliver_info: Optional[JSONObject] = Field(
+        None, description="spu 维度配置全部 sku 预售规则。"
+    )
+    after_sale_info: Optional[JSONObject] = Field(None, description="售后/退货地址。")
+    face_activation: Optional[JSONObject] = Field(
+        None, description="当面激活服务设置。"
+    )
+
+
+class ListingproductRequest(BaseRequest):
+    product_id: str = Field(description="商品 ID （赠品 ID ）。")
+
+
+class DelistingproductRequest(BaseRequest):
+    product_id: str = Field(description="商品 ID （赠品 ID ）。")
+
+
+class CancelauditproductRequest(BaseRequest):
+    product_id: str = Field(description="商品 ID （赠品 ID ）。")
+
+
+class GetProducth5UrlRequest(BaseRequest):
+    product_id: str = Field(description="商品 ID。")
+    wecom_corp_id: Optional[str] = Field(
+        None,
+        description="小店通过关联账号绑定的企业微信 id ，获取方式见获取关联账号企微 id。",
+    )
+    wecom_user_id: Optional[str] = Field(
+        None,
+        description="小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。",
+    )
+
+
+class GetProductTagLinkRequest(BaseRequest):
+    product_id: str = Field(description="商品 ID。")
+    wecom_corp_id: Optional[str] = Field(
+        None,
+        description="小店通过关联账号绑定的企业微信 id ，获取方式见获取关联账号企微 id。",
+    )
+    wecom_user_id: Optional[str] = Field(
+        None,
+        description="小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。",
+    )
+
+
+class GetProductQrCodeRequest(BaseRequest):
+    product_id: str = Field(description="商品 ID。")
+    qrcode_type: Optional[int] = Field(
+        1, description="二维码类型，缺省值为 1。1=二维码，2=标准物料，3=送礼物物料。"
+    )
+    wecom_corp_id: Optional[str] = Field(
+        None,
+        description="小店通过关联账号绑定的企业微信 id ，获取方式见获取关联账号企微 id。",
+    )
+    wecom_user_id: Optional[str] = Field(
+        None,
+        description="小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。",
+    )
+
+
+class GetProductSchemeRequest(BaseRequest):
+    product_id: str = Field(description="商品 ID。")
+    from_appid: str = Field(description="来源 appid。")
+    expire: int = Field(description="过期时间，单位秒。")
+    ext_info: Optional[str] = Field(None, description="附加信息。")
+
+
+class ProductClassifyRequest(BaseRequest):
+    req_type: int = Field(
+        description="请求类型。1=基于标题和主图推断商品类目，2=基于商品内容判断是否类目错放。"
+    )
+    title: Optional[str] = Field(None, description="商品标题。")
+    head_imgs: List[JSONValue] = Field(
+        min_length=1, description="商品主图, 至少传入一个有效的头图 url。"
+    )
+    cat_id: Optional[str] = Field(None, description="类目 id, 请求类型为 2 时必填。")
+
+
+class BegintimingsaleRequest(BaseRequest):
+    product_id: int = Field(description="商品 ID。")
+    task_id: int = Field(description="定时开售任务 ID, 商品里的字段。")
+
+
+class CanceltimingsaleRequest(BaseRequest):
+    product_id: int = Field(description="商品 ID。")
+
+
+class ExternalProductMapPingRequest(BaseRequest):
+    cat_id: int = Field(description="叶子类目 id。")
+    external_attribute_name: str = Field(description="外部商品属性 key。")
+    external_attribute_value: Optional[str] = Field(
+        None, description="外部商品属性值。"
+    )
+    external_category_name: Optional[str] = Field(
+        None, description="外部商品类目名称。"
+    )
+
+
+class CategoryprecheckRequest(BaseRequest):
+    cat_id: Optional[int] = Field(None, description="叶子类目 id。")
+
+
+class SetproductauditstrategyRequest(BaseRequest):
+    audit_strategy: JSONObject = Field(description="上架策略。")
+
+
+class GetProductAuditQuotaRequest(BaseRequest):
+    cat_id: Optional[int] = Field(None, description="商品类目 id，须为叶子类目。")
+
+
+class ExternalProductMapPingNewRequest(BaseRequest):
+    cat_id: int = Field(description="叶子类目 id。")
+    external_category_name: Optional[str] = Field(
+        None, description="外部商品类目名称。"
+    )
+    head_imgs: List[JSONValue] = Field(min_length=1, description="主图，至少传一张。")
+    detail_imgs: Optional[List[JSONValue]] = Field(None, description="详情图。")
+    title: str = Field(description="商品标题。")
+    external_attributes: Optional[List[JSONObject]] = Field(
+        None, description="属性列表。"
+    )
+
+
+class ProductbrandrecommendRequest(BaseRequest):
+    cat_id: int = Field(description="叶子类目 id。")
+    head_imgs: List[JSONValue] = Field(min_length=1, description="主图，至少传一张。")
+    detail_imgs: Optional[List[JSONValue]] = Field(None, description="详情图。")
+    title: str = Field(description="商品标题。")
+
+
+class AddProductThirdPartySourceRequest(BaseRequest):
+    scene_value: int = Field(description="场景值。")
+    publish_method: Optional[int] = Field(
+        None, description="商品发布方式，scene_value == 3(其他场景) 时 必填。"
+    )
+    supplier: JSONObject = Field(description="货主。")
+    supplier_shop_performance: Optional[JSONObject] = Field(
+        None, description="货主店铺经营表现。"
+    )
+    product_source_info: JSONObject = Field(description="商品在货源平台的信息。")
+
+
+class GetProductrestrictedinfoRequest(BaseRequest):
+    product_ids: List[int] = Field(description="商品 ID 列表。")

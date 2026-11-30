@@ -1,0 +1,23 @@
+from typing import Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import BaseResponse
+
+
+class CustomdeclareredeclareResponse(BaseResponse):
+    return_code: str = Field(description="返回状态码")
+    return_msg: Optional[str] = Field(None, description="返回信息")
+    sign_type: str = Field(description="签名类型")
+    sign: str = Field(description="签名")
+    appid: str = Field(description="公众账号ID")
+    mch_id: str = Field(description="商户号")
+    result_code: str = Field(description="业务结果")
+    err_code: Optional[str] = Field(None, description="错误代码")
+    err_code_des: Optional[str] = Field(None, description="错误代码描述")
+    state: str = Field(description="状态码")
+    transaction_id: str = Field(description="微信支付订单号")
+    sub_order_no: Optional[str] = Field(None, description="商户子订单号")
+    sub_order_id: Optional[str] = Field(None, description="微信子订单号")
+    modify_time: str = Field(description="最后更新时间")
+    explanation: Optional[str] = Field(None, description="申报结果说明")

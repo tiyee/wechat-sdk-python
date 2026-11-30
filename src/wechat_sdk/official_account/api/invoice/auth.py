@@ -1,0 +1,230 @@
+"""微信公众号 invoice/auth 接口。"""
+
+from typing import Optional
+
+from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.responses import (
+    AccountResponse,
+    account_response_parser,
+    response_parser,
+)
+from wechat_sdk.official_account.models.invoice.auth import (
+    GetTicketParams,
+    GetTicketResponse,
+    InvoiceBizGetAuthDataRequest,
+    InvoiceBizGetAuthDataResponse,
+    InvoiceBizGetAuthUrlRequest,
+    InvoiceBizGetAuthUrlResponse,
+    InvoicebizrejectinsertRequest,
+    InvoiceBizSetAttrParams,
+    InvoicebizsetattrRequest,
+    InvoicebizsetattrResponse,
+    StatusResponse,
+)
+
+from ....core.request import JSON
+from ...base_api import OfficialAccountAPI
+
+
+class InvoiceAuthAPI(OfficialAccountAPI):
+    @validate_request
+    def getticket(self, *, type: str = "wx_card") -> AccountResponse[GetTicketResponse]:
+        """接口英文名：getTicket
+
+        该接口用于获取微信卡券签名所需的临时票据，用于发票授权。
+
+        :param type: ticket 类型，jsapi 为 js-sdk 凭证。
+        :type type: str
+        :returns: GetTicketResponse 对象，包含 ticket、expires_in。仅返回操作状态时为 StatusResponse。
+        :rtype: AccountResponse[GetTicketResponse]
+
+        适用账号：服务号（可调用）。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_getticket.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_getticket.md
+        财政电子票据页面：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_getticket.html
+        财政电子票据 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_getticket.md
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/ticket/getticket",
+            params=parse_query(GetTicketParams, {"type": type}),
+            result_processor=account_response_parser(GetTicketResponse),
+        )
+
+    @validate_request
+    def invoicebizgetauthdata(
+        self, order_id: str, s_pappid: str
+    ) -> AccountResponse[InvoiceBizGetAuthDataResponse]:
+        """接口英文名：invoiceBizGetAuthData
+
+        该接口用于查询用户是否已为指定订单授权开票。
+
+        :param order_id: 订单order_id。
+        :type order_id: str
+        :param s_pappid: 财政局id。
+        :type s_pappid: str
+        :returns: InvoiceBizGetAuthDataResponse 对象，包含 invoice_status、auth_time。仅返回操作状态时为 StatusResponse。
+        :rtype: AccountResponse[InvoiceBizGetAuthDataResponse]
+
+        适用账号：服务号（可调用）。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizgetauthdata.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizgetauthdata.md
+        财政电子票据页面：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_invoicebizgetauthdata.html
+        财政电子票据 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_invoicebizgetauthdata.md
+        """
+        return self._request(
+            "POST",
+            "/card/invoice/getauthdata",
+            json=InvoiceBizGetAuthDataRequest(
+                order_id=order_id, s_pappid=s_pappid
+            ).to_payload(),
+            result_processor=account_response_parser(InvoiceBizGetAuthDataResponse),
+        )
+
+    @validate_request
+    def invoicebizrejectinsert(
+        self,
+        s_pappid: str,
+        order_id: str,
+        reason: str,
+        *,
+        url: Optional[str] = None,
+    ) -> StatusResponse:
+        """接口英文名：invoicebizrejectinsert
+
+        该接口用于拒绝指定订单的开票请求并告知用户原因。
+
+        :param s_pappid: 开票平台在微信上的标识，由开票平台告知商户。
+        :type s_pappid: str
+        :param order_id: 订单 id。
+        :type order_id: str
+        :param reason: 商家解释拒绝开票的原因，如重复开票，抬头无效、已退货无法开票等。
+        :type reason: str
+        :param url: 跳转链接，引导用户进行下一步处理，如重新发起开票、重新填写抬头、展示订单情况等。
+        :type url: Optional[str]
+        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+        :rtype: StatusResponse
+
+        适用账号：服务号（可调用）。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizrejectinsert.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizrejectinsert.md
+        财政电子票据页面：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_invoicebizrejectinsert.html
+        财政电子票据 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_invoicebizrejectinsert.md
+        """
+        return self._request(
+            "POST",
+            "/card/invoice/rejectinsert",
+            json=InvoicebizrejectinsertRequest(
+                s_pappid=s_pappid, order_id=order_id, reason=reason, url=url
+            ).to_payload(),
+            result_processor=response_parser(StatusResponse),
+        )
+
+
+class AuthAPI(InvoiceAuthAPI):
+    @validate_request
+    def invoicebizgetauthurl(
+        self,
+        s_pappid: str,
+        order_id: str,
+        money: int,
+        timestamp: int,
+        source: str,
+        ticket: str,
+        type: int,
+        *,
+        redirect_url: Optional[str] = None,
+    ) -> AccountResponse[InvoiceBizGetAuthUrlResponse]:
+        """接口英文名：invoicebizgetauthurl
+
+        该接口用于根据订单和开票平台信息获取用户开票授权页链接。
+
+        :param s_pappid: 开票平台在微信的标识号，商户需要找开票平台提供。
+        :type s_pappid: str
+        :param order_id: 订单id，在商户内单笔开票请求的唯一识别号。
+        :type order_id: str
+        :param money: 订单金额，以分为单位。
+        :type money: int
+        :param timestamp: 时间戳。
+        :type timestamp: int
+        :param source: 开票来源，app：app开票，web：微信h5开票，wxa：小程序开发票，wap：普通网页开票。
+        :type source: str
+        :param ticket: 授权页ticket。
+        :type ticket: str
+        :param type: 授权类型，0：开票授权，1：填写字段开票授权，2：领票授权。
+        :type type: int
+        :param redirect_url: 授权成功后跳转页面。
+        :type redirect_url: Optional[str]
+        :returns: InvoiceBizGetAuthUrlResponse 对象中的 auth_url 表示授权链接。仅返回操作状态时为 StatusResponse。
+        :rtype: AccountResponse[InvoiceBizGetAuthUrlResponse]
+
+        适用账号：服务号（可调用）。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizgetauthurl.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizgetauthurl.md
+        """
+        return self._request(
+            "POST",
+            "/card/invoice/getauthurl",
+            json=InvoiceBizGetAuthUrlRequest(
+                s_pappid=s_pappid,
+                order_id=order_id,
+                money=money,
+                timestamp=timestamp,
+                source=source,
+                redirect_url=redirect_url,
+                ticket=ticket,
+                type=type,
+            ).to_payload(),
+            result_processor=account_response_parser(InvoiceBizGetAuthUrlResponse),
+        )
+
+    @validate_request
+    def invoicebizsetattr(
+        self,
+        action: str,
+        *,
+        auth_field: Optional[JSON] = None,
+        paymch_info: Optional[JSON] = None,
+        contact: Optional[JSON] = None,
+    ) -> AccountResponse[InvoicebizsetattrResponse]:
+        """接口英文名：invoicebizsetattr
+
+        该接口用于查询或设置开票授权页和商户信息。
+
+        :param action: 接口功能类型，需填写允许的 action，当为 get_auth_field、get_pay_mch 时，请求体为空（传JSON格式{}）。
+        :type action: str
+        :param auth_field: 授权页字段（set_auth_field使用）。
+
+            - user_field（对象，授权页个人发票字段）
+            - biz_field（对象，授权页单位发票字段）
+
+        :type auth_field: Optional[JSON]
+        :param paymch_info: 微信商户号与开票平台关系信息（set_pay_mch使用）。
+
+            - mchid（str，微信支付商户号）
+            - s_pappid（str，为该商户提供开票服务的开票平台 id ，由开票平台提供给商户）
+
+        :type paymch_info: Optional[JSON]
+        :param contact: 设置联系方式（set_contact）时提交的联系信息。
+
+            - time_out（数值，开票超时时间）
+            - phone（str，联系电话）
+
+        :type contact: Optional[JSON]
+        :returns: InvoicebizsetattrResponse 对象，包含 auth_field、paymch_info、contact。仅返回操作状态时为 StatusResponse。
+        :rtype: AccountResponse[InvoicebizsetattrResponse]
+
+        适用账号：服务号（可调用）。
+        按 action 传对应的字段，查询操作发送空 JSON 对象。
+        官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizsetattr.html
+        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizsetattr.md
+        """
+        return self._request(
+            "POST",
+            "/card/invoice/setbizattr",
+            params=parse_query(InvoiceBizSetAttrParams, {"action": action}),
+            json=InvoicebizsetattrRequest(
+                auth_field=auth_field, paymch_info=paymch_info, contact=contact
+            ).to_payload(),
+            result_processor=account_response_parser(InvoicebizsetattrResponse),
+        )
