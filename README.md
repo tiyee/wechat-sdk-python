@@ -1,12 +1,14 @@
-# wechat-py
+# wechat-sdk-python
 
 用于在 Python 服务端调用微信 API 的同步 SDK，支持 Python 3.9 及以上版本。
 
 ## 安装
 
-本包尚未正式发布。下载仓库源码后，激活应用的 Python 环境，并在源码根目录运行以下命令。
+本包尚未正式发布。激活应用的 Python 环境后，从 GitHub 克隆源码并安装。
 
 ```bash
+git clone git@github.com:tiyee/wechat-sdk-python.git
+cd wechat-sdk-python
 python -m pip install .
 ```
 
