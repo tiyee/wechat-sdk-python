@@ -25,6 +25,36 @@ python -m pip install wechat-sdk-python
 
 每个客户端对应一个调用账号。小程序、公众号、视频号和微信小店使用该账号的 `app_id` 和 `secret_id` 初始化。首次调用需要全局凭据的接口时，客户端自动获取并缓存 `access_token`，在临近到期时续取。需要读取当前凭据时，调用 `client.get_access_token()`。
 
+## 调用尚未封装的接口
+
+如果 SDK 尚未封装某个微信接口，可以直接调用对应业务客户端的 `request()` 方法。按微信接口文档传入 HTTP 方法和相对路径，用 `params=` 传查询参数，用 `json=` 传 JSON 请求体。
+
+下面以公众号查询用户标签为例，演示如何直接发起请求。将该公众号下用户的 OpenID 写入环境变量 `WECHAT_OPENID`。客户端会自动附加公众号的 `access_token`，检查微信错误码后，再将响应解析为 `UserTagsResponse`。
+
+```python
+from os import environ
+
+from wechat_sdk.core.models import BaseResponse
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.official_account import OfficialAccountClient
+
+
+class UserTagsResponse(BaseResponse):
+    tagid_list: list[int]
+
+
+with OfficialAccountClient(
+    app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
+) as client:
+    result = client.request(
+        "POST",
+        "/cgi-bin/tags/getidlist",
+        json={"openid": environ["WECHAT_OPENID"]},
+        result_processor=response_parser(UserTagsResponse),
+    )
+    print(result.tagid_list)
+```
+
 ## 小程序
 
 ### 登录
