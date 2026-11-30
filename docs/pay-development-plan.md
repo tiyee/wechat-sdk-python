@@ -19,7 +19,7 @@
 
 ## 模块与方法
 
-- 从 `src/wechat_sdk/pay/api/` 起按固定资源路径建目录，V3 路径省略版本前缀 `/v3/`。V2 和 V3 的资源目录及客户端入口均省略重复的 `pay` 层和 HTTP 路径中的 `cgi-bin` 技术前缀，连字符转为下划线。保留发往微信的原路径拼写和占位符。以 Native 为例，`POST /v3/pay/transactions/native` 落在 `transactions/native.py`，公开入口为 `client.transactions.native.prepay(...)`。合单 Native 位于 `combine_transactions/native.py`。同时承载子模块的资源（如 `transactions`）通过包导出自身的查单和关单方法。
+- 从 `src/pay/api/` 起按固定资源路径建目录，V3 路径省略版本前缀 `/v3/`。V2 和 V3 的资源目录及客户端入口均省略重复的 `pay` 层和 HTTP 路径中的 `cgi-bin` 技术前缀，连字符转为下划线。保留发往微信的原路径拼写和占位符。以 Native 为例，`POST /v3/pay/transactions/native` 落在 `transactions/native.py`，公开入口为 `client.transactions.native.prepay(...)`。合单 Native 位于 `combine_transactions/native.py`。同时承载子模块的资源（如 `transactions`）通过包导出自身的查单和关单方法。
 - 同一资源按业务操作使用 `get_`、`create_`、`update_`、`delete_` 前缀。列表与详情可用复数和单数区分，如 `get_complaints` 和 `get_complaint`。路径已指明动作时取动作名，如 `close_order` 或 `unfreeze`。HTTP 动词按官方文档发送，例如分账删除接收方仍使用 POST。
 - 普通与合单支付的 `native.py`、`jsapi.py`、`app.py`、`h5.py` 均提供 `prepay`。Native 返回包含 `code_url` 的响应，H5 为 `h5_url`，JSAPI、小程序和 APP 为 `prepay_id`。付款码和刷脸的直接扣款方法用 `pay`，停车扣费受理用 `deduct`。[Native 下单](https://pay.weixin.qq.com/doc/v3/merchant/4012791877.md) · [H5 下单](https://pay.weixin.qq.com/doc/v3/merchant/4012791834.md) · [停车扣费受理](https://pay.weixin.qq.com/doc/v3/merchant/4012534352.md)
 - 交易、资金、分账账单从 `client.bill.download(...)` 下载，电子回单从 `client.fund_app.mch_transfer.elecsign.download(...)` 下载。批次的退款／核销明细接口先返回 `url`、`hash_type`、`hash_value`，在返回值中保留这三项。[账单](https://pay.weixin.qq.com/doc/v3/merchant/4013071238.md) · [分账账单下载](https://pay.weixin.qq.com/doc/v3/merchant/4012289690.md) · [电子回单下载](https://pay.weixin.qq.com/doc/v3/merchant/4013866774.md) · [代金券退款明细](https://pay.weixin.qq.com/doc/v3/merchant/4012463523.md)
@@ -54,7 +54,7 @@
 
 ## 交付阶段与验收
 
-仓库已有 `PayClient` 的 API v3 RSA 请求签名、响应验签、商户凭据和敏感字段加解密。`request()` 当前面向同一商户域名和 JSON 对象响应，`OrderAPI`、`RefundAPI` 为占位类。新增资源分组应接入现有客户端，保留直接调用 `request()` 的行为。建立 `refund/domestic/` 时，将现有 `api/refund.py` 迁为包并从 `refund/__init__.py` 继续导出 `RefundAPI`，用原导入路径回归验证。[支付客户端](../src/wechat_sdk/pay/client.py) · [凭据实现](../src/wechat_sdk/pay/sign.py) · [现有支付测试](../tests/test_pay.py)
+仓库已有 `PayClient` 的 API v3 RSA 请求签名、响应验签、商户凭据和敏感字段加解密。`request()` 当前面向同一商户域名和 JSON 对象响应，`OrderAPI`、`RefundAPI` 为占位类。新增资源分组应接入现有客户端，保留直接调用 `request()` 的行为。建立 `refund/domestic/` 时，将现有 `api/refund.py` 迁为包并从 `refund/__init__.py` 继续导出 `RefundAPI`，用原导入路径回归验证。[支付客户端](../src/pay/client.py) · [凭据实现](../src/pay/sign.py) · [现有支付测试](../tests/test_pay.py)
 
 | 阶段 | 交付内容 | 可离线验收的场景 |
 | --- | --- | --- |

@@ -13,9 +13,9 @@
 
 ## 从文档路径定位文件和方法
 
-以 `src/wechat_sdk/store/api/` 为根。先取角色，再从文档路径中去掉该角色紧随其后的 `API/`、`openapi/` 或 `api/`。剩余路径的末段定义接口方法，倒数第二段作为 `.py` 文件名，更前的每一段保留为子包。Python 包名和文件名中的连字符转为下划线。方法名沿用仓库约定，去掉文档扩展名和开头的 `api_`，保留其余拼写。客户端属性与文件层级一致。
+以 `src/store/api/` 为根。先取角色，再从文档路径中去掉该角色紧随其后的 `API/`、`openapi/` 或 `api/`。剩余路径的末段定义接口方法，倒数第二段作为 `.py` 文件名，更前的每一段保留为子包。Python 包名和文件名中的连字符转为下划线。方法名沿用仓库约定，去掉文档扩展名和开头的 `api_`，保留其余拼写。客户端属性与文件层级一致。
 
-| 官方路径（相对于 `/doc/store/`，省略扩展名） | SDK 文件（相对于 `src/wechat_sdk/store/api/`） | 公开调用 |
+| 官方路径（相对于 `/doc/store/`，省略扩展名） | SDK 文件（相对于 `src/store/api/`） | 公开调用 |
 | --- | --- | --- |
 | `shop/API/channels-shop-product/shop/api_addproduct` | `shop/channels_shop_product/shop.py` | `client.shop.channels_shop_product.shop.addproduct(...)` |
 | `talent/openapi/order/api_get_order_detail` | `talent/order.py` | `client.talent.order.get_order_detail(...)` |
@@ -28,9 +28,9 @@
 
 ## Client 与 API 的分工
 
-- 扩展已有 `StoreClient`，复用同步传输、可注入的 `httpx.Client` 和 `TokenStore`。每个客户端实例绑定当前调用账号，按账号隔离凭据存储。角色入口用于定位资源，调用权限取决于该账号或其授权凭据。[StoreClient](../src/wechat_sdk/store/client.py) · [公共传输层](../src/wechat_sdk/core/client.py)
+- 扩展已有 `StoreClient`，复用同步传输、可注入的 `httpx.Client` 和 `TokenStore`。每个客户端实例绑定当前调用账号，按账号隔离凭据存储。角色入口用于定位资源，调用权限取决于该账号或其授权凭据。[StoreClient](../src/store/client.py) · [公共传输层](../src/core/client.py)
 - 当前账号的 `app_id`、`secret_id`、`mch_id` 及适用的密钥、证书由 Client 持有。公开方法仅接收业务参数，目标店铺、达人、订单等标识保留微信协议字段名。公共签名、验签、加解密由 Client 处理，接口按需声明加密字段。
-- 资源类通过 `BASE_URL` 声明请求域名，方法只给出 HTTP 方法、相对请求路径及业务参数。下载微信返回的地址前，由对应 API 类校验其域名。凭据获取请求按协议关闭自动 token 注入。[API 基类](../src/wechat_sdk/core/api.py) · [获取接口调用凭据](https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/common/api_getaccesstoken.md)
+- 资源类通过 `BASE_URL` 声明请求域名，方法只给出 HTTP 方法、相对请求路径及业务参数。下载微信返回的地址前，由对应 API 类校验其域名。凭据获取请求按协议关闭自动 token 注入。[API 基类](../src/core/api.py) · [获取接口调用凭据](https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/common/api_getaccesstoken.md)
 - 每个公开接口方法的 docstring 首行使用详情页的官方英文名，保留大小写及下划线。空一行后以“该接口用于”说明操作及对象。例如 `client.shop.apimgnt.common.getaccesstoken()` 的文档开头如下。[获取接口调用凭据](https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/common/api_getaccesstoken.md)
 
 ```text

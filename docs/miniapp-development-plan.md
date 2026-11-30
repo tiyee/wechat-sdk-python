@@ -18,7 +18,7 @@
 
 ## SDK 结构与命名
 
-- 新建 `src/wechat_sdk/miniapp/` 并从包内导出 `MiniAppClient`。沿用 Python 3.9+、`BaseWeChatClient`、`BaseWeChatAPI` 和可注入的 `httpx.Client`。各分组共用同一连接池和凭据存储。[同步传输层](../src/wechat_sdk/core/client.py) · [公众号客户端](../src/wechat_sdk/official_account/client.py)
+- 新建 `src/miniapp/` 并从包内导出 `MiniAppClient`。沿用 Python 3.9+、`BaseWeChatClient`、`BaseWeChatAPI` 和可注入的 `httpx.Client`。各分组共用同一连接池和凭据存储。[同步传输层](../src/core/client.py) · [公众号客户端](../src/official_account/client.py)
 - `api/` 下的模块和客户端属性对应官方目录层级，连字符转下划线，混合大小写转小写蛇形命名。例如 `openApi-mgnt` 映射为 `open_api_mgnt`，`B2b` 映射为 `b2b`，`VirtualPayment` 映射为 `virtual_payment`。方法名沿用仓库约定，取文件名去掉 `api_` 和扩展名的部分。广告页按标题中的官方名映射，例如 `ad.addUserAction` 对应 `client.ad.add_user_action`。[广告数据回传](https://developers.weixin.qq.com/miniprogram/dev/server/ad/Return_advertising_data.md)
 - 在 `events/` 提供与 Web 框架无关的事件解析和应答构造。应用负责提供回调 URL、持久化业务结果及去重，SDK 提供经验证的事件字段与应答样例。
 - 每个公开微信接口方法的 docstring 首行写官方英文名，保留大小写、下划线及官方名称中的点号。空一行后以“该接口用于”说明操作及对象，再附对应 HTML、Markdown 链接。登录方法的开头如下。[仓库接口文档约定](../AGENTS.md) · [登录凭证校验](https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.md)

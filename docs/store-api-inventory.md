@@ -1,6 +1,6 @@
 # 微信小店 API 接口与文件清单
 
-本清单配合[微信小店 API 开发计划](./store-development-plan.md)使用。每节标题为相对于 `src/wechat_sdk/store/api/` 的计划文件，表中列出该文件的公开方法。点击中文接口名可查看官方详情。请求路径取自目录，HTTP 方法、参数和权限以详情页为准。
+本清单配合[微信小店 API 开发计划](./store-development-plan.md)使用。每节标题为相对于 `src/store/api/` 的计划文件，表中列出该文件的公开方法。点击中文接口名可查看官方详情。请求路径取自目录，HTTP 方法、参数和权限以详情页为准。
 
 ## shop
 

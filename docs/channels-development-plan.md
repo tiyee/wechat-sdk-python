@@ -1,10 +1,10 @@
 # 微信视频号 SDK 开发计划
 
-`ChannelsClient` 已接入 **49 个服务端接口，分布在 14 个资源模块**。截至 2026 年 11 月 25 日，官方索引列出基础接口 10 个、视频号助手接口 20 个、本地生活接口 19 个。运行 `uv run pytest tests/test_channels.py` 可离线验证下列入口。罗盘接口暂沿用客户端的 token 注入方式，仍待有权限的账号验证鉴权。[微信视频号官方索引](https://developers.weixin.qq.com/doc/channels/api/index.md) · [ChannelsClient](../src/wechat_sdk/channels/client.py)
+`ChannelsClient` 已接入 **49 个服务端接口，分布在 14 个资源模块**。截至 2026 年 11 月 25 日，官方索引列出基础接口 10 个、视频号助手接口 20 个、本地生活接口 19 个。运行 `uv run pytest tests/test_channels.py` 可离线验证下列入口。罗盘接口暂沿用客户端的 token 注入方式，仍待有权限的账号验证鉴权。[微信视频号官方索引](https://developers.weixin.qq.com/doc/channels/api/index.md) · [ChannelsClient](../src/channels/client.py)
 
 ## 文档路径与公开入口
 
-以 `src/wechat_sdk/channels/api/` 为代码根目录。文档地址先匹配较长的前缀 `/doc/channels/api/channels/`，其余地址去掉 `/doc/channels/api/`。剩余路径的末段去掉扩展名及 `api_` 前缀，作为 Python 接口方法名。倒数第二段作为文件名，更前的目录保留为子包。客户端属性按同一层级挂载。
+以 `src/channels/api/` 为代码根目录。文档地址先匹配较长的前缀 `/doc/channels/api/channels/`，其余地址去掉 `/doc/channels/api/`。剩余路径的末段去掉扩展名及 `api_` 前缀，作为 Python 接口方法名。倒数第二段作为文件名，更前的目录保留为子包。客户端属性按同一层级挂载。
 
 | 官方文档路径（相对于 `/doc/channels/`） | 目标文件 | 计划调用方式 |
 | --- | --- | --- |
@@ -27,7 +27,7 @@
 ## Client、资源与契约测试
 
 - 当前调用账号的 `app_id`、`secret_id` 和适用的密钥、证书由 Client 持有。资源从 Client 取值并按协议组装 `appid`、`secret` 或 `appsecret`。橱窗商品的 `appid` 表示商品来源店铺，由调用方按业务传入。签名、验签和加解密统一交给 Client，资源按需声明加密字段。[获取调用凭据](https://developers.weixin.qq.com/doc/channels/api/basic/api_getaccesstoken.md) · [上架商品到橱窗](https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_addwindowproduct.md)
-- 资源类声明或继承 `BASE_URL = "https://api.weixin.qq.com/"`。方法只指定 HTTP 动词、相对路径和参数。复用客户端的 token 注入和错误处理，凭据获取及 AppSecret 重置按各自协议关闭 token 注入。涉及微信返回的下载地址时，由资源类校验域名。[API 基类](../src/wechat_sdk/core/api.py) · [公共传输层](../src/wechat_sdk/core/client.py)
+- 资源类声明或继承 `BASE_URL = "https://api.weixin.qq.com/"`。方法只指定 HTTP 动词、相对路径和参数。复用客户端的 token 注入和错误处理，凭据获取及 AppSecret 重置按各自协议关闭 token 注入。涉及微信返回的下载地址时，由资源类校验域名。[API 基类](../src/core/api.py) · [公共传输层](../src/core/client.py)
 - 每个公开接口方法的 docstring 首行使用详情页给出的官方英文名，保留大小写及下划线。空一行后，以“该接口用于”说明操作及对象。例如 `client.basic.getaccesstoken()` 的 docstring 开头为
 
   ```text

@@ -13,7 +13,7 @@
 | `draftbox/draftmanage/api_draft_add.md` | `api/draftbox/draftmanage.py` | `client.draftbox.draftmanage.draft_add(...)` |
 | `base/api_getstableaccesstoken.md` | `api/base.py` | `client.base.getstableaccesstoken(...)` |
 
-模块路径相对于 `src/wechat_sdk/official_account/`。中间目录提供 `__init__.py`，例如 `api/wedata/api.py` 对应 `client.wedata.api`。统一客户端的入口为 `from wechat_sdk.official_account import OfficialAccountClient`。
+模块路径相对于 `src/official_account/`。中间目录提供 `__init__.py`，例如 `api/wedata/api.py` 对应 `client.wedata.api`。统一客户端的入口为 `from wechat_sdk.official_account import OfficialAccountClient`。
 
 ## 接口分组
 

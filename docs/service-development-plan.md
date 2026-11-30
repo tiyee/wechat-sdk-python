@@ -4,7 +4,7 @@
 
 ## 实施结果
 
-五个阶段均已接入 `OfficialAccountClient`。离线验收从公开入口回放全部 209 组请求与响应，同时检查每个方法的 HTML、Markdown 双链接。订阅号和服务号共用契约相同的请求实现。[公众号客户端](../src/wechat_sdk/official_account/client.py) · [离线路由清单](../tests/fixtures/service_routes.txt) · [验收测试](../tests/test_official_account.py)
+五个阶段均已接入 `OfficialAccountClient`。离线验收从公开入口回放全部 209 组请求与响应，同时检查每个方法的 HTML、Markdown 双链接。订阅号和服务号共用契约相同的请求实现。[公众号客户端](../src/official_account/client.py) · [离线路由清单](../tests/fixtures/service_routes.txt) · [验收测试](../tests/test_official_account.py)
 
 模板消息示例通过 `httpx.MockTransport` 运行。实号联调尚未执行，认证、关联小程序、就医助手和行业专项权限仍需使用具备相应权限的服务号确认。[可运行的示例](../examples/official_account.py)
 
