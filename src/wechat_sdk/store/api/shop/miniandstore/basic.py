@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI, Upload
 from wechat_sdk.store.models.shop.miniandstore.basic import (
     GetDownLoadUrlRequest,
@@ -20,9 +17,7 @@ class BasicAPI(StoreAPI):
     DOWNLOAD_HOST = "cos.tencent.com"
 
     @validate_request
-    def getdownloadurl(
-        self, *, openid: str, order_id: str
-    ) -> AccountResponse[GetDownLoadUrlResponse]:
+    def getdownloadurl(self, *, openid: str, order_id: str) -> GetDownLoadUrlResponse:
         """接口英文名：getdownloadurl
 
         该接口用于获取文件下载链接。
@@ -31,8 +26,8 @@ class BasicAPI(StoreAPI):
         :type openid: str
         :param order_id: 用户下单的订单号。
         :type order_id: str
-        :returns: GetDownLoadUrlResponse 对象，包含 expire_time、url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDownLoadUrlResponse]
+        :returns: GetDownLoadUrlResponse 对象，包含 expire_time、url。
+        :rtype: GetDownLoadUrlResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/basic/api_getdownloadurl.md
         """
@@ -53,7 +48,7 @@ class BasicAPI(StoreAPI):
         openid: str,
         file_url: Optional[str] = None,
         file: Optional[Upload] = None,
-    ) -> AccountResponse[UploadEcResponse]:
+    ) -> UploadEcResponse:
         """接口英文名：uploadec
 
         该接口用于上传资料。
@@ -66,8 +61,8 @@ class BasicAPI(StoreAPI):
         :type file_url: Optional[str]
         :param file: 上传的资料文件内容，支持图片、CAD、3dMax、压缩包、PDF、Excel、Word等。
         :type file: Optional[Upload]
-        :returns: UploadEcResponse 对象中的 media_id 表示文件media_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UploadEcResponse]
+        :returns: UploadEcResponse 对象中的 media_id 表示文件media_id。
+        :rtype: UploadEcResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/basic/api_uploadec.md
         """
@@ -79,7 +74,7 @@ class BasicAPI(StoreAPI):
                 params=parse_query(
                     UploadEcFileParams, {"upload_type": 0, "openid": openid}
                 ),
-                result_processor=account_response_parser(UploadEcResponse),
+                result_processor=response_parser(UploadEcResponse),
             )
         if upload_type == 1 and file_url is not None and file is None:
             return self._request(
@@ -87,6 +82,6 @@ class BasicAPI(StoreAPI):
                 "/channels/ec/open/upload",
                 params=parse_query(UploadEcUrlParams, {"upload_type": 1}),
                 json=UploadEcRequest(openid=openid, file_url=file_url).to_payload(),
-                result_processor=account_response_parser(UploadEcResponse),
+                result_processor=response_parser(UploadEcResponse),
             )
         raise ValueError("Use file with upload_type=0 or file_url with upload_type=1")

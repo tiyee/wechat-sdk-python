@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.getshop import (
     GetProductPromotionLinkInfoRequest,
@@ -38,7 +34,7 @@ class GetshopAPI(StoreAPI):
         shop_appid: Optional[str] = None,
         product_short_link: Optional[str] = None,
         head_supplier_appid: Optional[str] = None,
-    ) -> AccountResponse[GetProductPromotionLinkInfoResponse]:
+    ) -> GetProductPromotionLinkInfoResponse:
         """接口英文名：getproductpromotionlinkinfo
 
         该接口用于获取推客对某个商品的推广短链。
@@ -55,8 +51,8 @@ class GetshopAPI(StoreAPI):
         :type product_short_link: Optional[str]
         :param head_supplier_appid: 商品所属供货机构appid。
         :type head_supplier_appid: Optional[str]
-        :returns: GetProductPromotionLinkInfoResponse 对象，包含 short_link、http_short_link、product_id、shop_appid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductPromotionLinkInfoResponse]
+        :returns: GetProductPromotionLinkInfoResponse 对象，包含 short_link、http_short_link、product_id、shop_appid。
+        :rtype: GetProductPromotionLinkInfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getproductpromotionlinkinfo.md
         """
@@ -71,9 +67,7 @@ class GetshopAPI(StoreAPI):
                 product_short_link=product_short_link,
                 head_supplier_appid=head_supplier_appid,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetProductPromotionLinkInfoResponse
-            ),
+            result_processor=response_parser(GetProductPromotionLinkInfoResponse),
         )
 
     @validate_request
@@ -86,7 +80,7 @@ class GetshopAPI(StoreAPI):
         shop_appid: Optional[str] = None,
         product_short_link: Optional[str] = None,
         head_supplier_appid: Optional[str] = None,
-    ) -> AccountResponse[GetProductPromotionQrCodeInfoResponse]:
+    ) -> GetProductPromotionQrCodeInfoResponse:
         """接口英文名：getproductpromotionqrcodeinfo
 
         该接口用于获取推客对某个商品的推广二维码。
@@ -103,8 +97,8 @@ class GetshopAPI(StoreAPI):
         :type product_short_link: Optional[str]
         :param head_supplier_appid: 商品所属供货机构appid。
         :type head_supplier_appid: Optional[str]
-        :returns: GetProductPromotionQrCodeInfoResponse 对象中的 qrcode_url 表示推广二维码。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductPromotionQrCodeInfoResponse]
+        :returns: GetProductPromotionQrCodeInfoResponse 对象中的 qrcode_url 表示推广二维码。
+        :rtype: GetProductPromotionQrCodeInfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getproductpromotionqrcodeinfo.md
         """
@@ -119,9 +113,7 @@ class GetshopAPI(StoreAPI):
                 product_short_link=product_short_link,
                 head_supplier_appid=head_supplier_appid,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetProductPromotionQrCodeInfoResponse
-            ),
+            result_processor=response_parser(GetProductPromotionQrCodeInfoResponse),
         )
 
     @validate_request
@@ -134,7 +126,7 @@ class GetshopAPI(StoreAPI):
         get_available_coupon: Optional[bool] = None,
         head_supplier_appid: Optional[str] = None,
         custom_token: Optional[str] = None,
-    ) -> AccountResponse[GetPromoteProductDetailResponse]:
+    ) -> GetPromoteProductDetailResponse:
         """接口英文名：getpromoteproductdetail
 
         该接口用于获取可推广的商品详情。
@@ -151,8 +143,8 @@ class GetshopAPI(StoreAPI):
         :type head_supplier_appid: Optional[str]
         :param custom_token: 调用方携带的自定义标识。
         :type custom_token: Optional[str]
-        :returns: GetPromoteProductDetailResponse 对象，包含 product、cooperative_coupons、publish_coupons。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoteProductDetailResponse]
+        :returns: GetPromoteProductDetailResponse 对象，包含 product、cooperative_coupons、publish_coupons。
+        :rtype: GetPromoteProductDetailResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getpromoteproductdetail.md
         """
@@ -167,7 +159,7 @@ class GetshopAPI(StoreAPI):
                 head_supplier_appid=head_supplier_appid,
                 custom_token=custom_token,
             ).to_payload(),
-            result_processor=account_response_parser(GetPromoteProductDetailResponse),
+            result_processor=response_parser(GetPromoteProductDetailResponse),
         )
 
     @validate_request
@@ -182,7 +174,7 @@ class GetshopAPI(StoreAPI):
         page_size: Optional[int] = None,
         next_key: Optional[str] = None,
         from_head_supplier_appid: Optional[str] = None,
-    ) -> AccountResponse[GetPromoteProductListResponse]:
+    ) -> GetPromoteProductListResponse:
         """接口英文名：getpromoteproductlist
 
         该接口用于获取可推广的商品id列表。
@@ -220,8 +212,8 @@ class GetshopAPI(StoreAPI):
         :type next_key: Optional[str]
         :param from_head_supplier_appid: 来源机构筛选，当商品是机构公开或定向时有效。
         :type from_head_supplier_appid: Optional[str]
-        :returns: GetPromoteProductListResponse 对象，包含 product_list、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoteProductListResponse]
+        :returns: GetPromoteProductListResponse 对象，包含 product_list、next_key。
+        :rtype: GetPromoteProductListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getpromoteproductlist.md
         """
@@ -238,7 +230,7 @@ class GetshopAPI(StoreAPI):
                 next_key=next_key,
                 from_head_supplier_appid=from_head_supplier_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetPromoteProductListResponse),
+            result_processor=response_parser(GetPromoteProductListResponse),
         )
 
     @validate_request
@@ -252,7 +244,7 @@ class GetshopAPI(StoreAPI):
         product_short_link: Optional[str] = None,
         head_supplier_appid: Optional[str] = None,
         custom_token: Optional[str] = None,
-    ) -> AccountResponse[GetPromoterSingleProductPromotionInfoResponse]:
+    ) -> GetPromoterSingleProductPromotionInfoResponse:
         """接口英文名：getpromotersingleproductpromotioninfo
 
         该接口用于获取某个推客某个商品的内嵌商品卡片product_promotion_link。
@@ -271,8 +263,8 @@ class GetshopAPI(StoreAPI):
         :type head_supplier_appid: Optional[str]
         :param custom_token: 自定义关联参数，最多 128 个字符。商品卡分享直接成交时，订单详情会带回该值。
         :type custom_token: Optional[str]
-        :returns: GetPromoterSingleProductPromotionInfoResponse 对象中的 product_promotion_link 表示内嵌商品卡片的推广参数。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoterSingleProductPromotionInfoResponse]
+        :returns: GetPromoterSingleProductPromotionInfoResponse 对象中的 product_promotion_link 表示内嵌商品卡片的推广参数。
+        :rtype: GetPromoterSingleProductPromotionInfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getpromotersingleproductpromotioninfo.md
         """
@@ -288,7 +280,7 @@ class GetshopAPI(StoreAPI):
                 head_supplier_appid=head_supplier_appid,
                 custom_token=custom_token,
             ).to_payload(),
-            result_processor=account_response_parser(
+            result_processor=response_parser(
                 GetPromoterSingleProductPromotionInfoResponse
             ),
         )
@@ -296,7 +288,7 @@ class GetshopAPI(StoreAPI):
     @validate_request
     def getsharerproductcommissioninfo(
         self, *, sharer_appid: str, product_id: int
-    ) -> AccountResponse[GetSharerproductcommissioninfoResponse]:
+    ) -> GetSharerproductcommissioninfoResponse:
         """接口英文名：getsharerproductcommissioninfo
 
         该接口用于获取推客的某个商品的推广分佣比例。
@@ -305,8 +297,8 @@ class GetshopAPI(StoreAPI):
         :type sharer_appid: str
         :param product_id: 要设置的商品 id。
         :type product_id: int
-        :returns: GetSharerproductcommissioninfoResponse 对象，包含 commission_ratio、is_set。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSharerproductcommissioninfoResponse]
+        :returns: GetSharerproductcommissioninfoResponse 对象，包含 commission_ratio、is_set。
+        :rtype: GetSharerproductcommissioninfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getsharerproductcommissioninfo.md
         """
@@ -316,9 +308,7 @@ class GetshopAPI(StoreAPI):
             json=GetSharerproductcommissioninfoRequest(
                 sharer_appid=sharer_appid, product_id=product_id
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetSharerproductcommissioninfoResponse
-            ),
+            result_processor=response_parser(GetSharerproductcommissioninfoResponse),
         )
 
     @validate_request
@@ -354,7 +344,7 @@ class GetshopAPI(StoreAPI):
     @validate_request
     def getpromoterproductsharestats(
         self, *, sharer_appid: str, product_id: int, start_time: int, end_time: int
-    ) -> AccountResponse[GetPromoterproductsharestatsResponse]:
+    ) -> GetPromoterproductsharestatsResponse:
         """接口英文名：getpromoterproductsharestats
 
         该接口用于获取商品推广统计数据。
@@ -367,8 +357,8 @@ class GetshopAPI(StoreAPI):
         :type start_time: int
         :param end_time: 结束时间戳(秒)。
         :type end_time: int
-        :returns: GetPromoterproductsharestatsResponse 对象，包含 share_count、share_user_count、click_count、click_user_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoterproductsharestatsResponse]
+        :returns: GetPromoterproductsharestatsResponse 对象，包含 share_count、share_user_count、click_count、click_user_count。
+        :rtype: GetPromoterproductsharestatsResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getpromoterproductsharestats.md
         """
@@ -381,7 +371,5 @@ class GetshopAPI(StoreAPI):
                 start_time=start_time,
                 end_time=end_time,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetPromoterproductsharestatsResponse
-            ),
+            result_processor=response_parser(GetPromoterproductsharestatsResponse),
         )

@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import File, fields, parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.img_ocr.ocr import (
     BankCardOcrResponse,
@@ -24,7 +21,7 @@ class OcrAPI(MiniAppAPI):
         img: File,
         *,
         img_url: Optional[str] = None,
-    ) -> AccountResponse[BankCardOcrResponse]:
+    ) -> BankCardOcrResponse:
         """接口英文名：bankcardOcr
 
         该接口用于银行卡识别。
@@ -33,8 +30,8 @@ class OcrAPI(MiniAppAPI):
         :type img: File
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
-        :returns: BankCardOcrResponse 对象中的 number 表示银行卡号。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BankCardOcrResponse]
+        :returns: BankCardOcrResponse 对象中的 number 表示银行卡号。
+        :rtype: BankCardOcrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -48,7 +45,7 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(BankCardOcrResponse),
+            result_processor=response_parser(BankCardOcrResponse),
         )
 
     @validate_request
@@ -57,7 +54,7 @@ class OcrAPI(MiniAppAPI):
         img: File,
         *,
         img_url: Optional[str] = None,
-    ) -> AccountResponse[BizLicenseOcrResponse]:
+    ) -> BizLicenseOcrResponse:
         """接口英文名：bizlicenseOcr
 
         该接口用于营业执照识别。
@@ -66,8 +63,8 @@ class OcrAPI(MiniAppAPI):
         :type img: File
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
-        :returns: BizLicenseOcrResponse 对象，包含 reg_num、serial、legal_representative、enterprise_name 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BizLicenseOcrResponse]
+        :returns: BizLicenseOcrResponse 对象，包含 reg_num、serial、legal_representative、enterprise_name 等字段。
+        :rtype: BizLicenseOcrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -81,7 +78,7 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(BizLicenseOcrResponse),
+            result_processor=response_parser(BizLicenseOcrResponse),
         )
 
     @validate_request
@@ -90,7 +87,7 @@ class OcrAPI(MiniAppAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[CommocrResponse]:
+    ) -> CommocrResponse:
         """接口英文名：commocr
 
         该接口用于通用印刷体识别。
@@ -99,8 +96,8 @@ class OcrAPI(MiniAppAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: CommocrResponse 对象，包含 items、img_size。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CommocrResponse]
+        :returns: CommocrResponse 对象，包含 items、img_size。
+        :rtype: CommocrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -114,7 +111,7 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(CommocrResponse),
+            result_processor=response_parser(CommocrResponse),
         )
 
     @validate_request
@@ -123,7 +120,7 @@ class OcrAPI(MiniAppAPI):
         img: File,
         *,
         img_url: Optional[str] = None,
-    ) -> AccountResponse[DrivinglicenseocrResponse]:
+    ) -> DrivinglicenseocrResponse:
         """接口英文名：drivinglicenseocr
 
         该接口用于驾驶证识别。
@@ -132,8 +129,8 @@ class OcrAPI(MiniAppAPI):
         :type img: File
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
-        :returns: DrivinglicenseocrResponse 对象，包含 id_num、name、sex、address 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DrivinglicenseocrResponse]
+        :returns: DrivinglicenseocrResponse 对象，包含 id_num、name、sex、address 等字段。
+        :rtype: DrivinglicenseocrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -147,7 +144,7 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(DrivinglicenseocrResponse),
+            result_processor=response_parser(DrivinglicenseocrResponse),
         )
 
     @validate_request
@@ -156,7 +153,7 @@ class OcrAPI(MiniAppAPI):
         img: File,
         *,
         img_url: Optional[str] = None,
-    ) -> AccountResponse[DrivingocrResponse]:
+    ) -> DrivingocrResponse:
         """接口英文名：drivingocr
 
         该接口用于行驶证识别。
@@ -165,8 +162,8 @@ class OcrAPI(MiniAppAPI):
         :type img: File
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
-        :returns: DrivingocrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DrivingocrResponse]
+        :returns: DrivingocrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。
+        :rtype: DrivingocrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -180,7 +177,7 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(DrivingocrResponse),
+            result_processor=response_parser(DrivingocrResponse),
         )
 
     @validate_request
@@ -189,7 +186,7 @@ class OcrAPI(MiniAppAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[IdCardOcrResponse]:
+    ) -> IdCardOcrResponse:
         """接口英文名：idcardOcr
 
         该接口用于身份证识别。
@@ -198,8 +195,8 @@ class OcrAPI(MiniAppAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: IdCardOcrResponse 对象，包含 type、name、id、valid_date 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IdCardOcrResponse]
+        :returns: IdCardOcrResponse 对象，包含 type、name、id、valid_date 等字段。
+        :rtype: IdCardOcrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -213,5 +210,5 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(IdCardOcrResponse),
+            result_processor=response_parser(IdCardOcrResponse),
         )

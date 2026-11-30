@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_provider import (
     UpdateOrderRequest,
@@ -28,7 +25,7 @@ class DeliverByProviderAPI(MiniAppAPI):
         agent: Optional[JSON] = None,
         shop_no: Optional[str] = None,
         expected_delivery_time: Optional[int] = None,
-    ) -> AccountResponse[UpdateOrderResponse]:
+    ) -> UpdateOrderResponse:
         """接口英文名：updateOrder
 
         该接口用于更新配送单状态。
@@ -60,8 +57,8 @@ class DeliverByProviderAPI(MiniAppAPI):
         :type shop_no: Optional[str]
         :param expected_delivery_time: 预计送达时间戳， 骑手接单时需返回。
         :type expected_delivery_time: Optional[int]
-        :returns: UpdateOrderResponse 对象，包含 resultcode、resultmsg。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateOrderResponse]
+        :returns: UpdateOrderResponse 对象，包含 resultcode、resultmsg。
+        :rtype: UpdateOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -84,5 +81,5 @@ class DeliverByProviderAPI(MiniAppAPI):
                 wxa_path=wxa_path,
                 expected_delivery_time=expected_delivery_time,
             ).to_payload(),
-            result_processor=account_response_parser(UpdateOrderResponse),
+            result_processor=response_parser(UpdateOrderResponse),
         )

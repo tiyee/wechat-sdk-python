@@ -1,10 +1,7 @@
 """微信公众号 wedata/mess 接口。"""
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.wedata.mess import (
     GetUpstreammsgdistmonthRequest,
     GetUpstreammsgdistmonthResponse,
@@ -27,9 +24,7 @@ from ...base_api import OfficialAccountAPI
 
 class MessAPI(OfficialAccountAPI):
     @validate_request
-    def getupstreammsg(
-        self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetUpstreammsgResponse]:
+    def getupstreammsg(self, begin_date: str, end_date: str) -> GetUpstreammsgResponse:
         """接口英文名：getupstreammsg
 
         该接口用于按天查询用户向账号发送的消息数量和发送人数。
@@ -38,9 +33,9 @@ class MessAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期(最大值为昨日)。
         :type end_date: str
-        :returns: GetUpstreammsgResponse 对象。list 属性可为 GetUpstreammsgList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetUpstreammsgResponse 对象。list 属性可为 GetUpstreammsgList 对象的列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、msg_type、msg_user（上行发送了（向公众号发送了）消息的用户数）、msg_count（上行发送了消息的消息总数）。
-        :rtype: AccountResponse[GetUpstreammsgResponse]
+        :rtype: GetUpstreammsgResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/mess/api_getupstreammsg.html
@@ -54,13 +49,13 @@ class MessAPI(OfficialAccountAPI):
             json=GetUpstreammsgRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetUpstreammsgResponse),
+            result_processor=response_parser(GetUpstreammsgResponse),
         )
 
     @validate_request
     def getupstreammsgdist(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetUpstreammsgdistResponse]:
+    ) -> GetUpstreammsgdistResponse:
         """接口英文名：getupstreammsgdist
 
         该接口用于按用户每日发送消息的次数区间统计人数分布。
@@ -69,9 +64,9 @@ class MessAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期。
         :type end_date: str
-        :returns: GetUpstreammsgdistResponse 对象。list 属性可为 GetUpstreammsgdistList 对象或其列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetUpstreammsgdistResponse 对象。list 属性可为 GetUpstreammsgdistList 对象或其列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、count_interval、msg_user（上行发送了（向公众号发送了）消息的用户数）。
-        :rtype: AccountResponse[GetUpstreammsgdistResponse]
+        :rtype: GetUpstreammsgdistResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/mess/api_getupstreammsgdist.html
@@ -85,13 +80,13 @@ class MessAPI(OfficialAccountAPI):
             json=GetUpstreammsgdistRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetUpstreammsgdistResponse),
+            result_processor=response_parser(GetUpstreammsgdistResponse),
         )
 
     @validate_request
     def getupstreammsgdistmonth(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetUpstreammsgdistmonthResponse]:
+    ) -> GetUpstreammsgdistmonthResponse:
         """接口英文名：getupstreammsgdistmonth
 
         该接口用于查询按月统计的用户消息发送次数分布。
@@ -100,9 +95,9 @@ class MessAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期。
         :type end_date: str
-        :returns: GetUpstreammsgdistmonthResponse 对象。list 属性可为 GetUpstreammsgdistList 对象或其列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetUpstreammsgdistmonthResponse 对象。list 属性可为 GetUpstreammsgdistList 对象或其列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、count_interval、msg_user（上行发送了（向公众号发送了）消息的用户数）。
-        :rtype: AccountResponse[GetUpstreammsgdistmonthResponse]
+        :rtype: GetUpstreammsgdistmonthResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/mess/api_getupstreammsgdistmonth.html
@@ -116,13 +111,13 @@ class MessAPI(OfficialAccountAPI):
             json=GetUpstreammsgdistmonthRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetUpstreammsgdistmonthResponse),
+            result_processor=response_parser(GetUpstreammsgdistmonthResponse),
         )
 
     @validate_request
     def getupstreammsgdistweek(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetUpstreammsgdistweekResponse]:
+    ) -> GetUpstreammsgdistweekResponse:
         """接口英文名：getupstreammsgdistweek
 
         该接口用于查询按周统计的用户消息发送次数分布。
@@ -131,9 +126,9 @@ class MessAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期。
         :type end_date: str
-        :returns: GetUpstreammsgdistweekResponse 对象。list 属性可为 GetUpstreammsgdistList 对象或其列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetUpstreammsgdistweekResponse 对象。list 属性可为 GetUpstreammsgdistList 对象或其列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、count_interval、msg_user（上行发送了（向公众号发送了）消息的用户数）。
-        :rtype: AccountResponse[GetUpstreammsgdistweekResponse]
+        :rtype: GetUpstreammsgdistweekResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/mess/api_getupstreammsgdistweek.html
@@ -147,13 +142,13 @@ class MessAPI(OfficialAccountAPI):
             json=GetUpstreammsgdistweekRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetUpstreammsgdistweekResponse),
+            result_processor=response_parser(GetUpstreammsgdistweekResponse),
         )
 
     @validate_request
     def getupstreammsghour(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetUpstreammsghourResponse]:
+    ) -> GetUpstreammsghourResponse:
         """接口英文名：getupstreammsghour
 
         该接口用于按小时查询用户向账号发送的消息数量和发送人数。
@@ -162,9 +157,9 @@ class MessAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期(必须为同一天)。
         :type end_date: str
-        :returns: GetUpstreammsghourResponse 对象。list 属性可为 GetUpstreammsghourList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetUpstreammsghourResponse 对象。list 属性可为 GetUpstreammsghourList 对象的列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、msg_type、msg_user（上行发送了（向公众号发送了）消息的用户数）、msg_count（上行发送了消息的消息总数）。
-        :rtype: AccountResponse[GetUpstreammsghourResponse]
+        :rtype: GetUpstreammsghourResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/mess/api_getupstreammsghour.html
@@ -178,13 +173,13 @@ class MessAPI(OfficialAccountAPI):
             json=GetUpstreammsghourRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetUpstreammsghourResponse),
+            result_processor=response_parser(GetUpstreammsghourResponse),
         )
 
     @validate_request
     def getupstreammsgmonth(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetUpstreammsgmonthResponse]:
+    ) -> GetUpstreammsgmonthResponse:
         """接口英文名：getupstreammsgmonth
 
         该接口用于按月查询用户向账号发送的消息数量和发送人数。
@@ -193,9 +188,9 @@ class MessAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期(必须为同一天)。
         :type end_date: str
-        :returns: GetUpstreammsgmonthResponse 对象。list 属性可为 GetUpstreammsgList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetUpstreammsgmonthResponse 对象。list 属性可为 GetUpstreammsgList 对象的列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、msg_type、msg_user（上行发送了（向公众号发送了）消息的用户数）、msg_count（上行发送了消息的消息总数）。
-        :rtype: AccountResponse[GetUpstreammsgmonthResponse]
+        :rtype: GetUpstreammsgmonthResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/mess/api_getupstreammsgmonth.html
@@ -209,13 +204,13 @@ class MessAPI(OfficialAccountAPI):
             json=GetUpstreammsgmonthRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetUpstreammsgmonthResponse),
+            result_processor=response_parser(GetUpstreammsgmonthResponse),
         )
 
     @validate_request
     def getupstreammsgweek(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetUpstreammsgweekResponse]:
+    ) -> GetUpstreammsgweekResponse:
         """接口英文名：getupstreammsgweek
 
         该接口用于按周查询用户向账号发送的消息数量和发送人数。
@@ -224,9 +219,9 @@ class MessAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期(必须为同一天)。
         :type end_date: str
-        :returns: GetUpstreammsgweekResponse 对象。list 属性可为 GetUpstreammsgList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetUpstreammsgweekResponse 对象。list 属性可为 GetUpstreammsgList 对象的列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、msg_type、msg_user（上行发送了（向公众号发送了）消息的用户数）、msg_count（上行发送了消息的消息总数）。
-        :rtype: AccountResponse[GetUpstreammsgweekResponse]
+        :rtype: GetUpstreammsgweekResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/mess/api_getupstreammsgweek.html
@@ -240,5 +235,5 @@ class MessAPI(OfficialAccountAPI):
             json=GetUpstreammsgweekRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetUpstreammsgweekResponse),
+            result_processor=response_parser(GetUpstreammsgweekResponse),
         )

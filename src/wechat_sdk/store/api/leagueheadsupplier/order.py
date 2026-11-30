@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.order import (
     GetOrderListRequest,
@@ -16,9 +13,7 @@ from wechat_sdk.store.models.leagueheadsupplier.order import (
 
 class OrderAPI(StoreAPI):
     @validate_request
-    def getorder(
-        self, *, order_id: int, sku_id: int
-    ) -> AccountResponse[GetOrderResponse]:
+    def getorder(self, *, order_id: int, sku_id: int) -> GetOrderResponse:
         """接口英文名：getorder
 
         该接口用于获取佣金单详情。
@@ -27,8 +22,8 @@ class OrderAPI(StoreAPI):
         :type order_id: int
         :param sku_id: 商品skuid，可从获取佣金单列表接口获得。
         :type sku_id: int
-        :returns: GetOrderResponse 对象中的 commssion_order 表示佣金单结构。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderResponse]
+        :returns: GetOrderResponse 对象中的 commssion_order 表示佣金单结构。
+        :rtype: GetOrderResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/order/api_getorder.md
         """
@@ -36,7 +31,7 @@ class OrderAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/order/get",
             json=GetOrderRequest(order_id=order_id, sku_id=sku_id).to_payload(),
-            result_processor=account_response_parser(GetOrderResponse),
+            result_processor=response_parser(GetOrderResponse),
         )
 
     @validate_request
@@ -52,7 +47,7 @@ class OrderAPI(StoreAPI):
         order_id: Optional[str] = None,
         openfinderid: Optional[str] = None,
         sharer_appid: Optional[str] = None,
-    ) -> AccountResponse[GetOrderListResponse]:
+    ) -> GetOrderListResponse:
         """接口英文名：getorderlist
 
         该接口用于获取佣金单列表。
@@ -83,8 +78,8 @@ class OrderAPI(StoreAPI):
         :type openfinderid: Optional[str]
         :param sharer_appid: 用于查询推客，或者达人平台产生的订单数据。
         :type sharer_appid: Optional[str]
-        :returns: GetOrderListResponse 对象，包含 list、next_key、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderListResponse]
+        :returns: GetOrderListResponse 对象，包含 list、next_key、has_more。
+        :rtype: GetOrderListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/order/api_getorderlist.md
         """
@@ -102,5 +97,5 @@ class OrderAPI(StoreAPI):
                 openfinderid=openfinderid,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetOrderListResponse),
+            result_processor=response_parser(GetOrderListResponse),
         )

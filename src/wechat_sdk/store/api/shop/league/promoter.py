@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.league.promoter import (
     GetPromoterListRequest,
@@ -26,7 +22,7 @@ class PromoterAPI(StoreAPI):
         *,
         talent_appid: Optional[str] = None,
         talent_search_key: Optional[str] = None,
-    ) -> AccountResponse[GetPromoterResponse]:
+    ) -> GetPromoterResponse:
         """接口英文名：getpromoter
 
         该接口用于获取带货者详情信息。
@@ -35,8 +31,8 @@ class PromoterAPI(StoreAPI):
         :type talent_appid: Optional[str]
         :param talent_search_key: 带货者搜索参数，支持带货者appid和 视频号finder_id。
         :type talent_search_key: Optional[str]
-        :returns: GetPromoterResponse 对象中的 talent 表示带货者信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoterResponse]
+        :returns: GetPromoterResponse 对象中的 talent 表示带货者信息。
+        :rtype: GetPromoterResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_getpromoter.md
         """
@@ -46,13 +42,13 @@ class PromoterAPI(StoreAPI):
             json=GetPromoterRequest(
                 talent_appid=talent_appid, talent_search_key=talent_search_key
             ).to_payload(),
-            result_processor=account_response_parser(GetPromoterResponse),
+            result_processor=response_parser(GetPromoterResponse),
         )
 
     @validate_request
     def getpromoterlist(
         self, *, page_size: int, page_index: Optional[int] = 1
-    ) -> AccountResponse[GetPromoterListResponse]:
+    ) -> GetPromoterListResponse:
         """接口英文名：getpromoterlist
 
         该接口用于获取带货者列表。
@@ -61,8 +57,8 @@ class PromoterAPI(StoreAPI):
         :type page_size: int
         :param page_index: 页面下标，下标从1开始，默认为1。
         :type page_index: Optional[int]
-        :returns: GetPromoterListResponse 对象，包含 total_num、continue_flag、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoterListResponse]
+        :returns: GetPromoterListResponse 对象，包含 total_num、continue_flag、list。
+        :rtype: GetPromoterListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_getpromoterlist.md
         """
@@ -72,7 +68,7 @@ class PromoterAPI(StoreAPI):
             json=GetPromoterListRequest(
                 page_index=page_index, page_size=page_size
             ).to_payload(),
-            result_processor=account_response_parser(GetPromoterListResponse),
+            result_processor=response_parser(GetPromoterListResponse),
         )
 
     @validate_request
@@ -83,7 +79,7 @@ class PromoterAPI(StoreAPI):
         page_index: int = 1,
         page_size: int,
         talent_appid: str,
-    ) -> AccountResponse[GetTalentProductDataResponse]:
+    ) -> GetTalentProductDataResponse:
         """接口英文名：gettalentproductdata
 
         该接口用于获取带货者商品数据列表。
@@ -96,8 +92,8 @@ class PromoterAPI(StoreAPI):
         :type page_size: int
         :param talent_appid: 带货者appid。
         :type talent_appid: str
-        :returns: GetTalentProductDataResponse 对象，包含 total_num、continue_flag、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetTalentProductDataResponse]
+        :returns: GetTalentProductDataResponse 对象，包含 total_num、continue_flag、list。
+        :rtype: GetTalentProductDataResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_gettalentproductdata.md
         """
@@ -110,7 +106,7 @@ class PromoterAPI(StoreAPI):
                 page_size=page_size,
                 talent_appid=talent_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetTalentProductDataResponse),
+            result_processor=response_parser(GetTalentProductDataResponse),
         )
 
     @validate_request

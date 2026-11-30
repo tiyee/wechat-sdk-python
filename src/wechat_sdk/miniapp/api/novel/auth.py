@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.novel.auth import (
     AddBookauthbyappidRequest,
@@ -24,7 +20,7 @@ from wechat_sdk.miniapp.models.novel.auth import (
 
 class AuthAPI(MiniAppAPI):
     @validate_request
-    def addbookauth(self, books: List[JSON]) -> AccountResponse[AddBookAuthResponse]:
+    def addbookauth(self, books: List[JSON]) -> AddBookAuthResponse:
         """接口英文名：addBookAuth
 
         该接口用于新增账号-小说授权。
@@ -37,8 +33,8 @@ class AuthAPI(MiniAppAPI):
             - expire_time（数值）
 
         :type books: List[JSON]
-        :returns: 包含 results 的 AddBookAuthResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddBookAuthResponse]
+        :returns: 包含 results 的 AddBookAuthResponse 对象。
+        :rtype: AddBookAuthResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -49,13 +45,11 @@ class AuthAPI(MiniAppAPI):
             "POST",
             "/wxa/book/addbookauth",
             json=AddBookAuthRequest(books=books).to_payload(),
-            result_processor=account_response_parser(AddBookAuthResponse),
+            result_processor=response_parser(AddBookAuthResponse),
         )
 
     @validate_request
-    def addbookauthbyappid(
-        self, infos: List[JSON]
-    ) -> AccountResponse[AddBookauthbyappidResponse]:
+    def addbookauthbyappid(self, infos: List[JSON]) -> AddBookauthbyappidResponse:
         """接口英文名：addbookauthbyappid
 
         该接口用于新增账号-账号授权。
@@ -67,8 +61,8 @@ class AuthAPI(MiniAppAPI):
             - expire_time（数值，授权到期时间，unix时间戳，单位秒，按CST时区）
 
         :type infos: List[JSON]
-        :returns: AddBookauthbyappidResponse 对象中的 results 表示授权结果列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddBookauthbyappidResponse]
+        :returns: AddBookauthbyappidResponse 对象中的 results 表示授权结果列表。
+        :rtype: AddBookauthbyappidResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -79,7 +73,7 @@ class AuthAPI(MiniAppAPI):
             "POST",
             "/wxa/book/addbookauthbyappid",
             json=AddBookauthbyappidRequest(infos=infos).to_payload(),
-            result_processor=account_response_parser(AddBookauthbyappidResponse),
+            result_processor=response_parser(AddBookauthbyappidResponse),
         )
 
     @validate_request
@@ -141,7 +135,7 @@ class AuthAPI(MiniAppAPI):
         type: Optional[int] = None,
         is_sum: Optional[bool] = None,
         book_id: Optional[str] = None,
-    ) -> AccountResponse[QueryBookAuthResponse]:
+    ) -> QueryBookAuthResponse:
         """接口英文名：queryBookAuth
 
         该接口用于查看主授权关系列表-查看被授权关系列表。
@@ -156,8 +150,8 @@ class AuthAPI(MiniAppAPI):
         :type is_sum: Optional[bool]
         :param book_id: 过滤出等于该 book_id 的授权结果（查看被授权关系列表时无需填写）。
         :type book_id: Optional[str]
-        :returns: 包含 results 的 QueryBookAuthResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryBookAuthResponse]
+        :returns: 包含 results 的 QueryBookAuthResponse 对象。
+        :rtype: QueryBookAuthResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -170,7 +164,7 @@ class AuthAPI(MiniAppAPI):
             json=QueryBookAuthRequest(
                 type=type, offset=offset, count=count, is_sum=is_sum, book_id=book_id
             ).to_payload(),
-            result_processor=account_response_parser(QueryBookAuthResponse),
+            result_processor=response_parser(QueryBookAuthResponse),
         )
 
     @validate_request
@@ -182,7 +176,7 @@ class AuthAPI(MiniAppAPI):
         cursor: Optional[str] = None,
         grantor_appid: Optional[str] = None,
         book_ids: Optional[List[Any]] = None,
-    ) -> AccountResponse[QueryBookauthv2Response]:
+    ) -> QueryBookauthv2Response:
         """接口英文名：querybookauthv2
 
         该接口用于查看账号主授权关系列表。
@@ -197,8 +191,8 @@ class AuthAPI(MiniAppAPI):
         :type grantor_appid: Optional[str]
         :param book_ids: 用于查询指定小说的授权信息，上限一次 30 条。
         :type book_ids: Optional[List[Any]]
-        :returns: QueryBookauthv2Response 对象，包含 appid_results、next_cursor。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryBookauthv2Response]
+        :returns: QueryBookauthv2Response 对象，包含 appid_results、next_cursor。
+        :rtype: QueryBookauthv2Response
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -215,5 +209,5 @@ class AuthAPI(MiniAppAPI):
                 grantor_appid=grantor_appid,
                 book_ids=book_ids,
             ).to_payload(),
-            result_processor=account_response_parser(QueryBookauthv2Response),
+            result_processor=response_parser(QueryBookauthv2Response),
         )

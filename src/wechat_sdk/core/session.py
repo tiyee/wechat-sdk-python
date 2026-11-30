@@ -15,7 +15,6 @@ import httpx
 from pydantic import ValidationError
 
 from wechat_sdk.core.models import AccessTokenResponse
-from wechat_sdk.core.responses import AccountResponse
 
 if TYPE_CHECKING:
     from .._transport import ClientSession
@@ -48,7 +47,7 @@ class MemoryTokenStore:
 
 
 def _cached_access_token(
-    client: "ClientSession", fetch: Callable[[], AccountResponse[AccessTokenResponse]]
+    client: "ClientSession", fetch: Callable[[], AccessTokenResponse]
 ) -> str:
     store = client.token_store
     assert store is not None
@@ -73,10 +72,6 @@ def _cached_access_token(
         raise client.system_error(
             "Invalid WeChat stable access token response", client=client
         ) from None
-    if not isinstance(data, AccessTokenResponse):
-        raise client.system_error(
-            "Invalid WeChat stable access token response", client=client
-        )
     token = data.access_token
     ttl = data.expires_in
     refresh_at = now + ttl - min(60, ttl / 10)

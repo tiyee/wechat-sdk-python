@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.qrcode_link.url_scheme import (
     GenerateNFCSchemeRequest,
@@ -24,7 +21,7 @@ class UrlSchemeAPI(MiniAppAPI):
         *,
         jump_wxa: Optional[JSON] = None,
         sn: Optional[str] = None,
-    ) -> AccountResponse[GenerateNfcSchemeResponse]:
+    ) -> GenerateNfcSchemeResponse:
         """接口英文名：generateNFCScheme
 
         该接口用于获取NFC的小程序scheme。
@@ -40,8 +37,8 @@ class UrlSchemeAPI(MiniAppAPI):
         :type jump_wxa: Optional[JSON]
         :param sn: scheme对应的设备sn，仅一机一码时填写。
         :type sn: Optional[str]
-        :returns: GenerateNfcSchemeResponse 对象中的 openlink 表示生成的小程序 scheme 码。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GenerateNfcSchemeResponse]
+        :returns: GenerateNfcSchemeResponse 对象中的 openlink 表示生成的小程序 scheme 码。
+        :rtype: GenerateNfcSchemeResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -54,7 +51,7 @@ class UrlSchemeAPI(MiniAppAPI):
             json=GenerateNFCSchemeRequest(
                 jump_wxa=jump_wxa, model_id=model_id, sn=sn
             ).to_payload(),
-            result_processor=account_response_parser(GenerateNfcSchemeResponse),
+            result_processor=response_parser(GenerateNfcSchemeResponse),
         )
 
     @validate_request
@@ -66,7 +63,7 @@ class UrlSchemeAPI(MiniAppAPI):
         expire_type: Optional[int] = 0,
         expire_interval: Optional[int] = None,
         is_expire: Optional[bool] = None,
-    ) -> AccountResponse[GenerateSchemeResponse]:
+    ) -> GenerateSchemeResponse:
         """接口英文名：generateScheme
 
         该接口用于获取加密scheme码。
@@ -86,8 +83,8 @@ class UrlSchemeAPI(MiniAppAPI):
         :type expire_interval: Optional[int]
         :param is_expire: 是否设置链接的失效时间。
         :type is_expire: Optional[bool]
-        :returns: GenerateSchemeResponse 对象中的 openlink 表示生成的小程序 scheme 码。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GenerateSchemeResponse]
+        :returns: GenerateSchemeResponse 对象中的 openlink 表示生成的小程序 scheme 码。
+        :rtype: GenerateSchemeResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -104,7 +101,7 @@ class UrlSchemeAPI(MiniAppAPI):
                 expire_interval=expire_interval,
                 is_expire=is_expire,
             ).to_payload(),
-            result_processor=account_response_parser(GenerateSchemeResponse),
+            result_processor=response_parser(GenerateSchemeResponse),
         )
 
     @validate_request
@@ -113,7 +110,7 @@ class UrlSchemeAPI(MiniAppAPI):
         *,
         scheme: Optional[str] = None,
         query_type: Optional[int] = None,
-    ) -> AccountResponse[QuerySchemeResponse]:
+    ) -> QuerySchemeResponse:
         """接口英文名：queryScheme
 
         该接口用于查询scheme码。
@@ -122,8 +119,8 @@ class UrlSchemeAPI(MiniAppAPI):
         :type scheme: Optional[str]
         :param query_type: 查询类型。
         :type query_type: Optional[int]
-        :returns: QuerySchemeResponse 对象，包含 scheme_info、quota_info。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QuerySchemeResponse]
+        :returns: QuerySchemeResponse 对象，包含 scheme_info、quota_info。
+        :rtype: QuerySchemeResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -134,5 +131,5 @@ class UrlSchemeAPI(MiniAppAPI):
             "POST",
             "/wxa/queryscheme",
             json=QuerySchemeRequest(scheme=scheme, query_type=query_type).to_payload(),
-            result_processor=account_response_parser(QuerySchemeResponse),
+            result_processor=response_parser(QuerySchemeResponse),
         )

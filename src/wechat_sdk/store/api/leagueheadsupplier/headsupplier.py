@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.headsupplier import (
     GetShopListRequest,
@@ -21,15 +17,15 @@ from wechat_sdk.store.models.leagueheadsupplier.headsupplier import (
 
 class HeadsupplierAPI(StoreAPI):
     @validate_request
-    def getshop(self, *, appid: str) -> AccountResponse[GetShopResponse]:
+    def getshop(self, *, appid: str) -> GetShopResponse:
         """接口英文名：getshop
 
         该接口用于获取合作小店详情。
 
         :param appid: 小店的appid。
         :type appid: str
-        :returns: GetShopResponse 对象中的 shop_detail 表示小店详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopResponse]
+        :returns: GetShopResponse 对象中的 shop_detail 表示小店详情。
+        :rtype: GetShopResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/headsupplier/api_getshop.md
         """
@@ -37,13 +33,13 @@ class HeadsupplierAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/shop/get",
             json=GetShopRequest(appid=appid).to_payload(),
-            result_processor=account_response_parser(GetShopResponse),
+            result_processor=response_parser(GetShopResponse),
         )
 
     @validate_request
     def getshoplist(
         self, *, page_size: int, next_key: Optional[str] = None
-    ) -> AccountResponse[GetShopListResponse]:
+    ) -> GetShopListResponse:
         """接口英文名：getshoplist
 
         该接口用于获取合作小店列表。
@@ -52,8 +48,8 @@ class HeadsupplierAPI(StoreAPI):
         :type page_size: int
         :param next_key: 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。
         :type next_key: Optional[str]
-        :returns: GetShopListResponse 对象，包含 shop_list、next_key、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopListResponse]
+        :returns: GetShopListResponse 对象，包含 shop_list、next_key、has_more。
+        :rtype: GetShopListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/headsupplier/api_getshoplist.md
         """
@@ -63,21 +59,19 @@ class HeadsupplierAPI(StoreAPI):
             json=GetShopListRequest(
                 page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetShopListResponse),
+            result_processor=response_parser(GetShopListResponse),
         )
 
     @validate_request
-    def getshoplocktime(
-        self, *, shop_appid: str
-    ) -> AccountResponse[GetShopLockTimeResponse]:
+    def getshoplocktime(self, *, shop_appid: str) -> GetShopLockTimeResponse:
         """接口英文名：getshoplocktime
 
         该接口用于获取店铺自定义的推广锁客时效。
 
         :param shop_appid: 指定查询的店铺。
         :type shop_appid: str
-        :returns: GetShopLockTimeResponse 对象，包含 shopsetting_product_click_lock_day、shopsetting_product_order_lock_day、shopsetting_content_click_lock_day、shopsetting_content_order_lock_day 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopLockTimeResponse]
+        :returns: GetShopLockTimeResponse 对象，包含 shopsetting_product_click_lock_day、shopsetting_product_order_lock_day、shopsetting_content_click_lock_day、shopsetting_content_order_lock_day 等字段。
+        :rtype: GetShopLockTimeResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/headsupplier/api_getshoplocktime.md
         """
@@ -85,7 +79,7 @@ class HeadsupplierAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/lockcustomertime/getlocktime",
             json=GetShopLockTimeRequest(shop_appid=shop_appid).to_payload(),
-            result_processor=account_response_parser(GetShopLockTimeResponse),
+            result_processor=response_parser(GetShopLockTimeResponse),
         )
 
     @validate_request

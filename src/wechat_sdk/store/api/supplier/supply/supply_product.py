@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.supply.supply_product import (
     AddSupplyProductRequest,
@@ -35,7 +31,7 @@ class SupplyProductAPI(StoreAPI):
     @validate_request
     def getcategoryproductrule(
         self, *, cat_id: int, release_mode: int, brand_id: Optional[int] = None
-    ) -> AccountResponse[GetCategoryProductRuleResponse]:
+    ) -> GetCategoryProductRuleResponse:
         """接口英文名：getcategoryproductrule
 
         该接口用于获取类目下商品发布规则。
@@ -46,8 +42,8 @@ class SupplyProductAPI(StoreAPI):
         :type release_mode: int
         :param brand_id: 品牌ID。
         :type brand_id: Optional[int]
-        :returns: GetCategoryProductRuleResponse 对象，包含 info、product_attr_list、sale_attr_list、product_qua_list 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCategoryProductRuleResponse]
+        :returns: GetCategoryProductRuleResponse 对象，包含 info、product_attr_list、sale_attr_list、product_qua_list 等字段。
+        :rtype: GetCategoryProductRuleResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getcategoryproductrule.md
         """
@@ -57,7 +53,7 @@ class SupplyProductAPI(StoreAPI):
             json=GetCategoryProductRuleRequest(
                 cat_id=cat_id, release_mode=release_mode, brand_id=brand_id
             ).to_payload(),
-            result_processor=account_response_parser(GetCategoryProductRuleResponse),
+            result_processor=response_parser(GetCategoryProductRuleResponse),
         )
 
     @validate_request
@@ -83,7 +79,7 @@ class SupplyProductAPI(StoreAPI):
         after_sale_info: Optional[JSON] = None,
         size_chart: Optional[JSON] = None,
         listing: Optional[int] = 0,
-    ) -> AccountResponse[AddSupplyProductResponse]:
+    ) -> AddSupplyProductResponse:
         """接口英文名：addsupplyproduct
 
         该接口用于添加货品。
@@ -172,8 +168,8 @@ class SupplyProductAPI(StoreAPI):
         :type size_chart: Optional[JSON]
         :param listing: 添加完成后是否立即上架。0=否（默认），1=是。
         :type listing: Optional[int]
-        :returns: AddSupplyProductResponse 对象，业务结果位于 data，其中的字段有 product_id、create_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddSupplyProductResponse]
+        :returns: AddSupplyProductResponse 对象，业务结果位于 data，其中的字段有 product_id、create_time。
+        :rtype: AddSupplyProductResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_addsupplyproduct.md
         """
@@ -201,7 +197,7 @@ class SupplyProductAPI(StoreAPI):
                 size_chart=size_chart,
                 listing=listing,
             ).to_payload(),
-            result_processor=account_response_parser(AddSupplyProductResponse),
+            result_processor=response_parser(AddSupplyProductResponse),
         )
 
     @validate_request
@@ -227,7 +223,7 @@ class SupplyProductAPI(StoreAPI):
         after_sale_info: Optional[JSON] = None,
         size_chart: Optional[JSON] = None,
         listing: Optional[int] = 0,
-    ) -> AccountResponse[UpdateSupplyProductResponse]:
+    ) -> UpdateSupplyProductResponse:
         """接口英文名：updatesupplyproduct
 
         该接口用于更新货品。
@@ -317,8 +313,8 @@ class SupplyProductAPI(StoreAPI):
         :type size_chart: Optional[JSON]
         :param listing: 更新完成后是否立即上架。0=否（默认），1=是。
         :type listing: Optional[int]
-        :returns: UpdateSupplyProductResponse 对象，业务结果位于 data，其中的字段有 product_id、update_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateSupplyProductResponse]
+        :returns: UpdateSupplyProductResponse 对象，业务结果位于 data，其中的字段有 product_id、update_time。
+        :rtype: UpdateSupplyProductResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_updatesupplyproduct.md
         """
@@ -346,13 +342,13 @@ class SupplyProductAPI(StoreAPI):
                 size_chart=size_chart,
                 listing=listing,
             ).to_payload(),
-            result_processor=account_response_parser(UpdateSupplyProductResponse),
+            result_processor=response_parser(UpdateSupplyProductResponse),
         )
 
     @validate_request
     def getsupplyproduct(
         self, *, product_id: str, data_type: Optional[int] = 1
-    ) -> AccountResponse[GetSupplyProductResponse]:
+    ) -> GetSupplyProductResponse:
         """接口英文名：getsupplyproduct
 
         该接口用于获取货品详情。
@@ -361,8 +357,8 @@ class SupplyProductAPI(StoreAPI):
         :type product_id: str
         :param data_type: 默认取1 1:获取线上数据 2:获取草稿数据 3:同时获取线上和草稿数据（注意：上架过的货品才有线上数据）。
         :type data_type: Optional[int]
-        :returns: GetSupplyProductResponse 对象，包含 product、edit_product。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSupplyProductResponse]
+        :returns: GetSupplyProductResponse 对象，包含 product、edit_product。
+        :rtype: GetSupplyProductResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getsupplyproduct.md
         """
@@ -372,7 +368,7 @@ class SupplyProductAPI(StoreAPI):
             json=GetSupplyProductRequest(
                 product_id=product_id, data_type=data_type
             ).to_payload(),
-            result_processor=account_response_parser(GetSupplyProductResponse),
+            result_processor=response_parser(GetSupplyProductResponse),
         )
 
     @validate_request
@@ -382,7 +378,7 @@ class SupplyProductAPI(StoreAPI):
         page_size: int = 10,
         status: Optional[int] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetSupplyProductListResponse]:
+    ) -> GetSupplyProductListResponse:
         """接口英文名：getsupplyproductlist
 
         该接口用于获取货品列表。
@@ -393,8 +389,8 @@ class SupplyProductAPI(StoreAPI):
         :type status: Optional[int]
         :param next_key: 由上次请求返回，记录翻页的上下文。
         :type next_key: Optional[str]
-        :returns: GetSupplyProductListResponse 对象，包含 product_ids、next_key、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSupplyProductListResponse]
+        :returns: GetSupplyProductListResponse 对象，包含 product_ids、next_key、total_num。
+        :rtype: GetSupplyProductListResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getsupplyproductlist.md
         """
@@ -404,7 +400,7 @@ class SupplyProductAPI(StoreAPI):
             json=GetSupplyProductListRequest(
                 status=status, page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetSupplyProductListResponse),
+            result_processor=response_parser(GetSupplyProductListResponse),
         )
 
     @validate_request
@@ -564,7 +560,7 @@ class SupplyProductAPI(StoreAPI):
         head_imgs: List[Any],
         title: Optional[str] = None,
         cat_id: Optional[str] = None,
-    ) -> AccountResponse[ProductClassifyResponse]:
+    ) -> ProductClassifyResponse:
         """接口英文名：product_classify
 
         该接口用于根据商品信息推荐类目。
@@ -577,8 +573,8 @@ class SupplyProductAPI(StoreAPI):
         :type title: Optional[str]
         :param cat_id: 类目 id, 请求类型为 2 时必填。
         :type cat_id: Optional[str]
-        :returns: ProductClassifyResponse 对象，包含 categories、wrong_cat。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ProductClassifyResponse]
+        :returns: ProductClassifyResponse 对象，包含 categories、wrong_cat。
+        :rtype: ProductClassifyResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_product_classify.md
         """
@@ -588,7 +584,7 @@ class SupplyProductAPI(StoreAPI):
             json=ProductClassifyRequest(
                 req_type=req_type, title=title, head_imgs=head_imgs, cat_id=cat_id
             ).to_payload(),
-            result_processor=account_response_parser(ProductClassifyResponse),
+            result_processor=response_parser(ProductClassifyResponse),
         )
 
     @validate_request
@@ -601,7 +597,7 @@ class SupplyProductAPI(StoreAPI):
         external_category_name: Optional[str] = None,
         detail_imgs: Optional[List[Any]] = None,
         external_attributes: Optional[List[JSON]] = None,
-    ) -> AccountResponse[ExternalProductMapPingNewResponse]:
+    ) -> ExternalProductMapPingNewResponse:
         """接口英文名：externalproductmappingnew
 
         该接口用于映射并推荐商品属性。
@@ -623,8 +619,8 @@ class SupplyProductAPI(StoreAPI):
             - value（str，外部属性值）
 
         :type external_attributes: Optional[List[JSON]]
-        :returns: ExternalProductMapPingNewResponse 对象中的 attributes 表示映射属性结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ExternalProductMapPingNewResponse]
+        :returns: ExternalProductMapPingNewResponse 对象中的 attributes 表示映射属性结果。
+        :rtype: ExternalProductMapPingNewResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_externalproductmappingnew.md
         """
@@ -639,5 +635,5 @@ class SupplyProductAPI(StoreAPI):
                 title=title,
                 external_attributes=external_attributes,
             ).to_payload(),
-            result_processor=account_response_parser(ExternalProductMapPingNewResponse),
+            result_processor=response_parser(ExternalProductMapPingNewResponse),
         )

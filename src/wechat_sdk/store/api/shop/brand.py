@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.brand import (
     AddBrandLogicRequest,
@@ -28,7 +24,7 @@ from wechat_sdk.store.models.shop.brand import (
 
 class BrandAPI(StoreAPI):
     @validate_request
-    def addbrandlogic(self, *, brand: JSON) -> AccountResponse[AddBrandLogicResponse]:
+    def addbrandlogic(self, *, brand: JSON) -> AddBrandLogicResponse:
         """接口英文名：addbrandlogic
 
         该接口用于新增品牌资质。
@@ -46,8 +42,8 @@ class BrandAPI(StoreAPI):
             - grant_details（对象，品牌信息）
 
         :type brand: JSON
-        :returns: AddBrandLogicResponse 对象中的 audit_id 表示审核单 ID，提交审核成功后返回。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddBrandLogicResponse]
+        :returns: AddBrandLogicResponse 对象中的 audit_id 表示审核单 ID，提交审核成功后返回。
+        :rtype: AddBrandLogicResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/brand/api_addbrandlogic.md
         """
@@ -55,13 +51,13 @@ class BrandAPI(StoreAPI):
             "POST",
             "/shop/ec/brand/add",
             json=AddBrandLogicRequest(brand=brand).to_payload(),
-            result_processor=account_response_parser(AddBrandLogicResponse),
+            result_processor=response_parser(AddBrandLogicResponse),
         )
 
     @validate_request
     def getallbrandslogic(
         self, *, page_size: int = 10, next_key: Optional[str] = None
-    ) -> AccountResponse[GetAllBrandsLogicResponse]:
+    ) -> GetAllBrandsLogicResponse:
         """接口英文名：getallbrandslogic
 
         该接口用于获取品牌库列表。
@@ -70,8 +66,8 @@ class BrandAPI(StoreAPI):
         :type page_size: int
         :param next_key: 由上次请求返回，记录翻页的上下文，传入时会从上次返回的结果往后翻一页，不传则默认获取第一页数据。
         :type next_key: Optional[str]
-        :returns: GetAllBrandsLogicResponse 对象，包含 brands、next_key、continue_flag。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAllBrandsLogicResponse]
+        :returns: GetAllBrandsLogicResponse 对象，包含 brands、next_key、continue_flag。
+        :rtype: GetAllBrandsLogicResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/brand/api_getallbrandslogic.md
         """
@@ -81,7 +77,7 @@ class BrandAPI(StoreAPI):
             json=GetAllBrandsLogicRequest(
                 page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetAllBrandsLogicResponse),
+            result_processor=response_parser(GetAllBrandsLogicResponse),
         )
 
     @validate_request
@@ -129,15 +125,15 @@ class BrandAPI(StoreAPI):
         )
 
     @validate_request
-    def getbrandlogic(self, *, brand_id: str) -> AccountResponse[GetBrandLogicResponse]:
+    def getbrandlogic(self, *, brand_id: str) -> GetBrandLogicResponse:
         """接口英文名：getbrandlogic
 
         该接口用于获取品牌资质申请详情。
 
         :param brand_id: 品牌库中的品牌编号。
         :type brand_id: str
-        :returns: GetBrandLogicResponse 对象中的 brand 表示品牌资质详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBrandLogicResponse]
+        :returns: GetBrandLogicResponse 对象中的 brand 表示品牌资质详情。
+        :rtype: GetBrandLogicResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/brand/api_getbrandlogic.md
         """
@@ -145,7 +141,7 @@ class BrandAPI(StoreAPI):
             "POST",
             "/channels/ec/brand/get",
             json=GetBrandLogicRequest(brand_id=brand_id).to_payload(),
-            result_processor=account_response_parser(GetBrandLogicResponse),
+            result_processor=response_parser(GetBrandLogicResponse),
         )
 
     @validate_request
@@ -155,7 +151,7 @@ class BrandAPI(StoreAPI):
         page_size: int = 10,
         status: Optional[int] = 0,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetBrandListLogicResponse]:
+    ) -> GetBrandListLogicResponse:
         """接口英文名：getbrandlistlogic
 
         该接口用于获取品牌资质申请列表。
@@ -166,8 +162,8 @@ class BrandAPI(StoreAPI):
         :type status: Optional[int]
         :param next_key: 翻页游标，首次请求传空，后续传上一次返回的 next_key，当 next_key 返回空时表示已到最后一页。
         :type next_key: Optional[str]
-        :returns: GetBrandListLogicResponse 对象，包含 brands、total_num、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBrandListLogicResponse]
+        :returns: GetBrandListLogicResponse 对象，包含 brands、total_num、next_key。
+        :rtype: GetBrandListLogicResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/brand/api_getbrandlistlogic.md
         """
@@ -177,13 +173,11 @@ class BrandAPI(StoreAPI):
             json=GetBrandListLogicRequest(
                 page_size=page_size, status=status, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetBrandListLogicResponse),
+            result_processor=response_parser(GetBrandListLogicResponse),
         )
 
     @validate_request
-    def updatebrandlogic(
-        self, *, brand: JSON
-    ) -> AccountResponse[UpdateBrandLogicResponse]:
+    def updatebrandlogic(self, *, brand: JSON) -> UpdateBrandLogicResponse:
         """接口英文名：updatebrandlogic
 
         该接口用于更新品牌资质。
@@ -201,8 +195,8 @@ class BrandAPI(StoreAPI):
             - grant_details（对象，品牌信息）
 
         :type brand: JSON
-        :returns: UpdateBrandLogicResponse 对象中的 audit_id 表示审核单 ID，提交审核成功后返回。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateBrandLogicResponse]
+        :returns: UpdateBrandLogicResponse 对象中的 audit_id 表示审核单 ID，提交审核成功后返回。
+        :rtype: UpdateBrandLogicResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/brand/api_updatebrandlogic.md
         """
@@ -210,13 +204,13 @@ class BrandAPI(StoreAPI):
             "POST",
             "/channels/ec/brand/update",
             json=UpdateBrandLogicRequest(brand=brand).to_payload(),
-            result_processor=account_response_parser(UpdateBrandLogicResponse),
+            result_processor=response_parser(UpdateBrandLogicResponse),
         )
 
     @validate_request
     def getvalidbrandlistlogic(
         self, *, page_size: int = 10, next_key: Optional[str] = None
-    ) -> AccountResponse[GetValidBrandListLogicResponse]:
+    ) -> GetValidBrandListLogicResponse:
         """接口英文名：getvalidbrandlistlogic
 
         该接口用于获取生效中的品牌资质列表。
@@ -225,8 +219,8 @@ class BrandAPI(StoreAPI):
         :type page_size: int
         :param next_key: 翻页游标，由上次请求返回，传入时从上次返回的结果往后翻一页，不传则默认获取第一页。
         :type next_key: Optional[str]
-        :returns: GetValidBrandListLogicResponse 对象，包含 brands、total_num、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetValidBrandListLogicResponse]
+        :returns: GetValidBrandListLogicResponse 对象，包含 brands、total_num、next_key。
+        :rtype: GetValidBrandListLogicResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/brand/api_getvalidbrandlistlogic.md
         """
@@ -236,5 +230,5 @@ class BrandAPI(StoreAPI):
             json=GetValidBrandListLogicRequest(
                 page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetValidBrandListLogicResponse),
+            result_processor=response_parser(GetValidBrandListLogicResponse),
         )

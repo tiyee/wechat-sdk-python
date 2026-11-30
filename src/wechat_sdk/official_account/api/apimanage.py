@@ -1,11 +1,7 @@
 """微信公众号 apimanage 接口。"""
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.apimanage import (
     ApiQuotaResponse,
     ClearApiQuotaRequest,
@@ -101,15 +97,15 @@ class APIManageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getapiquota(self, cgi_path: str) -> AccountResponse[ApiQuotaResponse]:
+    def getapiquota(self, cgi_path: str) -> ApiQuotaResponse:
         """接口英文名：getApiQuota
 
         该接口用于查询指定接口的调用额度、已用次数和频率限制。
 
         :param cgi_path: api的请求地址，例如"/cgi-bin/message/custom/send";不要前缀“。
         :type cgi_path: str
-        :returns: ApiQuotaResponse 对象，包含 quota、rate_limit、component_rate_limit。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ApiQuotaResponse]
+        :returns: ApiQuotaResponse 对象，包含 quota、rate_limit、component_rate_limit。
+        :rtype: ApiQuotaResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getapiquota.html
@@ -121,19 +117,19 @@ class APIManageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/openapi/quota/get",
             json=GetApiQuotaRequest(cgi_path=cgi_path).to_payload(),
-            result_processor=account_response_parser(ApiQuotaResponse),
+            result_processor=response_parser(ApiQuotaResponse),
         )
 
     @validate_request
-    def getridinfo(self, rid: str) -> AccountResponse[RidInfoResponse]:
+    def getridinfo(self, rid: str) -> RidInfoResponse:
         """接口英文名：getRidInfo
 
         该接口用于根据错误响应中的 rid 查询请求详情，辅助排查调用失败的原因。
 
         :param rid: 调用接口报错返回的rid。
         :type rid: str
-        :returns: RidInfoResponse 对象中的 request 表示该rid对应的请求详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RidInfoResponse]
+        :returns: RidInfoResponse 对象中的 request 表示该rid对应的请求详情。
+        :rtype: RidInfoResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getridinfo.html
@@ -145,5 +141,5 @@ class APIManageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/openapi/rid/get",
             json=GetRidInfoRequest(rid=rid).to_payload(),
-            result_processor=account_response_parser(RidInfoResponse),
+            result_processor=response_parser(RidInfoResponse),
         )

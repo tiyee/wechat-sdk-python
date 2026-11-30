@@ -11,11 +11,7 @@ from wechat_sdk.channels.models.windowproduct import (
     StatusResponse,
 )
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 
 
 class WindowProductAPI(ChannelsAPI):
@@ -56,7 +52,7 @@ class WindowProductAPI(ChannelsAPI):
     @validate_request
     def getwindowproduct(
         self, *, product_id: str, appid: str, need_cps_product: Optional[bool] = None
-    ) -> AccountResponse[GetWindowProductResponse]:
+    ) -> GetWindowProductResponse:
         """接口英文名：getwindowproduct
 
         该接口用于获取橱窗商品详情。
@@ -67,8 +63,8 @@ class WindowProductAPI(ChannelsAPI):
         :type appid: str
         :param need_cps_product: 是否查询带货商品。
         :type need_cps_product: Optional[bool]
-        :returns: GetWindowProductResponse 对象，包含 product、cps_products。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWindowProductResponse]
+        :returns: GetWindowProductResponse 对象，包含 product、cps_products。
+        :rtype: GetWindowProductResponse
 
         https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_getwindowproduct.md
         """
@@ -78,7 +74,7 @@ class WindowProductAPI(ChannelsAPI):
             json=GetWindowProductRequest(
                 product_id=product_id, appid=appid, need_cps_product=need_cps_product
             ).to_payload(),
-            result_processor=account_response_parser(GetWindowProductResponse),
+            result_processor=response_parser(GetWindowProductResponse),
         )
 
     @validate_request
@@ -92,7 +88,7 @@ class WindowProductAPI(ChannelsAPI):
         last_buffer: Optional[str] = None,
         need_total_num: Optional[bool] = None,
         query_cps_product: Optional[bool] = None,
-    ) -> AccountResponse[GetWindowProductListResponse]:
+    ) -> GetWindowProductListResponse:
         """接口英文名：getwindowproductlist
 
         该接口用于获取已添加到橱窗的商品列表。
@@ -111,8 +107,8 @@ class WindowProductAPI(ChannelsAPI):
         :type need_total_num: Optional[bool]
         :param query_cps_product: 是否仅查询橱窗中的带货商品。
         :type query_cps_product: Optional[bool]
-        :returns: GetWindowProductListResponse 对象，包含 products、last_buffer、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWindowProductListResponse]
+        :returns: GetWindowProductListResponse 对象，包含 products、last_buffer、total_num。
+        :rtype: GetWindowProductListResponse
 
         https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_getwindowproductlist.md
         """
@@ -128,7 +124,7 @@ class WindowProductAPI(ChannelsAPI):
                 need_total_num=need_total_num,
                 query_cps_product=query_cps_product,
             ).to_payload(),
-            result_processor=account_response_parser(GetWindowProductListResponse),
+            result_processor=response_parser(GetWindowProductListResponse),
         )
 
     @validate_request

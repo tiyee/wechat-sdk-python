@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.article import (
     GetShopmparticlelistRequest,
@@ -25,7 +22,7 @@ class ArticleAPI(StoreAPI):
         promoter_type: int,
         sharer_appid: str,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetShopmparticlelistResponse]:
+    ) -> GetShopmparticlelistResponse:
         """接口英文名：getshopmparticlelist
 
         该接口用于获取小店关联账号的文章列表。
@@ -42,8 +39,8 @@ class ArticleAPI(StoreAPI):
         :type sharer_appid: str
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetShopmparticlelistResponse 对象，包含 next_key、has_more、article_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopmparticlelistResponse]
+        :returns: GetShopmparticlelistResponse 对象，包含 next_key、has_more、article_list。
+        :rtype: GetShopmparticlelistResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/article/api_getshopmparticlelist.md
         """
@@ -58,7 +55,7 @@ class ArticleAPI(StoreAPI):
                 promoter_type=promoter_type,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetShopmparticlelistResponse),
+            result_processor=response_parser(GetShopmparticlelistResponse),
         )
 
     @validate_request
@@ -70,7 +67,7 @@ class ArticleAPI(StoreAPI):
         next_key: Optional[str] = None,
         sharer_appid: Optional[str] = None,
         biz_appid: Optional[str] = None,
-    ) -> AccountResponse[GetTalentBizArticleListResponse]:
+    ) -> GetTalentBizArticleListResponse:
         """接口英文名：gettalentbizarticlelist
 
         该接口用于获取某个带货者可推广文章列表。
@@ -85,8 +82,8 @@ class ArticleAPI(StoreAPI):
         :type sharer_appid: Optional[str]
         :param biz_appid: 公众号 appid。
         :type biz_appid: Optional[str]
-        :returns: GetTalentBizArticleListResponse 对象，包含 next_key、has_more、article_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetTalentBizArticleListResponse]
+        :returns: GetTalentBizArticleListResponse 对象，包含 next_key、has_more、article_list。
+        :rtype: GetTalentBizArticleListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/article/api_gettalentbizarticlelist.md
         """
@@ -100,5 +97,5 @@ class ArticleAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 biz_appid=biz_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetTalentBizArticleListResponse),
+            result_processor=response_parser(GetTalentBizArticleListResponse),
         )

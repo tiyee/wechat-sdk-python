@@ -6,10 +6,7 @@ from wechat_sdk.channels.models.locallife.cancel import (
     WithdrawConsumeResponse,
 )
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 
 
 class CancelAPI(ChannelsAPI):
@@ -20,7 +17,7 @@ class CancelAPI(ChannelsAPI):
         revoke_request_no: str,
         reovke_vouchers: List[JSON],
         consume_request_no: Optional[str] = None,
-    ) -> AccountResponse[WithdrawConsumeResponse]:
+    ) -> WithdrawConsumeResponse:
         """接口英文名：withdrawconsume
 
         该接口用于撤销用户团购券的核销记录。
@@ -38,8 +35,8 @@ class CancelAPI(ChannelsAPI):
         :type reovke_vouchers: List[JSON]
         :param consume_request_no: 撤销核销次卡时必须要传此字段，说明撤销的核销单号。
         :type consume_request_no: Optional[str]
-        :returns: WithdrawConsumeResponse 对象，包含 voucher_list、fail_voucher_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[WithdrawConsumeResponse]
+        :returns: WithdrawConsumeResponse 对象，包含 voucher_list、fail_voucher_list。
+        :rtype: WithdrawConsumeResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/cancel/api_withdrawconsume.md
         """
@@ -51,5 +48,5 @@ class CancelAPI(ChannelsAPI):
                 reovke_vouchers=reovke_vouchers,
                 consume_request_no=consume_request_no,
             ).to_payload(),
-            result_processor=account_response_parser(WithdrawConsumeResponse),
+            result_processor=response_parser(WithdrawConsumeResponse),
         )

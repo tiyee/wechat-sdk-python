@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.express_search import (
     GetDeliveryListResponse,
@@ -20,13 +16,13 @@ from wechat_sdk.miniapp.models.weixin_express.express_search import (
 
 class ExpressSearchAPI(MiniAppAPI):
     @validate_request
-    def get_delivery_list(self) -> AccountResponse[GetDeliveryListResponse]:
+    def get_delivery_list(self) -> GetDeliveryListResponse:
         """接口英文名：get_delivery_list
 
         该接口用于获取运力id列表。
 
-        :returns: GetDeliveryListResponse 对象，包含 delivery_list、count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDeliveryListResponse]
+        :returns: GetDeliveryListResponse 对象，包含 delivery_list、count。
+        :rtype: GetDeliveryListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -36,7 +32,7 @@ class ExpressSearchAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/delivery/open_msg/get_delivery_list",
-            result_processor=account_response_parser(GetDeliveryListResponse),
+            result_processor=response_parser(GetDeliveryListResponse),
         )
 
     @validate_request
@@ -45,7 +41,7 @@ class ExpressSearchAPI(MiniAppAPI):
         waybill_token: str,
         *,
         openid: Optional[str] = None,
-    ) -> AccountResponse[QueryTraceResponse]:
+    ) -> QueryTraceResponse:
         """接口英文名：query_trace
 
         该接口用于查询运单。
@@ -54,8 +50,8 @@ class ExpressSearchAPI(MiniAppAPI):
         :type waybill_token: str
         :param openid: 用户openid。
         :type openid: Optional[str]
-        :returns: QueryTraceResponse 对象，包含 waybill_info、shop_info、delivery_info。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryTraceResponse]
+        :returns: QueryTraceResponse 对象，包含 waybill_info、shop_info、delivery_info。
+        :rtype: QueryTraceResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -68,7 +64,7 @@ class ExpressSearchAPI(MiniAppAPI):
             json=QueryTraceRequest(
                 waybill_token=waybill_token, openid=openid
             ).to_payload(),
-            result_processor=account_response_parser(QueryTraceResponse),
+            result_processor=response_parser(QueryTraceResponse),
         )
 
     @validate_request
@@ -83,7 +79,7 @@ class ExpressSearchAPI(MiniAppAPI):
         order_detail_path: Optional[str] = None,
         sender_phone: Optional[str] = None,
         delivery_id: Optional[str] = None,
-    ) -> AccountResponse[TraceWaybillResponse]:
+    ) -> TraceWaybillResponse:
         """接口英文名：trace_waybill
 
         该接口用于向微信物流服务上传运单信息。
@@ -107,8 +103,8 @@ class ExpressSearchAPI(MiniAppAPI):
         :type sender_phone: Optional[str]
         :param delivery_id: 运力id（运单号所属运力公司id），该字段从 get_delivery_list获取。
         :type delivery_id: Optional[str]
-        :returns: TraceWaybillResponse 对象中的 waybill_token 表示查询id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[TraceWaybillResponse]
+        :returns: TraceWaybillResponse 对象中的 waybill_token 表示查询id。
+        :rtype: TraceWaybillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -128,7 +124,7 @@ class ExpressSearchAPI(MiniAppAPI):
                 order_detail_path=order_detail_path,
                 delivery_id=delivery_id,
             ).to_payload(),
-            result_processor=account_response_parser(TraceWaybillResponse),
+            result_processor=response_parser(TraceWaybillResponse),
         )
 
     @validate_request

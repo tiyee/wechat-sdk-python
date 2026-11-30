@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.auth import (
     GetTicketParams,
     GetTicketResponse,
@@ -28,15 +24,15 @@ from ...base_api import OfficialAccountAPI
 
 class InvoiceAuthAPI(OfficialAccountAPI):
     @validate_request
-    def getticket(self, *, type: str = "wx_card") -> AccountResponse[GetTicketResponse]:
+    def getticket(self, *, type: str = "wx_card") -> GetTicketResponse:
         """接口英文名：getTicket
 
         该接口用于获取微信卡券签名所需的临时票据，用于发票授权。
 
         :param type: ticket 类型，jsapi 为 js-sdk 凭证。
         :type type: str
-        :returns: GetTicketResponse 对象，包含 ticket、expires_in。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetTicketResponse]
+        :returns: GetTicketResponse 对象，包含 ticket、expires_in。
+        :rtype: GetTicketResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_getticket.html
@@ -48,13 +44,13 @@ class InvoiceAuthAPI(OfficialAccountAPI):
             "GET",
             "/cgi-bin/ticket/getticket",
             params=parse_query(GetTicketParams, {"type": type}),
-            result_processor=account_response_parser(GetTicketResponse),
+            result_processor=response_parser(GetTicketResponse),
         )
 
     @validate_request
     def invoicebizgetauthdata(
         self, order_id: str, s_pappid: str
-    ) -> AccountResponse[InvoiceBizGetAuthDataResponse]:
+    ) -> InvoiceBizGetAuthDataResponse:
         """接口英文名：invoiceBizGetAuthData
 
         该接口用于查询用户是否已为指定订单授权开票。
@@ -63,8 +59,8 @@ class InvoiceAuthAPI(OfficialAccountAPI):
         :type order_id: str
         :param s_pappid: 财政局id。
         :type s_pappid: str
-        :returns: InvoiceBizGetAuthDataResponse 对象，包含 invoice_status、auth_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvoiceBizGetAuthDataResponse]
+        :returns: InvoiceBizGetAuthDataResponse 对象，包含 invoice_status、auth_time。
+        :rtype: InvoiceBizGetAuthDataResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizgetauthdata.html
@@ -78,7 +74,7 @@ class InvoiceAuthAPI(OfficialAccountAPI):
             json=InvoiceBizGetAuthDataRequest(
                 order_id=order_id, s_pappid=s_pappid
             ).to_payload(),
-            result_processor=account_response_parser(InvoiceBizGetAuthDataResponse),
+            result_processor=response_parser(InvoiceBizGetAuthDataResponse),
         )
 
     @validate_request
@@ -134,7 +130,7 @@ class AuthAPI(InvoiceAuthAPI):
         type: int,
         *,
         redirect_url: Optional[str] = None,
-    ) -> AccountResponse[InvoiceBizGetAuthUrlResponse]:
+    ) -> InvoiceBizGetAuthUrlResponse:
         """接口英文名：invoicebizgetauthurl
 
         该接口用于根据订单和开票平台信息获取用户开票授权页链接。
@@ -155,8 +151,8 @@ class AuthAPI(InvoiceAuthAPI):
         :type type: int
         :param redirect_url: 授权成功后跳转页面。
         :type redirect_url: Optional[str]
-        :returns: InvoiceBizGetAuthUrlResponse 对象中的 auth_url 表示授权链接。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvoiceBizGetAuthUrlResponse]
+        :returns: InvoiceBizGetAuthUrlResponse 对象中的 auth_url 表示授权链接。
+        :rtype: InvoiceBizGetAuthUrlResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/auth/api_invoicebizgetauthurl.html
@@ -175,7 +171,7 @@ class AuthAPI(InvoiceAuthAPI):
                 ticket=ticket,
                 type=type,
             ).to_payload(),
-            result_processor=account_response_parser(InvoiceBizGetAuthUrlResponse),
+            result_processor=response_parser(InvoiceBizGetAuthUrlResponse),
         )
 
     @validate_request
@@ -186,7 +182,7 @@ class AuthAPI(InvoiceAuthAPI):
         auth_field: Optional[JSON] = None,
         paymch_info: Optional[JSON] = None,
         contact: Optional[JSON] = None,
-    ) -> AccountResponse[InvoicebizsetattrResponse]:
+    ) -> InvoicebizsetattrResponse:
         """接口英文名：invoicebizsetattr
 
         该接口用于查询或设置开票授权页和商户信息。
@@ -211,8 +207,8 @@ class AuthAPI(InvoiceAuthAPI):
             - phone（str，联系电话）
 
         :type contact: Optional[JSON]
-        :returns: InvoicebizsetattrResponse 对象，包含 auth_field、paymch_info、contact。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvoicebizsetattrResponse]
+        :returns: InvoicebizsetattrResponse 对象，包含 auth_field、paymch_info、contact。
+        :rtype: InvoicebizsetattrResponse
 
         适用账号：服务号（可调用）。
         按 action 传对应的字段，查询操作发送空 JSON 对象。
@@ -226,5 +222,5 @@ class AuthAPI(InvoiceAuthAPI):
             json=InvoicebizsetattrRequest(
                 auth_field=auth_field, paymch_info=paymch_info, contact=contact
             ).to_payload(),
-            result_processor=account_response_parser(InvoicebizsetattrResponse),
+            result_processor=response_parser(InvoicebizsetattrResponse),
         )

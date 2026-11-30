@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.live import (
     GetLivecommissionproductlistRequest,
@@ -45,26 +42,26 @@ class LiveAPI(StoreAPI):
     @validate_request
     def getliveprotectionqrcode(
         self,
-    ) -> AccountResponse[GetLiveprotectionqrcodeResponse]:
+    ) -> GetLiveprotectionqrcodeResponse:
         """接口英文名：getliveprotectionqrcode
 
         该接口用于获取直播大场保护的提报二维码。
 
-        :returns: GetLiveprotectionqrcodeResponse 对象中的 qrcode_url 表示二维码的 url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLiveprotectionqrcodeResponse]
+        :returns: GetLiveprotectionqrcodeResponse 对象中的 qrcode_url 表示二维码的 url。
+        :rtype: GetLiveprotectionqrcodeResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getliveprotectionqrcode.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/liveprotection/getqrcode",
-            result_processor=account_response_parser(GetLiveprotectionqrcodeResponse),
+            result_processor=response_parser(GetLiveprotectionqrcodeResponse),
         )
 
     @validate_request
     def getlivecommissionproductlist(
         self, *, talent_appid: str, page_size: int, next_key: Optional[str] = None
-    ) -> AccountResponse[GetLivecommissionproductlistResponse]:
+    ) -> GetLivecommissionproductlistResponse:
         """接口英文名：getlivecommissionproductlist
 
         该接口用于获取某个带货者当前直播的带货商品列表。
@@ -75,8 +72,8 @@ class LiveAPI(StoreAPI):
         :type page_size: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetLivecommissionproductlistResponse 对象，包含 next_key、has_more、product_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLivecommissionproductlistResponse]
+        :returns: GetLivecommissionproductlistResponse 对象，包含 next_key、has_more、product_list。
+        :rtype: GetLivecommissionproductlistResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivecommissionproductlist.md
         """
@@ -86,23 +83,21 @@ class LiveAPI(StoreAPI):
             json=GetLivecommissionproductlistRequest(
                 talent_appid=talent_appid, next_key=next_key, page_size=page_size
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetLivecommissionproductlistResponse
-            ),
+            result_processor=response_parser(GetLivecommissionproductlistResponse),
         )
 
     @validate_request
     def getlivenoticerecordlist(
         self, *, talent_appid: str
-    ) -> AccountResponse[GetLiveNoticeRecordListResponse]:
+    ) -> GetLiveNoticeRecordListResponse:
         """接口英文名：getlivenoticerecordlist
 
         该接口用于获取带货者的直播预约列表。
 
         :param talent_appid: 带货者的 appid。
         :type talent_appid: str
-        :returns: GetLiveNoticeRecordListResponse 对象中的 live_notice_record_list 表示直播预约数据。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLiveNoticeRecordListResponse]
+        :returns: GetLiveNoticeRecordListResponse 对象中的 live_notice_record_list 表示直播预约数据。
+        :rtype: GetLiveNoticeRecordListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivenoticerecordlist.md
         """
@@ -110,13 +105,13 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_live_notice_record_list",
             json=GetLiveNoticeRecordListRequest(talent_appid=talent_appid).to_payload(),
-            result_processor=account_response_parser(GetLiveNoticeRecordListResponse),
+            result_processor=response_parser(GetLiveNoticeRecordListResponse),
         )
 
     @validate_request
     def getlivenoticerecordqrcode(
         self, *, talent_appid: str, notice_id: str, sharer_appid: str
-    ) -> AccountResponse[GetLiveNoticeRecordQrCodeResponse]:
+    ) -> GetLiveNoticeRecordQrCodeResponse:
         """接口英文名：getlivenoticerecordqrcode
 
         该接口用于为某个推客生成单个直播预约的推广二维码。
@@ -127,8 +122,8 @@ class LiveAPI(StoreAPI):
         :type notice_id: str
         :param sharer_appid: 推客的 appid。
         :type sharer_appid: str
-        :returns: GetLiveNoticeRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLiveNoticeRecordQrCodeResponse]
+        :returns: GetLiveNoticeRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
+        :rtype: GetLiveNoticeRecordQrCodeResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivenoticerecordqrcode.md
         """
@@ -140,13 +135,13 @@ class LiveAPI(StoreAPI):
                 notice_id=notice_id,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetLiveNoticeRecordQrCodeResponse),
+            result_processor=response_parser(GetLiveNoticeRecordQrCodeResponse),
         )
 
     @validate_request
     def getlivenoticereservationinfo(
         self, *, live_notice_id: str, sharer_appid: str
-    ) -> AccountResponse[GetLivenoticereservationinfoResponse]:
+    ) -> GetLivenoticereservationinfoResponse:
         """接口英文名：getlivenoticereservationinfo
 
         该接口用于获取直播预约的单个推客的推广预约人数。
@@ -155,8 +150,8 @@ class LiveAPI(StoreAPI):
         :type live_notice_id: str
         :param sharer_appid: 推客 appid。
         :type sharer_appid: str
-        :returns: GetLivenoticereservationinfoResponse 对象中的 count 表示预约人数。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLivenoticereservationinfoResponse]
+        :returns: GetLivenoticereservationinfoResponse 对象中的 count 表示预约人数。
+        :rtype: GetLivenoticereservationinfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivenoticereservationinfo.md
         """
@@ -166,9 +161,7 @@ class LiveAPI(StoreAPI):
             json=GetLivenoticereservationinfoRequest(
                 live_notice_id=live_notice_id, sharer_appid=sharer_appid
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetLivenoticereservationinfoResponse
-            ),
+            result_processor=response_parser(GetLivenoticereservationinfoResponse),
         )
 
     @validate_request
@@ -178,7 +171,7 @@ class LiveAPI(StoreAPI):
         talent_appid: str,
         mini_program_appid: str,
         sharer_appid: Optional[str] = None,
-    ) -> AccountResponse[GetLiveRecordListResponse]:
+    ) -> GetLiveRecordListResponse:
         """接口英文名：getliverecordlist
 
         该接口用于获取带货者的直播列表。
@@ -189,8 +182,8 @@ class LiveAPI(StoreAPI):
         :type mini_program_appid: str
         :param sharer_appid: 推客appid【为了生成某个推客推广的 link】。
         :type sharer_appid: Optional[str]
-        :returns: GetLiveRecordListResponse 对象中的 live_record_list 表示当前直播的直播数据。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLiveRecordListResponse]
+        :returns: GetLiveRecordListResponse 对象中的 live_record_list 表示当前直播的直播数据。
+        :rtype: GetLiveRecordListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getliverecordlist.md
         """
@@ -202,13 +195,13 @@ class LiveAPI(StoreAPI):
                 mini_program_appid=mini_program_appid,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetLiveRecordListResponse),
+            result_processor=response_parser(GetLiveRecordListResponse),
         )
 
     @validate_request
     def getliverecordqrcode(
         self, *, talent_appid: str, export_id: str, sharer_appid: str
-    ) -> AccountResponse[GetLiveRecordQrCodeResponse]:
+    ) -> GetLiveRecordQrCodeResponse:
         """接口英文名：getliverecordqrcode
 
         该接口用于为某个推客生成单个直播的推广二维码。
@@ -219,8 +212,8 @@ class LiveAPI(StoreAPI):
         :type export_id: str
         :param sharer_appid: 推客的 appid。
         :type sharer_appid: str
-        :returns: GetLiveRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLiveRecordQrCodeResponse]
+        :returns: GetLiveRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
+        :rtype: GetLiveRecordQrCodeResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getliverecordqrcode.md
         """
@@ -232,7 +225,7 @@ class LiveAPI(StoreAPI):
                 export_id=export_id,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetLiveRecordQrCodeResponse),
+            result_processor=response_parser(GetLiveRecordQrCodeResponse),
         )
 
     @validate_request
@@ -244,7 +237,7 @@ class LiveAPI(StoreAPI):
         promoter_id: str,
         promoter_type: int,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetShoplivecommissionproductlistResponse]:
+    ) -> GetShoplivecommissionproductlistResponse:
         """接口英文名：getshoplivecommissionproductlist
 
         该接口用于获取小店关联账号的当前直播的自营商品列表。
@@ -259,8 +252,8 @@ class LiveAPI(StoreAPI):
         :type promoter_type: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetShoplivecommissionproductlistResponse 对象，包含 next_key、product_list、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShoplivecommissionproductlistResponse]
+        :returns: GetShoplivecommissionproductlistResponse 对象，包含 next_key、product_list、has_more。
+        :rtype: GetShoplivecommissionproductlistResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getshoplivecommissionproductlist.md
         """
@@ -274,15 +267,13 @@ class LiveAPI(StoreAPI):
                 promoter_id=promoter_id,
                 promoter_type=promoter_type,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetShoplivecommissionproductlistResponse
-            ),
+            result_processor=response_parser(GetShoplivecommissionproductlistResponse),
         )
 
     @validate_request
     def getshoplivenoticerecordlist(
         self, *, shop_appid: str, promoter_id: str, promoter_type: int
-    ) -> AccountResponse[GetShopLiveNoticeRecordListResponse]:
+    ) -> GetShopLiveNoticeRecordListResponse:
         """接口英文名：getshoplivenoticerecordlist
 
         该接口用于获取小店关联账号的预约直播列表。
@@ -293,8 +284,8 @@ class LiveAPI(StoreAPI):
         :type promoter_id: str
         :param promoter_type: 关联账号类型【需要是视频号】。
         :type promoter_type: int
-        :returns: GetShopLiveNoticeRecordListResponse 对象中的 live_notice_record_list 表示直播预约数据。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopLiveNoticeRecordListResponse]
+        :returns: GetShopLiveNoticeRecordListResponse 对象中的 live_notice_record_list 表示直播预约数据。
+        :rtype: GetShopLiveNoticeRecordListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getshoplivenoticerecordlist.md
         """
@@ -306,9 +297,7 @@ class LiveAPI(StoreAPI):
                 promoter_id=promoter_id,
                 promoter_type=promoter_type,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetShopLiveNoticeRecordListResponse
-            ),
+            result_processor=response_parser(GetShopLiveNoticeRecordListResponse),
         )
 
     @validate_request
@@ -320,7 +309,7 @@ class LiveAPI(StoreAPI):
         notice_id: str,
         sharer_appid: str,
         promoter_type: int,
-    ) -> AccountResponse[GetShopLiveNoticeRecordQrCodeResponse]:
+    ) -> GetShopLiveNoticeRecordQrCodeResponse:
         """接口英文名：getshoplivenoticerecordqrcode
 
         该接口用于为推客生成小店关联账号直播预约的推广二维码。
@@ -335,8 +324,8 @@ class LiveAPI(StoreAPI):
         :type sharer_appid: str
         :param promoter_type: 关联账号类型【需要是视频号】。
         :type promoter_type: int
-        :returns: GetShopLiveNoticeRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopLiveNoticeRecordQrCodeResponse]
+        :returns: GetShopLiveNoticeRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
+        :rtype: GetShopLiveNoticeRecordQrCodeResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getshoplivenoticerecordqrcode.md
         """
@@ -350,9 +339,7 @@ class LiveAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 promoter_type=promoter_type,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetShopLiveNoticeRecordQrCodeResponse
-            ),
+            result_processor=response_parser(GetShopLiveNoticeRecordQrCodeResponse),
         )
 
     @validate_request
@@ -364,7 +351,7 @@ class LiveAPI(StoreAPI):
         mini_program_appid: str,
         promoter_type: int,
         sharer_appid: Optional[str] = None,
-    ) -> AccountResponse[GetShopLiveRecordListResponse]:
+    ) -> GetShopLiveRecordListResponse:
         """接口英文名：getshopliverecordlist
 
         该接口用于获取小店关联账号的直播列表。
@@ -379,8 +366,8 @@ class LiveAPI(StoreAPI):
         :type promoter_type: int
         :param sharer_appid: 推客appid【为了生成某个推客推广的 link】。
         :type sharer_appid: Optional[str]
-        :returns: GetShopLiveRecordListResponse 对象中的 live_record_list 表示前直播的直播数据。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopLiveRecordListResponse]
+        :returns: GetShopLiveRecordListResponse 对象中的 live_record_list 表示前直播的直播数据。
+        :rtype: GetShopLiveRecordListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getshopliverecordlist.md
         """
@@ -394,7 +381,7 @@ class LiveAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 promoter_type=promoter_type,
             ).to_payload(),
-            result_processor=account_response_parser(GetShopLiveRecordListResponse),
+            result_processor=response_parser(GetShopLiveRecordListResponse),
         )
 
     @validate_request
@@ -406,7 +393,7 @@ class LiveAPI(StoreAPI):
         export_id: str,
         sharer_appid: str,
         promoter_type: int,
-    ) -> AccountResponse[GetShopLiveRecordQrCodeResponse]:
+    ) -> GetShopLiveRecordQrCodeResponse:
         """接口英文名：getshopliverecordqrcode
 
         该接口用于为推客生成小店关联账号直播的推广二维码。
@@ -421,8 +408,8 @@ class LiveAPI(StoreAPI):
         :type sharer_appid: str
         :param promoter_type: 关联账号类型【需要是视频号】。
         :type promoter_type: int
-        :returns: GetShopLiveRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopLiveRecordQrCodeResponse]
+        :returns: GetShopLiveRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
+        :rtype: GetShopLiveRecordQrCodeResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getshopliverecordqrcode.md
         """
@@ -436,7 +423,7 @@ class LiveAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 promoter_type=promoter_type,
             ).to_payload(),
-            result_processor=account_response_parser(GetShopLiveRecordQrCodeResponse),
+            result_processor=response_parser(GetShopLiveRecordQrCodeResponse),
         )
 
     @validate_request
@@ -448,7 +435,7 @@ class LiveAPI(StoreAPI):
         promoter_type: int,
         notice_id: str,
         sharer_appid: str,
-    ) -> AccountResponse[GetShopLiveNoticePromoterShareLinkResponse]:
+    ) -> GetShopLiveNoticePromoterShareLinkResponse:
         """接口英文名：getshoplivenoticepromotersharelink
 
         该接口用于为推客获取小店关联账号直播预约的推广参数。
@@ -463,8 +450,8 @@ class LiveAPI(StoreAPI):
         :type notice_id: str
         :param sharer_appid: 推客的 appid。
         :type sharer_appid: str
-        :returns: GetShopLiveNoticePromoterShareLinkResponse 对象中的 promoter_share_link 表示推广参数。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopLiveNoticePromoterShareLinkResponse]
+        :returns: GetShopLiveNoticePromoterShareLinkResponse 对象中的 promoter_share_link 表示推广参数。
+        :rtype: GetShopLiveNoticePromoterShareLinkResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getshoplivenoticepromotersharelink.md
         """
@@ -478,7 +465,7 @@ class LiveAPI(StoreAPI):
                 notice_id=notice_id,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(
+            result_processor=response_parser(
                 GetShopLiveNoticePromoterShareLinkResponse
             ),
         )
@@ -491,7 +478,7 @@ class LiveAPI(StoreAPI):
         notice_id: str,
         talent_appid: str,
         sharer_appid: str,
-    ) -> AccountResponse[GetLiveNoticePromoterShareLinkResponse]:
+    ) -> GetLiveNoticePromoterShareLinkResponse:
         """接口英文名：getlivenoticepromotersharelink
 
         该接口用于生成某个带货者的用于直播预约的推广参数。
@@ -504,8 +491,8 @@ class LiveAPI(StoreAPI):
         :type talent_appid: str
         :param sharer_appid: 推客appid。
         :type sharer_appid: str
-        :returns: GetLiveNoticePromoterShareLinkResponse 对象中的 promoter_share_link 表示推广参数。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLiveNoticePromoterShareLinkResponse]
+        :returns: GetLiveNoticePromoterShareLinkResponse 对象中的 promoter_share_link 表示推广参数。
+        :rtype: GetLiveNoticePromoterShareLinkResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivenoticepromotersharelink.md
         """
@@ -518,15 +505,13 @@ class LiveAPI(StoreAPI):
                 talent_appid=talent_appid,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetLiveNoticePromoterShareLinkResponse
-            ),
+            result_processor=response_parser(GetLiveNoticePromoterShareLinkResponse),
         )
 
     @validate_request
     def getlivenoticestats(
         self, *, sharer_appid: str, live_notice_id: str, start_time: int, end_time: int
-    ) -> AccountResponse[GetLivenoticestatsResponse]:
+    ) -> GetLivenoticestatsResponse:
         """接口英文名：getlivenoticestats
 
         该接口用于获取直播预告推广统计数据。
@@ -539,8 +524,8 @@ class LiveAPI(StoreAPI):
         :type start_time: int
         :param end_time: 结束时间戳(秒)。
         :type end_time: int
-        :returns: GetLivenoticestatsResponse 对象，包含 notice_count、notice_user_count、join_count、join_user_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLivenoticestatsResponse]
+        :returns: GetLivenoticestatsResponse 对象，包含 notice_count、notice_user_count、join_count、join_user_count。
+        :rtype: GetLivenoticestatsResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivenoticestats.md
         """
@@ -553,13 +538,13 @@ class LiveAPI(StoreAPI):
                 start_time=start_time,
                 end_time=end_time,
             ).to_payload(),
-            result_processor=account_response_parser(GetLivenoticestatsResponse),
+            result_processor=response_parser(GetLivenoticestatsResponse),
         )
 
     @validate_request
     def getpromoterlivestats(
         self, *, sharer_appid: str, live_id: str, start_time: int, end_time: int
-    ) -> AccountResponse[GetPromoterlivestatsResponse]:
+    ) -> GetPromoterlivestatsResponse:
         """接口英文名：getpromoterlivestats
 
         该接口用于获取直播推广统计数据。
@@ -572,8 +557,8 @@ class LiveAPI(StoreAPI):
         :type start_time: int
         :param end_time: 查询范围的结束时间戳(秒)。
         :type end_time: int
-        :returns: GetPromoterlivestatsResponse 对象，包含 share_count、share_user_count、join_count、join_user_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoterlivestatsResponse]
+        :returns: GetPromoterlivestatsResponse 对象，包含 share_count、share_user_count、join_count、join_user_count。
+        :rtype: GetPromoterlivestatsResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getpromoterlivestats.md
         """
@@ -586,5 +571,5 @@ class LiveAPI(StoreAPI):
                 start_time=start_time,
                 end_time=end_time,
             ).to_payload(),
-            result_processor=account_response_parser(GetPromoterlivestatsResponse),
+            result_processor=response_parser(GetPromoterlivestatsResponse),
         )

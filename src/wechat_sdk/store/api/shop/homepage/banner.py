@@ -1,9 +1,5 @@
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.homepage.banner import (
     CancelbannerapplyRequest,
@@ -16,9 +12,7 @@ from wechat_sdk.store.models.shop.homepage.banner import (
 
 class BannerAPI(StoreAPI):
     @validate_request
-    def submitbannerapply(
-        self, *, banner: JSON
-    ) -> AccountResponse[SubmitBannerApplyResponse]:
+    def submitbannerapply(self, *, banner: JSON) -> SubmitBannerApplyResponse:
         """接口英文名：submitbannerapply
 
         该接口用于提交精选展示位申请。
@@ -30,8 +24,8 @@ class BannerAPI(StoreAPI):
             - title（str，模块标题）
 
         :type banner: JSON
-        :returns: SubmitBannerApplyResponse 对象中的 apply_id 表示申请编号。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SubmitBannerApplyResponse]
+        :returns: SubmitBannerApplyResponse 对象中的 apply_id 表示申请编号。
+        :rtype: SubmitBannerApplyResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_submitbannerapply.md
         """
@@ -39,24 +33,24 @@ class BannerAPI(StoreAPI):
             "POST",
             "/channels/ec/basics/homepage/banner/apply/submit",
             json=SubmitBannerApplyRequest(banner=banner).to_payload(),
-            result_processor=account_response_parser(SubmitBannerApplyResponse),
+            result_processor=response_parser(SubmitBannerApplyResponse),
         )
 
     @validate_request
-    def getbanner(self) -> AccountResponse[GetBannerResponse]:
+    def getbanner(self) -> GetBannerResponse:
         """接口英文名：getbanner
 
         该接口用于查询精选展示位。
 
-        :returns: GetBannerResponse 对象，包含 banner、apply。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBannerResponse]
+        :returns: GetBannerResponse 对象，包含 banner、apply。
+        :rtype: GetBannerResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_getbanner.md
         """
         return self._request(
             "POST",
             "/channels/ec/basics/homepage/banner/get",
-            result_processor=account_response_parser(GetBannerResponse),
+            result_processor=response_parser(GetBannerResponse),
         )
 
     @validate_request

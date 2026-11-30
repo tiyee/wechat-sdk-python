@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.qic import (
     GetInspectconfigResponse,
@@ -21,34 +17,34 @@ from wechat_sdk.store.models.shop.qic import (
 
 class QicAPI(StoreAPI):
     @validate_request
-    def getinspectconfig(self) -> AccountResponse[GetInspectconfigResponse]:
+    def getinspectconfig(self) -> GetInspectconfigResponse:
         """接口英文名：getinspectconfig
 
         该接口用于查询质检仓配置。
 
-        :returns: GetInspectconfigResponse 对象中的 inspect_config 表示质检仓配置信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetInspectconfigResponse]
+        :returns: GetInspectconfigResponse 对象中的 inspect_config 表示质检仓配置信息。
+        :rtype: GetInspectconfigResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/qic/api_getinspectconfig.md
         """
         return self._request(
             "GET",
             "/channels/ec/qic/inspect/config/get",
-            result_processor=account_response_parser(GetInspectconfigResponse),
+            result_processor=response_parser(GetInspectconfigResponse),
         )
 
     @validate_request
     def getinspectsubmitconfig(
         self, *, order_id: Optional[str] = None
-    ) -> AccountResponse[GetInspectsubmitconfigResponse]:
+    ) -> GetInspectsubmitconfigResponse:
         """接口英文名：getinspectsubmitconfig
 
         该接口用于查询送检配置模板信息。
 
         :param order_id: 订单id。
         :type order_id: Optional[str]
-        :returns: GetInspectsubmitconfigResponse 对象中的 submit_config 表示送检配置模板信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetInspectsubmitconfigResponse]
+        :returns: GetInspectsubmitconfigResponse 对象中的 submit_config 表示送检配置模板信息。
+        :rtype: GetInspectsubmitconfigResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/qic/api_getinspectsubmitconfig.md
         """
@@ -56,21 +52,19 @@ class QicAPI(StoreAPI):
             "GET",
             "/channels/ec/qic/inspect/submitconfig/get",
             params=parse_query(GetInspectSubmitConfigParams, {"order_id": order_id}),
-            result_processor=account_response_parser(GetInspectsubmitconfigResponse),
+            result_processor=response_parser(GetInspectsubmitconfigResponse),
         )
 
     @validate_request
-    def printinspectcode(
-        self, *, order_id: str
-    ) -> AccountResponse[PrintInspectCodeResponse]:
+    def printinspectcode(self, *, order_id: str) -> PrintInspectCodeResponse:
         """接口英文名：printinspectcode
 
         该接口用于打印质检码。
 
         :param order_id: 订单id。
         :type order_id: str
-        :returns: PrintInspectCodeResponse 对象，业务结果位于 data，其中的字段有 backupDeliveryId、backupDeliveryName、boxDTOList。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PrintInspectCodeResponse]
+        :returns: PrintInspectCodeResponse 对象，业务结果位于 data，其中的字段有 backupDeliveryId、backupDeliveryName、boxDTOList。
+        :rtype: PrintInspectCodeResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/qic/api_printinspectcode.md
         """
@@ -78,7 +72,7 @@ class QicAPI(StoreAPI):
             "POST",
             "/channels/ec/qic/inspect/code/print",
             json=PrintInspectCodeRequest(order_id=order_id).to_payload(),
-            result_processor=account_response_parser(PrintInspectCodeResponse),
+            result_processor=response_parser(PrintInspectCodeResponse),
         )
 
     @validate_request

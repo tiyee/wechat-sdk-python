@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.dropship.dropship_relation import (
     AcceptInvitationRequest,
@@ -25,7 +21,7 @@ class DropshipRelationAPI(StoreAPI):
         limit: int,
         is_filter_type: Optional[bool] = None,
         type: Optional[int] = None,
-    ) -> AccountResponse[GetEcListResponse]:
+    ) -> GetEcListResponse:
         """接口英文名：get_ec_list
 
         该接口用于获取关联的商家列表。
@@ -38,8 +34,8 @@ class DropshipRelationAPI(StoreAPI):
         :type is_filter_type: Optional[bool]
         :param type: 筛选类型，当 is_filter_type 为 true 时生效。枚举值： 1: 已关联 (FilterTypeBind) 2: 待审核 (FilterTypeAuditing) 3: 已取消/历史记录 (FilterTypeCancel)。
         :type type: Optional[int]
-        :returns: GetEcListResponse 对象，包含 list、total_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetEcListResponse]
+        :returns: GetEcListResponse 对象，包含 list、total_count。
+        :rtype: GetEcListResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/dropship/dropship-relation/api_get_ec_list.md
         """
@@ -49,7 +45,7 @@ class DropshipRelationAPI(StoreAPI):
             json=GetEcListRequest(
                 offset=offset, limit=limit, is_filter_type=is_filter_type, type=type
             ).to_payload(),
-            result_processor=account_response_parser(GetEcListResponse),
+            result_processor=response_parser(GetEcListResponse),
         )
 
     @validate_request

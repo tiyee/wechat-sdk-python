@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.usermanage.userinfo import (
     BatchBlacklistRequest,
     BatchUnblacklistRequest,
@@ -77,9 +73,7 @@ class UserInfoAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def batchuserinfo(
-        self, user_list: list[JSON]
-    ) -> AccountResponse[BatchUserInfoResponse]:
+    def batchuserinfo(self, user_list: list[JSON]) -> BatchUserInfoResponse:
         """接口英文名：batchUserinfo
 
         该接口用于根据一组 OpenID 批量查询用户基本信息。
@@ -91,8 +85,8 @@ class UserInfoAPI(OfficialAccountAPI):
             - lang（str，国家地区语言版本，zh_CN 简体，zh_TW 繁体，en 英语，默认为zh-CN）
 
         :type user_list: list[JSON]
-        :returns: BatchUserInfoResponse 对象中的 user_info_list 表示用户列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BatchUserInfoResponse]
+        :returns: BatchUserInfoResponse 对象中的 user_info_list 表示用户列表。
+        :rtype: BatchUserInfoResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchuserinfo.html
@@ -104,21 +98,21 @@ class UserInfoAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/user/info/batchget",
             json=BatchUserinfoRequest(user_list=user_list).to_payload(),
-            result_processor=account_response_parser(BatchUserInfoResponse),
+            result_processor=response_parser(BatchUserInfoResponse),
         )
 
     @validate_request
     def getblacklist(
         self, *, begin_openid: Optional[str] = None
-    ) -> AccountResponse[GetBlacklistResponse]:
+    ) -> GetBlacklistResponse:
         """接口英文名：getBlacklist
 
         该接口用于分页获取账号黑名单中的用户 OpenID。
 
         :param begin_openid: 起始OpenID，为空时从开头拉取。
         :type begin_openid: Optional[str]
-        :returns: GetBlacklistResponse 对象，包含 total、count、data、next_openid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBlacklistResponse]
+        :returns: GetBlacklistResponse 对象，包含 total、count、data、next_openid。
+        :rtype: GetBlacklistResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getblacklist.html
@@ -130,21 +124,19 @@ class UserInfoAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/tags/members/getblacklist",
             json=GetBlacklistRequest(begin_openid=begin_openid).to_payload(),
-            result_processor=account_response_parser(GetBlacklistResponse),
+            result_processor=response_parser(GetBlacklistResponse),
         )
 
     @validate_request
-    def getfans(
-        self, *, next_openid: Optional[str] = None
-    ) -> AccountResponse[GetFansResponse]:
+    def getfans(self, *, next_openid: Optional[str] = None) -> GetFansResponse:
         """接口英文名：getFans
 
         该接口用于分页获取关注当前账号的用户 OpenID。
 
         :param next_openid: 上一批列表的最后一个OPENID，不填默认从头开始拉取。
         :type next_openid: Optional[str]
-        :returns: GetFansResponse 对象，包含 total、count、data、next_openid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFansResponse]
+        :returns: GetFansResponse 对象，包含 total、count、data、next_openid。
+        :rtype: GetFansResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getfans.html
@@ -156,7 +148,7 @@ class UserInfoAPI(OfficialAccountAPI):
             "GET",
             "/cgi-bin/user/get",
             params=parse_query(GetFansParams, {"next_openid": next_openid}),
-            result_processor=account_response_parser(GetFansResponse),
+            result_processor=response_parser(GetFansResponse),
         )
 
     @validate_request
@@ -192,7 +184,7 @@ class UserInfoAPI(OfficialAccountAPI):
         openid: str,
         *,
         lang: Optional[str] = None,
-    ) -> AccountResponse[UserInfoResponse]:
+    ) -> UserInfoResponse:
         """接口英文名：userInfo
 
         该接口用于根据 OpenID 查询用户的关注状态和基本信息。
@@ -201,8 +193,8 @@ class UserInfoAPI(OfficialAccountAPI):
         :type openid: str
         :param lang: 返回国家地区语言版本。
         :type lang: Optional[str]
-        :returns: UserInfoResponse 对象，包含 subscribe、openid、language、subscribe_time 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UserInfoResponse]
+        :returns: UserInfoResponse 对象，包含 subscribe、openid、language、subscribe_time 等字段。
+        :rtype: UserInfoResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_userinfo.html
@@ -214,5 +206,5 @@ class UserInfoAPI(OfficialAccountAPI):
             "GET",
             "/cgi-bin/user/info",
             params=parse_query(UserInfoParams, {"openid": openid, "lang": lang}),
-            result_processor=account_response_parser(UserInfoResponse),
+            result_processor=response_parser(UserInfoResponse),
         )

@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.b2b.store_assistant import (
     BatchCreateRetailRequest,
@@ -23,7 +19,7 @@ class StoreAssistantAPI(MiniAppAPI):
     @validate_request
     def batchcreateretail(
         self, retail_info_list: List[JSON]
-    ) -> AccountResponse[BatchCreateRetailResponse]:
+    ) -> BatchCreateRetailResponse:
         """接口英文名：batchcreateretail
 
         该接口用于预录入门店信息。
@@ -48,8 +44,8 @@ class StoreAssistantAPI(MiniAppAPI):
             - other_business_type（str，二级主营商品）
 
         :type retail_info_list: List[JSON]
-        :returns: BatchCreateRetailResponse 对象，包含 num_success、num_failure、failure_record_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BatchCreateRetailResponse]
+        :returns: BatchCreateRetailResponse 对象，包含 num_success、num_failure、failure_record_list。
+        :rtype: BatchCreateRetailResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -62,7 +58,7 @@ class StoreAssistantAPI(MiniAppAPI):
             json=BatchCreateRetailRequest(
                 retail_info_list=retail_info_list
             ).to_payload(),
-            result_processor=account_response_parser(BatchCreateRetailResponse),
+            result_processor=response_parser(BatchCreateRetailResponse),
         )
 
     @validate_request
@@ -71,7 +67,7 @@ class StoreAssistantAPI(MiniAppAPI):
         *,
         openid: Optional[str] = None,
         mobile_phone: Optional[str] = None,
-    ) -> AccountResponse[GetRetailInfoResponse]:
+    ) -> GetRetailInfoResponse:
         """接口英文名：getRetailInfo
 
         该接口用于门店信息查询。
@@ -80,8 +76,8 @@ class StoreAssistantAPI(MiniAppAPI):
         :type openid: Optional[str]
         :param mobile_phone: 手机号。
         :type mobile_phone: Optional[str]
-        :returns: GetRetailInfoResponse 对象，包含 mobile_phone、retail_type、sub_retail_type、retail_address 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetRetailInfoResponse]
+        :returns: GetRetailInfoResponse 对象，包含 mobile_phone、retail_type、sub_retail_type、retail_address 等字段。
+        :rtype: GetRetailInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -94,13 +90,13 @@ class StoreAssistantAPI(MiniAppAPI):
             json=GetRetailInfoRequest(
                 openid=openid, mobile_phone=mobile_phone
             ).to_payload(),
-            result_processor=account_response_parser(GetRetailInfoResponse),
+            result_processor=response_parser(GetRetailInfoResponse),
         )
 
     @validate_request
     def getretailopenidlist(
         self, limit: int, page_context: str
-    ) -> AccountResponse[GetRetailOpenIDListResponse]:
+    ) -> GetRetailOpenIDListResponse:
         """接口英文名：getRetailOpenidList
 
         该接口用于全量授权门店查询。
@@ -109,8 +105,8 @@ class StoreAssistantAPI(MiniAppAPI):
         :type limit: int
         :param page_context: 分页上下文。
         :type page_context: str
-        :returns: GetRetailOpenIDListResponse 对象，包含 openid_list、page_context。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetRetailOpenIDListResponse]
+        :returns: GetRetailOpenIDListResponse 对象，包含 openid_list、page_context。
+        :rtype: GetRetailOpenIDListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -123,7 +119,7 @@ class StoreAssistantAPI(MiniAppAPI):
             json=GetRetailOpenidListRequest(
                 limit=limit, page_context=page_context
             ).to_payload(),
-            result_processor=account_response_parser(GetRetailOpenIDListResponse),
+            result_processor=response_parser(GetRetailOpenIDListResponse),
         )
 
     @validate_request

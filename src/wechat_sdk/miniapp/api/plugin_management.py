@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.plugin_management import (
     ManagePluginApplicationRequest,
@@ -23,7 +20,7 @@ class PluginManagementAPI(MiniAppAPI):
         *,
         reason: Optional[str] = None,
         user_version: Optional[str] = None,
-    ) -> AccountResponse[ManagePluginResponse]:
+    ) -> ManagePluginResponse:
         """接口英文名：managePlugin
 
         该接口用于管理小程序使用的插件。
@@ -36,8 +33,8 @@ class PluginManagementAPI(MiniAppAPI):
         :type reason: Optional[str]
         :param user_version: 当action是"update"时使用。
         :type user_version: Optional[str]
-        :returns: ManagePluginResponse 对象中的 plugin_list 表示申请或使用中的插件信息列表，当 action == 'list' 时返回。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ManagePluginResponse]
+        :returns: ManagePluginResponse 对象中的 plugin_list 表示申请或使用中的插件信息列表，当 action == 'list' 时返回。
+        :rtype: ManagePluginResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -54,7 +51,7 @@ class PluginManagementAPI(MiniAppAPI):
                 reason=reason,
                 user_version=user_version,
             ).to_payload(),
-            result_processor=account_response_parser(ManagePluginResponse),
+            result_processor=response_parser(ManagePluginResponse),
         )
 
     @validate_request
@@ -66,7 +63,7 @@ class PluginManagementAPI(MiniAppAPI):
         page: Optional[int] = None,
         num: Optional[int] = None,
         reason: Optional[str] = None,
-    ) -> AccountResponse[ManagePluginApplicationResponse]:
+    ) -> ManagePluginApplicationResponse:
         """接口英文名：managePluginApplication
 
         该接口用于处理其他小程序使用插件的申请。
@@ -81,8 +78,8 @@ class PluginManagementAPI(MiniAppAPI):
         :type num: Optional[int]
         :param reason: action为"dev_refuse"时填写，拒绝理由。
         :type reason: Optional[str]
-        :returns: ManagePluginApplicationResponse 对象中的 apply_list 表示插件使用方列表，action为"dev_apply_list"时返回。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ManagePluginApplicationResponse]
+        :returns: ManagePluginApplicationResponse 对象中的 apply_list 表示插件使用方列表，action为"dev_apply_list"时返回。
+        :rtype: ManagePluginApplicationResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -96,5 +93,5 @@ class PluginManagementAPI(MiniAppAPI):
             json=ManagePluginApplicationRequest(
                 action=action, appid=appid, page=page, num=num, reason=reason
             ).to_payload(),
-            result_processor=account_response_parser(ManagePluginApplicationResponse),
+            result_processor=response_parser(ManagePluginApplicationResponse),
         )

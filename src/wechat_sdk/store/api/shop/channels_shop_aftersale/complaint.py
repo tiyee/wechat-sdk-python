@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_aftersale.complaint import (
     AddcomplaintmaterialRequest,
@@ -109,17 +105,15 @@ class ComplaintAPI(StoreAPI):
         )
 
     @validate_request
-    def getcomplaintorder(
-        self, *, complaint_id: str
-    ) -> AccountResponse[GetComplaintOrderResponse]:
+    def getcomplaintorder(self, *, complaint_id: str) -> GetComplaintOrderResponse:
         """接口英文名：getcomplaintorder
 
         该接口用于获取纠纷单。
 
         :param complaint_id: 纠纷单号。
         :type complaint_id: str
-        :returns: GetComplaintOrderResponse 对象，包含 after_sale_order_id、order_id、history、status 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetComplaintOrderResponse]
+        :returns: GetComplaintOrderResponse 对象，包含 after_sale_order_id、order_id、history、status 等字段。
+        :rtype: GetComplaintOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/complaint/api_getcomplaintorder.md
         """
@@ -127,7 +121,7 @@ class ComplaintAPI(StoreAPI):
             "POST",
             "/channels/ec/aftersale/getcomplaintorder",
             json=GetComplaintOrderRequest(complaint_id=complaint_id).to_payload(),
-            result_processor=account_response_parser(GetComplaintOrderResponse),
+            result_processor=response_parser(GetComplaintOrderResponse),
         )
 
     @validate_request

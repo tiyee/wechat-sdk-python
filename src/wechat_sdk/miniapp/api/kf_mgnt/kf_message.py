@@ -3,8 +3,6 @@ from typing import Optional, Union
 from wechat_sdk.core.api import WECHAT_MEDIA_HOSTS
 from wechat_sdk.core.request import JSON, File, fields, parse_query, validate_request
 from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
     media_response_parser,
     response_parser,
 )
@@ -132,17 +130,15 @@ class KfMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getkflist(
-        self, *, business_id: Optional[str] = None
-    ) -> AccountResponse[GetKfListResponse]:
+    def getkflist(self, *, business_id: Optional[str] = None) -> GetKfListResponse:
         """接口英文名：getkflist
 
         该接口用于获取所有客服账号。
 
         :param business_id: 客服子商户的business_id，对于普通账号（小程序、公众号、服务号）客服不需要填business_id。
         :type business_id: Optional[str]
-        :returns: GetKfListResponse 对象中的 kf_list 表示客服列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetKfListResponse]
+        :returns: GetKfListResponse 对象中的 kf_list 表示客服列表。
+        :rtype: GetKfListResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -153,21 +149,19 @@ class KfMessageAPI(MiniAppAPI):
             "GET",
             "/cgi-bin/customservice/getkflist",
             params=parse_query(CustomerServiceListParams, {"business_id": business_id}),
-            result_processor=account_response_parser(GetKfListResponse),
+            result_processor=response_parser(GetKfListResponse),
         )
 
     @validate_request
-    def getmedia(
-        self, media_id: str
-    ) -> Union[bytes, AccountResponse[GetMediaResponse]]:
+    def getmedia(self, media_id: str) -> Union[bytes, GetMediaResponse]:
         """接口英文名：getMedia
 
         该接口用于获取临时素材。
 
         :param media_id: 媒体文件ID。
         :type media_id: str
-        :returns: 文件内容为原始字节。收到 JSON 时，GetMediaResponse 对象中的 video_url 表示视频消息素材下载地址。仅返回操作状态时为 StatusResponse。
-        :rtype: Union[bytes, AccountResponse[GetMediaResponse]]
+        :returns: 文件内容为原始字节。收到 JSON 时，GetMediaResponse 对象中的 video_url 表示视频消息素材下载地址。
+        :rtype: Union[bytes, GetMediaResponse]
 
         适用账号：小程序、公众号、服务号、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -187,15 +181,15 @@ class KfMessageAPI(MiniAppAPI):
     @validate_request
     def getonlinekflist(
         self, *, business_id: Optional[str] = None
-    ) -> AccountResponse[GetOnlinekflistResponse]:
+    ) -> GetOnlinekflistResponse:
         """接口英文名：getonlinekflist
 
         该接口用于获取在线客服列表。
 
         :param business_id: 客服子商户的business_id，对于普通小程序客服不需要填business_id。
         :type business_id: Optional[str]
-        :returns: GetOnlinekflistResponse 对象中的 kf_online_list 表示在线客服列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOnlinekflistResponse]
+        :returns: GetOnlinekflistResponse 对象中的 kf_online_list 表示在线客服列表。
+        :rtype: GetOnlinekflistResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -206,7 +200,7 @@ class KfMessageAPI(MiniAppAPI):
             "GET",
             "/cgi-bin/customservice/getonlinekflist",
             params=parse_query(CustomerServiceListParams, {"business_id": business_id}),
-            result_processor=account_response_parser(GetOnlinekflistResponse),
+            result_processor=response_parser(GetOnlinekflistResponse),
         )
 
     @validate_request
@@ -417,9 +411,7 @@ class KfMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def uploadtempmedia(
-        self, type: str, media: File
-    ) -> AccountResponse[UploadTempMediaResponse]:
+    def uploadtempmedia(self, type: str, media: File) -> UploadTempMediaResponse:
         """接口英文名：uploadTempMedia
 
         该接口用于新增临时素材。
@@ -428,8 +420,8 @@ class KfMessageAPI(MiniAppAPI):
         :type type: str
         :param media: form-data 中媒体文件标识，有filename、filelength、content-type等信息。
         :type media: File
-        :returns: UploadTempMediaResponse 对象，包含 type、media_id、created_at。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UploadTempMediaResponse]
+        :returns: UploadTempMediaResponse 对象，包含 type、media_id、created_at。
+        :rtype: UploadTempMediaResponse
 
         适用账号：小程序、公众号、服务号、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -441,5 +433,5 @@ class KfMessageAPI(MiniAppAPI):
             fields(media=media),
             fields(),
             parse_query(MediaTypeParams, {"type": type}),
-            result_processor=account_response_parser(UploadTempMediaResponse),
+            result_processor=response_parser(UploadTempMediaResponse),
         )

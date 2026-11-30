@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.shop import (
     GetProductDetailRequest,
@@ -24,7 +20,7 @@ class ShopAPI(StoreAPI):
     @validate_request
     def getproductdetail(
         self, *, shop_appid: str, product_id: int
-    ) -> AccountResponse[GetProductDetailResponse]:
+    ) -> GetProductDetailResponse:
         """接口英文名：getproductdetail
 
         该接口用于获取商品基础详情。
@@ -33,8 +29,8 @@ class ShopAPI(StoreAPI):
         :type shop_appid: str
         :param product_id: 商品id。
         :type product_id: int
-        :returns: GetProductDetailResponse 对象中的 item 表示商品详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductDetailResponse]
+        :returns: GetProductDetailResponse 对象中的 item 表示商品详情。
+        :rtype: GetProductDetailResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/shop/api_getproductdetail.md
         """
@@ -44,7 +40,7 @@ class ShopAPI(StoreAPI):
             json=GetProductDetailRequest(
                 shop_appid=shop_appid, product_id=product_id
             ).to_payload(),
-            result_processor=account_response_parser(GetProductDetailResponse),
+            result_processor=response_parser(GetProductDetailResponse),
         )
 
     @validate_request
@@ -55,7 +51,7 @@ class ShopAPI(StoreAPI):
         filter: Optional[JSON] = None,
         next_key: Optional[str] = None,
         need_total_num: Optional[bool] = None,
-    ) -> AccountResponse[GetSubscribeProductResponse]:
+    ) -> GetSubscribeProductResponse:
         """接口英文名：getsubscribeproduct
 
         该接口用于获取订阅的商品列表。
@@ -73,8 +69,8 @@ class ShopAPI(StoreAPI):
         :type next_key: Optional[str]
         :param need_total_num: 否需要返回符合条件的记录总数。
         :type need_total_num: Optional[bool]
-        :returns: GetSubscribeProductResponse 对象，包含 subscribe_info_list、total_num、next_key、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSubscribeProductResponse]
+        :returns: GetSubscribeProductResponse 对象，包含 subscribe_info_list、total_num、next_key、has_more。
+        :rtype: GetSubscribeProductResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/shop/api_getsubscribeproduct.md
         """
@@ -87,7 +83,7 @@ class ShopAPI(StoreAPI):
                 next_key=next_key,
                 need_total_num=need_total_num,
             ).to_payload(),
-            result_processor=account_response_parser(GetSubscribeProductResponse),
+            result_processor=response_parser(GetSubscribeProductResponse),
         )
 
     @validate_request
@@ -133,7 +129,7 @@ class ShopAPI(StoreAPI):
     @validate_request
     def league_get_product_activity_info(
         self, *, product_id: int, shop_appid: str
-    ) -> AccountResponse[LeagueGetProductActivityInfoResponse]:
+    ) -> LeagueGetProductActivityInfoResponse:
         """接口英文名：league_get_product_activity_info
 
         该接口用于获取商品活动补贴信息。
@@ -142,8 +138,8 @@ class ShopAPI(StoreAPI):
         :type product_id: int
         :param shop_appid: 所属小店appid，必填。
         :type shop_appid: str
-        :returns: LeagueGetProductActivityInfoResponse 对象，包含 has_activity、product_activity_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[LeagueGetProductActivityInfoResponse]
+        :returns: LeagueGetProductActivityInfoResponse 对象，包含 has_activity、product_activity_list。
+        :rtype: LeagueGetProductActivityInfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/shop/api_league_get_product_activity_info.md
         """
@@ -153,7 +149,5 @@ class ShopAPI(StoreAPI):
             json=LeagueGetProductActivityInfoRequest(
                 product_id=product_id, shop_appid=shop_appid
             ).to_payload(),
-            result_processor=account_response_parser(
-                LeagueGetProductActivityInfoResponse
-            ),
+            result_processor=response_parser(LeagueGetProductActivityInfoResponse),
         )

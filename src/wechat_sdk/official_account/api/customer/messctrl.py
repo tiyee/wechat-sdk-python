@@ -1,11 +1,7 @@
 """微信公众号 customer/messctrl 接口。"""
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.customer.messctrl import (
     CloseSessionRequest,
     CreatekfsessionRequest,
@@ -76,15 +72,15 @@ class MessCtrlAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getkfsession(self, openid: str) -> AccountResponse[GetKfSessionResponse]:
+    def getkfsession(self, openid: str) -> GetKfSessionResponse:
         """接口英文名：getkfsession
 
         该接口用于查询指定用户当前的客服会话状态。
 
         :param openid: 粉丝的openid。
         :type openid: str
-        :returns: GetKfSessionResponse 对象，包含 createtime、kf_account。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetKfSessionResponse]
+        :returns: GetKfSessionResponse 对象，包含 createtime、kf_account。
+        :rtype: GetKfSessionResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/customer/messctrl/api_getkfsession.html
@@ -96,21 +92,19 @@ class MessCtrlAPI(OfficialAccountAPI):
             "GET",
             "/customservice/kfsession/getsession",
             params=parse_query(GetKfSessionParams, {"openid": openid}),
-            result_processor=account_response_parser(GetKfSessionResponse),
+            result_processor=response_parser(GetKfSessionResponse),
         )
 
     @validate_request
-    def getkfsessionlist(
-        self, kf_account: str
-    ) -> AccountResponse[GetKfSessionListResponse]:
+    def getkfsessionlist(self, kf_account: str) -> GetKfSessionListResponse:
         """接口英文名：getkfsessionlist
 
         该接口用于列出指定客服账号正在接待的用户。
 
         :param kf_account: 完整客服账号。
         :type kf_account: str
-        :returns: GetKfSessionListResponse 对象中的 sessionlist 表示会话列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetKfSessionListResponse]
+        :returns: GetKfSessionListResponse 对象中的 sessionlist 表示会话列表。
+        :rtype: GetKfSessionListResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/customer/messctrl/api_getkfsessionlist.html
@@ -124,17 +118,17 @@ class MessCtrlAPI(OfficialAccountAPI):
             params=parse_query(
                 CustomerServiceAccountParams, {"kf_account": kf_account}
             ),
-            result_processor=account_response_parser(GetKfSessionListResponse),
+            result_processor=response_parser(GetKfSessionListResponse),
         )
 
     @validate_request
-    def getwaitcase(self) -> AccountResponse[GetWaitcaseResponse]:
+    def getwaitcase(self) -> GetWaitcaseResponse:
         """接口英文名：getwaitcase
 
         该接口用于列出正在等待客服接入的用户。
 
-        :returns: GetWaitcaseResponse 对象，包含 count、waitcaselist。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWaitcaseResponse]
+        :returns: GetWaitcaseResponse 对象，包含 count、waitcaselist。
+        :rtype: GetWaitcaseResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/customer/messctrl/api_getwaitcase.html
@@ -145,5 +139,5 @@ class MessCtrlAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/customservice/kfsession/getwaitcase",
-            result_processor=account_response_parser(GetWaitcaseResponse),
+            result_processor=response_parser(GetWaitcaseResponse),
         )

@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.kf_mgnt.kf_management import (
     GetBusinessRequest,
@@ -26,7 +22,7 @@ class KfManagementAPI(MiniAppAPI):
         *,
         business_id: Optional[str] = None,
         account_name: Optional[str] = None,
-    ) -> AccountResponse[GetBusinessResponse]:
+    ) -> GetBusinessResponse:
         """接口英文名：getbusiness
 
         该接口用于客服子商户拉取单个商户信息。
@@ -35,8 +31,8 @@ class KfManagementAPI(MiniAppAPI):
         :type business_id: Optional[str]
         :param account_name: 创建商户时用到的account_name,与business_id选填一个。
         :type account_name: Optional[str]
-        :returns: GetBusinessResponse 对象中的 business_info 表示商户信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBusinessResponse]
+        :returns: GetBusinessResponse 对象中的 business_info 表示商户信息。
+        :rtype: GetBusinessResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -49,13 +45,11 @@ class KfManagementAPI(MiniAppAPI):
             json=GetBusinessRequest(
                 business_id=business_id, account_name=account_name
             ).to_payload(),
-            result_processor=account_response_parser(GetBusinessResponse),
+            result_processor=response_parser(GetBusinessResponse),
         )
 
     @validate_request
-    def listbusiness(
-        self, offset: int, count: int
-    ) -> AccountResponse[ListBusinessResponse]:
+    def listbusiness(self, offset: int, count: int) -> ListBusinessResponse:
         """接口英文名：listbusiness
 
         该接口用于客服子商户拉取多个商户信息。
@@ -64,8 +58,8 @@ class KfManagementAPI(MiniAppAPI):
         :type offset: int
         :param count: 一次拉取的商户个数，最多为200。
         :type count: int
-        :returns: ListBusinessResponse 对象中的 list 表示商户信息列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ListBusinessResponse]
+        :returns: ListBusinessResponse 对象中的 list 表示商户信息列表。
+        :rtype: ListBusinessResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -76,7 +70,7 @@ class KfManagementAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/business/list",
             json=ListBusinessRequest(offset=offset, count=count).to_payload(),
-            result_processor=account_response_parser(ListBusinessResponse),
+            result_processor=response_parser(ListBusinessResponse),
         )
 
     @validate_request
@@ -87,7 +81,7 @@ class KfManagementAPI(MiniAppAPI):
         icon_media_id: str,
         *,
         transfer_to_commkf: Optional[bool] = None,
-    ) -> AccountResponse[RegisterBusinessResponse]:
+    ) -> RegisterBusinessResponse:
         """接口英文名：registerbusiness
 
         该接口用于客服子商户创建商户。
@@ -100,8 +94,8 @@ class KfManagementAPI(MiniAppAPI):
         :type icon_media_id: str
         :param transfer_to_commkf: 是否将消息转发到通用客服。
         :type transfer_to_commkf: Optional[bool]
-        :returns: RegisterBusinessResponse 对象中的 business_id 表示商户ID。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RegisterBusinessResponse]
+        :returns: RegisterBusinessResponse 对象中的 business_id 表示商户ID。
+        :rtype: RegisterBusinessResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -117,7 +111,7 @@ class KfManagementAPI(MiniAppAPI):
                 icon_media_id=icon_media_id,
                 transfer_to_commkf=transfer_to_commkf,
             ).to_payload(),
-            result_processor=account_response_parser(RegisterBusinessResponse),
+            result_processor=response_parser(RegisterBusinessResponse),
         )
 
     @validate_request

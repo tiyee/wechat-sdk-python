@@ -21,7 +21,7 @@ from wechat_sdk.core.models import (
     EmptyResponse,
     StatusResponse,
 )
-from wechat_sdk.core.responses import AccountResponse, account_response_parser
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp import MiniAppClient
 from wechat_sdk.miniapp.api.user_login import UserLoginAPI
 from wechat_sdk.miniapp.models.ad import AdvertisingResponse
@@ -38,6 +38,7 @@ from wechat_sdk.pay.api.transactions.requests import GoodsDetail
 from wechat_sdk.pay.models.merchant_service.complaints_v2 import GetComplaintsParams
 from wechat_sdk.pay.v2.models.orderquery import GetOrderResponse
 from wechat_sdk.store import StoreClient
+from wechat_sdk.store.exceptions import StoreSystemError
 
 
 def test_endpoint_docstrings_match_the_declared_types():
@@ -75,34 +76,30 @@ def test_endpoint_docstrings_match_the_declared_types():
 
 def test_login_required_fields_and_extra_data():
     login = get_type_hints(UserLoginAPI.code2session)["return"]
-    assert login == AccountResponse[Code2SessionResponse]
-    parse = account_response_parser(Code2SessionResponse)
+    assert login is Code2SessionResponse
+    parse = response_parser(Code2SessionResponse)
     with pytest.raises(ValidationError, match="session_key"):
         parse({"openid": "user"})
     payload = {"openid": "user", "session_key": "key", "new_field": 0}
     session = parse(payload)
     assert session.openid == "user" and session.unionid is None
     assert session.model_dump(exclude_unset=True) == payload
-    assert (
-        get_type_hints(BaseAPI.getstableaccesstoken)["return"]
-        == AccountResponse[AccessTokenResponse]
-    )
+    assert get_type_hints(BaseAPI.getstableaccesstoken)["return"] is AccessTokenResponse
 
 
 @pytest.mark.parametrize(
     "status", [{"errcode": 0}, {"errmsg": "ok"}, {"errcode": "0", "errmsg": "ok"}]
 )
-def test_login_status_precedes_required_business_fields(status):
+def test_login_success_status_requires_business_fields(status):
     with mock_account(
         MiniAppClient, lambda _: httpx.Response(200, json=status)
     ) as client:
-        result = client.user_login.code2session("code")
-    assert type(result) is StatusResponse
-    assert result.model_dump(exclude_unset=True) == status
+        with pytest.raises(ValidationError, match="session_key"):
+            client.user_login.code2session("code")
 
 
 def test_business_fields_select_login_model_even_with_success_code():
-    parse = account_response_parser(Code2SessionResponse)
+    parse = response_parser(Code2SessionResponse)
     payload = {"errcode": 0, "errmsg": "ok", "openid": "user", "session_key": "key"}
     result = parse(payload)
     assert type(result) is Code2SessionResponse
@@ -114,7 +111,7 @@ def test_business_fields_select_login_model_even_with_success_code():
             parse(incomplete)
 
 
-def test_status_only_reply_bypasses_oauth_cache_and_download_processing(monkeypatch):
+def test_status_only_reply_cannot_bypass_oauth_or_download_url_validation(monkeypatch):
     def status_reply(_):
         return httpx.Response(200, json={"errcode": 0})
 
@@ -124,13 +121,11 @@ def test_status_only_reply_bypasses_oauth_cache_and_download_processing(monkeypa
             "_store_oauth_token",
             lambda *_: pytest.fail("unexpected OAuth token"),
         )
-        assert type(client.webdev.access.snsaccesstoken("code")) is StatusResponse
-        assert type(client.material.temporary.getmedia("media")) is StatusResponse
+        with pytest.raises(ValidationError, match="access_token"):
+            client.webdev.access.snsaccesstoken("code")
     with mock_account(StoreClient, status_reply) as client:
-        reply = client.shop.miniandstore.basic.getdownloadurl(
-            openid="buyer", order_id="O1"
-        )
-        assert type(reply) is StatusResponse
+        with pytest.raises(StoreSystemError, match="download URL"):
+            client.shop.miniandstore.basic.getdownloadurl(openid="buyer", order_id="O1")
 
 
 def test_all_model_fields_publish_descriptions_in_json_schema():
@@ -185,11 +180,10 @@ def test_complaint_query_checks_limits_and_calendar_dates():
 
 
 def test_download_and_nested_live_records():
-    binary, status, video = get_args(get_type_hints(TemporaryAPI.getmedia)["return"])
-    assert binary is bytes and status is StatusResponse
+    binary, video = get_args(get_type_hints(TemporaryAPI.getmedia)["return"])
+    assert binary is bytes
     assert video.model_validate({"video_url": "url"}).video_url == "url"
-    status, response = get_args(get_type_hints(LiveDashboardAPI.getlivelist)["return"])
-    assert status is StatusResponse
+    response = get_type_hints(LiveDashboardAPI.getlivelist)["return"]
     record = response.model_validate(
         {"live_items": [{"export_id": "id", "create_time": 12}]}
     ).live_items[0]

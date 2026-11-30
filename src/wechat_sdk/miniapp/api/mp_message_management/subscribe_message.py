@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.mp_message_management.subscribe_message import (
     AddWxaNewTemplateRequest,
@@ -30,7 +26,7 @@ class SubscribeMessageAPI(MiniAppAPI):
     @validate_request
     def addwxanewtemplate(
         self, tid: str, kidList: List[int], sceneDesc: str
-    ) -> AccountResponse[AddWxaNewTemplateResponse]:
+    ) -> AddWxaNewTemplateResponse:
         """接口英文名：addwxanewtemplate
 
         该接口用于选用模板。
@@ -41,8 +37,8 @@ class SubscribeMessageAPI(MiniAppAPI):
         :type kidList: List[int]
         :param sceneDesc: 服务场景描述，15个字以内。
         :type sceneDesc: str
-        :returns: AddWxaNewTemplateResponse 对象中的 priTmplId 表示添加至帐号下的模板id，发送小程序订阅消息时所需。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddWxaNewTemplateResponse]
+        :returns: AddWxaNewTemplateResponse 对象中的 priTmplId 表示添加至帐号下的模板id，发送小程序订阅消息时所需。
+        :rtype: AddWxaNewTemplateResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -55,7 +51,7 @@ class SubscribeMessageAPI(MiniAppAPI):
             json=AddWxaNewTemplateRequest(
                 tid=tid, kidList=kidList, sceneDesc=sceneDesc
             ).to_payload(),
-            result_processor=account_response_parser(AddWxaNewTemplateResponse),
+            result_processor=response_parser(AddWxaNewTemplateResponse),
         )
 
     @validate_request
@@ -82,13 +78,13 @@ class SubscribeMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getcategory(self) -> AccountResponse[GetCategoryResponse]:
+    def getcategory(self) -> GetCategoryResponse:
         """接口英文名：getCategory
 
         该接口用于获取类目。
 
-        :returns: GetCategoryResponse 对象，业务结果位于 data，其中的字段有 id、name。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCategoryResponse]
+        :returns: GetCategoryResponse 对象，业务结果位于 data，其中的字段有 id、name。
+        :rtype: GetCategoryResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -98,21 +94,19 @@ class SubscribeMessageAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/newtmpl/getcategory",
-            result_processor=account_response_parser(GetCategoryResponse),
+            result_processor=response_parser(GetCategoryResponse),
         )
 
     @validate_request
-    def getpubnewtemplatekeywords(
-        self, tid: str
-    ) -> AccountResponse[GetPubnewtemplatekeywordsResponse]:
+    def getpubnewtemplatekeywords(self, tid: str) -> GetPubnewtemplatekeywordsResponse:
         """接口英文名：getpubnewtemplatekeywords
 
         该接口用于获取模板中的关键词。
 
         :param tid: 模板标题 id，可通过接口获取。
         :type tid: str
-        :returns: GetPubnewtemplatekeywordsResponse 对象，包含 count、data。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPubnewtemplatekeywordsResponse]
+        :returns: GetPubnewtemplatekeywordsResponse 对象，包含 count、data。
+        :rtype: GetPubnewtemplatekeywordsResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -123,13 +117,13 @@ class SubscribeMessageAPI(MiniAppAPI):
             "GET",
             "/wxaapi/newtmpl/getpubtemplatekeywords",
             params=parse_query(TemplateKeywordsParams, {"tid": tid}),
-            result_processor=account_response_parser(GetPubnewtemplatekeywordsResponse),
+            result_processor=response_parser(GetPubnewtemplatekeywordsResponse),
         )
 
     @validate_request
     def getpubnewtemplatetitles(
         self, ids: str, start: int, limit: int
-    ) -> AccountResponse[GetPubNewTemplatetitlesResponse]:
+    ) -> GetPubNewTemplatetitlesResponse:
         """接口英文名：getPubNewTemplatetitles
 
         该接口用于获取类目下的公共模板。
@@ -140,8 +134,8 @@ class SubscribeMessageAPI(MiniAppAPI):
         :type start: int
         :param limit: 用于分页，表示拉取 limit 条记录。
         :type limit: int
-        :returns: GetPubNewTemplatetitlesResponse 对象，包含 count、data。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPubNewTemplatetitlesResponse]
+        :returns: GetPubNewTemplatetitlesResponse 对象，包含 count、data。
+        :rtype: GetPubNewTemplatetitlesResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -154,13 +148,13 @@ class SubscribeMessageAPI(MiniAppAPI):
             params=parse_query(
                 TemplateTitlesParams, {"ids": ids, "start": start, "limit": limit}
             ),
-            result_processor=account_response_parser(GetPubNewTemplatetitlesResponse),
+            result_processor=response_parser(GetPubNewTemplatetitlesResponse),
         )
 
     @validate_request
     def getusernotify(
         self, openid: str, notify_code: str, notify_type: int
-    ) -> AccountResponse[GetUserNotifyResponse]:
+    ) -> GetUserNotifyResponse:
         """接口英文名：getUserNotify
 
         该接口用于查询服务卡片状态。
@@ -171,8 +165,8 @@ class SubscribeMessageAPI(MiniAppAPI):
         :type notify_code: str
         :param notify_type: 卡片id。
         :type notify_type: int
-        :returns: GetUserNotifyResponse 对象中的 notify_info 表示卡片状态。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserNotifyResponse]
+        :returns: GetUserNotifyResponse 对象中的 notify_info 表示卡片状态。
+        :rtype: GetUserNotifyResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -185,17 +179,17 @@ class SubscribeMessageAPI(MiniAppAPI):
             json=GetUserNotifyRequest(
                 openid=openid, notify_code=notify_code, notify_type=notify_type
             ).to_payload(),
-            result_processor=account_response_parser(GetUserNotifyResponse),
+            result_processor=response_parser(GetUserNotifyResponse),
         )
 
     @validate_request
-    def getwxapubnewtemplate(self) -> AccountResponse[GetWxaPubNewTemplateResponse]:
+    def getwxapubnewtemplate(self) -> GetWxaPubNewTemplateResponse:
         """接口英文名：getwxapubnewtemplate
 
         该接口用于获取已有模板列表。
 
-        :returns: GetWxaPubNewTemplateResponse 对象，业务结果位于 data，其中的字段有 priTmplId、title、content。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWxaPubNewTemplateResponse]
+        :returns: GetWxaPubNewTemplateResponse 对象，业务结果位于 data，其中的字段有 priTmplId、title、content。
+        :rtype: GetWxaPubNewTemplateResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -205,7 +199,7 @@ class SubscribeMessageAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/newtmpl/gettemplate",
-            result_processor=account_response_parser(GetWxaPubNewTemplateResponse),
+            result_processor=response_parser(GetWxaPubNewTemplateResponse),
         )
 
     @validate_request

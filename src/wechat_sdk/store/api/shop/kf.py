@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI, Upload
 from wechat_sdk.store.models.shop.kf import (
     CosUploadResponse,
@@ -19,7 +16,7 @@ class KfAPI(StoreAPI):
     @validate_request
     def cosupload(
         self, *, msg_type: str, open_id: str, file: Upload
-    ) -> AccountResponse[CosUploadResponse]:
+    ) -> CosUploadResponse:
         """接口英文名：cosupload
 
         该接口用于上传客服消息使用的多媒体文件。
@@ -30,8 +27,8 @@ class KfAPI(StoreAPI):
         :type open_id: str
         :param file: 需要上传的视频/图片/文件。
         :type file: Upload
-        :returns: CosUploadResponse 对象中的 cos_url 表示多媒体cos_url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CosUploadResponse]
+        :returns: CosUploadResponse 对象中的 cos_url 表示多媒体cos_url。
+        :rtype: CosUploadResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/kf/api_cosupload.md
         """
@@ -58,7 +55,7 @@ class KfAPI(StoreAPI):
         product_share: Optional[JSON] = None,
         order_share: Optional[JSON] = None,
         file: Optional[JSON] = None,
-    ) -> AccountResponse[SendMsgResponse]:
+    ) -> SendMsgResponse:
         """接口英文名：sendmsg
 
         该接口用于向用户发送微信小店客服消息。
@@ -99,8 +96,8 @@ class KfAPI(StoreAPI):
             - cos_url（str，msg_type 为 file 时，必填写的消息）
 
         :type file: Optional[JSON]
-        :returns: SendMsgResponse 对象中的 msg_id 表示消息的单调自增msg_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SendMsgResponse]
+        :returns: SendMsgResponse 对象中的 msg_id 表示消息的单调自增msg_id。
+        :rtype: SendMsgResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/kf/api_sendmsg.md
         """
@@ -118,5 +115,5 @@ class KfAPI(StoreAPI):
                 order_share=order_share,
                 file=file,
             ).to_payload(),
-            result_processor=account_response_parser(SendMsgResponse),
+            result_processor=response_parser(SendMsgResponse),
         )

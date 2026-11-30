@@ -1,10 +1,7 @@
 from typing import List, Optional, Union
 
 from wechat_sdk.core.request import JSON, File, fields, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.vod_fileupload import (
     ApplyUploadRequest,
@@ -29,7 +26,7 @@ class VodFileuploadAPI(MiniAppAPI):
         *,
         cover_type: Optional[str] = None,
         source_context: Optional[str] = None,
-    ) -> AccountResponse[ApplyUploadResponse]:
+    ) -> ApplyUploadResponse:
         """接口英文名：applyUpload
 
         该接口用于申请分片上传。
@@ -42,8 +39,8 @@ class VodFileuploadAPI(MiniAppAPI):
         :type cover_type: Optional[str]
         :param source_context: 来源上下文，会在上传完成事件中透传给开发者。
         :type source_context: Optional[str]
-        :returns: ApplyUploadResponse 对象中的 upload_id 表示本次分片上传的唯一标识。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ApplyUploadResponse]
+        :returns: ApplyUploadResponse 对象中的 upload_id 表示本次分片上传的唯一标识。
+        :rtype: ApplyUploadResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -59,7 +56,7 @@ class VodFileuploadAPI(MiniAppAPI):
                 cover_type=cover_type,
                 source_context=source_context,
             ).to_payload(),
-            result_processor=account_response_parser(ApplyUploadResponse),
+            result_processor=response_parser(ApplyUploadResponse),
         )
 
     @validate_request
@@ -69,7 +66,7 @@ class VodFileuploadAPI(MiniAppAPI):
         media_part_infos: List[JSON],
         *,
         cover_part_infos: Optional[Union[JSON, List[JSON]]] = None,
-    ) -> AccountResponse[CommitUploadResponse]:
+    ) -> CommitUploadResponse:
         """接口英文名：commitUpload
 
         该接口用于确认上传。
@@ -88,8 +85,8 @@ class VodFileuploadAPI(MiniAppAPI):
             - etag（str，使用上传分片接口上传成功后返回的 etag 的值）
 
         :type cover_part_infos: Optional[Union[JSON, List[JSON]]]
-        :returns: CommitUploadResponse 对象中的 media_id 表示媒体文件id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CommitUploadResponse]
+        :returns: CommitUploadResponse 对象中的 media_id 表示媒体文件id。
+        :rtype: CommitUploadResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -104,19 +101,19 @@ class VodFileuploadAPI(MiniAppAPI):
                 media_part_infos=media_part_infos,
                 cover_part_infos=cover_part_infos,
             ).to_payload(),
-            result_processor=account_response_parser(CommitUploadResponse),
+            result_processor=response_parser(CommitUploadResponse),
         )
 
     @validate_request
-    def gettask(self, task_id: int) -> AccountResponse[GetTaskResponse]:
+    def gettask(self, task_id: int) -> GetTaskResponse:
         """接口英文名：getTask
 
         该接口用于查询任务。
 
         :param task_id: 任务id。
         :type task_id: int
-        :returns: GetTaskResponse 对象中的 task_info 表示任务信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetTaskResponse]
+        :returns: GetTaskResponse 对象中的 task_info 表示任务信息。
+        :rtype: GetTaskResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -127,7 +124,7 @@ class VodFileuploadAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/vod/gettask",
             json=GetTaskRequest(task_id=task_id).to_payload(),
-            result_processor=account_response_parser(GetTaskResponse),
+            result_processor=response_parser(GetTaskResponse),
         )
 
     @validate_request
@@ -138,7 +135,7 @@ class VodFileuploadAPI(MiniAppAPI):
         *,
         cover_url: Optional[str] = None,
         source_context: Optional[str] = None,
-    ) -> AccountResponse[PullUploadResponse]:
+    ) -> PullUploadResponse:
         """接口英文名：pullUpload
 
         该接口用于拉取上传。
@@ -151,8 +148,8 @@ class VodFileuploadAPI(MiniAppAPI):
         :type cover_url: Optional[str]
         :param source_context: 来源上下文，会在上传完成事件中透传给开发者。
         :type source_context: Optional[str]
-        :returns: PullUploadResponse 对象中的 task_id 表示拉取上传任务id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PullUploadResponse]
+        :returns: PullUploadResponse 对象中的 task_id 表示拉取上传任务id。
+        :rtype: PullUploadResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -168,7 +165,7 @@ class VodFileuploadAPI(MiniAppAPI):
                 cover_url=cover_url,
                 source_context=source_context,
             ).to_payload(),
-            result_processor=account_response_parser(PullUploadResponse),
+            result_processor=response_parser(PullUploadResponse),
         )
 
     @validate_request
@@ -181,7 +178,7 @@ class VodFileuploadAPI(MiniAppAPI):
         cover_type: Optional[str] = None,
         cover_data: Optional[File] = None,
         source_context: Optional[str] = None,
-    ) -> AccountResponse[SingleFileUploadResponse]:
+    ) -> SingleFileUploadResponse:
         """接口英文名：singleFileUpload
 
         该接口用于上传单个短剧视频文件及其可选封面。
@@ -198,8 +195,8 @@ class VodFileuploadAPI(MiniAppAPI):
         :type cover_data: Optional[File]
         :param source_context: 来源上下文，会在上传完成事件中透传给开发者。
         :type source_context: Optional[str]
-        :returns: SingleFileUploadResponse 对象中的 media_id 表示媒体文件id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SingleFileUploadResponse]
+        :returns: SingleFileUploadResponse 对象中的 media_id 表示媒体文件id。
+        :rtype: SingleFileUploadResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -216,13 +213,13 @@ class VodFileuploadAPI(MiniAppAPI):
                 source_context=source_context,
             ),
             {},
-            result_processor=account_response_parser(SingleFileUploadResponse),
+            result_processor=response_parser(SingleFileUploadResponse),
         )
 
     @validate_request
     def uploadpart(
         self, upload_id: str, part_number: int, resource_type: int, data: File
-    ) -> AccountResponse[UploadPartResponse]:
+    ) -> UploadPartResponse:
         """接口英文名：uploadPart
 
         该接口用于上传指定短剧媒资文件的分片。
@@ -235,8 +232,8 @@ class VodFileuploadAPI(MiniAppAPI):
         :type resource_type: int
         :param data: 文件内容分片，二进制。
         :type data: File
-        :returns: UploadPartResponse 对象中的 etag 表示根据分片内容生成的标识。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UploadPartResponse]
+        :returns: UploadPartResponse 对象中的 etag 表示根据分片内容生成的标识。
+        :rtype: UploadPartResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -252,5 +249,5 @@ class VodFileuploadAPI(MiniAppAPI):
                 resource_type=resource_type,
             ),
             {},
-            result_processor=account_response_parser(UploadPartResponse),
+            result_processor=response_parser(UploadPartResponse),
         )

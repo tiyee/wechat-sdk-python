@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.express.express_by_provider import (
     GetContactRequest,
@@ -26,9 +22,7 @@ from wechat_sdk.miniapp.models.express.express_by_provider import (
 
 class ExpressByProviderAPI(MiniAppAPI):
     @validate_request
-    def getcontact(
-        self, token: str, waybill_id: str
-    ) -> AccountResponse[GetContactResponse]:
+    def getcontact(self, token: str, waybill_id: str) -> GetContactResponse:
         """接口英文名：getContact
 
         该接口用于获取面单联系人信息。
@@ -37,8 +31,8 @@ class ExpressByProviderAPI(MiniAppAPI):
         :type token: str
         :param waybill_id: 运单 ID。
         :type waybill_id: str
-        :returns: GetContactResponse 对象，包含 waybill_id、sender、receiver。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetContactResponse]
+        :returns: GetContactResponse 对象，包含 waybill_id、sender、receiver。
+        :rtype: GetContactResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -49,13 +43,13 @@ class ExpressByProviderAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/delivery/contact/get",
             json=GetContactRequest(token=token, waybill_id=waybill_id).to_payload(),
-            result_processor=account_response_parser(GetContactResponse),
+            result_processor=response_parser(GetContactResponse),
         )
 
     @validate_request
     def previewtemplate(
         self, waybill_id: str, waybill_template: str, waybill_data: str, custom: JSON
-    ) -> AccountResponse[PreviewTemplateResponse]:
+    ) -> PreviewTemplateResponse:
         """接口英文名：previewTemplate
 
         该接口用于预览面单模板。
@@ -86,8 +80,8 @@ class ExpressByProviderAPI(MiniAppAPI):
             - take_mode（数值）
 
         :type custom: JSON
-        :returns: PreviewTemplateResponse 对象，包含 waybill_id、rendered_waybill_template。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PreviewTemplateResponse]
+        :returns: PreviewTemplateResponse 对象，包含 waybill_id、rendered_waybill_template。
+        :rtype: PreviewTemplateResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -103,7 +97,7 @@ class ExpressByProviderAPI(MiniAppAPI):
                 waybill_data=waybill_data,
                 custom=custom,
             ).to_payload(),
-            result_processor=account_response_parser(PreviewTemplateResponse),
+            result_processor=response_parser(PreviewTemplateResponse),
         )
 
     @validate_request

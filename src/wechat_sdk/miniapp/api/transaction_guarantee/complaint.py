@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.transaction_guarantee.complaint import (
     BusiAppealRequest,
@@ -57,17 +53,15 @@ class ComplaintAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getorderdetail(
-        self, complaintOrderId: str
-    ) -> AccountResponse[GetOrderDetailResponse]:
+    def getorderdetail(self, complaintOrderId: str) -> GetOrderDetailResponse:
         """接口英文名：getOrderDetail
 
         该接口用于查询投诉单详情。
 
         :param complaintOrderId: 订单id。
         :type complaintOrderId: str
-        :returns: GetOrderDetailResponse 对象，包含 complaintOrder、item、returnBill。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderDetailResponse]
+        :returns: GetOrderDetailResponse 对象，包含 complaintOrder、item、returnBill。
+        :rtype: GetOrderDetailResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -80,7 +74,7 @@ class ComplaintAPI(MiniAppAPI):
             params=parse_query(
                 GetOrderDetailParams, {"complaintOrderId": complaintOrderId}
             ),
-            result_processor=account_response_parser(GetOrderDetailResponse),
+            result_processor=response_parser(GetOrderDetailResponse),
         )
 
     @validate_request

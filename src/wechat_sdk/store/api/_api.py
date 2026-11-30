@@ -5,11 +5,9 @@ from typing import TYPE_CHECKING, Any, Callable, Optional, Tuple, Union
 
 from wechat_sdk.core.api import trusted_download_url
 from wechat_sdk.core.responses import (
-    AccountResponse,
     ResponseT,
     ResultT,
     response_parser,
-    with_status_response,
 )
 
 from ...core import BaseWeChatAPI
@@ -68,7 +66,7 @@ class StoreAPI(BaseWeChatAPI["StoreClient"]):
         host: str,
         *url_path: str,
         subdomains: bool = False,
-    ) -> Callable[[JSON], AccountResponse[ResponseT]]:
+    ) -> Callable[[JSON], ResponseT]:
         parse = response_parser(model)
 
         def process(data: JSON) -> ResponseT:
@@ -78,7 +76,7 @@ class StoreAPI(BaseWeChatAPI["StoreClient"]):
             self._check_download_url(value, host, subdomains=subdomains)
             return parse(data)
 
-        return with_status_response(process)
+        return process
 
     def _check_download_url(
         self, value: object, host: str, *, subdomains: bool = False

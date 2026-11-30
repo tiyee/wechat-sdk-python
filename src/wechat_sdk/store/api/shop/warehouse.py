@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.warehouse import (
     AddcoverlocationsRequest,
@@ -77,7 +73,7 @@ class WarehouseAPI(StoreAPI):
     @validate_request
     def getwarehouselist(
         self, *, page_size: int, next_key: Optional[str] = None
-    ) -> AccountResponse[GetWarehouseListResponse]:
+    ) -> GetWarehouseListResponse:
         """接口英文名：getwarehouselist
 
         该接口用于查询区域仓库列表。
@@ -86,8 +82,8 @@ class WarehouseAPI(StoreAPI):
         :type page_size: int
         :param next_key: 由上次请求返回，记录翻页的上下文。
         :type next_key: Optional[str]
-        :returns: GetWarehouseListResponse 对象，业务结果位于 data，其中的字段有 out_warehouse_ids、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWarehouseListResponse]
+        :returns: GetWarehouseListResponse 对象，业务结果位于 data，其中的字段有 out_warehouse_ids、next_key。
+        :rtype: GetWarehouseListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/warehouse/api_getwarehouselist.md
         """
@@ -97,21 +93,19 @@ class WarehouseAPI(StoreAPI):
             json=GetWarehouseListRequest(
                 page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetWarehouseListResponse),
+            result_processor=response_parser(GetWarehouseListResponse),
         )
 
     @validate_request
-    def getwarehouse(
-        self, *, out_warehouse_id: str
-    ) -> AccountResponse[GetWarehouseResponse]:
+    def getwarehouse(self, *, out_warehouse_id: str) -> GetWarehouseResponse:
         """接口英文名：getwarehouse
 
         该接口用于获取区域仓库。
 
         :param out_warehouse_id: 外部仓库ID，参考查询区域仓库列表接口。
         :type out_warehouse_id: str
-        :returns: GetWarehouseResponse 对象，业务结果位于 data，其中的字段有 out_warehouse_id、name、intro。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWarehouseResponse]
+        :returns: GetWarehouseResponse 对象，业务结果位于 data，其中的字段有 out_warehouse_id、name、intro。
+        :rtype: GetWarehouseResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/warehouse/api_getwarehouse.md
         """
@@ -119,7 +113,7 @@ class WarehouseAPI(StoreAPI):
             "POST",
             "/channels/ec/warehouse/get",
             json=GetWarehouseRequest(out_warehouse_id=out_warehouse_id).to_payload(),
-            result_processor=account_response_parser(GetWarehouseResponse),
+            result_processor=response_parser(GetWarehouseResponse),
         )
 
     @validate_request
@@ -224,7 +218,7 @@ class WarehouseAPI(StoreAPI):
         address_id2: Optional[int] = None,
         address_id3: Optional[int] = None,
         address_id4: Optional[int] = None,
-    ) -> AccountResponse[GetAddressPrioritySortResponse]:
+    ) -> GetAddressPrioritySortResponse:
         """接口英文名：getaddressprioritysort
 
         该接口用于获取指定地址下区域仓库的优先级。
@@ -237,8 +231,8 @@ class WarehouseAPI(StoreAPI):
         :type address_id3: Optional[int]
         :param address_id4: 街道地址编码。
         :type address_id4: Optional[int]
-        :returns: GetAddressPrioritySortResponse 对象，业务结果位于 data，其中的字段有 priority_sort。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAddressPrioritySortResponse]
+        :returns: GetAddressPrioritySortResponse 对象，业务结果位于 data，其中的字段有 priority_sort。
+        :rtype: GetAddressPrioritySortResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/warehouse/api_getaddressprioritysort.md
         """
@@ -251,7 +245,7 @@ class WarehouseAPI(StoreAPI):
                 address_id3=address_id3,
                 address_id4=address_id4,
             ).to_payload(),
-            result_processor=account_response_parser(GetAddressPrioritySortResponse),
+            result_processor=response_parser(GetAddressPrioritySortResponse),
         )
 
     @validate_request
@@ -341,7 +335,7 @@ class WarehouseAPI(StoreAPI):
     @validate_request
     def getwarehousestock(
         self, *, product_id: str, sku_id: str, out_warehouse_id: str
-    ) -> AccountResponse[GetWarehouseStockResponse]:
+    ) -> GetWarehouseStockResponse:
         """接口英文名：getwarehousestock
 
         该接口用于获取区域仓库存数量。
@@ -352,8 +346,8 @@ class WarehouseAPI(StoreAPI):
         :type sku_id: str
         :param out_warehouse_id: 外部仓库ID。
         :type out_warehouse_id: str
-        :returns: GetWarehouseStockResponse 对象，业务结果位于 data，其中的字段有 num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWarehouseStockResponse]
+        :returns: GetWarehouseStockResponse 对象，业务结果位于 data，其中的字段有 num。
+        :rtype: GetWarehouseStockResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/warehouse/api_getwarehousestock.md
         """
@@ -363,21 +357,19 @@ class WarehouseAPI(StoreAPI):
             json=GetWarehouseStockRequest(
                 product_id=product_id, sku_id=sku_id, out_warehouse_id=out_warehouse_id
             ).to_payload(),
-            result_processor=account_response_parser(GetWarehouseStockResponse),
+            result_processor=response_parser(GetWarehouseStockResponse),
         )
 
     @validate_request
-    def getaddresscode(
-        self, *, addr_code: Optional[int] = 0
-    ) -> AccountResponse[GetAddressCodeResponse]:
+    def getaddresscode(self, *, addr_code: Optional[int] = 0) -> GetAddressCodeResponse:
         """接口英文名：getaddresscode
 
         该接口用于获取地址行政编码。
 
         :param addr_code: 地址行政编码，不填或者填0时，获取全国的省级行政编码。
         :type addr_code: Optional[int]
-        :returns: GetAddressCodeResponse 对象，包含 addrs_msg、next_level_addrs。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAddressCodeResponse]
+        :returns: GetAddressCodeResponse 对象，包含 addrs_msg、next_level_addrs。
+        :rtype: GetAddressCodeResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/warehouse/api_getaddresscode.md
         """
@@ -385,5 +377,5 @@ class WarehouseAPI(StoreAPI):
             "POST",
             "/channels/ec/basics/addresscode/get",
             json=GetAddressCodeRequest(addr_code=addr_code).to_payload(),
-            result_processor=account_response_parser(GetAddressCodeResponse),
+            result_processor=response_parser(GetAddressCodeResponse),
         )

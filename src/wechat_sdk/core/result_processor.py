@@ -21,6 +21,12 @@ class ResultProcessor:
             return
         check_error_code(self.client, code, data.get("errmsg", ""), status)
 
+    def binary(self, data: object) -> bytes:
+        """返回下载文件的原始字节。"""
+        if not isinstance(data, bytes):
+            raise self.client.system_error("Expected a WeChat file download")
+        return data
+
     def check_file_error(self, content: bytes, status: int) -> None:
         """下载接口有时会用文件的 Content-Type 返回 JSON 错误。"""
         if not content.removeprefix(b"\xef\xbb\xbf").lstrip().startswith(b"{"):

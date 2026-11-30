@@ -133,6 +133,10 @@ def test_module_errors_preserve_business_and_http_details(
             {"errcode": 0, "resultcode": 42, "resultmsg": "denied"},
         ),
         (lambda c: c.ad.get_user_action_sets(), {"ret": 42, "message": "denied"}),
+        (
+            lambda c: c.ad.get_user_action_sets(),
+            {"ret": 0, "code": 42, "message": "denied"},
+        ),
     ],
 )
 def test_miniapp_endpoint_error_formats(method, payload):
@@ -143,7 +147,7 @@ def test_miniapp_endpoint_error_formats(method, payload):
         client.token_store.set("access_token", "stored")
         with pytest.raises(MiniAppAPIError) as caught:
             method(client)
-        assert (caught.value.code, caught.value.message) == (42, "denied")
+        assert (caught.value.errcode, caught.value.errmsg) == (42, "denied")
 
 
 @pytest.mark.parametrize(

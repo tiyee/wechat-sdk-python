@@ -10,10 +10,7 @@ from wechat_sdk.channels.models.locallife.useing import (
     GetVoucherResponse,
 )
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 
 
 class UseingAPI(ChannelsAPI):
@@ -24,7 +21,7 @@ class UseingAPI(ChannelsAPI):
         encrypted_code: Optional[str] = None,
         code: Optional[str] = None,
         sku_id: Optional[str] = None,
-    ) -> AccountResponse[GetVoucherResponse]:
+    ) -> GetVoucherResponse:
         """接口英文名：getvoucher
 
         该接口用于查询用户的团购优惠详情。
@@ -35,8 +32,8 @@ class UseingAPI(ChannelsAPI):
         :type code: Optional[str]
         :param sku_id: 使用encrypted_code查询时，不用传sku_id。
         :type sku_id: Optional[str]
-        :returns: GetVoucherResponse 对象中的 voucher 表示用户券详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetVoucherResponse]
+        :returns: GetVoucherResponse 对象中的 voucher 表示用户券详情。
+        :rtype: GetVoucherResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/useing/api_getvoucher.md
         """
@@ -46,7 +43,7 @@ class UseingAPI(ChannelsAPI):
             json=GetVoucherRequest(
                 encrypted_code=encrypted_code, code=code, sku_id=sku_id
             ).to_payload(),
-            result_processor=account_response_parser(GetVoucherResponse),
+            result_processor=response_parser(GetVoucherResponse),
         )
 
     @validate_request
@@ -57,7 +54,7 @@ class UseingAPI(ChannelsAPI):
         page_size: int,
         page_ctx: str,
         status: Optional[int] = None,
-    ) -> AccountResponse[FindVoucherResponse]:
+    ) -> FindVoucherResponse:
         """接口英文名：findvoucher
 
         该接口用于查询用户的团购优惠列表。
@@ -70,8 +67,8 @@ class UseingAPI(ChannelsAPI):
         :type page_ctx: str
         :param status: 不填代表查所有券。
         :type status: Optional[int]
-        :returns: FindVoucherResponse 对象，包含 openid、voucher_list、page_ctx。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[FindVoucherResponse]
+        :returns: FindVoucherResponse 对象，包含 openid、voucher_list、page_ctx。
+        :rtype: FindVoucherResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/useing/api_findvoucher.md
         """
@@ -81,7 +78,7 @@ class UseingAPI(ChannelsAPI):
             json=FindVoucherRequest(
                 openid=openid, status=status, page_size=page_size, page_ctx=page_ctx
             ).to_payload(),
-            result_processor=account_response_parser(FindVoucherResponse),
+            result_processor=response_parser(FindVoucherResponse),
         )
 
     @validate_request
@@ -96,7 +93,7 @@ class UseingAPI(ChannelsAPI):
         consume_store_name: Optional[str] = None,
         out_store_id: Optional[str] = None,
         reserve_no: Optional[str] = None,
-    ) -> AccountResponse[ConsumeVoucherResponse]:
+    ) -> ConsumeVoucherResponse:
         """接口英文名：consumevoucher
 
         该接口用于核销用户的团购优惠。
@@ -117,8 +114,8 @@ class UseingAPI(ChannelsAPI):
         :type out_store_id: Optional[str]
         :param reserve_no: 如果商家在预约白名单内，且商品开启了预约，则一定要先预约才能核销。
         :type reserve_no: Optional[str]
-        :returns: ConsumeVoucherResponse 对象，包含 voucher_list、fail_voucher_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ConsumeVoucherResponse]
+        :returns: ConsumeVoucherResponse 对象，包含 voucher_list、fail_voucher_list。
+        :rtype: ConsumeVoucherResponse
 
         核销结果不明时先查询券状态，需要重试时沿用原 consume_request_no。
 
@@ -137,5 +134,5 @@ class UseingAPI(ChannelsAPI):
                 out_store_id=out_store_id,
                 reserve_no=reserve_no,
             ).to_payload(),
-            result_processor=account_response_parser(ConsumeVoucherResponse),
+            result_processor=response_parser(ConsumeVoucherResponse),
         )

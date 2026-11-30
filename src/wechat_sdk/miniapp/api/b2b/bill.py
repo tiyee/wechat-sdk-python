@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI, _legacy_positionals
 from wechat_sdk.miniapp.models.b2b.bill import (
     AddProfitSharingAccountRequest,
@@ -199,15 +195,15 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def createwqflink(self, request_no: str) -> AccountResponse[CreateWqfLinkResponse]:
+    def createwqflink(self, request_no: str) -> CreateWqfLinkResponse:
         """接口英文名：createWqfLink
 
         该接口用于跳转银行转账页面。
 
         :param request_no: 银行转账开通单号。
         :type request_no: str
-        :returns: CreateWqfLinkResponse 对象，包含 url、expire_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateWqfLinkResponse]
+        :returns: CreateWqfLinkResponse 对象，包含 url、expire_time。
+        :rtype: CreateWqfLinkResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -218,7 +214,7 @@ class BillAPI(MiniAppAPI):
             "POST",
             "/retail/B2b/createwqflink",
             json=CreateWqfLinkRequest(request_no=request_no).to_payload(),
-            result_processor=account_response_parser(CreateWqfLinkResponse),
+            result_processor=response_parser(CreateWqfLinkResponse),
         )
 
     @_legacy_positionals("payee_id")
@@ -258,7 +254,7 @@ class BillAPI(MiniAppAPI):
     @validate_request
     def downloadbill(
         self, pay_sig: Optional[str] = None, *, bill_date: str
-    ) -> AccountResponse[DownLoadBillResponse]:
+    ) -> DownLoadBillResponse:
         """接口英文名：downLoadBill
 
         该接口用于下载交易账单与资金账单。
@@ -267,8 +263,8 @@ class BillAPI(MiniAppAPI):
         :type pay_sig: Optional[str]
         :param bill_date: 账单日期，格式:yyyymmdd。
         :type bill_date: str
-        :returns: DownLoadBillResponse 对象，包含 success_bill_url、refund_bill_url、all_bill_url、fund_bill_url 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DownLoadBillResponse]
+        :returns: DownLoadBillResponse 对象，包含 success_bill_url、refund_bill_url、all_bill_url、fund_bill_url 等字段。
+        :rtype: DownLoadBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -283,7 +279,7 @@ class BillAPI(MiniAppAPI):
                 mchid=self.client.mch_id or "", bill_date=bill_date
             ).to_payload(),
             result_processor=self._with_download_urls(
-                account_response_parser(DownLoadBillResponse),
+                response_parser(DownLoadBillResponse),
                 "success_bill_url",
                 "refund_bill_url",
                 "all_bill_url",
@@ -328,13 +324,13 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getappkey(self) -> AccountResponse[GetAppKeyResponse]:
+    def getappkey(self) -> GetAppKeyResponse:
         """接口英文名：getAppKey
 
         该接口用于获取密钥AppKey。
 
-        :returns: GetAppKeyResponse 对象，包含 appkey、sandbox_appkey。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAppKeyResponse]
+        :returns: GetAppKeyResponse 对象，包含 appkey、sandbox_appkey。
+        :rtype: GetAppKeyResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -347,21 +343,19 @@ class BillAPI(MiniAppAPI):
             json=GetAppKeyRequest(
                 mchid=self.client._require_credential("mch_id")
             ).to_payload(),
-            result_processor=account_response_parser(GetAppKeyResponse),
+            result_processor=response_parser(GetAppKeyResponse),
         )
 
     @validate_request
-    def getmchbalance(
-        self, pay_sig: Optional[str] = None
-    ) -> AccountResponse[GetMchBalanceResponse]:
+    def getmchbalance(self, pay_sig: Optional[str] = None) -> GetMchBalanceResponse:
         """接口英文名：getMchBalance
 
         该接口用于查询账户余额。
 
         :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
         :type pay_sig: Optional[str]
-        :returns: GetMchBalanceResponse 对象中的 balance_list 表示账户资金。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetMchBalanceResponse]
+        :returns: GetMchBalanceResponse 对象中的 balance_list 表示账户资金。
+        :rtype: GetMchBalanceResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -375,17 +369,17 @@ class BillAPI(MiniAppAPI):
             payload=GetMchBalanceRequest(
                 mchid=self.client._require_credential("mch_id")
             ).to_payload(),
-            result_processor=account_response_parser(GetMchBalanceResponse),
+            result_processor=response_parser(GetMchBalanceResponse),
         )
 
     @validate_request
-    def getmchinfo(self) -> AccountResponse[GetMchInfoResponse]:
+    def getmchinfo(self) -> GetMchInfoResponse:
         """接口英文名：getMchInfo
 
         该接口用于获取小程序下所有商户的信息。
 
-        :returns: GetMchInfoResponse 对象，包含 mch_list、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetMchInfoResponse]
+        :returns: GetMchInfoResponse 对象，包含 mch_list、total。
+        :rtype: GetMchInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -395,7 +389,7 @@ class BillAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/retail/B2b/getmchinfo",
-            result_processor=account_response_parser(GetMchInfoResponse),
+            result_processor=response_parser(GetMchInfoResponse),
         )
 
     @validate_request
@@ -405,7 +399,7 @@ class BillAPI(MiniAppAPI):
         *,
         out_trade_no: Optional[str] = None,
         order_id: Optional[str] = None,
-    ) -> AccountResponse[GetOrderResponse]:
+    ) -> GetOrderResponse:
         """接口英文名：getOrder
 
         该接口用于按微信 B2B 订单号或商户订单号查询指定订单。
@@ -416,8 +410,8 @@ class BillAPI(MiniAppAPI):
         :type out_trade_no: Optional[str]
         :param order_id: B2B 支付订单号（1 至 32 个字符），与 out_trade_no 二选一。
         :type order_id: Optional[str]
-        :returns: GetOrderResponse 对象，包含 mchid、out_trade_no、order_id、pay_status 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderResponse]
+        :returns: GetOrderResponse 对象，包含 mchid、out_trade_no、order_id、pay_status 等字段。
+        :rtype: GetOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -433,7 +427,7 @@ class BillAPI(MiniAppAPI):
                 out_trade_no=out_trade_no,
                 order_id=order_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetOrderResponse),
+            result_processor=response_parser(GetOrderResponse),
         )
 
     @_legacy_positionals("out_refund_no")
@@ -444,7 +438,7 @@ class BillAPI(MiniAppAPI):
         *,
         out_refund_no: str,
         refund_id: Optional[str] = None,
-    ) -> AccountResponse[GetRefundResponse]:
+    ) -> GetRefundResponse:
         """接口英文名：getRefund
 
         该接口用于查询退款。
@@ -455,8 +449,8 @@ class BillAPI(MiniAppAPI):
         :type out_refund_no: str
         :param refund_id: B2b支付退款单号。
         :type refund_id: Optional[str]
-        :returns: GetRefundResponse 对象，包含 refund_id、out_refund_no、order_id、out_trade_no 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetRefundResponse]
+        :returns: GetRefundResponse 对象，包含 refund_id、out_refund_no、order_id、out_trade_no 等字段。
+        :rtype: GetRefundResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -472,21 +466,19 @@ class BillAPI(MiniAppAPI):
                 out_refund_no=out_refund_no,
                 refund_id=refund_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetRefundResponse),
+            result_processor=response_parser(GetRefundResponse),
         )
 
     @validate_request
-    def getwqfchargefee(
-        self, sub_mchid: str
-    ) -> AccountResponse[GetWqfChargeFeeResponse]:
+    def getwqfchargefee(self, sub_mchid: str) -> GetWqfChargeFeeResponse:
         """接口英文名：getWqfChargeFee
 
         该接口用于查询银行转账的技术服务费率。
 
         :param sub_mchid: 商户号。
         :type sub_mchid: str
-        :returns: GetWqfChargeFeeResponse 对象，包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWqfChargeFeeResponse]
+        :returns: GetWqfChargeFeeResponse 对象，包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。
+        :rtype: GetWqfChargeFeeResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -497,7 +489,7 @@ class BillAPI(MiniAppAPI):
             "POST",
             "/retail/B2b/getwqfchargefee",
             json=GetWqfChargeFeeRequest(sub_mchid=sub_mchid).to_payload(),
-            result_processor=account_response_parser(GetWqfChargeFeeResponse),
+            result_processor=response_parser(GetWqfChargeFeeResponse),
         )
 
     @_legacy_positionals("out_withdraw_no")
@@ -546,7 +538,7 @@ class BillAPI(MiniAppAPI):
         *,
         offset: Optional[int] = 0,
         limit: Optional[int] = 10,
-    ) -> AccountResponse[QueryProfitsharingaccountResponse]:
+    ) -> QueryProfitsharingaccountResponse:
         """接口英文名：queryprofitsharingaccount
 
         该接口用于查询分账方。
@@ -557,8 +549,8 @@ class BillAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 返回分账方数据的最大条数，默认值为10。
         :type limit: Optional[int]
-        :returns: QueryProfitsharingaccountResponse 对象中的 account_list 表示包含多个RetailProfitSharingAccountInfo对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryProfitsharingaccountResponse]
+        :returns: QueryProfitsharingaccountResponse 对象中的 account_list 表示包含多个RetailProfitSharingAccountInfo对象。
+        :rtype: QueryProfitsharingaccountResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -572,7 +564,7 @@ class BillAPI(MiniAppAPI):
             payload=QueryProfitsharingaccountRequest(
                 offset=offset, limit=limit
             ).to_payload(),
-            result_processor=account_response_parser(QueryProfitsharingaccountResponse),
+            result_processor=response_parser(QueryProfitsharingaccountResponse),
         )
 
     @_legacy_positionals("receiver_account")
@@ -584,7 +576,7 @@ class BillAPI(MiniAppAPI):
         out_trade_no: str,
         receiver_type: str,
         receiver_account: str,
-    ) -> AccountResponse[QueryProfitSharingOrderResponse]:
+    ) -> QueryProfitSharingOrderResponse:
         """接口英文名：queryProfitSharingOrder
 
         该接口用于查询分账结果。
@@ -597,8 +589,8 @@ class BillAPI(MiniAppAPI):
         :type receiver_type: str
         :param receiver_account: 分账接收方账号。
         :type receiver_account: str
-        :returns: QueryProfitSharingOrderResponse 对象中的 order_status 表示分帐状态。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryProfitSharingOrderResponse]
+        :returns: QueryProfitSharingOrderResponse 对象中的 order_status 表示分帐状态。
+        :rtype: QueryProfitSharingOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -615,14 +607,14 @@ class BillAPI(MiniAppAPI):
                 receiver_account=receiver_account,
                 mchid=self.client._require_credential("mch_id"),
             ).to_payload(),
-            result_processor=account_response_parser(QueryProfitSharingOrderResponse),
+            result_processor=response_parser(QueryProfitSharingOrderResponse),
         )
 
     @_legacy_positionals("out_trade_no")
     @validate_request
     def queryprofitsharingremainamt(
         self, pay_sig: Optional[str] = None, *, mchid: str, out_trade_no: str
-    ) -> AccountResponse[QueryProfitSharingRemainAmtResponse]:
+    ) -> QueryProfitSharingRemainAmtResponse:
         """接口英文名：queryProfitSharingRemainamt
 
         该接口用于查询分账剩余金额。
@@ -633,8 +625,8 @@ class BillAPI(MiniAppAPI):
         :type mchid: str
         :param out_trade_no: 订单 id。
         :type out_trade_no: str
-        :returns: QueryProfitSharingRemainAmtResponse 对象中的 remain_amt 表示冻结金额，单位：分。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryProfitSharingRemainAmtResponse]
+        :returns: QueryProfitSharingRemainAmtResponse 对象中的 remain_amt 表示冻结金额，单位：分。
+        :rtype: QueryProfitSharingRemainAmtResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -648,9 +640,7 @@ class BillAPI(MiniAppAPI):
             payload=QueryProfitSharingRemainamtRequest(
                 mchid=mchid, out_trade_no=out_trade_no
             ).to_payload(),
-            result_processor=account_response_parser(
-                QueryProfitSharingRemainAmtResponse
-            ),
+            result_processor=response_parser(QueryProfitSharingRemainAmtResponse),
         )
 
     @_legacy_positionals("payee_id")
@@ -664,7 +654,7 @@ class BillAPI(MiniAppAPI):
         mchid: str,
         payee_type: str,
         payee_id: str,
-    ) -> AccountResponse[QueryRefundProfitSharingOrderResponse]:
+    ) -> QueryRefundProfitSharingOrderResponse:
         """接口英文名：queryRefundProfitSharingOrder
 
         该接口用于查询分账回退结果。
@@ -681,8 +671,8 @@ class BillAPI(MiniAppAPI):
         :type payee_type: str
         :param payee_id: 退款分账方 id。
         :type payee_id: str
-        :returns: QueryRefundProfitSharingOrderResponse 对象中的 order_status 表示订单状态。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryRefundProfitSharingOrderResponse]
+        :returns: QueryRefundProfitSharingOrderResponse 对象中的 order_status 表示订单状态。
+        :rtype: QueryRefundProfitSharingOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -700,16 +690,14 @@ class BillAPI(MiniAppAPI):
                 payee_type=payee_type,
                 payee_id=payee_id,
             ).to_payload(),
-            result_processor=account_response_parser(
-                QueryRefundProfitSharingOrderResponse
-            ),
+            result_processor=response_parser(QueryRefundProfitSharingOrderResponse),
         )
 
     @_legacy_positionals("out_withdraw_no")
     @validate_request
     def querywithdraw(
         self, pay_sig: Optional[str] = None, *, out_withdraw_no: str
-    ) -> AccountResponse[QueryWithdrawResponse]:
+    ) -> QueryWithdrawResponse:
         """接口英文名：queryWithdraw
 
         该接口用于查询提现状态。
@@ -718,8 +706,8 @@ class BillAPI(MiniAppAPI):
         :type pay_sig: Optional[str]
         :param out_withdraw_no: 外部提现单号。
         :type out_withdraw_no: str
-        :returns: QueryWithdrawResponse 对象，包含 out_withdraw_no、withdraw_amount、status、fail_reason。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryWithdrawResponse]
+        :returns: QueryWithdrawResponse 对象，包含 out_withdraw_no、withdraw_amount、status、fail_reason。
+        :rtype: QueryWithdrawResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -734,7 +722,7 @@ class BillAPI(MiniAppAPI):
                 mchid=self.client._require_credential("mch_id"),
                 out_withdraw_no=out_withdraw_no,
             ).to_payload(),
-            result_processor=account_response_parser(QueryWithdrawResponse),
+            result_processor=response_parser(QueryWithdrawResponse),
         )
 
     @_legacy_positionals("refund_from")
@@ -750,7 +738,7 @@ class BillAPI(MiniAppAPI):
         order_id: Optional[str] = None,
         refund_reason: Optional[int] = None,
         description: Optional[str] = None,
-    ) -> AccountResponse[RefundOrderResponse]:
+    ) -> RefundOrderResponse:
         """接口英文名：refundOrder
 
         该接口用于为指定门店订单申请退款。
@@ -771,8 +759,8 @@ class BillAPI(MiniAppAPI):
         :type refund_reason: Optional[int]
         :param description: 退款商品描述。
         :type description: Optional[str]
-        :returns: RefundOrderResponse 对象，包含 refund_id、out_refund_no、order_id、out_trade_no。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RefundOrderResponse]
+        :returns: RefundOrderResponse 对象，包含 refund_id、out_refund_no、order_id、out_trade_no。
+        :rtype: RefundOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -793,7 +781,7 @@ class BillAPI(MiniAppAPI):
                 refund_reason=refund_reason,
                 description=description,
             ).to_payload(),
-            result_processor=account_response_parser(RefundOrderResponse),
+            result_processor=response_parser(RefundOrderResponse),
         )
 
     @_legacy_positionals("refund_amt")
@@ -882,7 +870,7 @@ class BillAPI(MiniAppAPI):
         out_registration_id: Optional[str] = None,
         page_index: Optional[int] = None,
         page_size: Optional[int] = None,
-    ) -> AccountResponse[RetailGetMchOrderResponse]:
+    ) -> RetailGetMchOrderResponse:
         """接口英文名：retailGetMchOrder
 
         该接口用于查询商户号开通状态。
@@ -893,8 +881,8 @@ class BillAPI(MiniAppAPI):
         :type page_index: Optional[int]
         :param page_size: 分页拉取总量限制。
         :type page_size: Optional[int]
-        :returns: RetailGetMchOrderResponse 对象，包含 list、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RetailGetMchOrderResponse]
+        :returns: RetailGetMchOrderResponse 对象，包含 list、total。
+        :rtype: RetailGetMchOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -909,7 +897,7 @@ class BillAPI(MiniAppAPI):
                 page_index=page_index,
                 page_size=page_size,
             ).to_payload(),
-            result_processor=account_response_parser(RetailGetMchOrderResponse),
+            result_processor=response_parser(RetailGetMchOrderResponse),
         )
 
     @validate_request
@@ -932,7 +920,7 @@ class BillAPI(MiniAppAPI):
         business_addition_pics: Optional[str] = None,
         launch_poll_task: Optional[bool] = None,
         ignore_same_entity: Optional[bool] = None,
-    ) -> AccountResponse[RetailRegisterMchResponse]:
+    ) -> RetailRegisterMchResponse:
         """接口英文名：retailRegisterMch
 
         该接口用于商户号进件。
@@ -1029,8 +1017,8 @@ class BillAPI(MiniAppAPI):
         :type launch_poll_task: Optional[bool]
         :param ignore_same_entity: 是否忽略同主体校验。
         :type ignore_same_entity: Optional[bool]
-        :returns: RetailRegisterMchResponse 对象中的 order_no 表示进件申请单号 可用于查询进件状态。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RetailRegisterMchResponse]
+        :returns: RetailRegisterMchResponse 对象中的 order_no 表示进件申请单号 可用于查询进件状态。
+        :rtype: RetailRegisterMchResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1058,13 +1046,13 @@ class BillAPI(MiniAppAPI):
                 launch_poll_task=launch_poll_task,
                 ignore_same_entity=ignore_same_entity,
             ).to_payload(),
-            result_processor=account_response_parser(RetailRegisterMchResponse),
+            result_processor=response_parser(RetailRegisterMchResponse),
         )
 
     @validate_request
     def retailuploadmchfile(
         self, file_name: str, file: str
-    ) -> AccountResponse[RetailUploadMchFileResponse]:
+    ) -> RetailUploadMchFileResponse:
         """接口英文名：retailUploadMchFile
 
         该接口用于上传商户图片。
@@ -1073,8 +1061,8 @@ class BillAPI(MiniAppAPI):
         :type file_name: str
         :param file: 文件二进制流的 Base64 编码。
         :type file: str
-        :returns: RetailUploadMchFileResponse 对象中的 file_id 表示文件 id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RetailUploadMchFileResponse]
+        :returns: RetailUploadMchFileResponse 对象中的 file_id 表示文件 id。
+        :rtype: RetailUploadMchFileResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1087,7 +1075,7 @@ class BillAPI(MiniAppAPI):
             json=RetailUploadMchFileRequest(
                 file_name=file_name, file=file
             ).to_payload(),
-            result_processor=account_response_parser(RetailUploadMchFileResponse),
+            result_processor=response_parser(RetailUploadMchFileResponse),
         )
 
     @validate_request
@@ -1158,7 +1146,7 @@ class BillAPI(MiniAppAPI):
     @validate_request
     def updatewqfchargefee(
         self, sub_mchid: str, certified_charge_fee_numerator: int
-    ) -> AccountResponse[UpdateWqfChargeFeeResponse]:
+    ) -> UpdateWqfChargeFeeResponse:
         """接口英文名：updateWqfChargeFee
 
         该接口用于报名银行转账技术服务费优惠活动。
@@ -1167,8 +1155,8 @@ class BillAPI(MiniAppAPI):
         :type sub_mchid: str
         :param certified_charge_fee_numerator: 认证费率分子 认证门店的费率分子，分母统一为10000，certified_charge_fee_numerator 取值范围应该大于等于22，小于等于40。
         :type certified_charge_fee_numerator: int
-        :returns: UpdateWqfChargeFeeResponse 对象，包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateWqfChargeFeeResponse]
+        :returns: UpdateWqfChargeFeeResponse 对象，包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。
+        :rtype: UpdateWqfChargeFeeResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1182,5 +1170,5 @@ class BillAPI(MiniAppAPI):
                 sub_mchid=sub_mchid,
                 certified_charge_fee_numerator=certified_charge_fee_numerator,
             ).to_payload(),
-            result_processor=account_response_parser(UpdateWqfChargeFeeResponse),
+            result_processor=response_parser(UpdateWqfChargeFeeResponse),
         )

@@ -8,10 +8,7 @@ from wechat_sdk.channels.models.locallife.funds import (
     GetVoucherBillListResponse,
 )
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 
 
 class FundsAPI(ChannelsAPI):
@@ -25,7 +22,7 @@ class FundsAPI(ChannelsAPI):
         start_time: Optional[int] = None,
         end_time: Optional[int] = None,
         transaction_id: Optional[str] = None,
-    ) -> AccountResponse[GetFundsFlowListResponse]:
+    ) -> GetFundsFlowListResponse:
         """接口英文名：getfundsflowlist
 
         该接口用于获取资金流水列表。
@@ -42,8 +39,8 @@ class FundsAPI(ChannelsAPI):
         :type end_time: Optional[int]
         :param transaction_id: 支付单号。
         :type transaction_id: Optional[str]
-        :returns: GetFundsFlowListResponse 对象，包含 flow_ids、has_more、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFundsFlowListResponse]
+        :returns: GetFundsFlowListResponse 对象，包含 flow_ids、has_more、next_key。
+        :rtype: GetFundsFlowListResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/funds/api_getfundsflowlist.md
         """
@@ -58,13 +55,13 @@ class FundsAPI(ChannelsAPI):
                 end_time=end_time,
                 transaction_id=transaction_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetFundsFlowListResponse),
+            result_processor=response_parser(GetFundsFlowListResponse),
         )
 
     @validate_request
     def getvoucherbilllist(
         self, *, product_id: str, bill_date: str, page_size: int, page_ctx: str
-    ) -> AccountResponse[GetVoucherBillListResponse]:
+    ) -> GetVoucherBillListResponse:
         """接口英文名：getvoucherbilllist
 
         该接口用于按商品和账单日期查询团购券账单。
@@ -77,8 +74,8 @@ class FundsAPI(ChannelsAPI):
         :type page_size: int
         :param page_ctx: 翻页上下文，第一次请求填空，后续请求值为上次请求的返回。
         :type page_ctx: str
-        :returns: GetVoucherBillListResponse 对象，包含 bill_list、page_ctx。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetVoucherBillListResponse]
+        :returns: GetVoucherBillListResponse 对象，包含 bill_list、page_ctx。
+        :rtype: GetVoucherBillListResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/funds/api_getvoucherbilllist.md
         """
@@ -91,5 +88,5 @@ class FundsAPI(ChannelsAPI):
                 page_size=page_size,
                 page_ctx=page_ctx,
             ).to_payload(),
-            result_processor=account_response_parser(GetVoucherBillListResponse),
+            result_processor=response_parser(GetVoucherBillListResponse),
         )

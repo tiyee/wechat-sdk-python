@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.nearby_poi import (
     AddNearbyPoiRequest,
@@ -36,7 +32,7 @@ class NearbyPoiAPI(MiniAppAPI):
         kf_info: Optional[str] = None,
         poi_id: Optional[str] = None,
         map_poi_id: Optional[str] = None,
-    ) -> AccountResponse[AddNearbyPoiResponse]:
+    ) -> AddNearbyPoiResponse:
         """接口英文名：addNearbyPoi
 
         该接口用于在「附近的小程序」中添加门店地点，或更新指定地点的门店资料。
@@ -74,7 +70,7 @@ class NearbyPoiAPI(MiniAppAPI):
         :type poi_id: Optional[str]
         :param map_poi_id: 腾讯地图搜索门店返回的 ``sosomap_poi_uid``。微信建议提交此值以匹配地图地点。
         :type map_poi_id: Optional[str]
-        :returns: AddNearbyPoiResponse 对象，属性如下。仅返回操作状态时为 StatusResponse。
+        :returns: AddNearbyPoiResponse 对象，属性如下。
 
             - ``errcode`` (Optional[Union[int, str]])：微信状态码，0 表示成功。
             - ``errmsg`` (Optional[str])：微信返回的状态说明。
@@ -85,7 +81,7 @@ class NearbyPoiAPI(MiniAppAPI):
               - ``data.poi_id`` (Optional[int])：门店在「附近的小程序」中的地点 ID。
               - ``data.related_credential`` (Optional[str])：关联经营主体的资质证件号，未返回时为 None。
 
-        :rtype: AccountResponse[AddNearbyPoiResponse]
+        :rtype: AddNearbyPoiResponse
 
         同一账号请串行提交地点，微信建议两次请求至少间隔 1 秒。
         适用账号：小程序。
@@ -111,7 +107,7 @@ class NearbyPoiAPI(MiniAppAPI):
                 poi_id=poi_id,
                 map_poi_id=map_poi_id,
             ).to_payload(),
-            result_processor=account_response_parser(AddNearbyPoiResponse),
+            result_processor=response_parser(AddNearbyPoiResponse),
         )
 
     @validate_request
@@ -138,9 +134,7 @@ class NearbyPoiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getnearbypoilist(
-        self, page: int, page_rows: int
-    ) -> AccountResponse[GetNearbyPoiListResponse]:
+    def getnearbypoilist(self, page: int, page_rows: int) -> GetNearbyPoiListResponse:
         """接口英文名：getNearbyPoiList
 
         该接口用于分页查询当前小程序的附近门店和剩余可添加地点数。
@@ -149,10 +143,10 @@ class NearbyPoiAPI(MiniAppAPI):
         :type page: int
         :param page_rows: 每页展示个数（最多1000个）。
         :type page_rows: int
-        :returns: GetNearbyPoiListResponse 对象。data（Optional[GetNearbyPoiListData]）有值时， 仅返回操作状态时为 StatusResponse。
+        :returns: GetNearbyPoiListResponse 对象。data（Optional[GetNearbyPoiListData]）有值时，
             max_apply_num 和 left_apply_num 分别是地点上限和剩余名额。内层 data（Optional[str]）是 JSON 字符串；
             有值时用 ``json.loads(result.data.data)["poi_list"]`` 读取门店列表，各项包含 poi_id 和审核、展示状态。
-        :rtype: AccountResponse[GetNearbyPoiListResponse]
+        :rtype: GetNearbyPoiListResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -163,7 +157,7 @@ class NearbyPoiAPI(MiniAppAPI):
             "POST",
             "/wxa/getnearbypoilist",
             json=GetNearbyPoiListRequest(page=page, page_rows=page_rows).to_payload(),
-            result_processor=account_response_parser(GetNearbyPoiListResponse),
+            result_processor=response_parser(GetNearbyPoiListResponse),
         )
 
     @validate_request

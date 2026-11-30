@@ -1,14 +1,9 @@
 """微信公众号 nontaxpay 接口。"""
 
-from typing import Optional, Union
+from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    media_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.nontaxpay import (
     NontaxdownloadbillRequest,
     NontaxgetorderlistRequest,
@@ -40,7 +35,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
         bill_date: str,
         *,
         bill_type: Optional[str] = "ALL",
-    ) -> Union[bytes, StatusResponse]:
+    ) -> bytes:
         """接口英文名：nontaxdownloadbill
 
         该接口用于下载指定日期的非税缴费对账单。
@@ -49,8 +44,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type bill_date: str
         :param bill_type: ALL，返回当日所有订单信息，默认值。
         :type bill_type: Optional[str]
-        :returns: 成功下载时返回文件字节。若微信返回 JSON，则返回通过错误码校验的 StatusResponse 对象。
-        :rtype: Union[bytes, StatusResponse]
+        :returns: 返回下载文件的原始字节。
+        :rtype: bytes
 
         适用账号：服务号（仅认证）。
         每日 6 点后获取对账单，成功时返回原始 CSV 字节。
@@ -67,7 +62,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 bill_type=bill_type,
             ).to_payload(),
             response_decoder=self.client.response_decoder.csv,
-            result_processor=media_response_parser(StatusResponse),
+            result_processor=self.client.result_processor.binary,
         )
 
     @validate_request
@@ -76,7 +71,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
         order_id: str,
         *,
         service_id: Optional[int] = None,
-    ) -> AccountResponse[NontaxgetorderResponse]:
+    ) -> NontaxgetorderResponse:
         """接口英文名：nontaxgetorder
 
         该接口用于查询一笔非税缴费订单的详情。
@@ -85,8 +80,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type order_id: str
         :param service_id: 服务id。
         :type service_id: Optional[int]
-        :returns: NontaxgetorderResponse 对象，包含 openid、order_id、create_time、pay_finish_time 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NontaxgetorderResponse]
+        :returns: NontaxgetorderResponse 对象，包含 openid、order_id、create_time、pay_finish_time 等字段。
+        :rtype: NontaxgetorderResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/nontaxpay/api_nontaxgetorder.html
@@ -100,7 +95,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 service_id=service_id,
                 order_id=order_id,
             ).to_payload(),
-            result_processor=account_response_parser(NontaxgetorderResponse),
+            result_processor=response_parser(NontaxgetorderResponse),
         )
 
     @validate_request
@@ -110,7 +105,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
         department_code: str,
         *,
         payment_notice_no: Optional[str] = None,
-    ) -> AccountResponse[NontaxgetorderlistResponse]:
+    ) -> NontaxgetorderlistResponse:
         """接口英文名：nontaxgetorderlist
 
         该接口用于按条件查询非税缴费订单列表。
@@ -121,8 +116,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type department_code: str
         :param payment_notice_no: 按缴费通知书编号筛选。本方法仅提供 payment_notice_no 作为单据筛选参数。
         :type payment_notice_no: Optional[str]
-        :returns: NontaxgetorderlistResponse 对象，包含 order_id_list、paid_order_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NontaxgetorderlistResponse]
+        :returns: NontaxgetorderlistResponse 对象，包含 order_id_list、paid_order_id。
+        :rtype: NontaxgetorderlistResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/nontaxpay/api_nontaxgetorderlist.html
@@ -137,7 +132,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 department_code=department_code,
                 payment_notice_no=payment_notice_no,
             ).to_payload(),
-            result_processor=account_response_parser(NontaxgetorderlistResponse),
+            result_processor=response_parser(NontaxgetorderlistResponse),
         )
 
     @validate_request
@@ -160,7 +155,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
         order_no: Optional[str] = None,
         payment_notice_type: Optional[int] = None,
         order_id: Optional[str] = None,
-    ) -> AccountResponse[NontaxmicropayResponse]:
+    ) -> NontaxmicropayResponse:
         """接口英文名：nontaxmicropay
 
         该接口用于使用付款码提交非税缴费刷卡支付，并获取支付结果。
@@ -205,8 +200,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type payment_notice_type: Optional[int]
         :param order_id: 订单号（之前请求有返回订单号则填上）。
         :type order_id: Optional[str]
-        :returns: NontaxmicropayResponse 对象中的 order_id 表示订单号。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NontaxmicropayResponse]
+        :returns: NontaxmicropayResponse 对象中的 order_id 表示订单号。
+        :rtype: NontaxmicropayResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/nontaxpay/api_nontaxmicropay.html
@@ -235,7 +230,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 auth_code=auth_code,
                 order_id=order_id,
             ).to_payload(),
-            result_processor=account_response_parser(NontaxmicropayResponse),
+            result_processor=response_parser(NontaxmicropayResponse),
         )
 
     @validate_request
@@ -328,7 +323,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
         *,
         bank_id: Optional[str] = None,
         payment_notice_type: Optional[int] = None,
-    ) -> AccountResponse[NontaxqueryfeeResponse]:
+    ) -> NontaxqueryfeeResponse:
         """接口英文名：nontaxqueryfee
 
         该接口用于查询非税缴费业务的应收信息。
@@ -345,8 +340,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type bank_id: Optional[str]
         :param payment_notice_type: 通知书类型，1：普通通知书类型；2：处罚通知书类型。
         :type payment_notice_type: Optional[int]
-        :returns: NontaxqueryfeeResponse 对象，包含 user_name、fee、items、payment_notice_no 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NontaxqueryfeeResponse]
+        :returns: NontaxqueryfeeResponse 对象，包含 user_name、fee、items、payment_notice_no 等字段。
+        :rtype: NontaxqueryfeeResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/nontaxpay/api_nontaxqueryfee.html
@@ -364,7 +359,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 payment_notice_type=payment_notice_type,
                 region_code=region_code,
             ).to_payload(),
-            result_processor=account_response_parser(NontaxqueryfeeResponse),
+            result_processor=response_parser(NontaxqueryfeeResponse),
         )
 
     @validate_request
@@ -375,7 +370,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
         *,
         refund_fee: Optional[int] = None,
         refund_out_id: Optional[str] = None,
-    ) -> AccountResponse[NontaxrefundResponse]:
+    ) -> NontaxrefundResponse:
         """接口英文名：nontaxrefund
 
         该接口用于为指定的非税缴费订单发起退款。
@@ -388,8 +383,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type refund_fee: Optional[int]
         :param refund_out_id: 退款单号（每笔部分退款唯一），部分退款时必填。
         :type refund_out_id: Optional[str]
-        :returns: NontaxrefundResponse 对象中的 refund_order_id 表示退款订单号。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NontaxrefundResponse]
+        :returns: NontaxrefundResponse 对象中的 refund_order_id 表示退款订单号。
+        :rtype: NontaxrefundResponse
 
         适用账号：服务号（仅认证）。
         部分退款须同时提供 refund_fee 和唯一的 refund_out_id。
@@ -406,7 +401,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 refund_fee=refund_fee,
                 refund_out_id=refund_out_id,
             ).to_payload(),
-            result_processor=account_response_parser(NontaxrefundResponse),
+            result_processor=response_parser(NontaxrefundResponse),
         )
 
     @validate_request
@@ -435,7 +430,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
         app_appid: Optional[str] = None,
         trade_type: Optional[str] = "JSAPI",
         auto_call_pay: Optional[bool] = None,
-    ) -> AccountResponse[NontaxunifiedorderResponse]:
+    ) -> NontaxunifiedorderResponse:
         """接口英文名：nontaxunifiedorder
 
         该接口用于为非税缴费业务创建支付订单。
@@ -492,8 +487,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type trade_type: Optional[str]
         :param auto_call_pay: 支付中间页/小程序是否自动调起支付。
         :type auto_call_pay: Optional[bool]
-        :returns: NontaxunifiedorderResponse 对象，包含 user_name、fee、items、payment_notice_no 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NontaxunifiedorderResponse]
+        :returns: NontaxunifiedorderResponse 对象，包含 user_name、fee、items、payment_notice_no 等字段。
+        :rtype: NontaxunifiedorderResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/nontaxpay/api_nontaxunifiedorder.html
@@ -528,5 +523,5 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 trade_type=trade_type,
                 auto_call_pay=auto_call_pay,
             ).to_payload(),
-            result_processor=account_response_parser(NontaxunifiedorderResponse),
+            result_processor=response_parser(NontaxunifiedorderResponse),
         )

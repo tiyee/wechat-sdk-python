@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.drama_others_api import (
     BatchProcessDramaPromotionRequest,
@@ -28,7 +24,7 @@ class DramaOthersApiAPI(MiniAppAPI):
     @validate_request
     def batchprocessdramapromotion(
         self, action_type: int, list: List[JSON]
-    ) -> AccountResponse[BatchProcessDramaPromotionResponse]:
+    ) -> BatchProcessDramaPromotionResponse:
         """接口英文名：batchProcessDramaPromotion
 
         该接口用于批处理短剧合作推广计划。
@@ -42,8 +38,8 @@ class DramaOthersApiAPI(MiniAppAPI):
             - drama_id（str，提审的剧目id）
 
         :type list: List[JSON]
-        :returns: BatchProcessDramaPromotionResponse 对象中的 list 表示短剧数组。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BatchProcessDramaPromotionResponse]
+        :returns: BatchProcessDramaPromotionResponse 对象中的 list 表示短剧数组。
+        :rtype: BatchProcessDramaPromotionResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -56,15 +52,11 @@ class DramaOthersApiAPI(MiniAppAPI):
             json=BatchProcessDramaPromotionRequest(
                 action_type=action_type, list=list
             ).to_payload(),
-            result_processor=account_response_parser(
-                BatchProcessDramaPromotionResponse
-            ),
+            result_processor=response_parser(BatchProcessDramaPromotionResponse),
         )
 
     @validate_request
-    def developergetiaadrama(
-        self, list: List[JSON]
-    ) -> AccountResponse[DeveloperGetIaaDramaResponse]:
+    def developergetiaadrama(self, list: List[JSON]) -> DeveloperGetIaaDramaResponse:
         """接口英文名：developerGetIaaDrama
 
         该接口用于获取短剧变现类型。
@@ -76,9 +68,9 @@ class DramaOthersApiAPI(MiniAppAPI):
             - drama_id（str，提审的剧目id）
 
         :type list: List[JSON]
-        :returns: DeveloperGetIaaDramaResponse 对象。list 属性可为 DeveloperGetIaaDramaList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: DeveloperGetIaaDramaResponse 对象。list 属性可为 DeveloperGetIaaDramaList 对象的列表，缺省为 None。
             每项可读取 src_appid（提审方小程序的appid）、drama_id（提审的剧目id）、iaa_type（短剧变现类型）、vip_flag（是否存在会员功能）。
-        :rtype: AccountResponse[DeveloperGetIaaDramaResponse]
+        :rtype: DeveloperGetIaaDramaResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -89,20 +81,20 @@ class DramaOthersApiAPI(MiniAppAPI):
             "POST",
             "/wxadrama/developergetiaadrama",
             json=DeveloperGetIaaDramaRequest(list=list).to_payload(),
-            result_processor=account_response_parser(DeveloperGetIaaDramaResponse),
+            result_processor=response_parser(DeveloperGetIaaDramaResponse),
         )
 
     @validate_request
     def developergetpublisheddrama(
         self,
-    ) -> AccountResponse[DeveloperGetPublishedDramaResponse]:
+    ) -> DeveloperGetPublishedDramaResponse:
         """接口英文名：developerGetPublishedDrama
 
         该接口用于获取已上架短剧。
 
-        :returns: DeveloperGetPublishedDramaResponse 对象。list 属性可为 DeveloperGetPublishedDramaList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: DeveloperGetPublishedDramaResponse 对象。list 属性可为 DeveloperGetPublishedDramaList 对象的列表，缺省为 None。
             每项可读取 src_appid（提审方小程序的appid）、drama_id（提审的剧目id）、publish_time（上架时间戳（秒级别））。
-        :rtype: AccountResponse[DeveloperGetPublishedDramaResponse]
+        :rtype: DeveloperGetPublishedDramaResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -112,9 +104,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxadrama/developergetpublisheddrama",
-            result_processor=account_response_parser(
-                DeveloperGetPublishedDramaResponse
-            ),
+            result_processor=response_parser(DeveloperGetPublishedDramaResponse),
         )
 
     @validate_request
@@ -254,15 +244,15 @@ class DramaOthersApiAPI(MiniAppAPI):
         self,
         *,
         event_id_list: Optional[List[Any]] = None,
-    ) -> AccountResponse[GetFinderEventResponse]:
+    ) -> GetFinderEventResponse:
         """接口英文名：getFinderEvent
 
         该接口用于获取短剧合作推广活动。
 
         :param event_id_list: 筛选短剧合作推广活动。
         :type event_id_list: Optional[List[Any]]
-        :returns: GetFinderEventResponse 对象中的 finder_event_list 表示推广计划数组。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFinderEventResponse]
+        :returns: GetFinderEventResponse 对象中的 finder_event_list 表示推广计划数组。
+        :rtype: GetFinderEventResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -273,7 +263,7 @@ class DramaOthersApiAPI(MiniAppAPI):
             "POST",
             "/wxadrama/getfinderevent",
             json=GetFinderEventRequest(event_id_list=event_id_list).to_payload(),
-            result_processor=account_response_parser(GetFinderEventResponse),
+            result_processor=response_parser(GetFinderEventResponse),
         )
 
     @validate_request

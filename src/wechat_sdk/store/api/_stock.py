@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models._stock import (
     BatchGetStockRequest,
@@ -21,9 +17,7 @@ from wechat_sdk.store.models._stock import (
 
 class ProductStockAPI(StoreAPI):
     @validate_request
-    def getstock(
-        self, *, product_id: str, sku_id: str
-    ) -> AccountResponse[GetStockResponse]:
+    def getstock(self, *, product_id: str, sku_id: str) -> GetStockResponse:
         """接口英文名：getstock
 
         该接口用于按商品 ID 和 SKU ID 查询该规格的库存。
@@ -32,8 +26,8 @@ class ProductStockAPI(StoreAPI):
         :type product_id: str
         :param sku_id: 内部 sku_id。
         :type sku_id: str
-        :returns: GetStockResponse 对象。data.normal_stock_num 为通用库存数量，data.total_stock_num 为总库存数量，分仓库存见 data.warehouse_stocks。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetStockResponse]
+        :returns: GetStockResponse 对象。data.normal_stock_num 为通用库存数量，data.total_stock_num 为总库存数量，分仓库存见 data.warehouse_stocks。
+        :rtype: GetStockResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_getstock.md
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_getstock.md
@@ -42,7 +36,7 @@ class ProductStockAPI(StoreAPI):
             "POST",
             "/channels/ec/product/stock/get",
             json=GetStockRequest(product_id=product_id, sku_id=sku_id).to_payload(),
-            result_processor=account_response_parser(GetStockResponse),
+            result_processor=response_parser(GetStockResponse),
         )
 
     @validate_request
@@ -53,7 +47,7 @@ class ProductStockAPI(StoreAPI):
         stock_type: Optional[int] = 0,
         finder_id: Optional[str] = None,
         stock_type_id: Optional[str] = None,
-    ) -> AccountResponse[BatchGetStockResponse]:
+    ) -> BatchGetStockResponse:
         """接口英文名：batchgetstock
 
         该接口用于批量获取库存信息。
@@ -66,8 +60,8 @@ class ProductStockAPI(StoreAPI):
         :type finder_id: Optional[str]
         :param stock_type_id: 库存类型 id ，若 StockType 不为 0 且不为 1 则必填。
         :type stock_type_id: Optional[str]
-        :returns: BatchGetStockResponse 对象，业务结果位于 data，其中的字段有 spu_stock_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BatchGetStockResponse]
+        :returns: BatchGetStockResponse 对象，业务结果位于 data，其中的字段有 spu_stock_list。
+        :rtype: BatchGetStockResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_batchgetstock.md
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_batchgetstock.md
@@ -81,7 +75,7 @@ class ProductStockAPI(StoreAPI):
                 finder_id=finder_id,
                 stock_type_id=stock_type_id,
             ).to_payload(),
-            result_processor=account_response_parser(BatchGetStockResponse),
+            result_processor=response_parser(BatchGetStockResponse),
         )
 
     @validate_request
@@ -98,7 +92,7 @@ class ProductStockAPI(StoreAPI):
         op_type_list: Optional[List[int]] = None,
         next_key: Optional[str] = None,
         stock_type_id: Optional[str] = None,
-    ) -> AccountResponse[GetStockFlowResponse]:
+    ) -> GetStockFlowResponse:
         """接口英文名：getstockflow
 
         该接口用于获取库存流水。
@@ -123,8 +117,8 @@ class ProductStockAPI(StoreAPI):
         :type next_key: Optional[str]
         :param stock_type_id: 库存类型 id ，若 StockType 不为 0 且不为 1 则必填。
         :type stock_type_id: Optional[str]
-        :returns: GetStockFlowResponse 对象，业务结果位于 data，其中的字段有 next_key、stock_flow_info_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetStockFlowResponse]
+        :returns: GetStockFlowResponse 对象，业务结果位于 data，其中的字段有 next_key、stock_flow_info_list。
+        :rtype: GetStockFlowResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_getstockflow.md
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_getstockflow.md
@@ -144,7 +138,7 @@ class ProductStockAPI(StoreAPI):
                 next_key=next_key,
                 stock_type_id=stock_type_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetStockFlowResponse),
+            result_processor=response_parser(GetStockFlowResponse),
         )
 
     @validate_request

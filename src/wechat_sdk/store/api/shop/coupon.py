@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.coupon import (
     CreateCouponRequest,
@@ -38,7 +34,7 @@ class CouponAPI(StoreAPI):
         valid_info: Optional[JSON] = None,
         ext_info: Optional[JSON] = None,
         auto_valid_info: Optional[JSON] = None,
-    ) -> AccountResponse[CreateCouponResponse]:
+    ) -> CreateCouponResponse:
         """接口英文名：createcoupon
 
         该接口用于创建优惠券。
@@ -86,8 +82,8 @@ class CouponAPI(StoreAPI):
             - auto_valid_type（数值，自动生效类型）
 
         :type auto_valid_info: Optional[JSON]
-        :returns: CreateCouponResponse 对象，业务结果位于 data，其中的字段有 coupon_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateCouponResponse]
+        :returns: CreateCouponResponse 对象，业务结果位于 data，其中的字段有 coupon_id。
+        :rtype: CreateCouponResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_createcoupon.md
         """
@@ -104,19 +100,19 @@ class CouponAPI(StoreAPI):
                 ext_info=ext_info,
                 auto_valid_info=auto_valid_info,
             ).to_payload(),
-            result_processor=account_response_parser(CreateCouponResponse),
+            result_processor=response_parser(CreateCouponResponse),
         )
 
     @validate_request
-    def getcoupon(self, *, coupon_id: str) -> AccountResponse[GetCouponResponse]:
+    def getcoupon(self, *, coupon_id: str) -> GetCouponResponse:
         """接口英文名：getcoupon
 
         该接口用于获取优惠券详情。
 
         :param coupon_id: 优惠券 ID。
         :type coupon_id: str
-        :returns: GetCouponResponse 对象中的 coupon 表示优惠券信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCouponResponse]
+        :returns: GetCouponResponse 对象中的 coupon 表示优惠券信息。
+        :rtype: GetCouponResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_getcoupon.md
         """
@@ -124,13 +120,13 @@ class CouponAPI(StoreAPI):
             "POST",
             "/channels/ec/coupon/get",
             json=GetCouponRequest(coupon_id=coupon_id).to_payload(),
-            result_processor=account_response_parser(GetCouponResponse),
+            result_processor=response_parser(GetCouponResponse),
         )
 
     @validate_request
     def getcouponlist(
         self, *, status: int, page: int, page_size: int, page_ctx: Optional[str] = None
-    ) -> AccountResponse[GetCouponListResponse]:
+    ) -> GetCouponListResponse:
         """接口英文名：getcouponlist
 
         该接口用于获取优惠券ID列表。
@@ -143,8 +139,8 @@ class CouponAPI(StoreAPI):
         :type page_size: int
         :param page_ctx: 翻页上下文，第一次请求填空，后续请求填上次返回值。
         :type page_ctx: Optional[str]
-        :returns: GetCouponListResponse 对象，包含 coupons、total_num、page_ctx。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCouponListResponse]
+        :returns: GetCouponListResponse 对象，包含 coupons、total_num、page_ctx。
+        :rtype: GetCouponListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_getcouponlist.md
         """
@@ -154,13 +150,13 @@ class CouponAPI(StoreAPI):
             json=GetCouponListRequest(
                 status=status, page=page, page_size=page_size, page_ctx=page_ctx
             ).to_payload(),
-            result_processor=account_response_parser(GetCouponListResponse),
+            result_processor=response_parser(GetCouponListResponse),
         )
 
     @validate_request
     def getusercoupon(
         self, *, user_coupon_id: str, openid: str
-    ) -> AccountResponse[GetUserCouponResponse]:
+    ) -> GetUserCouponResponse:
         """接口英文名：getusercoupon
 
         该接口用于获取用户优惠券详情。
@@ -169,8 +165,8 @@ class CouponAPI(StoreAPI):
         :type user_coupon_id: str
         :param openid: 用户 openid。
         :type openid: str
-        :returns: GetUserCouponResponse 对象，包含 openid、unionid、user_coupon。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserCouponResponse]
+        :returns: GetUserCouponResponse 对象，包含 openid、unionid、user_coupon。
+        :rtype: GetUserCouponResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_getusercoupon.md
         """
@@ -180,7 +176,7 @@ class CouponAPI(StoreAPI):
             json=GetUserCouponRequest(
                 user_coupon_id=user_coupon_id, openid=openid
             ).to_payload(),
-            result_processor=account_response_parser(GetUserCouponResponse),
+            result_processor=response_parser(GetUserCouponResponse),
         )
 
     @validate_request
@@ -192,7 +188,7 @@ class CouponAPI(StoreAPI):
         page_size: int,
         status: Optional[int] = None,
         page_ctx: Optional[str] = None,
-    ) -> AccountResponse[GetUserCouponListResponse]:
+    ) -> GetUserCouponListResponse:
         """接口英文名：getusercouponlist
 
         该接口用于获取用户优惠券ID列表。
@@ -207,8 +203,8 @@ class CouponAPI(StoreAPI):
         :type status: Optional[int]
         :param page_ctx: 翻页上下文，第一次请求填空，后续请求填上次返回值。
         :type page_ctx: Optional[str]
-        :returns: GetUserCouponListResponse 对象，包含 user_coupon_list、page_ctx。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserCouponListResponse]
+        :returns: GetUserCouponListResponse 对象，包含 user_coupon_list、page_ctx。
+        :rtype: GetUserCouponListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_getusercouponlist.md
         """
@@ -222,7 +218,7 @@ class CouponAPI(StoreAPI):
                 page_size=page_size,
                 page_ctx=page_ctx,
             ).to_payload(),
-            result_processor=account_response_parser(GetUserCouponListResponse),
+            result_processor=response_parser(GetUserCouponListResponse),
         )
 
     @validate_request
@@ -237,7 +233,7 @@ class CouponAPI(StoreAPI):
         valid_info: JSON,
         discount_info: Optional[JSON] = None,
         ext_info: Optional[JSON] = None,
-    ) -> AccountResponse[UpdateCouponResponse]:
+    ) -> UpdateCouponResponse:
         """接口英文名：updatecoupon
 
         该接口用于更新优惠券内容。
@@ -282,8 +278,8 @@ class CouponAPI(StoreAPI):
             - notes（str，备注信息）
 
         :type ext_info: Optional[JSON]
-        :returns: UpdateCouponResponse 对象，业务结果位于 data，其中的字段有 coupon_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateCouponResponse]
+        :returns: UpdateCouponResponse 对象，业务结果位于 data，其中的字段有 coupon_id。
+        :rtype: UpdateCouponResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_updatecoupon.md
         """
@@ -300,7 +296,7 @@ class CouponAPI(StoreAPI):
                 valid_info=valid_info,
                 ext_info=ext_info,
             ).to_payload(),
-            result_processor=account_response_parser(UpdateCouponResponse),
+            result_processor=response_parser(UpdateCouponResponse),
         )
 
     @validate_request

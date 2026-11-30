@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.order_shipping import (
     FamousBrandApplyRequest,
@@ -59,13 +55,13 @@ class OrderShippingAPI(MiniAppAPI):
     @validate_request
     def getfamousbrandapplystatus(
         self,
-    ) -> AccountResponse[GetFamousBrandApplyStatusResponse]:
+    ) -> GetFamousBrandApplyStatusResponse:
         """接口英文名：getFamousBrandApplyStatus
 
         该接口用于小程序品牌申请状态查询。
 
-        :returns: GetFamousBrandApplyStatusResponse 对象，包含 progress、application。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFamousBrandApplyStatusResponse]
+        :returns: GetFamousBrandApplyStatusResponse 对象，包含 progress、application。
+        :rtype: GetFamousBrandApplyStatusResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -75,7 +71,7 @@ class OrderShippingAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/sec/famousbrand/get_status",
-            result_processor=account_response_parser(GetFamousBrandApplyStatusResponse),
+            result_processor=response_parser(GetFamousBrandApplyStatusResponse),
         )
 
     @validate_request
@@ -86,7 +82,7 @@ class OrderShippingAPI(MiniAppAPI):
         merchant_id: Optional[str] = None,
         sub_merchant_id: Optional[str] = None,
         merchant_trade_no: Optional[str] = None,
-    ) -> AccountResponse[GetOrderResponse]:
+    ) -> GetOrderResponse:
         """接口英文名：getOrder
 
         该接口用于查询订单发货状态。
@@ -99,8 +95,8 @@ class OrderShippingAPI(MiniAppAPI):
         :type sub_merchant_id: Optional[str]
         :param merchant_trade_no: 商户系统内部订单号，只能是数字、大小写字母INLINECODE_2且在同一个商户号下唯一。
         :type merchant_trade_no: Optional[str]
-        :returns: GetOrderResponse 对象中的 order 表示支付单信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderResponse]
+        :returns: GetOrderResponse 对象中的 order 表示支付单信息。
+        :rtype: GetOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -116,7 +112,7 @@ class OrderShippingAPI(MiniAppAPI):
                 sub_merchant_id=sub_merchant_id,
                 merchant_trade_no=merchant_trade_no,
             ).to_payload(),
-            result_processor=account_response_parser(GetOrderResponse),
+            result_processor=response_parser(GetOrderResponse),
         )
 
     @validate_request
@@ -128,7 +124,7 @@ class OrderShippingAPI(MiniAppAPI):
         openid: Optional[str] = None,
         last_index: Optional[str] = None,
         page_size: Optional[int] = 100,
-    ) -> AccountResponse[GetOrderListResponse]:
+    ) -> GetOrderListResponse:
         """接口英文名：getOrderList
 
         该接口用于查询订单列表。
@@ -146,8 +142,8 @@ class OrderShippingAPI(MiniAppAPI):
         :type last_index: Optional[str]
         :param page_size: 翻页时使用，返回列表的长度，默认为100。
         :type page_size: Optional[int]
-        :returns: GetOrderListResponse 对象，包含 last_index、has_more、order_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderListResponse]
+        :returns: GetOrderListResponse 对象，包含 last_index、has_more、order_list。
+        :rtype: GetOrderListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -164,21 +160,19 @@ class OrderShippingAPI(MiniAppAPI):
                 last_index=last_index,
                 page_size=page_size,
             ).to_payload(),
-            result_processor=account_response_parser(GetOrderListResponse),
+            result_processor=response_parser(GetOrderListResponse),
         )
 
     @validate_request
-    def istrademanaged(
-        self, appid: Optional[str] = None
-    ) -> AccountResponse[IsTradeManagedResponse]:
+    def istrademanaged(self, appid: Optional[str] = None) -> IsTradeManagedResponse:
         """接口英文名：isTradeManaged
 
         该接口用于查询小程序是否已开通发货信息管理服务。
 
         :param appid: 待查询小程序的 appid，非服务商调用时仅能查询本账号。
         :type appid: Optional[str]
-        :returns: IsTradeManagedResponse 对象中的 is_trade_managed 表示是否已开通小程序发货信息管理服务。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IsTradeManagedResponse]
+        :returns: IsTradeManagedResponse 对象中的 is_trade_managed 表示是否已开通小程序发货信息管理服务。
+        :rtype: IsTradeManagedResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -193,21 +187,21 @@ class OrderShippingAPI(MiniAppAPI):
                 if appid is not None
                 else self.client._require_credential("app_id")
             ).to_payload(),
-            result_processor=account_response_parser(IsTradeManagedResponse),
+            result_processor=response_parser(IsTradeManagedResponse),
         )
 
     @validate_request
     def istrademanagementconfirmationcompleted(
         self, appid: Optional[str] = None
-    ) -> AccountResponse[IsTradeManagementConfirmationCompletedResponse]:
+    ) -> IsTradeManagementConfirmationCompletedResponse:
         """接口英文名：isTradeManagementConfirmationCompleted
 
         该接口用于查询小程序是否已完成交易结算管理确认。
 
         :param appid: 待查询小程序的 appid，非服务商调用时仅能查询本账号。
         :type appid: Optional[str]
-        :returns: IsTradeManagementConfirmationCompletedResponse 对象中的 completed 表示是否已完成交易结算管理确认。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IsTradeManagementConfirmationCompletedResponse]
+        :returns: IsTradeManagementConfirmationCompletedResponse 对象中的 completed 表示是否已完成交易结算管理确认。
+        :rtype: IsTradeManagementConfirmationCompletedResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -222,7 +216,7 @@ class OrderShippingAPI(MiniAppAPI):
                 if appid is not None
                 else self.client._require_credential("app_id")
             ).to_payload(),
-            result_processor=account_response_parser(
+            result_processor=response_parser(
                 IsTradeManagementConfirmationCompletedResponse
             ),
         )

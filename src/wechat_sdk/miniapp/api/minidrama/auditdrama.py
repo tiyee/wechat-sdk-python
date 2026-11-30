@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.auditdrama import (
     AuditDramaRequest,
@@ -53,7 +49,7 @@ class AuditdramaAPI(MiniAppAPI):
         ai_software_ownership_proof: Optional[str] = None,
         other_platform_publication_proof: Optional[List[Any]] = None,
         ai_software_ownership_proof_list: Optional[List[Any]] = None,
-    ) -> AccountResponse[AuditDramaResponse]:
+    ) -> AuditDramaResponse:
         """接口英文名：auditDrama
 
         该接口用于提交小程序短剧的剧目资料、剧集和资质材料供微信审核，支持首次提审和驳回后重新提审。
@@ -123,9 +119,9 @@ class AuditdramaAPI(MiniAppAPI):
         :param ai_software_ownership_proof_list: 声明含 AI 内容时必填，列表元素为制作截图或视频的临时素材 ID 字符串，最多 3 个。
             截图展示工具操作台、分镜、剧集和资产列表；视频还须展示不同集和分镜的提示词及片段。
         :type ai_software_ownership_proof_list: Optional[List[Any]]
-        :returns: AuditDramaResponse 对象，包含剧目 ID。仅返回操作状态时为 StatusResponse。
+        :returns: AuditDramaResponse 对象，包含剧目 ID。
             drama_id（Optional[int]）是本次提交的剧目 ID，可用于重新提审或查询审核进度。
-        :rtype: AccountResponse[AuditDramaResponse]
+        :rtype: AuditDramaResponse
 
         图片等临时素材须由提审的小程序账号上传。图片参数使用上传临时素材得到的 ID，
         media_id_list 和 replace_media_list 使用各集的视频媒资 ID。
@@ -174,18 +170,18 @@ class AuditdramaAPI(MiniAppAPI):
                 other_platform_publication_proof=other_platform_publication_proof,
                 ai_software_ownership_proof_list=ai_software_ownership_proof_list,
             ).to_payload(),
-            result_processor=account_response_parser(AuditDramaResponse),
+            result_processor=response_parser(AuditDramaResponse),
         )
 
     @validate_request
-    def getdrama(self, drama_id: int) -> AccountResponse[GetDramaResponse]:
+    def getdrama(self, drama_id: int) -> GetDramaResponse:
         """接口英文名：getDrama
 
         该接口用于按剧目 ID 查询已提交短剧的基本资料、各集媒资和首次提审或重新提审的审核记录。
 
         :param drama_id: 提审返回的剧目 ID，可从 auditdrama 的结果或 listdramas 的剧目条目取得。
         :type drama_id: int
-        :returns: GetDramaResponse 对象。drama_info（Optional[GetDramaDramaInfo]）有值时可读以下属性。仅返回操作状态时为 StatusResponse。
+        :returns: GetDramaResponse 对象。drama_info（Optional[GetDramaDramaInfo]）有值时可读以下属性。
 
             - status（Optional[int]）：0 正常可播，1 审核中，2 审核失败，3 平台下架。
             - media_list（Optional[list[GetDramaDramaInfoMediaList]]）：各集记录，media_id（Optional[int]）为视频媒资 ID。
@@ -194,7 +190,7 @@ class AuditdramaAPI(MiniAppAPI):
             - actor_list（Optional[GetDramaDramaInfoActorList]）：其中的 actor 列表含演员姓名、照片素材 ID、角色和简介。
 
             返回的图片链接为临时链接。审核失败或被驳回时，可按各集 media_id 查询媒资详情中的原因和截图。
-        :rtype: AccountResponse[GetDramaResponse]
+        :rtype: GetDramaResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -205,13 +201,13 @@ class AuditdramaAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/vod/getdrama",
             json=GetDramaRequest(drama_id=drama_id).to_payload(),
-            result_processor=account_response_parser(GetDramaResponse),
+            result_processor=response_parser(GetDramaResponse),
         )
 
     @validate_request
     def getdramalatestauditinfo(
         self, drama_id: int, audit_type: int
-    ) -> AccountResponse[GetDramaLatestAuditInfoResponse]:
+    ) -> GetDramaLatestAuditInfoResponse:
         """接口英文名：getDramaLatestAuditInfo
 
         该接口用于查询指定剧目在某一审核类型下最近一次提交的状态和时间。
@@ -220,11 +216,11 @@ class AuditdramaAPI(MiniAppAPI):
         :type drama_id: int
         :param audit_type: 0 查首次提审，1 查重新提审，2 查替换剧集，3 查修改剧目基本信息。
         :type audit_type: int
-        :returns: GetDramaLatestAuditInfoResponse 对象。audit_detail（Optional[GetDramaDramaInfoAuditDetail]）有值时， 仅返回操作状态时为 StatusResponse。
+        :returns: GetDramaLatestAuditInfoResponse 对象。audit_detail（Optional[GetDramaDramaInfoAuditDetail]）有值时，
             status（Optional[int]）为 0 无效、1 审核中、2 最终失败、3 通过、4 驳回重填。
             create_time 和 audit_time（均为 Optional[int]）分别为提审和审核时间戳。
             audit_type 是事件通知字段，查询结果可省略。
-        :rtype: AccountResponse[GetDramaLatestAuditInfoResponse]
+        :rtype: GetDramaLatestAuditInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -237,7 +233,7 @@ class AuditdramaAPI(MiniAppAPI):
             json=GetDramaLatestAuditInfoRequest(
                 drama_id=drama_id, audit_type=audit_type
             ).to_payload(),
-            result_processor=account_response_parser(GetDramaLatestAuditInfoResponse),
+            result_processor=response_parser(GetDramaLatestAuditInfoResponse),
         )
 
     @validate_request
@@ -246,7 +242,7 @@ class AuditdramaAPI(MiniAppAPI):
         *,
         limit: Optional[int] = None,
         offset: Optional[int] = None,
-    ) -> AccountResponse[ListDramasResponse]:
+    ) -> ListDramasResponse:
         """接口英文名：listDramas
 
         该接口用于分页列出当前小程序已提交的短剧及其剧集、播放状态和审核信息。
@@ -255,11 +251,11 @@ class AuditdramaAPI(MiniAppAPI):
         :type limit: Optional[int]
         :param offset: 跳过的剧目数。例如 limit=10 时，第一页传 0，第二页传 10。
         :type offset: Optional[int]
-        :returns: ListDramasResponse 对象。drama_info_list（Optional[list[ListDramasDramaInfoList]]）为本页的剧目列表。仅返回操作状态时为 StatusResponse。
+        :returns: ListDramasResponse 对象。drama_info_list（Optional[list[ListDramasDramaInfoList]]）为本页的剧目列表。
             每项的 drama_id（Optional[int]）标识整部剧，media_list 中各项的 media_id（Optional[int]）标识单集视频。
             status（Optional[int]）为剧目状态，audit_detail.status（Optional[int]）为审核状态。
             返回的海报链接仅供临时使用。
-        :rtype: AccountResponse[ListDramasResponse]
+        :rtype: ListDramasResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -270,7 +266,7 @@ class AuditdramaAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/vod/listdramas",
             json=ListDramasRequest(limit=limit, offset=offset).to_payload(),
-            result_processor=account_response_parser(ListDramasResponse),
+            result_processor=response_parser(ListDramasResponse),
         )
 
     @validate_request

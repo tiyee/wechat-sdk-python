@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.balance import (
     GetBalanceResponse,
@@ -17,34 +14,32 @@ from wechat_sdk.store.models.leagueheadsupplier.balance import (
 
 class BalanceAPI(StoreAPI):
     @validate_request
-    def getbalance(self) -> AccountResponse[GetBalanceResponse]:
+    def getbalance(self) -> GetBalanceResponse:
         """接口英文名：getbalance
 
         该接口用于获取机构账户余额。
 
-        :returns: GetBalanceResponse 对象，包含 available_amount、pending_amount。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBalanceResponse]
+        :returns: GetBalanceResponse 对象，包含 available_amount、pending_amount。
+        :rtype: GetBalanceResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/balance/api_getbalance.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/funds/balance/get",
-            result_processor=account_response_parser(GetBalanceResponse),
+            result_processor=response_parser(GetBalanceResponse),
         )
 
     @validate_request
-    def getfundsflowdetail(
-        self, *, flow_id: str
-    ) -> AccountResponse[GetFundsFlowDetailResponse]:
+    def getfundsflowdetail(self, *, flow_id: str) -> GetFundsFlowDetailResponse:
         """接口英文名：getfundsflowdetail
 
         该接口用于获取资金流水详情。
 
         :param flow_id: 流水id。
         :type flow_id: str
-        :returns: GetFundsFlowDetailResponse 对象中的 funds_flow 表示流水信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFundsFlowDetailResponse]
+        :returns: GetFundsFlowDetailResponse 对象中的 funds_flow 表示流水信息。
+        :rtype: GetFundsFlowDetailResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/balance/api_getfundsflowdetail.md
         """
@@ -52,7 +47,7 @@ class BalanceAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/funds/flowdetail/get",
             json=GetFundsFlowDetailRequest(flow_id=flow_id).to_payload(),
-            result_processor=account_response_parser(GetFundsFlowDetailResponse),
+            result_processor=response_parser(GetFundsFlowDetailResponse),
         )
 
     @validate_request
@@ -65,7 +60,7 @@ class BalanceAPI(StoreAPI):
         start_time: Optional[int] = None,
         end_time: Optional[int] = None,
         funds_type: Optional[int] = None,
-    ) -> AccountResponse[GetFundsFlowListResponse]:
+    ) -> GetFundsFlowListResponse:
         """接口英文名：getfundsflowlist
 
         该接口用于获取资金流水列表。
@@ -82,8 +77,8 @@ class BalanceAPI(StoreAPI):
         :type end_time: Optional[int]
         :param funds_type: 资金类型, 1：提现，2：分账，3：联盟技术服务费，4：分账回退。
         :type funds_type: Optional[int]
-        :returns: GetFundsFlowListResponse 对象，包含 flow_ids、has_more、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFundsFlowListResponse]
+        :returns: GetFundsFlowListResponse 对象，包含 flow_ids、has_more、next_key。
+        :rtype: GetFundsFlowListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/balance/api_getfundsflowlist.md
         """
@@ -98,5 +93,5 @@ class BalanceAPI(StoreAPI):
                 end_time=end_time,
                 funds_type=funds_type,
             ).to_payload(),
-            result_processor=account_response_parser(GetFundsFlowListResponse),
+            result_processor=response_parser(GetFundsFlowListResponse),
         )

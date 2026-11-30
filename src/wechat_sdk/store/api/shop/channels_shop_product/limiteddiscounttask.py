@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_product.limiteddiscounttask import (
     AddLimitedDiscountTaskRequest,
@@ -32,7 +28,7 @@ class LimiteddiscounttaskAPI(StoreAPI):
         title: Optional[str] = None,
         is_limit_purchase: Optional[bool] = None,
         limit_purchase_num: Optional[int] = None,
-    ) -> AccountResponse[AddLimitedDiscountTaskResponse]:
+    ) -> AddLimitedDiscountTaskResponse:
         """接口英文名：addlimiteddiscounttask
 
         该接口用于添加限时抢购任务。
@@ -57,8 +53,8 @@ class LimiteddiscounttaskAPI(StoreAPI):
         :type is_limit_purchase: Optional[bool]
         :param limit_purchase_num: 限购数量（ is_limit_purchase 为 true 时有效，需大于 0 ）。
         :type limit_purchase_num: Optional[int]
-        :returns: AddLimitedDiscountTaskResponse 对象中的 task_id 表示限时抢购任务 ID ，创建成功后返回。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddLimitedDiscountTaskResponse]
+        :returns: AddLimitedDiscountTaskResponse 对象中的 task_id 表示限时抢购任务 ID ，创建成功后返回。
+        :rtype: AddLimitedDiscountTaskResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/limiteddiscounttask/api_addlimiteddiscounttask.md
         """
@@ -74,7 +70,7 @@ class LimiteddiscounttaskAPI(StoreAPI):
                 is_limit_purchase=is_limit_purchase,
                 limit_purchase_num=limit_purchase_num,
             ).to_payload(),
-            result_processor=account_response_parser(AddLimitedDiscountTaskResponse),
+            result_processor=response_parser(AddLimitedDiscountTaskResponse),
         )
 
     @validate_request
@@ -84,7 +80,7 @@ class LimiteddiscounttaskAPI(StoreAPI):
         page_size: int = 10,
         status: Optional[int] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetLimitedDiscountTaskListResponse]:
+    ) -> GetLimitedDiscountTaskListResponse:
         """接口英文名：getlimiteddiscounttasklist
 
         该接口用于获取限时抢购任务列表。
@@ -95,8 +91,8 @@ class LimiteddiscounttaskAPI(StoreAPI):
         :type status: Optional[int]
         :param next_key: 由上次请求返回，记录翻页的上下文，传入时会从上次返回的结果往后翻一页，不传默认获取第一页数据。
         :type next_key: Optional[str]
-        :returns: GetLimitedDiscountTaskListResponse 对象，包含 limited_discount_tasks、next_key、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLimitedDiscountTaskListResponse]
+        :returns: GetLimitedDiscountTaskListResponse 对象，包含 limited_discount_tasks、next_key、total_num。
+        :rtype: GetLimitedDiscountTaskListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/limiteddiscounttask/api_getlimiteddiscounttasklist.md
         """
@@ -106,9 +102,7 @@ class LimiteddiscounttaskAPI(StoreAPI):
             json=GetLimitedDiscountTaskListRequest(
                 status=status, page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetLimitedDiscountTaskListResponse
-            ),
+            result_processor=response_parser(GetLimitedDiscountTaskListResponse),
         )
 
     @validate_request
@@ -161,7 +155,7 @@ class LimiteddiscounttaskAPI(StoreAPI):
         title: str,
         limited_discount_skus: List[JSON],
         start_time: Optional[int] = None,
-    ) -> AccountResponse[UpdateLimitedDiscountTaskResponse]:
+    ) -> UpdateLimitedDiscountTaskResponse:
         """接口英文名：updatelimiteddiscounttask
 
         该接口用于更新限时抢购任务。
@@ -178,8 +172,8 @@ class LimiteddiscounttaskAPI(StoreAPI):
         :type limited_discount_skus: List[JSON]
         :param start_time: 限时抢购任务开始时间(秒级时间戳)。
         :type start_time: Optional[int]
-        :returns: UpdateLimitedDiscountTaskResponse 对象，包含 task_id、title。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateLimitedDiscountTaskResponse]
+        :returns: UpdateLimitedDiscountTaskResponse 对象，包含 task_id、title。
+        :rtype: UpdateLimitedDiscountTaskResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/limiteddiscounttask/api_updatelimiteddiscounttask.md
         """
@@ -194,5 +188,5 @@ class LimiteddiscounttaskAPI(StoreAPI):
                 title=title,
                 limited_discount_skus=limited_discount_skus,
             ).to_payload(),
-            result_processor=account_response_parser(UpdateLimitedDiscountTaskResponse),
+            result_processor=response_parser(UpdateLimitedDiscountTaskResponse),
         )

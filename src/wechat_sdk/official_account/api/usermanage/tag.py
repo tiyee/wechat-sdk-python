@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.usermanage.tag import (
     BatchTaggingRequest,
     BatchUntaggingRequest,
@@ -83,7 +79,7 @@ class TagAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def createtag(self, tag: JSON) -> AccountResponse[CreateTagResponse]:
+    def createtag(self, tag: JSON) -> CreateTagResponse:
         """接口英文名：createTag
 
         该接口用于为当前账号创建用户标签。
@@ -93,8 +89,8 @@ class TagAPI(OfficialAccountAPI):
             - name（str，标签名（30个字符以内））
 
         :type tag: JSON
-        :returns: CreateTagResponse 对象中的 tag 表示标签信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateTagResponse]
+        :returns: CreateTagResponse 对象中的 tag 表示标签信息。
+        :rtype: CreateTagResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/tag/api_createtag.html
@@ -106,7 +102,7 @@ class TagAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/tags/create",
             json=CreateTagRequest(tag=tag).to_payload(),
-            result_processor=account_response_parser(CreateTagResponse),
+            result_processor=response_parser(CreateTagResponse),
         )
 
     @validate_request
@@ -142,7 +138,7 @@ class TagAPI(OfficialAccountAPI):
         *,
         tagid: Optional[int] = None,
         next_openid: Optional[str] = None,
-    ) -> AccountResponse[GetTagFansResponse]:
+    ) -> GetTagFansResponse:
         """接口英文名：getTagFans
 
         该接口用于分页查询带有指定标签的关注者 OpenID 列表。
@@ -151,8 +147,8 @@ class TagAPI(OfficialAccountAPI):
         :type tagid: Optional[int]
         :param next_openid: 第一个拉取的OPENID，不填默认从头开始拉取。
         :type next_openid: Optional[str]
-        :returns: GetTagFansResponse 对象，包含 count、data、next_openid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetTagFansResponse]
+        :returns: GetTagFansResponse 对象，包含 count、data、next_openid。
+        :rtype: GetTagFansResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/tag/api_gettagfans.html
@@ -164,19 +160,19 @@ class TagAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/user/tag/get",
             json=GetTagFansRequest(tagid=tagid, next_openid=next_openid).to_payload(),
-            result_processor=account_response_parser(GetTagFansResponse),
+            result_processor=response_parser(GetTagFansResponse),
         )
 
     @validate_request
-    def gettagidlist(self, openid: str) -> AccountResponse[GetTagIdListResponse]:
+    def gettagidlist(self, openid: str) -> GetTagIdListResponse:
         """接口英文名：getTagidList
 
         该接口用于查询指定用户已有的标签 ID 列表。
 
         :param openid: 用户 openid。
         :type openid: str
-        :returns: GetTagIdListResponse 对象中的 tagid_list 表示用户的标签列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetTagIdListResponse]
+        :returns: GetTagIdListResponse 对象中的 tagid_list 表示用户的标签列表。
+        :rtype: GetTagIdListResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/tag/api_gettagidlist.html
@@ -188,17 +184,17 @@ class TagAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/tags/getidlist",
             json=GetTagidListRequest(openid=openid).to_payload(),
-            result_processor=account_response_parser(GetTagIdListResponse),
+            result_processor=response_parser(GetTagIdListResponse),
         )
 
     @validate_request
-    def gettags(self) -> AccountResponse[GetTagsResponse]:
+    def gettags(self) -> GetTagsResponse:
         """接口英文名：getTags
 
         该接口用于查询当前账号已创建的用户标签。
 
-        :returns: GetTagsResponse 对象中的 tags 表示标签列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetTagsResponse]
+        :returns: GetTagsResponse 对象中的 tags 表示标签列表。
+        :rtype: GetTagsResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/tag/api_gettags.html
@@ -209,7 +205,7 @@ class TagAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/cgi-bin/tags/get",
-            result_processor=account_response_parser(GetTagsResponse),
+            result_processor=response_parser(GetTagsResponse),
         )
 
     @validate_request

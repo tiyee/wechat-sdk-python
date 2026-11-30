@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.express_return import (
     AddReturnIdRequest,
@@ -30,7 +26,7 @@ class ExpressReturnAPI(MiniAppAPI):
         wx_pay_id: str,
         *,
         user_addr: Optional[JSON] = None,
-    ) -> AccountResponse[AddReturnIdResponse]:
+    ) -> AddReturnIdResponse:
         """接口英文名：addReturnId
 
         该接口用于创建退货ID。
@@ -80,8 +76,8 @@ class ExpressReturnAPI(MiniAppAPI):
             - address（str）
 
         :type user_addr: Optional[JSON]
-        :returns: AddReturnIdResponse 对象中的 return_id 表示退货ID。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddReturnIdResponse]
+        :returns: AddReturnIdResponse 对象中的 return_id 表示退货ID。
+        :rtype: AddReturnIdResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -101,19 +97,19 @@ class ExpressReturnAPI(MiniAppAPI):
                 order_price=order_price,
                 wx_pay_id=wx_pay_id,
             ).to_payload(),
-            result_processor=account_response_parser(AddReturnIdResponse),
+            result_processor=response_parser(AddReturnIdResponse),
         )
 
     @validate_request
-    def getreturnid(self, return_id: str) -> AccountResponse[GetReturnIdResponse]:
+    def getreturnid(self, return_id: str) -> GetReturnIdResponse:
         """接口英文名：getReturnId
 
         该接口用于查询退货ID状态。
 
         :param return_id: 退货ID。
         :type return_id: str
-        :returns: GetReturnIdResponse 对象，包含 status、waybill_id、order_status、delivery_id 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetReturnIdResponse]
+        :returns: GetReturnIdResponse 对象，包含 status、waybill_id、order_status、delivery_id 等字段。
+        :rtype: GetReturnIdResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -124,7 +120,7 @@ class ExpressReturnAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/delivery/no_worry_return/get",
             json=GetReturnIdRequest(return_id=return_id).to_payload(),
-            result_processor=account_response_parser(GetReturnIdResponse),
+            result_processor=response_parser(GetReturnIdResponse),
         )
 
     @validate_request

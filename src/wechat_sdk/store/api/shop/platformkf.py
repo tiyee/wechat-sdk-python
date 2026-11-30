@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.platformkf import (
     GetMchTicketDetailRequest,
@@ -20,20 +16,20 @@ from wechat_sdk.store.models.shop.platformkf import (
 
 class PlatformkfAPI(StoreAPI):
     @validate_request
-    def getticketclassconfig(self) -> AccountResponse[GetTicketClassConfigResponse]:
+    def getticketclassconfig(self) -> GetTicketClassConfigResponse:
         """接口英文名：GetTicketClassConfig
 
         该接口用于查询工单分类配置。
 
-        :returns: GetTicketClassConfigResponse 对象中的 mch_reply_options 表示商家回复选项配置。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetTicketClassConfigResponse]
+        :returns: GetTicketClassConfigResponse 对象中的 mch_reply_options 表示商家回复选项配置。
+        :rtype: GetTicketClassConfigResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/platformkf/api_getticketclassconfig.md
         """
         return self._request(
             "POST",
             "/channels/ec/platformkf/getticketclassconfig",
-            result_processor=account_response_parser(GetTicketClassConfigResponse),
+            result_processor=response_parser(GetTicketClassConfigResponse),
         )
 
     @validate_request
@@ -48,7 +44,7 @@ class PlatformkfAPI(StoreAPI):
         sort_order_type: Optional[int] = None,
         limit: Optional[int] = 10,
         start: Optional[int] = None,
-    ) -> AccountResponse[GetMchTicketListResponse]:
+    ) -> GetMchTicketListResponse:
         """接口英文名：GetMchTicketList
 
         该接口用于获取商家工单列表。
@@ -69,8 +65,8 @@ class PlatformkfAPI(StoreAPI):
         :type limit: Optional[int]
         :param start: 分页起始偏移量，从 0 开始。
         :type start: Optional[int]
-        :returns: GetMchTicketListResponse 对象，包含 ticket_item_list、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetMchTicketListResponse]
+        :returns: GetMchTicketListResponse 对象，包含 ticket_item_list、total。
+        :rtype: GetMchTicketListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/platformkf/api_getmchticketlist.md
         """
@@ -87,21 +83,19 @@ class PlatformkfAPI(StoreAPI):
                 limit=limit,
                 start=start,
             ).to_payload(),
-            result_processor=account_response_parser(GetMchTicketListResponse),
+            result_processor=response_parser(GetMchTicketListResponse),
         )
 
     @validate_request
-    def getmchticketdetail(
-        self, *, ticket_id: str
-    ) -> AccountResponse[GetMchTicketDetailResponse]:
+    def getmchticketdetail(self, *, ticket_id: str) -> GetMchTicketDetailResponse:
         """接口英文名：GetMchTicketDetail
 
         该接口用于查询工单详情。
 
         :param ticket_id: 工单id。
         :type ticket_id: str
-        :returns: GetMchTicketDetailResponse 对象中的 merchant_ticket 表示工单详细信息，结构同工单列表中的ticket_item_list中的元素。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetMchTicketDetailResponse]
+        :returns: GetMchTicketDetailResponse 对象中的 merchant_ticket 表示工单详细信息，结构同工单列表中的ticket_item_list中的元素。
+        :rtype: GetMchTicketDetailResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/platformkf/api_getmchticketdetail.md
         """
@@ -109,7 +103,7 @@ class PlatformkfAPI(StoreAPI):
             "POST",
             "/channels/ec/platformkf/getmchticketdetail",
             json=GetMchTicketDetailRequest(ticket_id=ticket_id).to_payload(),
-            result_processor=account_response_parser(GetMchTicketDetailResponse),
+            result_processor=response_parser(GetMchTicketDetailResponse),
         )
 
     @validate_request

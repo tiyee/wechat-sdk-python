@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.coupon import (
     GetCouponToHeadSupplierRequest,
@@ -37,7 +33,7 @@ class CouponAPI(StoreAPI):
         next_key: Optional[str] = None,
         is_from_head_supplier: Optional[bool] = None,
         from_head_supplier_appid: Optional[str] = None,
-    ) -> AccountResponse[GetPromotecooperativecouponlistResponse]:
+    ) -> GetPromotecooperativecouponlistResponse:
         """接口英文名：getpromotecooperativecouponlist
 
         该接口用于获取定向券ID列表。
@@ -52,8 +48,8 @@ class CouponAPI(StoreAPI):
         :type is_from_head_supplier: Optional[bool]
         :param from_head_supplier_appid: 查询特定机构提供的券，仅在is_from_head_supplier为true的情况下有效。
         :type from_head_supplier_appid: Optional[str]
-        :returns: GetPromotecooperativecouponlistResponse 对象，包含 next_key、coupons、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromotecooperativecouponlistResponse]
+        :returns: GetPromotecooperativecouponlistResponse 对象，包含 next_key、coupons、has_more。
+        :rtype: GetPromotecooperativecouponlistResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecooperativecouponlist.md
         """
@@ -67,15 +63,13 @@ class CouponAPI(StoreAPI):
                 is_from_head_supplier=is_from_head_supplier,
                 from_head_supplier_appid=from_head_supplier_appid,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetPromotecooperativecouponlistResponse
-            ),
+            result_processor=response_parser(GetPromotecooperativecouponlistResponse),
         )
 
     @validate_request
     def getpromotecoupondetail(
         self, *, coupon_id: str, from_head_supplier_appid: Optional[str] = None
-    ) -> AccountResponse[GetPromoteCouponDetailResponse]:
+    ) -> GetPromoteCouponDetailResponse:
         """接口英文名：getpromotecoupondetail
 
         该接口用于获取券ID对应的详情内容。
@@ -84,8 +78,8 @@ class CouponAPI(StoreAPI):
         :type coupon_id: str
         :param from_head_supplier_appid: 来源的机构，该机构通过“分发优惠券给其他机构”接口给予优惠券。
         :type from_head_supplier_appid: Optional[str]
-        :returns: GetPromoteCouponDetailResponse 对象，包含 coupon、next_key、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoteCouponDetailResponse]
+        :returns: GetPromoteCouponDetailResponse 对象，包含 coupon、next_key、has_more。
+        :rtype: GetPromoteCouponDetailResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecoupondetail.md
         """
@@ -95,7 +89,7 @@ class CouponAPI(StoreAPI):
             json=GetPromoteCouponDetailRequest(
                 coupon_id=coupon_id, from_head_supplier_appid=from_head_supplier_appid
             ).to_payload(),
-            result_processor=account_response_parser(GetPromoteCouponDetailResponse),
+            result_processor=response_parser(GetPromoteCouponDetailResponse),
         )
 
     @validate_request
@@ -105,7 +99,7 @@ class CouponAPI(StoreAPI):
         coupon_id: str,
         sharer_appid: Optional[str] = None,
         from_head_supplier_appid: Optional[str] = None,
-    ) -> AccountResponse[GetPromoteCouponPromoterShareLinkResponse]:
+    ) -> GetPromoteCouponPromoterShareLinkResponse:
         """接口英文名：getpromotecouponpromotersharelink
 
         该接口用于获取某个券ID对应的小程序内嵌微信小店优惠券推广参数。
@@ -116,8 +110,8 @@ class CouponAPI(StoreAPI):
         :type sharer_appid: Optional[str]
         :param from_head_supplier_appid: 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。
         :type from_head_supplier_appid: Optional[str]
-        :returns: GetPromoteCouponPromoterShareLinkResponse 对象中的 promoter_share_link 表示小程序内嵌微信小店优惠券的推广参数。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoteCouponPromoterShareLinkResponse]
+        :returns: GetPromoteCouponPromoterShareLinkResponse 对象中的 promoter_share_link 表示小程序内嵌微信小店优惠券的推广参数。
+        :rtype: GetPromoteCouponPromoterShareLinkResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponpromotersharelink.md
         """
@@ -129,9 +123,7 @@ class CouponAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 from_head_supplier_appid=from_head_supplier_appid,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetPromoteCouponPromoterShareLinkResponse
-            ),
+            result_processor=response_parser(GetPromoteCouponPromoterShareLinkResponse),
         )
 
     @validate_request
@@ -141,7 +133,7 @@ class CouponAPI(StoreAPI):
         coupon_id: str,
         sharer_appid: Optional[str] = None,
         from_head_supplier_appid: Optional[str] = None,
-    ) -> AccountResponse[GetPromoteCouponQrCodeResponse]:
+    ) -> GetPromoteCouponQrCodeResponse:
         """接口英文名：getpromotecouponqrcode
 
         该接口用于获取某个券ID对应的推广二维码。
@@ -152,8 +144,8 @@ class CouponAPI(StoreAPI):
         :type sharer_appid: Optional[str]
         :param from_head_supplier_appid: 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。
         :type from_head_supplier_appid: Optional[str]
-        :returns: GetPromoteCouponQrCodeResponse 对象中的 qrcode_url 表示二维码的链接内容。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoteCouponQrCodeResponse]
+        :returns: GetPromoteCouponQrCodeResponse 对象中的 qrcode_url 表示二维码的链接内容。
+        :rtype: GetPromoteCouponQrCodeResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponqrcode.md
         """
@@ -165,7 +157,7 @@ class CouponAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 from_head_supplier_appid=from_head_supplier_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetPromoteCouponQrCodeResponse),
+            result_processor=response_parser(GetPromoteCouponQrCodeResponse),
         )
 
     @validate_request
@@ -175,7 +167,7 @@ class CouponAPI(StoreAPI):
         coupon_id: str,
         sharer_appid: Optional[str] = None,
         from_head_supplier_appid: Optional[str] = None,
-    ) -> AccountResponse[GetPromoteCouponShortLinkResponse]:
+    ) -> GetPromoteCouponShortLinkResponse:
         """接口英文名：getpromotecouponshortlink
 
         该接口用于获取某个券ID对应的推广短链。
@@ -186,8 +178,8 @@ class CouponAPI(StoreAPI):
         :type sharer_appid: Optional[str]
         :param from_head_supplier_appid: 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予本机构优惠券。
         :type from_head_supplier_appid: Optional[str]
-        :returns: GetPromoteCouponShortLinkResponse 对象中的 short_link 表示短链。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoteCouponShortLinkResponse]
+        :returns: GetPromoteCouponShortLinkResponse 对象中的 short_link 表示短链。
+        :rtype: GetPromoteCouponShortLinkResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponshortlink.md
         """
@@ -199,7 +191,7 @@ class CouponAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 from_head_supplier_appid=from_head_supplier_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetPromoteCouponShortLinkResponse),
+            result_processor=response_parser(GetPromoteCouponShortLinkResponse),
         )
 
     @validate_request
@@ -209,7 +201,7 @@ class CouponAPI(StoreAPI):
         page_size: int,
         shop_appid: Optional[str] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetPromotePublishCouponListResponse]:
+    ) -> GetPromotePublishCouponListResponse:
         """接口英文名：getpromotepublishcouponlist
 
         该接口用于获取公开券ID列表。
@@ -220,8 +212,8 @@ class CouponAPI(StoreAPI):
         :type shop_appid: Optional[str]
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetPromotePublishCouponListResponse 对象，包含 next_key、coupons、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromotePublishCouponListResponse]
+        :returns: GetPromotePublishCouponListResponse 对象，包含 next_key、coupons、has_more。
+        :rtype: GetPromotePublishCouponListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotepublishcouponlist.md
         """
@@ -231,9 +223,7 @@ class CouponAPI(StoreAPI):
             json=GetPromotePublishCouponListRequest(
                 shop_appid=shop_appid, next_key=next_key, page_size=page_size
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetPromotePublishCouponListResponse
-            ),
+            result_processor=response_parser(GetPromotePublishCouponListResponse),
         )
 
     @validate_request
@@ -265,7 +255,7 @@ class CouponAPI(StoreAPI):
     @validate_request
     def get_coupon_to_headsupplier(
         self, *, to_head_supplier_appid: str, limit: int, page_context: str
-    ) -> AccountResponse[GetCouponToHeadSupplierResponse]:
+    ) -> GetCouponToHeadSupplierResponse:
         """接口英文名：get_coupon_to_headsupplier
 
         该接口用于获取分发给其他机构的优惠券。
@@ -276,8 +266,8 @@ class CouponAPI(StoreAPI):
         :type limit: int
         :param page_context: 翻页参数，第一页放空。
         :type page_context: str
-        :returns: GetCouponToHeadSupplierResponse 对象，包含 list、page_context、total_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCouponToHeadSupplierResponse]
+        :returns: GetCouponToHeadSupplierResponse 对象，包含 list、page_context、total_count。
+        :rtype: GetCouponToHeadSupplierResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_get_coupon_to_headsupplier.md
         """
@@ -289,5 +279,5 @@ class CouponAPI(StoreAPI):
                 limit=limit,
                 page_context=page_context,
             ).to_payload(),
-            result_processor=account_response_parser(GetCouponToHeadSupplierResponse),
+            result_processor=response_parser(GetCouponToHeadSupplierResponse),
         )

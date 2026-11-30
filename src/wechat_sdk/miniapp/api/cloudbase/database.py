@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cloudbase.database import (
     AddDatabaseCollectionRequest,
@@ -66,9 +62,7 @@ class DatabaseAPI(MiniAppAPI):
         )
 
     @validate_request
-    def adddatabaseitem(
-        self, env: str, query: str
-    ) -> AccountResponse[AddDataBaseItemResponse]:
+    def adddatabaseitem(self, env: str, query: str) -> AddDataBaseItemResponse:
         """接口英文名：addDatabaseItem
 
         该接口用于数据库插入记录。
@@ -77,8 +71,8 @@ class DatabaseAPI(MiniAppAPI):
         :type env: str
         :param query: 数据库操作语句。
         :type query: str
-        :returns: AddDataBaseItemResponse 对象中的 id_list 表示插入成功的数据集合主键_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddDataBaseItemResponse]
+        :returns: AddDataBaseItemResponse 对象中的 id_list 表示插入成功的数据集合主键_id。
+        :rtype: AddDataBaseItemResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -89,13 +83,11 @@ class DatabaseAPI(MiniAppAPI):
             "POST",
             "/tcb/databaseadd",
             json=AddDatabaseItemRequest(env=env, query=query).to_payload(),
-            result_processor=account_response_parser(AddDataBaseItemResponse),
+            result_processor=response_parser(AddDataBaseItemResponse),
         )
 
     @validate_request
-    def aggregatedatabase(
-        self, env: str, query: str
-    ) -> AccountResponse[AggregateDataBaseResponse]:
+    def aggregatedatabase(self, env: str, query: str) -> AggregateDataBaseResponse:
         """接口英文名：aggregateDatabase
 
         该接口用于执行云数据库的聚合查询。
@@ -104,8 +96,8 @@ class DatabaseAPI(MiniAppAPI):
         :type env: str
         :param query: 数据库操作语句。
         :type query: str
-        :returns: AggregateDataBaseResponse 对象中的 data 表示记录数组。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AggregateDataBaseResponse]
+        :returns: AggregateDataBaseResponse 对象中的 data 表示记录数组。
+        :rtype: AggregateDataBaseResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -116,7 +108,7 @@ class DatabaseAPI(MiniAppAPI):
             "POST",
             "/tcb/databaseaggregate",
             json=AggregateDatabaseRequest(env=env, query=query).to_payload(),
-            result_processor=account_response_parser(AggregateDataBaseResponse),
+            result_processor=response_parser(AggregateDataBaseResponse),
         )
 
     @validate_request
@@ -149,9 +141,7 @@ class DatabaseAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deletedatabaseitem(
-        self, env: str, query: str
-    ) -> AccountResponse[DeleteDataBaseItemResponse]:
+    def deletedatabaseitem(self, env: str, query: str) -> DeleteDataBaseItemResponse:
         """接口英文名：deleteDatabaseItem
 
         该接口用于数据库删除记录。
@@ -160,8 +150,8 @@ class DatabaseAPI(MiniAppAPI):
         :type env: str
         :param query: 数据库操作语句。
         :type query: str
-        :returns: DeleteDataBaseItemResponse 对象中的 deleted 表示删除记录数量。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DeleteDataBaseItemResponse]
+        :returns: DeleteDataBaseItemResponse 对象中的 deleted 表示删除记录数量。
+        :rtype: DeleteDataBaseItemResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -172,13 +162,13 @@ class DatabaseAPI(MiniAppAPI):
             "POST",
             "/tcb/databasedelete",
             json=DeleteDatabaseItemRequest(env=env, query=query).to_payload(),
-            result_processor=account_response_parser(DeleteDataBaseItemResponse),
+            result_processor=response_parser(DeleteDataBaseItemResponse),
         )
 
     @validate_request
     def exportdatabaseitem(
         self, env: str, file_path: str, file_type: int, query: str
-    ) -> AccountResponse[ExportDataBaseItemResponse]:
+    ) -> ExportDataBaseItemResponse:
         """接口英文名：exportDatabaseItem
 
         该接口用于将云数据库记录导出到文件。
@@ -191,8 +181,8 @@ class DatabaseAPI(MiniAppAPI):
         :type file_type: int
         :param query: 导出条件。
         :type query: str
-        :returns: 包含 job_id 的 ExportDataBaseItemResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ExportDataBaseItemResponse]
+        :returns: 包含 job_id 的 ExportDataBaseItemResponse 对象。
+        :rtype: ExportDataBaseItemResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -205,7 +195,7 @@ class DatabaseAPI(MiniAppAPI):
             json=ExportDatabaseItemRequest(
                 env=env, file_path=file_path, file_type=file_type, query=query
             ).to_payload(),
-            result_processor=account_response_parser(ExportDataBaseItemResponse),
+            result_processor=response_parser(ExportDataBaseItemResponse),
         )
 
     @validate_request
@@ -215,7 +205,7 @@ class DatabaseAPI(MiniAppAPI):
         *,
         limit: Optional[int] = None,
         offset: Optional[int] = None,
-    ) -> AccountResponse[GetDataBaseCollectionResponse]:
+    ) -> GetDataBaseCollectionResponse:
         """接口英文名：getDatabaseCollection
 
         该接口用于获取集合信息。
@@ -226,8 +216,8 @@ class DatabaseAPI(MiniAppAPI):
         :type limit: Optional[int]
         :param offset: 偏移量。
         :type offset: Optional[int]
-        :returns: GetDataBaseCollectionResponse 对象，包含 collections、pager。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDataBaseCollectionResponse]
+        :returns: GetDataBaseCollectionResponse 对象，包含 collections、pager。
+        :rtype: GetDataBaseCollectionResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -240,13 +230,11 @@ class DatabaseAPI(MiniAppAPI):
             json=GetDatabaseCollectionRequest(
                 env=env, limit=limit, offset=offset
             ).to_payload(),
-            result_processor=account_response_parser(GetDataBaseCollectionResponse),
+            result_processor=response_parser(GetDataBaseCollectionResponse),
         )
 
     @validate_request
-    def getdatabasecount(
-        self, env: str, query: str
-    ) -> AccountResponse[GetDataBaseCountResponse]:
+    def getdatabasecount(self, env: str, query: str) -> GetDataBaseCountResponse:
         """接口英文名：getDatabaseCount
 
         该接口用于统计集合记录数。
@@ -255,8 +243,8 @@ class DatabaseAPI(MiniAppAPI):
         :type env: str
         :param query: 数据库操作语句。
         :type query: str
-        :returns: GetDataBaseCountResponse 对象中的 count 表示记录数量。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDataBaseCountResponse]
+        :returns: GetDataBaseCountResponse 对象中的 count 表示记录数量。
+        :rtype: GetDataBaseCountResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -267,13 +255,13 @@ class DatabaseAPI(MiniAppAPI):
             "POST",
             "/tcb/databasecount",
             json=GetDatabaseCountRequest(env=env, query=query).to_payload(),
-            result_processor=account_response_parser(GetDataBaseCountResponse),
+            result_processor=response_parser(GetDataBaseCountResponse),
         )
 
     @validate_request
     def getdatabasemigratestatus(
         self, env: str, job_id: int
-    ) -> AccountResponse[GetDataBaseMigrateStatusResponse]:
+    ) -> GetDataBaseMigrateStatusResponse:
         """接口英文名：getDatabaseMigrateStatus
 
         该接口用于数据库迁移状态查询。
@@ -282,8 +270,8 @@ class DatabaseAPI(MiniAppAPI):
         :type env: str
         :param job_id: 迁移任务ID。
         :type job_id: int
-        :returns: GetDataBaseMigrateStatusResponse 对象，包含 status、record_success、record_fail、error_msg 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDataBaseMigrateStatusResponse]
+        :returns: GetDataBaseMigrateStatusResponse 对象，包含 status、record_success、record_fail、error_msg 等字段。
+        :rtype: GetDataBaseMigrateStatusResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -295,14 +283,12 @@ class DatabaseAPI(MiniAppAPI):
             "/tcb/databasemigratequeryinfo",
             json=GetDatabaseMigrateStatusRequest(env=env, job_id=job_id).to_payload(),
             result_processor=self._with_download_urls(
-                account_response_parser(GetDataBaseMigrateStatusResponse), "file_url"
+                response_parser(GetDataBaseMigrateStatusResponse), "file_url"
             ),
         )
 
     @validate_request
-    def getdatabaserecord(
-        self, env: str, query: str
-    ) -> AccountResponse[GetDataBaseRecordResponse]:
+    def getdatabaserecord(self, env: str, query: str) -> GetDataBaseRecordResponse:
         """接口英文名：getDatabaseRecord
 
         该接口用于数据库查询记录。
@@ -311,8 +297,8 @@ class DatabaseAPI(MiniAppAPI):
         :type env: str
         :param query: 数据库操作语句。
         :type query: str
-        :returns: GetDataBaseRecordResponse 对象，包含 pager、data。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDataBaseRecordResponse]
+        :returns: GetDataBaseRecordResponse 对象，包含 pager、data。
+        :rtype: GetDataBaseRecordResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -323,7 +309,7 @@ class DatabaseAPI(MiniAppAPI):
             "POST",
             "/tcb/databasequery",
             json=GetDatabaseRecordRequest(env=env, query=query).to_payload(),
-            result_processor=account_response_parser(GetDataBaseRecordResponse),
+            result_processor=response_parser(GetDataBaseRecordResponse),
         )
 
     @validate_request
@@ -335,7 +321,7 @@ class DatabaseAPI(MiniAppAPI):
         file_type: int,
         stop_on_error: bool,
         conflict_mode: int,
-    ) -> AccountResponse[ImportDataBaseItemResponse]:
+    ) -> ImportDataBaseItemResponse:
         """接口英文名：importDatabaseItem
 
         该接口用于将数据文件导入云数据库。
@@ -352,8 +338,8 @@ class DatabaseAPI(MiniAppAPI):
         :type stop_on_error: bool
         :param conflict_mode: 冲突处理模式。1表示INSERT。2表示UPSERT。
         :type conflict_mode: int
-        :returns: 包含 job_id 的 ImportDataBaseItemResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ImportDataBaseItemResponse]
+        :returns: 包含 job_id 的 ImportDataBaseItemResponse 对象。
+        :rtype: ImportDataBaseItemResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -371,7 +357,7 @@ class DatabaseAPI(MiniAppAPI):
                 stop_on_error=stop_on_error,
                 conflict_mode=conflict_mode,
             ).to_payload(),
-            result_processor=account_response_parser(ImportDataBaseItemResponse),
+            result_processor=response_parser(ImportDataBaseItemResponse),
         )
 
     @validate_request
@@ -429,7 +415,7 @@ class DatabaseAPI(MiniAppAPI):
     @validate_request
     def updatedatabaserecord(
         self, env: str, query: str
-    ) -> AccountResponse[UpdateDataBaseRecordResponse]:
+    ) -> UpdateDataBaseRecordResponse:
         """接口英文名：updateDatabaseRecord
 
         该接口用于数据库更新记录。
@@ -438,8 +424,8 @@ class DatabaseAPI(MiniAppAPI):
         :type env: str
         :param query: 数据库操作语句。
         :type query: str
-        :returns: UpdateDataBaseRecordResponse 对象，包含 matched、modified、id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateDataBaseRecordResponse]
+        :returns: UpdateDataBaseRecordResponse 对象，包含 matched、modified、id。
+        :rtype: UpdateDataBaseRecordResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -450,5 +436,5 @@ class DatabaseAPI(MiniAppAPI):
             "POST",
             "/tcb/databaseupdate",
             json=UpdateDatabaseRecordRequest(env=env, query=query).to_payload(),
-            result_processor=account_response_parser(UpdateDataBaseRecordResponse),
+            result_processor=response_parser(UpdateDataBaseRecordResponse),
         )

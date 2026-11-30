@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.same_city_distribution import (
     IntracityAddOrderRequest,
@@ -57,7 +53,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         callback_url: Optional[str] = None,
         use_sandbox: Optional[int] = None,
         cargo: Optional[JSON] = None,
-    ) -> AccountResponse[IntracityAddOrderResponse]:
+    ) -> IntracityAddOrderResponse:
         """接口英文名：intracity_addorder
 
         该接口用于创建配送单。
@@ -98,8 +94,8 @@ class SameCityDistributionAPI(MiniAppAPI):
             - item_list（对象，物品列表，物品的图片和名称等）
 
         :type cargo: Optional[JSON]
-        :returns: IntracityAddOrderResponse 对象，包含 wx_store_id、wx_order_id、store_order_id、service_trans_id 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityAddOrderResponse]
+        :returns: IntracityAddOrderResponse 对象，包含 wx_store_id、wx_order_id、store_order_id、service_trans_id 等字段。
+        :rtype: IntracityAddOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -125,7 +121,7 @@ class SameCityDistributionAPI(MiniAppAPI):
                 use_sandbox=use_sandbox,
                 cargo=cargo,
             ).to_payload(),
-            result_processor=account_response_parser(IntracityAddOrderResponse),
+            result_processor=response_parser(IntracityAddOrderResponse),
         )
 
     @validate_request
@@ -155,7 +151,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         wx_store_id: Optional[str] = None,
         service_trans_id: Optional[str] = None,
         pay_mode: Optional[str] = None,
-    ) -> AccountResponse[IntracityBalanceQueryResponse]:
+    ) -> IntracityBalanceQueryResponse:
         """接口英文名：intracity_balancequery
 
         该接口用于门店余额查询。
@@ -166,8 +162,8 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type service_trans_id: Optional[str]
         :param pay_mode: 充值/扣费主体。
         :type pay_mode: Optional[str]
-        :returns: IntracityBalanceQueryResponse 对象，包含 wx_store_id、all_balance、balance_detail。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityBalanceQueryResponse]
+        :returns: IntracityBalanceQueryResponse 对象，包含 wx_store_id、all_balance、balance_detail。
+        :rtype: IntracityBalanceQueryResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -182,7 +178,7 @@ class SameCityDistributionAPI(MiniAppAPI):
                 service_trans_id=service_trans_id,
                 pay_mode=pay_mode,
             ).to_payload(),
-            result_processor=account_response_parser(IntracityBalanceQueryResponse),
+            result_processor=response_parser(IntracityBalanceQueryResponse),
         )
 
     @validate_request
@@ -194,7 +190,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         store_order_id: Optional[str] = None,
         wx_order_id: Optional[str] = None,
         cancel_reason: Optional[str] = None,
-    ) -> AccountResponse[IntracityCancelOrderResponse]:
+    ) -> IntracityCancelOrderResponse:
         """接口英文名：intracity_cancelorder
 
         该接口用于取消配送单。
@@ -209,8 +205,8 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type wx_order_id: Optional[str]
         :param cancel_reason: 取消原因描述。
         :type cancel_reason: Optional[str]
-        :returns: IntracityCancelOrderResponse 对象，包含 wx_store_id、wx_order_id、store_order_id、order_status 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityCancelOrderResponse]
+        :returns: IntracityCancelOrderResponse 对象，包含 wx_store_id、wx_order_id、store_order_id、order_status 等字段。
+        :rtype: IntracityCancelOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -227,7 +223,7 @@ class SameCityDistributionAPI(MiniAppAPI):
                 cancel_reason_id=cancel_reason_id,
                 cancel_reason=cancel_reason,
             ).to_payload(),
-            result_processor=account_response_parser(IntracityCancelOrderResponse),
+            result_processor=response_parser(IntracityCancelOrderResponse),
         )
 
     @validate_request
@@ -239,7 +235,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         order_pattern: Optional[int] = 1,
         service_trans_prefer: Optional[str] = None,
         address_info: Optional[JSON] = None,
-    ) -> AccountResponse[IntracityCreateStoreResponse]:
+    ) -> IntracityCreateStoreResponse:
         """接口英文名：intracity_createstore
 
         该接口用于创建门店。
@@ -264,8 +260,8 @@ class SameCityDistributionAPI(MiniAppAPI):
             - phone（str，门店联系电话）
 
         :type address_info: Optional[JSON]
-        :returns: IntracityCreateStoreResponse 对象，包含 wx_store_id、out_store_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityCreateStoreResponse]
+        :returns: IntracityCreateStoreResponse 对象，包含 wx_store_id、out_store_id。
+        :rtype: IntracityCreateStoreResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -282,7 +278,7 @@ class SameCityDistributionAPI(MiniAppAPI):
                 service_trans_prefer=service_trans_prefer,
                 address_info=address_info,
             ).to_payload(),
-            result_processor=account_response_parser(IntracityCreateStoreResponse),
+            result_processor=response_parser(IntracityCreateStoreResponse),
         )
 
     @validate_request
@@ -290,15 +286,15 @@ class SameCityDistributionAPI(MiniAppAPI):
         self,
         *,
         service_trans_id: Optional[str] = None,
-    ) -> AccountResponse[IntracityGetCityResponse]:
+    ) -> IntracityGetCityResponse:
         """接口英文名：intracity_getcity
 
         该接口用于查询支持同城配送的城市。
 
         :param service_trans_id: 返回指定运力的支持城市信息。
         :type service_trans_id: Optional[str]
-        :returns: IntracityGetCityResponse 对象中的 support_list 表示运力支持的城市信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityGetCityResponse]
+        :returns: IntracityGetCityResponse 对象中的 support_list 表示运力支持的城市信息。
+        :rtype: IntracityGetCityResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -311,17 +307,17 @@ class SameCityDistributionAPI(MiniAppAPI):
             json=IntracityGetCityRequest(
                 service_trans_id=service_trans_id
             ).to_payload(),
-            result_processor=account_response_parser(IntracityGetCityResponse),
+            result_processor=response_parser(IntracityGetCityResponse),
         )
 
     @validate_request
-    def intracity_getpaymode(self) -> AccountResponse[IntracityGetPayModeResponse]:
+    def intracity_getpaymode(self) -> IntracityGetPayModeResponse:
         """接口英文名：intracity_getpaymode
 
         该接口用于查询扣费主体。
 
-        :returns: IntracityGetPayModeResponse 对象，包含 pay_mode、pay_appid、pay_component_appid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityGetPayModeResponse]
+        :returns: IntracityGetPayModeResponse 对象，包含 pay_mode、pay_appid、pay_component_appid。
+        :rtype: IntracityGetPayModeResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -334,7 +330,7 @@ class SameCityDistributionAPI(MiniAppAPI):
             json=IntracityGetPayModeRequest(
                 appid=self.client._require_credential("app_id")
             ).to_payload(),
-            result_processor=account_response_parser(IntracityGetPayModeResponse),
+            result_processor=response_parser(IntracityGetPayModeResponse),
         )
 
     @validate_request
@@ -455,7 +451,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         service_trans_id: Optional[str] = None,
         begin_time: Optional[int] = None,
         end_time: Optional[int] = None,
-    ) -> AccountResponse[IntracityQueryFlowResponse]:
+    ) -> IntracityQueryFlowResponse:
         """接口英文名：intracity_queryflow
 
         该接口用于门店运费流水查询。
@@ -472,8 +468,8 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type begin_time: Optional[int]
         :param end_time: 结束时间戳，不传默认返回最近90天的数据。
         :type end_time: Optional[int]
-        :returns: IntracityQueryFlowResponse 对象，包含 flow_list、total_pay_amt、total_refund_amt、total_deduct_amt。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityQueryFlowResponse]
+        :returns: IntracityQueryFlowResponse 对象，包含 flow_list、total_pay_amt、total_refund_amt、total_deduct_amt。
+        :rtype: IntracityQueryFlowResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -491,7 +487,7 @@ class SameCityDistributionAPI(MiniAppAPI):
                 end_time=end_time,
                 pay_mode=pay_mode,
             ).to_payload(),
-            result_processor=account_response_parser(IntracityQueryFlowResponse),
+            result_processor=response_parser(IntracityQueryFlowResponse),
         )
 
     @validate_request
@@ -501,7 +497,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         wx_store_id: Optional[str] = None,
         store_order_id: Optional[str] = None,
         wx_order_id: Optional[str] = None,
-    ) -> AccountResponse[IntracityQueryOrderResponse]:
+    ) -> IntracityQueryOrderResponse:
         """接口英文名：intracity_queryorder
 
         该接口用于查询配送单。
@@ -512,8 +508,8 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type store_order_id: Optional[str]
         :param wx_order_id: 可以单独使用wx_order_id查询。
         :type wx_order_id: Optional[str]
-        :returns: IntracityQueryOrderResponse 对象，包含 wx_order_id、store_order_id、wx_store_id、order_status 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityQueryOrderResponse]
+        :returns: IntracityQueryOrderResponse 对象，包含 wx_order_id、store_order_id、wx_store_id、order_status 等字段。
+        :rtype: IntracityQueryOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -528,7 +524,7 @@ class SameCityDistributionAPI(MiniAppAPI):
                 store_order_id=store_order_id,
                 wx_order_id=wx_order_id,
             ).to_payload(),
-            result_processor=account_response_parser(IntracityQueryOrderResponse),
+            result_processor=response_parser(IntracityQueryOrderResponse),
         )
 
     @validate_request
@@ -537,7 +533,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         *,
         wx_store_id: Optional[str] = None,
         out_store_id: Optional[str] = None,
-    ) -> AccountResponse[IntracityQueryStoreResponse]:
+    ) -> IntracityQueryStoreResponse:
         """接口英文名：intracity_querystore
 
         该接口用于查询门店。
@@ -546,8 +542,8 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type wx_store_id: Optional[str]
         :param out_store_id: 自定义门店编号。
         :type out_store_id: Optional[str]
-        :returns: IntracityQueryStoreResponse 对象，包含 store_list、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityQueryStoreResponse]
+        :returns: IntracityQueryStoreResponse 对象，包含 store_list、total。
+        :rtype: IntracityQueryStoreResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -560,7 +556,7 @@ class SameCityDistributionAPI(MiniAppAPI):
             json=IntracityQueryStoreRequest(
                 wx_store_id=wx_store_id, out_store_id=out_store_id
             ).to_payload(),
-            result_processor=account_response_parser(IntracityQueryStoreResponse),
+            result_processor=response_parser(IntracityQueryStoreResponse),
         )
 
     @validate_request
@@ -595,7 +591,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         *,
         wx_store_id: Optional[str] = None,
         pay_mode: Optional[str] = "PAY_MODE_STORE",
-    ) -> AccountResponse[IntracityStoreRefundResponse]:
+    ) -> IntracityStoreRefundResponse:
         """接口英文名：intracity_store_refund
 
         该接口用于门店运费退款。
@@ -606,8 +602,8 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type wx_store_id: Optional[str]
         :param pay_mode: 充值/扣费主体，不传pay_mode默认pay_mode=PAY_MODE_STORE。
         :type pay_mode: Optional[str]
-        :returns: IntracityStoreRefundResponse 对象，包含 wx_store_id、refund_amount。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityStoreRefundResponse]
+        :returns: IntracityStoreRefundResponse 对象，包含 wx_store_id、refund_amount。
+        :rtype: IntracityStoreRefundResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -622,7 +618,7 @@ class SameCityDistributionAPI(MiniAppAPI):
                 pay_mode=pay_mode,
                 service_trans_id=service_trans_id,
             ).to_payload(),
-            result_processor=account_response_parser(IntracityStoreRefundResponse),
+            result_processor=response_parser(IntracityStoreRefundResponse),
         )
 
     @validate_request
@@ -633,7 +629,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         *,
         wx_store_id: Optional[str] = None,
         pay_mode: Optional[str] = "PAY_MODE_STORE",
-    ) -> AccountResponse[IntracityStoreChargeResponse]:
+    ) -> IntracityStoreChargeResponse:
         """接口英文名：intracity_storecharge
 
         该接口用于门店运费充值。
@@ -646,8 +642,8 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type wx_store_id: Optional[str]
         :param pay_mode: 充值主体 门店：PAY_MODE_STORE。
         :type pay_mode: Optional[str]
-        :returns: IntracityStoreChargeResponse 对象，包含 payurl、wx_store_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IntracityStoreChargeResponse]
+        :returns: IntracityStoreChargeResponse 对象，包含 payurl、wx_store_id。
+        :rtype: IntracityStoreChargeResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -663,7 +659,7 @@ class SameCityDistributionAPI(MiniAppAPI):
                 amount=amount,
                 pay_mode=pay_mode,
             ).to_payload(),
-            result_processor=account_response_parser(IntracityStoreChargeResponse),
+            result_processor=response_parser(IntracityStoreChargeResponse),
         )
 
     @validate_request

@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.commodity_management import (
     AddGoodsRequest,
@@ -25,7 +21,7 @@ from wechat_sdk.miniapp.models.livebroadcast.commodity_management import (
 
 class CommodityManagementAPI(MiniAppAPI):
     @validate_request
-    def addgoods(self, goodsInfo: JSON) -> AccountResponse[AddGoodsResponse]:
+    def addgoods(self, goodsInfo: JSON) -> AddGoodsResponse:
         """接口英文名：addGoods
 
         该接口用于添加并提审商品。
@@ -41,8 +37,8 @@ class CommodityManagementAPI(MiniAppAPI):
             - thirdPartyAppid（str，当商品为第三方小程序的商品则填写为对应第三方小程序的appid，自身小程序商品则填空）
 
         :type goodsInfo: JSON
-        :returns: AddGoodsResponse 对象，包含 goodsId、auditId。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddGoodsResponse]
+        :returns: AddGoodsResponse 对象，包含 goodsId、auditId。
+        :rtype: AddGoodsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -53,7 +49,7 @@ class CommodityManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/goods/add",
             json=AddGoodsRequest(goodsInfo=goodsInfo).to_payload(),
-            result_processor=account_response_parser(AddGoodsResponse),
+            result_processor=response_parser(AddGoodsResponse),
         )
 
     @validate_request
@@ -80,17 +76,15 @@ class CommodityManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getgoodsauditinfo(
-        self, goods_ids: List[int]
-    ) -> AccountResponse[GetGoodsAuditInfoResponse]:
+    def getgoodsauditinfo(self, goods_ids: List[int]) -> GetGoodsAuditInfoResponse:
         """接口英文名：getGoodsAuditInfo
 
         该接口用于获取商品的信息与审核状态。
 
         :param goods_ids: 商品ID。
         :type goods_ids: List[int]
-        :returns: GetGoodsAuditInfoResponse 对象，包含 goods、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetGoodsAuditInfoResponse]
+        :returns: GetGoodsAuditInfoResponse 对象，包含 goods、total。
+        :rtype: GetGoodsAuditInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -101,7 +95,7 @@ class CommodityManagementAPI(MiniAppAPI):
             "POST",
             "/wxa/business/getgoodswarehouse",
             json=GetGoodsAuditInfoRequest(goods_ids=goods_ids).to_payload(),
-            result_processor=account_response_parser(GetGoodsAuditInfoResponse),
+            result_processor=response_parser(GetGoodsAuditInfoResponse),
         )
 
     @validate_request
@@ -111,7 +105,7 @@ class CommodityManagementAPI(MiniAppAPI):
         status: int,
         *,
         limit: Optional[int] = 30,
-    ) -> AccountResponse[GetGoodsInfoResponse]:
+    ) -> GetGoodsInfoResponse:
         """接口英文名：getGoodsInfo
 
         该接口用于获取商品列表。
@@ -122,8 +116,8 @@ class CommodityManagementAPI(MiniAppAPI):
         :type status: int
         :param limit: 分页大小，默认30，不超过100。
         :type limit: Optional[int]
-        :returns: GetGoodsInfoResponse 对象，包含 goods、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetGoodsInfoResponse]
+        :returns: GetGoodsInfoResponse 对象，包含 goods、total。
+        :rtype: GetGoodsInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -136,7 +130,7 @@ class CommodityManagementAPI(MiniAppAPI):
             params=parse_query(
                 GetGoodsInfoParams, {"offset": offset, "limit": limit, "status": status}
             ),
-            result_processor=account_response_parser(GetGoodsInfoResponse),
+            result_processor=response_parser(GetGoodsInfoResponse),
         )
 
     @validate_request
@@ -165,15 +159,15 @@ class CommodityManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def resubmitaudit(self, goodsId: int) -> AccountResponse[ResubmitAuditResponse]:
+    def resubmitaudit(self, goodsId: int) -> ResubmitAuditResponse:
         """接口英文名：resubmitAudit
 
         该接口用于重新提交商品审核。
 
         :param goodsId: 商品ID。
         :type goodsId: int
-        :returns: ResubmitAuditResponse 对象中的 auditId 表示审核单ID。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ResubmitAuditResponse]
+        :returns: ResubmitAuditResponse 对象中的 auditId 表示审核单ID。
+        :rtype: ResubmitAuditResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -184,7 +178,7 @@ class CommodityManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/goods/audit",
             json=ResubmitAuditRequest(goodsId=goodsId).to_payload(),
-            result_processor=account_response_parser(ResubmitAuditResponse),
+            result_processor=response_parser(ResubmitAuditResponse),
         )
 
     @validate_request

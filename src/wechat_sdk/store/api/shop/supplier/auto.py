@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.supplier.auto import (
     GetDistributionResponse,
@@ -21,20 +17,20 @@ from wechat_sdk.store.models.shop.supplier.auto import (
 
 class AutoAPI(StoreAPI):
     @validate_request
-    def get_distribution(self) -> AccountResponse[GetDistributionResponse]:
+    def get_distribution(self) -> GetDistributionResponse:
         """接口英文名：get_distribution
 
         该接口用于获取分配方式。
 
-        :returns: GetDistributionResponse 对象，包含 distribute_type、all_supplier_appid、all_distribute_supplier_name。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDistributionResponse]
+        :returns: GetDistributionResponse 对象，包含 distribute_type、all_supplier_appid、all_distribute_supplier_name。
+        :rtype: GetDistributionResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_distribution.md
         """
         return self._request(
             "POST",
             "/channels/ec/supplier/relation/get_distribute",
-            result_processor=account_response_parser(GetDistributionResponse),
+            result_processor=response_parser(GetDistributionResponse),
         )
 
     @validate_request
@@ -104,15 +100,15 @@ class AutoAPI(StoreAPI):
     @validate_request
     def get_product_default_distribution(
         self, *, product_id: int
-    ) -> AccountResponse[GetProductDefaultDistributionResponse]:
+    ) -> GetProductDefaultDistributionResponse:
         """接口英文名：get_product_default_distribution
 
         该接口用于获取商品对应的自动分配供货商。
 
         :param product_id: 商品id。
         :type product_id: int
-        :returns: GetProductDefaultDistributionResponse 对象，包含 exist_default_supplier、supplier_appid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductDefaultDistributionResponse]
+        :returns: GetProductDefaultDistributionResponse 对象，包含 exist_default_supplier、supplier_appid。
+        :rtype: GetProductDefaultDistributionResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_product_default_distribution.md
         """
@@ -122,9 +118,7 @@ class AutoAPI(StoreAPI):
             json=GetProductDefaultDistributionRequest(
                 product_id=product_id
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetProductDefaultDistributionResponse
-            ),
+            result_processor=response_parser(GetProductDefaultDistributionResponse),
         )
 
     @validate_request
@@ -139,7 +133,7 @@ class AutoAPI(StoreAPI):
         page_context: Optional[str] = None,
         is_filter_product_status: Optional[bool] = None,
         product_status: Optional[int] = None,
-    ) -> AccountResponse[GetProductListResponse]:
+    ) -> GetProductListResponse:
         """接口英文名：get_product_list
 
         该接口用于获取按商品自动分配的商品列表。
@@ -160,8 +154,8 @@ class AutoAPI(StoreAPI):
         :type is_filter_product_status: Optional[bool]
         :param product_status: 商品状态。
         :type product_status: Optional[int]
-        :returns: GetProductListResponse 对象，包含 page_context、total_count、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductListResponse]
+        :returns: GetProductListResponse 对象，包含 page_context、total_count、list。
+        :rtype: GetProductListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_product_list.md
         """
@@ -178,5 +172,5 @@ class AutoAPI(StoreAPI):
                 is_filter_product_status=is_filter_product_status,
                 product_status=product_status,
             ).to_payload(),
-            result_processor=account_response_parser(GetProductListResponse),
+            result_processor=response_parser(GetProductListResponse),
         )

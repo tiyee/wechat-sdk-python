@@ -9,7 +9,7 @@
 {"method":"shop.apimgnt.common.getapidomainip","official":"getApiDomainIp","verb":"GET","path":"/cgi-bin/get_api_domain_ip","query":{"access_token":"stored"},"response":{"ip_list":["127.0.0.1"]}}
 {"method":"shop.apimgnt.common.getcallbackip","official":"getCallbackIp","verb":"GET","path":"/cgi-bin/getcallbackip","query":{"access_token":"stored"},"response":{"ip_list":["127.0.0.1"]}}
 {"method":"shop.apimgnt.resource.img_upload","official":"img_upload","verb":"POST","path":"/shop/ec/basics/img/upload","query":{"access_token":"stored","upload_type":0,"resp_type":3,"height":4,"width":5},"form":{"media":"@file"}}
-{"method":"shop.apimgnt.resource.getdatabymediaid","official":"getdatabymediaid","verb":"GET","path":"/channels/ec/basics/media/get","query":{"access_token":"stored","media_id":"media_id-example"}}
+{"method":"shop.apimgnt.resource.getdatabymediaid","official":"getdatabymediaid","verb":"GET","path":"/channels/ec/basics/media/get","query":{"access_token":"stored","media_id":"media_id-example"},"response":"@binary"}
 {"method":"shop.apimgnt.resource.qualificationupload","official":"qualificationupload","verb":"POST","path":"/shop/ec/basics/qualification/upload","query":{"access_token":"stored"},"form":{"media":"@file"}}
 {"method":"shop.apimgnt.resource.img_uploadv2","official":"img_uploadv2","verb":"POST","path":"/shop/ec/basics/img/uploadv2","query":{"access_token":"stored","scene_type":2,"upload_type":0},"form":{"media":"@file"}}
 {"method":"shop.apimgnt.resource.video_initupload","official":"video_initupload","verb":"POST","path":"/shop/ec/basics/video/initupload","query":{"access_token":"stored"},"body":{"scene_type":1,"file_type":"file_type-example","file_size":3}}

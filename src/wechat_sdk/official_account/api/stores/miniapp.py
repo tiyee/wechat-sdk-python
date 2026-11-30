@@ -3,11 +3,7 @@
 from typing import Optional, Union
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.stores.miniapp import (
     AddEntityShopRequest,
     AddEntityShopResponse,
@@ -48,7 +44,7 @@ class MiniAppAPI(OfficialAccountAPI):
         card_id: Optional[str] = None,
         qualification_list: Optional[Union[list[str], str]] = None,
         poi_id: Optional[str] = None,
-    ) -> AccountResponse[AddEntityShopResponse]:
+    ) -> AddEntityShopResponse:
         """接口英文名：addentityshop
 
         该接口用于将实体门店添加到门店小程序。
@@ -71,8 +67,8 @@ class MiniAppAPI(OfficialAccountAPI):
         :type qualification_list: Optional[Union[list[str], str]]
         :param poi_id: 如果是从门店管理迁移门店到门店小程序，则需要填该字段。
         :type poi_id: Optional[str]
-        :returns: AddEntityShopResponse 对象，业务结果位于 data，其中的字段有 audit_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddEntityShopResponse]
+        :returns: AddEntityShopResponse 对象，业务结果位于 data，其中的字段有 audit_id。
+        :rtype: AddEntityShopResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         qualification_list 按参数表可传数组，官方示例对单项材料使用字符串。
@@ -95,7 +91,7 @@ class MiniAppAPI(OfficialAccountAPI):
                 qualification_list=qualification_list,
                 poi_id=poi_id,
             ).to_payload(),
-            result_processor=account_response_parser(AddEntityShopResponse),
+            result_processor=response_parser(AddEntityShopResponse),
         )
 
     @validate_request
@@ -173,7 +169,7 @@ class MiniAppAPI(OfficialAccountAPI):
         introduct: str,
         districtid: str,
         poi_id: str,
-    ) -> AccountResponse[CreateNewpoidResponse]:
+    ) -> CreateNewpoidResponse:
         """接口英文名：createnewpoid
 
         该接口用于在腾讯地图中创建门店地点。
@@ -206,8 +202,8 @@ class MiniAppAPI(OfficialAccountAPI):
         :type districtid: str
         :param poi_id: 如果是迁移门店， 必须填 poi_id字段。
         :type poi_id: str
-        :returns: CreateNewpoidResponse 对象，业务结果位于 data，其中的字段有 base_id、rich_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateNewpoidResponse]
+        :returns: CreateNewpoidResponse 对象，业务结果位于 data，其中的字段有 base_id、rich_id。
+        :rtype: CreateNewpoidResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_createnewpoid.html
@@ -234,17 +230,17 @@ class MiniAppAPI(OfficialAccountAPI):
                 districtid=districtid,
                 poi_id=poi_id,
             ).to_payload(),
-            result_processor=account_response_parser(CreateNewpoidResponse),
+            result_processor=response_parser(CreateNewpoidResponse),
         )
 
     @validate_request
-    def getdistrictlist(self) -> AccountResponse[GetDistrictListResponse]:
+    def getdistrictlist(self) -> GetDistrictListResponse:
         """接口英文名：getdistrictlist
 
         该接口用于查询门店地址所需的省、市、区信息。
 
-        :returns: GetDistrictListResponse 对象，包含 status、message、data_version、result。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDistrictListResponse]
+        :returns: GetDistrictListResponse 对象，包含 status、message、data_version、result。
+        :rtype: GetDistrictListResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_getdistrictlist.html
@@ -255,21 +251,21 @@ class MiniAppAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/wxa/get_district",
-            result_processor=account_response_parser(GetDistrictListResponse),
+            result_processor=response_parser(GetDistrictListResponse),
         )
 
     @validate_request
     def getwxastoreauditinfo(
         self, *, audit_id: Optional[int] = None
-    ) -> AccountResponse[GetWxaStoreAuditInfoResponse]:
+    ) -> GetWxaStoreAuditInfoResponse:
         """接口英文名：getwxastoreauditinfo
 
         该接口用于查询门店小程序的审核结果。
 
         :param audit_id: 审核单id。
         :type audit_id: Optional[int]
-        :returns: GetWxaStoreAuditInfoResponse 对象，业务结果位于 data，其中的字段有 audit_id、status、reason。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWxaStoreAuditInfoResponse]
+        :returns: GetWxaStoreAuditInfoResponse 对象，业务结果位于 data，其中的字段有 audit_id、status、reason。
+        :rtype: GetWxaStoreAuditInfoResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方 GET 示例省略审核单 ID。如显式指定 audit_id，按参数表放入 JSON 请求体。
@@ -284,17 +280,17 @@ class MiniAppAPI(OfficialAccountAPI):
             json=GetWxaStoreAuditInfoRequest(audit_id=audit_id).to_payload()
             if audit_id is not None
             else None,
-            result_processor=account_response_parser(GetWxaStoreAuditInfoResponse),
+            result_processor=response_parser(GetWxaStoreAuditInfoResponse),
         )
 
     @validate_request
-    def getwxastorecatelist(self) -> AccountResponse[GetWxastorecatelistResponse]:
+    def getwxastorecatelist(self) -> GetWxastorecatelistResponse:
         """接口英文名：getwxastorecatelist
 
         该接口用于查询门店小程序可选类目及相应资质要求。
 
-        :returns: GetWxastorecatelistResponse 对象，业务结果位于 data，其中的字段有 all_category_info。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWxastorecatelistResponse]
+        :returns: GetWxastorecatelistResponse 对象，业务结果位于 data，其中的字段有 all_category_info。
+        :rtype: GetWxastorecatelistResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_getwxastorecatelist.html
@@ -305,7 +301,7 @@ class MiniAppAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/wxa/get_merchant_category",
-            result_processor=account_response_parser(GetWxastorecatelistResponse),
+            result_processor=response_parser(GetWxastorecatelistResponse),
         )
 
     @validate_request
@@ -361,15 +357,15 @@ class MiniAppAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def newgetpoi(self, poi_id: str) -> AccountResponse[NewGetPoiResponse]:
+    def newgetpoi(self, poi_id: str) -> NewGetPoiResponse:
         """接口英文名：newgetpoi
 
         该接口用于查询门店小程序中指定门店的详细信息。
 
         :param poi_id: 为门店小程序添加门店，审核成功后返回的门店id。
         :type poi_id: str
-        :returns: NewGetPoiResponse 对象，business.base_info 包含门店名称、地址等基本信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NewGetPoiResponse]
+        :returns: NewGetPoiResponse 对象，business.base_info 包含门店名称、地址等基本信息。
+        :rtype: NewGetPoiResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_newgetpoi.html
@@ -381,13 +377,11 @@ class MiniAppAPI(OfficialAccountAPI):
             "POST",
             "/wxa/get_store_info",
             json=NewGetPoiRequest(poi_id=poi_id).to_payload(),
-            result_processor=account_response_parser(NewGetPoiResponse),
+            result_processor=response_parser(NewGetPoiResponse),
         )
 
     @validate_request
-    def newgetpoilist(
-        self, offset: int, limit: int
-    ) -> AccountResponse[NewGetPoiListResponse]:
+    def newgetpoilist(self, offset: int, limit: int) -> NewGetPoiListResponse:
         """接口英文名：newgetpoilist
 
         该接口用于分页查询门店小程序中的门店列表。
@@ -396,8 +390,8 @@ class MiniAppAPI(OfficialAccountAPI):
         :type offset: int
         :param limit: 获取门店个数。
         :type limit: int
-        :returns: NewGetPoiListResponse 对象，包含 business_list、total_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NewGetPoiListResponse]
+        :returns: NewGetPoiListResponse 对象，包含 business_list、total_count。
+        :rtype: NewGetPoiListResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_newgetpoilist.html
@@ -409,7 +403,7 @@ class MiniAppAPI(OfficialAccountAPI):
             "POST",
             "/wxa/get_store_list",
             json=NewGetPoiListRequest(offset=offset, limit=limit).to_payload(),
-            result_processor=account_response_parser(NewGetPoiListResponse),
+            result_processor=response_parser(NewGetPoiListResponse),
         )
 
     @validate_request
@@ -422,7 +416,7 @@ class MiniAppAPI(OfficialAccountAPI):
         *,
         card_id: Optional[str] = None,
         map_poi_id: Optional[str] = None,
-    ) -> AccountResponse[NewUpdatePoiResponse]:
+    ) -> NewUpdatePoiResponse:
         """接口英文名：newupdatepoi
 
         该接口用于更新门店小程序中指定门店的资料。
@@ -439,8 +433,8 @@ class MiniAppAPI(OfficialAccountAPI):
         :type card_id: Optional[str]
         :param map_poi_id: 地图地点标识。
         :type map_poi_id: Optional[str]
-        :returns: NewUpdatePoiResponse 对象，业务结果位于 data，其中的字段有 has_audit_id、audit_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NewUpdatePoiResponse]
+        :returns: NewUpdatePoiResponse 对象，业务结果位于 data，其中的字段有 has_audit_id、audit_id。
+        :rtype: NewUpdatePoiResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         map_poi_id 来自官方示例，卡券信息可省略。
@@ -460,13 +454,11 @@ class MiniAppAPI(OfficialAccountAPI):
                 card_id=card_id,
                 map_poi_id=map_poi_id,
             ).to_payload(),
-            result_processor=account_response_parser(NewUpdatePoiResponse),
+            result_processor=response_parser(NewUpdatePoiResponse),
         )
 
     @validate_request
-    def poilistsearch(
-        self, districtid: int, keyword: str
-    ) -> AccountResponse[PoiListSearchResponse]:
+    def poilistsearch(self, districtid: int, keyword: str) -> PoiListSearchResponse:
         """接口英文名：poilistsearch
 
         该接口用于搜索地图上的门店地点信息。
@@ -475,8 +467,8 @@ class MiniAppAPI(OfficialAccountAPI):
         :type districtid: int
         :param keyword: 搜索的关键词。
         :type keyword: str
-        :returns: PoiListSearchResponse 对象，业务结果位于 data，其中的字段有 item。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PoiListSearchResponse]
+        :returns: PoiListSearchResponse 对象，业务结果位于 data，其中的字段有 item。
+        :rtype: PoiListSearchResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_poilistsearch.html
@@ -490,5 +482,5 @@ class MiniAppAPI(OfficialAccountAPI):
             json=PoiListSearchRequest(
                 districtid=districtid, keyword=keyword
             ).to_payload(),
-            result_processor=account_response_parser(PoiListSearchResponse),
+            result_processor=response_parser(PoiListSearchResponse),
         )

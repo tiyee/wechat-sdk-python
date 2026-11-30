@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.opentalent.window import (
     AddwindowRequest,
@@ -76,7 +72,7 @@ class WindowAPI(StoreAPI):
         finder_id: Optional[str] = None,
         openid: Optional[str] = None,
         talent_appid: Optional[str] = None,
-    ) -> AccountResponse[GetWindowAuthResponse]:
+    ) -> GetWindowAuthResponse:
         """接口英文名：getwindowauth
 
         该接口用于获取达人橱窗授权链接。
@@ -87,8 +83,8 @@ class WindowAPI(StoreAPI):
         :type openid: Optional[str]
         :param talent_appid: 带货达人appid，【三选一】。
         :type talent_appid: Optional[str]
-        :returns: GetWindowAuthResponse 对象，包含 auth_info、openfinderid、opentalentid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWindowAuthResponse]
+        :returns: GetWindowAuthResponse 对象，包含 auth_info、openfinderid、opentalentid。
+        :rtype: GetWindowAuthResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/window/api_getwindowauth.md
         """
@@ -98,7 +94,7 @@ class WindowAPI(StoreAPI):
             json=GetWindowAuthRequest(
                 finder_id=finder_id, openid=openid, talent_appid=talent_appid
             ).to_payload(),
-            result_processor=account_response_parser(GetWindowAuthResponse),
+            result_processor=response_parser(GetWindowAuthResponse),
         )
 
     @validate_request
@@ -109,7 +105,7 @@ class WindowAPI(StoreAPI):
         openfinderid: Optional[str] = None,
         talent_appid: Optional[str] = None,
         opentalentid: Optional[str] = None,
-    ) -> AccountResponse[GetWindowAuthStatusResponse]:
+    ) -> GetWindowAuthStatusResponse:
         """接口英文名：getwindowauthstatus
 
         该接口用于获取达人橱窗授权状态。
@@ -122,8 +118,8 @@ class WindowAPI(StoreAPI):
         :type talent_appid: Optional[str]
         :param opentalentid: 带货达人opentalentid，【四选一】。
         :type opentalentid: Optional[str]
-        :returns: GetWindowAuthStatusResponse 对象，包含 window_auth_status、openfinderid、opentalentid、nickname 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWindowAuthStatusResponse]
+        :returns: GetWindowAuthStatusResponse 对象，包含 window_auth_status、openfinderid、opentalentid、nickname 等字段。
+        :rtype: GetWindowAuthStatusResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/window/api_getwindowauthstatus.md
         """
@@ -136,7 +132,7 @@ class WindowAPI(StoreAPI):
                 talent_appid=talent_appid,
                 opentalentid=opentalentid,
             ).to_payload(),
-            result_processor=account_response_parser(GetWindowAuthStatusResponse),
+            result_processor=response_parser(GetWindowAuthStatusResponse),
         )
 
     @validate_request
@@ -148,7 +144,7 @@ class WindowAPI(StoreAPI):
         openfinderid: Optional[str] = None,
         product_window_id: Optional[int] = None,
         opentalentid: Optional[str] = None,
-    ) -> AccountResponse[GetWindowDetailResponse]:
+    ) -> GetWindowDetailResponse:
         """接口英文名：getwindowdetail
 
         该接口用于查询橱窗上机构商品详情。
@@ -163,8 +159,8 @@ class WindowAPI(StoreAPI):
         :type product_window_id: Optional[int]
         :param opentalentid: 带货达人opentalentid，操作达人带货助手橱窗时必填，和openfinderid二选一。
         :type opentalentid: Optional[str]
-        :returns: GetWindowDetailResponse 对象中的 product_detail 表示商品所有信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWindowDetailResponse]
+        :returns: GetWindowDetailResponse 对象中的 product_detail 表示商品所有信息。
+        :rtype: GetWindowDetailResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/window/api_getwindowdetail.md
         """
@@ -179,7 +175,7 @@ class WindowAPI(StoreAPI):
                 product_window_id=product_window_id,
                 opentalentid=opentalentid,
             ).to_payload(),
-            result_processor=account_response_parser(GetWindowDetailResponse),
+            result_processor=response_parser(GetWindowDetailResponse),
         )
 
     @validate_request
@@ -193,7 +189,7 @@ class WindowAPI(StoreAPI):
         openfinderid: Optional[str] = None,
         is_get_all: Optional[bool] = False,
         opentalentid: Optional[str] = None,
-    ) -> AccountResponse[GetAllWindowResponse]:
+    ) -> GetAllWindowResponse:
         """接口英文名：getallwindow
 
         该接口用于查询橱窗上机构商品列表。
@@ -212,8 +208,8 @@ class WindowAPI(StoreAPI):
         :type is_get_all: Optional[bool]
         :param opentalentid: 视频号openfinderid，操作达人视频号橱窗时必填，和opentalentid二选一。
         :type opentalentid: Optional[str]
-        :returns: GetAllWindowResponse 对象，包含 list、next_offset、has_more、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAllWindowResponse]
+        :returns: GetAllWindowResponse 对象，包含 list、next_offset、has_more、total_num。
+        :rtype: GetAllWindowResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/window/api_getallwindow.md
         """
@@ -229,7 +225,7 @@ class WindowAPI(StoreAPI):
                 is_get_all=is_get_all,
                 opentalentid=opentalentid,
             ).to_payload(),
-            result_processor=account_response_parser(GetAllWindowResponse),
+            result_processor=response_parser(GetAllWindowResponse),
         )
 
     @validate_request

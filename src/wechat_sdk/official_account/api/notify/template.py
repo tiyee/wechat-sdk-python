@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.notify.template import (
     AddTemplateRequest,
     AddTemplateResponse,
@@ -30,7 +26,7 @@ class TemplateAPI(OfficialAccountAPI):
     @validate_request
     def addtemplate(
         self, template_id_short: str, keyword_name_list: list[str]
-    ) -> AccountResponse[AddTemplateResponse]:
+    ) -> AddTemplateResponse:
         """接口英文名：addTemplate
 
         该接口用于从类目或行业模板库选用模板并获取模板 ID。
@@ -39,8 +35,8 @@ class TemplateAPI(OfficialAccountAPI):
         :type template_id_short: str
         :param keyword_name_list: 选用的类目模板的关键词,按顺序传入,如果为空，或者关键词不在模板库中，会返回40246错误码。
         :type keyword_name_list: list[str]
-        :returns: AddTemplateResponse 对象中的 template_id 表示模板ID。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddTemplateResponse]
+        :returns: AddTemplateResponse 对象中的 template_id 表示模板ID。
+        :rtype: AddTemplateResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/template/api_addtemplate.html
@@ -52,7 +48,7 @@ class TemplateAPI(OfficialAccountAPI):
             json=AddTemplateRequest(
                 template_id_short=template_id_short, keyword_name_list=keyword_name_list
             ).to_payload(),
-            result_processor=account_response_parser(AddTemplateResponse),
+            result_processor=response_parser(AddTemplateResponse),
         )
 
     @validate_request
@@ -78,13 +74,13 @@ class TemplateAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getalltemplates(self) -> AccountResponse[GetAllTemplatesResponse]:
+    def getalltemplates(self) -> GetAllTemplatesResponse:
         """接口英文名：getAllTemplates
 
         该接口用于列出当前账号已选用的消息模板。
 
-        :returns: GetAllTemplatesResponse 对象中的 template_list 表示模版列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAllTemplatesResponse]
+        :returns: GetAllTemplatesResponse 对象中的 template_list 表示模版列表。
+        :rtype: GetAllTemplatesResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/template/api_getalltemplates.html
@@ -93,17 +89,17 @@ class TemplateAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/cgi-bin/template/get_all_private_template",
-            result_processor=account_response_parser(GetAllTemplatesResponse),
+            result_processor=response_parser(GetAllTemplatesResponse),
         )
 
     @validate_request
-    def getindustry(self) -> AccountResponse[GetIndustryResponse]:
+    def getindustry(self) -> GetIndustryResponse:
         """接口英文名：getIndustry
 
         该接口用于查询服务号为模板消息设置的所属行业。
 
-        :returns: GetIndustryResponse 对象，包含 primary_industry、secondary_industry。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetIndustryResponse]
+        :returns: GetIndustryResponse 对象，包含 primary_industry、secondary_industry。
+        :rtype: GetIndustryResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/template/api_getindustry.html
@@ -112,13 +108,13 @@ class TemplateAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/cgi-bin/template/get_industry",
-            result_processor=account_response_parser(GetIndustryResponse),
+            result_processor=response_parser(GetIndustryResponse),
         )
 
     @validate_request
     def queryblocktmplmsg(
         self, tmpl_msg_id: str, largest_id: int, limit: int
-    ) -> AccountResponse[QueryBlockTmplMsgResponse]:
+    ) -> QueryBlockTmplMsgResponse:
         """接口英文名：queryBlockTmplMsg
 
         该接口用于查询被微信拦截的模板消息记录。
@@ -129,8 +125,8 @@ class TemplateAPI(OfficialAccountAPI):
         :type largest_id: int
         :param limit: 单页查询的大小，最大100。
         :type limit: int
-        :returns: QueryBlockTmplMsgResponse 对象中的 msginfo 表示消息信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryBlockTmplMsgResponse]
+        :returns: QueryBlockTmplMsgResponse 对象中的 msginfo 表示消息信息。
+        :rtype: QueryBlockTmplMsgResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/template/api_queryblocktmplmsg.html
@@ -142,7 +138,7 @@ class TemplateAPI(OfficialAccountAPI):
             json=QueryBlockTmplMsgRequest(
                 tmpl_msg_id=tmpl_msg_id, largest_id=largest_id, limit=limit
             ).to_payload(),
-            result_processor=account_response_parser(QueryBlockTmplMsgResponse),
+            result_processor=response_parser(QueryBlockTmplMsgResponse),
         )
 
     @validate_request
@@ -155,7 +151,7 @@ class TemplateAPI(OfficialAccountAPI):
         url: Optional[str] = None,
         miniprogram: Optional[JSON] = None,
         client_msg_id: Optional[str] = None,
-    ) -> AccountResponse[SendTemplateMessageResponse]:
+    ) -> SendTemplateMessageResponse:
         """接口英文名：sendTemplateMessage
 
         该接口用于按指定模板和字段值向用户发送服务号模板消息。
@@ -176,8 +172,8 @@ class TemplateAPI(OfficialAccountAPI):
         :type miniprogram: Optional[JSON]
         :param client_msg_id: 防重入id。
         :type client_msg_id: Optional[str]
-        :returns: SendTemplateMessageResponse 对象中的 msgid 表示消息id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SendTemplateMessageResponse]
+        :returns: SendTemplateMessageResponse 对象中的 msgid 表示消息id。
+        :rtype: SendTemplateMessageResponse
 
         适用账号：服务号（仅认证）。
         需先选用模板。成功响应中的 msgid 可关联消息送达结果。
@@ -195,7 +191,7 @@ class TemplateAPI(OfficialAccountAPI):
                 data=data,
                 client_msg_id=client_msg_id,
             ).to_payload(),
-            result_processor=account_response_parser(SendTemplateMessageResponse),
+            result_processor=response_parser(SendTemplateMessageResponse),
         )
 
     @validate_request

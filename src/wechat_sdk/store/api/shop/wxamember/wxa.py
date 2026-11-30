@@ -1,9 +1,5 @@
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.wxamember.wxa import (
     StatusResponse,
@@ -80,17 +76,15 @@ class WxaAPI(StoreAPI):
         )
 
     @validate_request
-    def v3_wxa_getuserinfo(
-        self, *, wxa_openid: str
-    ) -> AccountResponse[V3WxaGetUserInfoResponse]:
+    def v3_wxa_getuserinfo(self, *, wxa_openid: str) -> V3WxaGetUserInfoResponse:
         """接口英文名：v3_wxa_getuserinfo
 
         该接口用于获取小程序会员信息。
 
         :param wxa_openid: 小程序用户 openid。
         :type wxa_openid: str
-        :returns: V3WxaGetUserInfoResponse 对象中的 info 表示小程序会员信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[V3WxaGetUserInfoResponse]
+        :returns: V3WxaGetUserInfoResponse 对象中的 info 表示小程序会员信息。
+        :rtype: V3WxaGetUserInfoResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getuserinfo.md
         """
@@ -98,13 +92,13 @@ class WxaAPI(StoreAPI):
             "POST",
             "/wxa/vip/user/info/get",
             json=V3WxaGetUserInfoRequest(wxa_openid=wxa_openid).to_payload(),
-            result_processor=account_response_parser(V3WxaGetUserInfoResponse),
+            result_processor=response_parser(V3WxaGetUserInfoResponse),
         )
 
     @validate_request
     def v3_wxa_getuserlist(
         self, *, offset: int, limit: int
-    ) -> AccountResponse[V3WxaGetUserListResponse]:
+    ) -> V3WxaGetUserListResponse:
         """接口英文名：v3_wxa_getuserlist
 
         该接口用于获取小程序会员列表。
@@ -113,8 +107,8 @@ class WxaAPI(StoreAPI):
         :type offset: int
         :param limit: 本次读取数量。
         :type limit: int
-        :returns: V3WxaGetUserListResponse 对象中的 list 表示小程序会员列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[V3WxaGetUserListResponse]
+        :returns: V3WxaGetUserListResponse 对象中的 list 表示小程序会员列表。
+        :rtype: V3WxaGetUserListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getuserlist.md
         """
@@ -122,7 +116,7 @@ class WxaAPI(StoreAPI):
             "POST",
             "/wxa/vip/user/list/get",
             json=V3WxaGetUserListRequest(offset=offset, limit=limit).to_payload(),
-            result_processor=account_response_parser(V3WxaGetUserListResponse),
+            result_processor=response_parser(V3WxaGetUserListResponse),
         )
 
     @validate_request
@@ -146,18 +140,18 @@ class WxaAPI(StoreAPI):
         )
 
     @validate_request
-    def v3_wxa_getshoplist(self) -> AccountResponse[V3WxaGetShopListResponse]:
+    def v3_wxa_getshoplist(self) -> V3WxaGetShopListResponse:
         """接口英文名：v3_wxa_getshoplist
 
         该接口用于获取小程序已关联小店列表。
 
-        :returns: V3WxaGetShopListResponse 对象中的 list 表示已关联小店列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[V3WxaGetShopListResponse]
+        :returns: V3WxaGetShopListResponse 对象中的 list 表示已关联小店列表。
+        :rtype: V3WxaGetShopListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getshoplist.md
         """
         return self._request(
             "POST",
             "/wxa/vip/shop/list/get",
-            result_processor=account_response_parser(V3WxaGetShopListResponse),
+            result_processor=response_parser(V3WxaGetShopListResponse),
         )

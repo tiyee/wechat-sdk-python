@@ -1,10 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.authorizedrama import (
     AuthorizedRamaParams,
@@ -27,7 +24,7 @@ class AuthorizedramaAPI(MiniAppAPI):
         authorized: Optional[str] = None,
         authz_expire_time: Optional[int] = 0,
         authorized_appid: Optional[str] = None,
-    ) -> AccountResponse[AuthorizedRamaResponse]:
+    ) -> AuthorizedRamaResponse:
         """接口英文名：authorizedRama
 
         该接口用于增加剧目授权。
@@ -40,8 +37,8 @@ class AuthorizedramaAPI(MiniAppAPI):
         :type authz_expire_time: Optional[int]
         :param authorized_appid: 被授权的小程序 AppID。
         :type authorized_appid: Optional[str]
-        :returns: AuthorizedRamaResponse 对象中的 result 表示剧目的授权结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AuthorizedRamaResponse]
+        :returns: AuthorizedRamaResponse 对象中的 result 表示剧目的授权结果。
+        :rtype: AuthorizedRamaResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -61,13 +58,13 @@ class AuthorizedramaAPI(MiniAppAPI):
                 },
             ),
             allow_retry=False,
-            result_processor=account_response_parser(AuthorizedRamaResponse),
+            result_processor=response_parser(AuthorizedRamaResponse),
         )
 
     @validate_request
     def deauthorizedrama(
         self, drama_id: List[int], authorized_appid: str
-    ) -> AccountResponse[DeauthorizeDramaResponse]:
+    ) -> DeauthorizeDramaResponse:
         """接口英文名：deauthorizeDrama
 
         该接口用于解除剧目授权。
@@ -76,8 +73,8 @@ class AuthorizedramaAPI(MiniAppAPI):
         :type drama_id: List[int]
         :param authorized_appid: 被授权方小程序id。
         :type authorized_appid: str
-        :returns: DeauthorizeDramaResponse 对象中的 result 表示剧目的解除授权结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DeauthorizeDramaResponse]
+        :returns: DeauthorizeDramaResponse 对象中的 result 表示剧目的解除授权结果。
+        :rtype: DeauthorizeDramaResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -90,7 +87,7 @@ class AuthorizedramaAPI(MiniAppAPI):
             json=DeauthorizeDramaRequest(
                 drama_id=drama_id, authorized_appid=authorized_appid
             ).to_payload(),
-            result_processor=account_response_parser(DeauthorizeDramaResponse),
+            result_processor=response_parser(DeauthorizeDramaResponse),
         )
 
     @validate_request
@@ -100,7 +97,7 @@ class AuthorizedramaAPI(MiniAppAPI):
         authorizer_appid: Optional[str] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
-    ) -> AccountResponse[GetAuthorizedObjectsResponse]:
+    ) -> GetAuthorizedObjectsResponse:
         """接口英文名：getAuthorizedObjects
 
         该接口用于查询被授权信息。
@@ -111,8 +108,8 @@ class AuthorizedramaAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 分页大小，默认100，最大值为1000。
         :type limit: Optional[int]
-        :returns: GetAuthorizedObjectsResponse 对象，包含 total_count、objects。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAuthorizedObjectsResponse]
+        :returns: GetAuthorizedObjectsResponse 对象，包含 total_count、objects。
+        :rtype: GetAuthorizedObjectsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -125,7 +122,7 @@ class AuthorizedramaAPI(MiniAppAPI):
             json=GetAuthorizedObjectsRequest(
                 authorizer_appid=authorizer_appid, offset=offset, limit=limit
             ).to_payload(),
-            result_processor=account_response_parser(GetAuthorizedObjectsResponse),
+            result_processor=response_parser(GetAuthorizedObjectsResponse),
         )
 
     @validate_request
@@ -136,7 +133,7 @@ class AuthorizedramaAPI(MiniAppAPI):
         authorized_appid: Optional[str] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
-    ) -> AccountResponse[GetAuthorizeObjectsResponse]:
+    ) -> GetAuthorizeObjectsResponse:
         """接口英文名：getAuthorizeObjects
 
         该接口用于查询授权信息。
@@ -149,8 +146,8 @@ class AuthorizedramaAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 分页大小，默认100，最大值为1000。
         :type limit: Optional[int]
-        :returns: GetAuthorizeObjectsResponse 对象，包含 total_count、objects。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAuthorizeObjectsResponse]
+        :returns: GetAuthorizeObjectsResponse 对象，包含 total_count、objects。
+        :rtype: GetAuthorizeObjectsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -166,5 +163,5 @@ class AuthorizedramaAPI(MiniAppAPI):
                 offset=offset,
                 limit=limit,
             ).to_payload(),
-            result_processor=account_response_parser(GetAuthorizeObjectsResponse),
+            result_processor=response_parser(GetAuthorizeObjectsResponse),
         )

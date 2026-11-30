@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.studio_management import (
     AddSubAnchorRequest,
@@ -121,7 +117,7 @@ class StudioManagementAPI(MiniAppAPI):
         closeReplay: Optional[int] = 1,
         closeShare: Optional[int] = 0,
         closeKf: Optional[int] = 1,
-    ) -> AccountResponse[CreateRoomResponse]:
+    ) -> CreateRoomResponse:
         """接口英文名：createRoom
 
         该接口用于创建直播间。
@@ -162,8 +158,8 @@ class StudioManagementAPI(MiniAppAPI):
         :type closeShare: Optional[int]
         :param closeKf: 是否关闭客服 【0：开启，1：关闭】 默认关闭客服（直播开始后允许开启）。
         :type closeKf: Optional[int]
-        :returns: CreateRoomResponse 对象，包含 roomId、qrcode_url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateRoomResponse]
+        :returns: CreateRoomResponse 对象，包含 roomId、qrcode_url。
+        :rtype: CreateRoomResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -193,7 +189,7 @@ class StudioManagementAPI(MiniAppAPI):
                 closeShare=closeShare,
                 closeKf=closeKf,
             ).to_payload(),
-            result_processor=account_response_parser(CreateRoomResponse),
+            result_processor=response_parser(CreateRoomResponse),
         )
 
     @validate_request
@@ -270,7 +266,7 @@ class StudioManagementAPI(MiniAppAPI):
     @validate_request
     def downloadgoodsvideo(
         self, roomId: int, goodsId: int
-    ) -> AccountResponse[DownLoadGoodsVideoResponse]:
+    ) -> DownLoadGoodsVideoResponse:
         """接口英文名：downloadGoodsVideo
 
         该接口用于下载商品讲解视频。
@@ -279,8 +275,8 @@ class StudioManagementAPI(MiniAppAPI):
         :type roomId: int
         :param goodsId: 商品ID。
         :type goodsId: int
-        :returns: DownLoadGoodsVideoResponse 对象中的 url 表示讲解链接。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DownLoadGoodsVideoResponse]
+        :returns: DownLoadGoodsVideoResponse 对象中的 url 表示讲解链接。
+        :rtype: DownLoadGoodsVideoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -291,7 +287,7 @@ class StudioManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/goods/getVideo",
             json=DownloadGoodsVideoRequest(roomId=roomId, goodsId=goodsId).to_payload(),
-            result_processor=account_response_parser(DownLoadGoodsVideoResponse),
+            result_processor=response_parser(DownLoadGoodsVideoResponse),
         )
 
     @validate_request
@@ -384,17 +380,15 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getassistantlist(
-        self, roomId: int
-    ) -> AccountResponse[GetAssistantListResponse]:
+    def getassistantlist(self, roomId: int) -> GetAssistantListResponse:
         """接口英文名：getAssistantList
 
         该接口用于查询直播间小助手。
 
         :param roomId: 房间ID。
         :type roomId: int
-        :returns: GetAssistantListResponse 对象，包含 list、count、maxCount。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAssistantListResponse]
+        :returns: GetAssistantListResponse 对象，包含 list、count、maxCount。
+        :rtype: GetAssistantListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -405,17 +399,17 @@ class StudioManagementAPI(MiniAppAPI):
             "GET",
             "/wxaapi/broadcast/room/getassistantlist",
             params=parse_query(LiveRoomParams, {"roomId": roomId}),
-            result_processor=account_response_parser(GetAssistantListResponse),
+            result_processor=response_parser(GetAssistantListResponse),
         )
 
     @validate_request
-    def getdefault_goodskey(self) -> AccountResponse[GetDefaultGoodsKeyResponse]:
+    def getdefault_goodskey(self) -> GetDefaultGoodsKeyResponse:
         """接口英文名：getdefault_goodskey
 
         该接口用于直播挂件获取全局KEY。
 
-        :returns: GetDefaultGoodsKeyResponse 对象中的 vendorGoodsKey 表示全局KEY。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDefaultGoodsKeyResponse]
+        :returns: GetDefaultGoodsKeyResponse 对象中的 vendorGoodsKey 表示全局KEY。
+        :rtype: GetDefaultGoodsKeyResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -425,7 +419,7 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/broadcast/goods/getkey",
-            result_processor=account_response_parser(GetDefaultGoodsKeyResponse),
+            result_processor=response_parser(GetDefaultGoodsKeyResponse),
         )
 
     @validate_request
@@ -436,7 +430,7 @@ class StudioManagementAPI(MiniAppAPI):
         *,
         action: Optional[str] = None,
         room_id: Optional[int] = None,
-    ) -> AccountResponse[GetLiveInfoResponse]:
+    ) -> GetLiveInfoResponse:
         """接口英文名：getLiveInfo
 
         该接口用于获取直播间列表和回放。
@@ -449,8 +443,8 @@ class StudioManagementAPI(MiniAppAPI):
         :type action: Optional[str]
         :param room_id: 当action有值时该字段必填，直播间ID。
         :type room_id: Optional[int]
-        :returns: GetLiveInfoResponse 对象，包含 room_info、total、live_replay。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLiveInfoResponse]
+        :returns: GetLiveInfoResponse 对象，包含 room_info、total、live_replay。
+        :rtype: GetLiveInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -463,19 +457,19 @@ class StudioManagementAPI(MiniAppAPI):
             json=GetLiveInfoRequest(
                 start=start, limit=limit, action=action, room_id=room_id
             ).to_payload(),
-            result_processor=account_response_parser(GetLiveInfoResponse),
+            result_processor=response_parser(GetLiveInfoResponse),
         )
 
     @validate_request
-    def getpushurl(self, roomId: int) -> AccountResponse[GetPushUrlResponse]:
+    def getpushurl(self, roomId: int) -> GetPushUrlResponse:
         """接口英文名：getPushUrl
 
         该接口用于获取直播间推流地址。
 
         :param roomId: 房间ID。
         :type roomId: int
-        :returns: GetPushUrlResponse 对象中的 pushAddr 表示推流地址。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPushUrlResponse]
+        :returns: GetPushUrlResponse 对象中的 pushAddr 表示推流地址。
+        :rtype: GetPushUrlResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -486,7 +480,7 @@ class StudioManagementAPI(MiniAppAPI):
             "GET",
             "/wxaapi/broadcast/room/getpushurl",
             params=parse_query(LiveRoomParams, {"roomId": roomId}),
-            result_processor=account_response_parser(GetPushUrlResponse),
+            result_processor=response_parser(GetPushUrlResponse),
         )
 
     @validate_request
@@ -495,7 +489,7 @@ class StudioManagementAPI(MiniAppAPI):
         roomId: int,
         *,
         params: Optional[str] = None,
-    ) -> AccountResponse[GetShaRedCodeResponse]:
+    ) -> GetShaRedCodeResponse:
         """接口英文名：getSharedCode
 
         该接口用于获取直播间分享二维码。
@@ -504,8 +498,8 @@ class StudioManagementAPI(MiniAppAPI):
         :type roomId: int
         :param params: 自定义参数。
         :type params: Optional[str]
-        :returns: GetShaRedCodeResponse 对象，包含 cdnUrl、pagePath、posterUrl。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShaRedCodeResponse]
+        :returns: GetShaRedCodeResponse 对象，包含 cdnUrl、pagePath、posterUrl。
+        :rtype: GetShaRedCodeResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -518,19 +512,19 @@ class StudioManagementAPI(MiniAppAPI):
             params=parse_query(
                 GetSharedCodeParams, {"roomId": roomId, "params": params}
             ),
-            result_processor=account_response_parser(GetShaRedCodeResponse),
+            result_processor=response_parser(GetShaRedCodeResponse),
         )
 
     @validate_request
-    def getsubanchor(self, roomId: int) -> AccountResponse[GetSubAnchorResponse]:
+    def getsubanchor(self, roomId: int) -> GetSubAnchorResponse:
         """接口英文名：getSubAnchor
 
         该接口用于获取主播副号。
 
         :param roomId: 房间ID。
         :type roomId: int
-        :returns: GetSubAnchorResponse 对象中的 username 表示主播微信号。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSubAnchorResponse]
+        :returns: GetSubAnchorResponse 对象中的 username 表示主播微信号。
+        :rtype: GetSubAnchorResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -541,7 +535,7 @@ class StudioManagementAPI(MiniAppAPI):
             "GET",
             "/wxaapi/broadcast/room/getsubanchor",
             params=parse_query(LiveRoomParams, {"roomId": roomId}),
-            result_processor=account_response_parser(GetSubAnchorResponse),
+            result_processor=response_parser(GetSubAnchorResponse),
         )
 
     @validate_request

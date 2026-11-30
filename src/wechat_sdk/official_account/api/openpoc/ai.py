@@ -4,11 +4,7 @@ from typing import Annotated, Optional
 
 from wechat_sdk.core.models import max_utf8_bytes
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.openpoc.ai import (
     AddVoiceTorecoForTextParams,
     QueryRecoResultForTextParams,
@@ -71,7 +67,7 @@ class AIAPI(OfficialAccountAPI):
         voice_id: str,
         *,
         lang: Optional[str] = "zh_CN",
-    ) -> AccountResponse[QueryRecoResultForTextResponse]:
+    ) -> QueryRecoResultForTextResponse:
         """接口英文名：queryRecoResultForText
 
         该接口用于根据语音任务标识查询转写结果。
@@ -80,8 +76,8 @@ class AIAPI(OfficialAccountAPI):
         :type voice_id: str
         :param lang: 语言，zh_CN 或 en_US，默认中文。
         :type lang: Optional[str]
-        :returns: QueryRecoResultForTextResponse 对象中的 result 表示识别结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryRecoResultForTextResponse]
+        :returns: QueryRecoResultForTextResponse 对象中的 result 表示识别结果。
+        :rtype: QueryRecoResultForTextResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         请在上传语音后 10 秒内查询识别结果。
@@ -96,13 +92,13 @@ class AIAPI(OfficialAccountAPI):
             params=parse_query(
                 QueryRecoResultForTextParams, {"voice_id": voice_id, "lang": lang}
             ),
-            result_processor=account_response_parser(QueryRecoResultForTextResponse),
+            result_processor=response_parser(QueryRecoResultForTextResponse),
         )
 
     @validate_request
     def translatecontent(
         self, lfrom: str, lto: str, content: Annotated[str, max_utf8_bytes(600)]
-    ) -> AccountResponse[TranslateContentResponse]:
+    ) -> TranslateContentResponse:
         """接口英文名：translateContent
 
         该接口用于将文本从指定源语言翻译为目标语言。
@@ -113,8 +109,8 @@ class AIAPI(OfficialAccountAPI):
         :type lto: str
         :param content: 源内容(utf8格式，最大600Byte)。
         :type content: Annotated[str, max_utf8_bytes(600)]
-        :returns: TranslateContentResponse 对象，包含 from_content、to_content。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[TranslateContentResponse]
+        :returns: TranslateContentResponse 对象，包含 from_content、to_content。
+        :rtype: TranslateContentResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         原文使用 UTF-8 编码，最多 600 字节。
@@ -129,5 +125,5 @@ class AIAPI(OfficialAccountAPI):
             params=parse_query(TranslateContentParams, {"lfrom": lfrom, "lto": lto}),
             content=content.encode("utf-8"),
             headers={"Content-Type": "text/plain; charset=utf-8"},
-            result_processor=account_response_parser(TranslateContentResponse),
+            result_processor=response_parser(TranslateContentResponse),
         )

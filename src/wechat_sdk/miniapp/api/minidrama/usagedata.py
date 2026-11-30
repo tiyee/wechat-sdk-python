@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.usagedata import (
     GetCdnLogsRequest,
@@ -28,7 +25,7 @@ class UsagedataAPI(MiniAppAPI):
         limit: Optional[int] = None,
         offset: Optional[int] = None,
         query_type: Optional[int] = 0,
-    ) -> AccountResponse[GetCdnLogsResponse]:
+    ) -> GetCdnLogsResponse:
         """接口英文名：getCdnLogs
 
         该接口用于查询CDN日志下载链接列表。
@@ -43,8 +40,8 @@ class UsagedataAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param query_type: 查询类型，0：通用播放流量和短剧播放器定向流量；1：短剧播放器定向流量；2：通用播放流量。默认值为0。
         :type query_type: Optional[int]
-        :returns: GetCdnLogsResponse 对象，包含 total_count、domestic_cdn_logs。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCdnLogsResponse]
+        :returns: GetCdnLogsResponse 对象，包含 total_count、domestic_cdn_logs。
+        :rtype: GetCdnLogsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -62,7 +59,7 @@ class UsagedataAPI(MiniAppAPI):
                 query_type=query_type,
             ).to_payload(),
             result_processor=self._with_download_urls(
-                account_response_parser(GetCdnLogsResponse), "domestic_cdn_logs.url"
+                response_parser(GetCdnLogsResponse), "domestic_cdn_logs.url"
             ),
         )
 
@@ -74,7 +71,7 @@ class UsagedataAPI(MiniAppAPI):
         data_interval: str,
         *,
         query_type: Optional[int] = 0,
-    ) -> AccountResponse[GetCdnUsageDataResponse]:
+    ) -> GetCdnUsageDataResponse:
         """接口英文名：getCdnUsageData
 
         该接口用于查询CDN用量数据。
@@ -87,8 +84,8 @@ class UsagedataAPI(MiniAppAPI):
         :type data_interval: str
         :param query_type: 查询类型，0：通用播放流量和短剧播放器定向流量；1：短剧播放器定向流量；2：通用播放流量。默认值为0。
         :type query_type: Optional[int]
-        :returns: GetCdnUsageDataResponse 对象，包含 data_interval、item_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCdnUsageDataResponse]
+        :returns: GetCdnUsageDataResponse 对象，包含 data_interval、item_list。
+        :rtype: GetCdnUsageDataResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -104,7 +101,7 @@ class UsagedataAPI(MiniAppAPI):
                 data_interval=data_interval,
                 query_type=query_type,
             ).to_payload(),
-            result_processor=account_response_parser(GetCdnUsageDataResponse),
+            result_processor=response_parser(GetCdnUsageDataResponse),
         )
 
     @validate_request
@@ -115,7 +112,7 @@ class UsagedataAPI(MiniAppAPI):
         limit: int,
         *,
         query_type: Optional[int] = 0,
-    ) -> AccountResponse[ListPackagesResponse]:
+    ) -> ListPackagesResponse:
         """接口英文名：listPackages
 
         该接口用于查询流量包详情。
@@ -128,8 +125,8 @@ class UsagedataAPI(MiniAppAPI):
         :type limit: int
         :param query_type: 查询类型，0：通用流量；1：定向流量。默认值为0。
         :type query_type: Optional[int]
-        :returns: ListPackagesResponse 对象，包含 total_count、package_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ListPackagesResponse]
+        :returns: ListPackagesResponse 对象，包含 total_count、package_list。
+        :rtype: ListPackagesResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -142,5 +139,5 @@ class UsagedataAPI(MiniAppAPI):
             json=ListPackagesRequest(
                 status=status, offset=offset, limit=limit, query_type=query_type
             ).to_payload(),
-            result_processor=account_response_parser(ListPackagesResponse),
+            result_processor=response_parser(ListPackagesResponse),
         )

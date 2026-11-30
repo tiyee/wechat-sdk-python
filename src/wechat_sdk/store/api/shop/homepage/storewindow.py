@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.homepage.storewindow import (
     GetStoreWindowProductListRequest,
@@ -21,7 +17,7 @@ class StorewindowAPI(StoreAPI):
     @validate_request
     def getstorewindowproductlist(
         self, *, page_size: int = 10, next_key: Optional[str] = None
-    ) -> AccountResponse[GetStoreWindowProductListResponse]:
+    ) -> GetStoreWindowProductListResponse:
         """接口英文名：getstorewindowproductlist
 
         该接口用于获取主页展示商品列表。
@@ -30,8 +26,8 @@ class StorewindowAPI(StoreAPI):
         :type page_size: int
         :param next_key: 翻页上下文，由上次请求返回。
         :type next_key: Optional[str]
-        :returns: GetStoreWindowProductListResponse 对象，包含 products、next_key、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetStoreWindowProductListResponse]
+        :returns: GetStoreWindowProductListResponse 对象，包含 products、next_key、total_num。
+        :rtype: GetStoreWindowProductListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_getstorewindowproductlist.md
         """
@@ -41,7 +37,7 @@ class StorewindowAPI(StoreAPI):
             json=GetStoreWindowProductListRequest(
                 page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetStoreWindowProductListResponse),
+            result_processor=response_parser(GetStoreWindowProductListResponse),
         )
 
     @validate_request

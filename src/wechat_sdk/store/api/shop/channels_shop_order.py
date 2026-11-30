@@ -1,11 +1,7 @@
 from typing import Any, List, Optional, Union
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_order import (
     AcceptorderaddressmodifyapplyRequest,
@@ -64,7 +60,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         openid: Optional[str] = None,
         page_size: Optional[int] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetOrderListResponse]:
+    ) -> GetOrderListResponse:
         """接口英文名：getorderlist
 
         该接口用于获取订单列表。
@@ -89,8 +85,8 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type page_size: Optional[int]
         :param next_key: 分页参数，上一页请求返回。
         :type next_key: Optional[str]
-        :returns: GetOrderListResponse 对象，包含 order_id_list、next_key、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderListResponse]
+        :returns: GetOrderListResponse 对象，包含 order_id_list、next_key、has_more。
+        :rtype: GetOrderListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_getorderlist.md
         """
@@ -105,19 +101,19 @@ class ChannelsShopOrderAPI(StoreAPI):
                 page_size=page_size,
                 next_key=next_key,
             ).to_payload(),
-            result_processor=account_response_parser(GetOrderListResponse),
+            result_processor=response_parser(GetOrderListResponse),
         )
 
     @validate_request
-    def getorder(self, *, order_id: str) -> AccountResponse[GetOrderResponse]:
+    def getorder(self, *, order_id: str) -> GetOrderResponse:
         """接口英文名：getorder
 
         该接口用于获取订单详情。
 
         :param order_id: 订单 ID，可通过 获取订单列表 接口获取。
         :type order_id: str
-        :returns: GetOrderResponse 对象中的 order 表示订单结构。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderResponse]
+        :returns: GetOrderResponse 对象中的 order 表示订单结构。
+        :rtype: GetOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_getorder.md
         """
@@ -125,7 +121,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             "POST",
             "/channels/ec/order/get",
             json=GetOrderRequest(order_id=order_id).to_payload(),
-            result_processor=account_response_parser(GetOrderResponse),
+            result_processor=response_parser(GetOrderResponse),
         )
 
     @validate_request
@@ -137,7 +133,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         on_aftersale_order_exist: Optional[int] = None,
         status: Optional[int] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[SearchOrderResponse]:
+    ) -> SearchOrderResponse:
         """接口英文名：searchorder
 
         该接口用于按条件搜索小店订单。
@@ -164,8 +160,8 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type status: Optional[int]
         :param next_key: 分页参数，上一页请求返回。
         :type next_key: Optional[str]
-        :returns: SearchOrderResponse 对象，包含 order_id_list、next_key、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SearchOrderResponse]
+        :returns: SearchOrderResponse 对象，包含 order_id_list、next_key、has_more。
+        :rtype: SearchOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_searchorder.md
         """
@@ -179,7 +175,7 @@ class ChannelsShopOrderAPI(StoreAPI):
                 page_size=page_size,
                 next_key=next_key,
             ).to_payload(),
-            result_processor=account_response_parser(SearchOrderResponse),
+            result_processor=response_parser(SearchOrderResponse),
         )
 
     @validate_request
@@ -442,15 +438,15 @@ class ChannelsShopOrderAPI(StoreAPI):
     @validate_request
     def getpresentsuborder(
         self, *, present_order_id: str
-    ) -> AccountResponse[GetPresentSubOrderResponse]:
+    ) -> GetPresentSubOrderResponse:
         """接口英文名：getpresentsuborder
 
         该接口用于获取礼物单的子单列表。
 
         :param present_order_id: 礼物单号。
         :type present_order_id: str
-        :returns: GetPresentSubOrderResponse 对象中的 order_ids 表示订单号列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPresentSubOrderResponse]
+        :returns: GetPresentSubOrderResponse 对象中的 order_ids 表示订单号列表。
+        :rtype: GetPresentSubOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_getpresentsuborder.md
         """
@@ -460,13 +456,13 @@ class ChannelsShopOrderAPI(StoreAPI):
             json=GetPresentSubOrderRequest(
                 present_order_id=present_order_id
             ).to_payload(),
-            result_processor=account_response_parser(GetPresentSubOrderResponse),
+            result_processor=response_parser(GetPresentSubOrderResponse),
         )
 
     @validate_request
     def getpreshipmentchangeskuwaithandlelist(
         self, *, page: int, page_size: int
-    ) -> AccountResponse[GetPreshipmentChangeSkuWaitHandleListResponse]:
+    ) -> GetPreshipmentChangeSkuWaitHandleListResponse:
         """接口英文名：getpreshipmentchangeskuwaithandlelist
 
         该接口用于获取所有待发货前更换sku待处理请求。
@@ -475,8 +471,8 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type page: int
         :param page_size: 每一页需要展示的条数。
         :type page_size: int
-        :returns: GetPreshipmentChangeSkuWaitHandleListResponse 对象中的 order_ids 表示等待商家处理的换款请求订单id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPreshipmentChangeSkuWaitHandleListResponse]
+        :returns: GetPreshipmentChangeSkuWaitHandleListResponse 对象中的 order_ids 表示等待商家处理的换款请求订单id。
+        :rtype: GetPreshipmentChangeSkuWaitHandleListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_getpreshipmentchangeskuwaithandlelist.md
         """
@@ -486,7 +482,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             json=GetPreshipmentChangeSkuWaitHandleListRequest(
                 page=page, page_size=page_size
             ).to_payload(),
-            result_processor=account_response_parser(
+            result_processor=response_parser(
                 GetPreshipmentChangeSkuWaitHandleListResponse
             ),
         )
@@ -532,17 +528,15 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def decodesensitiveinfo(
-        self, *, order_id: str
-    ) -> AccountResponse[DecodeSensitiveInfoResponse]:
+    def decodesensitiveinfo(self, *, order_id: str) -> DecodeSensitiveInfoResponse:
         """接口英文名：decodesensitiveinfo
 
         该接口用于解密订单中的详细收货信息。
 
         :param order_id: 订单 id。
         :type order_id: str
-        :returns: DecodeSensitiveInfoResponse 对象，包含 address_info、virtual_number_info。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DecodeSensitiveInfoResponse]
+        :returns: DecodeSensitiveInfoResponse 对象，包含 address_info、virtual_number_info。
+        :rtype: DecodeSensitiveInfoResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_decodesensitiveinfo.md
         """
@@ -550,7 +544,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             "POST",
             "/channels/ec/order/sensitiveinfo/decode",
             json=DecodeSensitiveInfoRequest(order_id=order_id).to_payload(),
-            result_processor=account_response_parser(DecodeSensitiveInfoResponse),
+            result_processor=response_parser(DecodeSensitiveInfoResponse),
         )
 
     @validate_request
@@ -594,15 +588,15 @@ class ChannelsShopOrderAPI(StoreAPI):
     @validate_request
     def getrealnumberviewaudit(
         self, *, order_id: str
-    ) -> AccountResponse[GetRealNumberViewAuditResponse]:
+    ) -> GetRealNumberViewAuditResponse:
         """接口英文名：getrealnumberviewaudit
 
         该接口用于查看订单真实号审核状态。
 
         :param order_id: 订单号。
         :type order_id: str
-        :returns: GetRealNumberViewAuditResponse 对象，包含 apply_time、audit_state、apply_reason、task_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetRealNumberViewAuditResponse]
+        :returns: GetRealNumberViewAuditResponse 对象，包含 apply_time、audit_state、apply_reason、task_id。
+        :rtype: GetRealNumberViewAuditResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_getrealnumberviewaudit.md
         """
@@ -610,21 +604,21 @@ class ChannelsShopOrderAPI(StoreAPI):
             "POST",
             "/channels/ec/order/realnumberviewaudit/get",
             json=GetRealNumberViewAuditRequest(order_id=order_id).to_payload(),
-            result_processor=account_response_parser(GetRealNumberViewAuditResponse),
+            result_processor=response_parser(GetRealNumberViewAuditResponse),
         )
 
     @validate_request
     def applyvirtualnumberagain(
         self, *, order_id: str
-    ) -> AccountResponse[ApplyVirtualNumberAgainResponse]:
+    ) -> ApplyVirtualNumberAgainResponse:
         """接口英文名：applyvirtualnumberagain
 
         该接口用于为订单重新申请虚拟号码。
 
         :param order_id: 订单号。
         :type order_id: str
-        :returns: ApplyVirtualNumberAgainResponse 对象，包含 virtual_number、extension、apply_quota。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ApplyVirtualNumberAgainResponse]
+        :returns: ApplyVirtualNumberAgainResponse 对象，包含 virtual_number、extension、apply_quota。
+        :rtype: ApplyVirtualNumberAgainResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_applyvirtualnumberagain.md
         """
@@ -632,13 +626,13 @@ class ChannelsShopOrderAPI(StoreAPI):
             "POST",
             "/channels/ec/order/virtualnumber/applyagain",
             json=ApplyVirtualNumberAgainRequest(order_id=order_id).to_payload(),
-            result_processor=account_response_parser(ApplyVirtualNumberAgainResponse),
+            result_processor=response_parser(ApplyVirtualNumberAgainResponse),
         )
 
     @validate_request
     def delayvirtualnumber(
         self, *, order_id: str, has_delay_times: Optional[int] = 0
-    ) -> AccountResponse[DelayVirtualNumberResponse]:
+    ) -> DelayVirtualNumberResponse:
         """接口英文名：delayvirtualnumber
 
         该接口用于延长订单虚拟号的有效期。
@@ -647,8 +641,8 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type order_id: str
         :param has_delay_times: 当前已延期次数，可通过获取订单详情接口拿到，不填默认为 0。
         :type has_delay_times: Optional[int]
-        :returns: DelayVirtualNumberResponse 对象，包含 expiration、available_extend_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DelayVirtualNumberResponse]
+        :returns: DelayVirtualNumberResponse 对象，包含 expiration、available_extend_num。
+        :rtype: DelayVirtualNumberResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_delayvirtualnumber.md
         """
@@ -658,13 +652,13 @@ class ChannelsShopOrderAPI(StoreAPI):
             json=DelayVirtualNumberRequest(
                 order_id=order_id, has_delay_times=has_delay_times
             ).to_payload(),
-            result_processor=account_response_parser(DelayVirtualNumberResponse),
+            result_processor=response_parser(DelayVirtualNumberResponse),
         )
 
     @validate_request
     def privatenumberaddphone(
         self, *, mobile: str, verify_code: str, wxusername: str
-    ) -> AccountResponse[PrivateNumberAddPhoneResponse]:
+    ) -> PrivateNumberAddPhoneResponse:
         """接口英文名：privatenumberaddphone
 
         该接口用于添加待认证的手机号。
@@ -675,8 +669,8 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type verify_code: str
         :param wxusername: 小店成员的微信号。
         :type wxusername: str
-        :returns: PrivateNumberAddPhoneResponse 对象，包含 qrcode_url、status。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PrivateNumberAddPhoneResponse]
+        :returns: PrivateNumberAddPhoneResponse 对象，包含 qrcode_url、status。
+        :rtype: PrivateNumberAddPhoneResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_privatenumberaddphone.md
         """
@@ -686,7 +680,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             json=PrivateNumberAddPhoneRequest(
                 mobile=mobile, verify_code=verify_code, wxusername=wxusername
             ).to_payload(),
-            result_processor=account_response_parser(PrivateNumberAddPhoneResponse),
+            result_processor=response_parser(PrivateNumberAddPhoneResponse),
         )
 
     @validate_request
@@ -712,15 +706,15 @@ class ChannelsShopOrderAPI(StoreAPI):
     @validate_request
     def privatenumbergetshopphone(
         self, *, mobile: str
-    ) -> AccountResponse[PrivateNumberGetShopPhoneResponse]:
+    ) -> PrivateNumberGetShopPhoneResponse:
         """接口英文名：PrivateNumberGetShopPhone
 
         该接口用于获取小店手机号认证状态。
 
         :param mobile: 用于查询的手机号。
         :type mobile: str
-        :returns: PrivateNumberGetShopPhoneResponse 对象，包含 status、fail_reason。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PrivateNumberGetShopPhoneResponse]
+        :returns: PrivateNumberGetShopPhoneResponse 对象，包含 status、fail_reason。
+        :rtype: PrivateNumberGetShopPhoneResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_privatenumbergetshopphone.md
         """
@@ -728,7 +722,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             "POST",
             "/channels/ec/merchant/privatenumber/getphone",
             json=PrivateNumberGetShopPhoneRequest(mobile=mobile).to_payload(),
-            result_processor=account_response_parser(PrivateNumberGetShopPhoneResponse),
+            result_processor=response_parser(PrivateNumberGetShopPhoneResponse),
         )
 
     @validate_request
@@ -772,15 +766,15 @@ class ChannelsShopOrderAPI(StoreAPI):
     @validate_request
     def querydeliverynegotiation(
         self, *, order_id_list: List[int]
-    ) -> AccountResponse[QueryDeliveryNegotiationResponse]:
+    ) -> QueryDeliveryNegotiationResponse:
         """接口英文名：querydeliverynegotiation
 
         该接口用于获取发货协商结果。
 
         :param order_id_list: 订单ID数组。
         :type order_id_list: List[int]
-        :returns: QueryDeliveryNegotiationResponse 对象中的 negotiation_list 表示协商结果列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryDeliveryNegotiationResponse]
+        :returns: QueryDeliveryNegotiationResponse 对象中的 negotiation_list 表示协商结果列表。
+        :rtype: QueryDeliveryNegotiationResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_querydeliverynegotiation.md
         """
@@ -790,7 +784,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             json=QueryDeliveryNegotiationRequest(
                 order_id_list=order_id_list
             ).to_payload(),
-            result_processor=account_response_parser(QueryDeliveryNegotiationResponse),
+            result_processor=response_parser(QueryDeliveryNegotiationResponse),
         )
 
     @validate_request
@@ -802,7 +796,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         order_id_list: Optional[List[int]] = None,
         booking_type: Optional[int] = None,
         page_info: Optional[JSON] = None,
-    ) -> AccountResponse[PullShopUserBookingListResponse]:
+    ) -> PullShopUserBookingListResponse:
         """接口英文名：pullshopuserbookinglist
 
         该接口用于获取用户预约发货列表。
@@ -830,8 +824,8 @@ class ChannelsShopOrderAPI(StoreAPI):
             - next_key（str，分页参数，上一页请求返回）
 
         :type page_info: Optional[JSON]
-        :returns: PullShopUserBookingListResponse 对象，包含 record_list、next_page、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PullShopUserBookingListResponse]
+        :returns: PullShopUserBookingListResponse 对象，包含 record_list、next_page、total。
+        :rtype: PullShopUserBookingListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_pullshopuserbookinglist.md
         """
@@ -845,13 +839,13 @@ class ChannelsShopOrderAPI(StoreAPI):
                 time_range_booking_predict=time_range_booking_predict,
                 page_info=page_info,
             ).to_payload(),
-            result_processor=account_response_parser(PullShopUserBookingListResponse),
+            result_processor=response_parser(PullShopUserBookingListResponse),
         )
 
     @validate_request
     def setblindboxitem(
         self, *, order_id: str, item_list: Union[JSON, List[JSON]]
-    ) -> AccountResponse[SetBlindBoxItemResponse]:
+    ) -> SetBlindBoxItemResponse:
         """接口英文名：setblindboxitem
 
         该接口用于设置潮玩订单盲盒款式。
@@ -866,8 +860,8 @@ class ChannelsShopOrderAPI(StoreAPI):
             - blind_box_item_id（str，盲盒款式id）
 
         :type item_list: Union[JSON, List[JSON]]
-        :returns: SetBlindBoxItemResponse 对象中的 fail_item_list 表示设置失败的盲盒款式列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SetBlindBoxItemResponse]
+        :returns: SetBlindBoxItemResponse 对象中的 fail_item_list 表示设置失败的盲盒款式列表。
+        :rtype: SetBlindBoxItemResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_setblindboxitem.md
         """
@@ -877,5 +871,5 @@ class ChannelsShopOrderAPI(StoreAPI):
             json=SetBlindBoxItemRequest(
                 order_id=order_id, item_list=item_list
             ).to_payload(),
-            result_processor=account_response_parser(SetBlindBoxItemResponse),
+            result_processor=response_parser(SetBlindBoxItemResponse),
         )

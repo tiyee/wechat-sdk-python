@@ -3,10 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.qrcode.qrcodes import (
     CreateQRCodeRequest,
     CreateQrCodeResponse,
@@ -24,7 +21,7 @@ class QRCodesAPI(OfficialAccountAPI):
         action_info: JSON,
         *,
         expire_seconds: Optional[int] = None,
-    ) -> AccountResponse[CreateQrCodeResponse]:
+    ) -> CreateQrCodeResponse:
         """接口英文名：createQRCode
 
         该接口用于为指定场景申请临时或永久二维码的 ticket。
@@ -38,8 +35,8 @@ class QRCodesAPI(OfficialAccountAPI):
         :type action_info: JSON
         :param expire_seconds: 二维码有效时间（秒），最大2592000，仅临时二维码需要。
         :type expire_seconds: Optional[int]
-        :returns: CreateQrCodeResponse 对象，包含 ticket、expire_seconds、url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateQrCodeResponse]
+        :returns: CreateQrCodeResponse 对象，包含 ticket、expire_seconds、url。
+        :rtype: CreateQrCodeResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodes/api_createqrcode.html
@@ -53,5 +50,5 @@ class QRCodesAPI(OfficialAccountAPI):
                 action_name=action_name,
                 action_info=action_info,
             ).to_payload(),
-            result_processor=account_response_parser(CreateQrCodeResponse),
+            result_processor=response_parser(CreateQrCodeResponse),
         )

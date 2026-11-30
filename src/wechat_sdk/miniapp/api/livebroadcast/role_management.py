@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.role_management import (
     DeleteRoleRequest,
@@ -50,7 +46,7 @@ class RoleManagementAPI(MiniAppAPI):
         offset: Optional[int] = 0,
         limit: Optional[int] = 10,
         keyword: Optional[str] = None,
-    ) -> AccountResponse[GetRoleListResponse]:
+    ) -> GetRoleListResponse:
         """接口英文名：getRoleList
 
         该接口用于查询成员列表。
@@ -61,8 +57,8 @@ class RoleManagementAPI(MiniAppAPI):
         :type limit: Optional[int]
         :param keyword: 搜索的微信号或昵称，不传则返回全部。
         :type keyword: Optional[str]
-        :returns: GetRoleListResponse 对象，包含 total、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetRoleListResponse]
+        :returns: GetRoleListResponse 对象，包含 total、list。
+        :rtype: GetRoleListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -76,13 +72,11 @@ class RoleManagementAPI(MiniAppAPI):
                 GetRoleListParams,
                 {"offset": offset, "limit": limit, "keyword": keyword},
             ),
-            result_processor=account_response_parser(GetRoleListResponse),
+            result_processor=response_parser(GetRoleListResponse),
         )
 
     @validate_request
-    def getrolelistdw(
-        self, username: str, role: int
-    ) -> AccountResponse[GetRoleListdwResponse]:
+    def getrolelistdw(self, username: str, role: int) -> GetRoleListdwResponse:
         """接口英文名：getRoleListdw
 
         该接口用于设置成员角色。
@@ -91,8 +85,8 @@ class RoleManagementAPI(MiniAppAPI):
         :type username: str
         :param role: 设置用户的角色。
         :type role: int
-        :returns: GetRoleListdwResponse 对象中的 codeurl 表示如果主播未实名认证，需要先前往“小程序直播”小程序进行实名验证。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetRoleListdwResponse]
+        :returns: GetRoleListdwResponse 对象中的 codeurl 表示如果主播未实名认证，需要先前往“小程序直播”小程序进行实名验证。
+        :rtype: GetRoleListdwResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -103,5 +97,5 @@ class RoleManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/role/addrole",
             json=GetRoleListdwRequest(username=username, role=role).to_payload(),
-            result_processor=account_response_parser(GetRoleListdwResponse),
+            result_processor=response_parser(GetRoleListdwResponse),
         )

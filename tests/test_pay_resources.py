@@ -863,12 +863,20 @@ def test_pay_intercepts_signed_errcode_before_result_processor(credentials, stat
         assert caught.value.response is response
 
 
-def test_pay_image_intercepts_json_errcode(credentials):
-    response = signed(b'{"errcode":"40013","errmsg":"denied"}', credentials[1])
+@pytest.mark.parametrize(
+    "payload,code",
+    [
+        (b'{"errcode":"40013","errmsg":"denied"}', 40013),
+        (b'{"code":"RESOURCE_NOT_EXISTS","message":"denied"}', "RESOURCE_NOT_EXISTS"),
+    ],
+)
+def test_pay_image_intercepts_json_error(credentials, payload, code):
+    response = signed(payload, credentials[1])
     with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as http:
         client = make_client(credentials, http)
-        with pytest.raises(PayAPIError, match="40013"):
+        with pytest.raises(PayAPIError) as caught:
             client.merchant_service.images.get_image(media_id="missing")
+        assert (caught.value.errcode, caught.value.errmsg) == (code, "denied")
 
 
 @pytest.mark.parametrize(

@@ -71,13 +71,20 @@ def test_x402_uses_developer_key_and_exact_bytes(monkeypatch):
                 aipay.preorder.prepay(payment_required=required)
 
 
-def test_x402_errcode_precedes_prepay_model_validation():
+@pytest.mark.parametrize(
+    "error,code",
+    [
+        ({"errcode": 42, "errmsg": "denied"}, 42),
+        ({"code": "PARAM_ERROR", "message": "denied"}, "PARAM_ERROR"),
+    ],
+)
+def test_x402_error_precedes_prepay_model_validation(error, code):
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    response = httpx.Response(200, json={"errcode": 42, "errmsg": "denied"})
+    response = httpx.Response(200, json=error)
     with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as http:
         client = X402Client(
             credential=X402Credential("dev", "key", key), http_client=http
         )
         with pytest.raises(X402APIError) as caught:
             client.preorder.prepay(payment_required={})
-        assert (caught.value.errcode, caught.value.errmsg) == (42, "denied")
+        assert (caught.value.errcode, caught.value.errmsg) == (code, "denied")

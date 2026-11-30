@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.webdev.access import (
     SnsAccessTokenParams,
     SnsAccessTokenResponse,
@@ -24,15 +20,15 @@ from ...base_api import OfficialAccountAPI
 
 class AccessAPI(OfficialAccountAPI):
     @validate_request
-    def snsaccesstoken(self, code: str) -> AccountResponse[SnsAccessTokenResponse]:
+    def snsaccesstoken(self, code: str) -> SnsAccessTokenResponse:
         """接口英文名：snsAccessToken
 
         该接口用于使用网页授权码换取用户的网页授权 access_token 和 OpenID。
 
         :param code: 填写第一步获取的 code 参数。
         :type code: str
-        :returns: SnsAccessTokenResponse 对象，包含 access_token、expires_in、refresh_token、openid 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SnsAccessTokenResponse]
+        :returns: SnsAccessTokenResponse 对象，包含 access_token、expires_in、refresh_token、openid 等字段。
+        :rtype: SnsAccessTokenResponse
 
         适用账号：服务号（仅认证）。
         每个授权码只能兑换一次。客户端按 AppID 和 OpenID 保存返回的用户凭据。
@@ -85,17 +81,15 @@ class AccessAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def snsrefreshtoken(
-        self, refresh_token: str
-    ) -> AccountResponse[SnsRefreshTokenResponse]:
+    def snsrefreshtoken(self, refresh_token: str) -> SnsRefreshTokenResponse:
         """接口英文名：snsRefreshToken
 
         该接口用于使用 refresh_token 刷新用户的网页授权 access_token。
 
         :param refresh_token: 填写通过access_token获取到的refresh_token参数。
         :type refresh_token: str
-        :returns: SnsRefreshTokenResponse 对象，包含 access_token、expires_in、refresh_token、openid 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SnsRefreshTokenResponse]
+        :returns: SnsRefreshTokenResponse 对象，包含 access_token、expires_in、refresh_token、openid 等字段。
+        :rtype: SnsRefreshTokenResponse
 
         适用账号：服务号（仅认证）。
         使用网页授权返回的 refresh_token 刷新用户凭据。
@@ -122,7 +116,7 @@ class AccessAPI(OfficialAccountAPI):
     @validate_request
     def snsuserinfo(
         self, openid: str, *, lang: Optional[str] = None
-    ) -> AccountResponse[SnsUserInfoResponse]:
+    ) -> SnsUserInfoResponse:
         """接口英文名：snsUserInfo
 
         该接口用于使用网页授权 access_token 和 OpenID 获取已授权用户的资料。
@@ -131,8 +125,8 @@ class AccessAPI(OfficialAccountAPI):
         :type openid: str
         :param lang: 返回国家地区语言版本，zh_CN 简体，zh_TW 繁体，en 英语。
         :type lang: Optional[str]
-        :returns: SnsUserInfoResponse 对象，包含 openid、nickname、sex、headimgurl 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SnsUserInfoResponse]
+        :returns: SnsUserInfoResponse 对象，包含 openid、nickname、sex、headimgurl 等字段。
+        :rtype: SnsUserInfoResponse
 
         适用账号：服务号（仅认证）。
         使用 snsapi_userinfo 授权的用户凭据和对应的 OpenID。
@@ -151,5 +145,5 @@ class AccessAPI(OfficialAccountAPI):
                 },
             ),
             inject_access_token=False,
-            result_processor=account_response_parser(SnsUserInfoResponse),
+            result_processor=response_parser(SnsUserInfoResponse),
         )

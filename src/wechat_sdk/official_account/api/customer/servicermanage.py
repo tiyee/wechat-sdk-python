@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.customer.servicermanage import (
     AddkfaccountRequest,
     CustomerServiceAccountParams,
@@ -95,17 +91,15 @@ class ServicerManageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getkflist(
-        self, *, business_id: Optional[str] = None
-    ) -> AccountResponse[GetKfListResponse]:
+    def getkflist(self, *, business_id: Optional[str] = None) -> GetKfListResponse:
         """接口英文名：getkflist
 
         该接口用于列出当前账号下的所有客服账号。
 
         :param business_id: 客服子商户的business_id，对于普通账号（小程序、公众号、服务号）客服不需要填business_id。
         :type business_id: Optional[str]
-        :returns: GetKfListResponse 对象中的 kf_list 表示客服列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetKfListResponse]
+        :returns: GetKfListResponse 对象中的 kf_list 表示客服列表。
+        :rtype: GetKfListResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/customer/servicermanage/api_getkflist.html
@@ -117,21 +111,21 @@ class ServicerManageAPI(OfficialAccountAPI):
             "GET",
             "/cgi-bin/customservice/getkflist",
             params=parse_query(CustomerServiceListParams, {"business_id": business_id}),
-            result_processor=account_response_parser(GetKfListResponse),
+            result_processor=response_parser(GetKfListResponse),
         )
 
     @validate_request
     def getonlinekflist(
         self, *, business_id: Optional[str] = None
-    ) -> AccountResponse[GetOnlinekflistResponse]:
+    ) -> GetOnlinekflistResponse:
         """接口英文名：getonlinekflist
 
         该接口用于查询当前在线的客服及其接待情况。
 
         :param business_id: 客服子商户的business_id，对于普通小程序客服不需要填business_id。
         :type business_id: Optional[str]
-        :returns: GetOnlinekflistResponse 对象中的 kf_online_list 表示在线客服列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOnlinekflistResponse]
+        :returns: GetOnlinekflistResponse 对象中的 kf_online_list 表示在线客服列表。
+        :rtype: GetOnlinekflistResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/customer/servicermanage/api_getonlinekflist.html
@@ -143,7 +137,7 @@ class ServicerManageAPI(OfficialAccountAPI):
             "GET",
             "/cgi-bin/customservice/getonlinekflist",
             params=parse_query(CustomerServiceListParams, {"business_id": business_id}),
-            result_processor=account_response_parser(GetOnlinekflistResponse),
+            result_processor=response_parser(GetOnlinekflistResponse),
         )
 
     @validate_request

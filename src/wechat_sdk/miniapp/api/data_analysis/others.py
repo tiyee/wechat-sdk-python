@@ -1,10 +1,7 @@
 from typing import List
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.data_analysis.others import (
     GetDailySummaryRequest,
@@ -24,7 +21,7 @@ class OthersAPI(MiniAppAPI):
     @validate_request
     def getdailysummary(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetDailySummaryResponse]:
+    ) -> GetDailySummaryResponse:
         """接口英文名：getDailySummary
 
         该接口用于获取用户访问小程序数据概况。
@@ -33,9 +30,9 @@ class OthersAPI(MiniAppAPI):
         :type begin_date: str
         :param end_date: 结束日期，限定查询1天数据，允许设置的最大值为昨日。
         :type end_date: str
-        :returns: GetDailySummaryResponse 对象。list 属性可为 GetDailySummaryList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetDailySummaryResponse 对象。list 属性可为 GetDailySummaryList 对象的列表，缺省为 None。
             每项可读取 ref_date（日期，格式为 yyyymmdd）、visit_total（累计用户数）、share_pv（转发次数）、share_uv（转发人数）。
-        :rtype: AccountResponse[GetDailySummaryResponse]
+        :rtype: GetDailySummaryResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -49,13 +46,13 @@ class OthersAPI(MiniAppAPI):
             json=GetDailySummaryRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetDailySummaryResponse),
+            result_processor=response_parser(GetDailySummaryResponse),
         )
 
     @validate_request
     def getperformancedata(
         self, module: int, time: JSON, params: List[JSON]
-    ) -> AccountResponse[GetPerformanceDataResponse]:
+    ) -> GetPerformanceDataResponse:
         """接口英文名：getPerformanceData
 
         该接口用于获取小程序性能数据。
@@ -75,8 +72,8 @@ class OthersAPI(MiniAppAPI):
             - value（str，查询条件值）
 
         :type params: List[JSON]
-        :returns: GetPerformanceDataResponse 对象，业务结果位于 data，其中的字段有 body。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPerformanceDataResponse]
+        :returns: GetPerformanceDataResponse 对象，业务结果位于 data，其中的字段有 body。
+        :rtype: GetPerformanceDataResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -90,13 +87,13 @@ class OthersAPI(MiniAppAPI):
             json=GetPerformanceDataRequest(
                 module=module, time=time, params=params
             ).to_payload(),
-            result_processor=account_response_parser(GetPerformanceDataResponse),
+            result_processor=response_parser(GetPerformanceDataResponse),
         )
 
     @validate_request
     def getuserportrait(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetUserPortraitResponse]:
+    ) -> GetUserPortraitResponse:
         """接口英文名：getUserPortrait
 
         该接口用于获取小程序用户画像分布。
@@ -105,8 +102,8 @@ class OthersAPI(MiniAppAPI):
         :type begin_date: str
         :param end_date: 结束日期，开始日期与结束日期相差的天数限定为0/6/29，分别表示查询最近1/7/30天数据，允许设置的最大值为昨日。
         :type end_date: str
-        :returns: GetUserPortraitResponse 对象，包含 ref_date、visit_uv_new、visit_uv。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserPortraitResponse]
+        :returns: GetUserPortraitResponse 对象，包含 ref_date、visit_uv_new、visit_uv。
+        :rtype: GetUserPortraitResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -120,13 +117,13 @@ class OthersAPI(MiniAppAPI):
             json=GetUserPortraitRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetUserPortraitResponse),
+            result_processor=response_parser(GetUserPortraitResponse),
         )
 
     @validate_request
     def getvisitdistribution(
         self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetVisitDistributionResponse]:
+    ) -> GetVisitDistributionResponse:
         """接口英文名：getVisitDistribution
 
         该接口用于获取用户小程序访问分布数据。
@@ -135,8 +132,8 @@ class OthersAPI(MiniAppAPI):
         :type begin_date: str
         :param end_date: 结束日期，限定查询 1 天数据，允许设置的最大值为昨日。
         :type end_date: str
-        :returns: GetVisitDistributionResponse 对象，包含 ref_date、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetVisitDistributionResponse]
+        :returns: GetVisitDistributionResponse 对象，包含 ref_date、list。
+        :rtype: GetVisitDistributionResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -150,13 +147,11 @@ class OthersAPI(MiniAppAPI):
             json=GetVisitDistributionRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetVisitDistributionResponse),
+            result_processor=response_parser(GetVisitDistributionResponse),
         )
 
     @validate_request
-    def getvisitpage(
-        self, begin_date: str, end_date: str
-    ) -> AccountResponse[GetVisitPageResponse]:
+    def getvisitpage(self, begin_date: str, end_date: str) -> GetVisitPageResponse:
         """接口英文名：getVisitPage
 
         该接口用于获取访问页面数据。
@@ -165,8 +160,8 @@ class OthersAPI(MiniAppAPI):
         :type begin_date: str
         :param end_date: 结束日期，限定查询1天数据，允许设置的最大值为昨日。
         :type end_date: str
-        :returns: GetVisitPageResponse 对象，包含 ref_date、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetVisitPageResponse]
+        :returns: GetVisitPageResponse 对象，包含 ref_date、list。
+        :rtype: GetVisitPageResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -180,5 +175,5 @@ class OthersAPI(MiniAppAPI):
             json=GetVisitPageRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetVisitPageResponse),
+            result_processor=response_parser(GetVisitPageResponse),
         )

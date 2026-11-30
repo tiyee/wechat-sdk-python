@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.supplier.relation import (
     GetSupplierListRequest,
@@ -19,7 +15,7 @@ class RelationAPI(StoreAPI):
     @validate_request
     def get_supplier_list(
         self, *, offset: Optional[int] = None, limit: Optional[int] = None
-    ) -> AccountResponse[GetSupplierListResponse]:
+    ) -> GetSupplierListResponse:
         """接口英文名：get_supplier_list
 
         该接口用于获取供货商列表。
@@ -28,8 +24,8 @@ class RelationAPI(StoreAPI):
         :type offset: Optional[int]
         :param limit: 单页数量。
         :type limit: Optional[int]
-        :returns: GetSupplierListResponse 对象，包含 list、total_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSupplierListResponse]
+        :returns: GetSupplierListResponse 对象，包含 list、total_count。
+        :rtype: GetSupplierListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supplier/relation/api_get_supplier_list.md
         """
@@ -37,7 +33,7 @@ class RelationAPI(StoreAPI):
             "POST",
             "/channels/ec/supplier/relation/get_supplier_list",
             json=GetSupplierListRequest(offset=offset, limit=limit).to_payload(),
-            result_processor=account_response_parser(GetSupplierListResponse),
+            result_processor=response_parser(GetSupplierListResponse),
         )
 
     @validate_request

@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.express.express_by_business import (
     AddOrderRequest,
@@ -51,7 +47,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         wx_appid: Optional[str] = None,
         expect_time: Optional[int] = None,
         take_mode: Optional[int] = 0,
-    ) -> AccountResponse[AddOrderResponse]:
+    ) -> AddOrderResponse:
         """接口英文名：addOrder
 
         该接口用于生成运单。
@@ -135,8 +131,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type expect_time: Optional[int]
         :param take_mode: 分单策略，【0：线下网点签约，1：总部签约结算】，不传默认线下网点签约。
         :type take_mode: Optional[int]
-        :returns: AddOrderResponse 对象，包含 order_id、waybill_id、delivery_resultcode、delivery_resultmsg 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddOrderResponse]
+        :returns: AddOrderResponse 对象，包含 order_id、waybill_id、delivery_resultcode、delivery_resultmsg 等字段。
+        :rtype: AddOrderResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -164,13 +160,11 @@ class ExpressByBusinessAPI(MiniAppAPI):
                 expect_time=expect_time,
                 take_mode=take_mode,
             ).to_payload(),
-            result_processor=account_response_parser(AddOrderResponse),
+            result_processor=response_parser(AddOrderResponse),
         )
 
     @validate_request
-    def batchgetorder(
-        self, order_list: List[JSON]
-    ) -> AccountResponse[BatchGetOrderResponse]:
+    def batchgetorder(self, order_list: List[JSON]) -> BatchGetOrderResponse:
         """接口英文名：batchGetOrder
 
         该接口用于批量获取运单数据。
@@ -183,8 +177,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
             - waybill_id（str，运单ID）
 
         :type order_list: List[JSON]
-        :returns: BatchGetOrderResponse 对象中的 order_list 表示运单列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BatchGetOrderResponse]
+        :returns: BatchGetOrderResponse 对象中的 order_list 表示运单列表。
+        :rtype: BatchGetOrderResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -195,7 +189,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/business/order/batchget",
             json=BatchGetOrderRequest(order_list=order_list).to_payload(),
-            result_processor=account_response_parser(BatchGetOrderResponse),
+            result_processor=response_parser(BatchGetOrderResponse),
         )
 
     @validate_request
@@ -251,7 +245,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         order_id: str,
         *,
         openid: Optional[str] = None,
-    ) -> AccountResponse[CancelOrderResponse]:
+    ) -> CancelOrderResponse:
         """接口英文名：cancelOrder
 
         该接口用于取消运单。
@@ -264,8 +258,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type order_id: str
         :param openid: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
         :type openid: Optional[str]
-        :returns: CancelOrderResponse 对象，包含 delivery_resultcode、delivery_resultmsg。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CancelOrderResponse]
+        :returns: CancelOrderResponse 对象，包含 delivery_resultcode、delivery_resultmsg。
+        :rtype: CancelOrderResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -281,17 +275,17 @@ class ExpressByBusinessAPI(MiniAppAPI):
                 waybill_id=waybill_id,
                 order_id=order_id,
             ).to_payload(),
-            result_processor=account_response_parser(CancelOrderResponse),
+            result_processor=response_parser(CancelOrderResponse),
         )
 
     @validate_request
-    def getallaccount(self) -> AccountResponse[GetAllAccountResponse]:
+    def getallaccount(self) -> GetAllAccountResponse:
         """接口英文名：getAllAccount
 
         该接口用于获取所有绑定的物流账号。
 
-        :returns: GetAllAccountResponse 对象，包含 count、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAllAccountResponse]
+        :returns: GetAllAccountResponse 对象，包含 count、list。
+        :rtype: GetAllAccountResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -302,17 +296,17 @@ class ExpressByBusinessAPI(MiniAppAPI):
         return self._encryptable_request(
             "GET",
             "/cgi-bin/express/business/account/getall",
-            result_processor=account_response_parser(GetAllAccountResponse),
+            result_processor=response_parser(GetAllAccountResponse),
         )
 
     @validate_request
-    def getalldelivery(self) -> AccountResponse[GetAllDeliveryResponse]:
+    def getalldelivery(self) -> GetAllDeliveryResponse:
         """接口英文名：getAllDelivery
 
         该接口用于获取支持的快递公司列表。
 
-        :returns: GetAllDeliveryResponse 对象，包含 count、data。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAllDeliveryResponse]
+        :returns: GetAllDeliveryResponse 对象，包含 count、data。
+        :rtype: GetAllDeliveryResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -323,7 +317,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         return self._encryptable_request(
             "GET",
             "/cgi-bin/express/business/delivery/getall",
-            result_processor=account_response_parser(GetAllDeliveryResponse),
+            result_processor=response_parser(GetAllDeliveryResponse),
         )
 
     @validate_request
@@ -335,7 +329,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         openid: Optional[str] = None,
         waybill_id: Optional[str] = None,
         print_type: Optional[int] = 0,
-    ) -> AccountResponse[GetOrderResponse]:
+    ) -> GetOrderResponse:
         """接口英文名：getOrder
 
         该接口用于获取运单数据。
@@ -350,8 +344,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type waybill_id: Optional[str]
         :param print_type: 本次获取的打印面单类型：0 二联单（默认），1 一联单。
         :type print_type: Optional[int]
-        :returns: GetOrderResponse 对象，包含 print_html、waybill_data、order_id、delivery_id 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderResponse]
+        :returns: GetOrderResponse 对象，包含 print_html、waybill_data、order_id、delivery_id 等字段。
+        :rtype: GetOrderResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -368,7 +362,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
                 waybill_id=waybill_id,
                 print_type=print_type,
             ).to_payload(),
-            result_processor=account_response_parser(GetOrderResponse),
+            result_processor=response_parser(GetOrderResponse),
         )
 
     @validate_request
@@ -379,7 +373,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         *,
         openid: Optional[str] = None,
         order_id: Optional[str] = None,
-    ) -> AccountResponse[GetPathResponse]:
+    ) -> GetPathResponse:
         """接口英文名：getPath
 
         该接口用于查询运单轨迹。
@@ -392,8 +386,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type openid: Optional[str]
         :param order_id: 订单标识。
         :type order_id: Optional[str]
-        :returns: GetPathResponse 对象，包含 openid、delivery_id、waybill_id、path_item_num 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPathResponse]
+        :returns: GetPathResponse 对象，包含 openid、delivery_id、waybill_id、path_item_num 等字段。
+        :rtype: GetPathResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -409,17 +403,17 @@ class ExpressByBusinessAPI(MiniAppAPI):
                 waybill_id=waybill_id,
                 order_id=order_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetPathResponse),
+            result_processor=response_parser(GetPathResponse),
         )
 
     @validate_request
-    def getprinter(self) -> AccountResponse[GetPrinterResponse]:
+    def getprinter(self) -> GetPrinterResponse:
         """接口英文名：getPrinter
 
         该接口用于获取打印员。
 
-        :returns: GetPrinterResponse 对象，包含 count、openid、tagid_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPrinterResponse]
+        :returns: GetPrinterResponse 对象，包含 count、openid、tagid_list。
+        :rtype: GetPrinterResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -430,13 +424,11 @@ class ExpressByBusinessAPI(MiniAppAPI):
         return self._encryptable_request(
             "GET",
             "/cgi-bin/express/business/printer/getall",
-            result_processor=account_response_parser(GetPrinterResponse),
+            result_processor=response_parser(GetPrinterResponse),
         )
 
     @validate_request
-    def getquota(
-        self, delivery_id: str, biz_id: str
-    ) -> AccountResponse[GetQuotaResponse]:
+    def getquota(self, delivery_id: str, biz_id: str) -> GetQuotaResponse:
         """接口英文名：getQuota
 
         该接口用于获取电子面单余额。
@@ -445,8 +437,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type delivery_id: str
         :param biz_id: 快递公司客户编码。
         :type biz_id: str
-        :returns: GetQuotaResponse 对象中的 quota_num 表示电子面单余额。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetQuotaResponse]
+        :returns: GetQuotaResponse 对象中的 quota_num 表示电子面单余额。
+        :rtype: GetQuotaResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -457,7 +449,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/business/quota/get",
             json=GetQuotaRequest(delivery_id=delivery_id, biz_id=biz_id).to_payload(),
-            result_processor=account_response_parser(GetQuotaResponse),
+            result_processor=response_parser(GetQuotaResponse),
         )
 
     @validate_request

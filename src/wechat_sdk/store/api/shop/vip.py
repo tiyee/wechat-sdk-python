@@ -1,8 +1,5 @@
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.vip import (
     GetUserInfoRequest,
@@ -18,17 +15,15 @@ from wechat_sdk.store.models.shop.vip import (
 
 class VipAPI(StoreAPI):
     @validate_request
-    def getvipuserscore(
-        self, *, openid: str
-    ) -> AccountResponse[GetVipUserScoreResponse]:
+    def getvipuserscore(self, *, openid: str) -> GetVipUserScoreResponse:
         """接口英文名：getvipuserscore
 
         该接口用于获取用户积分。
 
         :param openid: 用户 openid。
         :type openid: str
-        :returns: GetVipUserScoreResponse 对象中的 info 表示用户积分信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetVipUserScoreResponse]
+        :returns: GetVipUserScoreResponse 对象中的 info 表示用户积分信息。
+        :rtype: GetVipUserScoreResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/vip/api_getvipuserscore.md
         """
@@ -36,19 +31,19 @@ class VipAPI(StoreAPI):
             "POST",
             "/channels/ec/vip/user/score/get",
             json=GetVipUserScoreRequest(openid=openid).to_payload(),
-            result_processor=account_response_parser(GetVipUserScoreResponse),
+            result_processor=response_parser(GetVipUserScoreResponse),
         )
 
     @validate_request
-    def getuserinfo(self, *, openid: str) -> AccountResponse[GetUserInfoResponse]:
+    def getuserinfo(self, *, openid: str) -> GetUserInfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于获取用户信息。
 
         :param openid: 用户 openid。
         :type openid: str
-        :returns: GetUserInfoResponse 对象中的 info 表示用户信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserInfoResponse]
+        :returns: GetUserInfoResponse 对象中的 info 表示用户信息。
+        :rtype: GetUserInfoResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/vip/api_getuserinfo.md
         """
@@ -56,13 +51,11 @@ class VipAPI(StoreAPI):
             "POST",
             "/channels/ec/vip/user/info/get",
             json=GetUserInfoRequest(openid=openid).to_payload(),
-            result_processor=account_response_parser(GetUserInfoResponse),
+            result_processor=response_parser(GetUserInfoResponse),
         )
 
     @validate_request
-    def getuserlist(
-        self, *, page_num: int, page_size: int
-    ) -> AccountResponse[GetUserListResponse]:
+    def getuserlist(self, *, page_num: int, page_size: int) -> GetUserListResponse:
         """接口英文名：getuserlist
 
         该接口用于获取用户列表。
@@ -71,8 +64,8 @@ class VipAPI(StoreAPI):
         :type page_num: int
         :param page_size: 每页数量，最大 200。
         :type page_size: int
-        :returns: GetUserListResponse 对象，包含 list、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserListResponse]
+        :returns: GetUserListResponse 对象，包含 list、total_num。
+        :rtype: GetUserListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/vip/api_getuserlist.md
         """
@@ -82,13 +75,13 @@ class VipAPI(StoreAPI):
             json=GetUserListRequest(
                 page_num=page_num, page_size=page_size
             ).to_payload(),
-            result_processor=account_response_parser(GetUserListResponse),
+            result_processor=response_parser(GetUserListResponse),
         )
 
     @validate_request
     def getuserscoreflowrecord(
         self, *, openid: str, page_num: int, page_size: int
-    ) -> AccountResponse[GetUserScoreFlowRecordResponse]:
+    ) -> GetUserScoreFlowRecordResponse:
         """接口英文名：getuserscoreflowrecord
 
         该接口用于获取用户积分流水。
@@ -99,8 +92,8 @@ class VipAPI(StoreAPI):
         :type page_num: int
         :param page_size: 每页数量。
         :type page_size: int
-        :returns: GetUserScoreFlowRecordResponse 对象，包含 list、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserScoreFlowRecordResponse]
+        :returns: GetUserScoreFlowRecordResponse 对象，包含 list、total_num。
+        :rtype: GetUserScoreFlowRecordResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/vip/api_getuserscoreflowrecord.md
         """
@@ -110,5 +103,5 @@ class VipAPI(StoreAPI):
             json=GetUserScoreFlowRecordRequest(
                 openid=openid, page_num=page_num, page_size=page_size
             ).to_payload(),
-            result_processor=account_response_parser(GetUserScoreFlowRecordResponse),
+            result_processor=response_parser(GetUserScoreFlowRecordResponse),
         )

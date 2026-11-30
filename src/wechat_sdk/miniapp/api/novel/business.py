@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.novel.business import (
     AuditBookRequest,
@@ -61,7 +57,7 @@ class BusinessAPI(MiniAppAPI):
     @validate_request
     def batchcreatechapter(
         self, book_id: str, chapter_list: List[JSON]
-    ) -> AccountResponse[BatchCreateChapterResponse]:
+    ) -> BatchCreateChapterResponse:
         """接口英文名：batchCreateChapter
 
         该接口用于批量上传章节。
@@ -78,8 +74,8 @@ class BusinessAPI(MiniAppAPI):
             - custom_info（str，自定义信息）
 
         :type chapter_list: List[JSON]
-        :returns: BatchCreateChapterResponse 对象，包含 chapter_id、conflict_original_id_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BatchCreateChapterResponse]
+        :returns: BatchCreateChapterResponse 对象，包含 chapter_id、conflict_original_id_list。
+        :rtype: BatchCreateChapterResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -92,7 +88,7 @@ class BusinessAPI(MiniAppAPI):
             json=BatchCreateChapterRequest(
                 book_id=book_id, chapter_list=chapter_list
             ).to_payload(),
-            result_processor=account_response_parser(BatchCreateChapterResponse),
+            result_processor=response_parser(BatchCreateChapterResponse),
         )
 
     @validate_request
@@ -112,7 +108,7 @@ class BusinessAPI(MiniAppAPI):
         custom_info: Optional[str] = None,
         keyword_list: Optional[List[Any]] = None,
         awesome_paragraph: Optional[str] = None,
-    ) -> AccountResponse[CreateBookResponse]:
+    ) -> CreateBookResponse:
         """接口英文名：createBook
 
         该接口用于创建作品。
@@ -143,8 +139,8 @@ class BusinessAPI(MiniAppAPI):
         :type keyword_list: Optional[List[Any]]
         :param awesome_paragraph: 精彩片段。
         :type awesome_paragraph: Optional[str]
-        :returns: CreateBookResponse 对象中的 book_id 表示作品id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateBookResponse]
+        :returns: CreateBookResponse 对象中的 book_id 表示作品id。
+        :rtype: CreateBookResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -169,13 +165,11 @@ class BusinessAPI(MiniAppAPI):
                 keyword_list=keyword_list,
                 awesome_paragraph=awesome_paragraph,
             ).to_payload(),
-            result_processor=account_response_parser(CreateBookResponse),
+            result_processor=response_parser(CreateBookResponse),
         )
 
     @validate_request
-    def createchapter(
-        self, book_id: str, chapter: JSON
-    ) -> AccountResponse[CreateChapterResponse]:
+    def createchapter(self, book_id: str, chapter: JSON) -> CreateChapterResponse:
         """接口英文名：createChapter
 
         该接口用于上传章节。
@@ -191,8 +185,8 @@ class BusinessAPI(MiniAppAPI):
             - custom_info（str，自定义信息）
 
         :type chapter: JSON
-        :returns: CreateChapterResponse 对象中的 chapter_id 表示章节id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateChapterResponse]
+        :returns: CreateChapterResponse 对象中的 chapter_id 表示章节id。
+        :rtype: CreateChapterResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -203,7 +197,7 @@ class BusinessAPI(MiniAppAPI):
             "POST",
             "/wxa/book/createchapter",
             json=CreateChapterRequest(book_id=book_id, chapter=chapter).to_payload(),
-            result_processor=account_response_parser(CreateChapterResponse),
+            result_processor=response_parser(CreateChapterResponse),
         )
 
     @validate_request
@@ -263,7 +257,7 @@ class BusinessAPI(MiniAppAPI):
         book_id: Optional[str] = None,
         need_edited_data: Optional[bool] = None,
         original_id: Optional[str] = None,
-    ) -> AccountResponse[GetBookResponse]:
+    ) -> GetBookResponse:
         """接口英文名：getBook
 
         该接口用于获取作品信息。
@@ -274,8 +268,8 @@ class BusinessAPI(MiniAppAPI):
         :type need_edited_data: Optional[bool]
         :param original_id: 提供方作品主键，与作品id二选一。
         :type original_id: Optional[str]
-        :returns: GetBookResponse 对象中的 book 表示作品信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBookResponse]
+        :returns: GetBookResponse 对象中的 book 表示作品信息。
+        :rtype: GetBookResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -290,7 +284,7 @@ class BusinessAPI(MiniAppAPI):
                 need_edited_data=need_edited_data,
                 original_id=original_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetBookResponse),
+            result_processor=response_parser(GetBookResponse),
         )
 
     @validate_request
@@ -300,7 +294,7 @@ class BusinessAPI(MiniAppAPI):
         book_id: Optional[str] = None,
         chapter_id: Optional[str] = None,
         need_edited_data: Optional[bool] = None,
-    ) -> AccountResponse[GetChapterResponse]:
+    ) -> GetChapterResponse:
         """接口英文名：getChapter
 
         该接口用于获取章节信息。
@@ -311,8 +305,8 @@ class BusinessAPI(MiniAppAPI):
         :type chapter_id: Optional[str]
         :param need_edited_data: true：编辑版信息，false：发布版信息。
         :type need_edited_data: Optional[bool]
-        :returns: GetChapterResponse 对象中的 chapter 表示章节信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetChapterResponse]
+        :returns: GetChapterResponse 对象中的 chapter 表示章节信息。
+        :rtype: GetChapterResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -327,7 +321,7 @@ class BusinessAPI(MiniAppAPI):
                 chapter_id=chapter_id,
                 need_edited_data=need_edited_data,
             ).to_payload(),
-            result_processor=account_response_parser(GetChapterResponse),
+            result_processor=response_parser(GetChapterResponse),
         )
 
     @validate_request
@@ -338,7 +332,7 @@ class BusinessAPI(MiniAppAPI):
         offset: Optional[int] = None,
         last_id: Optional[int] = None,
         need_edited_data: Optional[bool] = None,
-    ) -> AccountResponse[ListBookResponse]:
+    ) -> ListBookResponse:
         """接口英文名：listBook
 
         该接口用于获取作品列表。
@@ -351,8 +345,8 @@ class BusinessAPI(MiniAppAPI):
         :type last_id: Optional[int]
         :param need_edited_data: true：编辑版信息，false：发布版信息。
         :type need_edited_data: Optional[bool]
-        :returns: ListBookResponse 对象，包含 book_list、total_cnt、last_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ListBookResponse]
+        :returns: ListBookResponse 对象，包含 book_list、total_cnt、last_id。
+        :rtype: ListBookResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -368,7 +362,7 @@ class BusinessAPI(MiniAppAPI):
                 last_id=last_id,
                 need_edited_data=need_edited_data,
             ).to_payload(),
-            result_processor=account_response_parser(ListBookResponse),
+            result_processor=response_parser(ListBookResponse),
         )
 
     @validate_request
@@ -380,7 +374,7 @@ class BusinessAPI(MiniAppAPI):
         limit: Optional[int] = None,
         offset: Optional[int] = 0,
         volume_index: Optional[int] = None,
-    ) -> AccountResponse[ListChapterResponse]:
+    ) -> ListChapterResponse:
         """接口英文名：listChapter
 
         该接口用于获取章节列表。
@@ -395,8 +389,8 @@ class BusinessAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param volume_index: 分卷下标，若设置则只返回指定卷的章节列表。
         :type volume_index: Optional[int]
-        :returns: ListChapterResponse 对象，包含 chapter_list、total_cnt。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ListChapterResponse]
+        :returns: ListChapterResponse 对象，包含 chapter_list、total_cnt。
+        :rtype: ListChapterResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -413,7 +407,7 @@ class BusinessAPI(MiniAppAPI):
                 offset=offset,
                 volume_index=volume_index,
             ).to_payload(),
-            result_processor=account_response_parser(ListChapterResponse),
+            result_processor=response_parser(ListChapterResponse),
         )
 
     @validate_request
@@ -455,7 +449,7 @@ class BusinessAPI(MiniAppAPI):
     @validate_request
     def replacechapter(
         self, book_id: str, chapter_id: str, new_chapter_title: str, new_content: str
-    ) -> AccountResponse[ReplaceChapterResponse]:
+    ) -> ReplaceChapterResponse:
         """接口英文名：replaceChapter
 
         该接口用于替换章节。
@@ -468,8 +462,8 @@ class BusinessAPI(MiniAppAPI):
         :type new_chapter_title: str
         :param new_content: 新章节内容。
         :type new_content: str
-        :returns: ReplaceChapterResponse 对象中的 new_chapter_id 表示替换后新章节id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ReplaceChapterResponse]
+        :returns: ReplaceChapterResponse 对象中的 new_chapter_id 表示替换后新章节id。
+        :rtype: ReplaceChapterResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -485,7 +479,7 @@ class BusinessAPI(MiniAppAPI):
                 new_chapter_title=new_chapter_title,
                 new_content=new_content,
             ).to_payload(),
-            result_processor=account_response_parser(ReplaceChapterResponse),
+            result_processor=response_parser(ReplaceChapterResponse),
         )
 
     @validate_request

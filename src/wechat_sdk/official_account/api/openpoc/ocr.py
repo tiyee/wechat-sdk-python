@@ -3,10 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.openpoc.ocr import (
     BankCardOcrResponse,
     BizLicenseOcrResponse,
@@ -30,7 +27,7 @@ class OCRAPI(OfficialAccountAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[BankCardOcrResponse]:
+    ) -> BankCardOcrResponse:
         """接口英文名：bankcardOcr
 
         该接口用于从银行卡图片中识别卡号等卡面信息。
@@ -39,8 +36,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: BankCardOcrResponse 对象中的 number 表示银行卡号。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BankCardOcrResponse]
+        :returns: BankCardOcrResponse 对象中的 number 表示银行卡号。
+        :rtype: BankCardOcrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -53,7 +50,7 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/bankcard",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(BankCardOcrResponse),
+            result_processor=response_parser(BankCardOcrResponse),
         )
 
     @validate_request
@@ -62,7 +59,7 @@ class OCRAPI(OfficialAccountAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[BizLicenseOcrResponse]:
+    ) -> BizLicenseOcrResponse:
         """接口英文名：bizlicenseOcr
 
         该接口用于从营业执照图片中识别企业登记信息。
@@ -71,8 +68,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: BizLicenseOcrResponse 对象，包含 reg_num、serial、legal_representative、enterprise_name 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BizLicenseOcrResponse]
+        :returns: BizLicenseOcrResponse 对象，包含 reg_num、serial、legal_representative、enterprise_name 等字段。
+        :rtype: BizLicenseOcrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -85,7 +82,7 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/bizlicense",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(BizLicenseOcrResponse),
+            result_processor=response_parser(BizLicenseOcrResponse),
         )
 
     @validate_request
@@ -94,7 +91,7 @@ class OCRAPI(OfficialAccountAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[CommocrResponse]:
+    ) -> CommocrResponse:
         """接口英文名：commocr
 
         该接口用于识别图片中的通用印刷体文字。
@@ -103,8 +100,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: CommocrResponse 对象，包含 items、img_size。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CommocrResponse]
+        :returns: CommocrResponse 对象，包含 items、img_size。
+        :rtype: CommocrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -117,7 +114,7 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/comm",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(CommocrResponse),
+            result_processor=response_parser(CommocrResponse),
         )
 
     @validate_request
@@ -126,7 +123,7 @@ class OCRAPI(OfficialAccountAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[DrivinglicenseocrResponse]:
+    ) -> DrivinglicenseocrResponse:
         """接口英文名：drivinglicenseocr
 
         该接口用于从驾驶证图片中识别驾驶人及证件信息。
@@ -135,8 +132,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: DrivinglicenseocrResponse 对象，包含 id_num、name、sex、address 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DrivinglicenseocrResponse]
+        :returns: DrivinglicenseocrResponse 对象，包含 id_num、name、sex、address 等字段。
+        :rtype: DrivinglicenseocrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -149,7 +146,7 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/drivinglicense",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(DrivinglicenseocrResponse),
+            result_processor=response_parser(DrivinglicenseocrResponse),
         )
 
     @validate_request
@@ -158,7 +155,7 @@ class OCRAPI(OfficialAccountAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[DrivingocrResponse]:
+    ) -> DrivingocrResponse:
         """接口英文名：drivingocr
 
         该接口用于从机动车行驶证图片中识别车辆及证件信息。
@@ -167,8 +164,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: DrivingocrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DrivingocrResponse]
+        :returns: DrivingocrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。
+        :rtype: DrivingocrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -181,7 +178,7 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/driving",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(DrivingocrResponse),
+            result_processor=response_parser(DrivingocrResponse),
         )
 
     @validate_request
@@ -191,7 +188,7 @@ class OCRAPI(OfficialAccountAPI):
         img_url: Optional[str] = None,
         type: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[IdCardOcrResponse]:
+    ) -> IdCardOcrResponse:
         """接口英文名：idcardOcr
 
         该接口用于识别身份证正面或反面的证件信息。
@@ -202,8 +199,8 @@ class OCRAPI(OfficialAccountAPI):
         :type type: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: IdCardOcrResponse 对象，包含 type、name、id、valid_date 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[IdCardOcrResponse]
+        :returns: IdCardOcrResponse 对象，包含 type、name、id、valid_date 等字段。
+        :rtype: IdCardOcrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -216,7 +213,7 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/idcard",
             img,
             params=parse_query(IdcardOcrParams, {"img_url": img_url, "type": type}),
-            result_processor=account_response_parser(IdCardOcrResponse),
+            result_processor=response_parser(IdCardOcrResponse),
         )
 
     @validate_request
@@ -225,7 +222,7 @@ class OCRAPI(OfficialAccountAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[MenuOcrResponse]:
+    ) -> MenuOcrResponse:
         """接口英文名：menuOcr
 
         该接口用于识别纸质菜单图片中的菜品信息。
@@ -234,8 +231,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: 图片文件，文件大小限制：小于2M。
         :type img: Optional[File]
-        :returns: MenuOcrResponse 对象中的 content 表示识别的信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[MenuOcrResponse]
+        :returns: MenuOcrResponse 对象中的 content 表示识别的信息。
+        :rtype: MenuOcrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方暂不支持购买额外额度。
@@ -248,5 +245,5 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/menu",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(MenuOcrResponse),
+            result_processor=response_parser(MenuOcrResponse),
         )

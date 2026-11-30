@@ -1,11 +1,7 @@
 from typing import List
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_delivery.delivery import (
     DeliveryCompensationRequest,
@@ -90,15 +86,15 @@ class DeliveryAPI(StoreAPI):
     @validate_request
     def getdeliverycompanylistnew(
         self, *, ewaybill_only: bool
-    ) -> AccountResponse[GetDeliveryCompanyListNewResponse]:
+    ) -> GetDeliveryCompanyListNewResponse:
         """接口英文名：getdeliverycompanylistnew
 
         该接口用于获取快递公司列表。
 
         :param ewaybill_only: 是否仅返回支持电子面单功能的快递公司。
         :type ewaybill_only: bool
-        :returns: GetDeliveryCompanyListNewResponse 对象中的 company_list 表示快递公司列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDeliveryCompanyListNewResponse]
+        :returns: GetDeliveryCompanyListNewResponse 对象中的 company_list 表示快递公司列表。
+        :rtype: GetDeliveryCompanyListNewResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-delivery/delivery/api_getdeliverycompanylistnew.md
         """
@@ -108,5 +104,5 @@ class DeliveryAPI(StoreAPI):
             json=GetDeliveryCompanyListNewRequest(
                 ewaybill_only=ewaybill_only
             ).to_payload(),
-            result_processor=account_response_parser(GetDeliveryCompanyListNewResponse),
+            result_processor=response_parser(GetDeliveryCompanyListNewResponse),
         )

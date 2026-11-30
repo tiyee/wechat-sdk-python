@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.user_info.internet import (
     GetUserEncryptKeyResponse,
@@ -21,7 +18,7 @@ class InternetAPI(MiniAppAPI):
         *,
         session_key: Optional[str] = None,
         sig_method: str = "hmac_sha256",
-    ) -> AccountResponse[GetUserEncryptKeyResponse]:
+    ) -> GetUserEncryptKeyResponse:
         """接口英文名：getUserEncryptKey
 
         该接口用于获取用户encryptKey。
@@ -34,8 +31,8 @@ class InternetAPI(MiniAppAPI):
         :type session_key: Optional[str]
         :param sig_method: 签名方法，只支持 hmac_sha256。
         :type sig_method: str
-        :returns: GetUserEncryptKeyResponse 对象中的 key_info_list 表示用户最近三次的加密key列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserEncryptKeyResponse]
+        :returns: GetUserEncryptKeyResponse 对象中的 key_info_list 表示用户最近三次的加密key列表。
+        :rtype: GetUserEncryptKeyResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -54,5 +51,5 @@ class InternetAPI(MiniAppAPI):
                     "sig_method": sig_method,
                 },
             ),
-            result_processor=account_response_parser(GetUserEncryptKeyResponse),
+            result_processor=response_parser(GetUserEncryptKeyResponse),
         )

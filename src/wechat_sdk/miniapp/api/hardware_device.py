@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.hardware_device import (
     ActiveLicenseDeviceRequest,
@@ -33,7 +29,7 @@ class HardwareDeviceAPI(MiniAppAPI):
     @validate_request
     def activelicensedevice(
         self, device_list: List[JSON], pkg_type: int = 0
-    ) -> AccountResponse[ActiveLicenseDeviceResponse]:
+    ) -> ActiveLicenseDeviceResponse:
         """接口英文名：activeLicenseDevice
 
         该接口用于激活设备license。
@@ -48,8 +44,8 @@ class HardwareDeviceAPI(MiniAppAPI):
         :type device_list: List[JSON]
         :param pkg_type: 资源包类型，0：测试体验包（默认），1：A 类设备，2：B 类设备，3：C 类设备，4：D 类设备，5：E类设备。
         :type pkg_type: int
-        :returns: ActiveLicenseDeviceResponse 对象中的 device_list 表示设备列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ActiveLicenseDeviceResponse]
+        :returns: ActiveLicenseDeviceResponse 对象中的 device_list 表示设备列表。
+        :rtype: ActiveLicenseDeviceResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -62,7 +58,7 @@ class HardwareDeviceAPI(MiniAppAPI):
             json=ActiveLicenseDeviceRequest(
                 device_list=device_list, pkg_type=pkg_type
             ).to_payload(),
-            result_processor=account_response_parser(ActiveLicenseDeviceResponse),
+            result_processor=response_parser(ActiveLicenseDeviceResponse),
         )
 
     @validate_request
@@ -72,7 +68,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         device_list: List[JSON],
         *,
         force_add: Optional[bool] = None,
-    ) -> AccountResponse[AddIotGroupDeviceResponse]:
+    ) -> AddIotGroupDeviceResponse:
         """接口英文名：addIotGroupDevice
 
         该接口用于设备组添加设备。
@@ -88,8 +84,8 @@ class HardwareDeviceAPI(MiniAppAPI):
         :type device_list: List[JSON]
         :param force_add: 是否强制更新设备列表，等于 true 时将已存在其它设备组中的设备移除并添加到当前设备组，慎用。
         :type force_add: Optional[bool]
-        :returns: AddIotGroupDeviceResponse 对象中的 device_list 表示设备列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddIotGroupDeviceResponse]
+        :returns: AddIotGroupDeviceResponse 对象中的 device_list 表示设备列表。
+        :rtype: AddIotGroupDeviceResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -102,13 +98,13 @@ class HardwareDeviceAPI(MiniAppAPI):
             json=AddIotGroupDeviceRequest(
                 group_id=group_id, device_list=device_list, force_add=force_add
             ).to_payload(),
-            result_processor=account_response_parser(AddIotGroupDeviceResponse),
+            result_processor=response_parser(AddIotGroupDeviceResponse),
         )
 
     @validate_request
     def createiotgroupid(
         self, model_id: str, group_name: str
-    ) -> AccountResponse[CreateIotGroupIdResponse]:
+    ) -> CreateIotGroupIdResponse:
         """接口英文名：createIotGroupId
 
         该接口用于创建设备组。
@@ -117,8 +113,8 @@ class HardwareDeviceAPI(MiniAppAPI):
         :type model_id: str
         :param group_name: 设备组的名称（创建时时决定，无法修改）。
         :type group_name: str
-        :returns: CreateIotGroupIdResponse 对象中的 group_id 表示设备组的唯一标识。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateIotGroupIdResponse]
+        :returns: CreateIotGroupIdResponse 对象中的 group_id 表示设备组的唯一标识。
+        :rtype: CreateIotGroupIdResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -131,21 +127,19 @@ class HardwareDeviceAPI(MiniAppAPI):
             json=CreateIotGroupIdRequest(
                 model_id=model_id, group_name=group_name
             ).to_payload(),
-            result_processor=account_response_parser(CreateIotGroupIdResponse),
+            result_processor=response_parser(CreateIotGroupIdResponse),
         )
 
     @validate_request
-    def getiotgroupinfo(
-        self, group_id: str
-    ) -> AccountResponse[GetIotGroupInfoResponse]:
+    def getiotgroupinfo(self, group_id: str) -> GetIotGroupInfoResponse:
         """接口英文名：getIotGroupInfo
 
         该接口用于查询设备组信息。
 
         :param group_id: 设备组的唯一标识。
         :type group_id: str
-        :returns: GetIotGroupInfoResponse 对象，包含 group_name、device_list、model_id、model_type。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetIotGroupInfoResponse]
+        :returns: GetIotGroupInfoResponse 对象，包含 group_name、device_list、model_id、model_type。
+        :rtype: GetIotGroupInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -156,13 +150,13 @@ class HardwareDeviceAPI(MiniAppAPI):
             "POST",
             "/wxa/business/group/getinfo",
             json=GetIotGroupInfoRequest(group_id=group_id).to_payload(),
-            result_processor=account_response_parser(GetIotGroupInfoResponse),
+            result_processor=response_parser(GetIotGroupInfoResponse),
         )
 
     @validate_request
     def getlicensedeviceinfo(
         self, device_list: List[JSON]
-    ) -> AccountResponse[GetLicenseDeviceInfoResponse]:
+    ) -> GetLicenseDeviceInfoResponse:
         """接口英文名：getLicenseDeviceInfo
 
         该接口用于查询设备激活详情。
@@ -174,8 +168,8 @@ class HardwareDeviceAPI(MiniAppAPI):
             - sn（str，设备唯一序列号）
 
         :type device_list: List[JSON]
-        :returns: GetLicenseDeviceInfoResponse 对象中的 device_list 表示设备列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLicenseDeviceInfoResponse]
+        :returns: GetLicenseDeviceInfoResponse 对象中的 device_list 表示设备列表。
+        :rtype: GetLicenseDeviceInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -186,21 +180,19 @@ class HardwareDeviceAPI(MiniAppAPI):
             "POST",
             "/wxa/business/license/getdeviceinfo",
             json=GetLicenseDeviceInfoRequest(device_list=device_list).to_payload(),
-            result_processor=account_response_parser(GetLicenseDeviceInfoResponse),
+            result_processor=response_parser(GetLicenseDeviceInfoResponse),
         )
 
     @validate_request
-    def getlicensepkglist(
-        self, pkg_type: int
-    ) -> AccountResponse[GetLicensePkgListResponse]:
+    def getlicensepkglist(self, pkg_type: int) -> GetLicensePkgListResponse:
         """接口英文名：getLicensePkgList
 
         该接口用于查询license资源包列表。
 
         :param pkg_type: 资源包类型，0：测试体验包，1：A 类设备，2：B 类设备，3：C 类设备，4：D 类设备，5：E类设备。
         :type pkg_type: int
-        :returns: GetLicensePkgListResponse 对象，包含 pkg_list、max_active_number。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLicensePkgListResponse]
+        :returns: GetLicensePkgListResponse 对象，包含 pkg_list、max_active_number。
+        :rtype: GetLicensePkgListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -211,13 +203,11 @@ class HardwareDeviceAPI(MiniAppAPI):
             "POST",
             "/wxa/business/license/getpkglist",
             json=GetLicensePkgListRequest(pkg_type=pkg_type).to_payload(),
-            result_processor=account_response_parser(GetLicensePkgListResponse),
+            result_processor=response_parser(GetLicensePkgListResponse),
         )
 
     @validate_request
-    def getsnticket(
-        self, sn: str, model_id: str
-    ) -> AccountResponse[GetSnTicketResponse]:
+    def getsnticket(self, sn: str, model_id: str) -> GetSnTicketResponse:
         """接口英文名：getSnTicket
 
         该接口用于获取设备票据。
@@ -226,8 +216,8 @@ class HardwareDeviceAPI(MiniAppAPI):
         :type sn: str
         :param model_id: 设备型号 id ，通过注册设备获得。
         :type model_id: str
-        :returns: GetSnTicketResponse 对象中的 sn_ticket 表示设备票据，5分钟内有效。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSnTicketResponse]
+        :returns: GetSnTicketResponse 对象中的 sn_ticket 表示设备票据，5分钟内有效。
+        :rtype: GetSnTicketResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -238,13 +228,13 @@ class HardwareDeviceAPI(MiniAppAPI):
             "POST",
             "/wxa/getsnticket",
             json=GetSnTicketRequest(sn=sn, model_id=model_id).to_payload(),
-            result_processor=account_response_parser(GetSnTicketResponse),
+            result_processor=response_parser(GetSnTicketResponse),
         )
 
     @validate_request
     def removeiotgroupdevice(
         self, group_id: str, device_list: List[JSON]
-    ) -> AccountResponse[RemoveIotGroupDeviceResponse]:
+    ) -> RemoveIotGroupDeviceResponse:
         """接口英文名：removeIotGroupDevice
 
         该接口用于设备组删除设备。
@@ -258,8 +248,8 @@ class HardwareDeviceAPI(MiniAppAPI):
             - sn（str，设备唯一序列号）
 
         :type device_list: List[JSON]
-        :returns: RemoveIotGroupDeviceResponse 对象中的 device_list 表示设备列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RemoveIotGroupDeviceResponse]
+        :returns: RemoveIotGroupDeviceResponse 对象中的 device_list 表示设备列表。
+        :rtype: RemoveIotGroupDeviceResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -272,7 +262,7 @@ class HardwareDeviceAPI(MiniAppAPI):
             json=RemoveIotGroupDeviceRequest(
                 group_id=group_id, device_list=device_list
             ).to_payload(),
-            result_processor=account_response_parser(RemoveIotGroupDeviceResponse),
+            result_processor=response_parser(RemoveIotGroupDeviceResponse),
         )
 
     @validate_request

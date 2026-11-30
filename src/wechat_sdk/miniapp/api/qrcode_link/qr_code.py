@@ -1,15 +1,13 @@
-from typing import Optional, Union
+from typing import Optional
 
 from pydantic import Field
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import media_response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.qrcode_link.qr_code import (
     CreateQRCodeRequest,
     GetQRCodeRequest,
     GetUnlimitedQRCodeRequest,
-    StatusResponse,
     default_line_color,
 )
 
@@ -21,7 +19,7 @@ class QrCodeAPI(MiniAppAPI):
         path: str,
         *,
         width: Optional[int] = None,
-    ) -> Union[bytes, StatusResponse]:
+    ) -> bytes:
         """接口英文名：createQRCode
 
         该接口用于获取小程序二维码。
@@ -30,8 +28,8 @@ class QrCodeAPI(MiniAppAPI):
         :type path: str
         :param width: 二维码的宽度，单位 px。
         :type width: Optional[int]
-        :returns: 成功下载时返回文件字节。若微信返回 JSON，则返回通过错误码校验的 StatusResponse 对象。
-        :rtype: Union[bytes, StatusResponse]
+        :returns: 返回下载文件的原始字节。
+        :rtype: bytes
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -44,7 +42,7 @@ class QrCodeAPI(MiniAppAPI):
             "/cgi-bin/wxaapp/createwxaqrcode",
             response_decoder=self.client.response_decoder.media,
             json=CreateQRCodeRequest(path=path, width=width).to_payload(),
-            result_processor=media_response_parser(StatusResponse),
+            result_processor=self.client.result_processor.binary,
         )
 
     @validate_request
@@ -57,7 +55,7 @@ class QrCodeAPI(MiniAppAPI):
         line_color: Optional[JSON] = Field(default_factory=default_line_color),
         is_hyaline: Optional[bool] = False,
         env_version: Optional[str] = None,
-    ) -> Union[bytes, StatusResponse]:
+    ) -> bytes:
         """接口英文名：getQRCode
 
         该接口用于获取小程序码。
@@ -74,8 +72,8 @@ class QrCodeAPI(MiniAppAPI):
         :type is_hyaline: Optional[bool]
         :param env_version: 要打开的小程序版本。
         :type env_version: Optional[str]
-        :returns: 成功下载时返回文件字节。若微信返回 JSON，则返回通过错误码校验的 StatusResponse 对象。
-        :rtype: Union[bytes, StatusResponse]
+        :returns: 返回下载文件的原始字节。
+        :rtype: bytes
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -95,7 +93,7 @@ class QrCodeAPI(MiniAppAPI):
                 is_hyaline=is_hyaline,
                 env_version=env_version,
             ).to_payload(),
-            result_processor=media_response_parser(StatusResponse),
+            result_processor=self.client.result_processor.binary,
         )
 
     @validate_request
@@ -110,7 +108,7 @@ class QrCodeAPI(MiniAppAPI):
         auto_color: Optional[bool] = False,
         line_color: Optional[JSON] = Field(default_factory=default_line_color),
         is_hyaline: Optional[bool] = False,
-    ) -> Union[bytes, StatusResponse]:
+    ) -> bytes:
         """接口英文名：getUnlimitedQRCode
 
         该接口用于获取不限制的小程序码。
@@ -131,8 +129,8 @@ class QrCodeAPI(MiniAppAPI):
         :type line_color: Optional[JSON]
         :param is_hyaline: 默认是false，是否需要透明底色，为 true 时，生成透明底色的小程序。
         :type is_hyaline: Optional[bool]
-        :returns: 成功下载时返回文件字节。若微信返回 JSON，则返回通过错误码校验的 StatusResponse 对象。
-        :rtype: Union[bytes, StatusResponse]
+        :returns: 返回下载文件的原始字节。
+        :rtype: bytes
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -154,5 +152,5 @@ class QrCodeAPI(MiniAppAPI):
                 line_color=line_color,
                 is_hyaline=is_hyaline,
             ).to_payload(),
-            result_processor=media_response_parser(StatusResponse),
+            result_processor=self.client.result_processor.binary,
         )

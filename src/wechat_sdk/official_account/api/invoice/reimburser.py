@@ -1,11 +1,7 @@
 """微信公众号 invoice/reimburser 接口。"""
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.reimburser import (
     InvoicebxgetinvoiceRequest,
     InvoicebxgetinvoiceResponse,
@@ -24,7 +20,7 @@ class ReimburserAPI(OfficialAccountAPI):
     @validate_request
     def invoicebxgetinvoice(
         self, card_id: str, encrypt_code: str
-    ) -> AccountResponse[InvoicebxgetinvoiceResponse]:
+    ) -> InvoicebxgetinvoiceResponse:
         """接口英文名：invoicebxgetinvoice
 
         该接口用于查询用户提交报销的单张电子发票详情及 PDF 信息。
@@ -33,8 +29,8 @@ class ReimburserAPI(OfficialAccountAPI):
         :type card_id: str
         :param encrypt_code: 加密的卡券码。
         :type encrypt_code: str
-        :returns: InvoicebxgetinvoiceResponse 对象，包含 card_id、begin_time、end_time、openid 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvoicebxgetinvoiceResponse]
+        :returns: InvoicebxgetinvoiceResponse 对象，包含 card_id、begin_time、end_time、openid 等字段。
+        :rtype: InvoicebxgetinvoiceResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicebxgetinvoice.html
@@ -48,7 +44,7 @@ class ReimburserAPI(OfficialAccountAPI):
             json=InvoicebxgetinvoiceRequest(
                 card_id=card_id, encrypt_code=encrypt_code
             ).to_payload(),
-            result_processor=account_response_parser(InvoicebxgetinvoiceResponse),
+            result_processor=response_parser(InvoicebxgetinvoiceResponse),
         )
 
     @validate_request
@@ -88,15 +84,15 @@ class ReimburserAPI(OfficialAccountAPI):
     @validate_request
     def invoicereimbursegetinvoicebatch(
         self, item_list: list[JSON]
-    ) -> AccountResponse[InvoiceReimburseGetInvoiceBatchResponse]:
+    ) -> InvoiceReimburseGetInvoiceBatchResponse:
         """接口英文名：invoicereimbursegetinvoicebatch
 
         该接口用于批量查询用户提交报销的电子发票详情及 PDF 信息。
 
         :param item_list: 待查询的发票列表，每项包含 card_id（发票卡券 ID）和 encrypt_code（发票卡券的加密代码），均为字符串。
         :type item_list: list[JSON]
-        :returns: InvoiceReimburseGetInvoiceBatchResponse 对象中的 item_list 表示发票信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvoiceReimburseGetInvoiceBatchResponse]
+        :returns: InvoiceReimburseGetInvoiceBatchResponse 对象中的 item_list 表示发票信息。
+        :rtype: InvoiceReimburseGetInvoiceBatchResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicereimbursegetinvoicebatch.html
@@ -110,9 +106,7 @@ class ReimburserAPI(OfficialAccountAPI):
             json=InvoiceReimburseGetInvoiceBatchRequest(
                 item_list=item_list
             ).to_payload(),
-            result_processor=account_response_parser(
-                InvoiceReimburseGetInvoiceBatchResponse
-            ),
+            result_processor=response_parser(InvoiceReimburseGetInvoiceBatchResponse),
         )
 
     @validate_request

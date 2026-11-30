@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.notify.notify import (
     AddWxaNewTemplateRequest,
     AddWxaNewTemplateResponse,
@@ -30,7 +26,7 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
     @validate_request
     def addwxanewtemplate(
         self, tid: str, kidList: list[int], sceneDesc: str
-    ) -> AccountResponse[AddWxaNewTemplateResponse]:
+    ) -> AddWxaNewTemplateResponse:
         """接口英文名：addwxanewtemplate
 
         该接口用于从公共模板库选取关键词，生成账号可用的订阅通知模板。
@@ -41,8 +37,8 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         :type kidList: list[int]
         :param sceneDesc: 服务场景描述，15个字以内。
         :type sceneDesc: str
-        :returns: AddWxaNewTemplateResponse 对象中的 priTmplId 表示添加至帐号下的模板id，发送小程序订阅消息时所需。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddWxaNewTemplateResponse]
+        :returns: AddWxaNewTemplateResponse 对象中的 priTmplId 表示添加至帐号下的模板id，发送小程序订阅消息时所需。
+        :rtype: AddWxaNewTemplateResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/notify/api_addwxanewtemplate.html
@@ -54,7 +50,7 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
             json=AddWxaNewTemplateRequest(
                 tid=tid, kidList=kidList, sceneDesc=sceneDesc
             ).to_payload(),
-            result_processor=account_response_parser(AddWxaNewTemplateResponse),
+            result_processor=response_parser(AddWxaNewTemplateResponse),
         )
 
     @validate_request
@@ -80,13 +76,13 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getcategory(self) -> AccountResponse[GetCategoryResponse]:
+    def getcategory(self) -> GetCategoryResponse:
         """接口英文名：getCategory
 
         该接口用于查询账号所属类目，以便查找可选用的公共订阅通知模板。
 
-        :returns: GetCategoryResponse 对象，业务结果位于 data，其中的字段有 id、name。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCategoryResponse]
+        :returns: GetCategoryResponse 对象，业务结果位于 data，其中的字段有 id、name。
+        :rtype: GetCategoryResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/notify/api_getcategory.html
@@ -95,21 +91,19 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/wxaapi/newtmpl/getcategory",
-            result_processor=account_response_parser(GetCategoryResponse),
+            result_processor=response_parser(GetCategoryResponse),
         )
 
     @validate_request
-    def getpubnewtemplatekeywords(
-        self, tid: str
-    ) -> AccountResponse[GetPubnewtemplatekeywordsResponse]:
+    def getpubnewtemplatekeywords(self, tid: str) -> GetPubnewtemplatekeywordsResponse:
         """接口英文名：getpubnewtemplatekeywords
 
         该接口用于查询指定公共订阅通知模板可选用的关键词。
 
         :param tid: 模板标题 id，可通过接口获取。
         :type tid: str
-        :returns: GetPubnewtemplatekeywordsResponse 对象，包含 count、data。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPubnewtemplatekeywordsResponse]
+        :returns: GetPubnewtemplatekeywordsResponse 对象，包含 count、data。
+        :rtype: GetPubnewtemplatekeywordsResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/notify/api_getpubnewtemplatekeywords.html
@@ -119,13 +113,13 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
             "GET",
             "/wxaapi/newtmpl/getpubtemplatekeywords",
             params=parse_query(TemplateKeywordsParams, {"tid": tid}),
-            result_processor=account_response_parser(GetPubnewtemplatekeywordsResponse),
+            result_processor=response_parser(GetPubnewtemplatekeywordsResponse),
         )
 
     @validate_request
     def getpubnewtemplatetitles(
         self, ids: str, start: int, limit: int
-    ) -> AccountResponse[GetPubNewTemplatetitlesResponse]:
+    ) -> GetPubNewTemplatetitlesResponse:
         """接口英文名：getPubNewTemplatetitles
 
         该接口用于按账号类目查询公共订阅通知模板列表。
@@ -136,8 +130,8 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         :type start: int
         :param limit: 用于分页，表示拉取 limit 条记录。
         :type limit: int
-        :returns: GetPubNewTemplatetitlesResponse 对象，包含 count、data。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPubNewTemplatetitlesResponse]
+        :returns: GetPubNewTemplatetitlesResponse 对象，包含 count、data。
+        :rtype: GetPubNewTemplatetitlesResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/notify/api_getpubnewtemplatetitles.html
@@ -149,17 +143,17 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
             params=parse_query(
                 TemplateTitlesParams, {"ids": ids, "start": start, "limit": limit}
             ),
-            result_processor=account_response_parser(GetPubNewTemplatetitlesResponse),
+            result_processor=response_parser(GetPubNewTemplatetitlesResponse),
         )
 
     @validate_request
-    def getwxapubnewtemplate(self) -> AccountResponse[GetWxaPubNewTemplateResponse]:
+    def getwxapubnewtemplate(self) -> GetWxaPubNewTemplateResponse:
         """接口英文名：getwxapubnewtemplate
 
         该接口用于查询当前账号已选用的订阅通知模板。
 
-        :returns: GetWxaPubNewTemplateResponse 对象，业务结果位于 data，其中的字段有 priTmplId、title、content。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWxaPubNewTemplateResponse]
+        :returns: GetWxaPubNewTemplateResponse 对象，业务结果位于 data，其中的字段有 priTmplId、title、content。
+        :rtype: GetWxaPubNewTemplateResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/notify/api_getwxapubnewtemplate.html
@@ -168,7 +162,7 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/wxaapi/newtmpl/gettemplate",
-            result_processor=account_response_parser(GetWxaPubNewTemplateResponse),
+            result_processor=response_parser(GetWxaPubNewTemplateResponse),
         )
 
     @validate_request

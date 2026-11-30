@@ -1,8 +1,5 @@
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.red_packet_cover import (
     GetRedPacketCoverUrlRequest,
@@ -14,7 +11,7 @@ class RedPacketCoverAPI(MiniAppAPI):
     @validate_request
     def getredpacketcoverurl(
         self, openid: str, ctoken: str
-    ) -> AccountResponse[GetRedPacketCoverUrlResponse]:
+    ) -> GetRedPacketCoverUrlResponse:
         """接口英文名：getRedPacketCoverUrl
 
         该接口用于获取微信红包封面。
@@ -23,8 +20,8 @@ class RedPacketCoverAPI(MiniAppAPI):
         :type openid: str
         :param ctoken: 在红包封面平台获取发放ctoken（需要指定可以发放的appid）。
         :type ctoken: str
-        :returns: GetRedPacketCoverUrlResponse 对象，业务结果位于 data，其中的字段有 url。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetRedPacketCoverUrlResponse]
+        :returns: GetRedPacketCoverUrlResponse 对象，业务结果位于 data，其中的字段有 url。
+        :rtype: GetRedPacketCoverUrlResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -35,5 +32,5 @@ class RedPacketCoverAPI(MiniAppAPI):
             "POST",
             "/redpacketcover/wxapp/cover_url/get_by_token",
             json=GetRedPacketCoverUrlRequest(openid=openid, ctoken=ctoken).to_payload(),
-            result_processor=account_response_parser(GetRedPacketCoverUrlResponse),
+            result_processor=response_parser(GetRedPacketCoverUrlResponse),
         )

@@ -1,11 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.freight import (
     InsuranceFreightApplyPayRequest,
@@ -32,15 +28,15 @@ class FreightAPI(MiniAppAPI):
     @validate_request
     def insurance_freight_applypay(
         self, order_id: int
-    ) -> AccountResponse[InsuranceFreightApplyPayResponse]:
+    ) -> InsuranceFreightApplyPayResponse:
         """接口英文名：insurance_freight_applypay
 
         该接口用于申请支付。
 
         :param order_id: 充值订单id，与申请充值订单号保持一致，js等语言防止精度错误传string。
         :type order_id: int
-        :returns: InsuranceFreightApplyPayResponse 对象中的 pay_url 表示充值链接。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InsuranceFreightApplyPayResponse]
+        :returns: InsuranceFreightApplyPayResponse 对象中的 pay_url 表示充值链接。
+        :rtype: InsuranceFreightApplyPayResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -51,13 +47,13 @@ class FreightAPI(MiniAppAPI):
             "POST",
             "/wxa/business/insurance_freight/applypay",
             json=InsuranceFreightApplyPayRequest(order_id=order_id).to_payload(),
-            result_processor=account_response_parser(InsuranceFreightApplyPayResponse),
+            result_processor=response_parser(InsuranceFreightApplyPayResponse),
         )
 
     @validate_request
     def insurance_freight_claim(
         self, openid: str, order_no: str, refund_delivery_no: str, refund_company: str
-    ) -> AccountResponse[InsuranceFreightClaimResponse]:
+    ) -> InsuranceFreightClaimResponse:
         """接口英文名：insurance_freight_claim
 
         该接口用于无忧退理赔。
@@ -70,8 +66,8 @@ class FreightAPI(MiniAppAPI):
         :type refund_delivery_no: str
         :param refund_company: 退款快递公司。
         :type refund_company: str
-        :returns: InsuranceFreightClaimResponse 对象，包含 report_no、is_home_pick_up。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InsuranceFreightClaimResponse]
+        :returns: InsuranceFreightClaimResponse 对象，包含 report_no、is_home_pick_up。
+        :rtype: InsuranceFreightClaimResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -87,21 +83,21 @@ class FreightAPI(MiniAppAPI):
                 refund_delivery_no=refund_delivery_no,
                 refund_company=refund_company,
             ).to_payload(),
-            result_processor=account_response_parser(InsuranceFreightClaimResponse),
+            result_processor=response_parser(InsuranceFreightClaimResponse),
         )
 
     @validate_request
     def insurance_freight_createchargeid(
         self, quota: int
-    ) -> AccountResponse[InsuranceFreightCreateChargeIdResponse]:
+    ) -> InsuranceFreightCreateChargeIdResponse:
         """接口英文名：insurance_freight_createchargeid
 
         该接口用于申请充值订单号。
 
         :param quota: 充值金额，单位：分。
         :type quota: int
-        :returns: InsuranceFreightCreateChargeIdResponse 对象中的 order_id 表示充值订单id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InsuranceFreightCreateChargeIdResponse]
+        :returns: InsuranceFreightCreateChargeIdResponse 对象中的 order_id 表示充值订单id。
+        :rtype: InsuranceFreightCreateChargeIdResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -112,9 +108,7 @@ class FreightAPI(MiniAppAPI):
             "POST",
             "/wxa/business/insurance_freight/createchargeid",
             json=InsuranceFreightCreateChargeIdRequest(quota=quota).to_payload(),
-            result_processor=account_response_parser(
-                InsuranceFreightCreateChargeIdResponse
-            ),
+            result_processor=response_parser(InsuranceFreightCreateChargeIdResponse),
         )
 
     @validate_request
@@ -128,7 +122,7 @@ class FreightAPI(MiniAppAPI):
         delivery_place: JSON,
         receipt_place: JSON,
         product_info: JSON,
-    ) -> AccountResponse[InsuranceFreightCreateOrderResponse]:
+    ) -> InsuranceFreightCreateOrderResponse:
         """接口英文名：insurance_freight_createorder
 
         该接口用于发货时投保。
@@ -159,8 +153,8 @@ class FreightAPI(MiniAppAPI):
             - goods_list（对象列表，投保商品list，一个元素为对象的数组）
 
         :type product_info: JSON
-        :returns: InsuranceFreightCreateOrderResponse 对象，包含 policy_no、insurance_end_date、estimate_amount、premium。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InsuranceFreightCreateOrderResponse]
+        :returns: InsuranceFreightCreateOrderResponse 对象，包含 policy_no、insurance_end_date、estimate_amount、premium。
+        :rtype: InsuranceFreightCreateOrderResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -180,9 +174,7 @@ class FreightAPI(MiniAppAPI):
                 receipt_place=receipt_place,
                 product_info=product_info,
             ).to_payload(),
-            result_processor=account_response_parser(
-                InsuranceFreightCreateOrderResponse
-            ),
+            result_processor=response_parser(InsuranceFreightCreateOrderResponse),
         )
 
     @validate_request
@@ -201,7 +193,7 @@ class FreightAPI(MiniAppAPI):
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
         sort_direct: Optional[int] = None,
-    ) -> AccountResponse[InsuranceFreightGetOrderListResponse]:
+    ) -> InsuranceFreightGetOrderListResponse:
         """接口英文名：insurance_freight_getorderlist
 
         该接口用于拉取保单信息。
@@ -230,8 +222,8 @@ class FreightAPI(MiniAppAPI):
         :type limit: Optional[int]
         :param sort_direct: 排序方式。
         :type sort_direct: Optional[int]
-        :returns: InsuranceFreightGetOrderListResponse 对象，包含 total、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InsuranceFreightGetOrderListResponse]
+        :returns: InsuranceFreightGetOrderListResponse 对象，包含 total、list。
+        :rtype: InsuranceFreightGetOrderListResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -255,9 +247,7 @@ class FreightAPI(MiniAppAPI):
                 limit=limit,
                 sort_direct=sort_direct,
             ).to_payload(),
-            result_processor=account_response_parser(
-                InsuranceFreightGetOrderListResponse
-            ),
+            result_processor=response_parser(InsuranceFreightGetOrderListResponse),
         )
 
     @validate_request
@@ -267,7 +257,7 @@ class FreightAPI(MiniAppAPI):
         *,
         offset: Optional[int] = None,
         limit: Optional[int] = None,
-    ) -> AccountResponse[InsuranceFreightGetPayOrderListResponse]:
+    ) -> InsuranceFreightGetPayOrderListResponse:
         """接口英文名：insurance_freight_getpayorderlist
 
         该接口用于拉取充值订单信息。
@@ -278,8 +268,8 @@ class FreightAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 分页limit。
         :type limit: Optional[int]
-        :returns: InsuranceFreightGetPayOrderListResponse 对象，包含 total、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InsuranceFreightGetPayOrderListResponse]
+        :returns: InsuranceFreightGetPayOrderListResponse 对象，包含 total、list。
+        :rtype: InsuranceFreightGetPayOrderListResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -292,15 +282,13 @@ class FreightAPI(MiniAppAPI):
             json=InsuranceFreightGetPayOrderListRequest(
                 status_list=status_list, offset=offset, limit=limit
             ).to_payload(),
-            result_processor=account_response_parser(
-                InsuranceFreightGetPayOrderListResponse
-            ),
+            result_processor=response_parser(InsuranceFreightGetPayOrderListResponse),
         )
 
     @validate_request
     def insurance_freight_getsummary(
         self, begin_time: int, end_time: int
-    ) -> AccountResponse[InsuranceFreightGetSummaryResponse]:
+    ) -> InsuranceFreightGetSummaryResponse:
         """接口英文名：insurance_freight_getsummary
 
         该接口用于拉取理赔摘要。
@@ -309,8 +297,8 @@ class FreightAPI(MiniAppAPI):
         :type begin_time: int
         :param end_time: 查询结束时间戳，秒级时间戳。
         :type end_time: int
-        :returns: InsuranceFreightGetSummaryResponse 对象，包含 total、claim_num、claim_succ_num、premium 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InsuranceFreightGetSummaryResponse]
+        :returns: InsuranceFreightGetSummaryResponse 对象，包含 total、claim_num、claim_succ_num、premium 等字段。
+        :rtype: InsuranceFreightGetSummaryResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -323,9 +311,7 @@ class FreightAPI(MiniAppAPI):
             json=InsuranceFreightGetSummaryRequest(
                 begin_time=begin_time, end_time=end_time
             ).to_payload(),
-            result_processor=account_response_parser(
-                InsuranceFreightGetSummaryResponse
-            ),
+            result_processor=response_parser(InsuranceFreightGetSummaryResponse),
         )
 
     @validate_request
@@ -352,13 +338,13 @@ class FreightAPI(MiniAppAPI):
     @validate_request
     def insurance_freight_query_open(
         self,
-    ) -> AccountResponse[InsuranceFreightQueryOpenResponse]:
+    ) -> InsuranceFreightQueryOpenResponse:
         """接口英文名：insurance_freight_query_open
 
         该接口用于查询开通状态。
 
-        :returns: InsuranceFreightQueryOpenResponse 对象中的 is_open 表示是否开通。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InsuranceFreightQueryOpenResponse]
+        :returns: InsuranceFreightQueryOpenResponse 对象中的 is_open 表示是否开通。
+        :rtype: InsuranceFreightQueryOpenResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -368,7 +354,7 @@ class FreightAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxa/business/insurance_freight/query_open",
-            result_processor=account_response_parser(InsuranceFreightQueryOpenResponse),
+            result_processor=response_parser(InsuranceFreightQueryOpenResponse),
         )
 
     @validate_request

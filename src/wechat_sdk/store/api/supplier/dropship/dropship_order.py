@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.dropship.dropship_order import (
     DropShipGetRequest,
@@ -27,7 +24,7 @@ class DropshipOrderAPI(StoreAPI):
         page_info: Optional[JSON] = None,
         order_id: Optional[str] = None,
         update_time_range: Optional[JSON] = None,
-    ) -> AccountResponse[DropShipListResponse]:
+    ) -> DropShipListResponse:
         """接口英文名：dropship_list
 
         该接口用于获取代发单列表。
@@ -57,8 +54,8 @@ class DropshipOrderAPI(StoreAPI):
             - end_time（数值，秒级时间戳（距离start_time不可超过7天））
 
         :type update_time_range: Optional[JSON]
-        :returns: DropShipListResponse 对象，包含 ds_order_id_list、next_page、total、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DropShipListResponse]
+        :returns: DropShipListResponse 对象，包含 ds_order_id_list、next_page、total、has_more。
+        :rtype: DropShipListResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/dropship/dropship-order/api_dropship_list.md
         """
@@ -73,19 +70,19 @@ class DropshipOrderAPI(StoreAPI):
                 order_id=order_id,
                 update_time_range=update_time_range,
             ).to_payload(),
-            result_processor=account_response_parser(DropShipListResponse),
+            result_processor=response_parser(DropShipListResponse),
         )
 
     @validate_request
-    def dropship_get(self, *, ds_order_id: str) -> AccountResponse[DropShipGetResponse]:
+    def dropship_get(self, *, ds_order_id: str) -> DropShipGetResponse:
         """接口英文名：dropship_get
 
         该接口用于查询代发单详情。
 
         :param ds_order_id: 代发单号。
         :type ds_order_id: str
-        :returns: DropShipGetResponse 对象中的 dropship_order 表示代发单结构。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DropShipGetResponse]
+        :returns: DropShipGetResponse 对象中的 dropship_order 表示代发单结构。
+        :rtype: DropShipGetResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/dropship/dropship-order/api_dropship_get.md
         """
@@ -93,13 +90,13 @@ class DropshipOrderAPI(StoreAPI):
             "POST",
             "/channels/ec/order/dropship/supplier/get",
             json=DropShipGetRequest(ds_order_id=ds_order_id).to_payload(),
-            result_processor=account_response_parser(DropShipGetResponse),
+            result_processor=response_parser(DropShipGetResponse),
         )
 
     @validate_request
     def dropship_search(
         self, *, search_condition: JSON, page_info: Optional[JSON] = None
-    ) -> AccountResponse[DropShipSearchResponse]:
+    ) -> DropShipSearchResponse:
         """接口英文名：dropship_search
 
         该接口用于搜索代发单。
@@ -126,8 +123,8 @@ class DropshipOrderAPI(StoreAPI):
             - next_key（str，分页标识，代替offset，分页性能更优）
 
         :type page_info: Optional[JSON]
-        :returns: DropShipSearchResponse 对象，包含 ds_order_id_list、next_page、total、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DropShipSearchResponse]
+        :returns: DropShipSearchResponse 对象，包含 ds_order_id_list、next_page、total、has_more。
+        :rtype: DropShipSearchResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/dropship/dropship-order/api_dropship_search.md
         """
@@ -137,5 +134,5 @@ class DropshipOrderAPI(StoreAPI):
             json=DropShipSearchRequest(
                 search_condition=search_condition, page_info=page_info
             ).to_payload(),
-            result_processor=account_response_parser(DropShipSearchResponse),
+            result_processor=response_parser(DropShipSearchResponse),
         )

@@ -3,10 +3,7 @@ from typing import List, Optional
 from pydantic import Field
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cityservice.basic import (
     CheckRealNameInfoRequest,
@@ -29,7 +26,7 @@ class BasicAPI(MiniAppAPI):
         cred_id: str,
         cred_type: str = "1",
         code: str = Field(default=None, validate_default=True),
-    ) -> AccountResponse[CheckRealNameInfoResponse]:
+    ) -> CheckRealNameInfoResponse:
         """接口英文名：checkrealnameinfo
 
         该接口用于校验实名信息。
@@ -44,8 +41,8 @@ class BasicAPI(MiniAppAPI):
         :type cred_type: str
         :param code: 必填，通过小程序回跳获取的 code。
         :type code: str
-        :returns: CheckRealNameInfoResponse 对象，包含 verify_openid、verify_real_name。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CheckRealNameInfoResponse]
+        :returns: CheckRealNameInfoResponse 对象，包含 verify_openid、verify_real_name。
+        :rtype: CheckRealNameInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -62,7 +59,7 @@ class BasicAPI(MiniAppAPI):
                 cred_type=cred_type,
                 code=code,
             ).to_payload(),
-            result_processor=account_response_parser(CheckRealNameInfoResponse),
+            result_processor=response_parser(CheckRealNameInfoResponse),
         )
 
     @validate_request
@@ -77,7 +74,7 @@ class BasicAPI(MiniAppAPI):
         deal_msg_style_id: Optional[str] = None,
         card_style_id: Optional[str] = None,
         url: Optional[str] = None,
-    ) -> AccountResponse[CityServiceSendMsgDataResponse]:
+    ) -> CityServiceSendMsgDataResponse:
         """接口英文名：cityservice_sendmsgdata
 
         该接口用于向城市服务用户发送业务消息。
@@ -98,8 +95,8 @@ class BasicAPI(MiniAppAPI):
         :type card_style_id: Optional[str]
         :param url: 跳转链接，用于服务通知、结果页、待办提醒。
         :type url: Optional[str]
-        :returns: CityServiceSendMsgDataResponse 对象中的 result_page_url 表示需跳转至该url，替代原有的服务结果页面。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CityServiceSendMsgDataResponse]
+        :returns: CityServiceSendMsgDataResponse 对象中的 result_page_url 表示需跳转至该url，替代原有的服务结果页面。
+        :rtype: CityServiceSendMsgDataResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -119,7 +116,7 @@ class BasicAPI(MiniAppAPI):
                 url=url,
                 data=data,
             ).to_payload(),
-            result_processor=account_response_parser(CityServiceSendMsgDataResponse),
+            result_processor=response_parser(CityServiceSendMsgDataResponse),
         )
 
     @validate_request
@@ -136,7 +133,7 @@ class BasicAPI(MiniAppAPI):
         service_id: Optional[int] = None,
         params: Optional[str] = None,
         city_id: Optional[str] = None,
-    ) -> AccountResponse[CityServiceServiceHomePathResponse]:
+    ) -> CityServiceServiceHomePathResponse:
         """接口英文名：cityserviceservicehomepath
 
         该接口用于获取城市服务限定页面链接。
@@ -166,8 +163,8 @@ class BasicAPI(MiniAppAPI):
         :type params: Optional[str]
         :param city_id: 用户所在城市id(需与腾讯内部要是同一套编码)，page_type为0时可传。
         :type city_id: Optional[str]
-        :returns: CityServiceServiceHomePathResponse 对象，包含 path、business_type、app_id、username 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CityServiceServiceHomePathResponse]
+        :returns: CityServiceServiceHomePathResponse 对象，包含 path、business_type、app_id、username 等字段。
+        :rtype: CityServiceServiceHomePathResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -189,23 +186,21 @@ class BasicAPI(MiniAppAPI):
                 params=params,
                 city_id=city_id,
             ).to_payload(),
-            result_processor=account_response_parser(
-                CityServiceServiceHomePathResponse
-            ),
+            result_processor=response_parser(CityServiceServiceHomePathResponse),
         )
 
     @validate_request
     def transportcode_getbusinessview(
         self, path_type: int
-    ) -> AccountResponse[TransportCodeGetBusinessViewResponse]:
+    ) -> TransportCodeGetBusinessViewResponse:
         """接口英文名：transportcode_getbusinessview
 
         该接口用于仿原生跳转。
 
         :param path_type: 需要跳转的页面。
         :type path_type: int
-        :returns: TransportCodeGetBusinessViewResponse 对象，包含 business_type、query_string、expire_at。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[TransportCodeGetBusinessViewResponse]
+        :returns: TransportCodeGetBusinessViewResponse 对象，包含 business_type、query_string、expire_at。
+        :rtype: TransportCodeGetBusinessViewResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -216,7 +211,5 @@ class BasicAPI(MiniAppAPI):
             "POST",
             "/intp/transportcode/getbusinessview",
             json=TransportCodeGetBusinessViewRequest(path_type=path_type).to_payload(),
-            result_processor=account_response_parser(
-                TransportCodeGetBusinessViewResponse
-            ),
+            result_processor=response_parser(TransportCodeGetBusinessViewResponse),
         )

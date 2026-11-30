@@ -3,10 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.name import (
     InvoicebizgetselecttitleurlRequest,
     InvoicebizgetselecttitleurlResponse,
@@ -26,7 +23,7 @@ class NameAPI(OfficialAccountAPI):
         *,
         attach: Optional[str] = None,
         biz_name: Optional[str] = None,
-    ) -> AccountResponse[InvoicebizgetselecttitleurlResponse]:
+    ) -> InvoicebizgetselecttitleurlResponse:
         """接口英文名：invoicebizgetselecttitleurl
 
         该接口用于获取商户专属链接，供用户扫码选择发票抬头。
@@ -35,8 +32,8 @@ class NameAPI(OfficialAccountAPI):
         :type attach: Optional[str]
         :param biz_name: 将商户名称显示给用户看。
         :type biz_name: Optional[str]
-        :returns: InvoicebizgetselecttitleurlResponse 对象中的 url 表示专属抬头链接。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvoicebizgetselecttitleurlResponse]
+        :returns: InvoicebizgetselecttitleurlResponse 对象中的 url 表示专属抬头链接。
+        :rtype: InvoicebizgetselecttitleurlResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/name/api_invoicebizgetselecttitleurl.html
@@ -48,9 +45,7 @@ class NameAPI(OfficialAccountAPI):
             json=InvoicebizgetselecttitleurlRequest(
                 attach=attach, biz_name=biz_name
             ).to_payload(),
-            result_processor=account_response_parser(
-                InvoicebizgetselecttitleurlResponse
-            ),
+            result_processor=response_parser(InvoicebizgetselecttitleurlResponse),
         )
 
     @validate_request
@@ -65,7 +60,7 @@ class NameAPI(OfficialAccountAPI):
         bank_no: Optional[str] = None,
         user_fill: Optional[int] = None,
         out_title_id: Optional[str] = None,
-    ) -> AccountResponse[InvoiceBizGetUserTitleUrlResponse]:
+    ) -> InvoiceBizGetUserTitleUrlResponse:
         """接口英文名：invoicebizgetusertitleurl
 
         该接口用于生成供用户确认并保存发票抬头的链接。
@@ -86,8 +81,8 @@ class NameAPI(OfficialAccountAPI):
         :type user_fill: Optional[int]
         :param out_title_id: 开票码。
         :type out_title_id: Optional[str]
-        :returns: InvoiceBizGetUserTitleUrlResponse 对象中的 url 表示用户确认链接。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvoiceBizGetUserTitleUrlResponse]
+        :returns: InvoiceBizGetUserTitleUrlResponse 对象中的 url 表示用户确认链接。
+        :rtype: InvoiceBizGetUserTitleUrlResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/name/api_invoicebizgetusertitleurl.html
@@ -106,21 +101,19 @@ class NameAPI(OfficialAccountAPI):
                 user_fill=user_fill,
                 out_title_id=out_title_id,
             ).to_payload(),
-            result_processor=account_response_parser(InvoiceBizGetUserTitleUrlResponse),
+            result_processor=response_parser(InvoiceBizGetUserTitleUrlResponse),
         )
 
     @validate_request
-    def invoicescantitle(
-        self, scan_text: str
-    ) -> AccountResponse[InvoiceScanTitleResponse]:
+    def invoicescantitle(self, scan_text: str) -> InvoiceScanTitleResponse:
         """接口英文名：invoicescantitle
 
         该接口用于解析用户出示的发票抬头二维码，获取对应的抬头信息。
 
         :param scan_text: 扫码获取的原始数据。
         :type scan_text: str
-        :returns: InvoiceScanTitleResponse 对象，包含 title_type、title、phone、tax_no 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvoiceScanTitleResponse]
+        :returns: InvoiceScanTitleResponse 对象，包含 title_type、title、phone、tax_no 等字段。
+        :rtype: InvoiceScanTitleResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/name/api_invoicescantitle.html
@@ -130,5 +123,5 @@ class NameAPI(OfficialAccountAPI):
             "POST",
             "/card/invoice/scantitle",
             json=InvoiceScanTitleRequest(scan_text=scan_text).to_payload(),
-            result_processor=account_response_parser(InvoiceScanTitleResponse),
+            result_processor=response_parser(InvoiceScanTitleResponse),
         )

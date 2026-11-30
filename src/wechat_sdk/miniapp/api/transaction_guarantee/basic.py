@@ -1,8 +1,5 @@
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.transaction_guarantee.basic import (
     GetGuaranteeStatusResponse,
@@ -13,13 +10,13 @@ from wechat_sdk.miniapp.models.transaction_guarantee.basic import (
 
 class BasicAPI(MiniAppAPI):
     @validate_request
-    def getguaranteestatus(self) -> AccountResponse[GetGuaranteeStatusResponse]:
+    def getguaranteestatus(self) -> GetGuaranteeStatusResponse:
         """接口英文名：GetGuaranteeStatus
 
         该接口用于获取交易保障标状态。
 
-        :returns: GetGuaranteeStatusResponse 对象，包含 isActived、msg、reasons。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetGuaranteeStatusResponse]
+        :returns: GetGuaranteeStatusResponse 对象，包含 isActived、msg、reasons。
+        :rtype: GetGuaranteeStatusResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -29,13 +26,11 @@ class BasicAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/wxamptrade/get_guarantee_status",
-            result_processor=account_response_parser(GetGuaranteeStatusResponse),
+            result_processor=response_parser(GetGuaranteeStatusResponse),
         )
 
     @validate_request
-    def getpenaltylist(
-        self, offset: int, limit: int
-    ) -> AccountResponse[GetPenaltyListResponse]:
+    def getpenaltylist(self, offset: int, limit: int) -> GetPenaltyListResponse:
         """接口英文名：GetPenaltyList
 
         该接口用于获取小程序交易体验分违规记录。
@@ -44,8 +39,8 @@ class BasicAPI(MiniAppAPI):
         :type offset: int
         :param limit: 获取从第offset条开始的limit条记录（序号从 0 开始），最大不超过 100。
         :type limit: int
-        :returns: GetPenaltyListResponse 对象，包含 appealList、currentScore、totalNum。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPenaltyListResponse]
+        :returns: GetPenaltyListResponse 对象，包含 appealList、currentScore、totalNum。
+        :rtype: GetPenaltyListResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -58,5 +53,5 @@ class BasicAPI(MiniAppAPI):
             params=parse_query(
                 GetPenaltyListParams, {"offset": offset, "limit": limit}
             ),
-            result_processor=account_response_parser(GetPenaltyListResponse),
+            result_processor=response_parser(GetPenaltyListResponse),
         )

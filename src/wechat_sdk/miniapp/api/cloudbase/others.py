@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cloudbase.others import (
     CloudbaseReportAPIRequest,
@@ -91,7 +87,7 @@ class OthersAPI(MiniAppAPI):
         file_url: str,
         *,
         template_id: Optional[str] = "844110",
-    ) -> AccountResponse[CreateSendSmsTaskResponse]:
+    ) -> CreateSendSmsTaskResponse:
         """接口英文名：createSendSmsTask
 
         该接口用于创建发短信任务。
@@ -102,8 +98,8 @@ class OthersAPI(MiniAppAPI):
         :type file_url: str
         :param template_id: 短信模板 ID，默认值为 844110。
         :type template_id: Optional[str]
-        :returns: CreateSendSmsTaskResponse 对象中的 query_id 表示查询 ID。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateSendSmsTaskResponse]
+        :returns: CreateSendSmsTaskResponse 对象中的 query_id 表示查询 ID。
+        :rtype: CreateSendSmsTaskResponse
 
         适用账号：小程序、小游戏。
         调用凭据：authorizer_access_token。
@@ -116,13 +112,13 @@ class OthersAPI(MiniAppAPI):
             json=CreateSendSmsTaskRequest(
                 env=env, file_url=file_url, template_id=template_id
             ).to_payload(),
-            result_processor=account_response_parser(CreateSendSmsTaskResponse),
+            result_processor=response_parser(CreateSendSmsTaskResponse),
         )
 
     @validate_request
     def describeextensionuploadinfo(
         self, ExtensionFiles: List[JSON]
-    ) -> AccountResponse[DescribeExtensionUploadInfoResponse]:
+    ) -> DescribeExtensionUploadInfoResponse:
         """接口英文名：describeExtensionUploadInfo
 
         该接口用于描述扩展上传文件信息。
@@ -134,8 +130,8 @@ class OthersAPI(MiniAppAPI):
             - FileName（str，文件名，长度不超过24）
 
         :type ExtensionFiles: List[JSON]
-        :returns: DescribeExtensionUploadInfoResponse 对象，包含 FilesData、RequestId。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DescribeExtensionUploadInfoResponse]
+        :returns: DescribeExtensionUploadInfoResponse 对象，包含 FilesData、RequestId。
+        :rtype: DescribeExtensionUploadInfoResponse
 
         适用账号：小程序、小游戏。
         调用凭据：authorizer_access_token。
@@ -150,9 +146,7 @@ class OthersAPI(MiniAppAPI):
                     ExtensionFiles=ExtensionFiles
                 )
             ).to_payload(),
-            result_processor=account_response_parser(
-                DescribeExtensionUploadInfoResponse
-            ),
+            result_processor=response_parser(DescribeExtensionUploadInfoResponse),
         )
 
     @validate_request
@@ -166,7 +160,7 @@ class OthersAPI(MiniAppAPI):
         *,
         Mobile: Optional[str] = None,
         QueryId: Optional[str] = None,
-    ) -> AccountResponse[DescribeSmsRecordsResponse]:
+    ) -> DescribeSmsRecordsResponse:
         """接口英文名：describeSmsRecords
 
         该接口用于查询短信记录。
@@ -185,8 +179,8 @@ class OthersAPI(MiniAppAPI):
         :type Mobile: Optional[str]
         :param QueryId: 查询ID。
         :type QueryId: Optional[str]
-        :returns: DescribeSmsRecordsResponse 对象，包含 SmsRecords、TotalCount、RequestId。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DescribeSmsRecordsResponse]
+        :returns: DescribeSmsRecordsResponse 对象，包含 SmsRecords、TotalCount、RequestId。
+        :rtype: DescribeSmsRecordsResponse
 
         适用账号：小程序、小游戏。
         调用凭据：authorizer_access_token。
@@ -207,7 +201,7 @@ class OthersAPI(MiniAppAPI):
                     PageSize=PageSize,
                 )
             ).to_payload(),
-            result_processor=account_response_parser(DescribeSmsRecordsResponse),
+            result_processor=response_parser(DescribeSmsRecordsResponse),
         )
 
     @validate_request
@@ -220,7 +214,7 @@ class OthersAPI(MiniAppAPI):
         page_limit: Optional[int] = None,
         page_offset: Optional[int] = None,
         condition: Optional[JSON] = None,
-    ) -> AccountResponse[GetCloudBaseStatisticsResponse]:
+    ) -> GetCloudBaseStatisticsResponse:
         """接口英文名：getCloudBaseStatistics
 
         该接口用于获取云开发数据。
@@ -237,8 +231,8 @@ class OthersAPI(MiniAppAPI):
         :type page_offset: Optional[int]
         :param condition: 统计查询条件。
         :type condition: Optional[JSON]
-        :returns: GetCloudBaseStatisticsResponse 对象，包含 data_column、data_value、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCloudBaseStatisticsResponse]
+        :returns: GetCloudBaseStatisticsResponse 对象，包含 data_column、data_value、total_num。
+        :rtype: GetCloudBaseStatisticsResponse
 
         适用账号：小程序、小游戏。
         调用凭据：authorizer_access_token。
@@ -256,13 +250,13 @@ class OthersAPI(MiniAppAPI):
                 page_offset=page_offset,
                 condition=condition,
             ).to_payload(),
-            result_processor=account_response_parser(GetCloudBaseStatisticsResponse),
+            result_processor=response_parser(GetCloudBaseStatisticsResponse),
         )
 
     @validate_request
     def getcloudbasevoipsign(
         self, group_id: str, timestamp: int, nonce: str
-    ) -> AccountResponse[GetCloudBaseVoIpSignResponse]:
+    ) -> GetCloudBaseVoIpSignResponse:
         """接口英文名：getCloudBaseVoIPSign
 
         该接口用于获取实时语音签名。
@@ -273,8 +267,8 @@ class OthersAPI(MiniAppAPI):
         :type timestamp: int
         :param nonce: 随机字符串，长度应小于 128。
         :type nonce: str
-        :returns: GetCloudBaseVoIpSignResponse 对象中的 signature 表示签名。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCloudBaseVoIpSignResponse]
+        :returns: GetCloudBaseVoIpSignResponse 对象中的 signature 表示签名。
+        :rtype: GetCloudBaseVoIpSignResponse
 
         适用账号：小程序、公众号、服务号、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -287,19 +281,19 @@ class OthersAPI(MiniAppAPI):
             json=GetCloudBaseVoIPSignRequest(
                 group_id=group_id, timestamp=timestamp, nonce=nonce
             ).to_payload(),
-            result_processor=account_response_parser(GetCloudBaseVoIpSignResponse),
+            result_processor=response_parser(GetCloudBaseVoIpSignResponse),
         )
 
     @validate_request
-    def getcloudtoken(self, lifespan: int) -> AccountResponse[GetCloudTokenResponse]:
+    def getcloudtoken(self, lifespan: int) -> GetCloudTokenResponse:
         """接口英文名：getCloudToken
 
         该接口用于获取腾讯云API调用凭证。
 
         :param lifespan: 有效期（单位为秒，最大7200）。
         :type lifespan: int
-        :returns: GetCloudTokenResponse 对象，包含 secretid、secretkey、token、expired_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCloudTokenResponse]
+        :returns: GetCloudTokenResponse 对象，包含 secretid、secretkey、token、expired_time。
+        :rtype: GetCloudTokenResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -310,7 +304,7 @@ class OthersAPI(MiniAppAPI):
             "POST",
             "/tcb/getqcloudtoken",
             json=GetCloudTokenRequest(lifespan=lifespan).to_payload(),
-            result_processor=account_response_parser(GetCloudTokenResponse),
+            result_processor=response_parser(GetCloudTokenResponse),
         )
 
     @validate_request
@@ -319,7 +313,7 @@ class OthersAPI(MiniAppAPI):
         cloudid_list: List[Any],
         *,
         openid: Optional[str] = None,
-    ) -> AccountResponse[GetOpenDataResponse]:
+    ) -> GetOpenDataResponse:
         """接口英文名：getOpenData
 
         该接口用于获取cloudID对应的数据。
@@ -328,8 +322,8 @@ class OthersAPI(MiniAppAPI):
         :type cloudid_list: List[Any]
         :param openid: 用户openid（敏感信息需要传入）。
         :type openid: Optional[str]
-        :returns: GetOpenDataResponse 对象中的 data_list 表示开放数据列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOpenDataResponse]
+        :returns: GetOpenDataResponse 对象中的 data_list 表示开放数据列表。
+        :rtype: GetOpenDataResponse
 
         适用账号：小程序、公众号、服务号、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -341,5 +335,5 @@ class OthersAPI(MiniAppAPI):
             "/wxa/getopendata",
             params=parse_query(GetOpenDataParams, {"openid": openid}),
             json=GetOpenDataRequest(cloudid_list=cloudid_list).to_payload(),
-            result_processor=account_response_parser(GetOpenDataResponse),
+            result_processor=response_parser(GetOpenDataResponse),
         )

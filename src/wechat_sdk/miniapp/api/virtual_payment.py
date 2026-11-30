@@ -2,11 +2,7 @@ from typing import Any, List, Optional
 
 from wechat_sdk.core.models import EmptyRequest
 from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.virtual_payment import (
     BindTransferAccoutRequest,
@@ -138,7 +134,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         signature: Optional[str] = None,
         pay_sig: Optional[str] = None,
         session_key: Optional[str] = None,
-    ) -> AccountResponse[CancelCurrencyPayResponse]:
+    ) -> CancelCurrencyPayResponse:
         """接口英文名：cancel_currency_pay
 
         该接口用于代币支付退款。
@@ -161,8 +157,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type pay_sig: Optional[str]
         :param session_key: 当前用户会话密钥。
         :type session_key: Optional[str]
-        :returns: CancelCurrencyPayResponse 对象中的 order_id 表示退款订单号。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CancelCurrencyPayResponse]
+        :returns: CancelCurrencyPayResponse 对象中的 order_id 表示退款订单号。
+        :rtype: CancelCurrencyPayResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -184,7 +180,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             ),
             session_key=session_key,
             user_signature=True,
-            result_processor=account_response_parser(CancelCurrencyPayResponse),
+            result_processor=response_parser(CancelCurrencyPayResponse),
         )
 
     @validate_request
@@ -277,7 +273,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         env: int,
         authorize_advertise: int,
         fund_type: int,
-    ) -> AccountResponse[CreateFundsBillResponse]:
+    ) -> CreateFundsBillResponse:
         """接口英文名：create_funds_bill
 
         该接口用于充值广告金。
@@ -302,8 +298,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type authorize_advertise: int
         :param fund_type: 广告金发放原因， 0:通用赠送，1:广告激励，2:定向激励。
         :type fund_type: int
-        :returns: CreateFundsBillResponse 对象中的 bill_id 表示充值单 id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateFundsBillResponse]
+        :returns: CreateFundsBillResponse 对象中的 bill_id 表示充值单 id。
+        :rtype: CreateFundsBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -325,7 +321,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 authorize_advertise=authorize_advertise,
                 fund_type=fund_type,
             ).to_payload(),
-            result_processor=account_response_parser(CreateFundsBillResponse),
+            result_processor=response_parser(CreateFundsBillResponse),
         )
 
     @validate_request
@@ -336,7 +332,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         *,
         withdraw_amount: Optional[str] = None,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[CreateWithdrawOrderResponse]:
+    ) -> CreateWithdrawOrderResponse:
         """接口英文名：create_withdraw_order
 
         该接口用于创建提现单。
@@ -349,8 +345,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type withdraw_amount: Optional[str]
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: CreateWithdrawOrderResponse 对象，包含 withdraw_no、wx_withdraw_no。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CreateWithdrawOrderResponse]
+        :returns: CreateWithdrawOrderResponse 对象，包含 withdraw_no、wx_withdraw_no。
+        :rtype: CreateWithdrawOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -363,7 +359,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 withdraw_no=withdraw_no, withdraw_amount=withdraw_amount, env=env
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(CreateWithdrawOrderResponse),
+            result_processor=response_parser(CreateWithdrawOrderResponse),
         )
 
     @validate_request
@@ -380,7 +376,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         payitem: Optional[str] = None,
         remark: Optional[str] = None,
         session_key: Optional[str] = None,
-    ) -> AccountResponse[CurrencyPayResponse]:
+    ) -> CurrencyPayResponse:
         """接口英文名：currency_pay
 
         该接口用于扣减代币。
@@ -405,8 +401,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type remark: Optional[str]
         :param session_key: 当前用户会话密钥。
         :type session_key: Optional[str]
-        :returns: CurrencyPayResponse 对象，包含 order_id、balance、used_present_amount。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CurrencyPayResponse]
+        :returns: CurrencyPayResponse 对象，包含 order_id、balance、used_present_amount。
+        :rtype: CurrencyPayResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -429,13 +425,13 @@ class VirtualPaymentAPI(MiniAppAPI):
             ),
             session_key=session_key,
             user_signature=True,
-            result_processor=account_response_parser(CurrencyPayResponse),
+            result_processor=response_parser(CurrencyPayResponse),
         )
 
     @validate_request
     def download_adverfunds_order(
         self, fund_id: str, env: int
-    ) -> AccountResponse[DownLoadAdverfundsOrderResponse]:
+    ) -> DownLoadAdverfundsOrderResponse:
         """接口英文名：download_adverfunds_order
 
         该接口用于下载广告金对应的商户订单信息。
@@ -444,8 +440,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type fund_id: str
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: int
-        :returns: DownLoadAdverfundsOrderResponse 对象中的 url 表示订单下载链接。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DownLoadAdverfundsOrderResponse]
+        :returns: DownLoadAdverfundsOrderResponse 对象中的 url 表示订单下载链接。
+        :rtype: DownLoadAdverfundsOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -457,7 +453,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/download_adverfunds_order",
             json=DownLoadAdverfundsOrderRequest(fund_id=fund_id, env=env).to_payload(),
             result_processor=self._with_download_urls(
-                account_response_parser(DownLoadAdverfundsOrderResponse), "url"
+                response_parser(DownLoadAdverfundsOrderResponse), "url"
             ),
         )
 
@@ -468,7 +464,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         end_ds: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[DownLoadBillResponse]:
+    ) -> DownLoadBillResponse:
         """接口英文名：download_bill
 
         该接口用于下载小程序账单。
@@ -479,8 +475,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type end_ds: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: DownLoadBillResponse 对象中的 url 表示下载地址（有效时间为半小时，失效后需重新获取）。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DownLoadBillResponse]
+        :returns: DownLoadBillResponse 对象中的 url 表示下载地址（有效时间为半小时，失效后需重新获取）。
+        :rtype: DownLoadBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -492,7 +488,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             DownLoadBillRequest(begin_ds=begin_ds, end_ds=end_ds).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=self._with_download_urls(
-                account_response_parser(DownLoadBillResponse), "url"
+                response_parser(DownLoadBillResponse), "url"
             ),
         )
 
@@ -503,7 +499,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         end_month: str,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[DownLoadIosSetTlementBillResponse]:
+    ) -> DownLoadIosSetTlementBillResponse:
         """接口英文名：download_ios_settlement_bill
 
         该接口用于下载虚拟支付ios月结账单。
@@ -514,8 +510,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type end_month: str
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: DownLoadIosSetTlementBillResponse 对象中的 bill_list 表示结算单列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DownLoadIosSetTlementBillResponse]
+        :returns: DownLoadIosSetTlementBillResponse 对象中的 bill_list 表示结算单列表。
+        :rtype: DownLoadIosSetTlementBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -529,7 +525,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=self._with_download_urls(
-                account_response_parser(DownLoadIosSetTlementBillResponse),
+                response_parser(DownLoadIosSetTlementBillResponse),
                 "bill_list.bill_url",
             ),
         )
@@ -541,7 +537,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         complaint_id: str,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[GetComplaintDetailResponse]:
+    ) -> GetComplaintDetailResponse:
         """接口英文名：get_complaint_detail
 
         该接口用于获取投诉详情。
@@ -552,8 +548,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type complaint_id: str
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: GetComplaintDetailResponse 对象中的 complaint 表示与get_complaint_list接口的complaints一致。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetComplaintDetailResponse]
+        :returns: GetComplaintDetailResponse 对象中的 complaint 表示与get_complaint_list接口的complaints一致。
+        :rtype: GetComplaintDetailResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -564,7 +560,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/get_complaint_detail",
             GetComplaintDetailRequest(env=env, complaint_id=complaint_id).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(GetComplaintDetailResponse),
+            result_processor=response_parser(GetComplaintDetailResponse),
         )
 
     @validate_request
@@ -577,7 +573,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         limit: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[GetComplaintListResponse]:
+    ) -> GetComplaintListResponse:
         """接口英文名：get_complaint_list
 
         该接口用于获取投诉列表。
@@ -594,8 +590,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type limit: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: GetComplaintListResponse 对象，包含 total、complaints。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetComplaintListResponse]
+        :returns: GetComplaintListResponse 对象，包含 total、complaints。
+        :rtype: GetComplaintListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -612,7 +608,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 limit=limit,
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(GetComplaintListResponse),
+            result_processor=response_parser(GetComplaintListResponse),
         )
 
     @validate_request
@@ -624,7 +620,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         limit: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[GetNegotiationHistoryResponse]:
+    ) -> GetNegotiationHistoryResponse:
         """接口英文名：get_negotiation_history
 
         该接口用于获取协商历史。
@@ -639,8 +635,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type limit: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: GetNegotiationHistoryResponse 对象，包含 total、history。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetNegotiationHistoryResponse]
+        :returns: GetNegotiationHistoryResponse 对象，包含 total、history。
+        :rtype: GetNegotiationHistoryResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -653,7 +649,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 env=env, complaint_id=complaint_id, offset=offset, limit=limit
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(GetNegotiationHistoryResponse),
+            result_processor=response_parser(GetNegotiationHistoryResponse),
         )
 
     @validate_request
@@ -665,7 +661,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         complaint_id: str,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[GetUploadFileSignResponse]:
+    ) -> GetUploadFileSignResponse:
         """接口英文名：get_upload_file_sign
 
         该接口用于获取微信支付反馈投诉图片的签名头部。
@@ -680,8 +676,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type complaint_id: str
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: GetUploadFileSignResponse 对象中的 cos_url 表示当convert_cos为true时才有意义，返回转存后的url地址，30分钟有效。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUploadFileSignResponse]
+        :returns: GetUploadFileSignResponse 对象中的 cos_url 表示当convert_cos为true时才有意义，返回转存后的url地址，30分钟有效。
+        :rtype: GetUploadFileSignResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -698,7 +694,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=self._with_download_urls(
-                account_response_parser(GetUploadFileSignResponse), "cos_url"
+                response_parser(GetUploadFileSignResponse), "cos_url"
             ),
         )
 
@@ -746,7 +742,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         amount: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[PresentCurrencyResponse]:
+    ) -> PresentCurrencyResponse:
         """接口英文名：present_currency
 
         该接口用于代币赠送。
@@ -761,8 +757,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type amount: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: PresentCurrencyResponse 对象，包含 balance、order_id、present_balance。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PresentCurrencyResponse]
+        :returns: PresentCurrencyResponse 对象，包含 balance、order_id、present_balance。
+        :rtype: PresentCurrencyResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -775,7 +771,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 openid=openid, env=env, order_id=order_id, amount=amount
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(PresentCurrencyResponse),
+            result_processor=response_parser(PresentCurrencyResponse),
         )
 
     @validate_request
@@ -786,7 +782,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         page_size: Optional[int] = None,
         filter: Optional[JSON] = None,
         env: Optional[int] = None,
-    ) -> AccountResponse[QueryAdverFundsResponse]:
+    ) -> QueryAdverFundsResponse:
         """接口英文名：query_adver_funds
 
         该接口用于查询广告金发放记录。
@@ -804,8 +800,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type filter: Optional[JSON]
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: Optional[int]
-        :returns: QueryAdverFundsResponse 对象，包含 adver_funds_list、total_page。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryAdverFundsResponse]
+        :returns: QueryAdverFundsResponse 对象，包含 adver_funds_list、total_page。
+        :rtype: QueryAdverFundsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -818,7 +814,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             json=QueryAdverFundsRequest(
                 page=page, page_size=page_size, filter=filter, env=env
             ).to_payload(),
-            result_processor=account_response_parser(QueryAdverFundsResponse),
+            result_processor=response_parser(QueryAdverFundsResponse),
         )
 
     @validate_request
@@ -827,7 +823,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         env: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[QueryBizBalanceResponse]:
+    ) -> QueryBizBalanceResponse:
         """接口英文名：query_biz_balance
 
         该接口用于查询商家账户可提现余额。
@@ -836,8 +832,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type env: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QueryBizBalanceResponse 对象中的 balance_available 表示可提现余额。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryBizBalanceResponse]
+        :returns: QueryBizBalanceResponse 对象中的 balance_available 表示可提现余额。
+        :rtype: QueryBizBalanceResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -848,7 +844,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/query_biz_balance",
             QueryBizBalanceRequest(env=env).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(QueryBizBalanceResponse),
+            result_processor=response_parser(QueryBizBalanceResponse),
         )
 
     @validate_request
@@ -858,7 +854,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         env: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[QueryDownLoadOrderResponse]:
+    ) -> QueryDownLoadOrderResponse:
         """接口英文名：query_download_order
 
         该接口用于查询下载订单任务。
@@ -869,8 +865,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type env: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QueryDownLoadOrderResponse 对象，包含 task_id、status、download_url、expire_at。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryDownLoadOrderResponse]
+        :returns: QueryDownLoadOrderResponse 对象，包含 task_id、status、download_url、expire_at。
+        :rtype: QueryDownLoadOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -882,14 +878,14 @@ class VirtualPaymentAPI(MiniAppAPI):
             QueryDownLoadOrderRequest(task_id=task_id, env=env).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=self._with_download_urls(
-                account_response_parser(QueryDownLoadOrderResponse), "download_url"
+                response_parser(QueryDownLoadOrderResponse), "download_url"
             ),
         )
 
     @validate_request
     def query_funds_bill(
         self, page: int, page_size: int, filter: JSON, env: int
-    ) -> AccountResponse[QueryFundsBillResponse]:
+    ) -> QueryFundsBillResponse:
         """接口英文名：query_funds_bill
 
         该接口用于查询广告金充值记录。
@@ -908,8 +904,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type filter: JSON
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: int
-        :returns: QueryFundsBillResponse 对象，包含 bill_list、total_page。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryFundsBillResponse]
+        :returns: QueryFundsBillResponse 对象，包含 bill_list、total_page。
+        :rtype: QueryFundsBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -922,7 +918,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             json=QueryFundsBillRequest(
                 page=page, page_size=page_size, filter=filter, env=env
             ).to_payload(),
-            result_processor=account_response_parser(QueryFundsBillResponse),
+            result_processor=response_parser(QueryFundsBillResponse),
         )
 
     @validate_request
@@ -934,7 +930,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         pay_sig: Optional[str] = None,
         order_id: Optional[str] = None,
         wx_order_id: Optional[str] = None,
-    ) -> AccountResponse[QueryOrderResponse]:
+    ) -> QueryOrderResponse:
         """接口英文名：query_order
 
         该接口用于查询创建的订单。
@@ -949,8 +945,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type order_id: Optional[str]
         :param wx_order_id: 微信内部单号(与order_id二选一)。
         :type wx_order_id: Optional[str]
-        :returns: QueryOrderResponse 对象中的 order 表示订单信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryOrderResponse]
+        :returns: QueryOrderResponse 对象中的 order 表示订单信息。
+        :rtype: QueryOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -963,7 +959,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 openid=openid, env=env, order_id=order_id, wx_order_id=wx_order_id
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(QueryOrderResponse),
+            result_processor=response_parser(QueryOrderResponse),
         )
 
     @validate_request
@@ -972,7 +968,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         ios_order_id: Any,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[QueryOrderIdByIosOrderResponse]:
+    ) -> QueryOrderIdByIosOrderResponse:
         """接口英文名：query_order_id_by_ios_order
 
         该接口用于查询苹果订单对应单号。
@@ -981,8 +977,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type ios_order_id: Any
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QueryOrderIdByIosOrderResponse 对象中的 order_info_list 表示查询到的订单列表，可能为空数组。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryOrderIdByIosOrderResponse]
+        :returns: QueryOrderIdByIosOrderResponse 对象中的 order_info_list 表示查询到的订单列表，可能为空数组。
+        :rtype: QueryOrderIdByIosOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -993,7 +989,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/query_order_id_by_ios_order",
             QueryOrderIdByIosOrderRequest(ios_order_id=ios_order_id).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(QueryOrderIdByIosOrderResponse),
+            result_processor=response_parser(QueryOrderIdByIosOrderResponse),
         )
 
     @validate_request
@@ -1002,7 +998,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         env: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[QueryPublishGoodsResponse]:
+    ) -> QueryPublishGoodsResponse:
         """接口英文名：query_publish_goods
 
         该接口用于查询批量发布道具任务。
@@ -1011,8 +1007,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type env: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QueryPublishGoodsResponse 对象，包含 publish_item、status。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryPublishGoodsResponse]
+        :returns: QueryPublishGoodsResponse 对象，包含 publish_item、status。
+        :rtype: QueryPublishGoodsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1023,7 +1019,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/query_publish_goods",
             QueryPublishGoodsRequest(env=env).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(QueryPublishGoodsResponse),
+            result_processor=response_parser(QueryPublishGoodsResponse),
         )
 
     @validate_request
@@ -1031,15 +1027,15 @@ class VirtualPaymentAPI(MiniAppAPI):
         self,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[QueryPunishmentReasonsResponse]:
+    ) -> QueryPunishmentReasonsResponse:
         """接口英文名：query_punishment_reasons
 
         该接口用于商户被管控原因查询。
 
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QueryPunishmentReasonsResponse 对象，包含 nickname、merchant_code、limited_functions、other_limited_functions 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryPunishmentReasonsResponse]
+        :returns: QueryPunishmentReasonsResponse 对象，包含 nickname、merchant_code、limited_functions、other_limited_functions 等字段。
+        :rtype: QueryPunishmentReasonsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1050,13 +1046,13 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/query_punishment_reasons",
             EmptyRequest().to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(QueryPunishmentReasonsResponse),
+            result_processor=response_parser(QueryPunishmentReasonsResponse),
         )
 
     @validate_request
     def query_recover_bill(
         self, page: int, page_size: int, filter: JSON, env: int
-    ) -> AccountResponse[QueryRecoverBillResponse]:
+    ) -> QueryRecoverBillResponse:
         """接口英文名：query_recover_bill
 
         该接口用于查询广告金回收记录。
@@ -1074,8 +1070,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type filter: JSON
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: int
-        :returns: QueryRecoverBillResponse 对象，包含 bill_list、total_page。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryRecoverBillResponse]
+        :returns: QueryRecoverBillResponse 对象，包含 bill_list、total_page。
+        :rtype: QueryRecoverBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1088,7 +1084,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             json=QueryRecoverBillRequest(
                 page=page, page_size=page_size, filter=filter, env=env
             ).to_payload(),
-            result_processor=account_response_parser(QueryRecoverBillResponse),
+            result_processor=response_parser(QueryRecoverBillResponse),
         )
 
     @validate_request
@@ -1099,7 +1095,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         out_contract_code: str,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[QuerySubscribeContractResponse]:
+    ) -> QuerySubscribeContractResponse:
         """接口英文名：query_subscribe_contract
 
         该接口用于查询签约关系。
@@ -1112,8 +1108,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type out_contract_code: str
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QuerySubscribeContractResponse 对象中的 authorization_state 表示SIGNED: 签约生效中。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QuerySubscribeContractResponse]
+        :returns: QuerySubscribeContractResponse 对象中的 authorization_state 表示SIGNED: 签约生效中。
+        :rtype: QuerySubscribeContractResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1128,21 +1124,19 @@ class VirtualPaymentAPI(MiniAppAPI):
                 out_contract_code=out_contract_code,
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(QuerySubscribeContractResponse),
+            result_processor=response_parser(QuerySubscribeContractResponse),
         )
 
     @validate_request
-    def query_transfer_account(
-        self, env: int
-    ) -> AccountResponse[QueryTransferAccountResponse]:
+    def query_transfer_account(self, env: int) -> QueryTransferAccountResponse:
         """接口英文名：query_transfer_account
 
         该接口用于查询广告金充值账户。
 
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: int
-        :returns: QueryTransferAccountResponse 对象中的 acct_list 表示广告金充值账户列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryTransferAccountResponse]
+        :returns: QueryTransferAccountResponse 对象中的 acct_list 表示广告金充值账户列表。
+        :rtype: QueryTransferAccountResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1153,7 +1147,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "POST",
             "/xpay/query_transfer_account",
             json=QueryTransferAccountRequest(env=env).to_payload(),
-            result_processor=account_response_parser(QueryTransferAccountResponse),
+            result_processor=response_parser(QueryTransferAccountResponse),
         )
 
     @validate_request
@@ -1162,7 +1156,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         env: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[QueryUploadGoodsResponse]:
+    ) -> QueryUploadGoodsResponse:
         """接口英文名：query_upload_goods
 
         该接口用于查询批量上传道具任务。
@@ -1171,8 +1165,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type env: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QueryUploadGoodsResponse 对象，包含 upload_item、status。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryUploadGoodsResponse]
+        :returns: QueryUploadGoodsResponse 对象，包含 upload_item、status。
+        :rtype: QueryUploadGoodsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1183,7 +1177,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/query_upload_goods",
             QueryUploadGoodsRequest(env=env).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(QueryUploadGoodsResponse),
+            result_processor=response_parser(QueryUploadGoodsResponse),
         )
 
     @validate_request
@@ -1196,7 +1190,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         signature: Optional[str] = None,
         pay_sig: Optional[str] = None,
         session_key: Optional[str] = None,
-    ) -> AccountResponse[QueryUserBalanceResponse]:
+    ) -> QueryUserBalanceResponse:
         """接口英文名：query_user_balance
 
         该接口用于查询代币余额。
@@ -1213,8 +1207,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type pay_sig: Optional[str]
         :param session_key: 当前用户会话密钥。
         :type session_key: Optional[str]
-        :returns: QueryUserBalanceResponse 对象，包含 balance、present_balance、sum_save、sum_present 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryUserBalanceResponse]
+        :returns: QueryUserBalanceResponse 对象，包含 balance、present_balance、sum_save、sum_present 等字段。
+        :rtype: QueryUserBalanceResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1231,7 +1225,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             ),
             session_key=session_key,
             user_signature=True,
-            result_processor=account_response_parser(QueryUserBalanceResponse),
+            result_processor=response_parser(QueryUserBalanceResponse),
         )
 
     @validate_request
@@ -1241,7 +1235,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         env: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[QueryWithdrawOrderResponse]:
+    ) -> QueryWithdrawOrderResponse:
         """接口英文名：query_withdraw_order
 
         该接口用于查询提现单。
@@ -1252,8 +1246,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type env: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QueryWithdrawOrderResponse 对象，包含 withdraw_no、status、withdraw_amount、wx_withdraw_no 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryWithdrawOrderResponse]
+        :returns: QueryWithdrawOrderResponse 对象，包含 withdraw_no、status、withdraw_amount、wx_withdraw_no 等字段。
+        :rtype: QueryWithdrawOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1264,7 +1258,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/query_withdraw_order",
             QueryWithdrawOrderRequest(withdraw_no=withdraw_no, env=env).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(QueryWithdrawOrderResponse),
+            result_processor=response_parser(QueryWithdrawOrderResponse),
         )
 
     @validate_request
@@ -1282,7 +1276,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         pay_sig: Optional[str] = None,
         order_id: Optional[str] = None,
         wx_order_id: Optional[str] = None,
-    ) -> AccountResponse[RefundOrderResponse]:
+    ) -> RefundOrderResponse:
         """接口英文名：refund_order
 
         该接口用于启动订单退款任务。
@@ -1309,8 +1303,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type order_id: Optional[str]
         :param wx_order_id: 支付单对应的微信侧单号，与order_id字段二选一。
         :type wx_order_id: Optional[str]
-        :returns: RefundOrderResponse 对象，包含 refund_order_id、refund_wx_order_id、pay_order_id、pay_wx_order_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RefundOrderResponse]
+        :returns: RefundOrderResponse 对象，包含 refund_order_id、refund_wx_order_id、pay_order_id、pay_wx_order_id。
+        :rtype: RefundOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1332,7 +1326,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 env=env,
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(RefundOrderResponse),
+            result_processor=response_parser(RefundOrderResponse),
         )
 
     @validate_request
@@ -1436,7 +1430,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         order_info: Optional[str] = None,
         is_provided: Optional[bool] = None,
         refund_status: Optional[int] = None,
-    ) -> AccountResponse[StartDownLoadOrderResponse]:
+    ) -> StartDownLoadOrderResponse:
         """接口英文名：start_download_order
 
         该接口用于下载支付订单。
@@ -1459,8 +1453,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type is_provided: Optional[bool]
         :param refund_status: 退款状态筛选，仅 order_type=4(退款订单) 时有效；0=全部 /2=已退款 /4=退款中 /5=退款失败；不传默认 0（全部）。
         :type refund_status: Optional[int]
-        :returns: StartDownLoadOrderResponse 对象中的 task_id 表示下载任务 ID，用于后续查询下载结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[StartDownLoadOrderResponse]
+        :returns: StartDownLoadOrderResponse 对象中的 task_id 表示下载任务 ID，用于后续查询下载结果。
+        :rtype: StartDownLoadOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1480,7 +1474,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 pay_channel=pay_channel,
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(StartDownLoadOrderResponse),
+            result_processor=response_parser(StartDownLoadOrderResponse),
         )
 
     @validate_request
@@ -1634,7 +1628,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         file_name: str,
         *,
         pay_sig: Optional[str] = None,
-    ) -> AccountResponse[UploadVpFileResponse]:
+    ) -> UploadVpFileResponse:
         """接口英文名：upload_vp_file
 
         该接口用于上传媒体文件。
@@ -1649,8 +1643,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type file_name: str
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: UploadVpFileResponse 对象中的 file_id 表示返回文件id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UploadVpFileResponse]
+        :returns: UploadVpFileResponse 对象中的 file_id 表示返回文件id。
+        :rtype: UploadVpFileResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1663,5 +1657,5 @@ class VirtualPaymentAPI(MiniAppAPI):
                 env=env, base64_img=base64_img, img_url=img_url, file_name=file_name
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=account_response_parser(UploadVpFileResponse),
+            result_processor=response_parser(UploadVpFileResponse),
         )

@@ -1,8 +1,5 @@
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models._freight import (
     AddFreightTemplateRequest,
@@ -20,7 +17,7 @@ class FreightAPI(StoreAPI):
     @validate_request
     def addfreighttemplate(
         self, *, freight_template: JSON
-    ) -> AccountResponse[AddFreightTemplateResponse]:
+    ) -> AddFreightTemplateResponse:
         """接口英文名：addfreighttemplate
 
         该接口用于增加运费模版。
@@ -42,8 +39,8 @@ class FreightAPI(StoreAPI):
             - not_send_area（对象，不发货区域）
 
         :type freight_template: JSON
-        :returns: AddFreightTemplateResponse 对象中的 template_id 表示运费模板id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddFreightTemplateResponse]
+        :returns: AddFreightTemplateResponse 对象中的 template_id 表示运费模板id。
+        :rtype: AddFreightTemplateResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-delivery/merchant/api_addfreighttemplate.md
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/freight-template/api_addfreighttemplate.md
@@ -54,21 +51,21 @@ class FreightAPI(StoreAPI):
             json=AddFreightTemplateRequest(
                 freight_template=freight_template
             ).to_payload(),
-            result_processor=account_response_parser(AddFreightTemplateResponse),
+            result_processor=response_parser(AddFreightTemplateResponse),
         )
 
     @validate_request
     def getfreighttemplatedetail(
         self, *, template_id: str
-    ) -> AccountResponse[GetFreightTemplateDetailResponse]:
+    ) -> GetFreightTemplateDetailResponse:
         """接口英文名：getfreighttemplatedetail
 
         该接口用于查询运费模版。
 
         :param template_id: 运费模板id。
         :type template_id: str
-        :returns: GetFreightTemplateDetailResponse 对象中的 freight_template 表示运费模板详细信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFreightTemplateDetailResponse]
+        :returns: GetFreightTemplateDetailResponse 对象中的 freight_template 表示运费模板详细信息。
+        :rtype: GetFreightTemplateDetailResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-delivery/merchant/api_getfreighttemplatedetail.md
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/freight-template/api_getfreighttemplatedetail.md
@@ -77,13 +74,13 @@ class FreightAPI(StoreAPI):
             "POST",
             "/channels/ec/merchant/getfreighttemplatedetail",
             json=GetFreightTemplateDetailRequest(template_id=template_id).to_payload(),
-            result_processor=account_response_parser(GetFreightTemplateDetailResponse),
+            result_processor=response_parser(GetFreightTemplateDetailResponse),
         )
 
     @validate_request
     def getfreighttemplatelist(
         self, *, offset: int, limit: int
-    ) -> AccountResponse[GetFreightTemplateListResponse]:
+    ) -> GetFreightTemplateListResponse:
         """接口英文名：getfreighttemplatelist
 
         该接口用于获取运费模板列表。
@@ -92,8 +89,8 @@ class FreightAPI(StoreAPI):
         :type offset: int
         :param limit: 获取个数。
         :type limit: int
-        :returns: GetFreightTemplateListResponse 对象中的 template_id_list 表示运费模板id列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFreightTemplateListResponse]
+        :returns: GetFreightTemplateListResponse 对象中的 template_id_list 表示运费模板id列表。
+        :rtype: GetFreightTemplateListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-delivery/merchant/api_getfreighttemplatelist.md
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/freight-template/api_getfreighttemplatelist.md
@@ -102,13 +99,13 @@ class FreightAPI(StoreAPI):
             "POST",
             "/channels/ec/merchant/getfreighttemplatelist",
             json=GetFreightTemplateListRequest(offset=offset, limit=limit).to_payload(),
-            result_processor=account_response_parser(GetFreightTemplateListResponse),
+            result_processor=response_parser(GetFreightTemplateListResponse),
         )
 
     @validate_request
     def updatefreighttemplate(
         self, *, freight_template: JSON
-    ) -> AccountResponse[UpdateFreightTemplateResponse]:
+    ) -> UpdateFreightTemplateResponse:
         """接口英文名：updatefreighttemplate
 
         该接口用于更新运费模版。
@@ -130,8 +127,8 @@ class FreightAPI(StoreAPI):
             - not_send_area（对象，不发货区域）
 
         :type freight_template: JSON
-        :returns: UpdateFreightTemplateResponse 对象中的 template_id 表示运费模板id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateFreightTemplateResponse]
+        :returns: UpdateFreightTemplateResponse 对象中的 template_id 表示运费模板id。
+        :rtype: UpdateFreightTemplateResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-delivery/merchant/api_updatefreighttemplate.md
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/freight-template/api_updatefreighttemplate.md
@@ -142,5 +139,5 @@ class FreightAPI(StoreAPI):
             json=UpdateFreightTemplateRequest(
                 freight_template=freight_template
             ).to_payload(),
-            result_processor=account_response_parser(UpdateFreightTemplateResponse),
+            result_processor=response_parser(UpdateFreightTemplateResponse),
         )

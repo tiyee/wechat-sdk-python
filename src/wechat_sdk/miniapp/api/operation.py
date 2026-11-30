@@ -1,11 +1,7 @@
-from typing import Optional, Union
+from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    media_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.operation import (
     GetDomainInfoRequest,
@@ -24,23 +20,20 @@ from wechat_sdk.miniapp.models.operation import (
     GetVersionListResponse,
     RealTimeLogSearchParams,
     RealTimeLogSearchResponse,
-    StatusResponse,
 )
 
 
 class OperationAPI(MiniAppAPI):
     @validate_request
-    def getdomaininfo(
-        self, *, action: Optional[str] = None
-    ) -> AccountResponse[GetDomainInfoResponse]:
+    def getdomaininfo(self, *, action: Optional[str] = None) -> GetDomainInfoResponse:
         """接口英文名：getDomainInfo
 
         该接口用于查询域名配置。
 
         :param action: 查询配置域名的类型, 可选值如下： 1. getbizdomain 返回业务域名 2. getserverdomain 返回服务器域名 3. 不指明返回全部。
         :type action: Optional[str]
-        :returns: GetDomainInfoResponse 对象，包含 requestdomain、wsrequestdomain、uploaddomain、downloaddomain 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDomainInfoResponse]
+        :returns: GetDomainInfoResponse 对象，包含 requestdomain、wsrequestdomain、uploaddomain、downloaddomain 等字段。
+        :rtype: GetDomainInfoResponse
 
         适用账号：小程序、小游戏。
         调用凭据：authorizer_access_token。
@@ -52,7 +45,7 @@ class OperationAPI(MiniAppAPI):
             "POST",
             "/wxa/getwxadevinfo",
             json=GetDomainInfoRequest(action=action).to_payload(),
-            result_processor=account_response_parser(GetDomainInfoResponse),
+            result_processor=response_parser(GetDomainInfoResponse),
         )
 
     @validate_request
@@ -62,7 +55,7 @@ class OperationAPI(MiniAppAPI):
         num: int,
         *,
         type: Optional[int] = None,
-    ) -> AccountResponse[GetFeedbackResponse]:
+    ) -> GetFeedbackResponse:
         """接口英文名：getFeedback
 
         该接口用于获取用户反馈列表。
@@ -73,8 +66,8 @@ class OperationAPI(MiniAppAPI):
         :type num: int
         :param type: 反馈类型，默认拉取全部类型，详细定义见下面。
         :type type: Optional[int]
-        :returns: GetFeedbackResponse 对象，包含 list、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFeedbackResponse]
+        :returns: GetFeedbackResponse 对象，包含 list、total_num。
+        :rtype: GetFeedbackResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -87,13 +80,11 @@ class OperationAPI(MiniAppAPI):
             params=parse_query(
                 GetFeedbackParams, {"type": type, "page": page, "num": num}
             ),
-            result_processor=account_response_parser(GetFeedbackResponse),
+            result_processor=response_parser(GetFeedbackResponse),
         )
 
     @validate_request
-    def getfeedbackmedia(
-        self, record_id: int, media_id: str
-    ) -> Union[bytes, StatusResponse]:
+    def getfeedbackmedia(self, record_id: int, media_id: str) -> bytes:
         """接口英文名：getFeedbackmedia
 
         该接口用于获取mediaId图片。
@@ -102,8 +93,8 @@ class OperationAPI(MiniAppAPI):
         :type record_id: int
         :param media_id: 图片的 mediaId。
         :type media_id: str
-        :returns: 成功下载时返回文件字节。若微信返回 JSON，则返回通过错误码校验的 StatusResponse 对象。
-        :rtype: Union[bytes, StatusResponse]
+        :returns: 返回下载文件的原始字节。
+        :rtype: bytes
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -117,17 +108,17 @@ class OperationAPI(MiniAppAPI):
                 GetFeedbackMediaParams, {"record_id": record_id, "media_id": media_id}
             ),
             response_decoder=self.client.response_decoder.media,
-            result_processor=media_response_parser(StatusResponse),
+            result_processor=self.client.result_processor.binary,
         )
 
     @validate_request
-    def getgrayreleaseplan(self) -> AccountResponse[GetGrayReleasePlanResponse]:
+    def getgrayreleaseplan(self) -> GetGrayReleasePlanResponse:
         """接口英文名：getGrayReleasePlan
 
         该接口用于获取分阶段发布详情。
 
-        :returns: GetGrayReleasePlanResponse 对象中的 gray_release_plan 表示分阶段发布计划详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetGrayReleasePlanResponse]
+        :returns: GetGrayReleasePlanResponse 对象中的 gray_release_plan 表示分阶段发布计划详情。
+        :rtype: GetGrayReleasePlanResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -137,7 +128,7 @@ class OperationAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxa/getgrayreleaseplan",
-            result_processor=account_response_parser(GetGrayReleasePlanResponse),
+            result_processor=response_parser(GetGrayReleasePlanResponse),
         )
 
     @validate_request
@@ -155,7 +146,7 @@ class OperationAPI(MiniAppAPI):
         offset: int,
         limit: int,
         desc: str,
-    ) -> AccountResponse[GetJsErrDetailResponse]:
+    ) -> GetJsErrDetailResponse:
         """接口英文名：getJsErrDetail
 
         该接口用于查询js错误详情。
@@ -184,8 +175,8 @@ class OperationAPI(MiniAppAPI):
         :type limit: int
         :param desc: 排序规则 "0" 升序, "1" 降序。
         :type desc: str
-        :returns: GetJsErrDetailResponse 对象，包含 data、totalCount。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetJsErrDetailResponse]
+        :returns: GetJsErrDetailResponse 对象，包含 data、totalCount。
+        :rtype: GetJsErrDetailResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -210,7 +201,7 @@ class OperationAPI(MiniAppAPI):
                 limit=limit,
                 desc=desc,
             ).to_payload(),
-            result_processor=account_response_parser(GetJsErrDetailResponse),
+            result_processor=response_parser(GetJsErrDetailResponse),
         )
 
     @validate_request
@@ -226,7 +217,7 @@ class OperationAPI(MiniAppAPI):
         desc: str,
         offset: int,
         limit: int,
-    ) -> AccountResponse[GetJsErrListResponse]:
+    ) -> GetJsErrListResponse:
         """接口英文名：getJsErrList
 
         该接口用于查询错误列表。
@@ -251,8 +242,8 @@ class OperationAPI(MiniAppAPI):
         :type offset: int
         :param limit: 一次拉取最大值， 最大 30。
         :type limit: int
-        :returns: GetJsErrListResponse 对象，包含 data、totalCount。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetJsErrListResponse]
+        :returns: GetJsErrListResponse 对象，包含 data、totalCount。
+        :rtype: GetJsErrListResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -275,7 +266,7 @@ class OperationAPI(MiniAppAPI):
                 offset=offset,
                 limit=limit,
             ).to_payload(),
-            result_processor=account_response_parser(GetJsErrListResponse),
+            result_processor=response_parser(GetJsErrListResponse),
         )
 
     @validate_request
@@ -288,7 +279,7 @@ class OperationAPI(MiniAppAPI):
         is_download_code: str,
         scene: str,
         networktype: str,
-    ) -> AccountResponse[GetPerformanceResponse]:
+    ) -> GetPerformanceResponse:
         """接口英文名：getPerformance
 
         该接口用于获取性能数据。
@@ -307,8 +298,8 @@ class OperationAPI(MiniAppAPI):
         :type scene: str
         :param networktype: 网络环境, 当 type 为 2 的时候才生效，可选值 "@_all:"，wifi, 4g, 3g, 2g。
         :type networktype: str
-        :returns: GetPerformanceResponse 对象，包含 default_time_data、compare_time_data。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPerformanceResponse]
+        :returns: GetPerformanceResponse 对象，包含 default_time_data、compare_time_data。
+        :rtype: GetPerformanceResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -328,17 +319,17 @@ class OperationAPI(MiniAppAPI):
                 scene=scene,
                 networktype=networktype,
             ).to_payload(),
-            result_processor=account_response_parser(GetPerformanceResponse),
+            result_processor=response_parser(GetPerformanceResponse),
         )
 
     @validate_request
-    def getscenelist(self) -> AccountResponse[GetSceneListResponse]:
+    def getscenelist(self) -> GetSceneListResponse:
         """接口英文名：getSceneList
 
         该接口用于获取访问来源。
 
-        :returns: GetSceneListResponse 对象中的 scene 表示访问来源。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSceneListResponse]
+        :returns: GetSceneListResponse 对象中的 scene 表示访问来源。
+        :rtype: GetSceneListResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -348,17 +339,17 @@ class OperationAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/log/get_scene",
-            result_processor=account_response_parser(GetSceneListResponse),
+            result_processor=response_parser(GetSceneListResponse),
         )
 
     @validate_request
-    def getversionlist(self) -> AccountResponse[GetVersionListResponse]:
+    def getversionlist(self) -> GetVersionListResponse:
         """接口英文名：getVersionList
 
         该接口用于获取客户端版本。
 
-        :returns: GetVersionListResponse 对象中的 cvlist 表示版本列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetVersionListResponse]
+        :returns: GetVersionListResponse 对象中的 cvlist 表示版本列表。
+        :rtype: GetVersionListResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -368,7 +359,7 @@ class OperationAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/log/get_client_version",
-            result_processor=account_response_parser(GetVersionListResponse),
+            result_processor=response_parser(GetVersionListResponse),
         )
 
     @validate_request
@@ -385,7 +376,7 @@ class OperationAPI(MiniAppAPI):
         id: Optional[str] = None,
         filterMsg: Optional[str] = None,
         level: Optional[int] = None,
-    ) -> AccountResponse[RealTimeLogSearchResponse]:
+    ) -> RealTimeLogSearchResponse:
         """接口英文名：realtimelogSearch
 
         该接口用于查询实时日志。
@@ -410,8 +401,8 @@ class OperationAPI(MiniAppAPI):
         :type filterMsg: Optional[str]
         :param level: 日志等级。
         :type level: Optional[int]
-        :returns: RealTimeLogSearchResponse 对象，业务结果位于 data，其中的字段有 list、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RealTimeLogSearchResponse]
+        :returns: RealTimeLogSearchResponse 对象，业务结果位于 data，其中的字段有 list、total。
+        :rtype: RealTimeLogSearchResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -436,5 +427,5 @@ class OperationAPI(MiniAppAPI):
                     "level": level,
                 },
             ),
-            result_processor=account_response_parser(RealTimeLogSearchResponse),
+            result_processor=response_parser(RealTimeLogSearchResponse),
         )

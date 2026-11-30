@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.subsidy.invoicing import (
     QueryInvoicingInfoRequest,
@@ -19,17 +15,15 @@ from wechat_sdk.store.models.shop.subsidy.invoicing import (
 
 class InvoicingAPI(StoreAPI):
     @validate_request
-    def query_invoicing_info(
-        self, *, order_id: str
-    ) -> AccountResponse[QueryInvoicingInfoResponse]:
+    def query_invoicing_info(self, *, order_id: str) -> QueryInvoicingInfoResponse:
         """接口英文名：query_invoicing_info
 
         该接口用于获取国补订单开票信息。
 
         :param order_id: 订单id。
         :type order_id: str
-        :returns: QueryInvoicingInfoResponse 对象，业务结果位于 data，其中的字段有 name、tax_no、payment_amount。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryInvoicingInfoResponse]
+        :returns: QueryInvoicingInfoResponse 对象，业务结果位于 data，其中的字段有 name、tax_no、payment_amount。
+        :rtype: QueryInvoicingInfoResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_query_invoicing_info.md
         """
@@ -37,7 +31,7 @@ class InvoicingAPI(StoreAPI):
             "POST",
             "/channels/ec/subsidy/query_invoicing_info",
             json=QueryInvoicingInfoRequest(order_id=order_id).to_payload(),
-            result_processor=account_response_parser(QueryInvoicingInfoResponse),
+            result_processor=response_parser(QueryInvoicingInfoResponse),
         )
 
     @validate_request
@@ -123,17 +117,15 @@ class InvoicingAPI(StoreAPI):
         )
 
     @validate_request
-    def upload_invoice_file(
-        self, *, file_link: str
-    ) -> AccountResponse[UploadInvoiceFileResponse]:
+    def upload_invoice_file(self, *, file_link: str) -> UploadInvoiceFileResponse:
         """接口英文名：upload_invoice_file
 
         该接口用于上传国补订单发票文件。
 
         :param file_link: 文件链接，需保证公网可访问。
         :type file_link: str
-        :returns: UploadInvoiceFileResponse 对象，业务结果位于 data，其中的字段有 media_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UploadInvoiceFileResponse]
+        :returns: UploadInvoiceFileResponse 对象，业务结果位于 data，其中的字段有 media_id。
+        :rtype: UploadInvoiceFileResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_upload_invoice_file.md
         """
@@ -141,5 +133,5 @@ class InvoicingAPI(StoreAPI):
             "POST",
             "/channels/ec/subsidy/upload_invoice_file",
             json=UploadInvoiceFileRequest(file_link=file_link).to_payload(),
-            result_processor=account_response_parser(UploadInvoiceFileResponse),
+            result_processor=response_parser(UploadInvoiceFileResponse),
         )

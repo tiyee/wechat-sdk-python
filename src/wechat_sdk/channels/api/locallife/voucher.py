@@ -8,18 +8,14 @@ from wechat_sdk.channels.models.locallife.voucher import (
     UploadVoucherCodeResponse,
 )
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 
 
 class VoucherAPI(ChannelsAPI):
     @validate_request
     def uploadvouchercode(
         self, *, product_id: str, sku_id: str, codes: List[str]
-    ) -> AccountResponse[UploadVoucherCodeResponse]:
+    ) -> UploadVoucherCodeResponse:
         """接口英文名：uploadvouchercode
 
         该接口用于上传商家为指定团购优惠 SKU 预存的券码。
@@ -30,8 +26,8 @@ class VoucherAPI(ChannelsAPI):
         :type sku_id: str
         :param codes: 商户上传的券code列表。
         :type codes: List[str]
-        :returns: UploadVoucherCodeResponse 对象，包含 product_id、total_count、success_count、success_codes 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UploadVoucherCodeResponse]
+        :returns: UploadVoucherCodeResponse 对象，包含 product_id、total_count、success_count、success_codes 等字段。
+        :rtype: UploadVoucherCodeResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/voucher/api_uploadvouchercode.md
         """
@@ -41,7 +37,7 @@ class VoucherAPI(ChannelsAPI):
             json=UploadVoucherCodeRequest(
                 product_id=product_id, sku_id=sku_id, codes=codes
             ).to_payload(),
-            result_processor=account_response_parser(UploadVoucherCodeResponse),
+            result_processor=response_parser(UploadVoucherCodeResponse),
         )
 
     @validate_request

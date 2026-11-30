@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.opentalent.getshop import (
     AddCooperativeitemRequest,
@@ -37,7 +33,7 @@ class GetshopAPI(StoreAPI):
         page_size: int,
         listing_time_range: Optional[JSON] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetCooperativeitemlistResponse]:
+    ) -> GetCooperativeitemlistResponse:
         """接口英文名：getcooperativeitemlist
 
         该接口用于获取合作商品列表。
@@ -54,8 +50,8 @@ class GetshopAPI(StoreAPI):
         :type listing_time_range: Optional[JSON]
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetCooperativeitemlistResponse 对象，包含 list、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCooperativeitemlistResponse]
+        :returns: GetCooperativeitemlistResponse 对象，包含 list、next_key。
+        :rtype: GetCooperativeitemlistResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_getcooperativeitemlist.md
         """
@@ -68,7 +64,7 @@ class GetshopAPI(StoreAPI):
                 page_size=page_size,
                 next_key=next_key,
             ).to_payload(),
-            result_processor=account_response_parser(GetCooperativeitemlistResponse),
+            result_processor=response_parser(GetCooperativeitemlistResponse),
         )
 
     @validate_request
@@ -84,7 +80,7 @@ class GetshopAPI(StoreAPI):
         page_size: Optional[int] = None,
         next_key: Optional[str] = None,
         from_head_supplier_appid: Optional[str] = None,
-    ) -> AccountResponse[ListSelectionproductsResponse]:
+    ) -> ListSelectionproductsResponse:
         """接口英文名：listselectionproducts
 
         该接口用于获取机构选品广场商品列表。
@@ -123,8 +119,8 @@ class GetshopAPI(StoreAPI):
         :type next_key: Optional[str]
         :param from_head_supplier_appid: 来源带货机构的 AppID。
         :type from_head_supplier_appid: Optional[str]
-        :returns: ListSelectionproductsResponse 对象，包含 product_list、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ListSelectionproductsResponse]
+        :returns: ListSelectionproductsResponse 对象，包含 product_list、next_key。
+        :rtype: ListSelectionproductsResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_listselectionproducts.md
         """
@@ -142,21 +138,21 @@ class GetshopAPI(StoreAPI):
                 next_key=next_key,
                 from_head_supplier_appid=from_head_supplier_appid,
             ).to_payload(),
-            result_processor=account_response_parser(ListSelectionproductsResponse),
+            result_processor=response_parser(ListSelectionproductsResponse),
         )
 
     @validate_request
     def getitempromotiondetail(
         self, *, head_supplier_item_link: str
-    ) -> AccountResponse[GetItemPromotionDetailResponse]:
+    ) -> GetItemPromotionDetailResponse:
         """接口英文名：getitempromotiondetail
 
         该接口用于获取商品推广参数详情。
 
         :param head_supplier_item_link: 机构推广商品链接。
         :type head_supplier_item_link: str
-        :returns: GetItemPromotionDetailResponse 对象中的 item 表示商品推广详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetItemPromotionDetailResponse]
+        :returns: GetItemPromotionDetailResponse 对象中的 item 表示商品推广详情。
+        :rtype: GetItemPromotionDetailResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_getitempromotiondetail.md
         """
@@ -166,7 +162,7 @@ class GetshopAPI(StoreAPI):
             json=GetItemPromotionDetailRequest(
                 head_supplier_item_link=head_supplier_item_link
             ).to_payload(),
-            result_processor=account_response_parser(GetItemPromotionDetailResponse),
+            result_processor=response_parser(GetItemPromotionDetailResponse),
         )
 
     @validate_request
@@ -176,7 +172,7 @@ class GetshopAPI(StoreAPI):
         cooperative_item_id: int,
         ratio_ext: Optional[int] = None,
         ratio: Optional[int] = None,
-    ) -> AccountResponse[AddSubItemResponse]:
+    ) -> AddSubItemResponse:
         """接口英文名：addsubitem
 
         该接口用于配置达人佣金率。
@@ -187,8 +183,8 @@ class GetshopAPI(StoreAPI):
         :type ratio_ext: Optional[int]
         :param ratio: 达人佣金率[0, 90]%，配置整数佣金率时使用，【二选一】。
         :type ratio: Optional[int]
-        :returns: AddSubItemResponse 对象中的 sub_item_id 表示机构配置达人佣金计划id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddSubItemResponse]
+        :returns: AddSubItemResponse 对象中的 sub_item_id 表示机构配置达人佣金计划id。
+        :rtype: AddSubItemResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_addsubitem.md
         """
@@ -200,7 +196,7 @@ class GetshopAPI(StoreAPI):
                 ratio_ext=ratio_ext,
                 ratio=ratio,
             ).to_payload(),
-            result_processor=account_response_parser(AddSubItemResponse),
+            result_processor=response_parser(AddSubItemResponse),
         )
 
     @validate_request
@@ -211,7 +207,7 @@ class GetshopAPI(StoreAPI):
         page_size: int,
         next_key: Optional[str] = None,
         need_qr_code: Optional[bool] = None,
-    ) -> AccountResponse[GetSubItemListResponse]:
+    ) -> GetSubItemListResponse:
         """接口英文名：getsubitemlist
 
         该接口用于获取机构配置达人佣金计划列表。
@@ -224,9 +220,9 @@ class GetshopAPI(StoreAPI):
         :type next_key: Optional[str]
         :param need_qr_code: 是否需要推广二维码（如不确定需不需要则不填，因为会增加耗时）。
         :type need_qr_code: Optional[bool]
-        :returns: GetSubItemListResponse 对象。list 属性可为 GetSubItemListList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetSubItemListResponse 对象。list 属性可为 GetSubItemListList 对象的列表，缺省为 None。
             每项可读取 sub_item_id（机构配置达人佣金计划id）、head_supplier_item_link（机构配置达人佣金计划链接）、status（机构配置达人佣金计划状态，1：上架中，2：已下架）、ratio_to_service_rate（相对于服务费的达人佣金率[0, 90]%）。
-        :rtype: AccountResponse[GetSubItemListResponse]
+        :rtype: GetSubItemListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_getsubitemlist.md
         """
@@ -239,13 +235,13 @@ class GetshopAPI(StoreAPI):
                 next_key=next_key,
                 need_qr_code=need_qr_code,
             ).to_payload(),
-            result_processor=account_response_parser(GetSubItemListResponse),
+            result_processor=response_parser(GetSubItemListResponse),
         )
 
     @validate_request
     def addcooperativeitem(
         self, *, head_supplier_item_link: str, hidden_flag: Optional[int] = None
-    ) -> AccountResponse[AddCooperativeitemResponse]:
+    ) -> AddCooperativeitemResponse:
         """接口英文名：addcooperativeitem
 
         该接口用于机构添加合作商品。
@@ -254,8 +250,8 @@ class GetshopAPI(StoreAPI):
         :type head_supplier_item_link: str
         :param hidden_flag: 是否在机构主页隐藏。
         :type hidden_flag: Optional[int]
-        :returns: AddCooperativeitemResponse 对象中的 cooperative_item_id 表示机构合作计划id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddCooperativeitemResponse]
+        :returns: AddCooperativeitemResponse 对象中的 cooperative_item_id 表示机构合作计划id。
+        :rtype: AddCooperativeitemResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_addcooperativeitem.md
         """
@@ -265,7 +261,7 @@ class GetshopAPI(StoreAPI):
             json=AddCooperativeitemRequest(
                 head_supplier_item_link=head_supplier_item_link, hidden_flag=hidden_flag
             ).to_payload(),
-            result_processor=account_response_parser(AddCooperativeitemResponse),
+            result_processor=response_parser(AddCooperativeitemResponse),
         )
 
     @validate_request
@@ -329,7 +325,7 @@ class GetshopAPI(StoreAPI):
         title: Optional[str] = None,
         spu_id: Optional[int] = None,
         status: Optional[int] = None,
-    ) -> AccountResponse[GetSecondHeadSupplierItemListResponse]:
+    ) -> GetSecondHeadSupplierItemListResponse:
         """接口英文名：get_secondheadsupplier_itemlist
 
         该接口用于机构获取已添加的推广计划。
@@ -348,8 +344,8 @@ class GetshopAPI(StoreAPI):
         :type spu_id: Optional[int]
         :param status: 计划状态筛选，不填则不筛选。 1: 推广中 2：已结束 3： 暂停推广。
         :type status: Optional[int]
-        :returns: GetSecondHeadSupplierItemListResponse 对象，包含 item_list、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSecondHeadSupplierItemListResponse]
+        :returns: GetSecondHeadSupplierItemListResponse 对象，包含 item_list、total_num。
+        :rtype: GetSecondHeadSupplierItemListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_get_secondheadsupplier_itemlist.md
         """
@@ -365,9 +361,7 @@ class GetshopAPI(StoreAPI):
                 limit=limit,
                 offset=offset,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetSecondHeadSupplierItemListResponse
-            ),
+            result_processor=response_parser(GetSecondHeadSupplierItemListResponse),
         )
 
     @validate_request

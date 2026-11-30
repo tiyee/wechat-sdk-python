@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.sec_center.safety_control_capability import (
     GetUserRiskRankRequest,
@@ -26,7 +23,7 @@ class SafetyControlCapabilityAPI(MiniAppAPI):
         is_test: Optional[bool] = False,
         bank_card_no: Optional[str] = None,
         cert_no: Optional[str] = None,
-    ) -> AccountResponse[GetUserRiskRankResponse]:
+    ) -> GetUserRiskRankResponse:
         """接口英文名：getUserRiskRank
 
         该接口用于获取用户安全等级。
@@ -49,8 +46,8 @@ class SafetyControlCapabilityAPI(MiniAppAPI):
         :type bank_card_no: Optional[str]
         :param cert_no: 证件号码。
         :type cert_no: Optional[str]
-        :returns: GetUserRiskRankResponse 对象，包含 risk_rank、unoin_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetUserRiskRankResponse]
+        :returns: GetUserRiskRankResponse 对象，包含 risk_rank、unoin_id。
+        :rtype: GetUserRiskRankResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -73,5 +70,5 @@ class SafetyControlCapabilityAPI(MiniAppAPI):
                 bank_card_no=bank_card_no,
                 cert_no=cert_no,
             ).to_payload(),
-            result_processor=account_response_parser(GetUserRiskRankResponse),
+            result_processor=response_parser(GetUserRiskRankResponse),
         )

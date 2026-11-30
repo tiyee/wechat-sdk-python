@@ -1,8 +1,5 @@
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.face import (
     GetVerifyIdRequest,
@@ -16,7 +13,7 @@ class FaceAPI(MiniAppAPI):
     @validate_request
     def getverifyid(
         self, out_seq_no: str, cert_info: JSON, openid: str
-    ) -> AccountResponse[GetVerifyIdResponse]:
+    ) -> GetVerifyIdResponse:
         """接口英文名：getVerifyId
 
         该接口用于获取用户人脸核身会话唯一标识。
@@ -32,8 +29,8 @@ class FaceAPI(MiniAppAPI):
         :type cert_info: JSON
         :param openid: 用户身份标识。
         :type openid: str
-        :returns: GetVerifyIdResponse 对象，包含 verify_id、expires_in。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetVerifyIdResponse]
+        :returns: GetVerifyIdResponse 对象，包含 verify_id、expires_in。
+        :rtype: GetVerifyIdResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -46,13 +43,13 @@ class FaceAPI(MiniAppAPI):
             json=GetVerifyIdRequest(
                 out_seq_no=out_seq_no, cert_info=cert_info, openid=openid
             ).to_payload(),
-            result_processor=account_response_parser(GetVerifyIdResponse),
+            result_processor=response_parser(GetVerifyIdResponse),
         )
 
     @validate_request
     def queryverifyinfo(
         self, verify_id: str, out_seq_no: str, cert_hash: str, openid: str
-    ) -> AccountResponse[QueryVerifyInfoResponse]:
+    ) -> QueryVerifyInfoResponse:
         """接口英文名：queryVerifyInfo
 
         该接口用于查询用户人脸核身真实验证结果。
@@ -65,8 +62,8 @@ class FaceAPI(MiniAppAPI):
         :type cert_hash: str
         :param openid: 用户身份标识，必须和 getVerifyId 接口传入的一致。
         :type openid: str
-        :returns: QueryVerifyInfoResponse 对象中的 verify_ret 表示人脸核身验证结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryVerifyInfoResponse]
+        :returns: QueryVerifyInfoResponse 对象中的 verify_ret 表示人脸核身验证结果。
+        :rtype: QueryVerifyInfoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -82,5 +79,5 @@ class FaceAPI(MiniAppAPI):
                 cert_hash=cert_hash,
                 openid=openid,
             ).to_payload(),
-            result_processor=account_response_parser(QueryVerifyInfoResponse),
+            result_processor=response_parser(QueryVerifyInfoResponse),
         )

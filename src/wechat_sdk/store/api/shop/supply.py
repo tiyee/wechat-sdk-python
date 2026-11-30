@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.supply import (
     SupplyOrderGetRequest,
@@ -27,7 +24,7 @@ class SupplyAPI(StoreAPI):
         page_info: Optional[JSON] = None,
         order_id: Optional[str] = None,
         update_time_range: Optional[JSON] = None,
-    ) -> AccountResponse[SupplyOrderListResponse]:
+    ) -> SupplyOrderListResponse:
         """接口英文名：supplyorder_list
 
         该接口用于获取供货单列表。
@@ -57,8 +54,8 @@ class SupplyAPI(StoreAPI):
             - end_time（数值，秒级时间戳（距离start_time不可超过7天））
 
         :type update_time_range: Optional[JSON]
-        :returns: SupplyOrderListResponse 对象，包含 supply_order_id_list、next_page、total、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SupplyOrderListResponse]
+        :returns: SupplyOrderListResponse 对象，包含 supply_order_id_list、next_page、total、has_more。
+        :rtype: SupplyOrderListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_list.md
         """
@@ -73,21 +70,19 @@ class SupplyAPI(StoreAPI):
                 order_id=order_id,
                 update_time_range=update_time_range,
             ).to_payload(),
-            result_processor=account_response_parser(SupplyOrderListResponse),
+            result_processor=response_parser(SupplyOrderListResponse),
         )
 
     @validate_request
-    def supplyorder_get(
-        self, *, supply_order_id: str
-    ) -> AccountResponse[SupplyOrderGetResponse]:
+    def supplyorder_get(self, *, supply_order_id: str) -> SupplyOrderGetResponse:
         """接口英文名：supplyorder_get
 
         该接口用于查询供货单详情。
 
         :param supply_order_id: 供货单号。
         :type supply_order_id: str
-        :returns: SupplyOrderGetResponse 对象中的 supply_order 表示供货单结构。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SupplyOrderGetResponse]
+        :returns: SupplyOrderGetResponse 对象中的 supply_order 表示供货单结构。
+        :rtype: SupplyOrderGetResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_get.md
         """
@@ -95,13 +90,13 @@ class SupplyAPI(StoreAPI):
             "POST",
             "/channels/ec/order/supplyorder/get",
             json=SupplyOrderGetRequest(supply_order_id=supply_order_id).to_payload(),
-            result_processor=account_response_parser(SupplyOrderGetResponse),
+            result_processor=response_parser(SupplyOrderGetResponse),
         )
 
     @validate_request
     def supplyorder_search(
         self, *, search_condition: JSON, page_info: Optional[JSON] = None
-    ) -> AccountResponse[SupplyOrderSearchResponse]:
+    ) -> SupplyOrderSearchResponse:
         """接口英文名：supplyorder_search
 
         该接口用于搜索供货单。
@@ -128,8 +123,8 @@ class SupplyAPI(StoreAPI):
             - next_key（str）
 
         :type page_info: Optional[JSON]
-        :returns: SupplyOrderSearchResponse 对象，包含 supply_order_id_list、next_page、total、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SupplyOrderSearchResponse]
+        :returns: SupplyOrderSearchResponse 对象，包含 supply_order_id_list、next_page、total、has_more。
+        :rtype: SupplyOrderSearchResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_search.md
         """
@@ -139,5 +134,5 @@ class SupplyAPI(StoreAPI):
             json=SupplyOrderSearchRequest(
                 search_condition=search_condition, page_info=page_info
             ).to_payload(),
-            result_processor=account_response_parser(SupplyOrderSearchResponse),
+            result_processor=response_parser(SupplyOrderSearchResponse),
         )

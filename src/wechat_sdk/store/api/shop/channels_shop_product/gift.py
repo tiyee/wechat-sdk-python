@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_product.gift import (
     AddGiftProductRequest,
@@ -38,7 +34,7 @@ class GiftAPI(StoreAPI):
         spu_code: Optional[str] = None,
         brand_id: Optional[str] = None,
         listing: Optional[int] = 0,
-    ) -> AccountResponse[AddGiftProductResponse]:
+    ) -> AddGiftProductResponse:
         """接口英文名：addgiftproduct
 
         该接口用于添加非卖商品。
@@ -83,8 +79,8 @@ class GiftAPI(StoreAPI):
         :type brand_id: Optional[str]
         :param listing: 添加完成后是否立即上架。 1=是，0=否；默认 0。
         :type listing: Optional[int]
-        :returns: AddGiftProductResponse 对象，包含 product_id、create_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddGiftProductResponse]
+        :returns: AddGiftProductResponse 对象，包含 product_id、create_time。
+        :rtype: AddGiftProductResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/gift/api_addgiftproduct.md
         """
@@ -103,7 +99,7 @@ class GiftAPI(StoreAPI):
                 skus=skus,
                 listing=listing,
             ).to_payload(),
-            result_processor=account_response_parser(AddGiftProductResponse),
+            result_processor=response_parser(AddGiftProductResponse),
         )
 
     @validate_request
@@ -121,7 +117,7 @@ class GiftAPI(StoreAPI):
         spu_code: Optional[str] = None,
         brand_id: Optional[str] = None,
         desc_info: Optional[JSON] = None,
-    ) -> AccountResponse[UpdateGiftProductResponse]:
+    ) -> UpdateGiftProductResponse:
         """接口英文名：updategiftproduct
 
         该接口用于更新非卖商品。
@@ -170,8 +166,8 @@ class GiftAPI(StoreAPI):
             - desc（str，非卖商品详情文本）
 
         :type desc_info: Optional[JSON]
-        :returns: UpdateGiftProductResponse 对象，包含 product_id、update_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateGiftProductResponse]
+        :returns: UpdateGiftProductResponse 对象，包含 product_id、update_time。
+        :rtype: UpdateGiftProductResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/gift/api_updategiftproduct.md
         """
@@ -191,13 +187,13 @@ class GiftAPI(StoreAPI):
                 brand_id=brand_id,
                 desc_info=desc_info,
             ).to_payload(),
-            result_processor=account_response_parser(UpdateGiftProductResponse),
+            result_processor=response_parser(UpdateGiftProductResponse),
         )
 
     @validate_request
     def setproductasgift(
         self, *, product_id: str, skus: List[JSON]
-    ) -> AccountResponse[SetProductasgiftResponse]:
+    ) -> SetProductasgiftResponse:
         """接口英文名：setproductasgift
 
         该接口用于将在售商品转为赠品。
@@ -211,8 +207,8 @@ class GiftAPI(StoreAPI):
             - stock_num（数值，划拨给赠品的库存数量，将直接从原始商品的库存中扣除，且这部分库存不参与售卖）
 
         :type skus: List[JSON]
-        :returns: SetProductasgiftResponse 对象，包含 product_ids、next_key、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SetProductasgiftResponse]
+        :returns: SetProductasgiftResponse 对象，包含 product_ids、next_key、total_num。
+        :rtype: SetProductasgiftResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/gift/api_setproductasgift.md
         """
@@ -220,13 +216,13 @@ class GiftAPI(StoreAPI):
             "POST",
             "/channels/ec/product/gift/onsale/set",
             json=SetProductasgiftRequest(product_id=product_id, skus=skus).to_payload(),
-            result_processor=account_response_parser(SetProductasgiftResponse),
+            result_processor=response_parser(SetProductasgiftResponse),
         )
 
     @validate_request
     def getgiftproduct(
         self, *, product_id: str, data_type: Optional[int] = 1
-    ) -> AccountResponse[GetGiftProductResponse]:
+    ) -> GetGiftProductResponse:
         """接口英文名：getgiftproduct
 
         该接口用于获取赠品。
@@ -235,8 +231,8 @@ class GiftAPI(StoreAPI):
         :type product_id: str
         :param data_type: 默认取1 1:获取线上数据 2:获取草稿数据 3:同时获取线上和草稿数据（注意：上架过的商品才有线上数据）。
         :type data_type: Optional[int]
-        :returns: GetGiftProductResponse 对象，包含 product、edit_product。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetGiftProductResponse]
+        :returns: GetGiftProductResponse 对象，包含 product、edit_product。
+        :rtype: GetGiftProductResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/gift/api_getgiftproduct.md
         """
@@ -246,7 +242,7 @@ class GiftAPI(StoreAPI):
             json=GetGiftProductRequest(
                 product_id=product_id, data_type=data_type
             ).to_payload(),
-            result_processor=account_response_parser(GetGiftProductResponse),
+            result_processor=response_parser(GetGiftProductResponse),
         )
 
     @validate_request
@@ -256,7 +252,7 @@ class GiftAPI(StoreAPI):
         page_size: int = 10,
         status: Optional[int] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetGiftProductListResponse]:
+    ) -> GetGiftProductListResponse:
         """接口英文名：getgiftproductlist
 
         该接口用于获取赠品列表。
@@ -267,8 +263,8 @@ class GiftAPI(StoreAPI):
         :type status: Optional[int]
         :param next_key: 由上次请求返回，记录翻页的上下文。
         :type next_key: Optional[str]
-        :returns: GetGiftProductListResponse 对象，包含 product_ids、next_key、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetGiftProductListResponse]
+        :returns: GetGiftProductListResponse 对象，包含 product_ids、next_key、total_num。
+        :rtype: GetGiftProductListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/gift/api_getgiftproductlist.md
         """
@@ -278,7 +274,7 @@ class GiftAPI(StoreAPI):
             json=GetGiftProductListRequest(
                 status=status, page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetGiftProductListResponse),
+            result_processor=response_parser(GetGiftProductListResponse),
         )
 
     @validate_request

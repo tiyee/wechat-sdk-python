@@ -25,6 +25,15 @@ class ResultProcessor(BaseResultProcessor):
             self.check_errcode(data, response.status_code)
         return data
 
+    def check_errcode(self, data, status):
+        super().check_errcode(data, status)
+        # Some endpoints report a payment error envelope even on HTTP success.
+        if "code" in data and (
+            not 200 <= status < 300
+            or ("message" in data and data["code"] not in ("SUCCESS", "0", 0))
+        ):
+            raise_api_error(self.client, data["code"], data.get("message", ""), status)
+
     def check_status(self, response: httpx.Response) -> None:
         if response.is_success:
             return
@@ -34,11 +43,4 @@ class ResultProcessor(BaseResultProcessor):
             error = None
         if isinstance(error, dict):
             self.check_errcode(error, response.status_code)
-            if "code" in error:
-                raise_api_error(
-                    self.client,
-                    error["code"],
-                    error.get("message", ""),
-                    response.status_code,
-                )
         raise_http_error(self.client, response.status_code)

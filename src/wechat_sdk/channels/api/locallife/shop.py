@@ -17,11 +17,7 @@ from wechat_sdk.channels.models.locallife.shop import (
     UpdatelocalproductRequest,
 )
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 
 
 class ShopAPI(ChannelsAPI):
@@ -41,7 +37,7 @@ class ShopAPI(ChannelsAPI):
         product_qua_infos: Optional[Union[JSON, List[JSON]]] = None,
         verify_page: Optional[JSON] = None,
         verify_at_store: Optional[int] = 1,
-    ) -> AccountResponse[AddLocalProductResponse]:
+    ) -> AddLocalProductResponse:
         """接口英文名：addlocalproduct
 
         该接口用于添加团购优惠。
@@ -74,8 +70,8 @@ class ShopAPI(ChannelsAPI):
         :type verify_page: Optional[JSON]
         :param verify_at_store: 是否支持到店核销。1. 支持；0. 不支持。不填则默认1.支持。当选择0.不支持时，订单页面将不展示核销二维码，且必须填写verify_page参数。
         :type verify_at_store: Optional[int]
-        :returns: AddLocalProductResponse 对象，业务结果位于 data，其中的字段有 product_id、sku_ids。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddLocalProductResponse]
+        :returns: AddLocalProductResponse 对象，业务结果位于 data，其中的字段有 product_id、sku_ids。
+        :rtype: AddLocalProductResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/shop/api_addlocalproduct.md
         """
@@ -96,7 +92,7 @@ class ShopAPI(ChannelsAPI):
                 attr_kv_map=attr_kv_map,
                 skus=skus,
             ).to_payload(),
-            result_processor=account_response_parser(AddLocalProductResponse),
+            result_processor=response_parser(AddLocalProductResponse),
         )
 
     @validate_request
@@ -146,7 +142,7 @@ class ShopAPI(ChannelsAPI):
         status: Optional[int] = None,
         page_size: Optional[int] = 10,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetLocalProductListResponse]:
+    ) -> GetLocalProductListResponse:
         """接口英文名：getlocalproductlist
 
         该接口用于查询团购优惠列表。
@@ -157,8 +153,8 @@ class ShopAPI(ChannelsAPI):
         :type page_size: Optional[int]
         :param next_key: 由上次请求返回，记录翻页的上下文。
         :type next_key: Optional[str]
-        :returns: GetLocalProductListResponse 对象，包含 product_ids、next_key、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLocalProductListResponse]
+        :returns: GetLocalProductListResponse 对象，包含 product_ids、next_key、total_num。
+        :rtype: GetLocalProductListResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/shop/api_getlocalproductlist.md
         """
@@ -168,13 +164,13 @@ class ShopAPI(ChannelsAPI):
             json=GetLocalProductListRequest(
                 status=status, page_size=page_size, next_key=next_key
             ).to_payload(),
-            result_processor=account_response_parser(GetLocalProductListResponse),
+            result_processor=response_parser(GetLocalProductListResponse),
         )
 
     @validate_request
     def getlocalproduct(
         self, *, product_id: str, data_type: Optional[int] = 1
-    ) -> AccountResponse[GetLocalProductResponse]:
+    ) -> GetLocalProductResponse:
         """接口英文名：getlocalproduct
 
         该接口用于查询团购优惠详情。
@@ -183,8 +179,8 @@ class ShopAPI(ChannelsAPI):
         :type product_id: str
         :param data_type: 默认取1。1:获取线上数据, 2:获取草稿数据, 3:同时获取线上和草稿数据（注意：上架过的商品才有线上数据）。
         :type data_type: Optional[int]
-        :returns: GetLocalProductResponse 对象，包含 online_data、draft_data。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLocalProductResponse]
+        :returns: GetLocalProductResponse 对象，包含 online_data、draft_data。
+        :rtype: GetLocalProductResponse
 
         https://developers.weixin.qq.com/doc/channels/api/locallife/shop/api_getlocalproduct.md
         """
@@ -194,7 +190,7 @@ class ShopAPI(ChannelsAPI):
             json=GetLocalProductRequest(
                 product_id=product_id, data_type=data_type
             ).to_payload(),
-            result_processor=account_response_parser(GetLocalProductResponse),
+            result_processor=response_parser(GetLocalProductResponse),
         )
 
     @validate_request

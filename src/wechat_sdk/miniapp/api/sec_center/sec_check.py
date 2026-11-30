@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.sec_center.sec_check import (
     MediaCheckAsyncRequest,
@@ -18,7 +15,7 @@ class SecCheckAPI(MiniAppAPI):
     @validate_request
     def mediacheckasync(
         self, media_url: str, media_type: int, version: int, scene: int, openid: str
-    ) -> AccountResponse[MediaCheckAsyncResponse]:
+    ) -> MediaCheckAsyncResponse:
         """接口英文名：mediaCheckAsync
 
         该接口用于异步检查音频或图片的内容安全。
@@ -33,8 +30,8 @@ class SecCheckAPI(MiniAppAPI):
         :type scene: int
         :param openid: 用户的openid（用户需在近两小时访问过小程序）。
         :type openid: str
-        :returns: MediaCheckAsyncResponse 对象中的 trace_id 表示唯一请求标识，标记单次请求，用于匹配异步推送结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[MediaCheckAsyncResponse]
+        :returns: MediaCheckAsyncResponse 对象中的 trace_id 表示唯一请求标识，标记单次请求，用于匹配异步推送结果。
+        :rtype: MediaCheckAsyncResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -52,7 +49,7 @@ class SecCheckAPI(MiniAppAPI):
                 scene=scene,
                 openid=openid,
             ).to_payload(),
-            result_processor=account_response_parser(MediaCheckAsyncResponse),
+            result_processor=response_parser(MediaCheckAsyncResponse),
         )
 
     @validate_request
@@ -66,7 +63,7 @@ class SecCheckAPI(MiniAppAPI):
         title: Optional[str] = None,
         nickname: Optional[str] = None,
         signature: Optional[str] = None,
-    ) -> AccountResponse[MsgSecCheckResponse]:
+    ) -> MsgSecCheckResponse:
         """接口英文名：msgSecCheck
 
         该接口用于检查用户发布的文本是否含有违规内容。
@@ -85,8 +82,8 @@ class SecCheckAPI(MiniAppAPI):
         :type nickname: Optional[str]
         :param signature: 个性签名，该参数仅在资料类场景有效(scene=1)，需使用UTF-8编码。
         :type signature: Optional[str]
-        :returns: MsgSecCheckResponse 对象，包含 detail、trace_id、result。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[MsgSecCheckResponse]
+        :returns: MsgSecCheckResponse 对象，包含 detail、trace_id、result。
+        :rtype: MsgSecCheckResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -106,5 +103,5 @@ class SecCheckAPI(MiniAppAPI):
                 nickname=nickname,
                 signature=signature,
             ).to_payload(),
-            result_processor=account_response_parser(MsgSecCheckResponse),
+            result_processor=response_parser(MsgSecCheckResponse),
         )

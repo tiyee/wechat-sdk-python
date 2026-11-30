@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_product.shop import (
     AddProductRequest,
@@ -91,7 +87,7 @@ class ShopAPI(StoreAPI):
         white_bg_imgs: Optional[List[Any]] = None,
         channel_info: Optional[JSON] = None,
         face_activation: Optional[JSON] = None,
-    ) -> AccountResponse[AddProductResponse]:
+    ) -> AddProductResponse:
         """接口英文名：addproduct
 
         该接口用于添加商品。
@@ -243,8 +239,8 @@ class ShopAPI(StoreAPI):
             - collect_standard_id（数值）
 
         :type face_activation: Optional[JSON]
-        :returns: AddProductResponse 对象，业务结果位于 data，其中的字段有 product_id、create_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddProductResponse]
+        :returns: AddProductResponse 对象，业务结果位于 data，其中的字段有 product_id、create_time。
+        :rtype: AddProductResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_addproduct.md
         """
@@ -286,7 +282,7 @@ class ShopAPI(StoreAPI):
                 channel_info=channel_info,
                 face_activation=face_activation,
             ).to_payload(),
-            result_processor=account_response_parser(AddProductResponse),
+            result_processor=response_parser(AddProductResponse),
         )
 
     @validate_request
@@ -312,7 +308,7 @@ class ShopAPI(StoreAPI):
     @validate_request
     def getproduct(
         self, *, product_id: str, data_type: Optional[int] = 1
-    ) -> AccountResponse[GetProductResponse]:
+    ) -> GetProductResponse:
         """接口英文名：getproduct
 
         该接口用于获取商品。
@@ -321,8 +317,8 @@ class ShopAPI(StoreAPI):
         :type product_id: str
         :param data_type: 默认取1 1:获取线上数据 2:获取草稿数据 3:同时获取线上和草稿数据（注意：上架过的商品才有线上数据）。
         :type data_type: Optional[int]
-        :returns: GetProductResponse 对象，包含 product、edit_product、sale_limit_info、info_score 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductResponse]
+        :returns: GetProductResponse 对象，包含 product、edit_product、sale_limit_info、info_score 等字段。
+        :rtype: GetProductResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproduct.md
         """
@@ -332,7 +328,7 @@ class ShopAPI(StoreAPI):
             json=GetProductRequest(
                 product_id=product_id, data_type=data_type
             ).to_payload(),
-            result_processor=account_response_parser(GetProductResponse),
+            result_processor=response_parser(GetProductResponse),
         )
 
     @validate_request
@@ -343,7 +339,7 @@ class ShopAPI(StoreAPI):
         status: Optional[int] = None,
         next_key: Optional[str] = None,
         master_product_id: Optional[str] = None,
-    ) -> AccountResponse[GetProductListResponse]:
+    ) -> GetProductListResponse:
         """接口英文名：getproductlist
 
         该接口用于获取商品列表。
@@ -356,8 +352,8 @@ class ShopAPI(StoreAPI):
         :type next_key: Optional[str]
         :param master_product_id: 主品商品 id。
         :type master_product_id: Optional[str]
-        :returns: GetProductListResponse 对象，包含 product_ids、next_key、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductListResponse]
+        :returns: GetProductListResponse 对象，包含 product_ids、next_key、total_num。
+        :rtype: GetProductListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductlist.md
         """
@@ -370,7 +366,7 @@ class ShopAPI(StoreAPI):
                 next_key=next_key,
                 master_product_id=master_product_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetProductListResponse),
+            result_processor=response_parser(GetProductListResponse),
         )
 
     @validate_request
@@ -410,7 +406,7 @@ class ShopAPI(StoreAPI):
         white_bg_imgs: Optional[List[Any]] = None,
         channel_info: Optional[JSON] = None,
         face_activation: Optional[JSON] = None,
-    ) -> AccountResponse[UpdateProductResponse]:
+    ) -> UpdateProductResponse:
         """接口英文名：updateproduct
 
         该接口用于更新商品。
@@ -564,8 +560,8 @@ class ShopAPI(StoreAPI):
             - collect_standard_id（数值）
 
         :type face_activation: Optional[JSON]
-        :returns: UpdateProductResponse 对象，业务结果位于 data，其中的字段有 product_id、update_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UpdateProductResponse]
+        :returns: UpdateProductResponse 对象，业务结果位于 data，其中的字段有 product_id、update_time。
+        :rtype: UpdateProductResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_updateproduct.md
         """
@@ -607,7 +603,7 @@ class ShopAPI(StoreAPI):
                 channel_info=channel_info,
                 face_activation=face_activation,
             ).to_payload(),
-            result_processor=account_response_parser(UpdateProductResponse),
+            result_processor=response_parser(UpdateProductResponse),
         )
 
     @validate_request
@@ -790,7 +786,7 @@ class ShopAPI(StoreAPI):
         product_id: str,
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
-    ) -> AccountResponse[GetProducth5UrlResponse]:
+    ) -> GetProducth5UrlResponse:
         """接口英文名：getproducth5url
 
         该接口用于获取商品H5短链。
@@ -801,8 +797,8 @@ class ShopAPI(StoreAPI):
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。
         :type wecom_user_id: Optional[str]
-        :returns: GetProducth5UrlResponse 对象中的 product_h5url 表示商品 H5 短链。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProducth5UrlResponse]
+        :returns: GetProducth5UrlResponse 对象中的 product_h5url 表示商品 H5 短链。
+        :rtype: GetProducth5UrlResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproducth5url.md
         """
@@ -814,7 +810,7 @@ class ShopAPI(StoreAPI):
                 wecom_corp_id=wecom_corp_id,
                 wecom_user_id=wecom_user_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetProducth5UrlResponse),
+            result_processor=response_parser(GetProducth5UrlResponse),
         )
 
     @validate_request
@@ -824,7 +820,7 @@ class ShopAPI(StoreAPI):
         product_id: str,
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
-    ) -> AccountResponse[GetProductTagLinkResponse]:
+    ) -> GetProductTagLinkResponse:
         """接口英文名：getproducttaglink
 
         该接口用于获取商品口令。
@@ -835,8 +831,8 @@ class ShopAPI(StoreAPI):
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。
         :type wecom_user_id: Optional[str]
-        :returns: GetProductTagLinkResponse 对象中的 product_taglink 表示商品微信口令（只支持微信内打开）。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductTagLinkResponse]
+        :returns: GetProductTagLinkResponse 对象中的 product_taglink 表示商品微信口令（只支持微信内打开）。
+        :rtype: GetProductTagLinkResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproducttaglink.md
         """
@@ -848,7 +844,7 @@ class ShopAPI(StoreAPI):
                 wecom_corp_id=wecom_corp_id,
                 wecom_user_id=wecom_user_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetProductTagLinkResponse),
+            result_processor=response_parser(GetProductTagLinkResponse),
         )
 
     @validate_request
@@ -859,7 +855,7 @@ class ShopAPI(StoreAPI):
         qrcode_type: Optional[int] = 1,
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
-    ) -> AccountResponse[GetProductQrCodeResponse]:
+    ) -> GetProductQrCodeResponse:
         """接口英文名：getproductqrcode
 
         该接口用于获取商品二维码。
@@ -872,8 +868,8 @@ class ShopAPI(StoreAPI):
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。
         :type wecom_user_id: Optional[str]
-        :returns: GetProductQrCodeResponse 对象中的 product_qrcode 表示商品二维码链接。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductQrCodeResponse]
+        :returns: GetProductQrCodeResponse 对象中的 product_qrcode 表示商品二维码链接。
+        :rtype: GetProductQrCodeResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductqrcode.md
         """
@@ -886,7 +882,7 @@ class ShopAPI(StoreAPI):
                 wecom_corp_id=wecom_corp_id,
                 wecom_user_id=wecom_user_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetProductQrCodeResponse),
+            result_processor=response_parser(GetProductQrCodeResponse),
         )
 
     @validate_request
@@ -897,7 +893,7 @@ class ShopAPI(StoreAPI):
         from_appid: str,
         expire: int,
         ext_info: Optional[str] = None,
-    ) -> AccountResponse[GetProductSchemeResponse]:
+    ) -> GetProductSchemeResponse:
         """接口英文名：getproductscheme
 
         该接口用于获取商品Scheme码。
@@ -910,8 +906,8 @@ class ShopAPI(StoreAPI):
         :type expire: int
         :param ext_info: 附加信息。
         :type ext_info: Optional[str]
-        :returns: GetProductSchemeResponse 对象中的 openlink 表示商品跳转 scheme 码。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductSchemeResponse]
+        :returns: GetProductSchemeResponse 对象中的 openlink 表示商品跳转 scheme 码。
+        :rtype: GetProductSchemeResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductscheme.md
         """
@@ -924,7 +920,7 @@ class ShopAPI(StoreAPI):
                 expire=expire,
                 ext_info=ext_info,
             ).to_payload(),
-            result_processor=account_response_parser(GetProductSchemeResponse),
+            result_processor=response_parser(GetProductSchemeResponse),
         )
 
     @validate_request
@@ -935,7 +931,7 @@ class ShopAPI(StoreAPI):
         head_imgs: List[Any],
         title: Optional[str] = None,
         cat_id: Optional[str] = None,
-    ) -> AccountResponse[ProductClassifyResponse]:
+    ) -> ProductClassifyResponse:
         """接口英文名：product_classify
 
         该接口用于根据商品信息推荐类目。
@@ -948,8 +944,8 @@ class ShopAPI(StoreAPI):
         :type title: Optional[str]
         :param cat_id: 类目 id, 请求类型为 2 时必填。
         :type cat_id: Optional[str]
-        :returns: ProductClassifyResponse 对象，包含 categories、wrong_cat。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ProductClassifyResponse]
+        :returns: ProductClassifyResponse 对象，包含 categories、wrong_cat。
+        :rtype: ProductClassifyResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_product_classify.md
         """
@@ -959,7 +955,7 @@ class ShopAPI(StoreAPI):
             json=ProductClassifyRequest(
                 req_type=req_type, title=title, head_imgs=head_imgs, cat_id=cat_id
             ).to_payload(),
-            result_processor=account_response_parser(ProductClassifyResponse),
+            result_processor=response_parser(ProductClassifyResponse),
         )
 
     @validate_request
@@ -1014,7 +1010,7 @@ class ShopAPI(StoreAPI):
         external_attribute_name: str,
         external_attribute_value: Optional[str] = None,
         external_category_name: Optional[str] = None,
-    ) -> AccountResponse[ExternalProductMapPingResponse]:
+    ) -> ExternalProductMapPingResponse:
         """接口英文名：externalproductmapping
 
         该接口用于将站外商品属性映射为小店商品属性。
@@ -1027,8 +1023,8 @@ class ShopAPI(StoreAPI):
         :type external_attribute_value: Optional[str]
         :param external_category_name: 外部商品类目名称。
         :type external_category_name: Optional[str]
-        :returns: ExternalProductMapPingResponse 对象，包含 external_attribute_name、external_attribute_value、internal_attribute_name、internal_attribute_value。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ExternalProductMapPingResponse]
+        :returns: ExternalProductMapPingResponse 对象，包含 external_attribute_name、external_attribute_value、internal_attribute_name、internal_attribute_value。
+        :rtype: ExternalProductMapPingResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_externalproductmapping.md
         """
@@ -1041,21 +1037,21 @@ class ShopAPI(StoreAPI):
                 external_attribute_value=external_attribute_value,
                 external_category_name=external_category_name,
             ).to_payload(),
-            result_processor=account_response_parser(ExternalProductMapPingResponse),
+            result_processor=response_parser(ExternalProductMapPingResponse),
         )
 
     @validate_request
     def categoryprecheck(
         self, *, cat_id: Optional[int] = None
-    ) -> AccountResponse[CategoryprecheckResponse]:
+    ) -> CategoryprecheckResponse:
         """接口英文名：categoryprecheck
 
         该接口用于在发布商品前校验类目准入条件。
 
         :param cat_id: 叶子类目 id。
         :type cat_id: Optional[int]
-        :returns: CategoryprecheckResponse 对象，包含 all_pass、fail_reasons。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CategoryprecheckResponse]
+        :returns: CategoryprecheckResponse 对象，包含 all_pass、fail_reasons。
+        :rtype: CategoryprecheckResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_categoryprecheck.md
         """
@@ -1063,26 +1059,26 @@ class ShopAPI(StoreAPI):
             "POST",
             "/channels/ec/product/categoryprecheck",
             json=CategoryprecheckRequest(cat_id=cat_id).to_payload(),
-            result_processor=account_response_parser(CategoryprecheckResponse),
+            result_processor=response_parser(CategoryprecheckResponse),
         )
 
     @validate_request
     def getproductauditstrategy(
         self,
-    ) -> AccountResponse[GetProductAuditStrategyResponse]:
+    ) -> GetProductAuditStrategyResponse:
         """接口英文名：getproductauditstrategy
 
         该接口用于获取商品上架策略。
 
-        :returns: GetProductAuditStrategyResponse 对象中的 audit_strategy 表示上架策略。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductAuditStrategyResponse]
+        :returns: GetProductAuditStrategyResponse 对象中的 audit_strategy 表示上架策略。
+        :rtype: GetProductAuditStrategyResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductauditstrategy.md
         """
         return self._request(
             "POST",
             "/channels/ec/product/auditstrategy/get",
-            result_processor=account_response_parser(GetProductAuditStrategyResponse),
+            result_processor=response_parser(GetProductAuditStrategyResponse),
         )
 
     @validate_request
@@ -1115,15 +1111,15 @@ class ShopAPI(StoreAPI):
     @validate_request
     def getproductauditquota(
         self, *, cat_id: Optional[int] = None
-    ) -> AccountResponse[GetProductAuditQuotaResponse]:
+    ) -> GetProductAuditQuotaResponse:
         """接口英文名：getproductauditquota
 
         该接口用于获取商品提审限额。
 
         :param cat_id: 商品类目 id，须为叶子类目。
         :type cat_id: Optional[int]
-        :returns: 包含 audit_quota 的 GetProductAuditQuotaResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductAuditQuotaResponse]
+        :returns: 包含 audit_quota 的 GetProductAuditQuotaResponse 对象。
+        :rtype: GetProductAuditQuotaResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductauditquota.md
         """
@@ -1131,7 +1127,7 @@ class ShopAPI(StoreAPI):
             "POST",
             "/channels/ec/product/getauditquota",
             json=GetProductAuditQuotaRequest(cat_id=cat_id).to_payload(),
-            result_processor=account_response_parser(GetProductAuditQuotaResponse),
+            result_processor=response_parser(GetProductAuditQuotaResponse),
         )
 
     @validate_request
@@ -1144,7 +1140,7 @@ class ShopAPI(StoreAPI):
         external_category_name: Optional[str] = None,
         detail_imgs: Optional[List[Any]] = None,
         external_attributes: Optional[List[JSON]] = None,
-    ) -> AccountResponse[ExternalProductMapPingNewResponse]:
+    ) -> ExternalProductMapPingNewResponse:
         """接口英文名：externalproductmappingnew
 
         该接口用于映射并推荐商品属性。
@@ -1166,8 +1162,8 @@ class ShopAPI(StoreAPI):
             - value（str，外部属性值）
 
         :type external_attributes: Optional[List[JSON]]
-        :returns: ExternalProductMapPingNewResponse 对象中的 attributes 表示映射属性结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ExternalProductMapPingNewResponse]
+        :returns: ExternalProductMapPingNewResponse 对象中的 attributes 表示映射属性结果。
+        :rtype: ExternalProductMapPingNewResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_externalproductmappingnew.md
         """
@@ -1182,7 +1178,7 @@ class ShopAPI(StoreAPI):
                 title=title,
                 external_attributes=external_attributes,
             ).to_payload(),
-            result_processor=account_response_parser(ExternalProductMapPingNewResponse),
+            result_processor=response_parser(ExternalProductMapPingNewResponse),
         )
 
     @validate_request
@@ -1193,7 +1189,7 @@ class ShopAPI(StoreAPI):
         head_imgs: List[Any],
         title: str,
         detail_imgs: Optional[List[Any]] = None,
-    ) -> AccountResponse[ProductbrandrecommendResponse]:
+    ) -> ProductbrandrecommendResponse:
         """接口英文名：productbrandrecommend
 
         该接口用于根据商品信息推荐品牌。
@@ -1206,8 +1202,8 @@ class ShopAPI(StoreAPI):
         :type title: str
         :param detail_imgs: 详情图。
         :type detail_imgs: Optional[List[Any]]
-        :returns: ProductbrandrecommendResponse 对象，包含 brand_id、brand_name_chinese、brand_name_english。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ProductbrandrecommendResponse]
+        :returns: ProductbrandrecommendResponse 对象，包含 brand_id、brand_name_chinese、brand_name_english。
+        :rtype: ProductbrandrecommendResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_productbrandrecommend.md
         """
@@ -1217,7 +1213,7 @@ class ShopAPI(StoreAPI):
             json=ProductbrandrecommendRequest(
                 cat_id=cat_id, head_imgs=head_imgs, detail_imgs=detail_imgs, title=title
             ).to_payload(),
-            result_processor=account_response_parser(ProductbrandrecommendResponse),
+            result_processor=response_parser(ProductbrandrecommendResponse),
         )
 
     @validate_request
@@ -1229,7 +1225,7 @@ class ShopAPI(StoreAPI):
         product_source_info: JSON,
         publish_method: Optional[int] = None,
         supplier_shop_performance: Optional[JSON] = None,
-    ) -> AccountResponse[AddProductThirdPartySourceResponse]:
+    ) -> AddProductThirdPartySourceResponse:
         """接口英文名：addproductthirdpartysource
 
         该接口用于新增第三方货源信息。
@@ -1273,8 +1269,8 @@ class ShopAPI(StoreAPI):
             - merchant_identity（str，商家身份）
 
         :type supplier_shop_performance: Optional[JSON]
-        :returns: AddProductThirdPartySourceResponse 对象中的 third_party_source_id 表示货源id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddProductThirdPartySourceResponse]
+        :returns: AddProductThirdPartySourceResponse 对象中的 third_party_source_id 表示货源id。
+        :rtype: AddProductThirdPartySourceResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/mmecapi_addproductthirdpartysource.md
         """
@@ -1288,23 +1284,21 @@ class ShopAPI(StoreAPI):
                 supplier_shop_performance=supplier_shop_performance,
                 product_source_info=product_source_info,
             ).to_payload(),
-            result_processor=account_response_parser(
-                AddProductThirdPartySourceResponse
-            ),
+            result_processor=response_parser(AddProductThirdPartySourceResponse),
         )
 
     @validate_request
     def getproductrestrictedinfo(
         self, *, product_ids: List[int]
-    ) -> AccountResponse[GetProductrestrictedinfoResponse]:
+    ) -> GetProductrestrictedinfoResponse:
         """接口英文名：getproductrestrictedinfo
 
         该接口用于获取商品受限场景信息。
 
         :param product_ids: 商品 ID 列表。
         :type product_ids: List[int]
-        :returns: GetProductrestrictedinfoResponse 对象，业务结果位于 data，其中的字段有 restricted_info_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetProductrestrictedinfoResponse]
+        :returns: GetProductrestrictedinfoResponse 对象，业务结果位于 data，其中的字段有 restricted_info_list。
+        :rtype: GetProductrestrictedinfoResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductrestrictedinfo.md
         """
@@ -1312,5 +1306,5 @@ class ShopAPI(StoreAPI):
             "POST",
             "/channels/ec/product/getproductrestrictedinfo",
             json=GetProductrestrictedinfoRequest(product_ids=product_ids).to_payload(),
-            result_processor=account_response_parser(GetProductrestrictedinfoResponse),
+            result_processor=response_parser(GetProductrestrictedinfoResponse),
         )

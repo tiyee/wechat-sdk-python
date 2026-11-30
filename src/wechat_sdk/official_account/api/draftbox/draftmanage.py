@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.draftbox.draftmanage import (
     DraftAddRequest,
     DraftAddResponse,
@@ -29,7 +25,7 @@ from ...base_api import OfficialAccountAPI
 
 class DraftManageAPI(OfficialAccountAPI):
     @validate_request
-    def draft_add(self, articles: list[JSON]) -> AccountResponse[DraftAddResponse]:
+    def draft_add(self, articles: list[JSON]) -> DraftAddResponse:
         """接口英文名：draft_add
 
         该接口用于将新建的图文或图片消息保存到草稿箱。
@@ -51,8 +47,8 @@ class DraftManageAPI(OfficialAccountAPI):
             - product_info（对象，商品信息）
 
         :type articles: list[JSON]
-        :returns: DraftAddResponse 对象中的 media_id 表示上传后的获取标志(不超过128字符)。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DraftAddResponse]
+        :returns: DraftAddResponse 对象中的 media_id 表示上传后的获取标志(不超过128字符)。
+        :rtype: DraftAddResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/draftbox/draftmanage/api_draft_add.html
@@ -64,7 +60,7 @@ class DraftManageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/draft/add",
             json=DraftAddRequest(articles=articles).to_payload(),
-            result_processor=account_response_parser(DraftAddResponse),
+            result_processor=response_parser(DraftAddResponse),
         )
 
     @validate_request
@@ -74,7 +70,7 @@ class DraftManageAPI(OfficialAccountAPI):
         count: int,
         *,
         no_content: Optional[int] = 0,
-    ) -> AccountResponse[DraftBatchGetResponse]:
+    ) -> DraftBatchGetResponse:
         """接口英文名：draft_batchget
 
         该接口用于分页读取草稿箱中的草稿列表。
@@ -85,8 +81,8 @@ class DraftManageAPI(OfficialAccountAPI):
         :type count: int
         :param no_content: 1 表示不返回 content 字段，0 表示正常返回，默认为 0。
         :type no_content: Optional[int]
-        :returns: DraftBatchGetResponse 对象，包含 total_count、item_count、item。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DraftBatchGetResponse]
+        :returns: DraftBatchGetResponse 对象，包含 total_count、item_count、item。
+        :rtype: DraftBatchGetResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/draftbox/draftmanage/api_draft_batchget.html
@@ -100,17 +96,17 @@ class DraftManageAPI(OfficialAccountAPI):
             json=DraftBatchGetRequest(
                 offset=offset, count=count, no_content=no_content
             ).to_payload(),
-            result_processor=account_response_parser(DraftBatchGetResponse),
+            result_processor=response_parser(DraftBatchGetResponse),
         )
 
     @validate_request
-    def draft_count(self) -> AccountResponse[DraftCountResponse]:
+    def draft_count(self) -> DraftCountResponse:
         """接口英文名：draft_count
 
         该接口用于查询草稿箱中的草稿总数。
 
-        :returns: DraftCountResponse 对象中的 total_count 表示草稿的总数。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DraftCountResponse]
+        :returns: DraftCountResponse 对象中的 total_count 表示草稿的总数。
+        :rtype: DraftCountResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/draftbox/draftmanage/api_draft_count.html
@@ -121,7 +117,7 @@ class DraftManageAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/cgi-bin/draft/count",
-            result_processor=account_response_parser(DraftCountResponse),
+            result_processor=response_parser(DraftCountResponse),
         )
 
     @validate_request
@@ -149,17 +145,15 @@ class DraftManageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def draft_switch(
-        self, *, checkonly: Optional[int] = None
-    ) -> AccountResponse[DraftSwitchResponse]:
+    def draft_switch(self, *, checkonly: Optional[int] = None) -> DraftSwitchResponse:
         """接口英文名：draft_switch
 
         该接口用于查询或设置旧版草稿箱开关。
 
         :param checkonly: 仅检查状态时传1。
         :type checkonly: Optional[int]
-        :returns: 包含 is_open 的 DraftSwitchResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DraftSwitchResponse]
+        :returns: 包含 is_open 的 DraftSwitchResponse 对象。
+        :rtype: DraftSwitchResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         已废弃。请直接使用草稿箱与发布接口。
@@ -172,7 +166,7 @@ class DraftManageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/draft/switch",
             params=parse_query(DraftSwitchParams, {"checkonly": checkonly}),
-            result_processor=account_response_parser(DraftSwitchResponse),
+            result_processor=response_parser(DraftSwitchResponse),
         )
 
     @validate_request
@@ -220,15 +214,15 @@ class DraftManageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getdraft(self, media_id: str) -> AccountResponse[GetDraftResponse]:
+    def getdraft(self, media_id: str) -> GetDraftResponse:
         """接口英文名：getDraft
 
         该接口用于根据素材 ID 读取草稿内容。
 
         :param media_id: 要获取的草稿的media_id。
         :type media_id: str
-        :returns: GetDraftResponse 对象中的 news_item 表示图文素材列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetDraftResponse]
+        :returns: GetDraftResponse 对象中的 news_item 表示图文素材列表。
+        :rtype: GetDraftResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/draftbox/draftmanage/api_getdraft.html
@@ -240,5 +234,5 @@ class DraftManageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/draft/get",
             json=GetDraftRequest(media_id=media_id).to_payload(),
-            result_processor=account_response_parser(GetDraftResponse),
+            result_processor=response_parser(GetDraftResponse),
         )

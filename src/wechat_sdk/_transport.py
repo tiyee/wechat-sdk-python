@@ -51,16 +51,16 @@ class ClientSession(BaseWeChatClient):
             data = self._parse_response(res, path, **kwargs)
             if isinstance(data, bytes):
                 self.result_processor.check_file_error(data, res.status_code)
+            processor = (
+                self.result_processor.identity
+                if result_processor is None
+                else result_processor
+            )
+            return processor(data)
         except ClientException as exc:
             if exc.client is None:
                 exc._set_context(self, None, res)
             raise
-        processor = (
-            self.result_processor.identity
-            if result_processor is None
-            else result_processor
-        )
-        return processor(data)
 
     def close(self) -> None:
         if self._owns_client:

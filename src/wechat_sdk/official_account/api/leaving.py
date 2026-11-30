@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.leaving import (
     ClosecommentRequest,
     DelcommentRequest,
@@ -173,7 +169,7 @@ class LeavingAPI(OfficialAccountAPI):
         type: int,
         *,
         index: Optional[int] = 0,
-    ) -> AccountResponse[ListCommentResponse]:
+    ) -> ListCommentResponse:
         """接口英文名：listComment
 
         该接口用于分页查询指定群发文章的留言。
@@ -188,8 +184,8 @@ class LeavingAPI(OfficialAccountAPI):
         :type type: int
         :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认返回该msg_data_id的第一篇图文。
         :type index: Optional[int]
-        :returns: ListCommentResponse 对象，包含 comment、total。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ListCommentResponse]
+        :returns: ListCommentResponse 对象，包含 comment、total。
+        :rtype: ListCommentResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/leaving/api_listcomment.html
@@ -207,7 +203,7 @@ class LeavingAPI(OfficialAccountAPI):
                 count=count,
                 type=type,
             ).to_payload(),
-            result_processor=account_response_parser(ListCommentResponse),
+            result_processor=response_parser(ListCommentResponse),
         )
 
     @validate_request

@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.funds.funds import (
     GetBalanceResponse,
@@ -29,51 +25,49 @@ from wechat_sdk.store.models.shop.funds.funds import (
 
 class FundsAPI(StoreAPI):
     @validate_request
-    def getbalance(self) -> AccountResponse[GetBalanceResponse]:
+    def getbalance(self) -> GetBalanceResponse:
         """接口英文名：getbalance
 
         该接口用于获取账户余额。
 
-        :returns: GetBalanceResponse 对象，包含 available_amount、pending_amount、sub_mchid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBalanceResponse]
+        :returns: GetBalanceResponse 对象，包含 available_amount、pending_amount、sub_mchid。
+        :rtype: GetBalanceResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_getbalance.md
         """
         return self._request(
             "POST",
             "/channels/ec/funds/getbalance",
-            result_processor=account_response_parser(GetBalanceResponse),
+            result_processor=response_parser(GetBalanceResponse),
         )
 
     @validate_request
-    def getbankacct(self) -> AccountResponse[GetBankacctResponse]:
+    def getbankacct(self) -> GetBankacctResponse:
         """接口英文名：getbankacct
 
         该接口用于获取结算账户。
 
-        :returns: 包含 account_info 的 GetBankacctResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBankacctResponse]
+        :returns: 包含 account_info 的 GetBankacctResponse 对象。
+        :rtype: GetBankacctResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_getbankacct.md
         """
         return self._request(
             "POST",
             "/channels/ec/funds/getbankacct",
-            result_processor=account_response_parser(GetBankacctResponse),
+            result_processor=response_parser(GetBankacctResponse),
         )
 
     @validate_request
-    def getfundsflowdetail(
-        self, *, flow_id: str
-    ) -> AccountResponse[GetFundsFlowDetailResponse]:
+    def getfundsflowdetail(self, *, flow_id: str) -> GetFundsFlowDetailResponse:
         """接口英文名：getfundsflowdetail
 
         该接口用于获取资金流水详情。
 
         :param flow_id: 流水id，可通过获取资金流水列表获取。
         :type flow_id: str
-        :returns: GetFundsFlowDetailResponse 对象中的 funds_flow 表示流水信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFundsFlowDetailResponse]
+        :returns: GetFundsFlowDetailResponse 对象中的 funds_flow 表示流水信息。
+        :rtype: GetFundsFlowDetailResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_getfundsflowdetail.md
         """
@@ -81,7 +75,7 @@ class FundsAPI(StoreAPI):
             "POST",
             "/channels/ec/funds/getfundsflowdetail",
             json=GetFundsFlowDetailRequest(flow_id=flow_id).to_payload(),
-            result_processor=account_response_parser(GetFundsFlowDetailResponse),
+            result_processor=response_parser(GetFundsFlowDetailResponse),
         )
 
     @validate_request
@@ -94,7 +88,7 @@ class FundsAPI(StoreAPI):
         start_time: Optional[int] = None,
         end_time: Optional[int] = None,
         transaction_id: Optional[str] = None,
-    ) -> AccountResponse[GetFundsFlowListResponse]:
+    ) -> GetFundsFlowListResponse:
         """接口英文名：getfundsflowlist
 
         该接口用于获取资金流水列表。
@@ -111,8 +105,8 @@ class FundsAPI(StoreAPI):
         :type end_time: Optional[int]
         :param transaction_id: 支付单号。
         :type transaction_id: Optional[str]
-        :returns: GetFundsFlowListResponse 对象，包含 flow_ids、has_more、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFundsFlowListResponse]
+        :returns: GetFundsFlowListResponse 对象，包含 flow_ids、has_more、next_key。
+        :rtype: GetFundsFlowListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_getfundsflowlist.md
         """
@@ -127,21 +121,19 @@ class FundsAPI(StoreAPI):
                 end_time=end_time,
                 transaction_id=transaction_id,
             ).to_payload(),
-            result_processor=account_response_parser(GetFundsFlowListResponse),
+            result_processor=response_parser(GetFundsFlowListResponse),
         )
 
     @validate_request
-    def getwithdrawdetail(
-        self, *, withdraw_id: str
-    ) -> AccountResponse[GetWithdrawDetailResponse]:
+    def getwithdrawdetail(self, *, withdraw_id: str) -> GetWithdrawDetailResponse:
         """接口英文名：getwithdrawdetail
 
         该接口用于获取提现记录。
 
         :param withdraw_id: 提现单号，可从获取提现记录列表接口获取。
         :type withdraw_id: str
-        :returns: GetWithdrawDetailResponse 对象，包含 amount、create_time、update_time、reason 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWithdrawDetailResponse]
+        :returns: GetWithdrawDetailResponse 对象，包含 amount、create_time、update_time、reason 等字段。
+        :rtype: GetWithdrawDetailResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_getwithdrawdetail.md
         """
@@ -149,7 +141,7 @@ class FundsAPI(StoreAPI):
             "POST",
             "/channels/ec/funds/getwithdrawdetail",
             json=GetWithdrawDetailRequest(withdraw_id=withdraw_id).to_payload(),
-            result_processor=account_response_parser(GetWithdrawDetailResponse),
+            result_processor=response_parser(GetWithdrawDetailResponse),
         )
 
     @validate_request
@@ -160,7 +152,7 @@ class FundsAPI(StoreAPI):
         page_size: int,
         start_time: Optional[int] = None,
         end_time: Optional[int] = None,
-    ) -> AccountResponse[GetWithdrawListResponse]:
+    ) -> GetWithdrawListResponse:
         """接口英文名：getwithdrawlist
 
         该接口用于获取提现记录列表。
@@ -173,8 +165,8 @@ class FundsAPI(StoreAPI):
         :type start_time: Optional[int]
         :param end_time: 结束时间。
         :type end_time: Optional[int]
-        :returns: GetWithdrawListResponse 对象，包含 withdraw_ids、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetWithdrawListResponse]
+        :returns: GetWithdrawListResponse 对象，包含 withdraw_ids、total_num。
+        :rtype: GetWithdrawListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_getwithdrawlist.md
         """
@@ -187,7 +179,7 @@ class FundsAPI(StoreAPI):
                 start_time=start_time,
                 end_time=end_time,
             ).to_payload(),
-            result_processor=account_response_parser(GetWithdrawListResponse),
+            result_processor=response_parser(GetWithdrawListResponse),
         )
 
     @validate_request
@@ -227,7 +219,7 @@ class FundsAPI(StoreAPI):
         amount: int,
         remark: Optional[str] = None,
         bank_memo: Optional[str] = None,
-    ) -> AccountResponse[SubmitWithdrawResponse]:
+    ) -> SubmitWithdrawResponse:
         """接口英文名：submitwithdraw
 
         该接口用于提交小店账户的提现申请。
@@ -238,8 +230,8 @@ class FundsAPI(StoreAPI):
         :type remark: Optional[str]
         :param bank_memo: 银行附言。
         :type bank_memo: Optional[str]
-        :returns: SubmitWithdrawResponse 对象，包含 withdraw_id、qrcode_ticket。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SubmitWithdrawResponse]
+        :returns: SubmitWithdrawResponse 对象，包含 withdraw_id、qrcode_ticket。
+        :rtype: SubmitWithdrawResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_submitwithdraw.md
         """
@@ -249,7 +241,7 @@ class FundsAPI(StoreAPI):
             json=SubmitWithdrawRequest(
                 amount=amount, remark=remark, bank_memo=bank_memo
             ).to_payload(),
-            result_processor=account_response_parser(SubmitWithdrawResponse),
+            result_processor=response_parser(SubmitWithdrawResponse),
         )
 
     @validate_request
@@ -262,7 +254,7 @@ class FundsAPI(StoreAPI):
         order_id: Optional[str] = None,
         pagination_info: Optional[JSON] = None,
         order_create_time_range: Optional[JSON] = None,
-    ) -> AccountResponse[ListOrderFlowResponse]:
+    ) -> ListOrderFlowResponse:
         """接口英文名：listorderflow
 
         该接口用于查询订单流水列表。
@@ -289,8 +281,8 @@ class FundsAPI(StoreAPI):
             - end（时间戳，结束时间，开区间）
 
         :type order_create_time_range: Optional[JSON]
-        :returns: ListOrderFlowResponse 对象，包含 total_count、data_list、page_ctx。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ListOrderFlowResponse]
+        :returns: ListOrderFlowResponse 对象，包含 total_count、data_list、page_ctx。
+        :rtype: ListOrderFlowResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_listorderflow.md
         """
@@ -305,5 +297,5 @@ class FundsAPI(StoreAPI):
                 pagination_info=pagination_info,
                 order_create_time_range=order_create_time_range,
             ).to_payload(),
-            result_processor=account_response_parser(ListOrderFlowResponse),
+            result_processor=response_parser(ListOrderFlowResponse),
         )

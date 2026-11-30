@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_product.giftactivity import (
     AddGiftActivityRequest,
@@ -26,7 +22,7 @@ class GiftactivityAPI(StoreAPI):
         end_time: int,
         detail: JSON,
         activity_id: Optional[int] = None,
-    ) -> AccountResponse[AddGiftActivityResponse]:
+    ) -> AddGiftActivityResponse:
         """接口英文名：addgiftactivity
 
         该接口用于创建赠品活动。
@@ -51,8 +47,8 @@ class GiftactivityAPI(StoreAPI):
         :type detail: JSON
         :param activity_id: 买赠活动 id ，如果不填，则自动生成。
         :type activity_id: Optional[int]
-        :returns: AddGiftActivityResponse 对象中的 activity_id 表示买赠活动 ID ，创建成功后返回。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddGiftActivityResponse]
+        :returns: AddGiftActivityResponse 对象中的 activity_id 表示买赠活动 ID ，创建成功后返回。
+        :rtype: AddGiftActivityResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/giftactivity/api_addgiftactivity.md
         """
@@ -66,7 +62,7 @@ class GiftactivityAPI(StoreAPI):
                 end_time=end_time,
                 detail=detail,
             ).to_payload(),
-            result_processor=account_response_parser(AddGiftActivityResponse),
+            result_processor=response_parser(AddGiftActivityResponse),
         )
 
     @validate_request

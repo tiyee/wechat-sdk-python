@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.user_info.phone_number import (
     GetPhoneNumberRequest,
@@ -19,7 +16,7 @@ class PhoneNumberAPI(MiniAppAPI):
         code: str,
         *,
         openid: Optional[str] = None,
-    ) -> AccountResponse[GetPhoneNumberResponse]:
+    ) -> GetPhoneNumberResponse:
         """接口英文名：getPhoneNumber
 
         该接口用于获取手机号。
@@ -28,8 +25,8 @@ class PhoneNumberAPI(MiniAppAPI):
         :type code: str
         :param openid: 用户openid， 填入后会校验openid和code的绑定关系，并在不匹配时报错。
         :type openid: Optional[str]
-        :returns: GetPhoneNumberResponse 对象中的 phone_info 表示用户手机号信息。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPhoneNumberResponse]
+        :returns: GetPhoneNumberResponse 对象中的 phone_info 表示用户手机号信息。
+        :rtype: GetPhoneNumberResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -41,5 +38,5 @@ class PhoneNumberAPI(MiniAppAPI):
             "POST",
             "/wxa/business/getuserphonenumber",
             json=GetPhoneNumberRequest(code=code, openid=openid).to_payload(),
-            result_processor=account_response_parser(GetPhoneNumberResponse),
+            result_processor=response_parser(GetPhoneNumberResponse),
         )

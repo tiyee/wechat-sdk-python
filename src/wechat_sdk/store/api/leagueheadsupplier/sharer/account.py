@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.account import (
     GetBindSharerListRequest,
@@ -32,7 +28,7 @@ class AccountAPI(StoreAPI):
         is_simple_register: bool,
         sharer_openid: Optional[str] = None,
         sharer_appid: Optional[str] = None,
-    ) -> AccountResponse[GetPromoterregisterandbindstatusResponse]:
+    ) -> GetPromoterregisterandbindstatusResponse:
         """接口英文名：getpromoterregisterandbindstatus
 
         该接口用于获取推客的注册状态以及和机构的绑定状态。
@@ -43,8 +39,8 @@ class AccountAPI(StoreAPI):
         :type sharer_openid: Optional[str]
         :param sharer_appid: 推客在微信电商平台注册的身份标识，和 sharer_openid 二选一。
         :type sharer_appid: Optional[str]
-        :returns: GetPromoterregisterandbindstatusResponse 对象，包含 bind_status、register_status、register_business_type、register_query_string 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetPromoterregisterandbindstatusResponse]
+        :returns: GetPromoterregisterandbindstatusResponse 对象，包含 bind_status、register_status、register_business_type、register_query_string 等字段。
+        :rtype: GetPromoterregisterandbindstatusResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/account/api_getpromoterregisterandbindstatus.md
         """
@@ -56,9 +52,7 @@ class AccountAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 is_simple_register=is_simple_register,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetPromoterregisterandbindstatusResponse
-            ),
+            result_processor=response_parser(GetPromoterregisterandbindstatusResponse),
         )
 
     @validate_request
@@ -99,7 +93,7 @@ class AccountAPI(StoreAPI):
         next_key: Optional[str] = None,
         sharer_appid: Optional[str] = None,
         sharer_openid: Optional[str] = None,
-    ) -> AccountResponse[GetBindSharerListResponse]:
+    ) -> GetBindSharerListResponse:
         """接口英文名：getbindsharerlist
 
         该接口用于获取机构绑定的推客信息。
@@ -112,8 +106,8 @@ class AccountAPI(StoreAPI):
         :type sharer_appid: Optional[str]
         :param sharer_openid: 查询某个推客，传入推客的小程序openid。
         :type sharer_openid: Optional[str]
-        :returns: GetBindSharerListResponse 对象，包含 sharer_info_list、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBindSharerListResponse]
+        :returns: GetBindSharerListResponse 对象，包含 sharer_info_list、next_key。
+        :rtype: GetBindSharerListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/account/api_getbindsharerlist.md
         """
@@ -126,7 +120,7 @@ class AccountAPI(StoreAPI):
                 sharer_appid=sharer_appid,
                 sharer_openid=sharer_openid,
             ).to_payload(),
-            result_processor=account_response_parser(GetBindSharerListResponse),
+            result_processor=response_parser(GetBindSharerListResponse),
         )
 
     @validate_request
@@ -157,7 +151,7 @@ class AccountAPI(StoreAPI):
     @validate_request
     def getbindshoplist(
         self, *, page_size: int, next_key: Optional[str] = None
-    ) -> AccountResponse[GetBindShopListResponse]:
+    ) -> GetBindShopListResponse:
         """接口英文名：getbindshoplist
 
         该接口用于获取合作的小店列表。
@@ -166,8 +160,8 @@ class AccountAPI(StoreAPI):
         :type page_size: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetBindShopListResponse 对象，包含 next_key、shop_list、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBindShopListResponse]
+        :returns: GetBindShopListResponse 对象，包含 next_key、shop_list、has_more。
+        :rtype: GetBindShopListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/account/api_getbindshoplist.md
         """
@@ -177,13 +171,13 @@ class AccountAPI(StoreAPI):
             json=GetBindShopListRequest(
                 next_key=next_key, page_size=page_size
             ).to_payload(),
-            result_processor=account_response_parser(GetBindShopListResponse),
+            result_processor=response_parser(GetBindShopListResponse),
         )
 
     @validate_request
     def getbindshoppromoterlist(
         self, *, page_size: int, shop_appid: str, next_key: Optional[str] = None
-    ) -> AccountResponse[GetBindShopPromoterListResponse]:
+    ) -> GetBindShopPromoterListResponse:
         """接口英文名：getbindshoppromoterlist
 
         该接口用于获取合作小店的关联账号列表。
@@ -194,8 +188,8 @@ class AccountAPI(StoreAPI):
         :type shop_appid: str
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetBindShopPromoterListResponse 对象，包含 next_key、promoter_list、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBindShopPromoterListResponse]
+        :returns: GetBindShopPromoterListResponse 对象，包含 next_key、promoter_list、has_more。
+        :rtype: GetBindShopPromoterListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/account/api_getbindshoppromoterlist.md
         """
@@ -205,7 +199,7 @@ class AccountAPI(StoreAPI):
             json=GetBindShopPromoterListRequest(
                 next_key=next_key, page_size=page_size, shop_appid=shop_appid
             ).to_payload(),
-            result_processor=account_response_parser(GetBindShopPromoterListResponse),
+            result_processor=response_parser(GetBindShopPromoterListResponse),
         )
 
     @validate_request
@@ -215,7 +209,7 @@ class AccountAPI(StoreAPI):
         page_size: int,
         next_key: Optional[str] = None,
         talent_appid: Optional[str] = None,
-    ) -> AccountResponse[GetBindTalentListResponse]:
+    ) -> GetBindTalentListResponse:
         """接口英文名：getbindtalentlist
 
         该接口用于获取合作的带货者列表。
@@ -226,8 +220,8 @@ class AccountAPI(StoreAPI):
         :type next_key: Optional[str]
         :param talent_appid: 查询某个合作的带货者 appid。
         :type talent_appid: Optional[str]
-        :returns: GetBindTalentListResponse 对象，包含 next_key、talent_list、has_more。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBindTalentListResponse]
+        :returns: GetBindTalentListResponse 对象，包含 next_key、talent_list、has_more。
+        :rtype: GetBindTalentListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/account/api_getbindtalentlist.md
         """
@@ -237,5 +231,5 @@ class AccountAPI(StoreAPI):
             json=GetBindTalentListRequest(
                 next_key=next_key, page_size=page_size, talent_appid=talent_appid
             ).to_payload(),
-            result_processor=account_response_parser(GetBindTalentListResponse),
+            result_processor=response_parser(GetBindTalentListResponse),
         )

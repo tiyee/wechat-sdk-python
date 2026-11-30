@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import File, fields, parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.img_ocr.img import (
     ImageUrlParams,
@@ -22,7 +19,7 @@ class ImgAPI(MiniAppAPI):
         img_url: Optional[str] = None,
         img: Optional[File] = None,
         ratios: Optional[str] = None,
-    ) -> AccountResponse[ImgAiCropResponse]:
+    ) -> ImgAiCropResponse:
         """接口英文名：imgAiCrop
 
         该接口用于图片智能裁剪。
@@ -33,8 +30,8 @@ class ImgAPI(MiniAppAPI):
         :type img: Optional[File]
         :param ratios: 宽高比。
         :type ratios: Optional[str]
-        :returns: ImgAiCropResponse 对象，包含 results、img_size。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ImgAiCropResponse]
+        :returns: ImgAiCropResponse 对象，包含 results、img_size。
+        :rtype: ImgAiCropResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -48,7 +45,7 @@ class ImgAPI(MiniAppAPI):
             fields(img=img),
             fields(ratios=ratios),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(ImgAiCropResponse),
+            result_processor=response_parser(ImgAiCropResponse),
         )
 
     @validate_request
@@ -57,7 +54,7 @@ class ImgAPI(MiniAppAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[ImgQrCodeResponse]:
+    ) -> ImgQrCodeResponse:
         """接口英文名：imgQrcode
 
         该接口用于二维码/条码识别。
@@ -66,8 +63,8 @@ class ImgAPI(MiniAppAPI):
         :type img_url: Optional[str]
         :param img: 图片文件，限制小于 2 M。
         :type img: Optional[File]
-        :returns: ImgQrCodeResponse 对象，包含 code_results、img_size。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ImgQrCodeResponse]
+        :returns: ImgQrCodeResponse 对象，包含 code_results、img_size。
+        :rtype: ImgQrCodeResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -81,7 +78,7 @@ class ImgAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(ImgQrCodeResponse),
+            result_processor=response_parser(ImgQrCodeResponse),
         )
 
     @validate_request
@@ -90,7 +87,7 @@ class ImgAPI(MiniAppAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[ImgsuperresolutionResponse]:
+    ) -> ImgsuperresolutionResponse:
         """接口英文名：imgsuperresolution
 
         该接口用于提高图片分辨率。
@@ -99,8 +96,8 @@ class ImgAPI(MiniAppAPI):
         :type img_url: Optional[str]
         :param img: 图片文件。
         :type img: Optional[File]
-        :returns: 包含 media_id 的 ImgsuperresolutionResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ImgsuperresolutionResponse]
+        :returns: 包含 media_id 的 ImgsuperresolutionResponse 对象。
+        :rtype: ImgsuperresolutionResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -114,5 +111,5 @@ class ImgAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(ImgsuperresolutionResponse),
+            result_processor=response_parser(ImgsuperresolutionResponse),
         )

@@ -1,11 +1,7 @@
 """微信公众号 custommenu 接口。"""
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.custommenu import (
     AddConditionalMenuRequest,
     AddConditionalMenuResponse,
@@ -26,7 +22,7 @@ class CustomMenuAPI(OfficialAccountAPI):
     @validate_request
     def addconditionalmenu(
         self, button: list[JSON], matchrule: JSON
-    ) -> AccountResponse[AddConditionalMenuResponse]:
+    ) -> AddConditionalMenuResponse:
         """接口英文名：addConditionalMenu
 
         该接口用于按用户匹配规则创建个性化菜单。
@@ -51,8 +47,8 @@ class CustomMenuAPI(OfficialAccountAPI):
             - client_platform_type（str）
 
         :type matchrule: JSON
-        :returns: AddConditionalMenuResponse 对象中的 menuid 表示菜单ID。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddConditionalMenuResponse]
+        :returns: AddConditionalMenuResponse 对象中的 menuid 表示菜单ID。
+        :rtype: AddConditionalMenuResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         普通公众号每日最多新增 2000 次。
@@ -67,7 +63,7 @@ class CustomMenuAPI(OfficialAccountAPI):
             json=AddConditionalMenuRequest(
                 button=button, matchrule=matchrule
             ).to_payload(),
-            result_processor=account_response_parser(AddConditionalMenuResponse),
+            result_processor=response_parser(AddConditionalMenuResponse),
         )
 
     @validate_request
@@ -144,13 +140,13 @@ class CustomMenuAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getcurrentselfmenuinfo(self) -> AccountResponse[GetCurrentSelfMenuInfoResponse]:
+    def getcurrentselfmenuinfo(self) -> GetCurrentSelfMenuInfoResponse:
         """接口英文名：getCurrentSelfmenuInfo
 
         该接口用于查询账号当前使用的菜单，包含在公众平台后台配置的菜单。
 
-        :returns: GetCurrentSelfMenuInfoResponse 对象，包含 is_menu_open、selfmenu_info。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCurrentSelfMenuInfoResponse]
+        :returns: GetCurrentSelfMenuInfoResponse 对象，包含 is_menu_open、selfmenu_info。
+        :rtype: GetCurrentSelfMenuInfoResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/custommenu/api_getcurrentselfmenuinfo.html
@@ -161,17 +157,17 @@ class CustomMenuAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/cgi-bin/get_current_selfmenu_info",
-            result_processor=account_response_parser(GetCurrentSelfMenuInfoResponse),
+            result_processor=response_parser(GetCurrentSelfMenuInfoResponse),
         )
 
     @validate_request
-    def getmenu(self) -> AccountResponse[GetMenuResponse]:
+    def getmenu(self) -> GetMenuResponse:
         """接口英文名：getMenu
 
         该接口用于查询通过接口创建的默认菜单和个性化菜单的结构。
 
-        :returns: GetMenuResponse 对象。menu.button 为默认菜单按钮列表。有个性化菜单时，conditionalmenu 包含相应按钮及匹配规则。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetMenuResponse]
+        :returns: GetMenuResponse 对象。menu.button 为默认菜单按钮列表。有个性化菜单时，conditionalmenu 包含相应按钮及匹配规则。
+        :rtype: GetMenuResponse
 
         适用账号：公众号（仅认证）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/custommenu/api_getmenu.html
@@ -182,19 +178,19 @@ class CustomMenuAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/cgi-bin/menu/get",
-            result_processor=account_response_parser(GetMenuResponse),
+            result_processor=response_parser(GetMenuResponse),
         )
 
     @validate_request
-    def trymatchmenu(self, user_id: str) -> AccountResponse[TryMatchMenuResponse]:
+    def trymatchmenu(self, user_id: str) -> TryMatchMenuResponse:
         """接口英文名：tryMatchMenu
 
         该接口用于查询指定用户按当前匹配规则会看到的菜单。
 
         :param user_id: 用户OpenID或微信号。
         :type user_id: str
-        :returns: 包含 button 的 TryMatchMenuResponse 对象。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[TryMatchMenuResponse]
+        :returns: 包含 button 的 TryMatchMenuResponse 对象。
+        :rtype: TryMatchMenuResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         每日最多测试匹配 20000 次。
@@ -207,5 +203,5 @@ class CustomMenuAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/menu/trymatch",
             json=TryMatchMenuRequest(user_id=user_id).to_payload(),
-            result_processor=account_response_parser(TryMatchMenuResponse),
+            result_processor=response_parser(TryMatchMenuResponse),
         )

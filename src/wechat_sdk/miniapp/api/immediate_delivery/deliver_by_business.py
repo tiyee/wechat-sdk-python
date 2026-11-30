@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI, _legacy_positionals
 from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_business import (
     AbnormalConfirmRequest,
@@ -47,7 +44,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         *,
         shop_no: str,
         remark: Optional[str] = None,
-    ) -> AccountResponse[AbnormalConfirmResponse]:
+    ) -> AbnormalConfirmResponse:
         """接口英文名：abnormalConfirm
 
         该接口用于异常件退回商家确认。
@@ -64,8 +61,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type shop_no: str
         :param remark: 备注。
         :type remark: Optional[str]
-        :returns: AbnormalConfirmResponse 对象，包含 resultcode、resultmsg。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AbnormalConfirmResponse]
+        :returns: AbnormalConfirmResponse 对象，包含 resultcode、resultmsg。
+        :rtype: AbnormalConfirmResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -85,7 +82,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 shop_no=shop_no,
                 remark=remark,
             ).to_payload(),
-            result_processor=account_response_parser(AbnormalConfirmResponse),
+            result_processor=response_parser(AbnormalConfirmResponse),
         )
 
     @_legacy_positionals("shop_no")
@@ -106,7 +103,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         shop_no: str,
         sender: Optional[JSON] = None,
         sub_biz_id: Optional[str] = None,
-    ) -> AccountResponse[AddLocalOrderResponse]:
+    ) -> AddLocalOrderResponse:
         """接口英文名：addLocalOrder
 
         该接口用于添加配送单。
@@ -194,8 +191,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type sender: Optional[JSON]
         :param sub_biz_id: 子商户id，区分小程序内部多个子商户。
         :type sub_biz_id: Optional[str]
-        :returns: AddLocalOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddLocalOrderResponse]
+        :returns: AddLocalOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。
+        :rtype: AddLocalOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -222,7 +219,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 shop_no=shop_no,
                 sub_biz_id=sub_biz_id,
             ).to_payload(),
-            result_processor=account_response_parser(AddLocalOrderResponse),
+            result_processor=response_parser(AddLocalOrderResponse),
         )
 
     @_legacy_positionals("shop_no")
@@ -237,7 +234,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         delivery_sign: Optional[str] = None,
         *,
         shop_no: str,
-    ) -> AccountResponse[AddTipsResponse]:
+    ) -> AddTipsResponse:
         """接口英文名：addTips
 
         该接口用于添加小费。
@@ -256,8 +253,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_sign: Optional[str]
         :param shop_no: 商家门店编号，在配送公司登记，如果只有一个门店，闪送shop_no必填，值为店铺id。
         :type shop_no: str
-        :returns: AddTipsResponse 对象，包含 resultcode、resultmsg。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddTipsResponse]
+        :returns: AddTipsResponse 对象，包含 resultcode、resultmsg。
+        :rtype: AddTipsResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -278,21 +275,19 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 ),
                 shop_no=shop_no,
             ).to_payload(),
-            result_processor=account_response_parser(AddTipsResponse),
+            result_processor=response_parser(AddTipsResponse),
         )
 
     @validate_request
-    def bindlocalaccount(
-        self, delivery_id: str
-    ) -> AccountResponse[BindLocalAccountResponse]:
+    def bindlocalaccount(self, delivery_id: str) -> BindLocalAccountResponse:
         """接口英文名：bindLocalAccount
 
         该接口用于发起绑定请求。
 
         :param delivery_id: 配送公司ID。
         :type delivery_id: str
-        :returns: BindLocalAccountResponse 对象，包含 resultcode、resultmsg。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[BindLocalAccountResponse]
+        :returns: BindLocalAccountResponse 对象，包含 resultcode、resultmsg。
+        :rtype: BindLocalAccountResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -303,7 +298,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/shop/add",
             json=BindLocalAccountRequest(delivery_id=delivery_id).to_payload(),
-            result_processor=account_response_parser(BindLocalAccountResponse),
+            result_processor=response_parser(BindLocalAccountResponse),
         )
 
     @validate_request
@@ -318,7 +313,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         delivery_sign: Optional[str] = None,
         *,
         waybill_id: Optional[str] = None,
-    ) -> AccountResponse[CancelLocalOrderResponse]:
+    ) -> CancelLocalOrderResponse:
         """接口英文名：cancelLocalOrder
 
         该接口用于取消配送单。
@@ -339,8 +334,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_sign: Optional[str]
         :param waybill_id: 配送单id（顺丰同城必填）。
         :type waybill_id: Optional[str]
-        :returns: CancelLocalOrderResponse 对象，包含 resultcode、resultmsg、deduct_fee、desc。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[CancelLocalOrderResponse]
+        :returns: CancelLocalOrderResponse 对象，包含 resultcode、resultmsg、deduct_fee、desc。
+        :rtype: CancelLocalOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -362,17 +357,17 @@ class DeliverByBusinessAPI(MiniAppAPI):
                     shopid, shop_order_id, delivery_sign
                 ),
             ).to_payload(),
-            result_processor=account_response_parser(CancelLocalOrderResponse),
+            result_processor=response_parser(CancelLocalOrderResponse),
         )
 
     @validate_request
-    def getallimmedelivery(self) -> AccountResponse[GetAllImmeDeliveryResponse]:
+    def getallimmedelivery(self) -> GetAllImmeDeliveryResponse:
         """接口英文名：getAllImmeDelivery
 
         该接口用于获取已支持的配送公司列表。
 
-        :returns: GetAllImmeDeliveryResponse 对象，包含 resultcode、resultmsg、list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAllImmeDeliveryResponse]
+        :returns: GetAllImmeDeliveryResponse 对象，包含 resultcode、resultmsg、list。
+        :rtype: GetAllImmeDeliveryResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -382,17 +377,17 @@ class DeliverByBusinessAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/local/business/delivery/getall",
-            result_processor=account_response_parser(GetAllImmeDeliveryResponse),
+            result_processor=response_parser(GetAllImmeDeliveryResponse),
         )
 
     @validate_request
-    def getbindaccount(self) -> AccountResponse[GetBindAccountResponse]:
+    def getbindaccount(self) -> GetBindAccountResponse:
         """接口英文名：getBindAccount
 
         该接口用于拉取已绑定账号。
 
-        :returns: GetBindAccountResponse 对象，包含 resultcode、resultmsg、shop_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBindAccountResponse]
+        :returns: GetBindAccountResponse 对象，包含 resultcode、resultmsg、shop_list。
+        :rtype: GetBindAccountResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -402,7 +397,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/local/business/shop/get",
-            result_processor=account_response_parser(GetBindAccountResponse),
+            result_processor=response_parser(GetBindAccountResponse),
         )
 
     @validate_request
@@ -413,7 +408,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         delivery_sign: Optional[str] = None,
         *,
         shop_no: Optional[str] = None,
-    ) -> AccountResponse[GetLocalOrderResponse]:
+    ) -> GetLocalOrderResponse:
         """接口英文名：getLocalOrder
 
         该接口用于拉取配送单信息。
@@ -426,8 +421,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_sign: Optional[str]
         :param shop_no: 商家门店编号， 在配送公司登记，如果只有一个门店，可以不填。
         :type shop_no: Optional[str]
-        :returns: GetLocalOrderResponse 对象，包含 resultcode、resultmsg、order_status、waybill_id 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetLocalOrderResponse]
+        :returns: GetLocalOrderResponse 对象，包含 resultcode、resultmsg、order_status、waybill_id 等字段。
+        :rtype: GetLocalOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -445,7 +440,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                     shopid, shop_order_id, delivery_sign
                 ),
             ).to_payload(),
-            result_processor=account_response_parser(GetLocalOrderResponse),
+            result_processor=response_parser(GetLocalOrderResponse),
         )
 
     @validate_request
@@ -457,7 +452,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         action_time: int,
         *,
         action_msg: Optional[str] = None,
-    ) -> AccountResponse[MockUpdateOrderResponse]:
+    ) -> MockUpdateOrderResponse:
         """接口英文名：mockUpdateOrder
 
         该接口用于模拟配送公司更新配送单状态。
@@ -472,8 +467,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type action_time: int
         :param action_msg: 附加信息。
         :type action_msg: Optional[str]
-        :returns: MockUpdateOrderResponse 对象，包含 resultcode、resultmsg。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[MockUpdateOrderResponse]
+        :returns: MockUpdateOrderResponse 对象，包含 resultcode、resultmsg。
+        :rtype: MockUpdateOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -490,17 +485,17 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 action_time=action_time,
                 action_msg=action_msg,
             ).to_payload(),
-            result_processor=account_response_parser(MockUpdateOrderResponse),
+            result_processor=response_parser(MockUpdateOrderResponse),
         )
 
     @validate_request
-    def opendelivery(self) -> AccountResponse[OpenDeliveryResponse]:
+    def opendelivery(self) -> OpenDeliveryResponse:
         """接口英文名：openDelivery
 
         该接口用于申请开通即时配送。
 
-        :returns: OpenDeliveryResponse 对象，包含 resultcode、resultmsg。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[OpenDeliveryResponse]
+        :returns: OpenDeliveryResponse 对象，包含 resultcode、resultmsg。
+        :rtype: OpenDeliveryResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -510,7 +505,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/local/business/open",
-            result_processor=account_response_parser(OpenDeliveryResponse),
+            result_processor=response_parser(OpenDeliveryResponse),
         )
 
     @_legacy_positionals("sub_biz_id")
@@ -530,7 +525,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         shop_no: str,
         sub_biz_id: str,
         sender: Optional[JSON] = None,
-    ) -> AccountResponse[PreAddOrderResponse]:
+    ) -> PreAddOrderResponse:
         """接口英文名：preAddOrder
 
         该接口用于预下配送单。
@@ -616,8 +611,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
             - coordinate_type（数值）
 
         :type sender: Optional[JSON]
-        :returns: PreAddOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PreAddOrderResponse]
+        :returns: PreAddOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。
+        :rtype: PreAddOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -643,7 +638,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 shop_no=shop_no,
                 sub_biz_id=sub_biz_id,
             ).to_payload(),
-            result_processor=account_response_parser(PreAddOrderResponse),
+            result_processor=response_parser(PreAddOrderResponse),
         )
 
     @validate_request
@@ -658,7 +653,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         *,
         cancel_reason_id: Optional[int] = None,
         cancel_reason: Optional[str] = None,
-    ) -> AccountResponse[PreCancelOrderResponse]:
+    ) -> PreCancelOrderResponse:
         """接口英文名：preCancelOrder
 
         该接口用于预取消配送单。
@@ -679,8 +674,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type cancel_reason_id: Optional[int]
         :param cancel_reason: 取消原因。
         :type cancel_reason: Optional[str]
-        :returns: PreCancelOrderResponse 对象，包含 resultcode、resultmsg、deduct_fee、desc。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PreCancelOrderResponse]
+        :returns: PreCancelOrderResponse 对象，包含 resultcode、resultmsg、deduct_fee、desc。
+        :rtype: PreCancelOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -702,7 +697,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                     shopid, shop_order_id, delivery_sign
                 ),
             ).to_payload(),
-            result_processor=account_response_parser(PreCancelOrderResponse),
+            result_processor=response_parser(PreCancelOrderResponse),
         )
 
     @validate_request
@@ -715,7 +710,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         delivery_sign: Optional[str] = None,
         *,
         action_msg: Optional[str] = None,
-    ) -> AccountResponse[RealMockUpdateOrderResponse]:
+    ) -> RealMockUpdateOrderResponse:
         """接口英文名：realMockUpdateOrder
 
         该接口用于模拟更新配送单状态。
@@ -732,8 +727,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_sign: Optional[str]
         :param action_msg: 附加信息。
         :type action_msg: Optional[str]
-        :returns: RealMockUpdateOrderResponse 对象，包含 resultcode、resultmsg。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[RealMockUpdateOrderResponse]
+        :returns: RealMockUpdateOrderResponse 对象，包含 resultcode、resultmsg。
+        :rtype: RealMockUpdateOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -753,7 +748,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                     shopid, shop_order_id, delivery_sign
                 ),
             ).to_payload(),
-            result_processor=account_response_parser(RealMockUpdateOrderResponse),
+            result_processor=response_parser(RealMockUpdateOrderResponse),
         )
 
     @_legacy_positionals("shop_no")
@@ -774,7 +769,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         shop_no: str,
         sender: Optional[JSON] = None,
         sub_biz_id: Optional[str] = None,
-    ) -> AccountResponse[ReOrderResponse]:
+    ) -> ReOrderResponse:
         """接口英文名：reOrder
 
         该接口用于重新下单。
@@ -862,8 +857,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type sender: Optional[JSON]
         :param sub_biz_id: 子商户id，区分小程序内部多个子商户。
         :type sub_biz_id: Optional[str]
-        :returns: ReOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ReOrderResponse]
+        :returns: ReOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。
+        :rtype: ReOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -890,5 +885,5 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 shop_no=shop_no,
                 sub_biz_id=sub_biz_id,
             ).to_payload(),
-            result_processor=account_response_parser(ReOrderResponse),
+            result_processor=response_parser(ReOrderResponse),
         )

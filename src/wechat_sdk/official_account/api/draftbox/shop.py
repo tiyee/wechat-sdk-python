@@ -1,10 +1,7 @@
 """微信公众号 draftbox/shop 接口。"""
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.draftbox.shop import (
     EcsgetproductcardinfoRequest,
     EcsgetproductcardinfoResponse,
@@ -17,7 +14,7 @@ class ShopAPI(OfficialAccountAPI):
     @validate_request
     def ecsgetproductcardinfo(
         self, product_id: str, article_type: str, card_type: int
-    ) -> AccountResponse[EcsgetproductcardinfoResponse]:
+    ) -> EcsgetproductcardinfoResponse:
         """接口英文名：ecsgetproductcardinfo
 
         该接口用于获取在文章中插入商品卡片所需的 DOM 结构。
@@ -28,8 +25,8 @@ class ShopAPI(OfficialAccountAPI):
         :type article_type: str
         :param card_type: 卡片类型，当前支持：大卡(0)、小卡(1)、文字链接(2)、条卡(3)。
         :type card_type: int
-        :returns: EcsgetproductcardinfoResponse 对象，包含 product_key、DOM。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[EcsgetproductcardinfoResponse]
+        :returns: EcsgetproductcardinfoResponse 对象，包含 product_key、DOM。
+        :rtype: EcsgetproductcardinfoResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/draftbox/shop/api_ecsgetproductcardinfo.html
@@ -43,5 +40,5 @@ class ShopAPI(OfficialAccountAPI):
             json=EcsgetproductcardinfoRequest(
                 product_id=product_id, article_type=article_type, card_type=card_type
             ).to_payload(),
-            result_processor=account_response_parser(EcsgetproductcardinfoResponse),
+            result_processor=response_parser(EcsgetproductcardinfoResponse),
         )

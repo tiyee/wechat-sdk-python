@@ -3,10 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.fiscal_receipt import (
     NotaxinvoicecreatecardInvoiceInfoRequest,
     NotaxinvoicecreatecardRequest,
@@ -26,7 +23,7 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
     @validate_request
     def notaxinvoicecreatecard(
         self, base_info: JSON, payee: str
-    ) -> AccountResponse[NotaxinvoicecreatecardResponse]:
+    ) -> NotaxinvoicecreatecardResponse:
         """接口英文名：notaxinvoicecreatecard
 
         该接口用于为执收单位创建财政电子票据模板。
@@ -38,8 +35,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         :type base_info: JSON
         :param payee: 收款方（开票方）全称，显示在财政电子票据详情内。
         :type payee: str
-        :returns: NotaxinvoicecreatecardResponse 对象中的 card_id 表示票据card_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NotaxinvoicecreatecardResponse]
+        :returns: NotaxinvoicecreatecardResponse 对象中的 card_id 表示票据card_id。
+        :rtype: NotaxinvoicecreatecardResponse
 
         适用账号：服务号（需申请）。
         按请求示例将 base_info、payee 包在 invoice_info 内。
@@ -54,7 +51,7 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
                     base_info=base_info, payee=payee
                 )
             ).to_payload(),
-            result_processor=account_response_parser(NotaxinvoicecreatecardResponse),
+            result_processor=response_parser(NotaxinvoicecreatecardResponse),
         )
 
     @validate_request
@@ -68,7 +65,7 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         ticket: str,
         *,
         redirect_url: Optional[str] = None,
-    ) -> AccountResponse[NotaxinvoicegetauthurlResponse]:
+    ) -> NotaxinvoicegetauthurlResponse:
         """接口英文名：notaxinvoicegetauthurl
 
         该接口用于获取供用户授权领取财政电子票据的页面链接。
@@ -87,8 +84,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         :type ticket: str
         :param redirect_url: 授权成功后跳转页面。
         :type redirect_url: Optional[str]
-        :returns: NotaxinvoicegetauthurlResponse 对象，包含 auth_url、expire_time。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NotaxinvoicegetauthurlResponse]
+        :returns: NotaxinvoicegetauthurlResponse 对象，包含 auth_url、expire_time。
+        :rtype: NotaxinvoicegetauthurlResponse
 
         适用账号：服务号（需申请）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_notaxinvoicegetauthurl.html
@@ -106,13 +103,13 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
                 redirect_url=redirect_url,
                 ticket=ticket,
             ).to_payload(),
-            result_processor=account_response_parser(NotaxinvoicegetauthurlResponse),
+            result_processor=response_parser(NotaxinvoicegetauthurlResponse),
         )
 
     @validate_request
     def notaxinvoiceinsert(
         self, order_id: str, card_id: str, appid: str, card_ext: JSON
-    ) -> AccountResponse[NotaxinvoiceinsertResponse]:
+    ) -> NotaxinvoiceinsertResponse:
         """接口英文名：notaxinvoiceinsert
 
         该接口用于将指定订单的财政电子票据放入已授权用户的微信卡包。
@@ -128,8 +125,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
             - user_card（对象，用户信息结构体）
 
         :type card_ext: JSON
-        :returns: NotaxinvoiceinsertResponse 对象，包含 code、openid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[NotaxinvoiceinsertResponse]
+        :returns: NotaxinvoiceinsertResponse 对象，包含 code、openid。
+        :rtype: NotaxinvoiceinsertResponse
 
         适用账号：服务号（需申请）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_notaxinvoiceinsert.html
@@ -141,5 +138,5 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
             json=NotaxinvoiceinsertRequest(
                 order_id=order_id, card_id=card_id, appid=appid, card_ext=card_ext
             ).to_payload(),
-            result_processor=account_response_parser(NotaxinvoiceinsertResponse),
+            result_processor=response_parser(NotaxinvoiceinsertResponse),
         )

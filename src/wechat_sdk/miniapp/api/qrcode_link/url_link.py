@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.qrcode_link.url_link import (
     GenerateUrlLinkRequest,
@@ -26,7 +23,7 @@ class UrlLinkAPI(MiniAppAPI):
         expire_interval: Optional[int] = None,
         cloud_base: Optional[JSON] = None,
         env_version: Optional[str] = "release",
-    ) -> AccountResponse[GenerateUrlLinkResponse]:
+    ) -> GenerateUrlLinkResponse:
         """接口英文名：generateUrlLink
 
         该接口用于获取加密URLLink。
@@ -52,8 +49,8 @@ class UrlLinkAPI(MiniAppAPI):
         :type cloud_base: Optional[JSON]
         :param env_version: 默认值"release"。
         :type env_version: Optional[str]
-        :returns: GenerateUrlLinkResponse 对象中的 url_link 表示生成的小程序 URL Link。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GenerateUrlLinkResponse]
+        :returns: GenerateUrlLinkResponse 对象中的 url_link 表示生成的小程序 URL Link。
+        :rtype: GenerateUrlLinkResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -72,7 +69,7 @@ class UrlLinkAPI(MiniAppAPI):
                 cloud_base=cloud_base,
                 env_version=env_version,
             ).to_payload(),
-            result_processor=account_response_parser(GenerateUrlLinkResponse),
+            result_processor=response_parser(GenerateUrlLinkResponse),
         )
 
     @validate_request
@@ -81,7 +78,7 @@ class UrlLinkAPI(MiniAppAPI):
         *,
         url_link: Optional[str] = None,
         query_type: Optional[int] = None,
-    ) -> AccountResponse[QueryUrlLinkResponse]:
+    ) -> QueryUrlLinkResponse:
         """接口英文名：queryUrlLink
 
         该接口用于查询加密URLLink。
@@ -90,8 +87,8 @@ class UrlLinkAPI(MiniAppAPI):
         :type url_link: Optional[str]
         :param query_type: 查询类型。
         :type query_type: Optional[int]
-        :returns: QueryUrlLinkResponse 对象，包含 url_link_info、quota_info。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QueryUrlLinkResponse]
+        :returns: QueryUrlLinkResponse 对象，包含 url_link_info、quota_info。
+        :rtype: QueryUrlLinkResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -104,5 +101,5 @@ class UrlLinkAPI(MiniAppAPI):
             json=QueryUrlLinkRequest(
                 url_link=url_link, query_type=query_type
             ).to_payload(),
-            result_processor=account_response_parser(QueryUrlLinkResponse),
+            result_processor=response_parser(QueryUrlLinkResponse),
         )

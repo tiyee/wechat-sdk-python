@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.qrcode.qrcodejump import (
     QrcodeJumpAddRequest,
     QrcodeJumpDeleteRequest,
@@ -113,7 +109,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         prefix_list: Optional[list[str]] = None,
         page_num: Optional[int] = None,
         page_size: Optional[int] = None,
-    ) -> AccountResponse[QrCodeJumpGetResponse]:
+    ) -> QrCodeJumpGetResponse:
         """接口英文名：qrcodeJumpGet
 
         该接口用于查询已配置的二维码跳转小程序规则。
@@ -128,8 +124,8 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         :type page_num: Optional[int]
         :param page_size: 每页数量，get_type=2 必传，最大为 200。
         :type page_size: Optional[int]
-        :returns: QrCodeJumpGetResponse 对象，包含 rule_list、qrcodejump_open、list_size、qrcodejump_pub_quota 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[QrCodeJumpGetResponse]
+        :returns: QrCodeJumpGetResponse 对象，包含 rule_list、qrcodejump_open、list_size、qrcodejump_pub_quota 等字段。
+        :rtype: QrCodeJumpGetResponse
 
         适用账号：服务号（仅认证）。
         服务号需先关联目标小程序。
@@ -146,7 +142,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
                 page_num=page_num,
                 page_size=page_size,
             ).to_payload(),
-            result_processor=account_response_parser(QrCodeJumpGetResponse),
+            result_processor=response_parser(QrCodeJumpGetResponse),
         )
 
     @validate_request

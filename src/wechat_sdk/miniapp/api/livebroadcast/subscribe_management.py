@@ -1,10 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.subscribe_management import (
     GetFollowersRequest,
@@ -21,7 +18,7 @@ class SubscribeManagementAPI(MiniAppAPI):
         *,
         limit: Optional[int] = 200,
         page_break: Optional[int] = None,
-    ) -> AccountResponse[GetFollowersResponse]:
+    ) -> GetFollowersResponse:
         """接口英文名：getFollowers
 
         该接口用于获取长期订阅用户。
@@ -30,8 +27,8 @@ class SubscribeManagementAPI(MiniAppAPI):
         :type limit: Optional[int]
         :param page_break: 翻页标记，获取第一页时不带，第二页开始需带上上一页返回结果中的page_break。
         :type page_break: Optional[int]
-        :returns: GetFollowersResponse 对象，包含 followers、openid、subscribe_time、room_id 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFollowersResponse]
+        :returns: GetFollowersResponse 对象，包含 followers、openid、subscribe_time、room_id 等字段。
+        :rtype: GetFollowersResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -42,13 +39,11 @@ class SubscribeManagementAPI(MiniAppAPI):
             "POST",
             "/wxa/business/get_wxa_followers",
             json=GetFollowersRequest(limit=limit, page_break=page_break).to_payload(),
-            result_processor=account_response_parser(GetFollowersResponse),
+            result_processor=response_parser(GetFollowersResponse),
         )
 
     @validate_request
-    def pushmessage(
-        self, room_id: int, user_openid: List[Any]
-    ) -> AccountResponse[PushMessageResponse]:
+    def pushmessage(self, room_id: int, user_openid: List[Any]) -> PushMessageResponse:
         """接口英文名：pushMessage
 
         该接口用于发送直播开始事件。
@@ -57,8 +52,8 @@ class SubscribeManagementAPI(MiniAppAPI):
         :type room_id: int
         :param user_openid: 接收该群发开播事件的订阅用户OpenId列表。
         :type user_openid: List[Any]
-        :returns: PushMessageResponse 对象中的 message_id 表示此次群发消息的标识ID，用于对应【长期订阅群发结果回调】的message_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[PushMessageResponse]
+        :returns: PushMessageResponse 对象中的 message_id 表示此次群发消息的标识ID，用于对应【长期订阅群发结果回调】的message_id。
+        :rtype: PushMessageResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -71,5 +66,5 @@ class SubscribeManagementAPI(MiniAppAPI):
             json=PushMessageRequest(
                 room_id=room_id, user_openid=user_openid
             ).to_payload(),
-            result_processor=account_response_parser(PushMessageResponse),
+            result_processor=response_parser(PushMessageResponse),
         )

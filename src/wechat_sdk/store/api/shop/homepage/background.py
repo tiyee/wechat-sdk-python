@@ -1,9 +1,5 @@
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.homepage.background import (
     CancelbackgroundapplyRequest,
@@ -16,17 +12,15 @@ from wechat_sdk.store.models.shop.homepage.background import (
 
 class BackgroundAPI(StoreAPI):
     @validate_request
-    def submitbackgroundapply(
-        self, *, img_url: str
-    ) -> AccountResponse[SubmitbackgroundapplyResponse]:
+    def submitbackgroundapply(self, *, img_url: str) -> SubmitbackgroundapplyResponse:
         """接口英文名：submitbackgroundapply
 
         该接口用于提交背景图申请。
 
         :param img_url: 图片链接。
         :type img_url: str
-        :returns: SubmitbackgroundapplyResponse 对象中的 apply_id 表示申请编号。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SubmitbackgroundapplyResponse]
+        :returns: SubmitbackgroundapplyResponse 对象中的 apply_id 表示申请编号。
+        :rtype: SubmitbackgroundapplyResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/homepage/background/api_submitbackgroundapply.md
         """
@@ -34,24 +28,24 @@ class BackgroundAPI(StoreAPI):
             "POST",
             "/channels/ec/basics/homepage/background/apply/submit",
             json=SubmitbackgroundapplyRequest(img_url=img_url).to_payload(),
-            result_processor=account_response_parser(SubmitbackgroundapplyResponse),
+            result_processor=response_parser(SubmitbackgroundapplyResponse),
         )
 
     @validate_request
-    def getbackground(self) -> AccountResponse[GetBackgroundResponse]:
+    def getbackground(self) -> GetBackgroundResponse:
         """接口英文名：getbackground
 
         该接口用于查询背景图。
 
-        :returns: GetBackgroundResponse 对象，包含 img_url、apply。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBackgroundResponse]
+        :returns: GetBackgroundResponse 对象，包含 img_url、apply。
+        :rtype: GetBackgroundResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/homepage/background/api_getbackground.md
         """
         return self._request(
             "POST",
             "/channels/ec/basics/homepage/background/get",
-            result_processor=account_response_parser(GetBackgroundResponse),
+            result_processor=response_parser(GetBackgroundResponse),
         )
 
     @validate_request

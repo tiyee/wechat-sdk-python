@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.wx_service_market import (
     InvokeServiceRequest,
@@ -24,7 +21,7 @@ class WxServiceMarketAPI(MiniAppAPI):
         client_msg_id: str,
         *,
         async_: Optional[bool] = None,
-    ) -> AccountResponse[InvokeServiceResponse]:
+    ) -> InvokeServiceResponse:
         """接口英文名：invokeService
 
         该接口用于调用服务市场接口。
@@ -39,8 +36,8 @@ class WxServiceMarketAPI(MiniAppAPI):
         :type client_msg_id: str
         :param async_: 是否是异步API，当是异步调用时，必须填true。
         :type async_: Optional[bool]
-        :returns: InvokeServiceResponse 对象，包含 data、request_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvokeServiceResponse]
+        :returns: InvokeServiceResponse 对象，包含 data、request_id。
+        :rtype: InvokeServiceResponse
 
         适用账号：小程序、公众号、服务号、小游戏、移动应用、视频号助手。
         调用凭据：access_token 或 authorizer_access_token。
@@ -58,21 +55,19 @@ class WxServiceMarketAPI(MiniAppAPI):
                 client_msg_id=client_msg_id,
                 async_=async_,
             ).to_payload(),
-            result_processor=account_response_parser(InvokeServiceResponse),
+            result_processor=response_parser(InvokeServiceResponse),
         )
 
     @validate_request
-    def servicemarketretrieve(
-        self, request_id: str
-    ) -> AccountResponse[ServicemarketretrieveResponse]:
+    def servicemarketretrieve(self, request_id: str) -> ServicemarketretrieveResponse:
         """接口英文名：servicemarketretrieve
 
         该接口用于异步获取处理数据。
 
         :param request_id: 调用接口invokeService接口返回的request_id。
         :type request_id: str
-        :returns: ServicemarketretrieveResponse 对象，包含 data、request_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ServicemarketretrieveResponse]
+        :returns: ServicemarketretrieveResponse 对象，包含 data、request_id。
+        :rtype: ServicemarketretrieveResponse
 
         适用账号：小程序、公众号、服务号、小游戏、移动应用、视频号助手。
         调用凭据：access_token 或 authorizer_access_token。
@@ -83,5 +78,5 @@ class WxServiceMarketAPI(MiniAppAPI):
             "POST",
             "/wxa/servicemarketretrieve",
             json=ServicemarketretrieveRequest(request_id=request_id).to_payload(),
-            result_processor=account_response_parser(ServicemarketretrieveResponse),
+            result_processor=response_parser(ServicemarketretrieveResponse),
         )

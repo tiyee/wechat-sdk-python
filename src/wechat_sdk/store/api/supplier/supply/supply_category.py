@@ -1,11 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.supply.supply_category import (
     AddCategoryRequest,
@@ -28,34 +24,32 @@ from wechat_sdk.store.models.supplier.supply.supply_category import (
 
 class SupplyCategoryAPI(StoreAPI):
     @validate_request
-    def getallcategory(self) -> AccountResponse[GetAllCategoryResponse]:
+    def getallcategory(self) -> GetAllCategoryResponse:
         """接口英文名：getallcategory
 
         该接口用于获取所有类目。
 
-        :returns: GetAllCategoryResponse 对象，包含 cats、cats_v2。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetAllCategoryResponse]
+        :returns: GetAllCategoryResponse 对象，包含 cats、cats_v2。
+        :rtype: GetAllCategoryResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-category/api_getallcategory.md
         """
         return self._request(
             "POST",
             "/shop/ec/category/all",
-            result_processor=account_response_parser(GetAllCategoryResponse),
+            result_processor=response_parser(GetAllCategoryResponse),
         )
 
     @validate_request
-    def getcategorydetail(
-        self, *, cat_id: int
-    ) -> AccountResponse[GetCategoryDetailResponse]:
+    def getcategorydetail(self, *, cat_id: int) -> GetCategoryDetailResponse:
         """接口英文名：getcategorydetail
 
         该接口用于获取类目信息。
 
         :param cat_id: 品类ID（叶子类目ID）。
         :type cat_id: int
-        :returns: GetCategoryDetailResponse 对象，包含 info、attr、product_qua_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCategoryDetailResponse]
+        :returns: GetCategoryDetailResponse 对象，包含 info、attr、product_qua_list。
+        :rtype: GetCategoryDetailResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-category/api_getcategorydetail.md
         """
@@ -63,13 +57,11 @@ class SupplyCategoryAPI(StoreAPI):
             "POST",
             "/shop/ec/category/detail",
             json=GetCategoryDetailRequest(cat_id=cat_id).to_payload(),
-            result_processor=account_response_parser(GetCategoryDetailResponse),
+            result_processor=response_parser(GetCategoryDetailResponse),
         )
 
     @validate_request
-    def addcategory(
-        self, *, category_info: JSON
-    ) -> AccountResponse[AddCategoryResponse]:
+    def addcategory(self, *, category_info: JSON) -> AddCategoryResponse:
         """接口英文名：addcategory
 
         该接口用于申请类目。
@@ -94,8 +86,8 @@ class SupplyCategoryAPI(StoreAPI):
             - is_new_apply_cat（bool，是否为新版证照组申请）
 
         :type category_info: JSON
-        :returns: AddCategoryResponse 对象中的 audit_id 表示审核单id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AddCategoryResponse]
+        :returns: AddCategoryResponse 对象中的 audit_id 表示审核单id。
+        :rtype: AddCategoryResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-category/api_addcategory.md
         """
@@ -103,7 +95,7 @@ class SupplyCategoryAPI(StoreAPI):
             "POST",
             "/channels/ec/category/add",
             json=AddCategoryRequest(category_info=category_info).to_payload(),
-            result_processor=account_response_parser(AddCategoryResponse),
+            result_processor=response_parser(AddCategoryResponse),
         )
 
     @validate_request
@@ -129,7 +121,7 @@ class SupplyCategoryAPI(StoreAPI):
     @validate_request
     def getcategoryrelationlist(
         self, *, is_filter_status: bool, status: Optional[int] = None
-    ) -> AccountResponse[GetCategoryRelationListResponse]:
+    ) -> GetCategoryRelationListResponse:
         """接口英文名：getcategoryrelationlist
 
         该接口用于获取店铺的类目权限列表。
@@ -138,8 +130,8 @@ class SupplyCategoryAPI(StoreAPI):
         :type is_filter_status: bool
         :param status: 当is_filter_status = true时，过滤的状态。
         :type status: Optional[int]
-        :returns: GetCategoryRelationListResponse 对象中的 list 表示店铺类目权限列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCategoryRelationListResponse]
+        :returns: GetCategoryRelationListResponse 对象中的 list 表示店铺类目权限列表。
+        :rtype: GetCategoryRelationListResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-category/api_getcategoryrelationlist.md
         """
@@ -149,21 +141,21 @@ class SupplyCategoryAPI(StoreAPI):
             json=GetCategoryRelationListRequest(
                 is_filter_status=is_filter_status, status=status
             ).to_payload(),
-            result_processor=account_response_parser(GetCategoryRelationListResponse),
+            result_processor=response_parser(GetCategoryRelationListResponse),
         )
 
     @validate_request
     def getcategoryrelationdetail(
         self, *, category_id: int
-    ) -> AccountResponse[GetCategoryRelationDetailResponse]:
+    ) -> GetCategoryRelationDetailResponse:
         """接口英文名：getcategoryrelationdetail
 
         该接口用于获取店铺的类目权限详情。
 
         :param category_id: 类目 ID。
         :type category_id: int
-        :returns: GetCategoryRelationDetailResponse 对象，包含 category_id、status、uneffective_reason、audit_info 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCategoryRelationDetailResponse]
+        :returns: GetCategoryRelationDetailResponse 对象，包含 category_id、status、uneffective_reason、audit_info 等字段。
+        :rtype: GetCategoryRelationDetailResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-category/api_getcategoryrelationdetail.md
         """
@@ -171,7 +163,7 @@ class SupplyCategoryAPI(StoreAPI):
             "POST",
             "/shop/ec/category/get_category_relation_detail",
             json=GetCategoryRelationDetailRequest(category_id=category_id).to_payload(),
-            result_processor=account_response_parser(GetCategoryRelationDetailResponse),
+            result_processor=response_parser(GetCategoryRelationDetailResponse),
         )
 
     @validate_request
@@ -182,7 +174,7 @@ class SupplyCategoryAPI(StoreAPI):
         offset: int,
         limit: int,
         status: Optional[int] = None,
-    ) -> AccountResponse[GetBizCatFlowListResponse]:
+    ) -> GetBizCatFlowListResponse:
         """接口英文名：getbizcatflowlist
 
         该接口用于获取店铺的类目审核单列表。
@@ -195,9 +187,9 @@ class SupplyCategoryAPI(StoreAPI):
         :type limit: int
         :param status: 当is_filter_status = true时，过滤的状态。
         :type status: Optional[int]
-        :returns: GetBizCatFlowListResponse 对象。list 属性可为 GetBizCatFlowListList 对象的列表，缺省为 None。仅返回操作状态时为 StatusResponse。
+        :returns: GetBizCatFlowListResponse 对象。list 属性可为 GetBizCatFlowListList 对象的列表，缺省为 None。
             每项可读取 cat_id（类目id）、status（审核单状态，1审核中，2审核驳回，3审核成功，4取消审核单）、audit_id（审核单id）、qua_id（资质id）。
-        :rtype: AccountResponse[GetBizCatFlowListResponse]
+        :rtype: GetBizCatFlowListResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-category/api_getbizcatflowlist.md
         """
@@ -210,21 +202,19 @@ class SupplyCategoryAPI(StoreAPI):
                 offset=offset,
                 limit=limit,
             ).to_payload(),
-            result_processor=account_response_parser(GetBizCatFlowListResponse),
+            result_processor=response_parser(GetBizCatFlowListResponse),
         )
 
     @validate_request
-    def getbizcatflowdetail(
-        self, *, audit_id: int
-    ) -> AccountResponse[GetBizCatFlowDetailResponse]:
+    def getbizcatflowdetail(self, *, audit_id: int) -> GetBizCatFlowDetailResponse:
         """接口英文名：getbizcatflowdetail
 
         该接口用于获取店铺的类目审核单详情。
 
         :param audit_id: 审核单id。
         :type audit_id: int
-        :returns: GetBizCatFlowDetailResponse 对象中的 info 表示类目审核单详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetBizCatFlowDetailResponse]
+        :returns: GetBizCatFlowDetailResponse 对象中的 info 表示类目审核单详情。
+        :rtype: GetBizCatFlowDetailResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-category/api_getbizcatflowdetail.md
         """
@@ -232,5 +222,5 @@ class SupplyCategoryAPI(StoreAPI):
             "POST",
             "/shop/ec/category/getbizcatflowdetail",
             json=GetBizCatFlowDetailRequest(audit_id=audit_id).to_payload(),
-            result_processor=account_response_parser(GetBizCatFlowDetailResponse),
+            result_processor=response_parser(GetBizCatFlowDetailResponse),
         )

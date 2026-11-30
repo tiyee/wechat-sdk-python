@@ -3,11 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.customer.message import (
     GetMsgListRequest,
     GetMsgListResponse,
@@ -24,7 +20,7 @@ class MessageAPI(OfficialAccountAPI):
     @validate_request
     def getmsglist(
         self, starttime: int, endtime: int, msgid: int, number: int
-    ) -> AccountResponse[GetMsgListResponse]:
+    ) -> GetMsgListResponse:
         """接口英文名：getMsgList
 
         该接口用于按时间段查询客服与用户的聊天记录。
@@ -37,8 +33,8 @@ class MessageAPI(OfficialAccountAPI):
         :type msgid: int
         :param number: 本次查询的消息条数。
         :type number: int
-        :returns: GetMsgListResponse 对象，包含 recordlist、number、msgid。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetMsgListResponse]
+        :returns: GetMsgListResponse 对象，包含 recordlist、number、msgid。
+        :rtype: GetMsgListResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         按官方请求示例发送查询时段、消息游标与条数。
@@ -53,7 +49,7 @@ class MessageAPI(OfficialAccountAPI):
             json=GetMsgListRequest(
                 starttime=starttime, endtime=endtime, msgid=msgid, number=number
             ).to_payload(),
-            result_processor=account_response_parser(GetMsgListResponse),
+            result_processor=response_parser(GetMsgListResponse),
         )
 
     @validate_request

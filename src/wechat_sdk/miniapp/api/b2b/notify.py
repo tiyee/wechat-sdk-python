@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.b2b.notify import (
     GetRetailMessageListRequest,
@@ -24,7 +20,7 @@ class NotifyAPI(MiniAppAPI):
         *,
         start: Optional[int] = 0,
         offset: Optional[int] = 20,
-    ) -> AccountResponse[GetRetailMessageListResponse]:
+    ) -> GetRetailMessageListResponse:
         """接口英文名：getRetailMessageList
 
         该接口用于查询门店助手消息的下发效果。
@@ -37,8 +33,8 @@ class NotifyAPI(MiniAppAPI):
         :type start: Optional[int]
         :param offset: 每页返回的数据条数上限，最大值为1000，默认值为20。
         :type offset: Optional[int]
-        :returns: GetRetailMessageListResponse 对象，包含 total_num、data_line。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetRetailMessageListResponse]
+        :returns: GetRetailMessageListResponse 对象，包含 total_num、data_line。
+        :rtype: GetRetailMessageListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -51,7 +47,7 @@ class NotifyAPI(MiniAppAPI):
             json=GetRetailMessageListRequest(
                 start=start, offset=offset, begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=account_response_parser(GetRetailMessageListResponse),
+            result_processor=response_parser(GetRetailMessageListResponse),
         )
 
     @validate_request

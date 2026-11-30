@@ -1,8 +1,5 @@
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.homepage.shoptype import (
     GetClassificationProductListRequest,
@@ -13,26 +10,26 @@ from wechat_sdk.store.models.shop.homepage.shoptype import (
 
 class ShoptypeAPI(StoreAPI):
     @validate_request
-    def getclassificationtree(self) -> AccountResponse[GetClassificationTreeResponse]:
+    def getclassificationtree(self) -> GetClassificationTreeResponse:
         """接口英文名：getclassificationtree
 
         该接口用于获取在店铺主页展示的商品分类。
 
-        :returns: GetClassificationTreeResponse 对象，包含 tree、version。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetClassificationTreeResponse]
+        :returns: GetClassificationTreeResponse 对象，包含 tree、version。
+        :rtype: GetClassificationTreeResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/homepage/shoptype/api_getclassificationtree.md
         """
         return self._request(
             "POST",
             "/channels/ec/store/classification/tree/get",
-            result_processor=account_response_parser(GetClassificationTreeResponse),
+            result_processor=response_parser(GetClassificationTreeResponse),
         )
 
     @validate_request
     def getclassificationproductlist(
         self, *, req: JSON
-    ) -> AccountResponse[GetClassificationProductListResponse]:
+    ) -> GetClassificationProductListResponse:
         """接口英文名：GetClassificationProductList
 
         该接口用于获取分类关联的商品ID列表。
@@ -45,8 +42,8 @@ class ShoptypeAPI(StoreAPI):
             - page_size（数值，每页数量）
 
         :type req: JSON
-        :returns: GetClassificationProductListResponse 对象，包含 product_ids、page_context。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetClassificationProductListResponse]
+        :returns: GetClassificationProductListResponse 对象，包含 product_ids、page_context。
+        :rtype: GetClassificationProductListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/homepage/shoptype/api_getclassificationproductlist.md
         """
@@ -54,7 +51,5 @@ class ShoptypeAPI(StoreAPI):
             "POST",
             "/channels/ec/store/classification/tree/product/get",
             json=GetClassificationProductListRequest(req=req).to_payload(),
-            result_processor=account_response_parser(
-                GetClassificationProductListResponse
-            ),
+            result_processor=response_parser(GetClassificationProductListResponse),
         )

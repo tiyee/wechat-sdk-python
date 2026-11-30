@@ -10,11 +10,12 @@ from pathlib import Path
 
 import httpx
 import pytest
-from account_contracts import PNG, mock_account, parts
+from account_contracts import PNG, mock_account, parts, response_data
 from pydantic import ValidationError
 
 from wechat_sdk.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
 from wechat_sdk.store import StoreClient
+from wechat_sdk.store.exceptions import StoreAPIError, StoreSystemError
 
 TESTS = Path(__file__).parent
 ROUTES = [
@@ -80,6 +81,8 @@ def test_store_request(route):
     body = route.get("body")
     form = route.get("form", {})
     response = route.get("response", {"errcode": 0})
+    if response == "@binary":
+        response = PNG
     requests = []
 
     def handler(request):
@@ -101,6 +104,8 @@ def test_store_request(route):
         else:
             assert request.headers["content-type"] == "application/json"
             assert json.loads(request.content) == body
+        if isinstance(response, bytes):
+            return httpx.Response(200, content=response)
         return httpx.Response(200, json=response)
 
     args = {**query, **(body or {}), **form}
@@ -110,10 +115,7 @@ def test_store_request(route):
         args.pop("appid", None)
     args = {k: BytesIO(PNG) if v == "@file" else v for k, v in args.items()}
     with mock_account(StoreClient, handler) as client:
-        assert (
-            attrgetter(route["method"])(client)(**args).model_dump(exclude_unset=True)
-            == response
-        )
+        assert response_data(attrgetter(route["method"])(client)(**args)) == response
     assert len(requests) == 1
 
 
@@ -209,7 +211,9 @@ def test_url_uploads(method, query, body):
 
 
 def test_media_download_and_error():
-    replies = iter([PNG, b'{"errcode":40007,"errmsg":"invalid media_id"}'])
+    replies = iter(
+        [PNG, b'{"errcode":40007,"errmsg":"invalid media_id"}', b'{"errcode":0}']
+    )
 
     def handler(request):
         return httpx.Response(
@@ -221,9 +225,11 @@ def test_media_download_and_error():
     with mock_account(StoreClient, handler) as client:
         get = client.shop.apimgnt.resource.getdatabymediaid
         assert get(media_id="media") == PNG
-        with pytest.raises(WeChatAPIError) as exc:
+        with pytest.raises(StoreAPIError) as exc:
             get(media_id="bad")
-        assert exc.value.code == 40007
+        assert (exc.value.errcode, exc.value.errmsg) == (40007, "invalid media_id")
+        with pytest.raises(StoreSystemError, match="file download"):
+            get(media_id="missing-file")
 
 
 @pytest.mark.parametrize(

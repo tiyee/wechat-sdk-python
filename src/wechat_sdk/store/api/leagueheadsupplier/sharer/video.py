@@ -1,10 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.video import (
     GetFeedListRequest,
@@ -27,7 +24,7 @@ class VideoAPI(StoreAPI):
         page_size: int,
         finder_exportusername: Optional[str] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetFeedListResponse]:
+    ) -> GetFeedListResponse:
         """接口英文名：getfeedlist
 
         该接口用于获取带货者推广的短视频信息。
@@ -40,8 +37,8 @@ class VideoAPI(StoreAPI):
         :type finder_exportusername: Optional[str]
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetFeedListResponse 对象，包含 next_key、has_more、feed_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFeedListResponse]
+        :returns: GetFeedListResponse 对象，包含 next_key、has_more、feed_list。
+        :rtype: GetFeedListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/video/api_getfeedlist.md
         """
@@ -54,7 +51,7 @@ class VideoAPI(StoreAPI):
                 next_key=next_key,
                 page_size=page_size,
             ).to_payload(),
-            result_processor=account_response_parser(GetFeedListResponse),
+            result_processor=response_parser(GetFeedListResponse),
         )
 
     @validate_request
@@ -65,7 +62,7 @@ class VideoAPI(StoreAPI):
         mini_program_appid: str,
         talent_appid: str,
         sharer_appid: Optional[str] = None,
-    ) -> AccountResponse[GetFeedPromotionInfoResponse]:
+    ) -> GetFeedPromotionInfoResponse:
         """接口英文名：getfeedpromotioninfo
 
         该接口用于生成某个带货者的某些短视频内嵌短视频卡片需要的feedtoken。
@@ -82,8 +79,8 @@ class VideoAPI(StoreAPI):
         :type talent_appid: str
         :param sharer_appid: 推客appid【为了生成某个推客推广的 link】。
         :type sharer_appid: Optional[str]
-        :returns: GetFeedPromotionInfoResponse 对象中的 feed_list 表示推客的绑定参数列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetFeedPromotionInfoResponse]
+        :returns: GetFeedPromotionInfoResponse 对象中的 feed_list 表示推客的绑定参数列表。
+        :rtype: GetFeedPromotionInfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/video/api_getfeedpromotioninfo.md
         """
@@ -96,7 +93,7 @@ class VideoAPI(StoreAPI):
                 talent_appid=talent_appid,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetFeedPromotionInfoResponse),
+            result_processor=response_parser(GetFeedPromotionInfoResponse),
         )
 
     @validate_request
@@ -108,7 +105,7 @@ class VideoAPI(StoreAPI):
         promoter_id: str,
         promoter_type: int,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetShopFeedListResponse]:
+    ) -> GetShopFeedListResponse:
         """接口英文名：getshopfeedlist
 
         该接口用于获取小店关联账号的短视频列表。
@@ -123,8 +120,8 @@ class VideoAPI(StoreAPI):
         :type promoter_type: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetShopFeedListResponse 对象，包含 next_key、has_more、feed_list。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopFeedListResponse]
+        :returns: GetShopFeedListResponse 对象，包含 next_key、has_more、feed_list。
+        :rtype: GetShopFeedListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/video/api_getshopfeedlist.md
         """
@@ -138,7 +135,7 @@ class VideoAPI(StoreAPI):
                 promoter_id=promoter_id,
                 promoter_type=promoter_type,
             ).to_payload(),
-            result_processor=account_response_parser(GetShopFeedListResponse),
+            result_processor=response_parser(GetShopFeedListResponse),
         )
 
     @validate_request
@@ -151,7 +148,7 @@ class VideoAPI(StoreAPI):
         feed_list: List[JSON],
         promoter_type: Optional[int] = None,
         sharer_appid: Optional[str] = None,
-    ) -> AccountResponse[GetShopFeedPromotionInfoResponse]:
+    ) -> GetShopFeedPromotionInfoResponse:
         """接口英文名：getshopfeedpromotioninfo
 
         该接口用于生成小店关联账号的短视频内嵌小程序推广信息。
@@ -172,8 +169,8 @@ class VideoAPI(StoreAPI):
         :type promoter_type: Optional[int]
         :param sharer_appid: 推客appid【为了生成某个推客推广的 link】。
         :type sharer_appid: Optional[str]
-        :returns: GetShopFeedPromotionInfoResponse 对象中的 feed_list 表示推客的绑定参数列表。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetShopFeedPromotionInfoResponse]
+        :returns: GetShopFeedPromotionInfoResponse 对象中的 feed_list 表示推客的绑定参数列表。
+        :rtype: GetShopFeedPromotionInfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/video/api_getshopfeedpromotioninfo.md
         """
@@ -188,5 +185,5 @@ class VideoAPI(StoreAPI):
                 feed_list=feed_list,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=account_response_parser(GetShopFeedPromotionInfoResponse),
+            result_processor=response_parser(GetShopFeedPromotionInfoResponse),
         )

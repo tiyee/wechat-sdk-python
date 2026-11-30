@@ -1,8 +1,5 @@
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.msgpush import (
     DeliveryPathNotifyRequest,
@@ -21,7 +18,7 @@ class MsgpushAPI(MiniAppAPI):
         waybill_id: str,
         path: JSON,
         create_time: int,
-    ) -> AccountResponse[DeliveryPathNotifyResponse]:
+    ) -> DeliveryPathNotifyResponse:
         """接口英文名：deliveryPathNotify
 
         该接口用于推送已绑定物流轨迹信息。
@@ -65,8 +62,8 @@ class MsgpushAPI(MiniAppAPI):
         :type path: JSON
         :param create_time: 运单创建时间，unix时间戳（秒）。
         :type create_time: int
-        :returns: DeliveryPathNotifyResponse 对象中的 exist 表示用户是否绑定 0-未绑定 1-已绑定。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DeliveryPathNotifyResponse]
+        :returns: DeliveryPathNotifyResponse 对象中的 exist 表示用户是否绑定 0-未绑定 1-已绑定。
+        :rtype: DeliveryPathNotifyResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -83,21 +80,19 @@ class MsgpushAPI(MiniAppAPI):
                 path=path,
                 create_time=create_time,
             ).to_payload(),
-            result_processor=account_response_parser(DeliveryPathNotifyResponse),
+            result_processor=response_parser(DeliveryPathNotifyResponse),
         )
 
     @validate_request
-    def deliveryuserquery(
-        self, phone: str
-    ) -> AccountResponse[DeliveryUserQueryResponse]:
+    def deliveryuserquery(self, phone: str) -> DeliveryUserQueryResponse:
         """接口英文名：deliveryUserQuery
 
         该接口用于查询用户手机号状态。
 
         :param phone: 手机号。
         :type phone: str
-        :returns: DeliveryUserQueryResponse 对象中的 exist 表示用户是否绑定 0-未绑定 1-已绑定。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DeliveryUserQueryResponse]
+        :returns: DeliveryUserQueryResponse 对象中的 exist 表示用户是否绑定 0-未绑定 1-已绑定。
+        :rtype: DeliveryUserQueryResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token。
@@ -108,5 +103,5 @@ class MsgpushAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/delivery/userquery",
             json=DeliveryUserQueryRequest(phone=phone).to_payload(),
-            result_processor=account_response_parser(DeliveryUserQueryResponse),
+            result_processor=response_parser(DeliveryUserQueryResponse),
         )

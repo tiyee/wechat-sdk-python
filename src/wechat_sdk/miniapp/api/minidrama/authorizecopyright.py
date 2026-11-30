@@ -1,10 +1,7 @@
 from typing import List, Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.authorizecopyright import (
     AuthorizeCopyrightRequest,
@@ -28,7 +25,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         authorized_subject_cert_no: Optional[str] = None,
         drama_ids: Optional[List[int]] = None,
         expire_time: Optional[int] = 0,
-    ) -> AccountResponse[AuthorizeCopyrightResponse]:
+    ) -> AuthorizeCopyrightResponse:
         """接口英文名：authorizeCopyright
 
         该接口用于增加版权授权。
@@ -43,8 +40,8 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         :type drama_ids: Optional[List[int]]
         :param expire_time: 不传或者传 0，表示永久有效。
         :type expire_time: Optional[int]
-        :returns: AuthorizeCopyrightResponse 对象中的 result 表示授权的结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AuthorizeCopyrightResponse]
+        :returns: AuthorizeCopyrightResponse 对象中的 result 表示授权的结果。
+        :rtype: AuthorizeCopyrightResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -61,7 +58,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
                 drama_ids=drama_ids,
                 expire_time=expire_time,
             ).to_payload(),
-            result_processor=account_response_parser(AuthorizeCopyrightResponse),
+            result_processor=response_parser(AuthorizeCopyrightResponse),
         )
 
     @validate_request
@@ -72,7 +69,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         authorized_appid: Optional[str] = None,
         authorized_subject_cert_no: Optional[str] = None,
         drama_ids: Optional[List[int]] = None,
-    ) -> AccountResponse[DeauthorizeCopyrightResponse]:
+    ) -> DeauthorizeCopyrightResponse:
         """接口英文名：deauthorizeCopyright
 
         该接口用于解除版权授权。
@@ -85,8 +82,8 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         :type authorized_subject_cert_no: Optional[str]
         :param drama_ids: 要解除授权的受版权保护的剧目 id，最多 100 个。
         :type drama_ids: Optional[List[int]]
-        :returns: DeauthorizeCopyrightResponse 对象中的 result 表示解除授权的结果。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[DeauthorizeCopyrightResponse]
+        :returns: DeauthorizeCopyrightResponse 对象中的 result 表示解除授权的结果。
+        :rtype: DeauthorizeCopyrightResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -102,7 +99,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
                 authorized_subject_cert_no=authorized_subject_cert_no,
                 drama_ids=drama_ids,
             ).to_payload(),
-            result_processor=account_response_parser(DeauthorizeCopyrightResponse),
+            result_processor=response_parser(DeauthorizeCopyrightResponse),
         )
 
     @validate_request
@@ -115,7 +112,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         drama_id: Optional[int] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
-    ) -> AccountResponse[GetCopyrightAuthorizationListResponse]:
+    ) -> GetCopyrightAuthorizationListResponse:
         """接口英文名：getCopyrightAuthorizationList
 
         该接口用于查询版权授权信息。
@@ -132,8 +129,8 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 分页大小，默认 100，最大值为 1000。
         :type limit: Optional[int]
-        :returns: GetCopyrightAuthorizationListResponse 对象，包含 list、total_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCopyrightAuthorizationListResponse]
+        :returns: GetCopyrightAuthorizationListResponse 对象，包含 list、total_count。
+        :rtype: GetCopyrightAuthorizationListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -151,9 +148,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
                 offset=offset,
                 limit=limit,
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetCopyrightAuthorizationListResponse
-            ),
+            result_processor=response_parser(GetCopyrightAuthorizationListResponse),
         )
 
     @validate_request
@@ -163,7 +158,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         authorizer_appid: Optional[str] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
-    ) -> AccountResponse[GetCopyrightAuthorizedListResponse]:
+    ) -> GetCopyrightAuthorizedListResponse:
         """接口英文名：getCopyrightAuthorizedList
 
         该接口用于查询被版权授权信息。
@@ -174,8 +169,8 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 分页大小，默认 100，最大值为 1000。
         :type limit: Optional[int]
-        :returns: GetCopyrightAuthorizedListResponse 对象，包含 list、total_count。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetCopyrightAuthorizedListResponse]
+        :returns: GetCopyrightAuthorizedListResponse 对象，包含 list、total_count。
+        :rtype: GetCopyrightAuthorizedListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -188,7 +183,5 @@ class AuthorizecopyrightAPI(MiniAppAPI):
             json=GetCopyrightAuthorizedListRequest(
                 authorizer_appid=authorizer_appid, offset=offset, limit=limit
             ).to_payload(),
-            result_processor=account_response_parser(
-                GetCopyrightAuthorizedListResponse
-            ),
+            result_processor=response_parser(GetCopyrightAuthorizedListResponse),
         )

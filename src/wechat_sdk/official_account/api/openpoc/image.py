@@ -3,10 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.openpoc.image import (
     ImageUrlParams,
     ImgAiCropResponse,
@@ -25,7 +22,7 @@ class ImageAPI(OfficialAccountAPI):
         img_url: Optional[str] = None,
         img: Optional[File] = None,
         ratios: Optional[str] = None,
-    ) -> AccountResponse[ImgAiCropResponse]:
+    ) -> ImgAiCropResponse:
         """接口英文名：imgAiCrop
 
         该接口用于识别图片主体并获取建议的裁剪区域。
@@ -36,8 +33,8 @@ class ImageAPI(OfficialAccountAPI):
         :type img: Optional[File]
         :param ratios: 宽高比。
         :type ratios: Optional[str]
-        :returns: ImgAiCropResponse 对象，包含 results、img_size。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ImgAiCropResponse]
+        :returns: ImgAiCropResponse 对象，包含 results、img_size。
+        :rtype: ImgAiCropResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgaicrop.html
@@ -50,7 +47,7 @@ class ImageAPI(OfficialAccountAPI):
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
             ratios=ratios,
-            result_processor=account_response_parser(ImgAiCropResponse),
+            result_processor=response_parser(ImgAiCropResponse),
         )
 
     @validate_request
@@ -59,7 +56,7 @@ class ImageAPI(OfficialAccountAPI):
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> AccountResponse[ImgQrCodeResponse]:
+    ) -> ImgQrCodeResponse:
         """接口英文名：imgQrcode
 
         该接口用于识别图片中的二维码、条形码等编码并读取其内容。
@@ -68,8 +65,8 @@ class ImageAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: 图片文件，限制小于 2 M。
         :type img: Optional[File]
-        :returns: ImgQrCodeResponse 对象，包含 code_results、img_size。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[ImgQrCodeResponse]
+        :returns: ImgQrCodeResponse 对象，包含 code_results、img_size。
+        :rtype: ImgQrCodeResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgqrcode.html
@@ -81,5 +78,5 @@ class ImageAPI(OfficialAccountAPI):
             "/cv/img/qrcode",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=account_response_parser(ImgQrCodeResponse),
+            result_processor=response_parser(ImgQrCodeResponse),
         )

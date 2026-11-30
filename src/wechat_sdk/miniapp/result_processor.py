@@ -18,9 +18,6 @@ class ResultProcessor(AccountResultProcessor):
                 self.client, data.get("err_code", 0), data.get("err_msg", ""), status
             )
         elif path.startswith("/marketing/"):
-            check_error_code(
-                self.client,
-                data.get("ret", data.get("code", 0)),
-                data.get("errmsg") or data.get("message", ""),
-                status,
-            )
+            message = data.get("errmsg") or data.get("message", "")
+            for field in ("ret", "code"):
+                check_error_code(self.client, data.get(field, 0), message, status)

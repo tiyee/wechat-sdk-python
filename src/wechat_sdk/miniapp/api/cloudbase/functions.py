@@ -1,9 +1,5 @@
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cloudbase.functions import (
     AddDelayedFunctionTaskRequest,
@@ -50,7 +46,7 @@ class FunctionsAPI(MiniAppAPI):
     @validate_request
     def invokecloudfunction(
         self, env: str, name: str, req_data: str
-    ) -> AccountResponse[InvokeCloudFunctionResponse]:
+    ) -> InvokeCloudFunctionResponse:
         """接口英文名：invokeCloudFunction
 
         该接口用于触发云函数。
@@ -61,8 +57,8 @@ class FunctionsAPI(MiniAppAPI):
         :type name: str
         :param req_data: 传递给云函数的输入参数，为 JSON 字符串格式。
         :type req_data: str
-        :returns: InvokeCloudFunctionResponse 对象中的 resp_data 表示云函数返回的数据，为 JSON 字符串格式。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[InvokeCloudFunctionResponse]
+        :returns: InvokeCloudFunctionResponse 对象中的 resp_data 表示云函数返回的数据，为 JSON 字符串格式。
+        :rtype: InvokeCloudFunctionResponse
 
         适用账号：获得授权的第三方平台。
         调用凭据：authorizer_access_token。
@@ -75,5 +71,5 @@ class FunctionsAPI(MiniAppAPI):
             json=InvokeCloudFunctionRequest(
                 env=env, name=name, req_data=req_data
             ).to_payload(),
-            result_processor=account_response_parser(InvokeCloudFunctionResponse),
+            result_processor=response_parser(InvokeCloudFunctionResponse),
         )

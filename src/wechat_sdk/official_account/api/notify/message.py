@@ -4,11 +4,7 @@ from typing import Optional
 
 from wechat_sdk.core.models import EmptyRequest
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.notify.message import (
     DeleteMassMsgRequest,
     GetSpeedResponse,
@@ -69,13 +65,13 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getspeed(self) -> AccountResponse[GetSpeedResponse]:
+    def getspeed(self) -> GetSpeedResponse:
         """接口英文名：getSpeed
 
         该接口用于查询账号当前的消息群发速度。
 
-        :returns: GetSpeedResponse 对象，包含 speed、realspeed。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetSpeedResponse]
+        :returns: GetSpeedResponse 对象，包含 speed、realspeed。
+        :rtype: GetSpeedResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/notify/message/api_getspeed.html
@@ -87,19 +83,19 @@ class MessageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/message/mass/speed/get",
             json=EmptyRequest().to_payload(),
-            result_processor=account_response_parser(GetSpeedResponse),
+            result_processor=response_parser(GetSpeedResponse),
         )
 
     @validate_request
-    def massmsgget(self, msg_id: str) -> AccountResponse[MassMsgGetResponse]:
+    def massmsgget(self, msg_id: str) -> MassMsgGetResponse:
         """接口英文名：massmsgget
 
         该接口用于根据消息 ID 查询群发任务的发送状态。
 
         :param msg_id: 群发消息后返回的消息id。
         :type msg_id: str
-        :returns: MassMsgGetResponse 对象，包含 msg_id、msg_status。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[MassMsgGetResponse]
+        :returns: MassMsgGetResponse 对象，包含 msg_id、msg_status。
+        :rtype: MassMsgGetResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/notify/message/api_massmsgget.html
@@ -111,7 +107,7 @@ class MessageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/message/mass/get",
             json=MassMsgGetRequest(msg_id=msg_id).to_payload(),
-            result_processor=account_response_parser(MassMsgGetResponse),
+            result_processor=response_parser(MassMsgGetResponse),
         )
 
     @validate_request
@@ -217,7 +213,7 @@ class MessageAPI(OfficialAccountAPI):
         wxcard: Optional[JSON] = None,
         clientmsgid: Optional[str] = None,
         send_ignore_reprint: Optional[int] = None,
-    ) -> AccountResponse[SendAllResponse]:
+    ) -> SendAllResponse:
         """接口英文名：sendAll
 
         该接口用于向指定标签下的用户或全部关注者群发消息。
@@ -268,8 +264,8 @@ class MessageAPI(OfficialAccountAPI):
         :type clientmsgid: Optional[str]
         :param send_ignore_reprint: 是否继续发送被判定为转载的内容。
         :type send_ignore_reprint: Optional[int]
-        :returns: SendAllResponse 对象，包含 type、msg_id、msg_data_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SendAllResponse]
+        :returns: SendAllResponse 对象，包含 type、msg_id、msg_data_id。
+        :rtype: SendAllResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/notify/message/api_sendall.html
@@ -292,7 +288,7 @@ class MessageAPI(OfficialAccountAPI):
                 clientmsgid=clientmsgid,
                 send_ignore_reprint=send_ignore_reprint,
             ).to_payload(),
-            result_processor=account_response_parser(SendAllResponse),
+            result_processor=response_parser(SendAllResponse),
         )
 
     @validate_request
@@ -320,15 +316,15 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def uploadimage(self, media: File) -> AccountResponse[UploadImageResponse]:
+    def uploadimage(self, media: File) -> UploadImageResponse:
         """接口英文名：uploadImage
 
         该接口用于上传文章或贴图中使用的图片，并返回可插入正文的图片 URL。
 
         :param media: 图片文件。
         :type media: File
-        :returns: UploadImageResponse 对象中的 url 表示图片URL。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UploadImageResponse]
+        :returns: UploadImageResponse 对象中的 url 表示图片URL。
+        :rtype: UploadImageResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         仅支持小于 1 MiB 的 JPEG 或 PNG。可传路径或二进制文件对象，返回含 url 的模型。
@@ -338,13 +334,11 @@ class MessageAPI(OfficialAccountAPI):
         服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/notify/message/api_uploadimage.md
         """
         return self._upload_article_image(
-            media, result_processor=account_response_parser(UploadImageResponse)
+            media, result_processor=response_parser(UploadImageResponse)
         )
 
     @validate_request
-    def uploadnewsmsg(
-        self, articles: list[JSON]
-    ) -> AccountResponse[UploadNewsMsgResponse]:
+    def uploadnewsmsg(self, articles: list[JSON]) -> UploadNewsMsgResponse:
         """接口英文名：uploadnewsmsg
 
         该接口用于上传旧版群发接口使用的图文消息素材。
@@ -363,8 +357,8 @@ class MessageAPI(OfficialAccountAPI):
             - only_fans_can_comment（是否粉丝才可评论，0所有人可评论，1粉丝才可评论）
 
         :type articles: list[JSON]
-        :returns: UploadNewsMsgResponse 对象，包含 type、media_id、created_at。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[UploadNewsMsgResponse]
+        :returns: UploadNewsMsgResponse 对象，包含 type、media_id、created_at。
+        :rtype: UploadNewsMsgResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         已升级为草稿箱。新接入请使用 draftbox.draftmanage.draft_add。
@@ -377,7 +371,7 @@ class MessageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/media/uploadnews",
             json=UploadNewsMsgRequest(articles=articles).to_payload(),
-            result_processor=account_response_parser(UploadNewsMsgResponse),
+            result_processor=response_parser(UploadNewsMsgResponse),
         )
 
     @validate_request
@@ -394,7 +388,7 @@ class MessageAPI(OfficialAccountAPI):
         mpvideo: Optional[JSON] = None,
         wxcard: Optional[JSON] = None,
         clientmsgid: Optional[str] = None,
-    ) -> AccountResponse[MassSendResponse]:
+    ) -> MassSendResponse:
         """接口英文名：massSend
 
         该接口用于向 OpenID 列表中的用户群发消息。
@@ -443,8 +437,8 @@ class MessageAPI(OfficialAccountAPI):
         :type wxcard: Optional[JSON]
         :param clientmsgid: 开发者侧群发msgid，长度限制32字节，如不填，则后台默认以群发范围和群发内容的摘要值做为 clientmsgid。
         :type clientmsgid: Optional[str]
-        :returns: MassSendResponse 对象，包含 type、msg_id、msg_data_id。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[MassSendResponse]
+        :returns: MassSendResponse 对象，包含 type、msg_id、msg_data_id。
+        :rtype: MassSendResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/message/api_masssend.html
@@ -465,5 +459,5 @@ class MessageAPI(OfficialAccountAPI):
                 wxcard=wxcard,
                 clientmsgid=clientmsgid,
             ).to_payload(),
-            result_processor=account_response_parser(MassSendResponse),
+            result_processor=response_parser(MassSendResponse),
         )

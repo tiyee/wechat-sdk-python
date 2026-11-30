@@ -1,10 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.talent.order import (
     GetOrderDetailRequest,
@@ -27,7 +24,7 @@ class OrderAPI(StoreAPI):
         update_time_gt: Optional[int] = None,
         update_time_lt: Optional[int] = None,
         next_key: Optional[str] = None,
-    ) -> AccountResponse[GetOrderListResponse]:
+    ) -> GetOrderListResponse:
         """接口英文名：get_order_list
 
         该接口用于获取佣金单列表。
@@ -48,8 +45,8 @@ class OrderAPI(StoreAPI):
         :type update_time_lt: Optional[int]
         :param next_key: 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。
         :type next_key: Optional[str]
-        :returns: GetOrderListResponse 对象，包含 order_list、has_more、next_key。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderListResponse]
+        :returns: GetOrderListResponse 对象，包含 order_list、has_more、next_key。
+        :rtype: GetOrderListResponse
 
         https://developers.weixin.qq.com/doc/store/talent/openapi/order/api_get_order_list.md
         """
@@ -66,13 +63,13 @@ class OrderAPI(StoreAPI):
                 page_size=page_size,
                 next_key=next_key,
             ).to_payload(),
-            result_processor=account_response_parser(GetOrderListResponse),
+            result_processor=response_parser(GetOrderListResponse),
         )
 
     @validate_request
     def get_order_detail(
         self, *, order_id: str, sku_id: str, special_id: Optional[str] = None
-    ) -> AccountResponse[GetOrderDetailResponse]:
+    ) -> GetOrderDetailResponse:
         """接口英文名：get_order_detail
 
         该接口用于获取佣金单详情。
@@ -83,8 +80,8 @@ class OrderAPI(StoreAPI):
         :type sku_id: str
         :param special_id: 订单额外参数【在订单列表里面返回的参数回传】。
         :type special_id: Optional[str]
-        :returns: GetOrderDetailResponse 对象，包含 base_info、commission_info、channel_info、promotion_head_supplier_info 等字段。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetOrderDetailResponse]
+        :returns: GetOrderDetailResponse 对象，包含 base_info、commission_info、channel_info、promotion_head_supplier_info 等字段。
+        :rtype: GetOrderDetailResponse
 
         https://developers.weixin.qq.com/doc/store/talent/openapi/order/api_get_order_detail.md
         """
@@ -94,5 +91,5 @@ class OrderAPI(StoreAPI):
             json=GetOrderDetailRequest(
                 order_id=order_id, sku_id=sku_id, special_id=special_id
             ).to_payload(),
-            result_processor=account_response_parser(GetOrderDetailResponse),
+            result_processor=response_parser(GetOrderDetailResponse),
         )

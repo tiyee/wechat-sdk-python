@@ -7,7 +7,6 @@ from wechat_sdk.official_account.models.webdev.access import (
     SnsRefreshTokenResponse,
 )
 
-from ..core.responses import AccountResponse, with_status_response
 from ..core.result_processor import AccountResultProcessor
 
 OAuthT = TypeVar("OAuthT", SnsAccessTokenResponse, SnsRefreshTokenResponse)
@@ -24,7 +23,7 @@ class ResultProcessor(AccountResultProcessor):
 
     def oauth_response_parser(
         self, model_class: type[OAuthT]
-    ) -> Callable[[object], AccountResponse[OAuthT]]:
+    ) -> Callable[[object], OAuthT]:
         """校验授权响应后缓存凭据，返回完整模型。"""
 
         def process(data: object) -> OAuthT:
@@ -32,4 +31,4 @@ class ResultProcessor(AccountResultProcessor):
             self.client._store_oauth_token(result.openid, result.access_token)
             return result
 
-        return with_status_response(process)
+        return process

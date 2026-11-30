@@ -1,11 +1,7 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import (
-    AccountResponse,
-    account_response_parser,
-    response_parser,
-)
+from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_aftersale.guarantee import (
     GetGuaranteeOrderRequest,
@@ -24,15 +20,15 @@ class GuaranteeAPI(StoreAPI):
     @validate_request
     def getguaranteeorder(
         self, *, guarantee_order_id: int
-    ) -> AccountResponse[GetGuaranteeOrderResponse]:
+    ) -> GetGuaranteeOrderResponse:
         """接口英文名：getguaranteeorder
 
         该接口用于获取保障单详情。
 
         :param guarantee_order_id: 保障单号。
         :type guarantee_order_id: int
-        :returns: GetGuaranteeOrderResponse 对象中的 guarantee_order 表示保障单详情。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[GetGuaranteeOrderResponse]
+        :returns: GetGuaranteeOrderResponse 对象中的 guarantee_order 表示保障单详情。
+        :rtype: GetGuaranteeOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/guarantee/api_getguaranteeorder.md
         """
@@ -42,7 +38,7 @@ class GuaranteeAPI(StoreAPI):
             json=GetGuaranteeOrderRequest(
                 guarantee_order_id=guarantee_order_id
             ).to_payload(),
-            result_processor=account_response_parser(GetGuaranteeOrderResponse),
+            result_processor=response_parser(GetGuaranteeOrderResponse),
         )
 
     @validate_request
@@ -203,7 +199,7 @@ class GuaranteeAPI(StoreAPI):
         end_time: Optional[int] = None,
         status_list: Optional[str] = None,
         offset: Optional[int] = 0,
-    ) -> AccountResponse[SearchGuaranteeOrderResponse]:
+    ) -> SearchGuaranteeOrderResponse:
         """接口英文名：searchguaranteeorder
 
         该接口用于商家获取保障单列表。
@@ -224,8 +220,8 @@ class GuaranteeAPI(StoreAPI):
         :type status_list: Optional[str]
         :param offset: 列表起始下标，默认从0开始。
         :type offset: Optional[int]
-        :returns: SearchGuaranteeOrderResponse 对象，包含 guarantee_order_list、total_num。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[SearchGuaranteeOrderResponse]
+        :returns: SearchGuaranteeOrderResponse 对象，包含 guarantee_order_list、total_num。
+        :rtype: SearchGuaranteeOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/guarantee/api_searchguaranteeorder.md
         """
@@ -242,5 +238,5 @@ class GuaranteeAPI(StoreAPI):
                 offset=offset,
                 limit=limit,
             ).to_payload(),
-            result_processor=account_response_parser(SearchGuaranteeOrderResponse),
+            result_processor=response_parser(SearchGuaranteeOrderResponse),
         )

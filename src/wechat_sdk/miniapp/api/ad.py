@@ -8,9 +8,8 @@ from wechat_sdk.core.request import (
     validate_request,
 )
 from wechat_sdk.core.responses import (
-    AccountResponse,
     ResultT,
-    account_response_parser,
+    response_parser,
 )
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.ad import (
@@ -37,7 +36,7 @@ class AdAPI(MiniAppAPI):
         nonce: Optional[str] = None,
         description: Optional[str] = None,
         wechat_app_id: Optional[str] = None,
-    ) -> AccountResponse[AdvertisingResponse]:
+    ) -> AdvertisingResponse:
         """接口英文名：ad.addUserActionSet
 
         该接口用于创建广告行为数据源。
@@ -58,8 +57,8 @@ class AdAPI(MiniAppAPI):
         :type description: Optional[str]
         :param wechat_app_id: 关联的微信应用 AppID。
         :type wechat_app_id: Optional[str]
-        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AdvertisingResponse]
+        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
+        :rtype: AdvertisingResponse
 
         适用账号：已接入微信广告的小程序。
         官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertisement_creation_data_source.html
@@ -79,7 +78,7 @@ class AdAPI(MiniAppAPI):
                 wechat_app_id=wechat_app_id,
                 account_id=account_id,
             ).to_payload(),
-            result_processor=account_response_parser(AdvertisingResponse),
+            result_processor=response_parser(AdvertisingResponse),
         )
 
     @validate_request
@@ -97,7 +96,7 @@ class AdAPI(MiniAppAPI):
         page: Optional[int] = None,
         page_size: Optional[int] = None,
         fields: Optional[List[str]] = None,
-    ) -> AccountResponse[AdvertisingResponse]:
+    ) -> AdvertisingResponse:
         """接口英文名：ad.getUserActionSets
 
         该接口用于按数据源 ID、名称或类型分页查询广告行为数据源。
@@ -124,8 +123,8 @@ class AdAPI(MiniAppAPI):
         :type page_size: Optional[int]
         :param fields: 希望返回的业务字段。
         :type fields: Optional[List[str]]
-        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AdvertisingResponse]
+        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
+        :rtype: AdvertisingResponse
 
         适用账号：已接入微信广告的小程序。
         官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_query.html
@@ -150,7 +149,7 @@ class AdAPI(MiniAppAPI):
                     "fields": fields,
                 },
             ),
-            result_processor=account_response_parser(AdvertisingResponse),
+            result_processor=response_parser(AdvertisingResponse),
         )
 
     @validate_request
@@ -168,7 +167,7 @@ class AdAPI(MiniAppAPI):
         fields: Optional[List[str]] = None,
         page: Optional[int] = None,
         page_size: Optional[int] = None,
-    ) -> AccountResponse[AdvertisingResponse]:
+    ) -> AdvertisingResponse:
         """接口英文名：ad.getUserActionSetReports
 
         该接口用于查询广告行为数据源报表。
@@ -195,8 +194,8 @@ class AdAPI(MiniAppAPI):
         :type page: Optional[int]
         :param page_size: 每页记录数。
         :type page_size: Optional[int]
-        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AdvertisingResponse]
+        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
+        :rtype: AdvertisingResponse
 
         适用账号：已接入微信广告的小程序。
         官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_report_query.html
@@ -221,7 +220,7 @@ class AdAPI(MiniAppAPI):
                     "page_size": page_size,
                 },
             ),
-            result_processor=account_response_parser(AdvertisingResponse),
+            result_processor=response_parser(AdvertisingResponse),
         )
 
     @validate_request
@@ -234,7 +233,7 @@ class AdAPI(MiniAppAPI):
         version: str = "v1.0",
         timestamp: Optional[int] = None,
         nonce: Optional[str] = None,
-    ) -> AccountResponse[AdvertisingResponse]:
+    ) -> AdvertisingResponse:
         """接口英文名：ad.addUserAction
 
         该接口用于回传广告转化行为数据。
@@ -251,8 +250,8 @@ class AdAPI(MiniAppAPI):
         :type timestamp: Optional[int]
         :param nonce: 请求随机串。
         :type nonce: Optional[str]
-        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。仅返回操作状态时为 StatusResponse。
-        :rtype: AccountResponse[AdvertisingResponse]
+        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
+        :rtype: AdvertisingResponse
 
         适用账号：已接入微信广告的小程序。
         官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Return_advertising_data.html
@@ -270,7 +269,7 @@ class AdAPI(MiniAppAPI):
                 user_action_set_id=user_action_set_id,
                 account_id=account_id,
             ).to_payload(),
-            result_processor=account_response_parser(AdvertisingResponse),
+            result_processor=response_parser(AdvertisingResponse),
         )
 
     def _advertising(
