@@ -1,66 +1,29 @@
 """Framework-independent Mini Program callbacks in JSON and XML."""
 
-import base64
-import hashlib
-import hmac
 import json
-import os
 import time
 from dataclasses import dataclass
 from typing import Any, Optional, Union
-from xml.etree import ElementTree as ET
 
-from cryptography.hazmat.primitives import padding
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-
+from ...core._callback import CallbackProtocol, decode_xml, encode_xml
 from ...core.request import JSON
 from .contracts import EVENTS, EventSpec
 
 __all__ = ["Callback", "Event", "parse_event"]
 
 
-class _CallbackTree(ET.TreeBuilder):
-    def doctype(self, name, pubid, system):
-        raise ValueError("Unexpected callback XML document type")
-
-
-def _xml_value(node: ET.Element) -> Any:
-    if not len(node):
-        return node.text or ""
-    values: JSON = {}
-    for child in node:
-        values.setdefault(child.tag, []).append(_xml_value(child))
-    return {k: v[0] if len(v) == 1 else v for k, v in values.items()}
-
-
 def _decode(body: bytes) -> JSON:
     if body.lstrip().startswith(b"<"):
-        root = ET.fromstring(body, parser=ET.XMLParser(target=_CallbackTree()))
-        if root.tag != "xml":
-            raise ValueError("Expected a WeChat xml element")
-        data = _xml_value(root)
-    else:
-        data = json.loads(body)
+        return decode_xml(body)
+    data = json.loads(body)
     if not isinstance(data, dict):
         raise ValueError("Expected a callback object")
     return data
 
 
-def _xml_fields(parent: ET.Element, fields: JSON) -> None:
-    for key, value in fields.items():
-        for item in value if isinstance(value, list) else [value]:
-            child = ET.SubElement(parent, key)
-            if isinstance(item, dict):
-                _xml_fields(child, item)
-            else:
-                child.text = str(item)
-
-
 def _encode(data: JSON, xml: bool) -> bytes:
     if xml:
-        root = ET.Element("xml")
-        _xml_fields(root, data)
-        return ET.tostring(root, encoding="utf-8")
+        return encode_xml(data)
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
 
 
@@ -115,25 +78,13 @@ class Callback:
     def __init__(
         self, token: str, *, appid: str = "", encoding_aes_key: Optional[str] = None
     ):
-        if not token:
-            raise ValueError("A callback token is required")
-        self._token = token
-        self._appid = appid.encode()
-        self._key = None
-        if encoding_aes_key is not None:
-            self._key = base64.b64decode(encoding_aes_key + "=", validate=True)
-            if len(self._key) != 32 or not appid:
-                raise ValueError("Secure callbacks require AppID and a 32-byte key")
-
-    def _signature(self, *values: str) -> str:
-        return hashlib.sha1(
-            "".join(sorted((self._token, *values))).encode()
-        ).hexdigest()
+        self._protocol = CallbackProtocol(
+            token, appid=appid, encoding_aes_key=encoding_aes_key
+        )
 
     def verify(self, timestamp: str, nonce: str, signature: str) -> None:
         """校验 URL 接入验证或明文回调的 signature 参数。"""
-        if not hmac.compare_digest(self._signature(timestamp, nonce), signature):
-            raise ValueError("Invalid callback signature")
+        self._protocol.verify(timestamp, nonce, signature)
 
     def receive(
         self,
@@ -144,48 +95,16 @@ class Callback:
         signature: str = "",
         msg_signature: str = "",
     ) -> Event:
-        if self._key is None:
+        if not self._protocol.encrypted:
             self.verify(timestamp, nonce, signature)
             return parse_event(body)
         encrypted = _decode(body).get("Encrypt")
-        if not isinstance(encrypted, str) or not hmac.compare_digest(
-            self._signature(timestamp, nonce, encrypted), msg_signature
-        ):
-            raise ValueError("Invalid encrypted callback signature")
-        decryptor = Cipher(
-            algorithms.AES(self._key), modes.CBC(self._key[:16])
-        ).decryptor()
-        padded = (
-            decryptor.update(base64.b64decode(encrypted, validate=True))
-            + decryptor.finalize()
+        return parse_event(
+            self._protocol.open(encrypted, timestamp, nonce, msg_signature)
         )
-        unpadder = padding.PKCS7(256).unpadder()
-        plain = unpadder.update(padded) + unpadder.finalize()
-        end = 20 + int.from_bytes(plain[16:20], "big")
-        if len(plain) < 20 or plain[end:] != self._appid:
-            raise ValueError("Invalid encrypted callback recipient")
-        return parse_event(plain[20:end])
 
     def reply(self, event: Event, *, nonce: str, **result: Any) -> bytes:
         body = event.reply(**result)
-        if self._key is None or body == b"success":
+        if not self._protocol.encrypted or body == b"success":
             return body
-        plain = os.urandom(16) + len(body).to_bytes(4, "big") + body + self._appid
-        padder = padding.PKCS7(256).padder()
-        padded = padder.update(plain) + padder.finalize()
-        encryptor = Cipher(
-            algorithms.AES(self._key), modes.CBC(self._key[:16])
-        ).encryptor()
-        encrypted = base64.b64encode(
-            encryptor.update(padded) + encryptor.finalize()
-        ).decode()
-        ts = int(time.time())
-        return _encode(
-            {
-                "Encrypt": encrypted,
-                "MsgSignature": self._signature(str(ts), nonce, encrypted),
-                "TimeStamp": ts,
-                "Nonce": nonce,
-            },
-            event.xml,
-        )
+        return _encode(self._protocol.seal(body, nonce), event.xml)

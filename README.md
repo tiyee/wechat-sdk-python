@@ -86,6 +86,8 @@ with MiniAppClient(
 
 订阅号和服务号均使用 `OfficialAccountClient`。可通过方法文档查看适用的账号类型和认证条件，例如 `help(client.custommenu.createcustommenu)`。
 
+接收用户消息和事件并在同一次请求中回复，请参阅[公众号消息回调接入与联调](docs/official-account-callback.md)。
+
 ### 发送模板消息
 
 已认证的服务号选用模板后，将接收用户的 OpenID、模板 ID 和模板数据传给 `sendtemplatemessage`。请将 `thing1` 换成所选模板的字段名。

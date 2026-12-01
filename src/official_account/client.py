@@ -33,6 +33,7 @@ from .api.usermanage import Usermanage
 from .api.webdev import Webdev
 from .api.wedata import Wedata
 from .base_api import OfficialAccountAPI
+from .callback import Callback, CallbackMode
 from .exceptions import (
     OfficialAccountAPIError,
     OfficialAccountNetworkError,
@@ -63,11 +64,28 @@ class OfficialAccountClient(_APIEncryptionMixin, ClientSession):
         http_client: Optional[httpx.Client] = None,
         token_store: Optional[TokenStore] = None,
         max_retries: int = 0,
+        callback_token: Optional[str] = None,
+        encoding_aes_key: Optional[str] = None,
+        callback_mode: Optional[CallbackMode] = None,
     ) -> None:
         self._token_lock = Lock()
         self.app_id = app_id
         self.secret_id = secret_id
         self.mch_id = mch_id
+        if callback_token is None and (
+            encoding_aes_key is not None or callback_mode is not None
+        ):
+            raise ValueError("Configure callback_token to enable callbacks")
+        self.callback = (
+            Callback(
+                callback_token,
+                app_id=self.app_id,
+                encoding_aes_key=encoding_aes_key,
+                mode=callback_mode,
+            )
+            if callback_token is not None
+            else None
+        )
         super().__init__(
             timeout=timeout,
             http_client=http_client,
