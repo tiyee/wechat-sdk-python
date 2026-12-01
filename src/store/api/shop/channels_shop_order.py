@@ -184,7 +184,7 @@ class ChannelsShopOrderAPI(StoreAPI):
     def change_order_price(
         self,
         *,
-        order_id: int,
+        order_id: Union[int, str],
         change_order_infos: List[JSON],
         change_express: bool,
         express_fee: Optional[int] = None,
@@ -194,7 +194,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         该接口用于修改订单价格。
 
         :param order_id: 订单id，可通过获取订单列表接口获取。
-        :type order_id: int
+        :type order_id: Union[int, str]
         :param change_order_infos: 商品信息。
             每个元素使用以下字段。
 
@@ -260,14 +260,14 @@ class ChannelsShopOrderAPI(StoreAPI):
 
     @validate_request
     def change_order_address(
-        self, *, order_id: int, user_address: JSON
+        self, *, order_id: Union[int, str], user_address: JSON
     ) -> StatusResponse:
         """接口英文名：changeorderaddress
 
         该接口用于修改订单地址。
 
         :param order_id: 订单id，可通过获取订单列表接口获取。
-        :type order_id: int
+        :type order_id: Union[int, str]
         :param user_address: 新地址。
 
             - user_name（str，收货人姓名，订单deliver_method=0必填）
@@ -300,7 +300,7 @@ class ChannelsShopOrderAPI(StoreAPI):
     def change_delivery_info(
         self,
         *,
-        order_id: int,
+        order_id: Union[int, str],
         delivery_list: Optional[List[JSON]] = None,
         change_infos: Optional[List[JSON]] = None,
     ) -> StatusResponse:
@@ -309,7 +309,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         该接口用于修改物流信息。
 
         :param order_id: 订单id，可通过获取订单列表接口获取。
-        :type order_id: int
+        :type order_id: Union[int, str]
         :param delivery_list: 整单物流信息，不支持拆单。
             每个元素使用以下字段。
 

@@ -379,3 +379,112 @@ def test_oauth_user_token_is_scoped_to_app_and_openid():
         ("first", "b-first"),
         ("second", "b-second"),
     ]
+
+
+def test_ordinary_access_token_read_timeout_is_not_retried():
+    calls = []
+
+    def handler(request):
+        calls.append(request.url.path)
+        raise httpx.ReadTimeout("lost reply", request=request)
+
+    with mock_client(handler, max_retries=2) as client:
+        with pytest.raises(WeChatTransportError):
+            client.base.get_access_token()
+    assert calls == ["/cgi-bin/token"]
+
+
+@pytest.mark.parametrize("use_ttl_store", [False, True])
+def test_oauth_expiry_and_refresh_across_instances(monkeypatch, use_ttl_store):
+    from wechat_sdk.core import MemoryTokenStore
+
+    class SimpleStore(dict):
+        set = dict.__setitem__
+
+    store = MemoryTokenStore() if use_ttl_store else SimpleStore()
+    clock = [10000]
+    monkeypatch.setattr("wechat_sdk.official_account.client.time", lambda: clock[0])
+    monkeypatch.setattr("wechat_sdk.core.session.time", lambda: clock[0])
+    used_tokens = []
+
+    def handle(request):
+        path = request.url.path
+        if path == "/sns/userinfo":
+            used_tokens.append(request.url.params["access_token"])
+            return httpx.Response(200, json={"openid": "user"})
+        token = "fresh" if path == "/sns/oauth2/refresh_token" else "first"
+        return httpx.Response(
+            200,
+            json={
+                "expires_in": 10,
+                "openid": "user",
+                "refresh_token": "refresh",
+                "scope": "snsapi_userinfo",
+                "access_token": token,
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as http:
+        issuer = OfficialAccountClient(
+            app_id="app", secret_id="secret", http_client=http, token_store=store
+        )
+        reader = OfficialAccountClient(
+            app_id="app", http_client=http, token_store=store
+        )
+        issuer.web_dev.access.sns_access_token("code")
+        clock[0] += 9
+        reader.web_dev.access.sns_user_info("user")
+        clock[0] += 1
+        with pytest.raises(ValueError, match="OpenID"):
+            reader.web_dev.access.sns_user_info("user")
+        issuer.web_dev.access.sns_refresh_token("refresh")
+        reader.web_dev.access.sns_user_info("user")
+        store.set("oauth_access_token:app:old", "legacy")
+        reader.web_dev.access.sns_user_info("old")
+    assert used_tokens == ["first", "fresh", "legacy"]
+
+
+def test_expired_oauth_read_cannot_overwrite_a_concurrent_refresh(monkeypatch):
+    key = "oauth_access_token:app:user"
+    monkeypatch.setattr("wechat_sdk.official_account.client.time", lambda: 1000)
+
+    class ReplicatedStore(dict):
+        # A reader may still see the previous value while the write store is current.
+        snapshot = None
+        set = dict.__setitem__
+
+        def get(self, name):
+            if name == key and self.snapshot is not None:
+                return self.snapshot
+            return super().get(name)
+
+    store = ReplicatedStore()
+    store[key] = store.snapshot = "oauth-v1:999:expired"
+
+    def handle(request):
+        if request.url.path == "/sns/oauth2/refresh_token":
+            return httpx.Response(
+                200,
+                json={
+                    "openid": "user",
+                    "refresh_token": "refresh",
+                    "access_token": "new",
+                    "expires_in": 7200,
+                    "scope": "snsapi_userinfo",
+                },
+            )
+        assert request.url.params["access_token"] == "new"
+        return httpx.Response(200, json={"openid": "user"})
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as http:
+        writer = OfficialAccountClient(
+            app_id="app", http_client=http, token_store=store
+        )
+        reader = OfficialAccountClient(
+            app_id="app", http_client=http, token_store=store
+        )
+        writer.web_dev.access.sns_refresh_token("refresh")
+        with pytest.raises(ValueError, match="OpenID"):
+            reader.web_dev.access.sns_user_info("user")
+        store.snapshot = None
+        assert reader.web_dev.access.sns_user_info("user").open_id == "user"

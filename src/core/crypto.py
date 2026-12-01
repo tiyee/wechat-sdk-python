@@ -15,6 +15,7 @@ from typing import (
     Tuple,
     TypedDict,
     Union,
+    cast,
 )
 
 import httpx
@@ -26,6 +27,10 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from .._transport import check_unsigned_gateway
 from .exceptions import WeChatSystemError
 from .request import RequestParser, parse_body, renamed_keywords
+
+if TYPE_CHECKING:
+    from .._account_client import AccountTokenSession
+
 
 _PSS = padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32)
 
@@ -116,8 +121,12 @@ def _seal(
 
 
 def _open(
-    config: APIEncryption, response: httpx.Response, system_error
-) -> Dict[str, Any]:
+    config: APIEncryption,
+    response: httpx.Response,
+    system_error,
+    *,
+    allow_image: bool = False,
+) -> Union[Dict[str, Any], bytes]:
     url = str(response.request.url.copy_with(query=None))
     headers = response.headers
     try:
@@ -147,9 +156,14 @@ def _open(
         )
         if len(iv) != 12 or len(tag) != 16:
             raise ValueError
-        plain = json.loads(
-            AESGCM(config.key).decrypt(iv, data + tag, _aad(config, url, ts))
-        )
+        decrypted = AESGCM(config.key).decrypt(iv, data + tag, _aad(config, url, ts))
+        # Binary replies have no inner JSON fields. The authenticated URL, AppID
+        # and timestamp above bind the image to this signed response.
+        if allow_image and decrypted.startswith(
+            (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")
+        ):
+            return decrypted
+        plain = json.loads(decrypted)
         if (
             not isinstance(plain, dict)
             or plain.pop("_appid") != config.app_id
@@ -175,8 +189,6 @@ class _APIEncryptionMixin:
     if TYPE_CHECKING:
         system_error: type[WeChatSystemError]
         response_decoder: _EncryptedResponseDecoder
-
-        def request(self, method: str, path: str, **options: Any) -> Any: ...
 
     encryption: Optional[APIEncryption] = None
 
@@ -210,7 +222,15 @@ class _APIEncryptionMixin:
         if self.encryption is None:
             raise ValueError("Configure encryption on the client")
         check_unsigned_gateway(self, response, "wechatmp-")
-        return _open(self.encryption, response, self.system_error)
+        return cast(Dict[str, Any], _open(self.encryption, response, self.system_error))
+
+    def _decrypt_image_response(
+        self, response: httpx.Response
+    ) -> Union[Dict[str, Any], bytes]:
+        if self.encryption is None:
+            raise ValueError("Configure encryption on the client")
+        check_unsigned_gateway(self, response, "wechatmp-")
+        return _open(self.encryption, response, self.system_error, allow_image=True)
 
     def _encryptable_request(
         self,
@@ -225,19 +245,17 @@ class _APIEncryptionMixin:
     ):
         if request_parser is not None:
             json = parse_body(json, request_parser)
+        request = cast("AccountTokenSession", self).request
         if self.encryption is None:
-            return self.request(
-                method, path, api=api, params=params, json=json, **options
-            )
+            return request(method, path, api=api, params=params, json=json, **options)
         content, headers = self.encrypt_request(
             api._url(path), {**(params or {}), **(json or {})}
         )
-        return self.request(
-            "POST",
-            path,
-            api=api,
-            headers=headers,
-            content=content,
-            response_decoder=self.response_decoder.encrypted,
-            **options,
+        options["response_decoder"] = (
+            self._decrypt_image_response
+            if options.get("allow_binary")
+            else self.response_decoder.encrypted
+        )
+        return request(
+            "POST", path, api=api, headers=headers, content=content, **options
         )

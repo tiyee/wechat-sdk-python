@@ -2,6 +2,7 @@
 
 import hashlib
 import mimetypes
+import time
 from copy import deepcopy
 from functools import partial
 from pathlib import Path
@@ -27,7 +28,7 @@ from .sign import (
     PlatformCredential,
     decrypt_resource,
 )
-from .utils._payment import signature_input
+from .utils._payment import build_payment_request, signature_input
 
 
 class PayV3Client(PayResources, ClientSession):
@@ -101,7 +102,7 @@ class PayV3Client(PayResources, ClientSession):
         return decrypt_resource(resource, self.api_v3_key)
 
     def verify_signature(self, headers: Mapping[str, str], body: bytes) -> None:
-        """Verify raw response or callback bytes; caller must prevent callback replay."""
+        """Verify a fresh signed response or callback using its original bytes."""
         headers = httpx.Headers(headers)
         try:
             serial = headers["Wechatpay-Serial"]
@@ -116,10 +117,15 @@ class PayV3Client(PayResources, ClientSession):
         if (
             not timestamp.isascii()
             or not timestamp.isdigit()
+            or len(timestamp) > 20
             or not nonce.isascii()
             or "\n" in nonce
         ):
             raise PayCryptoError("Invalid signature headers")
+        if abs(int(time.time()) - int(timestamp)) > 300:
+            raise PayCryptoError(
+                "Payment signature timestamp outside the five-minute window"
+            )
         platform.verify(
             timestamp.encode("ascii")
             + b"\n"
@@ -172,6 +178,7 @@ class PayV3Client(PayResources, ClientSession):
         *,
         signed_body=None,
         unsigned_success=False,
+        preserve_url=False,
         response_decoder=None,
         result_processor=None,
         **kwargs,
@@ -180,13 +187,17 @@ class PayV3Client(PayResources, ClientSession):
         if "Authorization" in headers or "Host" in headers:
             raise ValueError("Authorization and Host are managed by PayV3Client")
         headers.setdefault("Accept", "application/json")
+        headers.setdefault("Wechatpay-Serial", self._encryption_platform.identifier)
         if "files" not in kwargs:
             headers.setdefault("Content-Type", "application/json")
-        request = self._client.build_request(
-            method.upper(), url, headers=headers, **kwargs
+        request = build_payment_request(
+            self._client,
+            method.upper(),
+            url,
+            preserve_url=preserve_url,
+            headers=headers,
+            **kwargs,
         )
-        if unsigned_success and url.query and "params" not in kwargs:
-            request.url = url
         timestamp, nonce, message = signature_input(request, signed_body)
         signature = self.sign(message)
         request.headers["Authorization"] = (
@@ -226,6 +237,7 @@ class PayV3Client(PayResources, ClientSession):
             "GET",
             url,
             unsigned_success=True,
+            preserve_url=True,
             headers={"Accept": "*/*"},
             response_decoder=partial(
                 self.response_decoder.download,
@@ -296,7 +308,6 @@ class PayV3Client(PayResources, ClientSession):
         return self._send(
             method,
             url,
-            headers={"Wechatpay-Serial": self._encryption_platform.identifier},
             result_processor=result_processor,
             **{"params" if method == "GET" else "json": values},
         )

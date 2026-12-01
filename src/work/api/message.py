@@ -49,11 +49,19 @@ class MessageAPI(WorkAPI):
 
         https://developer.work.weixin.qq.com/document/path/90236
         """
+        message_type = fields.get("msg_type", fields.get("msgtype"))
+        recipients = ("to_user", "to_party", "to_tag")
+        payload = self._checked_body(
+            SendBody,
+            fields,
+            required=(message_type,) if isinstance(message_type, str) else (),
+            any_of=recipients,
+        )
         return self._request(
             "POST",
             "/cgi-bin/message/send",
             params={"debug": debug},
-            json=self._checked_body(SendBody, fields),
+            json=payload,
             result_processor=response_parser(SendResponse),
         )
 

@@ -1,7 +1,6 @@
 """Authenticated API v3 notifications, including shared event names across products."""
 
 import json
-import time
 from dataclasses import dataclass
 from typing import Mapping
 
@@ -112,11 +111,6 @@ class Notifications(PayResource):
         """
         rule = _SCENARIOS[scenario]
         self.client.verify_signature(headers, body)
-        timestamp = int(httpx.Headers(headers)["Wechatpay-Timestamp"])
-        if abs(time.time() - timestamp) > 300:
-            raise PayCryptoError(
-                "Payment notification timestamp outside the five-minute window"
-            )
         try:
             envelope = json.loads(body)
             event = envelope["event_type"]

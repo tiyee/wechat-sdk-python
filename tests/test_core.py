@@ -40,6 +40,48 @@ def test_token_injection_and_explicit_override():
     assert store.get("missing") is None
 
 
+@pytest.mark.parametrize(
+    ("options", "expected"),
+    [
+        ({"params": {"count": 10}}, {"count": "10"}),
+        ({"params": {"access_token": "explicit"}}, {"access_token": "explicit"}),
+        ({"inject_access_token": False, "params": {"count": 3}}, {"count": "3"}),
+    ],
+)
+def test_raw_query_preserves_path_and_client_defaults(options, expected):
+    def handler(request):
+        assert request.url.params == httpx.QueryParams(
+            {"language": "en", "cursor": ["a", "b"], **expected}
+        )
+        return httpx.Response(200, json={})
+
+    with httpx.Client(
+        params={"language": "en"}, transport=httpx.MockTransport(handler)
+    ) as http:
+        OpenPlatformClient(http_client=http).request(
+            "GET", "/items?cursor=a&cursor=b", **options
+        )
+
+
+def test_memory_token_store_expiry_preserves_renewals_and_permanent_values(monkeypatch):
+    now = 100
+    monkeypatch.setattr("wechat_sdk.core.session.time", lambda: now)
+    store = MemoryTokenStore()
+    store.set_with_expiry("expired", "old", 101)
+    store.set_with_expiry("renewed", "old", 101)
+    store.set_with_expiry("renewed", "new", 110)
+    store.set_with_expiry("permanent", "old", 101)
+    store.set("permanent", "new")
+    with pytest.raises(ValueError, match="finite"):
+        store.set_with_expiry("permanent", "invalid", float("nan"))
+    now = 101
+    assert store.get("renewed") == "new"
+    assert "expired" not in store._values
+    assert store.get("permanent") == "new"
+    now = 110
+    assert store.get("renewed") is None
+
+
 @pytest.mark.parametrize("body_option", ["json", "data"])
 def test_request_parser_validates_body_independently_of_query(body_option):
     class Body(BaseRequest):

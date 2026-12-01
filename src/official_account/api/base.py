@@ -74,6 +74,7 @@ class BaseAPI(OfficialAccountAPI):
                 },
             ),
             inject_access_token=False,
+            allow_retry=False,
             result_processor=response_parser(AccessTokenResponse),
         )
 

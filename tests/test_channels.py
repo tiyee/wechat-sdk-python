@@ -10,6 +10,7 @@ from pathlib import Path
 import httpx
 import pytest
 from account_contracts import mock_account
+from pydantic import ValidationError
 
 from wechat_sdk.channels import ChannelsClient
 from wechat_sdk.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
@@ -86,9 +87,7 @@ def test_request_and_business_error(route):
         assert request.url.copy_with(query=None) == httpx.URL(
             "https://api.weixin.qq.com" + route["path"]
         )
-        # Compass query authentication is pending verification with a live account.
-        if not method.startswith("compass."):
-            assert request.url.params == httpx.QueryParams(query)
+        assert request.url.params == httpx.QueryParams(query)
         if body is None:
             assert request.content == b""
         else:
@@ -304,3 +303,29 @@ def test_encrypted_basic_request_requires_signed_response(method, args):
             WeChatTransportError, match="Invalid encrypted WeChat response"
         ):
             getattr(client.basic, method)(**args)
+
+
+@pytest.mark.parametrize(
+    "products",
+    [
+        [],
+        [{"product_id": "100234056"}],
+        [{"product_id": "1"}, {"out_product_id": "2"}],
+        {"product_id": "3"},
+    ],
+)
+def test_window_list_normalizes_documented_products(products):
+    with mock_account(
+        ChannelsClient, lambda _: httpx.Response(200, json={"products": products})
+    ) as client:
+        result = client.window_product.get_window_product_list(page_size=2)
+        expected = products if isinstance(products, list) else [products]
+        assert result.model_dump(exclude_unset=True)["products"] == expected
+
+
+def test_window_list_rejects_malformed_products():
+    with mock_account(
+        ChannelsClient, lambda _: httpx.Response(200, json={"products": "invalid"})
+    ) as client:
+        with pytest.raises(ValidationError, match="products"):
+            client.window_product.get_window_product_list(page_size=2)

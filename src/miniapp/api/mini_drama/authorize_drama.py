@@ -1,10 +1,10 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.mini_drama.authorize_drama import (
-    AuthorizeDramaParams,
+    AuthorizeDramaRequest,
     AuthorizeDramaResponse,
     DeauthorizeDramaRequest,
     DeauthorizeDramaResponse,
@@ -49,15 +49,12 @@ class AuthorizeDramaAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxa/sec/vod/authorizedrama",
-            params=parse_query(
-                AuthorizeDramaParams,
-                {
-                    "drama_id": drama_id,
-                    "authorized": authorized,
-                    "authz_expire_time": authz_expire_time,
-                    "authorized_appid": authorized_app_id,
-                },
-            ),
+            json=AuthorizeDramaRequest(
+                drama_id=drama_id,
+                authorized=authorized,
+                authz_expire_time=authz_expire_time,
+                authorized_app_id=authorized_app_id,
+            ).to_payload(),
             allow_retry=False,
             result_processor=response_parser(AuthorizeDramaResponse),
         )

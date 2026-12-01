@@ -3,8 +3,8 @@ name: Publish to PyPI
 on:
   push:
     tags:
-      - 'v[0-9]+.[0-9]+.[0-9]'
-      - 'v[0-9]+.[0-9]+.[1-9][0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
   test:
@@ -27,8 +27,34 @@ jobs:
           python-version: '3.x'
       - name: Build wheel and source distribution
         run: |
+          # PyPI readers should see the documentation from this release.
+          sed -i "s|github.com/tiyee/wechat-sdk-python/blob/master/docs/|github.com/tiyee/wechat-sdk-python/blob/$GITHUB_SHA/docs/|g" README.md
           python -m pip install build
           python -m build
+      - name: Verify tag and distribution versions
+        run: python .github/scripts/verify_release.py "$GITHUB_REF_NAME"
+      - name: Smoke test the installed wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m venv wheel-smoke
+          wheel-smoke/bin/python -Im pip install "$GITHUB_WORKSPACE"/dist/*.whl
+          wheel-smoke/bin/python -Im pip check
+          wheel-smoke/bin/python -I - <<'PY'
+          from wechat_sdk.channels import ChannelsClient
+          from wechat_sdk.miniapp import MiniAppClient
+          from wechat_sdk.miniapp.api.virtual_payment.orders import OrdersAPI
+          from wechat_sdk.miniapp.models.virtual_payment.orders import CurrencyPayRequest
+          from wechat_sdk.official_account import OfficialAccountClient
+          from wechat_sdk.open_platform import OpenPlatformClient
+          from wechat_sdk.pay import PayV2Client, PayV3Client
+          from wechat_sdk.pay.aipay import X402Client
+          from wechat_sdk.store import StoreClient
+          from wechat_sdk.store.models.category import LicenseField
+          from wechat_sdk.work import (
+              WorkBotClient, WorkClient, WorkCustomizedClient,
+              WorkHardwareClient, WorkProviderClient, WorkThirdPartyClient,
+          )
+          PY
       - uses: actions/upload-artifact@v7
         with:
           name: distributions

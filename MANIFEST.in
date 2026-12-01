@@ -3,7 +3,5 @@ include docs/work-api.md docs/usage.md docs/pay.md docs/official-account-callbac
 include docs/miniapp-api.md docs/official-account-api.md docs/pay-api.md
 include docs/channels-api-inventory.md docs/store-api-inventory.md
 include docs/subscription-api-index.md docs/微信小程序服务端文档页面清单.md docs/微信订阅消息API文档地址清单.md
-# Earlier documentation names used by the Channels tests and store inventory.
-include docs/channels-development-plan.md docs/store-development-plan.md
-recursive-include examples *.py *.md
+recursive-include examples *.py
 recursive-include tests *.py *.json *.jsonl *.txt

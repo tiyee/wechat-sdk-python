@@ -6,6 +6,7 @@ import time
 
 import httpx
 import pytest
+from account_contracts import PNG, mock_account
 from cryptography.hazmat.primitives import hashes, padding
 from cryptography.hazmat.primitives.asymmetric import padding as rsa_padding
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -27,6 +28,90 @@ def keys():
     return [
         rsa.generate_private_key(public_exponent=65537, key_size=2048) for _ in range(2)
     ]
+
+
+def encrypted_reply(url, timestamp, key, platform, plaintext, *, fault=None):
+    iv = os.urandom(12)
+    encrypted = AESGCM(key).encrypt(
+        iv, plaintext, f"{url}|wx-app|{timestamp}|sym-serial".encode()
+    )
+    body = json.dumps(
+        {
+            "iv": b64(iv),
+            "data": b64(encrypted[:-16]),
+            "authtag": b64(bytes(16) if fault == "ciphertext" else encrypted[-16:]),
+        }
+    ).encode()
+    signature = platform.sign(
+        f"{url}\nwx-app\n{timestamp}\n".encode() + body,
+        rsa_padding.PSS(mgf=rsa_padding.MGF1(hashes.SHA256()), salt_length=32),
+        hashes.SHA256(),
+    )
+    return httpx.Response(
+        200,
+        content=body,
+        headers={
+            "Wechatmp-TimeStamp": timestamp,
+            "Wechatmp-AppId": "wx-app",
+            "Wechatmp-Serial": "unknown" if fault == "serial" else "wx-serial",
+            "Wechatmp-Signature": b64(
+                signature if fault != "signature" else b"x" * 256
+            ),
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    "method,response",
+    [
+        ("create_qr_code", "image"),
+        ("get_qr_code", "buffer"),
+        ("get_unlimited_qr_code", "image"),
+        ("get_qr_code", "api-error"),
+        ("get_qr_code", "plain"),
+        ("get_qr_code", "malformed-buffer"),
+    ],
+)
+def test_encrypted_qr_image(keys, method, response):
+    app, platform = keys
+    key = os.urandom(32)
+
+    def handle(request):
+        timestamp = request.headers["Wechatmp-TimeStamp"]
+        url = str(request.url.copy_with(query=None))
+        if response == "plain":
+            return httpx.Response(200, content=PNG)
+        if response == "image":
+            content = PNG
+        else:
+            data = {"_appid": "wx-app", "_n": "nonce", "_timestamp": int(timestamp)}
+            data.update(
+                {"errcode": 41002}
+                if response == "api-error"
+                else {"buffer": b64(PNG) if response == "buffer" else "invalid"}
+            )
+            content = json.dumps(data).encode()
+        return encrypted_reply(url, timestamp, key, platform, content)
+
+    config = {
+        "key_serial": "sym-serial",
+        "key": key,
+        "private_key": app,
+        "platform_keys": {"wx-serial": platform.public_key()},
+    }
+    with mock_account(
+        MiniAppClient, handle, app_id="wx-app", encryption=config
+    ) as client:
+        generate = getattr(client.qr_code_link.qr_code, method)
+        if response == "api-error":
+            with pytest.raises(WeChatAPIError) as err:
+                generate("example")
+            assert err.value.code == 41002
+        elif response in ("plain", "malformed-buffer"):
+            with pytest.raises(MiniAppSystemError):
+                generate("example")
+        else:
+            assert generate("example") == PNG
 
 
 @pytest.mark.parametrize(
@@ -87,29 +172,8 @@ def test_encrypted_phone_request(keys, fault):
             "_timestamp": int(ts),
             "errcode": 40001 if fault == "api-error" else 0,
         }
-        riv = os.urandom(12)
-        buf = aes.encrypt(
-            riv, json.dumps(reply).encode(), f"{url}|wx-app|{ts}|sym-serial".encode()
-        )
-        body = json.dumps(
-            {
-                "iv": b64(riv),
-                "data": b64(buf[:-16]),
-                "authtag": b64(bytes(16) if fault == "ciphertext" else buf[-16:]),
-            }
-        ).encode()
-        sign = platform.sign(
-            f"{url}\nwx-app\n{ts}\n".encode() + body, pss, hashes.SHA256()
-        )
-        return httpx.Response(
-            200,
-            content=body,
-            headers={
-                "Wechatmp-TimeStamp": ts,
-                "Wechatmp-AppId": "wx-app",
-                "Wechatmp-Serial": "unknown" if fault == "serial" else "wx-serial",
-                "Wechatmp-Signature": b64(sign if fault != "signature" else b"x" * 256),
-            },
+        return encrypted_reply(
+            url, ts, key, platform, json.dumps(reply).encode(), fault=fault
         )
 
     with httpx.Client(

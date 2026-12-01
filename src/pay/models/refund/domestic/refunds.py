@@ -53,7 +53,7 @@ class CreateRefundPromotionDetail(BaseResponse):
     )
 
 
-class CreateRefundResponse(BaseResponse):
+class _RefundResponse(BaseResponse):
     refund_id: str = Field(max_length=32, description="微信支付退款单号")
     out_refund_no: str = Field(max_length=64, description="商户退款单号")
     transaction_id: str = Field(max_length=32, description="微信支付订单号")
@@ -70,38 +70,16 @@ class CreateRefundResponse(BaseResponse):
     )
 
 
-class GetRefundResponse(BaseResponse):
-    refund_id: str = Field(max_length=32, description="微信支付退款单号")
-    out_refund_no: str = Field(max_length=64, description="商户退款单号")
-    transaction_id: str = Field(max_length=32, description="微信支付订单号")
-    out_trade_no: str = Field(max_length=32, description="商户订单号")
-    channel: str = Field(description="退款渠道")
-    user_received_account: str = Field(max_length=64, description="退款入账账户")
-    success_time: Optional[str] = Field(None, max_length=64, description="退款成功时间")
-    create_time: str = Field(max_length=64, description="退款创建时间")
-    status: str = Field(description="退款状态")
-    funds_account: str = Field(description="资金账户")
-    amount: CreateRefundAmount = Field(description="金额信息")
-    promotion_detail: Optional[list[CreateRefundPromotionDetail]] = Field(
-        None, description="优惠退款详情"
-    )
+class CreateRefundResponse(_RefundResponse):
+    """申请退款后返回的退款记录。"""
 
 
-class ApplyAbnormalRefundResponse(BaseResponse):
-    refund_id: str = Field(max_length=32, description="微信支付退款单号")
-    out_refund_no: str = Field(max_length=64, description="商户退款单号")
-    transaction_id: str = Field(max_length=32, description="微信支付订单号")
-    out_trade_no: str = Field(max_length=32, description="商户订单号")
-    channel: str = Field(description="退款渠道")
-    user_received_account: str = Field(max_length=64, description="退款入账账户")
-    success_time: Optional[str] = Field(None, max_length=64, description="退款成功时间")
-    create_time: str = Field(max_length=64, description="退款创建时间")
-    status: str = Field(description="退款状态")
-    funds_account: str = Field(description="资金账户")
-    amount: CreateRefundAmount = Field(description="金额信息")
-    promotion_detail: Optional[list[CreateRefundPromotionDetail]] = Field(
-        None, description="优惠退款详情"
-    )
+class GetRefundResponse(_RefundResponse):
+    """查询得到的退款记录。"""
+
+
+class ApplyAbnormalRefundResponse(_RefundResponse):
+    """处理异常退款后返回的退款记录。"""
 
 
 class CreateRefundRequest(BaseRequest):

@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import Field
+from pydantic import Field, ValidationInfo, field_validator
 
 from wechat_sdk.core.models import BaseRequest, BaseResponse
 from wechat_sdk.core.models import EmptyResponse as EmptyResponse
@@ -28,7 +28,18 @@ class GetOrderAmount(BaseResponse):
 
 
 class GetOrderSceneInfo(BaseResponse):
-    device_id: str = Field(max_length=32, description="商户端设备号")
+    device_id: Optional[str] = Field(
+        None, max_length=32, validate_default=True, description="商户端设备号"
+    )
+
+    @field_validator("device_id")
+    @classmethod
+    def _check_device_id(
+        cls, value: Optional[str], info: ValidationInfo
+    ) -> Optional[str]:
+        if value is None and not (info.context or {}).get("allow_missing_device_id"):
+            raise ValueError("This order lookup requires scene_info.device_id")
+        return value
 
 
 class GetOrderPromotionDetailGoodsDetail(BaseResponse):

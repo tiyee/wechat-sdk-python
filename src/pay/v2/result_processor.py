@@ -1,13 +1,13 @@
-"""微信支付 V2 的返回状态、业务结果和兼容 JSON 错误码检查。"""
+"""检查微信支付 V2 的返回状态和业务结果。"""
 
 from ..._transport import raise_api_error, raise_http_error
 from ...core.responses import response_parser
-from ...core.result_processor import AccountResultProcessor
+from ...core.result_processor import ResultProcessor as BaseResultProcessor
 from .exceptions import PayV2SystemError
 from .models.client import DecryptRefundNotificationResponse
 
 
-class ResultProcessor(AccountResultProcessor):
+class ResultProcessor(BaseResultProcessor):
     refund_notification = staticmethod(
         response_parser(DecryptRefundNotificationResponse)
     )

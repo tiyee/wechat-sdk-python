@@ -67,8 +67,8 @@ class SendBody(TypedDict, total=False):
     to_user: Annotated[str, Field(alias="touser")]
     to_party: Annotated[str, Field(alias="toparty")]
     to_tag: Annotated[str, Field(alias="totag")]
-    agent_id: Annotated[int, Field(alias="agentid")]
-    msg_type: Annotated[str, Field(alias="msgtype")]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    msg_type: Required[Annotated[str, Field(alias="msgtype")]]
     text: JSONObject
     image: JSONObject
     voice: JSONObject

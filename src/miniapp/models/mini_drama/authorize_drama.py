@@ -1,6 +1,6 @@
 from typing import List, Optional, Union
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
@@ -10,13 +10,28 @@ from wechat_sdk.miniapp.models.mini_drama._shared import (
 )
 
 
-class AuthorizeDramaParams(BaseRequest):
-    drama_id: list[int] = Field(description="授权的剧目ID")
+class AuthorizeDramaRequest(BaseRequest):
+    drama_id: list[int] = Field(min_length=1, description="授权的剧目ID")
     authorized: Optional[str] = Field(None, description="被授权方小程序id")
     authz_expire_time: Optional[int] = Field(0, description="不传或者传0，表示永久有效")
     authorized_app_id: Optional[str] = Field(
         None, alias="authorized_appid", description="被授权的小程序 AppID"
     )
+
+    @model_validator(mode="after")
+    def check_recipient(self):
+        if not (self.authorized or self.authorized_app_id):
+            raise ValueError("请指定被授权方小程序 AppID")
+        if (
+            self.authorized
+            and self.authorized_app_id
+            and self.authorized != self.authorized_app_id
+        ):
+            raise ValueError("authorized 与 authorized_app_id 必须指向同一小程序")
+        return self
+
+
+AuthorizeDramaParams = AuthorizeDramaRequest
 
 
 class AuthorizeDramaResponse(BaseResponse):

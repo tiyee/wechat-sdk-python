@@ -1,6 +1,6 @@
 from typing import Optional, Union
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
@@ -164,13 +164,23 @@ class GetWindowProductListProducts(BaseResponse):
 
 
 class GetWindowProductListResponse(BaseResponse):
-    products: Optional[GetWindowProductListProducts] = Field(
+    products: Optional[list[GetWindowProductListProducts]] = Field(
         None, description="商品列表"
     )
     last_buffer: Optional[str] = Field(
         None, description="本次翻页的上下文，用于顺序翻页请求"
     )
     total_num: Optional[int] = Field(None, description="商品总数")
+
+    @field_validator("products", mode="before")
+    @classmethod
+    def normalize_products(cls, value):
+        # The field table gives an object, while both official examples give an array.
+        return (
+            [value]
+            if isinstance(value, (dict, GetWindowProductListProducts))
+            else value
+        )
 
 
 class AddWindowProductRequest(BaseRequest):

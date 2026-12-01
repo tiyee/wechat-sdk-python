@@ -1,4 +1,4 @@
-"""微信支付 V2响应解码：XML 支付回包、账单文件、兼容 JSON 接口。"""
+"""解码微信支付 V2 的 XML 应答和账单文件。"""
 
 import xml.etree.ElementTree as ET
 

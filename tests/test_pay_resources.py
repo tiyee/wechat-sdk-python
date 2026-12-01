@@ -16,6 +16,7 @@ from account_contracts import response_data
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from pydantic import ValidationError
 
 from wechat_sdk.core import WeChatTransportError
 from wechat_sdk.pay import PayAPIError, PayClient
@@ -70,6 +71,56 @@ def make_client(credentials, http, *, app_id="wx"):
         api_v3_key=API_KEY,
         http_client=http,
     )
+
+
+@pytest.mark.parametrize("offset", [-301, -300, 0, 300, 301])
+def test_signed_order_lookup_uses_fresh_response(credentials, monkeypatch, offset):
+    now = 1_800_000_000
+    monkeypatch.setattr(time, "time", lambda: now)
+    data = {
+        "appid": "wx",
+        "mchid": "123",
+        "out_trade_no": "order001",
+        "trade_state": "NOTPAY",
+        "trade_state_desc": "未支付",
+        "scene_info": {"payer_client_ip": "127.0.0.1"},
+    }
+    response = signed(json.dumps(data).encode(), credentials[1], timestamp=now + offset)
+    with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as http:
+        client = make_client(credentials, http)
+        if abs(offset) <= 300:
+            order = client.transactions.get_order(out_trade_no="order001")
+            assert order.scene_info.device_id is None
+            assert order.model_dump(exclude_unset=True) == data
+        else:
+            with pytest.raises(PayCryptoError, match="five-minute"):
+                client.transactions.get_order(out_trade_no="order001")
+
+
+@pytest.mark.parametrize("partner", [False, True])
+def test_transaction_id_query_requires_device_id_when_scene_is_present(
+    credentials, partner
+):
+    payload = {
+        "out_trade_no": "order001",
+        "trade_state": "SUCCESS",
+        "trade_state_desc": "已支付",
+        "scene_info": {},
+    }
+    if partner:
+        payload.update(sp_appid="wx", sp_mchid="123", sub_mchid="456")
+    else:
+        payload.update(appid="wx", mchid="123")
+    response = signed(json.dumps(payload).encode(), credentials[1])
+    with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as http:
+        client = make_client(credentials, http)
+        with pytest.raises(ValidationError, match="device_id"):
+            if partner:
+                client.partner_transactions.get_order(
+                    sub_mch_id="456", transaction_id="wx-id"
+                )
+            else:
+                client.transactions.get_order(transaction_id="wx-id")
 
 
 def verify_request(request, merchant, signed_body):

@@ -56,6 +56,67 @@ V2_RESPONSES = json.loads(
     (Path(__file__).parent / "fixtures/pay_v2_responses.json").read_text()
 )
 
+
+@pytest.mark.parametrize(
+    "path,options,certificate",
+    [
+        ("/pay/orderquery", {}, False),
+        ("/secapi/pay/refund", {}, True),
+        ("/pay/custom-endpoint", {"require_cert": True}, True),
+    ],
+)
+@pytest.mark.parametrize("body_key", ["data", "json"])
+def test_v2_direct_request_signs_xml_and_selects_tls_pool(
+    path, options, certificate, body_key
+):
+    def respond(request):
+        assert request.method == "POST"
+        assert request.url.path == path
+        assert request.headers["Content-Type"].startswith("text/xml")
+        sent = read_xml(request.content)
+        assert sent["mch_id"] == "123" and sent["appid"] == "wx"
+        assert sent["out_trade_no"] == "order001" and sent["nonce_str"]
+        assert sent["sign"] == signature(sent, "HMAC-SHA256")
+        response = {"return_code": "SUCCESS", "result_code": "SUCCESS"}
+        response["sign"] = signature(response, "HMAC-SHA256")
+        return httpx.Response(200, content=xml(response))
+
+    def unexpected(request):
+        pytest.fail("Used the wrong TLS connection")
+
+    values = {"sign_type": "HMAC-SHA256", "out_trade_no": "order001"}
+    with (
+        httpx.Client(
+            transport=httpx.MockTransport(unexpected if certificate else respond)
+        ) as plain,
+        httpx.Client(
+            transport=httpx.MockTransport(respond if certificate else unexpected)
+        ) as mtls,
+        PayV2Client(
+            app_id="wx",
+            mch_id="123",
+            api_key=V2_KEY,
+            http_client=plain,
+            cert_http_client=mtls,
+        ) as client,
+    ):
+        result = client.request(
+            "POST",
+            path,
+            **{body_key: values},
+            **options,
+            result_processor=lambda reply: reply["result_code"],
+        )
+        assert result == "SUCCESS"
+    assert values == {"sign_type": "HMAC-SHA256", "out_trade_no": "order001"}
+
+
+def test_v2_direct_request_requires_certificate_for_refunds():
+    with PayV2Client(app_id="wx", mch_id="123", api_key=V2_KEY) as client:
+        with pytest.raises(ValueError, match="TLS certificate"):
+            client.request("POST", "/secapi/pay/refund", data={"out_refund_no": "r1"})
+
+
 V2_CASES = [
     (
         "micro_pay.pay",
@@ -428,12 +489,9 @@ def test_v2_refund_notification():
             ).decode(),
         }
         for _ in range(2):
-            assert (
-                client.decrypt_refund_notification(xml(envelope)).model_dump(
-                    exclude_unset=True
-                )
-                == data
-            )
+            refund = client.decrypt_refund_notification(xml(envelope))
+            assert refund.refund_recv_account == refund.refund_recv_accout == "account"
+            assert refund.model_dump(exclude_unset=True) == data
         assert read_xml(client.refund_acknowledgement())["return_code"] == "SUCCESS"
         with pytest.raises(PayCryptoError):
             client.decrypt_refund_notification(xml({**envelope, "req_info": "invalid"}))

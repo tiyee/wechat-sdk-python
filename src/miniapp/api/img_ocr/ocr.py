@@ -18,7 +18,7 @@ class OcrAPI(MiniAppAPI):
     @validate_request
     def bank_card_ocr(
         self,
-        img: File,
+        img: Optional[File] = None,
         *,
         img_url: Optional[str] = None,
     ) -> BankCardOcrResponse:
@@ -27,7 +27,7 @@ class OcrAPI(MiniAppAPI):
         该接口用于银行卡识别。
 
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
-        :type img: File
+        :type img: Optional[File]
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
         :returns: BankCardOcrResponse 对象中的 number 表示银行卡号。
@@ -51,7 +51,7 @@ class OcrAPI(MiniAppAPI):
     @validate_request
     def biz_license_ocr(
         self,
-        img: File,
+        img: Optional[File] = None,
         *,
         img_url: Optional[str] = None,
     ) -> BizLicenseOcrResponse:
@@ -60,7 +60,7 @@ class OcrAPI(MiniAppAPI):
         该接口用于营业执照识别。
 
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
-        :type img: File
+        :type img: Optional[File]
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
         :returns: BizLicenseOcrResponse 对象，包含 reg_num、serial、legal_representative、enterprise_name 等字段。
@@ -117,7 +117,7 @@ class OcrAPI(MiniAppAPI):
     @validate_request
     def driving_license_ocr(
         self,
-        img: File,
+        img: Optional[File] = None,
         *,
         img_url: Optional[str] = None,
     ) -> DrivingLicenseOcrResponse:
@@ -126,7 +126,7 @@ class OcrAPI(MiniAppAPI):
         该接口用于驾驶证识别。
 
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
-        :type img: File
+        :type img: Optional[File]
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
         :returns: DrivingLicenseOcrResponse 对象，包含 id_num、name、sex、address 等字段。
@@ -150,7 +150,7 @@ class OcrAPI(MiniAppAPI):
     @validate_request
     def driving_ocr(
         self,
-        img: File,
+        img: Optional[File] = None,
         *,
         img_url: Optional[str] = None,
     ) -> DrivingOcrResponse:
@@ -159,7 +159,7 @@ class OcrAPI(MiniAppAPI):
         该接口用于行驶证识别。
 
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
-        :type img: File
+        :type img: Optional[File]
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
         :returns: DrivingOcrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。

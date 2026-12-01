@@ -10,6 +10,7 @@ from typing import get_args, get_origin, get_type_hints
 import httpx
 import pytest
 from pydantic import ValidationError
+from typing_extensions import Required
 
 from wechat_sdk.core import MemoryTokenStore
 from wechat_sdk.work import (
@@ -94,11 +95,16 @@ def route_arguments(entry, method):
         if param.kind == Parameter.KEYWORD_ONLY and param.default is Parameter.empty
     }
     annotations.update(required_body_fields(params))
-    examples = {int: 1, bool: True, list: ["value"], dict: {"key": "value"}}
-    args = {
-        name: examples.get(get_origin(typ) or typ, "value")
-        for name, typ in annotations.items()
-    }
+
+    def example(typ):
+        origin = get_origin(typ)
+        if origin is Required:
+            return example(get_args(typ)[0])
+        if origin is list:
+            return [example(get_args(typ)[0])]
+        return {int: 1, bool: True, dict: {"key": "value"}}.get(origin or typ, "value")
+
+    args = {name: example(typ) for name, typ in annotations.items()}
     if "access_token" in args:
         args["access_token"] = "registration"
     if "media" in args:
@@ -116,6 +122,11 @@ def route_arguments(entry, method):
         "external_contact.add_moment_task": {"text": {"content": "moment"}},
         "external_contact.add_msg_template": {"text": {"content": "message"}},
         "open_hw.device.report_printer_job_status": {"status": 2},
+        "message.send": {
+            "to_user": "member",
+            "msg_type": "text",
+            "text": {"content": "Hello"},
+        },
         "message.update_template_card": {"button": {"replace_name": "Updated"}},
         "kf.send_msg_on_event": {"msg_type": "text", "text": {"content": "Hello"}},
         "oa.apply_event": {"use_template_approver": 1},

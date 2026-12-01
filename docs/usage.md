@@ -8,7 +8,7 @@
 | 公众号（订阅号、服务号） | `from wechat_sdk.official_account import OfficialAccountClient` |
 | 微信小店 | `from wechat_sdk.store import StoreClient` |
 | 视频号 | `from wechat_sdk.channels import ChannelsClient` |
-| 微信开放平台 | `from wechat_sdk.open_platform import OpenPlatformClient` |
+| 微信开放平台（通用 HTTP 请求） | `from wechat_sdk.open_platform import OpenPlatformClient` |
 | 企业微信 | `from wechat_sdk.work import WorkClient, WorkCustomizedClient, WorkThirdPartyClient, WorkProviderClient` |
 | 微信支付 | `from wechat_sdk.pay import PayV2Client, PayV3Client` |
 | x402 支付 | `from wechat_sdk.pay.aipay import X402Client` |
@@ -16,6 +16,8 @@
 每个客户端对应一个调用账号。小程序、公众号、视频号和微信小店使用该账号的 `app_id` 和 `secret_id` 初始化。首次调用需要全局凭据的接口时，客户端自动获取并缓存 `access_token`，在临近到期时续取。需要读取当前凭据时，调用 `client.get_access_token()`。
 
 调用 `client.invalidate_access_token()` 可立即清除该账号的全局凭据缓存。下一次需要凭据时，客户端按正常流程向微信获取 token。微信对 SDK 附加的 token 返回 `40001`、`40014` 或 `42001` 时，SDK 会作废与本次请求匹配的缓存，并将原始错误交给调用方，由业务决定是否重试。该操作只清理配置的 TokenStore，微信仍可能返回相同的有效 token。
+
+开放平台使用 `OpenPlatformClient.request()`。由接入方接收并保存 `component_verify_ticket`，向微信换取并维护 `component_access_token` 及授权方凭据。第三方平台接口需要 `component_access_token` 时，使用 `params={"component_access_token": token}` 并传 `inject_access_token=False`。代公众号或小程序调用时，可将对应账号的授权方 token 提供给该业务客户端。
 
 通过 `token_store.set("access_token", token)` 注入外部凭据时，每个账号应使用独立的存储命名空间。仅依赖外部供证的应用需要在失效后写入新 token。跨进程共享自定义存储时，可实现 `discard_if_equal(key, value)` 原子比较并删除旧值，避免延迟到达的错误响应清除新凭据。仅实现 `get` 和 `set` 的存储也可使用，SDK 会比对当前值并写入空字符串表示失效。
 
@@ -70,8 +72,12 @@ with WorkProviderClient(
 
 ```python
 with WorkClient(app_id=upstream_corp_id, secret_id=app_secret) as upstream:
-    downstream = upstream.for_downstream(corp_id=target_corp_id, agent_id=target_agent_id, business_type=1)
-    session = downstream.mini_program.transfer_session(user_id=user_id, session_key=upstream_session_key)
+    downstream = upstream.for_downstream(
+        corp_id=target_corp_id, agent_id=target_agent_id, business_type=1
+    )
+    session = downstream.mini_program.transfer_session(
+        user_id=user_id, session_key=upstream_session_key
+    )
 ```
 
 已有下游凭据的应用也可创建独立的 `WorkClient(token_store=...)`，在该存储的 `access_token` 键注入并维护下游 token。服务商查询发票或标记开票状态时只需服务商凭据。调用收银台订单接口时，通过 `WorkProviderClient(..., pay_key=...)` 配置订单签名密钥。
@@ -89,7 +95,9 @@ if part.status_code == 206:
 
 ## 调用尚未封装的接口
 
-SDK 尚未提供某个接口方法时，可以直接调用对应业务客户端的 `client.request()`。按微信接口文档填写 HTTP 方法和以 `/` 开头的相对路径，用 `params=` 传查询参数，用 `json=` 传 JSON 请求体。
+调用尚未封装的 JSON 接口时，向对应客户端的 `client.request()` 传入 HTTP 方法和以 `/` 开头的相对路径，用 `params=` 传查询参数，用 `json=` 传请求体。微信支付 V3 会为请求签名，并在解析结果前验证微信的应答。
+
+微信支付 V2 的标准 XML 接口使用 `v2.request("POST", "/pay/orderquery", data={"out_trade_no": order_no})`。只传业务字段，客户端补充账号信息、签名并生成 XML。已封装的证书路由自动使用商户证书。对新接入且官方要求双向 TLS 的路由传 `require_cert=True`。
 
 下面以查询公众号用户的标签为例，演示如何自定义请求和响应模型。公众号客户端会自动附加当前账号的 `access_token`，并在检查微信错误码后调用 `response_parser` 生成的处理器。
 
@@ -263,7 +271,7 @@ with OfficialAccountClient(
 
 使用 `client.notify.message.upload_image(media)` 上传图文正文图片，可传入图片的文件路径或二进制流，图片须为小于 1 MiB 的 JPEG 或 PNG。从成功上传的响应中读取 `url`，即可在正文中引用图片。
 
-通过 `client.web_dev.access` 换取或刷新网页授权凭据后，客户端按 AppID 和 OpenID 保存用户凭据。调用 `client.web_dev.access.sns_user_info(open_id)` 可读取该用户的资料。[草稿发布、用户分页和数据查询示例](../examples/official_account.py)
+通过 `client.web_dev.access` 换取或刷新网页授权凭据后，客户端按 AppID 和 OpenID 保存用户凭据及其到期时间。`client.web_dev.access.sns_user_info(open_id)` 使用该用户仍有效的凭据。接入方保存换证结果中的 `refresh_token`，到期后调用 `sns_refresh_token(refresh_token)` 或重新发起网页授权。默认内存存储会淘汰过期条目，自定义存储可实现 `set_with_expiry(key, value, expires_at)` 以启用存储层 TTL，`expires_at` 为 Unix 时间戳（秒）。[草稿发布、用户分页和数据查询示例](../examples/official_account.py)
 
 ## 微信小店接口
 
@@ -319,7 +327,7 @@ with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as cli
 
 用 `code_url` 生成二维码，供用户扫码支付。用原商户订单号调用 `client.transactions.get_order(out_trade_no=...)` 可查询支付状态。下单请求超时后也应先用原单号查单。
 
-商户可同时配置多个可信的平台公钥或证书，客户端按响应头选择公钥验签。接口接收明文敏感字段，默认使用列表中的首个凭据加密，也可用 `wechatpay_serial` 指定加密凭据。[合单、退款、账单下载和支付回调示例](pay.md)
+商户可同时配置多个可信的平台公钥或证书，客户端按响应头选择公钥验签。接口接收明文敏感字段，默认使用列表中的首个凭据加密，也可用 `wechat_pay_serial` 指定加密凭据。[合单、退款、账单下载和支付回调示例](pay.md)
 
 ## 返回值与异常
 
@@ -337,7 +345,7 @@ with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as cli
 
 ## 凭据与通信加密
 
-小程序、公众号、视频号和微信小店默认在客户端实例内缓存凭据。多个实例需要共用凭据时，可传入共享的 `token_store`。服务商代调用时，将授权方的凭据放入对应账号的凭据存储。
+小程序、公众号、视频号和微信小店默认在客户端实例内缓存凭据。同一进程中，使用相同 AppID 和同一 `token_store` 对象的客户端共享稳定凭据并合并并发刷新。多进程部署如需合并取证，可由统一取证服务协调刷新并提供外部 token。共享 `httpx.Client` 只用于复用连接，调用业务方法时请把账号凭据放在 SDK 客户端或凭据存储中。服务商代调用时，将授权方的凭据放入对应账号的凭据存储。
 
 小程序、视频号和微信小店在创建业务 Client 时可通过 `encryption` 配置服务通信加密。下例中的 `aes_key` 为 Base64 解码后的 32 字节密钥，`app_private_key` 和 `platform_public_key` 为 RSA 密钥对象。
 

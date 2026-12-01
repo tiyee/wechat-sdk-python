@@ -657,3 +657,68 @@ def test_blindbox_multiple_items_on_wire():
         client.shop.channels_shop_order.set_blind_box_item(
             order_id="order", item_list=items
         )
+
+
+def test_order_list_ids_can_be_used_in_all_three_numeric_update_requests():
+    order_id = "3704612354559743232"
+    sent = []
+
+    def respond(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={"order_id_list": [order_id]}
+            if request.url.path.endswith("/list/get")
+            else {"errcode": 0},
+        )
+
+    with mock_account(StoreClient, respond) as client:
+        api = client.shop.channels_shop_order
+        page = api.get_order_list(
+            update_time_range={"start_time": 0, "end_time": 604800}
+        )
+        value = page.order_id_list[0]
+        api.change_order_price(
+            order_id=value, change_order_infos=[], change_express=False
+        )
+        api.change_order_address(order_id=value, user_address={})
+        api.change_delivery_info(order_id=value, delivery_list=[])
+        for invalid in ("not-a-number", False, 3.5):
+            with pytest.raises(ValidationError):
+                api.change_order_address(order_id=invalid, user_address={})
+    assert [request["order_id"] for request in sent[1:]] == [int(order_id)] * 3
+
+
+@pytest.mark.parametrize(
+    "ranges",
+    [
+        {},
+        {"create_time_range": {}},
+        {"update_time_range": {"start_time": 2, "end_time": 1}},
+        {"create_time_range": {"start_time": 0, "end_time": 604801}},
+        {"update_time_range": {"start_time": False, "end_time": 10}},
+    ],
+)
+def test_shop_order_list_validates_time_ranges(ranges):
+    with mock_account(
+        StoreClient, lambda _: pytest.fail("unexpected request")
+    ) as client:
+        with pytest.raises(ValidationError):
+            client.shop.channels_shop_order.get_order_list(**ranges)
+
+
+def test_shop_and_supplier_share_category_models_and_keep_original_imports():
+    from wechat_sdk.store.models import category
+    from wechat_sdk.store.models.shop import channels_shop_category as shop
+    from wechat_sdk.store.models.supplier.supply import supply_category as supplier
+
+    for role in (shop, supplier):
+        assert role.GetAllCategoryResponse is category.GetAllCategoryResponse
+        assert (
+            role.GetAllCategoryCatsCatAndQuaQuaCertGroupListLicenseListLicenseFieldList
+            is category.LicenseField
+        )
+        data = {"cats_v2": [{"cat_and_qua": [{"cat": {"cat_id": "42", "leaf": True}}]}]}
+        result = role.GetAllCategoryResponse.model_validate(data)
+        assert isinstance(result.cats_v2[0].cat_and_qua[0].cat, category.CategoryV2)
+        assert result.model_dump(exclude_unset=True) == data

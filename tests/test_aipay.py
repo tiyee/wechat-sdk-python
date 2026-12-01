@@ -11,6 +11,43 @@ from wechat_sdk.pay.aipay import PayAPIError, X402Client, X402Credential
 from wechat_sdk.pay.aipay.exceptions import X402APIError, X402SystemError
 
 
+def test_x402_signs_path_query_with_client_and_call_parameters():
+    private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+    def respond(request):
+        assert request.url.params == httpx.QueryParams(
+            {"locale": "zh", "cursor": "A/b", "kind": ["a", "b"], "limit": "3"}
+        )
+        attrs = dict(re.findall(r'(\w+)="([^"]+)"', request.headers["Authorization"]))
+        message = b"\n".join(
+            (
+                b"GET",
+                request.url.raw_path,
+                attrs["timestamp"].encode(),
+                attrs["nonce_str"].encode(),
+                b"",
+                b"",
+            )
+        )
+        private_key.public_key().verify(
+            base64.b64decode(attrs["signature"]),
+            message,
+            padding.PKCS1v15(),
+            hashes.SHA256(),
+        )
+        return httpx.Response(200, json={"status": "ok"})
+
+    with httpx.Client(
+        transport=httpx.MockTransport(respond), params={"locale": "zh", "cursor": "old"}
+    ) as http:
+        client = X402Client(
+            credential=X402Credential("dev", "key", private_key), http_client=http
+        )
+        assert client.request(
+            "GET", "/aipay/example?cursor=A%2fb&kind=a&kind=b", params={"limit": 3}
+        ) == {"status": "ok"}
+
+
 def test_x402_uses_developer_key_and_exact_bytes(monkeypatch):
     private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     monkeypatch.setattr("wechat_sdk.pay.utils._payment.time.time", lambda: 123)

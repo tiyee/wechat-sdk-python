@@ -1,6 +1,8 @@
 """Pluggable storage for access tokens and tickets."""
 
+import heapq
 import json
+from math import isfinite
 from threading import Lock
 from time import time
 from typing import (
@@ -35,25 +37,50 @@ class TokenStore(Protocol):
 
 
 class MemoryTokenStore:
-    """Simple process-local store without automatic expiry."""
+    """Thread-safe process-local storage with optional per-key expiration."""
 
     def __init__(self) -> None:
         self._values: Dict[str, str] = {}
+        self._deadlines: dict[str, float] = {}
+        self._expirations: list[tuple[float, str]] = []
         self._lock = Lock()
+
+    def _expire(self) -> None:
+        if not self._expirations:
+            return
+        now = time()
+        while self._expirations and self._expirations[0][0] <= now:
+            deadline, key = heapq.heappop(self._expirations)
+            if self._deadlines.get(key) == deadline:
+                del self._values[key], self._deadlines[key]
 
     def get(self, key: str) -> Optional[str]:
         with self._lock:
+            self._expire()
             return self._values.get(key)
 
     def set(self, key: str, value: str) -> None:
         with self._lock:
+            self._expire()
+            self._deadlines.pop(key, None)
             self._values[key] = value
+
+    def set_with_expiry(self, key: str, value: str, expires_at: float) -> None:
+        """Store a value until the given Unix timestamp."""
+        if not isfinite(expires_at):
+            raise ValueError("expires_at must be a finite Unix timestamp")
+        with self._lock:
+            self._values[key] = value
+            self._deadlines[key] = expires_at
+            heapq.heappush(self._expirations, (expires_at, key))
+            self._expire()
 
     def discard_if_equal(self, key: str, value: str) -> None:
         """Remove the rejected credential only if it is still current."""
         with self._lock:
             if self._values.get(key) == value:
                 del self._values[key]
+                self._deadlines.pop(key, None)
 
 
 def _cached_access_token(
@@ -94,12 +121,18 @@ def add_access_token(
     url: httpx.URL,
     options: dict,
     fetch: Optional[Callable[[], str]] = None,
+    *,
+    inject: bool = True,
 ) -> Optional[str]:
-    """Return the injected token, or None if the caller supplied the credential."""
+    """Merge path and call parameters, returning the SDK-injected token if any."""
     params = url.params.merge(options.get("params") or {})
-    if "access_token" in params or "access_token" in client._client.params:
-        if "access_token" in url.params and options.get("params"):
-            options["params"] = params
+    if url.query:
+        options["params"] = params
+    if (
+        not inject
+        or "access_token" in params
+        or "access_token" in client._client.params
+    ):
         return None
     token = None
     if fetch is not None:

@@ -12,6 +12,9 @@ class EventSpec(NamedTuple):
 
 
 EVENTS = {
+    "wxa_media_check": EventSpec(
+        "API/sec-center/sec-check/api_mediacheckasync.md", "小程序开发者", "", (), ()
+    ),
     "charge_mp_service_quota_notify": EventSpec(
         "event_push/charge/charge_mp_service_quota_notify.md",
         "小程序开发者",

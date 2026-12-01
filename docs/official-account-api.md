@@ -6,6 +6,10 @@
 
 接收微信推送时，订阅号和服务号均使用 `client.callback`。通过 `verify_url` 验证 URL，用 `receive` 解析 POST，再用 `reply` 回复用户或用 `ack` 确认收悉。[公众号消息回调接入与联调](official-account-callback.md)
 
+通过 `web_dev.access.sns_access_token` 或 `sns_refresh_token` 获得的网页授权凭据按 AppID 和 OpenID 缓存至微信返回的 `expires_in`。到期后应先用业务保存的 `refresh_token` 刷新，再请求用户资料。旧版外部存储中的原始字符串仍可读取，由提供方维护有效期。
+
+`base.get_access_token()` 每次向微信申请普通全局凭据。因重复申请可能使上一凭据失效，读取超时后 SDK 会向调用方返回异常。日常业务直接使用客户端的自动取证，或调用 `client.get_access_token()` 复用稳定版凭据。[全局凭据使用说明](https://developers.weixin.qq.com/doc/oplatform/developers/dev/AccessToken.md)
+
 ## 订阅号
 
 | SDK 方法 | 请求 | 官方接口 |

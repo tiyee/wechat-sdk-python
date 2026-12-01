@@ -4,17 +4,28 @@ import json
 from functools import partial
 from threading import Lock
 from typing import Any, Callable, Optional, overload
+from weakref import WeakValueDictionary
 
 from ._transport import ClientSession, raise_http_error, send_with_retries
 from .core.response_decoder import decode_body
 from .core.responses import ResultT
 from .core.session import add_access_token
 
+_account_locks = WeakValueDictionary()
+_account_locks_guard = Lock()
+
 
 class AccountTokenSession(ClientSession):
     def __init__(self, **options):
         super().__init__(**options)
-        self._token_lock = Lock()
+        # Clients for one account and store serialize refresh and invalidation.
+        # Release the registry entry when the last such client is collected.
+        identity = (id(self.token_store), self.app_id)
+        with _account_locks_guard:
+            lock = _account_locks.get(identity)
+            if lock is None:
+                lock = _account_locks[identity] = Lock()
+            self._token_lock = lock
 
     def invalidate_access_token(self) -> None:
         """立即作废当前账号缓存的全局 access_token，下次请求时重新获取。"""
@@ -73,10 +84,10 @@ class AccountTokenSession(ClientSession):
         url = (api or self.api_class)._url(path)
         if options.pop("follow_redirects", False):
             raise ValueError("WeChat API requests cannot follow redirects")
-        managed_token = (
-            add_access_token(self, url, options, self.get_access_token)
-            if inject_access_token
-            else None
+        if api is not None and "access_token" in self._client.params:
+            raise ValueError("Configure access_token on the SDK client or token store")
+        managed_token = add_access_token(
+            self, url, options, self.get_access_token, inject=inject_access_token
         )
         handle_response = partial(
             self._handle_result,

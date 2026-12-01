@@ -40,9 +40,9 @@ class QrCodeAPI(MiniAppAPI):
         return self._encryptable_request(
             "POST",
             "/cgi-bin/wxaapp/createwxaqrcode",
-            response_decoder=self.client.response_decoder.media,
+            allow_binary=True,
             json=CreateQRCodeRequest(path=path, width=width).to_payload(),
-            result_processor=self.client.result_processor.binary,
+            result_processor=self.client.result_processor.qr_image,
         )
 
     @validate_request
@@ -84,7 +84,7 @@ class QrCodeAPI(MiniAppAPI):
         return self._encryptable_request(
             "POST",
             "/wxa/getwxacode",
-            response_decoder=self.client.response_decoder.media,
+            allow_binary=True,
             json=GetQRCodeRequest(
                 path=path,
                 width=width,
@@ -93,7 +93,7 @@ class QrCodeAPI(MiniAppAPI):
                 is_hyaline=is_hyaline,
                 env_version=env_version,
             ).to_payload(),
-            result_processor=self.client.result_processor.binary,
+            result_processor=self.client.result_processor.qr_image,
         )
 
     @validate_request
@@ -141,7 +141,7 @@ class QrCodeAPI(MiniAppAPI):
         return self._encryptable_request(
             "POST",
             "/wxa/getwxacodeunlimit",
-            response_decoder=self.client.response_decoder.media,
+            allow_binary=True,
             json=GetUnlimitedQRCodeRequest(
                 scene=scene,
                 page=page,
@@ -152,5 +152,5 @@ class QrCodeAPI(MiniAppAPI):
                 line_color=line_color,
                 is_hyaline=is_hyaline,
             ).to_payload(),
-            result_processor=self.client.result_processor.binary,
+            result_processor=self.client.result_processor.qr_image,
         )

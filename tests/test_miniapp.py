@@ -586,3 +586,101 @@ def test_pre_add_order_fees_preserve_distinct_wire_fields():
     assert (response.coupon_fee, response.coupon_amount) == (1.5, 2)
     assert (response.insurance_fee, response.insurance_cost) == (3.5, 4)
     assert response.model_dump(exclude_unset=True) == wire
+
+
+@pytest.mark.parametrize(
+    "operation",
+    ["bank_card_ocr", "biz_license_ocr", "driving_license_ocr", "driving_ocr"],
+)
+def test_ocr_accepts_remote_image_without_an_upload(operation):
+    image_url = "https://example.org/receipt.jpg"
+
+    def handler(request):
+        assert request.url.params["img_url"] == image_url
+        assert not request.content
+        return httpx.Response(200, json={"errcode": 0})
+
+    with mock_account(MiniAppClient, handler) as client:
+        operation = getattr(client.img_ocr.ocr, operation)
+        operation(img_url=image_url)
+        with pytest.raises(ValueError, match="img_url"):
+            operation()
+
+
+def test_media_check_callback_correlates_with_submitted_task(monkeypatch):
+    timestamp = "1700000000"
+    monkeypatch.setattr("wechat_sdk.core._callback.time.time", lambda: int(timestamp))
+    payload = {
+        "Event": "wxa_media_check",
+        "trace_id": "task-id",
+        "result": {"suggest": "pass"},
+    }
+    with mock_account(
+        MiniAppClient,
+        lambda _: httpx.Response(200, json={"trace_id": "task-id"}),
+        callback_token="test-token",
+    ) as client:
+        task = client.sec_center.sec_check.media_check_async(
+            "https://example.org/photo.jpg", 2, 2, 1, "user"
+        )
+        nonce = "nonce"
+        signature = hashlib.sha1(
+            "".join(sorted((timestamp, nonce, "test-token"))).encode()
+        ).hexdigest()
+        event = client.callback.receive(
+            json.dumps(payload).encode(),
+            timestamp=timestamp,
+            nonce=nonce,
+            signature=signature,
+        )
+        assert event.payload["trace_id"] == task.trace_id
+        assert event.payload["result"]["suggest"] == "pass"
+        assert client.callback.reply(event, nonce=nonce) == b"success"
+
+
+@pytest.mark.parametrize(
+    "params", [{}, {"out_trade_no": "merchant-order", "order_id": "wx-order"}]
+)
+def test_b2b_order_requires_exactly_one_identifier(params):
+    with mock_account(
+        MiniAppClient, lambda _: pytest.fail("unexpected HTTP"), mch_id="shop"
+    ) as client:
+        with pytest.raises(ValidationError, match="二选一"):
+            client.b2b.bill.get_order(**params)
+
+
+def test_authorize_drama_requires_recipient_and_preserves_array():
+    calls = []
+
+    def handle(request):
+        calls.append(json.loads(request.content))
+        assert dict(request.url.params) == {"access_token": "stored"}
+        return httpx.Response(200, json={"errcode": 0})
+
+    with mock_account(MiniAppClient, handle) as client:
+        authorize = client.mini_drama.authorize_drama.authorize_drama
+        with pytest.raises(ValidationError):
+            authorize([10, 11])
+        with pytest.raises(ValidationError):
+            authorize([10], authorized="a", authorized_app_id="b")
+        authorize([10, 11], authorized_app_id="target")
+    assert calls == [
+        {"drama_id": [10, 11], "authz_expire_time": 0, "authorized_appid": "target"}
+    ]
+
+
+def test_bind_transfer_account_preserves_legacy_python_name_and_wire_spelling():
+    from wechat_sdk.miniapp.api.virtual_payment import VirtualPaymentAPI
+    from wechat_sdk.miniapp.models.virtual_payment import (
+        BindTransferAccountRequest,
+        BindTransferAccoutRequest,
+    )
+
+    assert BindTransferAccountRequest is BindTransferAccoutRequest
+    assert (
+        VirtualPaymentAPI.bind_transfer_account
+        is VirtualPaymentAPI.bind_transfer_accout
+    )
+    assert VirtualPaymentAPI.bind_transfer_account.__doc__.startswith(
+        "接口英文名：bind_transfer_accout"
+    )

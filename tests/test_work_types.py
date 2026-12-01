@@ -5,6 +5,7 @@ from typing import get_args, get_type_hints
 
 import httpx
 import pytest
+from pydantic import ValidationError
 
 from wechat_sdk.work import WorkClient
 from wechat_sdk.work.api.check_in import CheckInAPI
@@ -198,3 +199,44 @@ def test_check_in_imports_match_the_client_resource_and_response_type():
         )
         assert isinstance(result, GetCheckInOptionResponse)
         assert GetcheckinoptionResponse is GetCheckInOptionResponse
+
+
+def test_message_and_room_fields_validate_before_sending_and_keep_extensions():
+    captured = []
+
+    def respond(request):
+        captured.append(json.loads(request.content))
+        return httpx.Response(200, json={"errcode": 0})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        app = WorkClient(http_client=http)
+        app.token_store.set("access_token", "test")
+        for body in (
+            {},
+            {"agentid": 7, "msgtype": "text", "text": {}},
+            {"agentid": 7, "msgtype": "text", "touser": ""},
+            {"agentid": 7, "msgtype": "text", "touser": "a"},
+            {"agentid": "7", "msgtype": "text", "touser": "a", "text": {}},
+        ):
+            with pytest.raises(ValidationError):
+                app.message.send(**body)
+        for rooms, flag in (("room", False), (["room"], "false"), ([1], False)):
+            with pytest.raises(ValidationError):
+                app.meeting.rooms.book(
+                    meeting_id="m", meeting_room_id_list=rooms, subject_visible=flag
+                )
+        details = {"futureName": [None, 0, False]}
+        app.meeting.rooms.book(
+            meetingid="m",
+            meeting_room_id_list=["room"],
+            subject_visible=False,
+            extension=details,
+        )
+    assert captured == [
+        {
+            "meetingid": "m",
+            "meeting_room_id_list": ["room"],
+            "subject_visible": False,
+            "extension": details,
+        }
+    ]

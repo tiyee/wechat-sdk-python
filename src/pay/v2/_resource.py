@@ -35,9 +35,10 @@ class V2Resource(MerchantAPI["PayV2Client"]):
         result_processor = values.pop("result_processor", None)
         if response_decoder is None and result_processor is None:
             result_processor = default_processor
-        return self.client._call(
-            self._url(path),
-            values,
+        return self._request(
+            "POST",
+            path,
+            data=values,
             response_decoder=response_decoder,
             result_processor=result_processor,
         )

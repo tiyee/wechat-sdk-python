@@ -83,8 +83,7 @@ class OpenPlatformClient(ClientSession):
         url = (api or self.api_class)._url(path)
         if options.pop("follow_redirects", False):
             raise ValueError("WeChat API requests cannot follow redirects")
-        if inject_access_token:
-            add_access_token(self, url, options)
+        add_access_token(self, url, options, inject=inject_access_token)
         handle_response = partial(
             self._handle_result,
             method=method,

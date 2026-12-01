@@ -1,3 +1,4 @@
+from functools import partial
 from typing import Optional
 
 from wechat_sdk.core.request import parse_query, validate_request
@@ -52,13 +53,18 @@ class TransactionsAPI(PayResource):
         selected = one_id(transaction_id=transaction_id, out_trade_no=out_trade_no)
         if "transaction_id" in selected:
             path = f"/v3/pay/transactions/id/{segment(transaction_id)}"
+            processor = response_parser(GetOrderResponse)
         else:
             path = f"/v3/pay/transactions/out-trade-no/{segment(out_trade_no)}"
+            processor = partial(
+                GetOrderResponse.model_validate,
+                context={"allow_missing_device_id": True},
+            )
         return self._request(
             "GET",
             path,
             params=parse_query(GetOrderParams, {"mchid": self.client.merchant.mchid}),
-            result_processor=response_parser(GetOrderResponse),
+            result_processor=processor,
         )
 
     @validate_request

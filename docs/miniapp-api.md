@@ -2,6 +2,12 @@
 
 在 `MiniAppClient` 实例上调用表中的方法，例如 `client.user_login.code_to_session(code)`。可按 SDK 方法名、请求路径或官方英文名查找接口。[官方文档页面清单](微信小程序服务端文档页面清单.md)
 
+虚拟支付绑定收款账户使用 `bind_transfer_account`。旧方法 `bind_transfer_accout` 仍可调用，HTTP 路径保留微信原拼写。
+
+开启服务通信加密后，三个小程序码接口均返回图片字节。离线测试覆盖了验签解密后直接取得 PNG 或 JPEG、从 JSON 的 `buffer` 字段读取 Base64 图片，以及微信返回业务错误的情形。加密接口在线上返回哪种图片格式仍需用已开通权限的小程序确认。[获取小程序码](https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getqrcode.md)
+
+短剧授权 `mini_drama.authorize_drama.authorize_drama` 按官方 HTTP 调用行使用 GET，剧目数组和被授权方 AppID 位于 JSON 请求体。微信文档的错误码说明另提到 POST，生产接入时需用已开通短剧权限的账号核实。授权可能改变播放权限，SDK 对该请求只发送一次。[增加剧目授权](https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_authorizedrama.md)
+
 ## 服务端接口
 
 | SDK 方法 | 请求 | 官方接口 |
@@ -40,7 +46,7 @@
 | `b2b.store_assistant.get_retail_info` | `POST /wxa/business/getretailinfo` | [getRetailInfo](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailinfo.md) |
 | `b2b.store_assistant.get_retail_open_id_list` | `POST /wxa/business/getretailopenidlist` | [getRetailOpenidList](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailopenidlist.md) |
 | `b2b.store_assistant.retail_business_apply` | `POST /wxa/business/retailbusinessapply` | [retailBusinessApply](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_retailbusinessapply.md) |
-| `virtual_payment.bind_transfer_accout` | `POST /xpay/bind_transfer_accout` | [bind_transfer_accout](https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_bind_transfer_accout.md) |
+| `virtual_payment.bind_transfer_account` | `POST /xpay/bind_transfer_accout` | [bind_transfer_accout](https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_bind_transfer_accout.md) |
 | `virtual_payment.cancel_currency_pay` | `POST /xpay/cancel_currency_pay` | [cancel_currency_pay](https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_cancel_currency_pay.md) |
 | `virtual_payment.cancel_subscribe_contract` | `POST /xpay/cancel_subscribe_contract` | [cancel_subscribe_contract](https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_cancel_subscribe_contract.md) |
 | `virtual_payment.complete_complaint` | `POST /xpay/complete_complaint` | [complete_complaint](https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_complete_complaint.md) |
@@ -475,6 +481,7 @@
 | [waybill_evaluate_agent](https://developers.weixin.qq.com/miniprogram/dev/server/event_push/express/provider/rate_my_brother.md) | `waybill_evaluate_agent` |
 | [add_single_waybill](https://developers.weixin.qq.com/miniprogram/dev/server/event_push/express/provider/shipping_capacity_order.md) | `add_single_waybill` |
 | [waybill_complaint](https://developers.weixin.qq.com/miniprogram/dev/server/event_push/express/provider/user_complaints.md) | `waybill_complaint` |
+| [wxa_media_check](https://developers.weixin.qq.com/miniprogram/dev/server/API/sec-center/sec-check/api_mediacheckasync.md) | `success`，按请求返回的 `trace_id` 关联检测结果 |
 | [wxa_comment_bad_score](https://developers.weixin.qq.com/miniprogram/dev/server/event_push/guarantee/negative.md) | `success` |
 | [wxalive_push_message_notify](https://developers.weixin.qq.com/miniprogram/dev/server/event_push/liveplayer/longterm_subscription.md) | `success` |
 | [wxalive_follow_notify](https://developers.weixin.qq.com/miniprogram/dev/server/event_push/liveplayer/status_synchronization.md) | `success` |

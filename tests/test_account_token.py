@@ -1,7 +1,7 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
 from operator import attrgetter
-from threading import Barrier
+from threading import Barrier, Event
 
 import httpx
 import pytest
@@ -94,10 +94,15 @@ def test_concurrent_token_requests_and_shared_account_cache():
     issued = []
     store = MemoryTokenStore()
     start = Barrier(4)
+    duplicate = Event()
 
     def handler(request):
         appid = json.loads(request.content)["appid"]
         issued.append(appid)
+        if appid == "a":
+            if issued.count("a") > 1:
+                duplicate.set()
+            duplicate.wait(timeout=0.2)
         return httpx.Response(
             200, json={"access_token": appid + "-token", "expires_in": 7200}
         )
@@ -109,17 +114,40 @@ def test_concurrent_token_requests_and_shared_account_cache():
                 app_id=appid, secret_id="s", token_store=store, http_client=http
             )
 
-        first = client("a")
+        clients = [client("a"), client("a")]
 
-        def read(_):
+        def read(i):
             start.wait(timeout=5)
-            return first.get_access_token()
+            return clients[i % len(clients)].get_access_token()
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             assert list(pool.map(read, range(4))) == ["a-token"] * 4
         assert client("a").get_access_token() == "a-token"
         assert client("b").get_access_token() == "b-token"
     assert issued == ["a", "b"]
+
+
+@pytest.mark.parametrize(
+    "client_type,resource",
+    [
+        (OfficialAccountClient, "base.get_callback_ip"),
+        (MiniAppClient, "open_api_mgnt.get_callback_ip"),
+        (ChannelsClient, "basic.get_callback_ip"),
+        (StoreClient, "talent.basics.get_callback_ip"),
+    ],
+)
+def test_account_resources_reject_token_from_http_defaults(client_type, resource):
+    def handle(req):
+        assert req.url.params["access_token"] == "explicit"
+        return httpx.Response(200, json={})
+
+    with httpx.Client(
+        params={"access_token": "default"}, transport=httpx.MockTransport(handle)
+    ) as http:
+        client = client_type(app_id="a", secret_id="s", http_client=http)
+        with pytest.raises(ValueError, match="access_token"):
+            attrgetter(resource)(client)()
+        assert client.request("GET", "/raw", params={"access_token": "explicit"}) == {}
 
 
 @pytest.mark.parametrize(

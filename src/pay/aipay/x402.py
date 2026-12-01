@@ -16,7 +16,7 @@ from wechat_sdk.pay.aipay.models.x402 import X402PrepayRequest, X402PrepayRespon
 from ..._transport import ClientSession, send_http
 from ...core import BaseWeChatAPI
 from ..result_processor import PAY_SYSTEM_CODES
-from ..utils._payment import signature_input
+from ..utils._payment import build_payment_request, signature_input
 from .exceptions import X402APIError, X402NetworkError, X402SystemError
 from .response_decoder import ResponseDecoder
 from .result_processor import ResultProcessor
@@ -125,7 +125,9 @@ class X402Client(ClientSession):
         if "Authorization" in headers or "Host" in headers:
             raise ValueError("Authorization and Host are managed by X402Client")
         headers.setdefault("Accept", "application/json")
-        request = self._client.build_request(method, url, headers=headers, **options)
+        request = build_payment_request(
+            self._client, method, url, headers=headers, **options
+        )
         timestamp, nonce, message = signature_input(request)
         key = self._credential
         signature = base64.b64encode(

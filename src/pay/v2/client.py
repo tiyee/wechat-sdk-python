@@ -9,8 +9,7 @@ import secrets
 import ssl
 import time
 import xml.etree.ElementTree as ET
-from functools import partial
-from typing import Any, Callable, Optional, overload
+from typing import Any, Callable, Mapping, Optional, overload
 
 import httpx
 from cryptography.hazmat.primitives import padding
@@ -24,10 +23,7 @@ from ..._transport import (
     ClientSession,
     raise_http_error,
     send_http,
-    send_with_retries,
 )
-from ...core.response_decoder import decode_body
-from ...core.session import add_access_token
 from ..result_processor import PAY_SYSTEM_CODES
 from ._resource import V2Resource
 from .api import PayResources
@@ -172,30 +168,32 @@ class PayV2Client(PayResources, ClientSession):
         path: str,
         *,
         api=None,
-        inject_access_token=True,
-        allow_retry=True,
-        allow_binary=False,
-        allow_csv=False,
+        data: Optional[Mapping[str, Any]] = None,
+        json: Optional[Mapping[str, Any]] = None,
+        require_cert: bool = False,
         response_decoder=None,
         result_processor=None,
-        **options,
     ):
-        url = (api or self.api_class)._url(path)
-        if options.pop("follow_redirects", False):
-            raise ValueError("WeChat API requests cannot follow redirects")
-        if inject_access_token:
-            add_access_token(self, url, options)
-        handle_response = partial(
-            self._handle_result,
-            method=method,
-            url=url,
+        """Send the business fields from data (or json) as signed V2 XML.
+
+        Known certificate endpoints use merchant TLS automatically. Set
+        require_cert for an additional endpoint that requires a certificate.
+        """
+        if method.upper() != "POST":
+            raise ValueError("WeChat Pay V2 XML requests require POST")
+        if data is not None and json is not None:
+            raise ValueError("Provide V2 business fields in either data or json")
+        values = data if json is None else json
+        if values is not None and not isinstance(values, Mapping):
+            raise TypeError("V2 business fields must be a mapping")
+        if api is None:
+            api = type(self.face) if path == _FACE else self.api_class
+        return self._post_xml(
+            api._url(path),
+            values if values is not None else {},
+            require_cert=require_cert,
             result_processor=result_processor,
-            allow_binary=allow_binary,
-            allow_csv=allow_csv,
             response_decoder=response_decoder,
-        )
-        return send_with_retries(
-            self, method, url, handle_response, allow_retry=allow_retry, **options
         )
 
     @property
@@ -214,9 +212,13 @@ class PayV2Client(PayResources, ClientSession):
     def sign(self, fields, algorithm: str = "HMAC-SHA256") -> str:
         return sign_fields(fields, self._key, algorithm)
 
-    def _call(self, url, values, *, response_decoder=None, result_processor=None):
+    def _post_xml(
+        self, url, values, *, require_cert, response_decoder, result_processor
+    ):
         path = url.path
-        http = self._cert_client if path in _CERT_PATHS else self._client
+        http = (
+            self._cert_client if require_cert or path in _CERT_PATHS else self._client
+        )
         if http is None:
             raise ValueError("This V2 endpoint requires a merchant TLS certificate")
         params = {k: v for k, v in values.items() if v is not None}
@@ -237,6 +239,7 @@ class PayV2Client(PayResources, ClientSession):
             "app_id",
             "mchid",
             "api_key",
+            "sign",
             "cert",
             "secret_id",
         } & values.keys():
@@ -288,30 +291,7 @@ class PayV2Client(PayResources, ClientSession):
             response_decoder=response_decoder,
         )
 
-    def _parse_response(self, response, path, *, algorithm=None, **kwargs):
-        if (
-            algorithm is None
-            and path not in _FILES
-            and not response.content.lstrip().startswith(b"<")
-        ):
-            data = decode_body(self, response, **kwargs)
-            if isinstance(data, dict):
-                self.result_processor.check_error(path, data, response.status_code)
-            if not response.is_success:
-                raise_http_error(self, response.status_code)
-            if isinstance(data, dict) or (
-                isinstance(data, bytes)
-                and (
-                    kwargs.get("allow_binary")
-                    or kwargs.get("allow_csv")
-                    or kwargs.get("response_decoder") is not None
-                )
-            ):
-                return data
-            raise self.system_error(
-                "WeChat response must be a JSON object",
-                status_code=response.status_code,
-            )
+    def _parse_response(self, response, path, *, algorithm, response_decoder=None):
         status = response.status_code
         content = response.content
         if (
@@ -320,11 +300,10 @@ class PayV2Client(PayResources, ClientSession):
             and content
             and not content.removeprefix(b"\xef\xbb\xbf").lstrip().startswith(b"<")
         ):
-            decoder = kwargs.get("response_decoder")
             return (
                 self.response_decoder.bill(response)
-                if decoder is None
-                else decoder(response)
+                if response_decoder is None
+                else response_decoder(response)
             )
         try:
             data = self.response_decoder.xml(response)
@@ -339,9 +318,7 @@ class PayV2Client(PayResources, ClientSession):
             if (
                 not isinstance(signature, str)
                 or not signature.isascii()
-                or not hmac.compare_digest(
-                    self.sign(data, algorithm or "MD5"), signature
-                )
+                or not hmac.compare_digest(self.sign(data, algorithm), signature)
             ):
                 raise PayV2CryptoError("Invalid V2 response signature")
         app_key = (
@@ -360,12 +337,11 @@ class PayV2Client(PayResources, ClientSession):
         self.result_processor.check_errcode(data, status)
         if not response.is_success:
             raise_http_error(self, status)
-        decoder = kwargs.get("response_decoder")
-        if decoder is not None and decoder not in (
+        if response_decoder is not None and response_decoder not in (
             self.response_decoder.xml,
             self.response_decoder.bill,
         ):
-            return decoder(response)
+            return response_decoder(response)
         return data
 
     @validate_request

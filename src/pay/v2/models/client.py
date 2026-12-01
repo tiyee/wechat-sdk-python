@@ -16,7 +16,9 @@ class DecryptRefundNotificationResponse(BaseResponse):
     settlement_refund_fee: str = Field(description="退款金额")
     refund_status: str = Field(description="退款状态")
     success_time: Optional[str] = Field(None, description="退款成功时间")
-    refund_recv_accout: str = Field(description="退款入账账户")
+    refund_recv_account: str = Field(
+        alias="refund_recv_accout", description="退款入账账户"
+    )
     refund_account: str = Field(description="退款资金来源")
     refund_request_source: str = Field(description="退款发起来源")
     cash_refund_fee: str = Field(description="用户退款金额")

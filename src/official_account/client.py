@@ -1,5 +1,6 @@
 """Client for WeChat official account APIs."""
 
+from time import time
 from typing import Optional
 
 import httpx
@@ -128,12 +129,33 @@ class OfficialAccountClient(_APIEncryptionMixin, AccountTokenSession):
         app_id = self._require_credential("app_id")
         return f"oauth_access_token:{app_id}:{open_id}"
 
-    def _store_oauth_token(self, open_id: str, token: str) -> None:
-        if open_id and token:
-            self.token_store.set(self._oauth_token_key(open_id), token)
+    def _store_oauth_token(
+        self, open_id: str, token: str, expires_in: int = 7200
+    ) -> None:
+        if not open_id or not token:
+            return
+        key = self._oauth_token_key(open_id)
+        expires_at = time() + expires_in
+        record = f"oauth-v1:{expires_at}:{token}"
+        store_with_expiry = getattr(self.token_store, "set_with_expiry", None)
+        if store_with_expiry is not None:
+            store_with_expiry(key, record, expires_at)
+        else:
+            self.token_store.set(key, record)
 
     def _oauth_token(self, open_id: str) -> str:
-        token = self.token_store.get(self._oauth_token_key(open_id))
-        if not token:
-            raise ValueError("Obtain a web OAuth access token for this OpenID first")
-        return token
+        key = self._oauth_token_key(open_id)
+        record = self.token_store.get(key)
+        if record:
+            if not record.startswith("oauth-v1:"):
+                # 旧版及外部存储写入的原始凭据由其提供方管理有效期。
+                return record
+            _, expires_at, token = record.split(":", 2)
+            if time() < float(expires_at):
+                return token
+            # 过期时间已经使旧记录失效。只有存储支持原子比较删除时才清理，
+            # 避免较早的读取覆盖其他实例刚刷新的用户凭据。
+            discard = getattr(self.token_store, "discard_if_equal", None)
+            if discard is not None:
+                discard(key, record)
+        raise ValueError("Obtain or refresh a web OAuth access token for this OpenID")

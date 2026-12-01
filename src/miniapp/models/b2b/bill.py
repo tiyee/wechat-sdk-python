@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONObject
 from wechat_sdk.core.models import StatusResponse as StatusResponse
@@ -450,6 +450,12 @@ class GetOrderRequest(BaseRequest):
         max_length=32,
         description="B2B 支付订单号（1 至 32 个字符），与 out_trade_no 二选一。",
     )
+
+    @model_validator(mode="after")
+    def check_order_identifier(self):
+        if (self.order_id is None) == (self.out_trade_no is None):
+            raise ValueError("order_id 与 out_trade_no 必须二选一")
+        return self
 
 
 class GetRefundRequest(BaseRequest):

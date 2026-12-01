@@ -24,10 +24,10 @@
 {"method":"leads_live.get_finder_live_leads_data","verb":"POST","path":"/channels/finderlive/get_finder_live_leads_data","query":{"access_token":"stored"},"body":{"start_time":1700000000,"end_time":1700000060,"source_type":0}}
 {"method":"live_dashboard.get_live_list","verb":"POST","path":"/channels/livedashboard/getlivelist","query":{"access_token":"stored"},"body":{"ds":20240520}}
 {"method":"live_dashboard.get_live_data","verb":"POST","path":"/channels/livedashboard/getlivedata","query":{"access_token":"stored"},"body":{"export_id":"live-1"}}
-{"method":"compass.get_finder_overall","verb":"POST","path":"/channels/ec/compass/finder/overall/get","body":{"ds":"20240520"}}
-{"method":"compass.get_finder_product_data","verb":"POST","path":"/channels/ec/compass/finder/product/data/get","body":{"ds":"20240520"}}
-{"method":"compass.get_finder_product_list","verb":"POST","path":"/channels/ec/compass/finder/product/list/get","body":{"ds":"20240520"}}
-{"method":"compass.get_finder_sale_profile_data","verb":"POST","path":"/channels/ec/compass/finder/sale/profile/data/get","body":{"ds":"20240520","type":1}}
+{"method":"compass.get_finder_overall","verb":"POST","path":"/channels/ec/compass/finder/overall/get","query":{"access_token":"stored"},"body":{"ds":"20240520"}}
+{"method":"compass.get_finder_product_data","verb":"POST","path":"/channels/ec/compass/finder/product/data/get","query":{"access_token":"stored"},"body":{"ds":"20240520"}}
+{"method":"compass.get_finder_product_list","verb":"POST","path":"/channels/ec/compass/finder/product/list/get","query":{"access_token":"stored"},"body":{"ds":"20240520"}}
+{"method":"compass.get_finder_sale_profile_data","verb":"POST","path":"/channels/ec/compass/finder/sale/profile/data/get","query":{"access_token":"stored"},"body":{"ds":"20240520","type":1}}
 {"method":"local_life.shop.add_local_product","verb":"POST","path":"/channels/ec/product/locallife/add","query":{"access_token":"stored"},"body":{"out_product_id":"merchant-product","product_type":1,"product_name":"测试团购券","category_id":"545201","brand_id":"10010719","head_imgs":["https://mmecimage.cn/p/test"],"product_qua_infos":[{"qua_id":1,"qua_url":["https://mmecimage.cn/p/q"]}],"verify_page":{"appid":"verify-app","path":"pages/redeem"},"verify_at_store":0,"code_source_type":2,"attr_kv_map":{"voucher_amount":"100"},"skus":[{"sale_price":9900}]}}
 {"method":"local_life.shop.listing_product","verb":"POST","path":"/channels/ec/product/listing","query":{"access_token":"stored"},"body":{"product_id":"100000000000000001"}}
 {"method":"local_life.shop.cancel_audit_product","verb":"POST","path":"/channels/ec/product/audit/cancel","query":{"access_token":"stored"},"body":{"product_id":"100000000000000001"}}

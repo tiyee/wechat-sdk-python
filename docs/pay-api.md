@@ -39,7 +39,6 @@
 | `med_ins.refunds.notify` | `POST /v3/med-ins/refunds/notify` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4016781561.md) |
 | `pay_score.service_order.create_order` | `POST /v3/payscore/serviceorder` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012587900.md) |
 | `pay_score.service_order.get_order` | `GET /v3/payscore/serviceorder` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012587902.md) |
-| `pay_score.service_order.get_order` | `GET /v3/payscore/serviceorder` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012587902.md) |
 | `pay_score.service_order.cancel` | `POST /v3/payscore/serviceorder/{out_order_no}/cancel` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012587905.md) |
 | `pay_score.service_order.complete` | `POST /v3/payscore/serviceorder/{out_order_no}/complete` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012587955.md) |
 | `pay_score.service_order.update_amount` | `POST /v3/payscore/serviceorder/{out_order_no}/modify` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012587957.md) |
@@ -121,7 +120,6 @@
 | `security.echo` | `POST /v3/security/echo` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4014551946.md) |
 | `certificates.get_certificates` | `GET /v3/certificates` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012551764.md) |
 | `offline_face_mch.organizations.get_organizations` | `GET /v3/offlinefacemch/organizations` | [详情](https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html) |
-| `offline_face_mch.organizations.get_organizations` | `GET /v3/offlinefacemch/organizations` | [详情](https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html) |
 | `offline_face_mch.tokens.create_token` | `POST /v3/offlinefacemch/tokens` | [详情](https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html) |
 | `offline_face_mch.organizations.get_user` | `GET /v3/offlinefacemch/organizations/{organization_id}/users/out-user-id/{out_user_id}` | [详情](https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html) |
 | `offline_face_mch.organizations.update_user` | `PATCH /v3/offlinefacemch/organizations/{organization_id}/users/out-user-id/{out_user_id}` | [详情](https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html) |
@@ -136,7 +134,6 @@
 | `offline_face.repayment_url.create_url` | `POST /v3/offlineface/repayment-url` | [详情](https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html) |
 | `transactions.jsapi.prepay` | `POST /v3/pay/transactions/jsapi` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012791897.md) |
 | `combine_transactions.jsapi.prepay` | `POST /v3/combine-transactions/jsapi` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012556931.md) |
-| `med_ins.orders.create_order` | `POST /v3/med-ins/orders` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4016781466.md) |
 | `frontend.payment` | — | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012791898.md) |
 | `frontend.medical` | — | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4016781545.md) |
 | `frontend.transfer` | — | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012716430.md) |

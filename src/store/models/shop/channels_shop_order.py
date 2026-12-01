@@ -1,6 +1,7 @@
 from typing import Annotated, List, Optional, Union
 
-from pydantic import Field, model_validator
+from pydantic import BeforeValidator, Field, model_validator
+from typing_extensions import Required
 
 from wechat_sdk.core.models import (
     BaseRequest,
@@ -1017,11 +1018,26 @@ class SetBlindBoxItemResponse(BaseResponse):
     )
 
 
+def _numeric_order_id(value: object) -> object:
+    if isinstance(value, str) and value.isascii() and value.isdecimal():
+        return int(value)
+    return value
+
+
+# The list returns decimal strings; these update endpoints specify a JSON number.
+NumericOrderId = Annotated[int, BeforeValidator(_numeric_order_id)]
+
+
+class OrderTimeRange(RequestFields, total=False):
+    start_time: Required[int]
+    end_time: Required[int]
+
+
 class GetOrderListRequest(BaseRequest):
-    create_time_range: Optional[JSONObject] = Field(
+    create_time_range: Optional[RequestObject[OrderTimeRange]] = Field(
         None, description="订单创建时间范围，时间范围至少填一个。"
     )
-    update_time_range: Optional[JSONObject] = Field(
+    update_time_range: Optional[RequestObject[OrderTimeRange]] = Field(
         None, description="订单更新时间范围，时间范围至少填一个。"
     )
     status: Optional[int] = Field(None, description="订单状态，具体枚举值请参考下文。")
@@ -1032,6 +1048,17 @@ class GetOrderListRequest(BaseRequest):
     )
     page_size: Optional[int] = Field(None, le=100, description="每页数量(不超过100)。")
     next_key: Optional[str] = Field(None, description="分页参数，上一页请求返回。")
+
+    @model_validator(mode="after")
+    def validate_time_ranges(self):
+        if self.create_time_range is None and self.update_time_range is None:
+            raise ValueError("Provide create_time_range or update_time_range")
+        for period in (self.create_time_range, self.update_time_range):
+            if period is not None:
+                check_timestamp_span(
+                    period["start_time"], period["end_time"], 7 * 86400
+                )
+        return self
 
 
 class GetOrderRequest(BaseRequest):
@@ -1054,7 +1081,7 @@ class SearchOrderRequest(BaseRequest):
 
 
 class ChangeOrderPriceRequest(BaseRequest):
-    order_id: int = Field(description="订单id，可通过获取订单列表接口获取。")
+    order_id: NumericOrderId = Field(description="订单id，可通过获取订单列表接口获取。")
     change_order_infos: List[JSONObject] = Field(description="商品信息。")
     change_express: bool = Field(description="是否修改运费。")
     express_fee: Optional[int] = Field(
@@ -1078,12 +1105,12 @@ class ChangeMerchantNotesRequest(BaseRequest):
 
 
 class ChangeOrderAddressRequest(BaseRequest):
-    order_id: int = Field(description="订单id，可通过获取订单列表接口获取。")
+    order_id: NumericOrderId = Field(description="订单id，可通过获取订单列表接口获取。")
     user_address: JSONObject = Field(description="新地址。")
 
 
 class ChangeDeliveryInfoRequest(BaseRequest):
-    order_id: int = Field(description="订单id，可通过获取订单列表接口获取。")
+    order_id: NumericOrderId = Field(description="订单id，可通过获取订单列表接口获取。")
     delivery_list: Optional[List[JSONObject]] = Field(
         None, description="整单物流信息，不支持拆单。"
     )

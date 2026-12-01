@@ -1,6 +1,7 @@
 import base64
 import datetime
 import re
+import time
 
 import httpx
 import pytest
@@ -23,7 +24,7 @@ def keys():
 
 def cert(key, serial):
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "test")])
-    now = datetime.datetime.utcnow()
+    now = datetime.datetime.now(datetime.timezone.utc)
     return (
         x509.CertificateBuilder()
         .subject_name(name)
@@ -92,12 +93,35 @@ def test_credentials_from_files_and_encryption(tmp_path, keys):
         MerchantCredential.from_pem_files("123", merchant_cert, private)
 
 
-def test_request_signs_exact_bytes_and_verifies_response(keys):
+@pytest.mark.parametrize(
+    "defaults,params",
+    [
+        ({}, {}),
+        ({"language": "zh", "cursor": "client"}, None),
+        ({"language": "zh", "cursor": "client"}, {"limit": 3, "filter": ["x", "y"]}),
+    ],
+)
+def test_request_signs_exact_bytes_and_verifies_response(
+    keys, monkeypatch, defaults, params
+):
+    monkeypatch.setattr(time, "time", lambda: 123)
     merchant_key, platform_key = keys
     merchant = MerchantCredential("123", "ABC", merchant_key)
     platform = PlatformCredential("PUB_KEY_ID_123", platform_key.public_key())
+    path = "/v3/example?cursor=A%2fb&filter=a&filter=b"
 
     def handler(req):
+        if defaults:
+            assert req.url.params["cursor"] == "A/b"
+            assert req.url.params["language"] == "zh"
+            assert req.url.params.get_list("filter") == (
+                ["x", "y"] if params else ["a", "b"]
+            )
+            if params:
+                assert req.url.params["limit"] == "3"
+        else:
+            assert req.url.raw_path == path.encode()
+        assert req.headers["Wechatpay-Serial"] == platform.identifier
         auth = dict(re.findall(r'(\w+)="([^"]+)"', req.headers["Authorization"]))
         message = b"\n".join(
             [
@@ -132,9 +156,9 @@ def test_request_signs_exact_bytes_and_verifies_response(keys):
             },
         )
 
-    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+    with httpx.Client(transport=httpx.MockTransport(handler), params=defaults) as http:
         client = PayClient(merchant=merchant, platforms=[platform], http_client=http)
-        assert client.request("POST", "/v3/example?foo=bar", json={"name": "test"}) == {
+        assert client.request("POST", path, params=params, json={"name": "test"}) == {
             "success": True
         }
         with pytest.raises(PayCryptoError):

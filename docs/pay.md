@@ -92,6 +92,8 @@ image = images.get_image(media_id=media_id)
 
 ## 接收入站通知
 
+V3 客户端按 `Wechatpay-Serial` 选择可信凭据，校验同步应答和回调通知的签名，并允许签名时间戳与本机时间最多相差五分钟。平台证书切换到微信支付公钥的灰度期间，配置新公钥和旧证书，并通过 `wechat_pay_serial` 选中新公钥 ID。普通下单和查单也会在请求头携带该 ID。[微信支付公钥切换说明](https://pay.weixin.qq.com/doc/v3/merchant/4013038816.md)
+
 构造 `PayClient` 时传入商户配置的 32 字节 `api_v3_key`。回调处理器按自己的 URL 指定 `scenario`，传入原始请求头和原始请求体。解析结果保留通知 ID、事件类型和加密资源，解密后的业务对象在 `plaintext` 中。
 
 ```python
@@ -178,5 +180,7 @@ with PayV2Client(
 ```
 
 付款码扣款超时或返回 `USERPAYING`、`SYSTEMERROR` 时，保留原单号，调用 `v2.order_query.get_order(out_trade_no=order_no)` 核对状态，再将最终结果返回终端。退款、撤销、资金账单和红包走商户证书连接。V2 退款通知将原始 XML 传给 `v2.decrypt_refund_notification`，持久化退款结果后用 `v2.refund_acknowledgement()` 返回 XML。校园离线刷脸使用 API v3 的 `offline_face_mch` 和 `offline_face` 资源。
+
+V2 通用调用接收业务字段字典，例如 `v2.request("POST", "/pay/orderquery", data={"out_trade_no": order_no})`。客户端补充账号信息，按 V2 协议签名并发送 XML。已封装的证书接口自动选择商户证书连接。扩展使用相同商户字段和签名规则的 XML 接口时，若官方要求双向 TLS，传入 `require_cert=True`。解密退款通知后，可用 `refund_recv_account` 读取退款入账账户，导出的协议字段保留微信使用的 `refund_recv_accout`。
 
 医保一码付需要省中台先解码，再查询一码付状态并取得自费付款凭据。微信直连扣款复用上面的 V2 付款码接口。省中台或收单机构提供的实际地址、请求契约和测试环境是这一段联调的前置条件。

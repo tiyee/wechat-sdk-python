@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wechat-sdk-python"
-version = "0.1.4"
-description = "A Python SDK foundation for WeChat APIs"
+version = "1.0.0"
+description = "Synchronous Python SDK for WeChat, WeCom and WeChat Pay APIs"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "TiyeeJiang" }]
 keywords = ["wechat", "weixin", "sdk", "api"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
