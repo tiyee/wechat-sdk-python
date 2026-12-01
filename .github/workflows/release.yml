@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     if: github.event.deleted == false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # setup-python provides Python 3.9 x64 on this image.
     permissions:
       contents: read
     steps:
