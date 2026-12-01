@@ -85,7 +85,7 @@ class UserConfirmAuthorizationAPI(PayResource):
         :type out_authorization_no: str
         :param is_display_authorization: 是否展示用户授权信息。
         :type is_display_authorization: Optional[bool]
-        :returns: GetAuthorizationResponse 对象，包含 out_authorization_no、openid、user_display_name、authorization_id 等字段。
+        :returns: GetAuthorizationResponse 对象，包含 out_authorization_no、open_id、user_display_name、authorization_id 等字段。
         :rtype: GetAuthorizationResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4014399423.md
@@ -108,7 +108,7 @@ class UserConfirmAuthorizationAPI(PayResource):
 
         :param out_authorization_no: 商户侧授权单号。
         :type out_authorization_no: str
-        :returns: CloseResponse 对象，包含 out_authorization_no、openid、user_display_name、authorization_id 等字段。
+        :returns: CloseResponse 对象，包含 out_authorization_no、open_id、user_display_name、authorization_id 等字段。
         :rtype: CloseResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4015653811.md

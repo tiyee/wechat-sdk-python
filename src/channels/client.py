@@ -12,11 +12,11 @@ from .api._api import ChannelsAPI
 from .api.basic import BasicAPI
 from .api.compass import CompassAPI
 from .api.leads import LeadsAPI
-from .api.leadslive import LeadsLiveAPI
+from .api.leads_live import LeadsLiveAPI
 from .api.live import LiveAPI
-from .api.livedashboard import LiveDashboardAPI
-from .api.locallife import LocalLife
-from .api.windowproduct import WindowProductAPI
+from .api.live_dashboard import LiveDashboardAPI
+from .api.local_life import LocalLife
+from .api.window_product import WindowProductAPI
 from .exceptions import ChannelsAPIError, ChannelsNetworkError, ChannelsSystemError
 from .response_decoder import ResponseDecoder
 from .result_processor import ResultProcessor

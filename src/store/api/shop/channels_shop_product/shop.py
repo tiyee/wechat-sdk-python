@@ -804,7 +804,7 @@ class ShopAPI(StoreAPI):
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。
         :type wecom_user_id: Optional[str]
-        :returns: GetProductH5UrlResponse 对象中的 product_h5url 表示商品 H5 短链。
+        :returns: GetProductH5UrlResponse 对象中的 product_h5_url 表示商品 H5 短链。
         :rtype: GetProductH5UrlResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproducth5url.md
@@ -838,7 +838,7 @@ class ShopAPI(StoreAPI):
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。
         :type wecom_user_id: Optional[str]
-        :returns: GetProductTagLinkResponse 对象中的 product_taglink 表示商品微信口令（只支持微信内打开）。
+        :returns: GetProductTagLinkResponse 对象中的 product_tag_link 表示商品微信口令（只支持微信内打开）。
         :rtype: GetProductTagLinkResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproducttaglink.md
@@ -876,7 +876,7 @@ class ShopAPI(StoreAPI):
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。
         :type wecom_user_id: Optional[str]
-        :returns: GetProductQrCodeResponse 对象中的 product_qrcode 表示商品二维码链接。
+        :returns: GetProductQrCodeResponse 对象中的 product_qr_code 表示商品二维码链接。
         :rtype: GetProductQrCodeResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductqrcode.md
@@ -915,7 +915,7 @@ class ShopAPI(StoreAPI):
         :type expire: int
         :param ext_info: 附加信息。
         :type ext_info: Optional[str]
-        :returns: GetProductSchemeResponse 对象中的 openlink 表示商品跳转 scheme 码。
+        :returns: GetProductSchemeResponse 对象中的 open_link 表示商品跳转 scheme 码。
         :rtype: GetProductSchemeResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductscheme.md

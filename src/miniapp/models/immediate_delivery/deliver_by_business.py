@@ -37,20 +37,34 @@ class DeliveryOrderInfo(RequestFields, total=False):
 
 
 class AbnormalConfirmResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
 
 
 class AddLocalOrderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
     fee: Optional[int] = Field(
         None, description="实际运费(单位：元)，运费减去优惠券费用"
     )
-    deliverfee: Optional[JSONNumber] = Field(None, description="运费(单位：元)")
-    couponfee: Optional[JSONNumber] = Field(None, description="优惠券费用(单位：元)")
+    deliver_fee: Optional[JSONNumber] = Field(
+        None, alias="deliverfee", description="运费(单位：元)"
+    )
+    coupon_fee: Optional[JSONNumber] = Field(
+        None, alias="couponfee", description="优惠券费用(单位：元)"
+    )
     tips: Optional[JSONNumber] = Field(None, description="小费(单位：元)")
-    insurancfee: Optional[JSONNumber] = Field(None, description="保价费(单位：元)")
+    insurance_fee: Optional[JSONNumber] = Field(
+        None, alias="insurancfee", description="保价费(单位：元)"
+    )
     distance: Optional[int] = Field(None, description="配送距离(整数单位：米)")
     waybill_id: Optional[str] = Field(None, description="配送单号")
     order_status: Optional[int] = Field(None, description="配送状态")
@@ -62,18 +76,30 @@ class AddLocalOrderResponse(BaseResponse):
 
 
 class AddTipsResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
 
 
 class BindLocalAccountResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
 
 
 class CancelLocalOrderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
     deduct_fee: Optional[int] = Field(
         None, description="扣除的违约金(单位：元)，精确到分"
     )
@@ -86,8 +112,12 @@ class GetAllImmeDeliveryList(BaseResponse):
 
 
 class GetAllImmeDeliveryResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
     list: Optional[List[GetAllImmeDeliveryList]] = Field(
         None, description="配送公司列表"
     )
@@ -102,16 +132,24 @@ class GetBindAccountShopList(BaseResponse):
 
 
 class GetBindAccountResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="力返回的错误描述"
+    )
     shop_list: Optional[list[GetBindAccountShopList]] = Field(
         None, description="绑定的商家签约账号列表"
     )
 
 
 class GetLocalOrderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
     order_status: Optional[int] = Field(None, description="配送状态")
     waybill_id: Optional[str] = Field(None, description="配送单号")
     rider_name: Optional[str] = Field(None, description="骑手姓名")
@@ -129,27 +167,43 @@ class GetLocalOrderResponse(BaseResponse):
 
 
 class MockUpdateOrderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
 
 
 class OpenDeliveryResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
 
 
 class PreAddOrderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
     fee: Optional[int] = Field(
         None, description="实际运费(单位：元)，运费减去优惠券费用"
     )
-    deliverfee: Optional[JSONNumber] = Field(None, description="运费(单位：元)")
+    deliver_fee: Optional[JSONNumber] = Field(
+        None, alias="deliverfee", description="运费(单位：元)"
+    )
     coupon_fee: Optional[JSONNumber] = Field(
         None, alias="couponFee", description="优惠券费用(单位：元)"
     )
     tips: Optional[JSONNumber] = Field(None, description="小费(单位：元)")
-    insurancefee: Optional[JSONNumber] = Field(None, description="保价费(单位：元)")
+    insurance_fee: Optional[JSONNumber] = Field(
+        None, alias="insurancefee", description="保价费(单位：元)"
+    )
     distance: Optional[int] = Field(
         None,
         description="配送距离(单位：米)预计骑手接单时间，单位秒，比如5分钟，就填300, 无法预计填0",
@@ -161,13 +215,21 @@ class PreAddOrderResponse(BaseResponse):
     dispatch_duration: Optional[int] = Field(
         None, description="预计骑手接单时间，单位秒，比如5分钟，就填300, 无法预计填0"
     )
-    couponfee: Optional[int] = Field(None, description="优惠券金额")
-    insurancfee: Optional[int] = Field(None, description="保险费用")
+    coupon_amount: Optional[int] = Field(
+        None, alias="couponfee", description="优惠券金额"
+    )
+    insurance_cost: Optional[int] = Field(
+        None, alias="insurancfee", description="保险费用"
+    )
 
 
 class PreCancelOrderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
     deduct_fee: Optional[int] = Field(
         None, description="预计扣除的违约金(单位：元)，精确到分"
     )
@@ -175,20 +237,34 @@ class PreCancelOrderResponse(BaseResponse):
 
 
 class RealMockUpdateOrderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
 
 
 class ReorderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
-    resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="运力返回的错误码"
+    )
+    result_msg: Optional[str] = Field(
+        None, alias="resultmsg", description="运力返回的错误描述"
+    )
     fee: Optional[int] = Field(
         None, description="实际运费(单位：元)，运费减去优惠券费用"
     )
-    deliverfee: Optional[JSONNumber] = Field(None, description="运费(单位：元)")
-    couponfee: Optional[JSONNumber] = Field(None, description="优惠券费用(单位：元)")
+    deliver_fee: Optional[JSONNumber] = Field(
+        None, alias="deliverfee", description="运费(单位：元)"
+    )
+    coupon_fee: Optional[JSONNumber] = Field(
+        None, alias="couponfee", description="优惠券费用(单位：元)"
+    )
     tips: Optional[JSONNumber] = Field(None, description="小费(单位：元)")
-    insurancfee: Optional[JSONNumber] = Field(None, description="保价费(单位：元)")
+    insurance_fee: Optional[JSONNumber] = Field(
+        None, alias="insurancfee", description="保价费(单位：元)"
+    )
     distance: Optional[int] = Field(None, description="配送距离(整数单位：米)")
     waybill_id: Optional[str] = Field(None, description="配送单号")
     order_status: Optional[int] = Field(None, description="配送状态")

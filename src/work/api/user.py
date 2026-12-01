@@ -10,16 +10,16 @@ from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.user import (
     CheckMemberAuthBody,
     CheckMemberAuthResponse,
-    ConvertToOpenidResponse,
-    ConvertToUseridResponse,
+    ConvertToOpenIdResponse,
+    ConvertToUserIdResponse,
     CreateBody,
     CreateResponse,
     GetResponse,
-    GetuseridBody,
-    GetUseridByEmailBody,
-    GetUseridByEmailResponse,
-    GetuseridResponse,
-    GetuserinfoResponse,
+    GetUserIdBody,
+    GetUserIdByEmailBody,
+    GetUserIdByEmailResponse,
+    GetUserIdResponse,
+    GetUserInfoResponse,
     ListIdBody,
     ListIdResponse,
     ListMemberAuthBody,
@@ -27,7 +27,7 @@ from wechat_sdk.work.models.user import (
     ListResponse,
     ListSelectedTicketUserBody,
     ListSelectedTicketUserResponse,
-    SimplelistResponse,
+    SimpleListResponse,
     TfaSuccBody,
     UpdateBody,
 )
@@ -101,7 +101,7 @@ class UserAPI(WorkAPI):
     @renamed_keywords(userid="user_id")
     def convert_to_open_id(
         self, *, user_id: str, **fields: JSONValue
-    ) -> ConvertToOpenidResponse:
+    ) -> ConvertToOpenIdResponse:
         """接口英文名：convert_to_openid
 
         该接口用于userid转openid。
@@ -109,8 +109,8 @@ class UserAPI(WorkAPI):
         :type user_id: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
-        :returns: ConvertToOpenidResponse 对象，保留微信返回的业务字段。
-        :rtype: ConvertToOpenidResponse
+        :returns: ConvertToOpenIdResponse 对象，保留微信返回的业务字段。
+        :rtype: ConvertToOpenIdResponse
 
         https://developer.work.weixin.qq.com/document/path/90202
         """
@@ -118,13 +118,13 @@ class UserAPI(WorkAPI):
             "POST",
             "/cgi-bin/user/convert_to_openid",
             json={"userid": user_id, **fields},
-            result_processor=response_parser(ConvertToOpenidResponse),
+            result_processor=response_parser(ConvertToOpenIdResponse),
         )
 
     @renamed_keywords(openid="open_id")
     def convert_to_user_id(
         self, *, open_id: str, **fields: JSONValue
-    ) -> ConvertToUseridResponse:
+    ) -> ConvertToUserIdResponse:
         """接口英文名：convert_to_userid
 
         该接口用于openid转userid。
@@ -132,8 +132,8 @@ class UserAPI(WorkAPI):
         :type open_id: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
-        :returns: ConvertToUseridResponse 对象，保留微信返回的业务字段。
-        :rtype: ConvertToUseridResponse
+        :returns: ConvertToUserIdResponse 对象，保留微信返回的业务字段。
+        :rtype: ConvertToUserIdResponse
 
         https://developer.work.weixin.qq.com/document/path/90202
         """
@@ -141,7 +141,7 @@ class UserAPI(WorkAPI):
             "POST",
             "/cgi-bin/user/convert_to_userid",
             json={"openid": open_id, **fields},
-            result_processor=response_parser(ConvertToUseridResponse),
+            result_processor=response_parser(ConvertToUserIdResponse),
         )
 
     @renamed_keywords(userid="user_id")
@@ -208,53 +208,53 @@ class UserAPI(WorkAPI):
         )
 
     def get_user_id_by_email(
-        self, **fields: Unpack[GetUseridByEmailBody]
-    ) -> GetUseridByEmailResponse:
+        self, **fields: Unpack[GetUserIdByEmailBody]
+    ) -> GetUserIdByEmailResponse:
         """接口英文名：get_userid_by_email
 
         该接口用于邮箱获取userid。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUseridByEmailBody]
-        :returns: GetUseridByEmailResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUseridByEmailResponse
+        :type fields: Unpack[GetUserIdByEmailBody]
+        :returns: GetUserIdByEmailResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserIdByEmailResponse
 
         https://developer.work.weixin.qq.com/document/path/95895
         """
         return self._request(
             "POST",
             "/cgi-bin/user/get_userid_by_email",
-            json=self._checked_body(GetUseridByEmailBody, fields),
-            result_processor=response_parser(GetUseridByEmailResponse),
+            json=self._checked_body(GetUserIdByEmailBody, fields),
+            result_processor=response_parser(GetUserIdByEmailResponse),
         )
 
-    def get_user_id(self, **fields: Unpack[GetuseridBody]) -> GetuseridResponse:
+    def get_user_id(self, **fields: Unpack[GetUserIdBody]) -> GetUserIdResponse:
         """接口英文名：getuserid
 
         该接口用于手机号获取userid。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetuseridBody]
-        :returns: GetuseridResponse 对象，保留微信返回的业务字段。
-        :rtype: GetuseridResponse
+        :type fields: Unpack[GetUserIdBody]
+        :returns: GetUserIdResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserIdResponse
 
         https://developer.work.weixin.qq.com/document/path/95402
         """
         return self._request(
             "POST",
             "/cgi-bin/user/getuserid",
-            json=self._checked_body(GetuseridBody, fields),
-            result_processor=response_parser(GetuseridResponse),
+            json=self._checked_body(GetUserIdBody, fields),
+            result_processor=response_parser(GetUserIdResponse),
         )
 
-    def get_user_info(self, *, code: str) -> GetuserinfoResponse:
+    def get_user_info(self, *, code: str) -> GetUserInfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于通过授权码获取企业成员身份。
 
         :type code: str
-        :returns: GetuserinfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetuserinfoResponse
+        :returns: GetUserInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserInfoResponse
 
         https://developer.work.weixin.qq.com/document/path/91193
         """
@@ -263,7 +263,7 @@ class UserAPI(WorkAPI):
             "/cgi-bin/user/getuserinfo",
             params={"code": code},
             allow_retry=False,
-            result_processor=response_parser(GetuserinfoResponse),
+            result_processor=response_parser(GetUserInfoResponse),
         )
 
     def list(self, *, department_id: int) -> ListResponse:
@@ -345,14 +345,14 @@ class UserAPI(WorkAPI):
             result_processor=response_parser(ListSelectedTicketUserResponse),
         )
 
-    def simple_list(self, *, department_id: int) -> SimplelistResponse:
+    def simple_list(self, *, department_id: int) -> SimpleListResponse:
         """接口英文名：simplelist
 
         该接口用于获取部门成员。
 
         :type department_id: int
-        :returns: SimplelistResponse 对象，保留微信返回的业务字段。
-        :rtype: SimplelistResponse
+        :returns: SimpleListResponse 对象，保留微信返回的业务字段。
+        :rtype: SimpleListResponse
 
         https://developer.work.weixin.qq.com/document/path/90200
         """
@@ -360,7 +360,7 @@ class UserAPI(WorkAPI):
             "GET",
             "/cgi-bin/user/simplelist",
             params={"department_id": department_id},
-            result_processor=response_parser(SimplelistResponse),
+            result_processor=response_parser(SimpleListResponse),
         )
 
     def tfa_succ(self, **fields: Unpack[TfaSuccBody]) -> StatusResponse:

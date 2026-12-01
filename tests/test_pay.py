@@ -159,8 +159,8 @@ def test_payment_resources_require_their_protocol_client(keys):
     from wechat_sdk.pay.api.transactions import TransactionsAPI
     from wechat_sdk.pay.frontend import PayFrontend
     from wechat_sdk.pay.notifications import Notifications
-    from wechat_sdk.pay.v2.api.micropay import MicroPayAPI
-    from wechat_sdk.pay.v2.api.secapi import SecApiAPI
+    from wechat_sdk.pay.v2.api.micro_pay import MicroPayAPI
+    from wechat_sdk.pay.v2.api.sec_api import SecApiAPI
     from wechat_sdk.pay.v2.frontend import PayV2Frontend
 
     merchant_key, platform_key = keys

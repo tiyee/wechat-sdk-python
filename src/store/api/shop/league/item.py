@@ -232,7 +232,7 @@ class ItemAPI(StoreAPI):
             - del_talent_appids（列表，删除推广达人列表，不超过20个）
 
         :type exclusive_info: Optional[JSON]
-        :returns: UpdItemResponse 对象，包含 promotion_plan_id、fail_talent_appids。
+        :returns: UpdItemResponse 对象，包含 promotion_plan_id、fail_talent_app_ids。
         :rtype: UpdItemResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_upditem.md

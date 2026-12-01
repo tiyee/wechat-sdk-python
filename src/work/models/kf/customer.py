@@ -7,7 +7,7 @@ from wechat_sdk.core.models import JSONObject, JSONValue
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class BatchgetBody(TypedDict, total=False):
+class BatchGetBody(TypedDict, total=False):
     """获取客户基础信息的 JSON 业务字段。"""
 
     external_user_id_list: Required[
@@ -16,7 +16,7 @@ class BatchgetBody(TypedDict, total=False):
     need_enter_session_context: JSONValue
 
 
-class BatchgetResponse(StatusResponse):
+class BatchGetResponse(StatusResponse):
     """获取客户基础信息的返回字段。"""
 
     customer_list: JSONValue = Field(None, description="返回结果")
@@ -49,3 +49,7 @@ class UpgradeServiceBody(TypedDict, total=False):
     type: Required[JSONValue]
     member: JSONObject
     group_chat: Annotated[JSONObject, Field(alias="groupchat")]
+
+
+BatchgetBody = BatchGetBody
+BatchgetResponse = BatchGetResponse

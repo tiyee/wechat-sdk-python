@@ -32,7 +32,7 @@ class OperationAPI(MiniAppAPI):
 
         :param action: 查询配置域名的类型, 可选值如下： 1. getbizdomain 返回业务域名 2. getserverdomain 返回服务器域名 3. 不指明返回全部。
         :type action: Optional[str]
-        :returns: GetDomainInfoResponse 对象，包含 requestdomain、wsrequestdomain、uploaddomain、downloaddomain 等字段。
+        :returns: GetDomainInfoResponse 对象，包含 request_domain、ws_request_domain、upload_domain、download_domain 等字段。
         :rtype: GetDomainInfoResponse
 
         适用账号：小程序、小游戏。
@@ -186,7 +186,7 @@ class OperationAPI(MiniAppAPI):
         :type limit: int
         :param desc: 排序规则 "0" 升序, "1" 降序。
         :type desc: str
-        :returns: GetJsErrDetailResponse 对象，包含 data、totalCount。
+        :returns: GetJsErrDetailResponse 对象，包含 data、total_count。
         :rtype: GetJsErrDetailResponse
 
         适用账号：小程序、小游戏。
@@ -261,7 +261,7 @@ class OperationAPI(MiniAppAPI):
         :type offset: int
         :param limit: 一次拉取最大值， 最大 30。
         :type limit: int
-        :returns: GetJsErrListResponse 对象，包含 data、totalCount。
+        :returns: GetJsErrListResponse 对象，包含 data、total_count。
         :rtype: GetJsErrListResponse
 
         适用账号：小程序、小游戏。
@@ -368,7 +368,7 @@ class OperationAPI(MiniAppAPI):
 
         该接口用于获取客户端版本。
 
-        :returns: GetVersionListResponse 对象中的 cvlist 表示版本列表。
+        :returns: GetVersionListResponse 对象中的 cv_list 表示版本列表。
         :rtype: GetVersionListResponse
 
         适用账号：小程序、小游戏。

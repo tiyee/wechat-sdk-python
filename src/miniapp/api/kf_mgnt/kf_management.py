@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.kf_mgnt.kf_management import (
@@ -73,6 +73,7 @@ class KfManagementAPI(MiniAppAPI):
             result_processor=response_parser(ListBusinessResponse),
         )
 
+    @renamed_keywords(transfer_to_commkf="transfer_to_comm_kf")
     @validate_request
     def register_business(
         self,
@@ -80,7 +81,7 @@ class KfManagementAPI(MiniAppAPI):
         nickname: str,
         icon_media_id: str,
         *,
-        transfer_to_commkf: Optional[bool] = None,
+        transfer_to_comm_kf: Optional[bool] = None,
     ) -> RegisterBusinessResponse:
         """接口英文名：registerbusiness
 
@@ -92,8 +93,8 @@ class KfManagementAPI(MiniAppAPI):
         :type nickname: str
         :param icon_media_id: 头像，图片类型，需要用临时素材接口得到，使用新增临时素材，为空则不更新头像。
         :type icon_media_id: str
-        :param transfer_to_commkf: 是否将消息转发到通用客服。
-        :type transfer_to_commkf: Optional[bool]
+        :param transfer_to_comm_kf: 是否将消息转发到通用客服。
+        :type transfer_to_comm_kf: Optional[bool]
         :returns: RegisterBusinessResponse 对象中的 business_id 表示商户ID。
         :rtype: RegisterBusinessResponse
 
@@ -109,7 +110,7 @@ class KfManagementAPI(MiniAppAPI):
                 account_name=account_name,
                 nickname=nickname,
                 icon_media_id=icon_media_id,
-                transfer_to_commkf=transfer_to_commkf,
+                transfer_to_commkf=transfer_to_comm_kf,
             ).to_payload(),
             result_processor=response_parser(RegisterBusinessResponse),
         )

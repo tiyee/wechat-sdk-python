@@ -19,7 +19,7 @@ class CheckMemberAuthResponse(StatusResponse):
     is_member_auth: JSONValue = Field(None, description="成员授权模式下，该成员已授权")
 
 
-class ConvertToOpenidResponse(StatusResponse):
+class ConvertToOpenIdResponse(StatusResponse):
     """userid转openid的返回字段。"""
 
     open_id: JSONValue = Field(
@@ -27,7 +27,7 @@ class ConvertToOpenidResponse(StatusResponse):
     )
 
 
-class ConvertToUseridResponse(StatusResponse):
+class ConvertToUserIdResponse(StatusResponse):
     """openid转userid的返回字段。"""
 
     user_id: JSONValue = Field(
@@ -122,32 +122,32 @@ class GetResponse(StatusResponse):
     )
 
 
-class GetUseridByEmailBody(TypedDict, total=False):
+class GetUserIdByEmailBody(TypedDict, total=False):
     """邮箱获取userid的 JSON 业务字段。"""
 
     email: Required[JSONValue]
     email_type: JSONValue
 
 
-class GetUseridByEmailResponse(StatusResponse):
+class GetUserIdByEmailResponse(StatusResponse):
     """邮箱获取userid的返回字段。"""
 
     user_id: JSONValue = Field(None, alias="userid", description="成员UserID")
 
 
-class GetuseridBody(TypedDict, total=False):
+class GetUserIdBody(TypedDict, total=False):
     """手机号获取userid的 JSON 业务字段。"""
 
     mobile: Required[JSONValue]
 
 
-class GetuseridResponse(StatusResponse):
+class GetUserIdResponse(StatusResponse):
     """手机号获取userid的返回字段。"""
 
     user_id: JSONValue = Field(None, alias="userid", description="成员UserID")
 
 
-class GetuserinfoResponse(StatusResponse):
+class GetUserInfoResponse(StatusResponse):
     """通过授权码获取企业成员身份的返回字段。"""
 
     user_id: JSONValue = Field(None, alias="UserId", description="成员UserID")
@@ -217,7 +217,7 @@ class ListSelectedTicketUserResponse(StatusResponse):
     total: JSONValue = Field(None, description="用户选择的总人数")
 
 
-class SimplelistResponse(StatusResponse):
+class SimpleListResponse(StatusResponse):
     """获取部门成员的返回字段。"""
 
     user_list: JSONValue = Field(None, alias="userlist", description="成员列表")
@@ -253,3 +253,13 @@ class UpdateBody(TypedDict, total=False):
     ext_attr: Annotated[JSONObject, Field(alias="extattr")]
     external_position: JSONValue
     external_profile: JSONObject
+
+
+ConvertToOpenidResponse = ConvertToOpenIdResponse
+ConvertToUseridResponse = ConvertToUserIdResponse
+GetUseridByEmailBody = GetUserIdByEmailBody
+GetUseridByEmailResponse = GetUserIdByEmailResponse
+GetuseridBody = GetUserIdBody
+GetuseridResponse = GetUserIdResponse
+GetuserinfoResponse = GetUserInfoResponse
+SimplelistResponse = SimpleListResponse

@@ -7,6 +7,11 @@ import httpx
 import pytest
 
 from wechat_sdk.work import WorkClient
+from wechat_sdk.work.api.check_in import CheckInAPI
+from wechat_sdk.work.models.check_in import (
+    GetCheckInOptionResponse,
+    GetcheckinoptionResponse,
+)
 
 
 @pytest.mark.parametrize(
@@ -173,3 +178,23 @@ def test_user_info_method_and_user_id_keyword_keep_the_official_routes():
         ("/cgi-bin/user/get", {"userid": "member", "access_token": "token"}),
         ("/cgi-bin/user/get", {"userid": "member", "access_token": "token"}),
     ]
+
+
+def test_check_in_imports_match_the_client_resource_and_response_type():
+    def respond(request):
+        assert request.url.path == "/cgi-bin/checkin/getcheckinoption"
+        assert json.loads(request.content) == {
+            "datetime": 1700000000,
+            "useridlist": ["a"],
+        }
+        return httpx.Response(200, json={"info": []})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        app = WorkClient(http_client=http)
+        app.token_store.set("access_token", "token")
+        assert isinstance(app.check_in, CheckInAPI)
+        result = app.check_in.get_check_in_option(
+            datetime=1700000000, user_id_list=["a"]
+        )
+        assert isinstance(result, GetCheckInOptionResponse)
+        assert GetcheckinoptionResponse is GetCheckInOptionResponse

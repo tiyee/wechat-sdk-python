@@ -48,7 +48,10 @@ class UploadByUrlResponse(StatusResponse):
     job_id: JSONValue = Field(None, alias="jobid", description="任务id")
 
 
-class UploadimgResponse(StatusResponse):
+class UploadImgResponse(StatusResponse):
     """上传图片的返回字段。"""
 
     url: JSONValue = Field(None, description="上传后得到的图片URL")
+
+
+UploadimgResponse = UploadImgResponse

@@ -22,7 +22,7 @@ class AutoAPI(StoreAPI):
 
         该接口用于获取分配方式。
 
-        :returns: GetDistributionResponse 对象，包含 distribute_type、all_supplier_appid、all_distribute_supplier_name。
+        :returns: GetDistributionResponse 对象，包含 distribute_type、all_supplier_app_id、all_distribute_supplier_name。
         :rtype: GetDistributionResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_distribution.md
@@ -108,7 +108,7 @@ class AutoAPI(StoreAPI):
 
         :param product_id: 商品id。
         :type product_id: int
-        :returns: GetProductDefaultDistributionResponse 对象，包含 exist_default_supplier、supplier_appid。
+        :returns: GetProductDefaultDistributionResponse 对象，包含 exist_default_supplier、supplier_app_id。
         :rtype: GetProductDefaultDistributionResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_product_default_distribution.md

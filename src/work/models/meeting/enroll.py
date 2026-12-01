@@ -87,7 +87,7 @@ class ListResponse(StatusResponse):
     )
 
 
-class QueryByTmpOpenidBody(TypedDict, total=False):
+class QueryByTmpOpenIdBody(TypedDict, total=False):
     """获取会议成员报名 ID的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -95,7 +95,7 @@ class QueryByTmpOpenidBody(TypedDict, total=False):
     tmp_open_id_list: Required[Annotated[list[str], Field(alias="tmp_openid_list")]]
 
 
-class QueryByTmpOpenidResponse(StatusResponse):
+class QueryByTmpOpenIdResponse(StatusResponse):
     """获取会议成员报名 ID的返回字段。"""
 
     enroll_id_list: Optional[list[JSONObject]] = Field(
@@ -120,3 +120,7 @@ class SetConfigResponse(StatusResponse):
     question_count: Optional[int] = Field(
         None, description="报名问题数量，不收集问题时该字段返回0"
     )
+
+
+QueryByTmpOpenidBody = QueryByTmpOpenIdBody
+QueryByTmpOpenidResponse = QueryByTmpOpenIdResponse

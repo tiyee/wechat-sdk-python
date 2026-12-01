@@ -40,7 +40,7 @@ class KfWorkAPI(MiniAppAPI):
 
         该接口用于查询绑定情况。
 
-        :returns: GetKfWorkBoundResponse 对象，包含 entityName、corpid、bindTime。
+        :returns: GetKfWorkBoundResponse 对象，包含 entity_name、corp_id、bind_time。
         :rtype: GetKfWorkBoundResponse
 
         适用账号：小程序。

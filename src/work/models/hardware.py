@@ -20,7 +20,7 @@ class GetDeviceFeatureResponse(StatusResponse):
     )
 
 
-class GetHardwareCheckinDataBody(TypedDict, total=False):
+class GetHardwareCheckInDataBody(TypedDict, total=False):
     """获取设备打卡数据的 JSON 业务字段。"""
 
     filter_type: JSONValue
@@ -29,9 +29,13 @@ class GetHardwareCheckinDataBody(TypedDict, total=False):
     user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
 
 
-class GetHardwareCheckinDataResponse(StatusResponse):
+class GetHardwareCheckInDataResponse(StatusResponse):
     """获取设备打卡数据的返回字段。"""
 
     check_in_data: JSONValue = Field(
         None, alias="checkindata", description="checkindata"
     )
+
+
+GetHardwareCheckinDataBody = GetHardwareCheckInDataBody
+GetHardwareCheckinDataResponse = GetHardwareCheckInDataResponse

@@ -6,7 +6,7 @@ from .express_msg import ExpressMsgAPI
 from .express_return import ExpressReturnAPI
 from .express_search import ExpressSearchAPI
 from .freight import FreightAPI
-from .msgpush import MsgPushAPI
+from .msg_push import MsgPushAPI
 from .same_city_distribution import SameCityDistributionAPI
 
 if TYPE_CHECKING:

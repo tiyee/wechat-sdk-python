@@ -15,7 +15,7 @@ from wechat_sdk.work.models.school.school import (
     GetTeacherViewModeResponse,
     GetTradeBody,
     GetTradeResponse,
-    GetuserinfoResponse,
+    GetUserInfoResponse,
     SetArchSyncModeBody,
     SetChatCreateModeBody,
     SetParentVisibleAgentBody,
@@ -106,14 +106,14 @@ class SchoolAPI(WorkAPI):
             result_processor=response_parser(GetTradeResponse),
         )
 
-    def get_user_info(self, *, code: str) -> GetuserinfoResponse:
+    def get_user_info(self, *, code: str) -> GetUserInfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于获取家校访问用户身份。
 
         :type code: str
-        :returns: GetuserinfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetuserinfoResponse
+        :returns: GetUserInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserInfoResponse
 
         https://developer.work.weixin.qq.com/document/path/95791
         """
@@ -122,7 +122,7 @@ class SchoolAPI(WorkAPI):
             "/cgi-bin/school/getuserinfo",
             params={"code": code},
             allow_retry=False,
-            result_processor=response_parser(GetuserinfoResponse),
+            result_processor=response_parser(GetUserInfoResponse),
         )
 
     def set_arch_sync_mode(

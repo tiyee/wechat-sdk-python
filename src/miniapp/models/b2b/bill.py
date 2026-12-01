@@ -44,14 +44,16 @@ class DownloadBillResponse(BaseResponse):
     profit_refund_bill_url: Optional[str] = Field(
         None, description="分账回退单下载链接，发起分账回退成功在当天的退款单"
     )
-    bankpay_fund_bill_url: Optional[str] = Field(
-        None, description="银行转账渠道资金帐单下载链接"
+    bank_pay_fund_bill_url: Optional[str] = Field(
+        None, alias="bankpay_fund_bill_url", description="银行转账渠道资金帐单下载链接"
     )
 
 
 class GetAppKeyResponse(BaseResponse):
-    appkey: Optional[str] = Field(None, description="现网AppKey")
-    sandbox_appkey: Optional[str] = Field(None, description="沙箱AppKey")
+    app_key: Optional[str] = Field(None, alias="appkey", description="现网AppKey")
+    sandbox_app_key: Optional[str] = Field(
+        None, alias="sandbox_appkey", description="沙箱AppKey"
+    )
 
 
 class GetMchBalanceBalanceList(BaseResponse):
@@ -77,7 +79,9 @@ class GetMchInfoMchList(BaseResponse):
     bank_account: Optional[str] = Field(
         None, description="银行账号 脱敏处理，仅保留前两位和后两位，中间用 * 代替"
     )
-    wxpay_status: Optional[str] = Field(None, description="微信支付开通状态")
+    wx_pay_status: Optional[str] = Field(
+        None, alias="wxpay_status", description="微信支付开通状态"
+    )
     bank_transfer_status: Optional[str] = Field(None, description="银行转账开通状态")
 
 
@@ -118,7 +122,9 @@ class GetOrderResponse(BaseResponse):
         None, alias="payer_openid", description="支付者"
     )
     amount: Optional[GetOrderAmount] = Field(None, description="订单金额")
-    wxpay_transaction_id: Optional[str] = Field(None, description="微信支付订单号")
+    wx_pay_transaction_id: Optional[str] = Field(
+        None, alias="wxpay_transaction_id", description="微信支付订单号"
+    )
     env: Optional[JSONNumber] = Field(None, description="订单环境")
     settle_status: Optional[int] = Field(None, description="结算状态")
     settle_finish_time: Optional[str] = Field(None, description="结算完成时间")
@@ -169,8 +175,12 @@ class GetRefundResponse(BaseResponse):
         None, min_length=1, max_length=256, description="退款说明"
     )
     amount: Optional[GetRefundAmount] = Field(None, description="金额信息")
-    wxpay_refund_id: Optional[str] = Field(
-        None, min_length=1, max_length=32, description="微信支付退款单号"
+    wx_pay_refund_id: Optional[str] = Field(
+        None,
+        alias="wxpay_refund_id",
+        min_length=1,
+        max_length=32,
+        description="微信支付退款单号",
     )
     reverse_sett_state: Optional[JSONNumber] = Field(
         None,
@@ -543,7 +553,9 @@ class RetailRegisterMchRequest(BaseRequest):
     account_info: JSONObject = Field(description="结算银行账户。")
     contact_info: JSONObject = Field(description="超级管理员信息。")
     business_license: JSONObject = Field(description="营业执照。")
-    merchant_shortname: str = Field(description="商户名缩写。")
+    merchant_short_name: str = Field(
+        alias="merchant_shortname", description="商户名缩写。"
+    )
     organization_type: bool = Field(description="主体类型。")
     qualification: JSONObject = Field(description="行业特殊资质资料。")
     business_addition_desc: Optional[str] = Field(None, description="补充说明。")

@@ -194,7 +194,7 @@ class AuthAPI(MiniAppAPI):
         :type grantor_app_id: Optional[str]
         :param book_ids: 用于查询指定小说的授权信息，上限一次 30 条。
         :type book_ids: Optional[List[Any]]
-        :returns: QueryBookAuthV2Response 对象，包含 appid_results、next_cursor。
+        :returns: QueryBookAuthV2Response 对象，包含 app_id_results、next_cursor。
         :rtype: QueryBookAuthV2Response
 
         适用账号：以微信实际开通的业务权限为准。

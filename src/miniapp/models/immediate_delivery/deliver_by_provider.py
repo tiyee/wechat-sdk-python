@@ -7,8 +7,10 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class UpdateOrderResponse(BaseResponse):
-    resultcode: Optional[JSONNumber] = Field(None, description="错误码")
-    resultmsg: Optional[str] = Field(None, description="错误描述")
+    result_code: Optional[JSONNumber] = Field(
+        None, alias="resultcode", description="错误码"
+    )
+    result_msg: Optional[str] = Field(None, alias="resultmsg", description="错误描述")
 
 
 class UpdateOrderRequest(BaseRequest):

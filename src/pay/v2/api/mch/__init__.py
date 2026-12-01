@@ -1,7 +1,7 @@
 from wechat_sdk.pay.v2._resource import V2Resource
 
 from .customs import CustomsAPI
-from .newcustoms import NewCustomsAPI
+from .new_customs import NewCustomsAPI
 
 
 class MchAPI(V2Resource):

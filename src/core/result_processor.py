@@ -15,12 +15,15 @@ class ResultProcessor:
         """返回已经通过协议校验的结果。"""
         return data
 
-    def check_errcode(self, data, status):
+    def check_err_code(self, data, status):
         """顶层 errcode 非空且非零时，抛出当前模块的微信异常。"""
         code = data.get("errcode")
         if code is None or (isinstance(code, str) and not code.strip()):
             return
         check_error_code(self.client, code, data.get("errmsg", ""), status)
+
+    def check_errcode(self, data, status, **options):
+        return self.check_err_code(data, status, **options)
 
     def binary(self, data: object) -> bytes:
         """返回下载文件的原始字节。"""
@@ -40,9 +43,9 @@ class ResultProcessor:
 
 
 class AccountResultProcessor(ResultProcessor):
-    def check_errcode(self, data, status, *, managed_token=None):
+    def check_err_code(self, data, status, *, managed_token=None):
         try:
-            super().check_errcode(data, status)
+            super().check_err_code(data, status)
         except WeChatBusinessError as exc:
             if managed_token is not None and exc.code in (40001, 40014, 42001):
                 self.client._invalidate_cached_token(managed_token)

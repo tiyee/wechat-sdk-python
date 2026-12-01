@@ -1,6 +1,6 @@
 from typing import Annotated, List, Optional, Union
 
-from pydantic import Field
+from pydantic import AliasChoices, Field
 
 from wechat_sdk.core.models import (
     BaseRequest,
@@ -182,8 +182,9 @@ class GetItemRequest(BaseRequest):
 
 
 class BatchAddHeadSupplierItemRequest(BaseRequest):
-    headsupplier_app_id: str = Field(
+    head_supplier_app_id: str = Field(
         alias="headsupplier_appid",
+        validation_alias=AliasChoices("headsupplier_appid", "headsupplier_app_id"),
         description="机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。",
     )
     list: List[JSONObject] = Field(max_length=20, description="商品列表。")

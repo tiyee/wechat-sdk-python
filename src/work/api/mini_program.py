@@ -1,0 +1,60 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.mini_program import (
+    JsCodeToSessionResponse,
+    TransferSessionBody,
+    TransferSessionResponse,
+)
+
+
+class MiniProgramAPI(WorkAPI):
+    def js_code_to_session(self, *, js_code: str) -> JsCodeToSessionResponse:
+        """接口英文名：code2Session
+
+        该接口用于用小程序临时登录码换取用户身份和会话密钥。
+
+        :type js_code: str
+        :returns: JsCodeToSessionResponse 对象，保留微信返回的业务字段。
+        :rtype: JsCodeToSessionResponse
+
+        https://developer.work.weixin.qq.com/document/path/91507
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/miniprogram/jscode2session",
+            params={"js_code": js_code, "grant_type": "authorization_code"},
+            result_processor=response_parser(JsCodeToSessionResponse),
+        )
+
+    def transfer_session(
+        self, **fields: Unpack[TransferSessionBody]
+    ) -> TransferSessionResponse:
+        """接口英文名：transfer_session
+
+        该接口用于将上游小程序会话转换为下级或下游企业的小程序会话。
+
+        通过上游 Client 的 for_downstream(corp_id=..., agent_id=...) 绑定目标应用后调用。
+
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
+        :type fields: Unpack[TransferSessionBody]
+        :returns: TransferSessionResponse 对象，保留微信返回的业务字段。
+        :rtype: TransferSessionResponse
+
+        https://developer.work.weixin.qq.com/document/path/93355
+        """
+        if "access_token" in fields:
+            raise ValueError("Configure the downstream credential on the client")
+        return self._request(
+            "POST",
+            "/cgi-bin/miniprogram/transfer_session",
+            credential="downstream",
+            json=self._checked_body(TransferSessionBody, fields),
+            result_processor=response_parser(TransferSessionResponse),
+        )
+
+    jscode2session = js_code_to_session
+
+
+MiniprogramAPI = MiniProgramAPI

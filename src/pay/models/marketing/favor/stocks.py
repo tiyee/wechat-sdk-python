@@ -130,7 +130,7 @@ class GetStocksData(BaseResponse):
     cut_to_message: Optional[GetStocksDataCutToMessage] = Field(
         None, description="减至批次特定信息"
     )
-    singleitem: bool = Field(description="是否单品优惠")
+    single_item: bool = Field(alias="singleitem", description="是否单品优惠")
     stock_type: str = Field(description="批次类型")
     card_id: Optional[str] = Field(None, description="卡包ID")
     business_type: Optional[str] = Field(None, description="业务类型")
@@ -170,7 +170,7 @@ class GetStockResponse(BaseResponse):
     cut_to_message: Optional[GetStocksDataCutToMessage] = Field(
         None, description="减至批次特定信息"
     )
-    singleitem: bool = Field(description="是否单品优惠")
+    single_item: bool = Field(alias="singleitem", description="是否单品优惠")
     stock_type: str = Field(description="批次类型")
     card_id: Optional[str] = Field(None, description="卡包ID")
     business_type: Optional[str] = Field(None, description="业务类型")

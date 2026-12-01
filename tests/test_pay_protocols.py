@@ -269,7 +269,7 @@ def test_v2_contract(entry, path, cert, params, omitted):
                 assert result == b"date,amount\n"
             elif entry.startswith("face."):
                 assert (
-                    result.authinfo == "device-credential"
+                    result.auth_info == result.authinfo == "device-credential"
                     and result.expires_in == "3600"
                 )
             else:

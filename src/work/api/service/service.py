@@ -10,9 +10,9 @@ from wechat_sdk.work.api.service.auth import AuthAPI
 from wechat_sdk.work.api.service.batch import BatchAPI
 from wechat_sdk.work.api.service.contact import ContactAPI
 from wechat_sdk.work.api.service.customer_acquisition import CustomerAcquisitionAPI
-from wechat_sdk.work.api.service.externalcontact import ExternalcontactAPI
+from wechat_sdk.work.api.service.external_contact import ExternalContactAPI
 from wechat_sdk.work.api.service.media import MediaAPI
-from wechat_sdk.work.api.service.miniprogram import MiniprogramAPI
+from wechat_sdk.work.api.service.mini_program import MiniProgramAPI
 from wechat_sdk.work.api.service.school import SchoolAPI
 from wechat_sdk.work.api.service.v2 import V2API
 from wechat_sdk.work.models.credentials import (
@@ -24,14 +24,14 @@ from wechat_sdk.work.models.service.service import (
     AddDeviceResponse,
     BatchAuthBody,
     BatchAuthResponse,
-    CorpidToOpencorpidBody,
+    CorpIdToOpenCorpIdBody,
     DelDeviceBody,
     FetchDeviceLogBody,
-    FinishOpenidMigrationBody,
+    FinishOpenIdMigrationBody,
     GetAccountBalanceResponse,
     GetAdminListBody,
     GetAdminListResponse,
-    GetAppQrcodeBody,
+    GetAppQrCodeBody,
     GetAuthInfoResponse,
     GetCustomizedAuthUrlBody,
     GetCustomizedAuthUrlResponse,
@@ -49,7 +49,7 @@ from wechat_sdk.work.models.service.service import (
     GetRegisterCodeResponse,
     GetRegisterInfoBody,
     GetRegisterInfoResponse,
-    Getuserinfo3rdResponse,
+    GetUserInfo3rdResponse,
     ListDeviceBody,
     ListDeviceResponse,
     ProlongTryBody,
@@ -68,9 +68,9 @@ class ServiceAPI(WorkAPI):
         self.batch = BatchAPI(client)
         self.contact = ContactAPI(client)
         self.customer_acquisition = CustomerAcquisitionAPI(client)
-        self.external_contact = self.externalcontact = ExternalcontactAPI(client)
+        self.external_contact = self.externalcontact = ExternalContactAPI(client)
         self.media = MediaAPI(client)
-        self.mini_program = self.miniprogram = MiniprogramAPI(client)
+        self.mini_program = self.miniprogram = MiniProgramAPI(client)
         self.school = SchoolAPI(client)
         self.v2 = V2API(client)
 
@@ -114,14 +114,14 @@ class ServiceAPI(WorkAPI):
         )
 
     def corp_id_to_open_corp_id(
-        self, **fields: Unpack[CorpidToOpencorpidBody]
+        self, **fields: Unpack[CorpIdToOpenCorpIdBody]
     ) -> StatusResponse:
         """接口英文名：corpid_to_opencorpid
 
         该接口用于corpid转换。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CorpidToOpencorpidBody]
+        :type fields: Unpack[CorpIdToOpenCorpIdBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -130,7 +130,7 @@ class ServiceAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/service/corpid_to_opencorpid",
-            json=self._checked_body(CorpidToOpencorpidBody, fields),
+            json=self._checked_body(CorpIdToOpenCorpIdBody, fields),
             credential="provider",
             result_processor=response_parser(StatusResponse),
         )
@@ -193,14 +193,14 @@ class ServiceAPI(WorkAPI):
         )
 
     def finish_open_id_migration(
-        self, **fields: Unpack[FinishOpenidMigrationBody]
+        self, **fields: Unpack[FinishOpenIdMigrationBody]
     ) -> StatusResponse:
         """接口英文名：finish_openid_migration
 
         该接口用于代开发应用设置迁移完成。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FinishOpenidMigrationBody]
+        :type fields: Unpack[FinishOpenIdMigrationBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -209,7 +209,7 @@ class ServiceAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/service/finish_openid_migration",
-            json=self._checked_body(FinishOpenidMigrationBody, fields),
+            json=self._checked_body(FinishOpenIdMigrationBody, fields),
             credential="provider",
             result_processor=response_parser(StatusResponse),
         )
@@ -254,14 +254,14 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_app_qr_code(
-        self, **fields: Unpack[GetAppQrcodeBody]
+        self, **fields: Unpack[GetAppQrCodeBody]
     ) -> Union[bytes, StatusResponse]:
         """接口英文名：get_app_qrcode
 
         该接口用于获取应用二维码。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAppQrcodeBody]
+        :type fields: Unpack[GetAppQrCodeBody]
         :returns: 返回二维码图片字节或含图片地址的 StatusResponse。
         :rtype: Union[bytes, StatusResponse]
 
@@ -275,7 +275,7 @@ class ServiceAPI(WorkAPI):
             "/cgi-bin/service/get_app_qrcode",
             json={
                 "suite_id": self.client.suite_id,
-                **wire_body(GetAppQrcodeBody, fields),
+                **wire_body(GetAppQrCodeBody, fields),
             },
             credential="suite",
             allow_binary=True,
@@ -558,14 +558,14 @@ class ServiceAPI(WorkAPI):
             result_processor=response_parser(SuiteTokenResponse),
         )
 
-    def get_user_info_3rd(self, *, code: str) -> Getuserinfo3rdResponse:
+    def get_user_info_3rd(self, *, code: str) -> GetUserInfo3rdResponse:
         """接口英文名：getuserinfo3rd
 
         该接口用于获取访问用户身份。
 
         :type code: str
-        :returns: Getuserinfo3rdResponse 对象，保留微信返回的业务字段。
-        :rtype: Getuserinfo3rdResponse
+        :returns: GetUserInfo3rdResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserInfo3rdResponse
 
         https://developer.work.weixin.qq.com/document/path/91711
         """
@@ -575,7 +575,7 @@ class ServiceAPI(WorkAPI):
             params={"code": code},
             credential="suite",
             allow_retry=False,
-            result_processor=response_parser(Getuserinfo3rdResponse),
+            result_processor=response_parser(GetUserInfo3rdResponse),
         )
 
     def list_device(self, **fields: Unpack[ListDeviceBody]) -> ListDeviceResponse:

@@ -41,7 +41,8 @@ def test_inventory_matches_public_methods_and_contracts():
     document = (TESTS.parent / "docs/store-api-inventory.md").read_text()
     for line in document.splitlines():
         if line.startswith("### `"):
-            module = line.split("`")[1]
+            _, module, _, filename, _ = line.split("`")
+            assert filename == module.replace(".", "/") + ".py"
         elif match := re.fullmatch(
             r"\| `([^`]+)` \| `([^`]+)` \| \[.*?\]\((.*?)\) \|", line
         ):
@@ -50,6 +51,7 @@ def test_inventory_matches_public_methods_and_contracts():
 
     def walk(prefix, group):
         if isinstance(group, BaseWeChatAPI):
+            assert type(group).__module__ == f"wechat_sdk.store.api.{prefix}"
             for name, method in inspect.getmembers(group, inspect.ismethod):
                 if not name.startswith("_") and name == method.__name__:
                     yield f"{prefix}.{name}", inspect.getdoc(method)

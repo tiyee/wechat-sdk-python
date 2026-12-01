@@ -8,7 +8,7 @@ from wechat_sdk.core.models import BaseResponse
 class GetWxPayFaceAuthInfoResponse(BaseResponse):
     return_code: str = Field(description="返回状态码")
     return_msg: str = Field(description="返回状态说明")
-    authinfo: str = Field(description="授权信息")
+    auth_info: str = Field(alias="authinfo", description="授权信息")
     expires_in: Optional[str] = Field(
         None, description="XML 解码保留文本；该值表示凭证的有效秒数。"
     )

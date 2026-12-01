@@ -45,8 +45,9 @@ class DropShipGetDropShipOrderDropShipOrderDetailProductInfosDropShipInfo(BaseRe
     delivery_status: Optional[int] = Field(
         None, description="发货状态，枚举值请参考下文"
     )
-    aftersale_status: Optional[int] = Field(
+    after_sale_status: Optional[int] = Field(
         None,
+        alias="aftersale_status",
         description="售后状态，0：无售后/售后被关闭；1：商品售后中，详情需联系商家；2：商品已售后完成(退货/退款完成)",
     )
     cancel_time: Optional[int] = Field(None, description="取消时间，秒级时间戳")

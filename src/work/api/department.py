@@ -12,7 +12,7 @@ from wechat_sdk.work.models.department import (
     CreateResponse,
     GetResponse,
     ListResponse,
-    SimplelistResponse,
+    SimpleListResponse,
     UpdateBody,
 )
 
@@ -97,14 +97,14 @@ class DepartmentAPI(WorkAPI):
             result_processor=response_parser(ListResponse),
         )
 
-    def simple_list(self, *, id: Optional[int] = None) -> SimplelistResponse:
+    def simple_list(self, *, id: Optional[int] = None) -> SimpleListResponse:
         """接口英文名：simplelist
 
         该接口用于获取子部门ID列表。
 
         :type id: Optional[int]
-        :returns: SimplelistResponse 对象，保留微信返回的业务字段。
-        :rtype: SimplelistResponse
+        :returns: SimpleListResponse 对象，保留微信返回的业务字段。
+        :rtype: SimpleListResponse
 
         https://developer.work.weixin.qq.com/document/path/95350
         """
@@ -112,7 +112,7 @@ class DepartmentAPI(WorkAPI):
             "GET",
             "/cgi-bin/department/simplelist",
             params={"id": id},
-            result_processor=response_parser(SimplelistResponse),
+            result_processor=response_parser(SimpleListResponse),
         )
 
     def update(self, *, id: int, **fields: Unpack[UpdateBody]) -> StatusResponse:

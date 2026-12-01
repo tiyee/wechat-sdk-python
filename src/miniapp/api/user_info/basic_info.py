@@ -61,7 +61,7 @@ class BasicInfoAPI(MiniAppAPI):
         :type transaction_id: Optional[str]
         :param out_trade_no: 微信支付商户订单号，和商户号配合使用。
         :type out_trade_no: Optional[str]
-        :returns: GetPaidUnionIdResponse 对象中的 unionid 表示用户唯一标识，调用成功后返回。
+        :returns: GetPaidUnionIdResponse 对象中的 union_id 表示用户唯一标识，调用成功后返回。
         :rtype: GetPaidUnionIdResponse
 
         适用账号：小程序（仅认证）。
@@ -94,7 +94,7 @@ class BasicInfoAPI(MiniAppAPI):
 
         :param code: 通过 wx.pluginLogin 获得的插件用户标志凭证 code，有效时间为5分钟，一个 code 只能获取一次 openpid。
         :type code: str
-        :returns: GetPluginOpenPidResponse 对象中的 openpid 表示插件用户的唯一标识。
+        :returns: GetPluginOpenPidResponse 对象中的 open_pid 表示插件用户的唯一标识。
         :rtype: GetPluginOpenPidResponse
 
         适用账号：小程序、小游戏。

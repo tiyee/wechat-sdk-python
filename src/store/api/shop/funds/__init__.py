@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 
 from .bank import BankAPI
 from .funds import FundsAPI
-from .qrcode import QrCodeAPI
+from .qr_code import QrCodeAPI
 
 if TYPE_CHECKING:
     from wechat_sdk.store.client import StoreClient

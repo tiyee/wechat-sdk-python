@@ -25,8 +25,8 @@ class ResultProcessor(BaseResultProcessor):
             self.check_errcode(data, response.status_code)
         return data
 
-    def check_errcode(self, data, status):
-        super().check_errcode(data, status)
+    def check_err_code(self, data, status):
+        super().check_err_code(data, status)
         # Some endpoints report a payment error envelope even on HTTP success.
         if "code" in data and (
             not 200 <= status < 300

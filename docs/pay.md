@@ -162,16 +162,16 @@ with PayV2Client(
     cert=("apiclient_cert.pem", "apiclient_key.pem"),
 ) as v2:
     auth = v2.face.get_wx_pay_face_auth_info(
-        rawdata=terminal_rawdata,
+        raw_data=terminal_raw_data,
         device_id=device_id,
         store_id=store_id,
         store_name=store_name,
     )
-    # 终端用 authinfo 换取付款码后，商户服务端再发起扣款。
+    # 终端用 auth.auth_info 换取付款码后，商户服务端再发起扣款。
     result = v2.micro_pay.pay(
         body="商品",
         total_fee=125,
-        spbill_create_ip=merchant_ip,
+        sp_bill_create_ip=merchant_ip,
         auth_code=terminal_payment_code,
         out_trade_no=order_no,
     )

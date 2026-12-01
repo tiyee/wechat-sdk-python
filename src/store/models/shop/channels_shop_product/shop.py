@@ -169,8 +169,8 @@ class GetProductProductSizeChart(BaseResponse):
 
 class GetProductProductTimingOnSaleInfo(BaseResponse):
     status: Optional[int] = Field(None, description="状态枚举")
-    onsale_time: Optional[int] = Field(
-        None, description="开售时间，秒级时间戳，0为未配置时间"
+    on_sale_time: Optional[int] = Field(
+        None, alias="onsale_time", description="开售时间，秒级时间戳，0为未配置时间"
     )
     is_hide_price: Optional[int] = Field(None, description="是否隐藏价格")
     task_id: Optional[int] = Field(None, description="待开售任务ID，可用于请求立即开售")
@@ -231,7 +231,9 @@ class GetProductProduct(BaseResponse):
     express_info: Optional[GetProductProductExpressInfo] = Field(
         None, description="运费信息"
     )
-    aftersale_desc: Optional[str] = Field(None, description="售后说明")
+    after_sale_desc: Optional[str] = Field(
+        None, alias="aftersale_desc", description="售后说明"
+    )
     limited_info: Optional[GetProductProductLimitedInfo] = Field(
         None, description="限购信息"
     )
@@ -281,8 +283,8 @@ class GetProductProduct(BaseResponse):
     hide_in_window: Optional[JSONNumber] = Field(
         None, description="是否在店铺首页隐藏。0：不隐藏；1：隐藏"
     )
-    timing_onsale_info: Optional[GetProductProductTimingOnSaleInfo] = Field(
-        None, description="商品待开售信息"
+    timing_on_sale_info: Optional[GetProductProductTimingOnSaleInfo] = Field(
+        None, alias="timing_onsale_info", description="商品待开售信息"
     )
     short_title: Optional[str] = Field(None, description="短标题")
     total_sold_num: Optional[int] = Field(None, description="销量")
@@ -390,21 +392,27 @@ class UpdateProductResponse(BaseResponse):
 
 
 class GetProductH5UrlResponse(BaseResponse):
-    product_h5url: Optional[str] = Field(None, description="商品 H5 短链")
+    product_h5_url: Optional[str] = Field(
+        None, alias="product_h5url", description="商品 H5 短链"
+    )
 
 
 class GetProductTagLinkResponse(BaseResponse):
-    product_taglink: Optional[str] = Field(
-        None, description="商品微信口令（只支持微信内打开）"
+    product_tag_link: Optional[str] = Field(
+        None, alias="product_taglink", description="商品微信口令（只支持微信内打开）"
     )
 
 
 class GetProductQrCodeResponse(BaseResponse):
-    product_qrcode: Optional[str] = Field(None, description="商品二维码链接")
+    product_qr_code: Optional[str] = Field(
+        None, alias="product_qrcode", description="商品二维码链接"
+    )
 
 
 class GetProductSchemeResponse(BaseResponse):
-    openlink: Optional[str] = Field(None, description="商品跳转 scheme 码")
+    open_link: Optional[str] = Field(
+        None, alias="openlink", description="商品跳转 scheme 码"
+    )
 
 
 class ProductClassifyCategoriesCatsCatInfo(BaseResponse):
@@ -611,7 +619,9 @@ class AddProductRequest(BaseRequest):
         None, description="商品资质列表，取代 qualifications 字段。"
     )
     express_info: Optional[JSONObject] = Field(None, description="运费信息。")
-    aftersale_desc: Optional[str] = Field(None, description="售后说明。")
+    after_sale_desc: Optional[str] = Field(
+        None, alias="aftersale_desc", description="售后说明。"
+    )
     limited_info: Optional[JSONObject] = Field(None, description="限购信息。")
     extra_service: Optional[JSONObject] = Field(
         None,
@@ -633,8 +643,8 @@ class AddProductRequest(BaseRequest):
     release_mode: Optional[int] = Field(
         None, description="发布模式。 0=普通模式，1=极简模式。"
     )
-    timing_onsale_info: Optional[JSONObject] = Field(
-        None, description="商品待开售信息。"
+    timing_on_sale_info: Optional[JSONObject] = Field(
+        None, alias="timing_onsale_info", description="商品待开售信息。"
     )
     head_videos: Optional[JSONObject] = Field(
         None, description="商品头图视频，最多上传 1 个。"
@@ -734,7 +744,9 @@ class UpdateProductRequest(BaseRequest):
         None, description="商品资质列表，取代 qualifications 字段。"
     )
     express_info: Optional[JSONObject] = Field(None, description="运费信息。")
-    aftersale_desc: Optional[str] = Field(None, description="售后说明。")
+    after_sale_desc: Optional[str] = Field(
+        None, alias="aftersale_desc", description="售后说明。"
+    )
     limited_info: Optional[JSONObject] = Field(None, description="限购信息。")
     extra_service: Optional[JSONObject] = Field(None, description="额外服务。")
     skus: List[RequestObject[ProductSkuFields]] = Field(
@@ -750,8 +762,8 @@ class UpdateProductRequest(BaseRequest):
     hide_in_window: Optional[int] = Field(
         None, description="是否在店铺首页隐藏。 0=不隐藏，1=隐藏。"
     )
-    timing_onsale_info: Optional[JSONObject] = Field(
-        None, description="商品待开售信息。"
+    timing_on_sale_info: Optional[JSONObject] = Field(
+        None, alias="timing_onsale_info", description="商品待开售信息。"
     )
     release_mode: Optional[int] = Field(
         None, description="发布模式。 0=普通模式，1=极简模式。"
@@ -796,8 +808,8 @@ class UpdateProductAuditFreeRequest(BaseRequest):
     hide_in_window: Optional[int] = Field(
         None, description="是否在店铺首页隐藏。 0=不隐藏，1=隐藏。"
     )
-    timing_onsale_info: Optional[JSONObject] = Field(
-        None, description="商品待开售信息。"
+    timing_on_sale_info: Optional[JSONObject] = Field(
+        None, alias="timing_onsale_info", description="商品待开售信息。"
     )
     spu_deliver_info: Optional[JSONObject] = Field(
         None, description="spu 维度配置全部 sku 预售规则。"
@@ -846,8 +858,10 @@ class GetProductTagLinkRequest(BaseRequest):
 
 class GetProductQrCodeRequest(BaseRequest):
     product_id: str = Field(description="商品 ID。")
-    qrcode_type: Optional[int] = Field(
-        1, description="二维码类型，缺省值为 1。1=二维码，2=标准物料，3=送礼物物料。"
+    qr_code_type: Optional[int] = Field(
+        1,
+        alias="qrcode_type",
+        description="二维码类型，缺省值为 1。1=二维码，2=标准物料，3=送礼物物料。",
     )
     wecom_corp_id: Optional[str] = Field(
         None,

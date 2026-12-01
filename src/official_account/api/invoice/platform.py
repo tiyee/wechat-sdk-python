@@ -154,7 +154,7 @@ class PlatformAPI(InvoicePlatformAPI):
             - user_card（对象，用户信息结构体）
 
         :type card_ext: JSON
-        :returns: InsertInvoiceResponse 对象，包含 code、openid、unionid。
+        :returns: InsertInvoiceResponse 对象，包含 code、open_id、union_id。
         :rtype: InsertInvoiceResponse
 
         适用账号：服务号（可调用）。

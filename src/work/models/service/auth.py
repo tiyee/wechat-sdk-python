@@ -6,13 +6,13 @@ from typing_extensions import Required, TypedDict
 from wechat_sdk.core.models import JSONValue, StatusResponse
 
 
-class Getuserdetail3rdBody(TypedDict, total=False):
+class GetUserDetail3rdBody(TypedDict, total=False):
     """获取访问用户敏感信息的 JSON 业务字段。"""
 
     user_ticket: Required[JSONValue]
 
 
-class Getuserdetail3rdResponse(StatusResponse):
+class GetUserDetail3rdResponse(StatusResponse):
     """获取访问用户敏感信息的返回字段。"""
 
     corp_id: JSONValue = Field(None, alias="corpid", description="用户所属企业的corpid")
@@ -29,7 +29,7 @@ class Getuserdetail3rdResponse(StatusResponse):
     )
 
 
-class Getuserinfo3rdResponse(StatusResponse):
+class GetUserInfo3rdResponse(StatusResponse):
     """获取访问用户身份的返回字段。"""
 
     corp_id: JSONValue = Field(None, alias="corpid", description="用户所属企业的corpid")
@@ -49,3 +49,8 @@ class Getuserinfo3rdResponse(StatusResponse):
     open_id: Optional[str] = Field(
         None, alias="openid", description="非企业成员在本服务商的标识"
     )
+
+
+Getuserdetail3rdBody = GetUserDetail3rdBody
+Getuserdetail3rdResponse = GetUserDetail3rdResponse
+Getuserinfo3rdResponse = GetUserInfo3rdResponse

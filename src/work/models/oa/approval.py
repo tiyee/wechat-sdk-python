@@ -5,7 +5,7 @@ from wechat_sdk.core.models import JSONObject, JSONValue
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class CopytemplateResponse(StatusResponse):
+class CopyTemplateResponse(StatusResponse):
     """复制/更新模板到企业的返回字段。"""
 
     template_id: JSONValue = Field(
@@ -33,3 +33,6 @@ class UpdateTemplateBody(TypedDict, total=False):
     template_id: Required[JSONValue]
     template_name: Required[list[JSONValue]]
     template_content: Required[JSONObject]
+
+
+CopytemplateResponse = CopyTemplateResponse

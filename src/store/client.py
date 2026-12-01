@@ -9,7 +9,7 @@ from ..core import MemoryTokenStore, TokenStore
 from ..core.crypto import EncryptionConfig, _APIEncryptionMixin
 from ..core.session import _cached_access_token
 from .api._api import StoreAPI
-from .api.leagueheadsupplier import LeagueHeadSupplier
+from .api.league_head_supplier import LeagueHeadSupplier
 from .api.shop import Shop
 from .api.supplier import Supplier
 from .api.talent import Talent

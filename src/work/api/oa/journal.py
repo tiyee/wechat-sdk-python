@@ -3,8 +3,8 @@ from typing_extensions import Unpack
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.oa.journal import (
-    DownloadWedriveFileBody,
-    DownloadWedriveFileResponse,
+    DownloadWeDriveFileBody,
+    DownloadWeDriveFileResponse,
     GetRecordDetailBody,
     GetRecordDetailResponse,
     GetRecordListBody,
@@ -16,8 +16,8 @@ from wechat_sdk.work.models.oa.journal import (
 
 class JournalAPI(WorkAPI):
     def download_we_drive_file(
-        self, **fields: Unpack[DownloadWedriveFileBody]
-    ) -> DownloadWedriveFileResponse:
+        self, **fields: Unpack[DownloadWeDriveFileBody]
+    ) -> DownloadWeDriveFileResponse:
         """接口英文名：download_wedrive_file
 
         该接口用于下载微盘文件。
@@ -25,19 +25,19 @@ class JournalAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DownloadWedriveFileBody]
-        :returns: DownloadWedriveFileResponse 对象，保留微信返回的业务字段。
-        :rtype: DownloadWedriveFileResponse
+        :type fields: Unpack[DownloadWeDriveFileBody]
+        :returns: DownloadWeDriveFileResponse 对象，保留微信返回的业务字段。
+        :rtype: DownloadWeDriveFileResponse
 
         https://developer.work.weixin.qq.com/document/path/98021
         """
         return self._request(
             "POST",
             "/cgi-bin/oa/journal/download_wedrive_file",
-            json=self._checked_body(DownloadWedriveFileBody, fields),
+            json=self._checked_body(DownloadWeDriveFileBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=self._downloads(
-                response_parser(DownloadWedriveFileResponse), "download_url"
+                response_parser(DownloadWeDriveFileResponse), "download_url"
             ),
         )
 

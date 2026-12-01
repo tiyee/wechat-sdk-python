@@ -5,10 +5,10 @@ from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.tag import (
-    AddtagusersBody,
+    AddTagUsersBody,
     CreateBody,
     CreateResponse,
-    DeltagusersBody,
+    DelTagUsersBody,
     GetResponse,
     ListResponse,
     TagUsersResponse,
@@ -17,13 +17,13 @@ from wechat_sdk.work.models.tag import (
 
 
 class TagAPI(WorkAPI):
-    def add_tag_users(self, **fields: Unpack[AddtagusersBody]) -> TagUsersResponse:
+    def add_tag_users(self, **fields: Unpack[AddTagUsersBody]) -> TagUsersResponse:
         """接口英文名：addtagusers
 
         该接口用于增加标签成员。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddtagusersBody]
+        :type fields: Unpack[AddTagUsersBody]
         :returns: TagUsersResponse 对象，保留微信返回的业务字段。
         :rtype: TagUsersResponse
 
@@ -32,7 +32,7 @@ class TagAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/tag/addtagusers",
-            json=self._checked_body(AddtagusersBody, fields),
+            json=self._checked_body(AddTagUsersBody, fields),
             result_processor=response_parser(TagUsersResponse),
         )
 
@@ -75,13 +75,13 @@ class TagAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def del_tag_users(self, **fields: Unpack[DeltagusersBody]) -> TagUsersResponse:
+    def del_tag_users(self, **fields: Unpack[DelTagUsersBody]) -> TagUsersResponse:
         """接口英文名：deltagusers
 
         该接口用于删除标签成员。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeltagusersBody]
+        :type fields: Unpack[DelTagUsersBody]
         :returns: TagUsersResponse 对象，保留微信返回的业务字段。
         :rtype: TagUsersResponse
 
@@ -90,7 +90,7 @@ class TagAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/tag/deltagusers",
-            json=self._checked_body(DeltagusersBody, fields),
+            json=self._checked_body(DelTagUsersBody, fields),
             result_processor=response_parser(TagUsersResponse),
         )
 

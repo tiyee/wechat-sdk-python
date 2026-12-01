@@ -72,8 +72,8 @@ class RegisterBusinessRequest(BaseRequest):
     icon_media_id: str = Field(
         description="头像，图片类型，需要用临时素材接口得到，使用新增临时素材，为空则不更新头像。"
     )
-    transfer_to_commkf: Optional[bool] = Field(
-        None, description="是否将消息转发到通用客服。"
+    transfer_to_comm_kf: Optional[bool] = Field(
+        None, alias="transfer_to_commkf", description="是否将消息转发到通用客服。"
     )
 
 

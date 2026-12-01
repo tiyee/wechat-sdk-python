@@ -4,8 +4,8 @@ from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.kf.customer import (
-    BatchgetBody,
-    BatchgetResponse,
+    BatchGetBody,
+    BatchGetResponse,
     CancelUpgradeServiceBody,
     GetUpgradeServiceConfigResponse,
     UpgradeServiceBody,
@@ -13,23 +13,23 @@ from wechat_sdk.work.models.kf.customer import (
 
 
 class CustomerAPI(WorkAPI):
-    def batch_get(self, **fields: Unpack[BatchgetBody]) -> BatchgetResponse:
+    def batch_get(self, **fields: Unpack[BatchGetBody]) -> BatchGetResponse:
         """接口英文名：batchget
 
         该接口用于获取客户基础信息。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchgetBody]
-        :returns: BatchgetResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchgetResponse
+        :type fields: Unpack[BatchGetBody]
+        :returns: BatchGetResponse 对象，保留微信返回的业务字段。
+        :rtype: BatchGetResponse
 
         https://developer.work.weixin.qq.com/document/path/95159
         """
         return self._request(
             "POST",
             "/cgi-bin/kf/customer/batchget",
-            json=self._checked_body(BatchgetBody, fields),
-            result_processor=response_parser(BatchgetResponse),
+            json=self._checked_body(BatchGetBody, fields),
+            result_processor=response_parser(BatchGetResponse),
         )
 
     def cancel_upgrade_service(

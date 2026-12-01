@@ -4,6 +4,8 @@ from typing import TYPE_CHECKING, Optional, Union
 
 import httpx
 
+from ..request import renamed_keywords
+
 if TYPE_CHECKING:
     from ..client import BaseWeChatClient
 
@@ -23,32 +25,36 @@ class ClientException(Exception):
 
     retryable = False
 
+    @renamed_keywords(errcode="err_code", errmsg="err_msg")
     def __init__(
         self,
-        errcode: Optional[Union[int, str]],
-        errmsg: str,
+        err_code: Optional[Union[int, str]],
+        err_msg: str,
         *,
         client: Optional["BaseWeChatClient"] = None,
         request: Optional[httpx.Request] = None,
         response: Optional[httpx.Response] = None,
         status_code: Optional[int] = None,
     ) -> None:
-        self.code = errcode
-        self.message = errmsg
+        self.code = err_code
+        self.message = err_msg
         self.status_code = status_code
         self._set_context(client, request, response)
         description = (
-            errmsg if errcode is None else f"WeChat API error {errcode}: {errmsg}"
+            err_msg if err_code is None else f"WeChat API error {err_code}: {err_msg}"
         )
         super().__init__(description)
 
     @property
-    def errcode(self) -> Optional[Union[int, str]]:
+    def err_code(self) -> Optional[Union[int, str]]:
         return self.code
 
     @property
-    def errmsg(self) -> str:
+    def err_msg(self) -> str:
         return self.message
+
+    errcode = err_code
+    errmsg = err_msg
 
     def _set_context(
         self,

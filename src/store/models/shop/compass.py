@@ -148,8 +148,10 @@ class GetShopProductDataProductInfoData(BaseResponse):
     platform_actual_commission: Optional[str] = Field(
         None, description="实际服务费金额，单位分"
     )
-    finderuin_actual_commission: Optional[str] = Field(
-        None, description="实际达人佣金支出，单位分"
+    finder_uin_actual_commission: Optional[str] = Field(
+        None,
+        alias="finderuin_actual_commission",
+        description="实际达人佣金支出，单位分",
     )
     captain_actual_commission: Optional[str] = Field(
         None, description="实际团长佣金支出，单位分"
@@ -160,8 +162,10 @@ class GetShopProductDataProductInfoData(BaseResponse):
     platform_predict_commission: Optional[str] = Field(
         None, description="预估服务费金额，单位分"
     )
-    finderuin_predict_commission: Optional[str] = Field(
-        None, description="预估达人佣金支出，单位分"
+    finder_uin_predict_commission: Optional[str] = Field(
+        None,
+        alias="finderuin_predict_commission",
+        description="预估达人佣金支出，单位分",
     )
     captain_predict_commission: Optional[str] = Field(
         None, description="预估团长佣金支出，单位分"
@@ -220,8 +224,10 @@ class GetShopProductListProductListData(BaseResponse):
     platform_actual_commission: Optional[str] = Field(
         None, description="实际服务费金额，单位分"
     )
-    finderuin_actual_commission: Optional[str] = Field(
-        None, description="实际达人佣金支出，单位分"
+    finder_uin_actual_commission: Optional[str] = Field(
+        None,
+        alias="finderuin_actual_commission",
+        description="实际达人佣金支出，单位分",
     )
     captain_actual_commission: Optional[str] = Field(
         None, description="实际团长佣金支出，单位分"
@@ -229,8 +235,10 @@ class GetShopProductListProductListData(BaseResponse):
     platform_predict_commission: Optional[str] = Field(
         None, description="预估服务费金额，单位分"
     )
-    finderuin_predict_commission: Optional[str] = Field(
-        None, description="预估达人佣金支出，单位分"
+    finder_uin_predict_commission: Optional[str] = Field(
+        None,
+        alias="finderuin_predict_commission",
+        description="预估达人佣金支出，单位分",
     )
     captain_predict_commission: Optional[str] = Field(
         None, description="预估团长佣金支出，单位分"

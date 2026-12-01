@@ -22,6 +22,7 @@ from wechat_sdk.pay import PayAPIError, PayClient
 from wechat_sdk.pay.api.refund import RefundAPI
 from wechat_sdk.pay.exceptions import PayNetworkError, PaySystemError
 from wechat_sdk.pay.models.certificates import GetCertificatesData
+from wechat_sdk.pay.models.smart_guide.guides import UpdateGuideRequest
 from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
 
 ROUTES = [
@@ -262,6 +263,11 @@ def test_resource_contract(case, credentials):
                 assert certificate.effective_time.isoformat() == raw["effective_time"]
                 assert certificate.expire_time.isoformat() == raw["expire_time"]
         assert response_data(result) == expected
+
+
+def test_smart_guide_request_preserves_qr_code_wire_name():
+    request = UpdateGuideRequest(group_qr_code="https://example.com/group")
+    assert request.to_payload() == {"group_qrcode": request.group_qr_code}
 
 
 @pytest.mark.parametrize("times", [{}, {"effective_time": None, "expire_time": None}])
@@ -806,7 +812,10 @@ def test_gzip_bill_and_receipt_lifecycle(credentials):
         )
 
 
-def test_selected_encryption_key_matches_serial_without_mutating_input(credentials):
+@pytest.mark.parametrize("serial_keyword", ["wechat_pay_serial", "wechatpay_serial"])
+def test_selected_encryption_key_matches_serial_without_mutating_input(
+    credentials, serial_keyword
+):
     merchant, key = credentials
     receivers = [
         {
@@ -838,7 +847,7 @@ def test_selected_encryption_key_matches_serial_without_mutating_input(credentia
     with httpx.Client(transport=httpx.MockTransport(respond)) as http:
         client = PayClient(
             merchant=merchant,
-            wechatpay_serial="B1",
+            **{serial_keyword: "B1"},
             platforms=[
                 PlatformCredential("OLD", merchant.private_key.public_key()),
                 PlatformCredential("B1", key.public_key()),

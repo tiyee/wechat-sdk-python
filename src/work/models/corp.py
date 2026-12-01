@@ -7,7 +7,7 @@ from wechat_sdk.core.models import JSONValue
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetJoinQrcodeResponse(StatusResponse):
+class GetJoinQrCodeResponse(StatusResponse):
     """获取加入企业二维码的返回字段。"""
 
     join_qr_code: JSONValue = Field(
@@ -15,13 +15,13 @@ class GetJoinQrcodeResponse(StatusResponse):
     )
 
 
-class GetOpenidMigrationResponse(StatusResponse):
+class GetOpenIdMigrationResponse(StatusResponse):
     """代开发应用查询迁移状态的返回字段。"""
 
     migration_info: JSONValue = Field(None, description="migration_info")
 
 
-class GetapprovaldataBody(TypedDict, total=False):
+class GetApprovalDataBody(TypedDict, total=False):
     """获取审批数据（旧）的 JSON 业务字段。"""
 
     start_time: Required[Annotated[JSONValue, Field(alias="starttime")]]
@@ -29,7 +29,7 @@ class GetapprovaldataBody(TypedDict, total=False):
     next_sp_num: Annotated[JSONValue, Field(alias="next_spnum")]
 
 
-class GetapprovaldataResponse(StatusResponse):
+class GetApprovalDataResponse(StatusResponse):
     """获取审批数据（旧）的返回字段。"""
 
     count: JSONValue = Field(
@@ -43,26 +43,26 @@ class GetapprovaldataResponse(StatusResponse):
     data: JSONValue = Field(None, description="data")
 
 
-class GetopenapprovaldataBody(TypedDict, total=False):
+class GetOpenApprovalDataBody(TypedDict, total=False):
     """查询应用审批单的当前状态的 JSON 业务字段。"""
 
     third_no: Required[Annotated[JSONValue, Field(alias="thirdNo")]]
 
 
-class GetopenapprovaldataResponse(StatusResponse):
+class GetOpenApprovalDataResponse(StatusResponse):
     """查询应用审批单的当前状态的返回字段。"""
 
     data: JSONValue = Field(None, description="data")
 
 
-class OpencorpidToCorpidBody(TypedDict, total=False):
+class OpenCorpIdToCorpIdBody(TypedDict, total=False):
     """将服务商的加密企业 ID 转换为企业 ID的 JSON 业务字段。"""
 
     open_corp_id: Annotated[JSONValue, Field(alias="open_corpid")]
     source_agent_id: Annotated[JSONValue, Field(alias="source_agentid")]
 
 
-class OpencorpidToCorpidResponse(StatusResponse):
+class OpenCorpIdToCorpIdResponse(StatusResponse):
     """将服务商的加密企业 ID 转换为企业 ID的返回字段。"""
 
     corp_id: JSONValue = Field(None, alias="corpid", description="明文corpid")
@@ -72,3 +72,13 @@ class ApplyMassCallTicketResponse(StatusResponse):
     """大批量调用凭据。"""
 
     mass_call_ticket: Optional[str] = Field(None, description="大批量调用凭据")
+
+
+GetJoinQrcodeResponse = GetJoinQrCodeResponse
+GetOpenidMigrationResponse = GetOpenIdMigrationResponse
+GetapprovaldataBody = GetApprovalDataBody
+GetapprovaldataResponse = GetApprovalDataResponse
+GetopenapprovaldataBody = GetOpenApprovalDataBody
+GetopenapprovaldataResponse = GetOpenApprovalDataResponse
+OpencorpidToCorpidBody = OpenCorpIdToCorpIdBody
+OpencorpidToCorpidResponse = OpenCorpIdToCorpIdResponse

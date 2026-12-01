@@ -5,9 +5,9 @@ from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.auth import (
     GetTfaInfoBody,
     GetTfaInfoResponse,
-    GetuserdetailBody,
-    GetuserdetailResponse,
-    GetuserinfoResponse,
+    GetUserDetailBody,
+    GetUserDetailResponse,
+    GetUserInfoResponse,
 )
 
 
@@ -35,34 +35,34 @@ class AuthAPI(WorkAPI):
         )
 
     def get_user_detail(
-        self, **fields: Unpack[GetuserdetailBody]
-    ) -> GetuserdetailResponse:
+        self, **fields: Unpack[GetUserDetailBody]
+    ) -> GetUserDetailResponse:
         """接口英文名：getuserdetail
 
         该接口用于获取访问用户敏感信息。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetuserdetailBody]
-        :returns: GetuserdetailResponse 对象，保留微信返回的业务字段。
-        :rtype: GetuserdetailResponse
+        :type fields: Unpack[GetUserDetailBody]
+        :returns: GetUserDetailResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserDetailResponse
 
         https://developer.work.weixin.qq.com/document/path/95833
         """
         return self._request(
             "POST",
             "/cgi-bin/auth/getuserdetail",
-            json=self._checked_body(GetuserdetailBody, fields),
-            result_processor=response_parser(GetuserdetailResponse),
+            json=self._checked_body(GetUserDetailBody, fields),
+            result_processor=response_parser(GetUserDetailResponse),
         )
 
-    def get_user_info(self, *, code: str) -> GetuserinfoResponse:
+    def get_user_info(self, *, code: str) -> GetUserInfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于获取访问用户身份。
 
         :type code: str
-        :returns: GetuserinfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetuserinfoResponse
+        :returns: GetUserInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserInfoResponse
 
         https://developer.work.weixin.qq.com/document/path/91023
         """
@@ -71,7 +71,7 @@ class AuthAPI(WorkAPI):
             "/cgi-bin/auth/getuserinfo",
             params={"code": code},
             allow_retry=False,
-            result_processor=response_parser(GetuserinfoResponse),
+            result_processor=response_parser(GetUserInfoResponse),
         )
 
     getuserdetail = get_user_detail

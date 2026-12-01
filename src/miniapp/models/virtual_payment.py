@@ -352,8 +352,10 @@ class QueryOrderOrder(BaseResponse):
     channel_order_id: Optional[str] = Field(
         None, description="渠道单号，为用户微信支付详情页面上的商户单号"
     )
-    wxpay_order_id: Optional[str] = Field(
-        None, description="微信支付交易单号，为用户微信支付详情页面上的交易单号"
+    wx_pay_order_id: Optional[str] = Field(
+        None,
+        alias="wxpay_order_id",
+        description="微信支付交易单号，为用户微信支付详情页面上的交易单号",
     )
     sett_time: Optional[int] = Field(
         None, description="结算时间的秒级时间戳，大于0表示结算成功"
@@ -664,7 +666,7 @@ class CurrencyPayRequest(BaseRequest):
     user_ip: Optional[str] = Field(None, description="用户ip，例如:1.1.1.1。")
     amount: Optional[int] = Field(None, description="支付的代币数量。")
     order_id: Optional[str] = Field(None, description="订单号。")
-    payitem: Optional[str] = Field(None, description="物品信息。")
+    pay_item: Optional[str] = Field(None, alias="payitem", description="物品信息。")
     remark: Optional[str] = Field(None, description="备注。")
 
 
@@ -717,7 +719,9 @@ class GetUploadFileSignRequest(BaseRequest):
     env: int = Field(
         description="0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。"
     )
-    wxpay_url: str = Field(description='微信支付的图片地址格式为"。')
+    wx_pay_url: str = Field(
+        alias="wxpay_url", description='微信支付的图片地址格式为"。'
+    )
     convert_cos: bool = Field(
         description="是否转存到cos，转存后可以获得图片的临时下载地址，30分钟有效。"
     )

@@ -23,7 +23,9 @@ class DropShipGetDropShipOrderDropShipOrderDetailProductInfosSkuDeliverInfo(
 class DropShipGetDropShipOrderDropShipOrderDetailProductInfosDropShipInfo(BaseResponse):
     ds_order_id: Optional[int] = Field(None, description="代发单号")
     delivery_status: Optional[int] = Field(None, description="发货状态")
-    aftersale_status: Optional[int] = Field(None, description="售后状态，1：售后中")
+    after_sale_status: Optional[int] = Field(
+        None, alias="aftersale_status", description="售后状态，1：售后中"
+    )
     cancel_time: Optional[int] = Field(None, description="取消时间，秒级时间戳")
     cancel_scene: Optional[JSONNumber] = Field(
         None, description="取消原因，1：售后，2：商家取消代发"
@@ -123,11 +125,11 @@ class DropShipGetDropShipOrderDropShipOrderDetailProductInfos(BaseResponse):
         DropShipGetDropShipOrderDropShipOrderDetailProductInfosDropShipInfo
     ] = Field(None, description="代发相关信息")
     sale_price: Optional[int] = Field(None, description="销售价")
-    on_aftersale_sku_cnt: Optional[int] = Field(
-        None, description="售后处理中的商品件数"
+    on_after_sale_sku_cnt: Optional[int] = Field(
+        None, alias="on_aftersale_sku_cnt", description="售后处理中的商品件数"
     )
-    finish_aftersale_sku_cnt: Optional[int] = Field(
-        None, description="已完成售后的商品件数"
+    finish_after_sale_sku_cnt: Optional[int] = Field(
+        None, alias="finish_aftersale_sku_cnt", description="已完成售后的商品件数"
     )
     market_price: Optional[int] = Field(None, description="市场价")
     sku_attrs: Optional[
@@ -163,7 +165,9 @@ class DropShipGetDropShipOrderDropShipOrderDetailProductInfos(BaseResponse):
     free_gift_info: Optional[
         DropShipGetDropShipOrderDropShipOrderDetailProductInfosFreeGiftInfo
     ] = Field(None, description="赠品信息")
-    bulkbuy_discounted_price: Optional[int] = Field(None, description="团购优惠金额")
+    bulk_buy_discounted_price: Optional[int] = Field(
+        None, alias="bulkbuy_discounted_price", description="团购优惠金额"
+    )
     national_subsidy_discounted_price: Optional[int] = Field(
         None, description="国补优惠金额"
     )
@@ -335,7 +339,9 @@ class DropShipGetDropShipOrderDropShipOrderDetailDeliveryInfo(BaseResponse):
     recharge_info: Optional[
         DropShipGetDropShipOrderDropShipOrderDetailDeliveryInfoRechargeInfo
     ] = Field(None, description="充值信息")
-    ewaybill_order_code: Optional[str] = Field(None, description="电子面单号")
+    e_waybill_order_code: Optional[str] = Field(
+        None, alias="ewaybill_order_code", description="电子面单号"
+    )
     quality_inspect_type: Optional[int] = Field(None, description="质检类型")
     quality_inspect_info: Optional[
         DropShipGetDropShipOrderDropShipOrderDetailDeliveryInfoQualityInspectInfo

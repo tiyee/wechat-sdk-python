@@ -7,7 +7,7 @@ from wechat_sdk.core.models import JSONValue
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class AddtagusersBody(TypedDict, total=False):
+class AddTagUsersBody(TypedDict, total=False):
     """增加标签成员的 JSON 业务字段。"""
 
     tag_id: Required[Annotated[JSONValue, Field(alias="tagid")]]
@@ -28,7 +28,7 @@ class CreateResponse(StatusResponse):
     tag_id: JSONValue = Field(None, alias="tagid", description="标签id")
 
 
-class DeltagusersBody(TypedDict, total=False):
+class DelTagUsersBody(TypedDict, total=False):
     """删除标签成员的 JSON 业务字段。"""
 
     tag_id: Required[Annotated[JSONValue, Field(alias="tagid")]]
@@ -70,3 +70,7 @@ class TagUsersResponse(StatusResponse):
     invalid_party: Optional[list[int]] = Field(
         None, alias="invalidparty", description="无效部门 ID 列表"
     )
+
+
+AddtagusersBody = AddTagUsersBody
+DeltagusersBody = DelTagUsersBody

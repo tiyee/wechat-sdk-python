@@ -6,7 +6,7 @@ from typing_extensions import Required, TypedDict
 from wechat_sdk.core.models import JSONValue, StatusResponse
 
 
-class BatchsearchBody(TypedDict, total=False):
+class BatchSearchBody(TypedDict, total=False):
     """通讯录批量搜索的 JSON 业务字段。"""
 
     auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
@@ -14,7 +14,7 @@ class BatchsearchBody(TypedDict, total=False):
     query_request_list: Required[list[JSONValue]]
 
 
-class BatchsearchResponse(StatusResponse):
+class BatchSearchResponse(StatusResponse):
     """通讯录批量搜索的返回字段。"""
 
     query_result_list: JSONValue = Field(None, description="搜索结果列表")
@@ -78,3 +78,7 @@ class SortResponse(StatusResponse):
     user_id_list: JSONValue = Field(
         None, alias="useridlist", description="排序后的userid列表"
     )
+
+
+BatchsearchBody = BatchSearchBody
+BatchsearchResponse = BatchSearchResponse

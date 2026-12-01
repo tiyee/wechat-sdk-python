@@ -30,7 +30,7 @@ class FundsAPI(StoreAPI):
 
         该接口用于获取账户余额。
 
-        :returns: GetBalanceResponse 对象，包含 available_amount、pending_amount、sub_mchid。
+        :returns: GetBalanceResponse 对象，包含 available_amount、pending_amount、sub_mch_id。
         :rtype: GetBalanceResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_getbalance.md
@@ -230,7 +230,7 @@ class FundsAPI(StoreAPI):
         :type remark: Optional[str]
         :param bank_memo: 银行附言。
         :type bank_memo: Optional[str]
-        :returns: SubmitWithdrawResponse 对象，包含 withdraw_id、qrcode_ticket。
+        :returns: SubmitWithdrawResponse 对象，包含 withdraw_id、qr_code_ticket。
         :rtype: SubmitWithdrawResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_submitwithdraw.md

@@ -106,7 +106,7 @@ class StoreAssistantAPI(MiniAppAPI):
         :type limit: int
         :param page_context: 分页上下文。
         :type page_context: str
-        :returns: GetRetailOpenIDListResponse 对象，包含 openid_list、page_context。
+        :returns: GetRetailOpenIDListResponse 对象，包含 open_id_list、page_context。
         :rtype: GetRetailOpenIDListResponse
 
         适用账号：以微信实际开通的业务权限为准。

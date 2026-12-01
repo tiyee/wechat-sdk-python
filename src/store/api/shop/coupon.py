@@ -166,7 +166,7 @@ class CouponAPI(StoreAPI):
         :type user_coupon_id: str
         :param open_id: 用户 openid。
         :type open_id: str
-        :returns: GetUserCouponResponse 对象，包含 openid、unionid、user_coupon。
+        :returns: GetUserCouponResponse 对象，包含 open_id、union_id、user_coupon。
         :rtype: GetUserCouponResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_getusercoupon.md

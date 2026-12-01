@@ -574,3 +574,15 @@ def test_media_details_require_media_info_in_business_response():
     ) as client:
         with pytest.raises(ValidationError, match="media_info"):
             client.mini_drama.vod_media.get_media(12)
+
+
+def test_pre_add_order_fees_preserve_distinct_wire_fields():
+    from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_business import (
+        PreAddOrderResponse,
+    )
+
+    wire = {"couponFee": 1.5, "couponfee": 2, "insurancefee": 3.5, "insurancfee": 4}
+    response = PreAddOrderResponse.model_validate(wire)
+    assert (response.coupon_fee, response.coupon_amount) == (1.5, 2)
+    assert (response.insurance_fee, response.insurance_cost) == (3.5, 4)
+    assert response.model_dump(exclude_unset=True) == wire

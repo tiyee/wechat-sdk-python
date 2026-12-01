@@ -287,7 +287,7 @@ class BillAPI(MiniAppAPI):
                 "fund_bill_url",
                 "profit_sharing_bill_url",
                 "profit_refund_bill_url",
-                "bankpay_fund_bill_url",
+                "bank_pay_fund_bill_url",
             ),
         )
 
@@ -331,7 +331,7 @@ class BillAPI(MiniAppAPI):
 
         该接口用于获取密钥AppKey。
 
-        :returns: GetAppKeyResponse 对象，包含 appkey、sandbox_appkey。
+        :returns: GetAppKeyResponse 对象，包含 app_key、sandbox_app_key。
         :rtype: GetAppKeyResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -412,7 +412,7 @@ class BillAPI(MiniAppAPI):
         :type out_trade_no: Optional[str]
         :param order_id: B2B 支付订单号（1 至 32 个字符），与 out_trade_no 二选一。
         :type order_id: Optional[str]
-        :returns: GetOrderResponse 对象，包含 mchid、out_trade_no、order_id、pay_status 等字段。
+        :returns: GetOrderResponse 对象，包含 mch_id、out_trade_no、order_id、pay_status 等字段。
         :rtype: GetOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。

@@ -6,7 +6,7 @@ from typing_extensions import Required, TypedDict
 from wechat_sdk.core.models import JSONObject, JSONValue, StatusResponse
 
 
-class GetresultResponse(StatusResponse):
+class GetResultResponse(StatusResponse):
     """获取异步任务结果的返回字段。"""
 
     status: JSONValue = Field(
@@ -42,7 +42,7 @@ class InviteResponse(StatusResponse):
     invalid_tag: JSONValue = Field(None, alias="invalidtag", description="非法标签列表")
 
 
-class OpenuseridToUseridBody(TypedDict, total=False):
+class OpenUserIdToUserIdBody(TypedDict, total=False):
     """将服务商或机器人的密文成员 ID 转为企业 userid的 JSON 业务字段。"""
 
     open_user_id_list: Required[
@@ -51,7 +51,7 @@ class OpenuseridToUseridBody(TypedDict, total=False):
     source_agent_id: Annotated[JSONValue, Field(alias="source_agentid")]
 
 
-class OpenuseridToUseridResponse(StatusResponse):
+class OpenUserIdToUserIdResponse(StatusResponse):
     """将服务商或机器人的密文成员 ID 转为企业 userid的返回字段。"""
 
     user_id_list: JSONValue = Field(None, alias="userid_list", description="明文userid")
@@ -60,14 +60,14 @@ class OpenuseridToUseridResponse(StatusResponse):
     )
 
 
-class ReplacepartyBody(TypedDict, total=False):
+class ReplacePartyBody(TypedDict, total=False):
     """全量覆盖部门的 JSON 业务字段。"""
 
     media_id: Required[JSONValue]
     callback: JSONObject
 
 
-class ReplacepartyResponse(StatusResponse):
+class ReplacePartyResponse(StatusResponse):
     """全量覆盖部门的返回字段。"""
 
     job_id: JSONValue = Field(
@@ -75,7 +75,7 @@ class ReplacepartyResponse(StatusResponse):
     )
 
 
-class ReplaceuserBody(TypedDict, total=False):
+class ReplaceUserBody(TypedDict, total=False):
     """全量覆盖成员的 JSON 业务字段。"""
 
     media_id: Required[JSONValue]
@@ -83,7 +83,7 @@ class ReplaceuserBody(TypedDict, total=False):
     callback: JSONObject
 
 
-class ReplaceuserResponse(StatusResponse):
+class ReplaceUserResponse(StatusResponse):
     """全量覆盖成员的返回字段。"""
 
     job_id: JSONValue = Field(
@@ -91,7 +91,7 @@ class ReplaceuserResponse(StatusResponse):
     )
 
 
-class SyncuserBody(TypedDict, total=False):
+class SyncUserBody(TypedDict, total=False):
     """增量更新成员的 JSON 业务字段。"""
 
     media_id: Required[JSONValue]
@@ -99,7 +99,7 @@ class SyncuserBody(TypedDict, total=False):
     callback: JSONObject
 
 
-class SyncuserResponse(StatusResponse):
+class SyncUserResponse(StatusResponse):
     """增量更新成员的返回字段。"""
 
     job_id: JSONValue = Field(
@@ -107,13 +107,13 @@ class SyncuserResponse(StatusResponse):
     )
 
 
-class UseridToOpenuseridBody(TypedDict, total=False):
+class UserIdToOpenUserIdBody(TypedDict, total=False):
     """将企业 userid 转为服务商的 open_userid的 JSON 业务字段。"""
 
     user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
 
 
-class UseridToOpenuseridResponse(StatusResponse):
+class UserIdToOpenUserIdResponse(StatusResponse):
     """将企业 userid 转为服务商的 open_userid的返回字段。"""
 
     open_user_id_list: JSONValue = Field(
@@ -122,3 +122,16 @@ class UseridToOpenuseridResponse(StatusResponse):
     invalid_user_id_list: JSONValue = Field(
         None, alias="invalid_userid_list", description="转换失败的userid列表"
     )
+
+
+GetresultResponse = GetResultResponse
+OpenuseridToUseridBody = OpenUserIdToUserIdBody
+OpenuseridToUseridResponse = OpenUserIdToUserIdResponse
+ReplacepartyBody = ReplacePartyBody
+ReplacepartyResponse = ReplacePartyResponse
+ReplaceuserBody = ReplaceUserBody
+ReplaceuserResponse = ReplaceUserResponse
+SyncuserBody = SyncUserBody
+SyncuserResponse = SyncUserResponse
+UseridToOpenuseridBody = UserIdToOpenUserIdBody
+UseridToOpenuseridResponse = UserIdToOpenUserIdResponse

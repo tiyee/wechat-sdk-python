@@ -98,7 +98,7 @@ class GetLivingShareInfoResponse(StatusResponse):
     )
 
 
-class GetUserAllLivingidBody(TypedDict, total=False):
+class GetUserAllLivingIdBody(TypedDict, total=False):
     """获取老师直播ID列表的 JSON 业务字段。"""
 
     user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
@@ -106,7 +106,7 @@ class GetUserAllLivingidBody(TypedDict, total=False):
     limit: JSONValue
 
 
-class GetUserAllLivingidResponse(StatusResponse):
+class GetUserAllLivingIdResponse(StatusResponse):
     """获取老师直播ID列表的返回字段。"""
 
     next_cursor: JSONValue = Field(
@@ -118,7 +118,7 @@ class GetUserAllLivingidResponse(StatusResponse):
     )
 
 
-class GetUserLivingidBody(TypedDict, total=False):
+class GetUserLivingIdBody(TypedDict, total=False):
     """获取成员直播ID列表的 JSON 业务字段。"""
 
     user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
@@ -128,7 +128,7 @@ class GetUserLivingidBody(TypedDict, total=False):
     limit: JSONValue
 
 
-class GetUserLivingidResponse(StatusResponse):
+class GetUserLivingIdResponse(StatusResponse):
     """获取成员直播ID列表的返回字段。"""
 
     ending: JSONValue = Field(None, description="是否结束")
@@ -169,3 +169,9 @@ class ModifyBody(TypedDict, total=False):
     description: JSONValue
     type: JSONValue
     remind_time: JSONValue
+
+
+GetUserAllLivingidBody = GetUserAllLivingIdBody
+GetUserAllLivingidResponse = GetUserAllLivingIdResponse
+GetUserLivingidBody = GetUserLivingIdBody
+GetUserLivingidResponse = GetUserLivingIdResponse

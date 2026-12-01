@@ -19,7 +19,7 @@ def handle_get(callback: Callback, query: Mapping[str, str]) -> bytes:
         signature=query["signature"],
         timestamp=query["timestamp"],
         nonce=query["nonce"],
-        echostr=query["echostr"],
+        echo_str=query["echostr"],
     )
 
 
@@ -38,9 +38,9 @@ def enqueue_once(db: sqlite3.Connection, msg: Message) -> None:
     else:
         delivery_key = [
             "event",
-            msg.FromUserName,
-            msg.CreateTime,
-            msg.MsgType,
+            msg.from_user_name,
+            msg.create_time,
+            msg.msg_type,
             fields.get("Event"),
             fields.get("EventKey"),
         ]
@@ -49,7 +49,7 @@ def enqueue_once(db: sqlite3.Connection, msg: Message) -> None:
             "INSERT INTO inbox (account, delivery_key, message) VALUES (?, ?, ?) "
             "ON CONFLICT(account, delivery_key) DO NOTHING",
             (
-                msg.ToUserName,
+                msg.to_user_name,
                 json.dumps(delivery_key),
                 msg.model_dump_json(exclude_unset=True),
             ),
@@ -72,9 +72,9 @@ def handle_post(
     )
     msg = incoming.message
     if isinstance(msg, TextMessage):
-        return callback.reply(incoming, TextReply(Content=f"收到：{msg.Content}"))
+        return callback.reply(incoming, TextReply(content=f"收到：{msg.content}"))
     if isinstance(msg, SubscribeEvent):
-        return callback.reply(incoming, TextReply(Content="欢迎关注！"))
+        return callback.reply(incoming, TextReply(content="欢迎关注！"))
     # 持久化成功后再应答，微信重试时同一投递只会入队一次。
     enqueue_once(db, msg)
     return callback.ack()

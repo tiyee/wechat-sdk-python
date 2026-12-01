@@ -6,7 +6,7 @@
 
 [微信官方接口目录](https://developers.weixin.qq.com/doc/store/shop/API/index.md)
 
-### `shop.api_mgnt.common`（`shop/apimgnt/common.py`）
+### `shop.api_mgnt.common`（`shop/api_mgnt/common.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -21,7 +21,7 @@
 | `get_api_domain_ip` | `/cgi-bin/get_api_domain_ip` | [获取微信API服务器IP](https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/common/api_getapidomainip.md) |
 | `get_callback_ip` | `/cgi-bin/getcallbackip` | [获取微信推送服务器IP](https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/common/api_getcallbackip.md) |
 
-### `shop.api_mgnt.resource`（`shop/apimgnt/resource.py`）
+### `shop.api_mgnt.resource`（`shop/api_mgnt/resource.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@
 | `video_finish_upload` | `/shop/ec/basics/video/finishupload` | [完成视频上传](https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_finishupload.md) |
 | `video_get_play_info` | `/shop/ec/basics/video/getplayinfo` | [获取上传后的视频临时URL](https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_getplayinfo.md) |
 
-### `shop.store_manage`（`shop/storemanage.py`）
+### `shop.store_manage`（`shop/store_manage.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@
 | `get_shop_qr_code` | `/channels/ec/basics/shop/qrcode/get` | [获取店铺二维码](https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_getshopqrcode.md) |
 | `get_shop_tag_link` | `/channels/ec/basics/shop/taglink/get` | [获取店铺口令](https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_getshoptaglink.md) |
 
-### `shop.homepage.store_window`（`shop/homepage/storewindow.py`）
+### `shop.homepage.store_window`（`shop/homepage/store_window.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -70,7 +70,7 @@
 | `remove_banner` | `/channels/ec/basics/homepage/banner/remove` | [清空精选展示位并撤销流程中的申请](https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_removebanner.md) |
 | `cancel_banner_apply` | `/channels/ec/basics/homepage/banner/apply/cancel` | [撤销精选展示位申请](https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_cancelbannerapply.md) |
 
-### `shop.homepage.shop_type`（`shop/homepage/shoptype.py`）
+### `shop.homepage.shop_type`（`shop/homepage/shop_type.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -127,7 +127,7 @@
 | `get_gift_product_list` | `/channels/ec/product/gift/list/get` | [获取赠品列表](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/gift/api_getgiftproductlist.md) |
 | `update_gift_stock` | `/channels/ec/product/gift/stock/update` | [更新赠品库存](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/gift/api_updategiftstock.md) |
 
-### `shop.channels_shop_product.gift_activity`（`shop/channels_shop_product/giftactivity.py`）
+### `shop.channels_shop_product.gift_activity`（`shop/channels_shop_product/gift_activity.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -135,7 +135,7 @@
 | `delete_gift_activity` | `/channels/ec/product/activity/del` | [删除赠品活动](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/giftactivity/api_deletegiftactivity.md) |
 | `stop_gift_activity` | `/channels/ec/product/activity/stop` | [停止赠品活动](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/giftactivity/api_stopgiftactivity.md) |
 
-### `shop.channels_shop_product.limited_discount_task`（`shop/channels_shop_product/limiteddiscounttask.py`）
+### `shop.channels_shop_product.limited_discount_task`（`shop/channels_shop_product/limited_discount_task.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -145,7 +145,7 @@
 | `delete_limited_discount_task` | `/channels/ec/product/limiteddiscounttask/delete` | [删除限时抢购任务](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/limiteddiscounttask/api_deletelimiteddiscounttask.md) |
 | `update_limited_discount_task` | `/channels/ec/product/limiteddiscounttask/update` | [更新限时抢购任务](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/limiteddiscounttask/api_updatelimiteddiscounttask.md) |
 
-### `shop.favorite.shop_favorite`（`shop/favorite/shopfavorite.py`）
+### `shop.favorite.shop_favorite`（`shop/favorite/shop_favorite.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -228,7 +228,7 @@
 | `ec_get_province` | `/shop/funds/getprovince` | [查询大陆银行省份列表](https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetprovince.md) |
 | `ec_get_sub_branch` | `/shop/funds/getsubbranch` | [查询支行列表](https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetsubbranch.md) |
 
-### `shop.funds.qr_code`（`shop/funds/qrcode.py`）
+### `shop.funds.qr_code`（`shop/funds/qr_code.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -247,7 +247,7 @@
 | `update_coupon` | `/channels/ec/coupon/update` | [更新优惠券内容](https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_updatecoupon.md) |
 | `update_coupon_status` | `/channels/ec/coupon/update_status` | [更新优惠券状态](https://developers.weixin.qq.com/doc/store/shop/API/coupon/api_updatecouponstatus.md) |
 
-### `shop.channels_shop_after_sale.after_sale`（`shop/channels_shop_aftersale/aftersale.py`）
+### `shop.channels_shop_after_sale.after_sale`（`shop/channels_shop_after_sale/after_sale.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -270,7 +270,7 @@
 | `merchant_update_reship_express` | `/channels/ec/aftersale/merchantupdatereshipexpress` | [商家更新补寄物流信息](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_merchantupdatereshipexpress.md) |
 | `mmec_api_get_after_sale_reason_by_order` | `/channels/ec/aftersale/reason/getbyorder` | [按订单获取可选售后原因](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_mmecapi_getaftersalereasonbyorder.md) |
 
-### `shop.channels_shop_after_sale.complaint`（`shop/channels_shop_aftersale/complaint.py`）
+### `shop.channels_shop_after_sale.complaint`（`shop/channels_shop_after_sale/complaint.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -279,7 +279,7 @@
 | `get_complaint_order` | `/channels/ec/aftersale/getcomplaintorder` | [获取纠纷单](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/complaint/api_getcomplaintorder.md) |
 | `mmec_api_sync_work_order` | `/channels/ec/aftersale/syncworkorder` | [同步工单](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/complaint/api_mmecapi_syncworkorder.md) |
 
-### `shop.channels_shop_after_sale.guarantee`（`shop/channels_shop_aftersale/guarantee.py`）
+### `shop.channels_shop_after_sale.guarantee`（`shop/channels_shop_after_sale/guarantee.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -326,7 +326,7 @@
 | `get_freight_template_list` | `/channels/ec/merchant/getfreighttemplatelist` | [获取运费模板列表](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-delivery/merchant/api_getfreighttemplatelist.md) |
 | `update_freight_template` | `/channels/ec/merchant/updatefreighttemplate` | [更新运费模版](https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-delivery/merchant/api_updatefreighttemplate.md) |
 
-### `shop.channels_shop_delivery.e_waybill`（`shop/channels_shop_delivery/ewaybill.py`）
+### `shop.channels_shop_delivery.e_waybill`（`shop/channels_shop_delivery/e_waybill.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -449,14 +449,14 @@
 | --- | --- | --- |
 | `shop_get_wecom_open_id` | `/channels/ec/wecom/get_wecom_id` | [获取关联账号企微id](https://developers.weixin.qq.com/doc/store/shop/API/wecom/api_shop_get_wecom_openid.md) |
 
-### `shop.mini_and_store.basic`（`shop/miniandstore/basic.py`）
+### `shop.mini_and_store.basic`（`shop/mini_and_store/basic.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
 | `get_download_url` | `/channels/ec/open/get_download_url` | [获取文件下载链接](https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/basic/api_getdownloadurl.md) |
 | `upload_ec` | `/channels/ec/open/upload` | [上传资料](https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/basic/api_uploadec.md) |
 
-### `shop.mini_and_store.cooperation_gift`（`shop/miniandstore/cooperation_gift.py`）
+### `shop.mini_and_store.cooperation_gift`（`shop/mini_and_store/cooperation_gift.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -493,13 +493,13 @@
 | `get_user_list` | `/channels/ec/vip/user/list/get` | [获取用户列表](https://developers.weixin.qq.com/doc/store/shop/API/vip/api_getuserlist.md) |
 | `get_user_score_flow_record` | `/channels/ec/vip/user/score/flowrecord/get` | [获取用户积分流水](https://developers.weixin.qq.com/doc/store/shop/API/vip/api_getuserscoreflowrecord.md) |
 
-### `shop.wxa_member.shop`（`shop/wxamember/shop.py`）
+### `shop.wxa_member.shop`（`shop/wxa_member/shop.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
 | `v3_get_wxa_info` | `/channels/ec/vip/v3/wxa/info/get` | [小店获取关联小程序信息](https://developers.weixin.qq.com/doc/store/shop/API/wxamember/shop/api_v3_getwxainfo.md) |
 
-### `shop.wxa_member.wxa`（`shop/wxamember/wxa.py`）
+### `shop.wxa_member.wxa`（`shop/wxa_member/wxa.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -518,7 +518,7 @@
 | `upload_invoice_info` | `/channels/ec/subsidy/upload_invoice_info` | [上传国补订单发票信息](https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_upload_invoice_info.md) |
 | `upload_invoice_file` | `/channels/ec/subsidy/upload_invoice_file` | [上传国补订单发票文件](https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_upload_invoice_file.md) |
 
-### `shop.platform_kf`（`shop/platformkf.py`）
+### `shop.platform_kf`（`shop/platform_kf.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -562,7 +562,7 @@
 
 [微信官方接口目录](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/index.md)
 
-### `league_head_supplier.basic`（`leagueheadsupplier/basic.py`）
+### `league_head_supplier.basic`（`league_head_supplier/basic.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -576,7 +576,7 @@
 | `get_callback_ip` | `/cgi-bin/getcallbackip` | [获取微信推送服务器IP](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/basic/api_getcallbackip.md) |
 | `callback_check` | `/cgi-bin/callback/check` | [网络通信检测](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/basic/api_callbackcheck.md) |
 
-### `league_head_supplier.shop`（`leagueheadsupplier/shop.py`）
+### `league_head_supplier.shop`（`league_head_supplier/shop.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -586,20 +586,20 @@
 | `unsubscribe_product` | `/channels/ec/league/headsupplier/subscription/unsubscribe` | [取消商品订阅](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/shop/api_unsubscribeproduct.md) |
 | `league_get_product_activity_info` | `/channels/ec/league/headsupplier/product/getactivity` | [获取商品活动补贴信息](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/shop/api_league_get_product_activity_info.md) |
 
-### `league_head_supplier.category`（`leagueheadsupplier/category.py`）
+### `league_head_supplier.category`（`league_head_supplier/category.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
 | `get_all_category_from_league` | `/channels/ec/category/league/all` | [获取所有类目](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/category/api_getallcategoryfromleague.md) |
 
-### `league_head_supplier.order`（`leagueheadsupplier/order.py`）
+### `league_head_supplier.order`（`league_head_supplier/order.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
 | `get_order` | `/channels/ec/league/headsupplier/order/get` | [获取佣金单详情](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/order/api_getorder.md) |
 | `get_order_list` | `/channels/ec/league/headsupplier/order/list/get` | [获取佣金单列表](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/order/api_getorderlist.md) |
 
-### `league_head_supplier.balance`（`leagueheadsupplier/balance.py`）
+### `league_head_supplier.balance`（`league_head_supplier/balance.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -607,7 +607,7 @@
 | `get_funds_flow_detail` | `/channels/ec/league/headsupplier/funds/flowdetail/get` | [获取资金流水详情](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/balance/api_getfundsflowdetail.md) |
 | `get_funds_flow_list` | `/channels/ec/league/headsupplier/funds/flowlist/get` | [获取资金流水列表](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/balance/api_getfundsflowlist.md) |
 
-### `league_head_supplier.head_supplier`（`leagueheadsupplier/headsupplier.py`）
+### `league_head_supplier.head_supplier`（`league_head_supplier/head_supplier.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -616,7 +616,7 @@
 | `get_shop_lock_time` | `/channels/ec/league/headsupplier/lockcustomertime/getlocktime` | [获取店铺自定义的推广锁客时效](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/headsupplier/api_getshoplocktime.md) |
 | `update_hs_relation` | `/channels/ec/league/headsupplier/headsupplierrelation/update` | [更新机构合作关系](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/headsupplier/api_update_hs_relation.md) |
 
-### `league_head_supplier.open_talent.window`（`leagueheadsupplier/opentalent/window.py`）
+### `league_head_supplier.open_talent.window`（`league_head_supplier/open_talent/window.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -627,7 +627,7 @@
 | `get_all_window` | `/channels/ec/league/headsupplier/window/getall` | [查询橱窗上机构商品列表](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/window/api_getallwindow.md) |
 | `remove_window` | `/channels/ec/league/headsupplier/window/remove` | [从橱窗移除机构商品](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/window/api_removewindow.md) |
 
-### `league_head_supplier.open_talent.get_shop`（`leagueheadsupplier/opentalent/getshop.py`）
+### `league_head_supplier.open_talent.get_shop`（`league_head_supplier/open_talent/get_shop.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -641,7 +641,7 @@
 | `get_second_head_supplier_item_list` | `/channels/ec/league/headsupplier/secondheadsupplieritem/getlist` | [机构获取已添加的推广计划](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_get_secondheadsupplier_itemlist.md) |
 | `update_second_head_supplier_item` | `/channels/ec/league/headsupplier/secondheadsupplieritem/update` | [机构更新或删除已添加的推广计划](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_update_secondheadsupplier_item.md) |
 
-### `league_head_supplier.sharer.account`（`leagueheadsupplier/sharer/account.py`）
+### `league_head_supplier.sharer.account`（`league_head_supplier/sharer/account.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -653,7 +653,7 @@
 | `get_bind_shop_promoter_list` | `/channels/ec/promoter/get_bind_shop_promoter_list` | [获取合作小店的关联账号列表](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/account/api_getbindshoppromoterlist.md) |
 | `get_bind_talent_list` | `/channels/ec/promoter/get_bind_talent_list` | [获取合作的带货者列表](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/account/api_getbindtalentlist.md) |
 
-### `league_head_supplier.sharer.get_shop`（`leagueheadsupplier/sharer/getshop.py`）
+### `league_head_supplier.sharer.get_shop`（`league_head_supplier/sharer/get_shop.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -666,7 +666,7 @@
 | `set_sharer_product_commission_info` | `/channels/ec/promoter/set_sharer_product_commission_info` | [设置推客的单个商品的分佣比例信息](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_setsharerproductcommissioninfo.md) |
 | `get_promoter_product_share_stats` | `/channels/ec/league/headsupplier/promoteraction/getproductsharestats` | [获取商品推广统计数据](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getpromoterproductsharestats.md) |
 
-### `league_head_supplier.sharer.coupon`（`leagueheadsupplier/sharer/coupon.py`）
+### `league_head_supplier.sharer.coupon`（`league_head_supplier/sharer/coupon.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -679,7 +679,7 @@
 | `set_coupon_to_head_supplier` | `/channels/ec/promoter/set_coupon_to_headsupplier` | [分发优惠券给其他机构](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_set_coupon_to_headsupplier.md) |
 | `get_coupon_to_head_supplier` | `/channels/ec/promoter/get_coupon_to_headsupplier` | [获取分发给其他机构的优惠券](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_get_coupon_to_headsupplier.md) |
 
-### `league_head_supplier.sharer.live`（`leagueheadsupplier/sharer/live.py`）
+### `league_head_supplier.sharer.live`（`league_head_supplier/sharer/live.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -700,7 +700,7 @@
 | `get_live_notice_stats` | `/channels/ec/league/headsupplier/promoteraction/getlivenoticestats` | [获取直播预告推广统计数据](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivenoticestats.md) |
 | `get_promoter_live_stats` | `/channels/ec/league/headsupplier/promoteraction/getlivestats` | [获取直播推广统计数据](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getpromoterlivestats.md) |
 
-### `league_head_supplier.sharer.video`（`leagueheadsupplier/sharer/video.py`）
+### `league_head_supplier.sharer.video`（`league_head_supplier/sharer/video.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
@@ -709,14 +709,14 @@
 | `get_shop_feed_list` | `/channels/ec/promoter/get_shop_feed_list` | [获取小店关联账号的短视频列表](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/video/api_getshopfeedlist.md) |
 | `get_shop_feed_promotion_info` | `/channels/ec/promoter/get_shop_feed_promotion_info` | [生成小店关联账号的短视频内嵌小程序推广信息](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/video/api_getshopfeedpromotioninfo.md) |
 
-### `league_head_supplier.sharer.article`（`leagueheadsupplier/sharer/article.py`）
+### `league_head_supplier.sharer.article`（`league_head_supplier/sharer/article.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
 | `get_shop_mp_article_list` | `/channels/ec/promoter/get_shop_mp_article_list` | [获取小店关联账号的文章列表](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/article/api_getshopmparticlelist.md) |
 | `get_talent_biz_article_list` | `/channels/ec/promoter/get_talent_biz_article_list` | [获取某个带货者可推广文章列表](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/article/api_gettalentbizarticlelist.md) |
 
-### `league_head_supplier.sharer.clue`（`leagueheadsupplier/sharer/clue.py`）
+### `league_head_supplier.sharer.clue`（`league_head_supplier/sharer/clue.py`）
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |

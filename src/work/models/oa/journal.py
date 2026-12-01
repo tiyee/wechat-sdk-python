@@ -6,14 +6,14 @@ from typing_extensions import Required, TypedDict
 from wechat_sdk.core.models import JSONObject, StatusResponse
 
 
-class DownloadWedriveFileBody(TypedDict, total=False):
+class DownloadWeDriveFileBody(TypedDict, total=False):
     """下载微盘文件的 JSON 业务字段。"""
 
     journal_uuid: Required[Annotated[str, Field(alias="journaluuid")]]
     file_id: Required[Annotated[str, Field(alias="fileid")]]
 
 
-class DownloadWedriveFileResponse(StatusResponse):
+class DownloadWeDriveFileResponse(StatusResponse):
     """下载微盘文件的返回字段。"""
 
     download_url: Optional[str] = Field(None, description="下载请求url (有效期2个小时)")
@@ -67,3 +67,7 @@ class GetStatListResponse(StatusResponse):
     """获取汇报统计数据的返回字段。"""
 
     stat_list: Optional[list[JSONObject]] = Field(None, description="统计数据列表")
+
+
+DownloadWedriveFileBody = DownloadWeDriveFileBody
+DownloadWedriveFileResponse = DownloadWeDriveFileResponse

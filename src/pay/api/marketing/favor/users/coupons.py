@@ -139,7 +139,7 @@ class CouponsAPI(PayResource):
         :type open_id: str
         :param coupon_id: 代金券或消费金id。
         :type coupon_id: str
-        :returns: GetCouponResponse 对象，包含 stock_creator_mchid、stock_id、coupon_id、cut_to_message 等字段。
+        :returns: GetCouponResponse 对象，包含 stock_creator_mch_id、stock_id、coupon_id、cut_to_message 等字段。
         :rtype: GetCouponResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012486942.md

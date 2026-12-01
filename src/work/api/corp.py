@@ -8,14 +8,14 @@ from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.corp import (
     ApplyMassCallTicketResponse,
-    GetapprovaldataBody,
-    GetapprovaldataResponse,
-    GetJoinQrcodeResponse,
-    GetopenapprovaldataBody,
-    GetopenapprovaldataResponse,
-    GetOpenidMigrationResponse,
-    OpencorpidToCorpidBody,
-    OpencorpidToCorpidResponse,
+    GetApprovalDataBody,
+    GetApprovalDataResponse,
+    GetJoinQrCodeResponse,
+    GetOpenApprovalDataBody,
+    GetOpenApprovalDataResponse,
+    GetOpenIdMigrationResponse,
+    OpenCorpIdToCorpIdBody,
+    OpenCorpIdToCorpIdResponse,
 )
 
 
@@ -39,14 +39,14 @@ class CorpAPI(WorkAPI):
 
     def get_join_qr_code(
         self, *, size_type: Optional[int] = None
-    ) -> GetJoinQrcodeResponse:
+    ) -> GetJoinQrCodeResponse:
         """接口英文名：get_join_qrcode
 
         该接口用于获取加入企业二维码。
 
         :type size_type: Optional[int]
-        :returns: GetJoinQrcodeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetJoinQrcodeResponse
+        :returns: GetJoinQrCodeResponse 对象，保留微信返回的业务字段。
+        :rtype: GetJoinQrCodeResponse
 
         https://developer.work.weixin.qq.com/document/path/91714
         """
@@ -54,10 +54,10 @@ class CorpAPI(WorkAPI):
             "GET",
             "/cgi-bin/corp/get_join_qrcode",
             params={"size_type": size_type},
-            result_processor=response_parser(GetJoinQrcodeResponse),
+            result_processor=response_parser(GetJoinQrCodeResponse),
         )
 
-    def get_open_id_migration(self, **fields: JSONValue) -> GetOpenidMigrationResponse:
+    def get_open_id_migration(self, **fields: JSONValue) -> GetOpenIdMigrationResponse:
         """接口英文名：get_openid_migration
 
         该接口用于代开发应用查询迁移状态。
@@ -66,8 +66,8 @@ class CorpAPI(WorkAPI):
         :type fields: JSONValue
         自建应用暂不支持此接口。
 
-        :returns: GetOpenidMigrationResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOpenidMigrationResponse
+        :returns: GetOpenIdMigrationResponse 对象，保留微信返回的业务字段。
+        :rtype: GetOpenIdMigrationResponse
 
         https://developer.work.weixin.qq.com/document/path/96518
         """
@@ -76,54 +76,54 @@ class CorpAPI(WorkAPI):
             "/cgi-bin/corp/get_openid_migration",
             json=fields,
             unsupported=("self-built",),
-            result_processor=response_parser(GetOpenidMigrationResponse),
+            result_processor=response_parser(GetOpenIdMigrationResponse),
         )
 
     def get_approval_data(
-        self, **fields: Unpack[GetapprovaldataBody]
-    ) -> GetapprovaldataResponse:
+        self, **fields: Unpack[GetApprovalDataBody]
+    ) -> GetApprovalDataResponse:
         """接口英文名：getapprovaldata
 
         该接口用于获取审批数据（旧）。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetapprovaldataBody]
-        :returns: GetapprovaldataResponse 对象，保留微信返回的业务字段。
-        :rtype: GetapprovaldataResponse
+        :type fields: Unpack[GetApprovalDataBody]
+        :returns: GetApprovalDataResponse 对象，保留微信返回的业务字段。
+        :rtype: GetApprovalDataResponse
 
         https://developer.work.weixin.qq.com/document/path/91530
         """
         return self._request(
             "POST",
             "/cgi-bin/corp/getapprovaldata",
-            json=self._checked_body(GetapprovaldataBody, fields),
-            result_processor=response_parser(GetapprovaldataResponse),
+            json=self._checked_body(GetApprovalDataBody, fields),
+            result_processor=response_parser(GetApprovalDataResponse),
         )
 
     def get_open_approval_data(
-        self, **fields: Unpack[GetopenapprovaldataBody]
-    ) -> GetopenapprovaldataResponse:
+        self, **fields: Unpack[GetOpenApprovalDataBody]
+    ) -> GetOpenApprovalDataResponse:
         """接口英文名：getopenapprovaldata
 
         该接口用于查询应用审批单的当前状态。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetopenapprovaldataBody]
-        :returns: GetopenapprovaldataResponse 对象，保留微信返回的业务字段。
-        :rtype: GetopenapprovaldataResponse
+        :type fields: Unpack[GetOpenApprovalDataBody]
+        :returns: GetOpenApprovalDataResponse 对象，保留微信返回的业务字段。
+        :rtype: GetOpenApprovalDataResponse
 
         https://developer.work.weixin.qq.com/document/path/90269
         """
         return self._request(
             "POST",
             "/cgi-bin/corp/getopenapprovaldata",
-            json=self._checked_body(GetopenapprovaldataBody, fields),
-            result_processor=response_parser(GetopenapprovaldataResponse),
+            json=self._checked_body(GetOpenApprovalDataBody, fields),
+            result_processor=response_parser(GetOpenApprovalDataResponse),
         )
 
     def open_corp_id_to_corp_id(
-        self, **fields: Unpack[OpencorpidToCorpidBody]
-    ) -> OpencorpidToCorpidResponse:
+        self, **fields: Unpack[OpenCorpIdToCorpIdBody]
+    ) -> OpenCorpIdToCorpIdResponse:
         """接口英文名：opencorpid_to_corpid
 
         该接口用于将服务商的加密企业 ID 转换为企业 ID。
@@ -131,20 +131,20 @@ class CorpAPI(WorkAPI):
         此方法为兼容入口，当前公开文档正文未列出此路由。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[OpencorpidToCorpidBody]
+        :type fields: Unpack[OpenCorpIdToCorpIdBody]
         代开发应用、第三方应用暂不支持此接口。
 
-        :returns: OpencorpidToCorpidResponse 对象，保留微信返回的业务字段。
-        :rtype: OpencorpidToCorpidResponse
+        :returns: OpenCorpIdToCorpIdResponse 对象，保留微信返回的业务字段。
+        :rtype: OpenCorpIdToCorpIdResponse
 
         https://developer.work.weixin.qq.com/document/path/95884
         """
         return self._request(
             "POST",
             "/cgi-bin/corp/opencorpid_to_corpid",
-            json=wire_body(OpencorpidToCorpidBody, fields),
+            json=wire_body(OpenCorpIdToCorpIdBody, fields),
             unsupported=("customized", "third-party"),
-            result_processor=response_parser(OpencorpidToCorpidResponse),
+            result_processor=response_parser(OpenCorpIdToCorpIdResponse),
         )
 
     get_join_qrcode = get_join_qr_code

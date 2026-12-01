@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 
 from .address import AddressAPI
 from .delivery import DeliveryAPI
-from .ewaybill import EWaybillAPI
+from .e_waybill import EWaybillAPI
 from .merchant import MerchantAPI
 
 if TYPE_CHECKING:

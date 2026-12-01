@@ -1,9 +1,9 @@
 """微信公众号 customer 接口分组。"""
 
 from ....core import BaseWeChatClient
+from .mess_ctrl import MessCtrlAPI
 from .message import MessageAPI
-from .messctrl import MessCtrlAPI
-from .servicermanage import ServicerManageAPI
+from .servicer_manage import ServicerManageAPI
 
 
 class Customer:

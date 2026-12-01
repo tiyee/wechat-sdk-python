@@ -4,6 +4,7 @@ from unicodedata import east_asian_width
 
 from pydantic import (
     AfterValidator,
+    AliasChoices,
     BaseModel,
     BeforeValidator,
     ConfigDict,
@@ -100,7 +101,7 @@ def date_span(allowed_days: Union[range, tuple[int, ...]]) -> AfterValidator:
 
 
 class _AliasedFields(BaseModel):
-    """Keep previously public wire-name attributes usable after a Python rename."""
+    """Keep earlier field names usable as attributes after a Python rename."""
 
     model_config = ConfigDict(validate_by_name=True)
     _wire_names: ClassVar[dict[str, str]] = {}
@@ -111,6 +112,11 @@ class _AliasedFields(BaseModel):
         cls._wire_names = {
             field.alias: name for name, field in cls.model_fields.items() if field.alias
         }
+        for name, field in cls.model_fields.items():
+            if isinstance(field.validation_alias, AliasChoices):
+                for alias in field.validation_alias.choices:
+                    if isinstance(alias, str):
+                        cls._wire_names[alias] = name
 
     def __getattr__(self, name: str) -> Any:
         if name in type(self)._wire_names:

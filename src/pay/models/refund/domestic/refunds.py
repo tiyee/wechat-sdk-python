@@ -33,8 +33,8 @@ class CreateRefundAmount(BaseResponse):
 
 class CreateRefundPromotionDetailGoodsDetail(BaseResponse):
     merchant_goods_id: str = Field(max_length=32, description="商户侧商品编码")
-    wechatpay_goods_id: Optional[str] = Field(
-        None, max_length=32, description="微信侧商品编码"
+    wechat_pay_goods_id: Optional[str] = Field(
+        None, alias="wechatpay_goods_id", max_length=32, description="微信侧商品编码"
     )
     goods_name: Optional[str] = Field(None, max_length=256, description="商品名称")
     unit_price: int = Field(ge=0, description="商品单价")

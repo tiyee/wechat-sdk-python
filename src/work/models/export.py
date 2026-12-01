@@ -45,7 +45,7 @@ class SimpleUserResponse(StatusResponse):
     )
 
 
-class TaguserBody(TypedDict, total=False):
+class TagUserBody(TypedDict, total=False):
     """导出标签成员的 JSON 业务字段。"""
 
     tag_id: Required[Annotated[JSONValue, Field(alias="tagid")]]
@@ -53,7 +53,7 @@ class TaguserBody(TypedDict, total=False):
     block_size: JSONValue
 
 
-class TaguserResponse(StatusResponse):
+class TagUserResponse(StatusResponse):
     """导出标签成员的返回字段。"""
 
     job_id: JSONValue = Field(
@@ -74,3 +74,7 @@ class UserResponse(StatusResponse):
     job_id: JSONValue = Field(
         None, alias="jobid", description="任务ID，可通过获取导出结果接口查询任务结果"
     )
+
+
+TaguserBody = TagUserBody
+TaguserResponse = TagUserResponse

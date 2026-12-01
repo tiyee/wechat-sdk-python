@@ -47,15 +47,19 @@ class GetReportJobInfoResponse(StatusResponse):
     job_info: JSONValue = Field(None, description="job_info")
 
 
-class GetReportJobidsBody(TypedDict, total=False):
+class GetReportJobIdsBody(TypedDict, total=False):
     """获取健康上报任务ID列表的 JSON 业务字段。"""
 
     offset: JSONValue
     limit: JSONValue
 
 
-class GetReportJobidsResponse(StatusResponse):
+class GetReportJobIdsResponse(StatusResponse):
     """获取健康上报任务ID列表的返回字段。"""
 
     ending: JSONValue = Field(None, description="是否结束")
     job_ids: JSONValue = Field(None, alias="jobids", description="任务id")
+
+
+GetReportJobidsBody = GetReportJobIdsBody
+GetReportJobidsResponse = GetReportJobIdsResponse

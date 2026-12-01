@@ -33,7 +33,9 @@ class GetOrderSubOrdersPromotionDetail(BaseResponse):
     type: Optional[str] = Field(None, description="优惠类型")
     amount: int = Field(description="优惠券面额")
     stock_id: Optional[str] = Field(None, max_length=32, description="活动ID")
-    wechatpay_contribute: Optional[int] = Field(None, description="微信出资")
+    wechat_pay_contribute: Optional[int] = Field(
+        None, alias="wechatpay_contribute", description="微信出资"
+    )
     merchant_contribute: Optional[int] = Field(None, description="商户出资")
     other_contribute: Optional[int] = Field(None, description="其他出资")
     currency: Optional[str] = Field(None, description="优惠币种")

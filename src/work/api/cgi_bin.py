@@ -5,8 +5,8 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.cgi_bin import (
     GetApiDomainIpResponse,
-    GetcallbackipResponse,
-    GetJsapiTicketResponse,
+    GetCallbackIpResponse,
+    GetJsApiTicketResponse,
     GetLaunchCodeBody,
     GetLaunchCodeResponse,
 )
@@ -29,20 +29,20 @@ class CgiBinAPI(WorkAPI):
             result_processor=response_parser(GetApiDomainIpResponse),
         )
 
-    def get_js_api_ticket(self) -> GetJsapiTicketResponse:
+    def get_js_api_ticket(self) -> GetJsApiTicketResponse:
         """接口英文名：get_jsapi_ticket
 
         该接口用于获取企业的 JS-SDK 签名票据。
 
-        :returns: GetJsapiTicketResponse 对象，保留微信返回的业务字段。
-        :rtype: GetJsapiTicketResponse
+        :returns: GetJsApiTicketResponse 对象，保留微信返回的业务字段。
+        :rtype: GetJsApiTicketResponse
 
         https://developer.work.weixin.qq.com/document/path/90506
         """
         return self._request(
             "GET",
             "/cgi-bin/get_jsapi_ticket",
-            result_processor=response_parser(GetJsapiTicketResponse),
+            result_processor=response_parser(GetJsApiTicketResponse),
         )
 
     def get_launch_code(
@@ -66,20 +66,20 @@ class CgiBinAPI(WorkAPI):
             result_processor=response_parser(GetLaunchCodeResponse),
         )
 
-    def get_callback_ip(self) -> GetcallbackipResponse:
+    def get_callback_ip(self) -> GetCallbackIpResponse:
         """接口英文名：getcallbackip
 
         该接口用于获取企业微信回调服务器的 IP 段。
 
-        :returns: GetcallbackipResponse 对象，保留微信返回的业务字段。
-        :rtype: GetcallbackipResponse
+        :returns: GetCallbackIpResponse 对象，保留微信返回的业务字段。
+        :rtype: GetCallbackIpResponse
 
         https://developer.work.weixin.qq.com/document/path/92521
         """
         return self._request(
             "GET",
             "/cgi-bin/getcallbackip",
-            result_processor=response_parser(GetcallbackipResponse),
+            result_processor=response_parser(GetCallbackIpResponse),
         )
 
     def get_token(self) -> AccessTokenResponse:

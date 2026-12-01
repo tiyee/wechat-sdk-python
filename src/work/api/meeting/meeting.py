@@ -11,12 +11,12 @@ from wechat_sdk.work.api.meeting.layout import LayoutAPI
 from wechat_sdk.work.api.meeting.mra import MraAPI
 from wechat_sdk.work.api.meeting.phone import PhoneAPI
 from wechat_sdk.work.api.meeting.poll import PollAPI
-from wechat_sdk.work.api.meeting.realcontrol import RealcontrolAPI
+from wechat_sdk.work.api.meeting.real_control import RealControlAPI
 from wechat_sdk.work.api.meeting.record.record import RecordAPI
 from wechat_sdk.work.api.meeting.rooms import RoomsAPI
 from wechat_sdk.work.api.meeting.statistics import StatisticsAPI
 from wechat_sdk.work.api.meeting.vip import VipAPI
-from wechat_sdk.work.api.meeting.waitingroom import WaitingroomAPI
+from wechat_sdk.work.api.meeting.waiting_room import WaitingRoomAPI
 from wechat_sdk.work.api.meeting.webinar.webinar import WebinarAPI
 from wechat_sdk.work.models.meeting.meeting import (
     CancelBody,
@@ -38,10 +38,10 @@ from wechat_sdk.work.models.meeting.meeting import (
     GetInviteesResponse,
     GetQualityBody,
     GetQualityResponse,
-    GetRealtimeAttendeeListBody,
-    GetRealtimeAttendeeListResponse,
-    GetUserMeetingidBody,
-    GetUserMeetingidResponse,
+    GetRealTimeAttendeeListBody,
+    GetRealTimeAttendeeListResponse,
+    GetUserMeetingIdBody,
+    GetUserMeetingIdResponse,
     SetGuestsBody,
     SetInviteesBody,
     UpdateBody,
@@ -58,12 +58,12 @@ class MeetingAPI(WorkAPI):
         self.mra = MraAPI(client)
         self.phone = PhoneAPI(client)
         self.poll = PollAPI(client)
-        self.real_control = self.realcontrol = RealcontrolAPI(client)
+        self.real_control = self.realcontrol = RealControlAPI(client)
         self.record = RecordAPI(client)
         self.rooms = RoomsAPI(client)
         self.statistics = StatisticsAPI(client)
         self.vip = VipAPI(client)
-        self.waiting_room = self.waitingroom = WaitingroomAPI(client)
+        self.waiting_room = self.waitingroom = WaitingRoomAPI(client)
         self.webinar = WebinarAPI(client)
 
     def cancel(self, **fields: Unpack[CancelBody]) -> StatusResponse:
@@ -295,8 +295,8 @@ class MeetingAPI(WorkAPI):
         self,
         *,
         cursort: Optional[str] = None,
-        **fields: Unpack[GetRealtimeAttendeeListBody],
-    ) -> GetRealtimeAttendeeListResponse:
+        **fields: Unpack[GetRealTimeAttendeeListBody],
+    ) -> GetRealTimeAttendeeListResponse:
         """接口英文名：get_realtime_attendee_list
 
         该接口用于获取实时会中成员列表。
@@ -306,9 +306,9 @@ class MeetingAPI(WorkAPI):
         :param cursort: 兼容旧版 SDK 的分页游标参数，等同于 cursor。
         :type cursort: Optional[str]
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetRealtimeAttendeeListBody]
-        :returns: GetRealtimeAttendeeListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRealtimeAttendeeListResponse
+        :type fields: Unpack[GetRealTimeAttendeeListBody]
+        :returns: GetRealTimeAttendeeListResponse 对象，保留微信返回的业务字段。
+        :rtype: GetRealTimeAttendeeListResponse
 
         https://developer.work.weixin.qq.com/document/path/98157
         """
@@ -319,30 +319,30 @@ class MeetingAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/meeting/get_realtime_attendee_list",
-            json=self._checked_body(GetRealtimeAttendeeListBody, fields),
+            json=self._checked_body(GetRealTimeAttendeeListBody, fields),
             unsupported=("customized", "third-party"),
-            result_processor=response_parser(GetRealtimeAttendeeListResponse),
+            result_processor=response_parser(GetRealTimeAttendeeListResponse),
         )
 
     def get_user_meeting_id(
-        self, **fields: Unpack[GetUserMeetingidBody]
-    ) -> GetUserMeetingidResponse:
+        self, **fields: Unpack[GetUserMeetingIdBody]
+    ) -> GetUserMeetingIdResponse:
         """接口英文名：get_user_meetingid
 
         该接口用于获取成员会议ID列表。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserMeetingidBody]
-        :returns: GetUserMeetingidResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserMeetingidResponse
+        :type fields: Unpack[GetUserMeetingIdBody]
+        :returns: GetUserMeetingIdResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserMeetingIdResponse
 
         https://developer.work.weixin.qq.com/document/path/99050
         """
         return self._request(
             "POST",
             "/cgi-bin/meeting/get_user_meetingid",
-            json=self._checked_body(GetUserMeetingidBody, fields),
-            result_processor=response_parser(GetUserMeetingidResponse),
+            json=self._checked_body(GetUserMeetingIdBody, fields),
+            result_processor=response_parser(GetUserMeetingIdResponse),
         )
 
     def set_guests(self, **fields: Unpack[SetGuestsBody]) -> StatusResponse:

@@ -69,7 +69,7 @@ class UserLoginAPI(MiniAppAPI):
 
         :param js_code: 小程序调用 wx.login 取得的一次性登录凭证。
         :type js_code: Annotated[str, Field(min_length=1)]
-        :returns: Code2SessionResponse 对象，包含用户 openid 和会话密钥 session_key，满足开放平台下发条件时还包含 unionid。
+        :returns: Code2SessionResponse 对象，包含用户 open_id 和会话密钥 session_key，满足开放平台下发条件时还包含 union_id。
         :rtype: Code2SessionResponse
 
         适用账号：小程序、小游戏。
@@ -115,7 +115,7 @@ class UserLoginAPI(MiniAppAPI):
         :type session_key: Optional[str]
         :param sig_method: 用户登录态签名的哈希方法，目前只支持 hmac_sha256。
         :type sig_method: str
-        :returns: ResetUserSessionKeyResponse 对象，包含 openid、session_key。
+        :returns: ResetUserSessionKeyResponse 对象，包含 open_id、session_key。
         :rtype: ResetUserSessionKeyResponse
 
         适用账号：小程序、小游戏。

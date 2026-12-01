@@ -58,7 +58,7 @@ class DeliverByProviderAPI(MiniAppAPI):
         :type shop_no: Optional[str]
         :param expected_delivery_time: 预计送达时间戳， 骑手接单时需返回。
         :type expected_delivery_time: Optional[int]
-        :returns: UpdateOrderResponse 对象，包含 resultcode、resultmsg。
+        :returns: UpdateOrderResponse 对象，包含 result_code、result_msg。
         :rtype: UpdateOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。

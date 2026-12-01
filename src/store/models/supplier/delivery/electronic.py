@@ -144,7 +144,9 @@ class EWaybillGetAcctAccountListSiteInfo(BaseResponse):
     contact: Optional[EWaybillGetAcctAccountListSiteInfoContact] = Field(
         None, description="联系信息"
     )
-    site_fullname: Optional[str] = Field(None, description="地址全名")
+    site_full_name: Optional[str] = Field(
+        None, alias="site_fullname", description="地址全名"
+    )
 
 
 class EWaybillGetAcctAccountListShare(BaseResponse):
@@ -204,10 +206,14 @@ class EWaybillGetAcctAccountList(BaseResponse):
     sender_address: Optional[EWaybillGetAcctAccountListSenderAddress] = Field(
         None, description="绑定的发货地址信息"
     )
-    balance_retcode: Optional[JSONNumber] = Field(
-        None, description="查询库存的返回码，错误码取值参考接口错误码列表"
+    balance_ret_code: Optional[JSONNumber] = Field(
+        None,
+        alias="balance_retcode",
+        description="查询库存的返回码，错误码取值参考接口错误码列表",
     )
-    balance_retmsg: Optional[str] = Field(None, description="查询库存的返回信息")
+    balance_ret_msg: Optional[str] = Field(
+        None, alias="balance_retmsg", description="查询库存的返回信息"
+    )
     delivery_msg: Optional[str] = Field(
         None, description="查询库存失败，快递公司返回的详情"
     )
@@ -246,8 +252,10 @@ class EWaybillGetDeliveryListResponse(BaseResponse):
 
 
 class EWaybillPreCreateOrderResponse(BaseResponse):
-    ewaybill_order_id: Optional[str] = Field(
-        None, description="电子面单订单id，用于取号接口请求参数"
+    e_waybill_order_id: Optional[str] = Field(
+        None,
+        alias="ewaybill_order_id",
+        description="电子面单订单id，用于取号接口请求参数",
     )
 
 
@@ -264,8 +272,10 @@ class EWaybillCreateOrderConsolidationWaybillInfo(BaseResponse):
     b_segment_delivery_id: Optional[str] = Field(
         None, description="偏远中转集运B段运单的物流商id"
     )
-    b_segment_ewaybill_order_id: Optional[str] = Field(
-        None, description="偏远中转集运B段运单的电子面单id"
+    b_segment_e_waybill_order_id: Optional[str] = Field(
+        None,
+        alias="b_segment_ewaybill_order_id",
+        description="偏远中转集运B段运单的电子面单id",
     )
     b_segment_waybill_id: Optional[str] = Field(
         None, description="偏远中转集运B段运单的运单号"
@@ -273,7 +283,9 @@ class EWaybillCreateOrderConsolidationWaybillInfo(BaseResponse):
 
 
 class EWaybillCreateOrderResponse(BaseResponse):
-    ewaybill_order_id: Optional[str] = Field(None, description="电子面单订单id")
+    e_waybill_order_id: Optional[str] = Field(
+        None, alias="ewaybill_order_id", description="电子面单订单id"
+    )
     waybill_id: Optional[str] = Field(None, description="快递单号")
     delivery_error_msg: Optional[str] = Field(None, description="快递公司错误码")
     print_info: Optional[str] = Field(
@@ -306,7 +318,9 @@ class EWaybillAddSubOrderResponse(BaseResponse):
         None,
         description="如果请求参数填了template_id，则返回打印报文信息，可以传给打印组件打印面单",
     )
-    ewaybill_order_id: Optional[str] = Field(None, description="电子面单订单id")
+    e_waybill_order_id: Optional[str] = Field(
+        None, alias="ewaybill_order_id", description="电子面单订单id"
+    )
 
 
 class EWaybillCancelOrderResponse(BaseResponse):
@@ -367,13 +381,15 @@ class EWaybillGetOrderOrderInfoLogisticsServiceInfo(BaseResponse):
 
 
 class EWaybillGetOrderOrderInfo(BaseResponse):
-    ewaybill_order_id: Optional[str] = Field(
-        None, description="电子面单订单id，全局唯一id"
+    e_waybill_order_id: Optional[str] = Field(
+        None, alias="ewaybill_order_id", description="电子面单订单id，全局唯一id"
     )
     delivery_id: Optional[str] = Field(None, description="快递公司id")
     site_code: Optional[str] = Field(None, description="网点编码")
-    ewaybill_acct_id: Optional[str] = Field(
-        None, description="物流账号编码：每绑定一个物流商网点/月结账号分配一个acct_id"
+    e_waybill_acct_id: Optional[str] = Field(
+        None,
+        alias="ewaybill_acct_id",
+        description="物流账号编码：每绑定一个物流商网点/月结账号分配一个acct_id",
     )
     sender: Optional[EWaybillGetOrderOrderInfoSender] = Field(
         None, description="寄件人"
@@ -421,8 +437,12 @@ class GetPrintContentSupplierResponse(BaseResponse):
 
 
 class EWaybillBatchPrintOrderResponse(BaseResponse):
-    succ_ewaybill_order_id: Optional[list[str]] = Field(None, description="成功的单号")
-    fail_ewaybill_order_id: Optional[list[str]] = Field(None, description="失败的单号")
+    succ_e_waybill_order_id: Optional[list[str]] = Field(
+        None, alias="succ_ewaybill_order_id", description="成功的单号"
+    )
+    fail_e_waybill_order_id: Optional[list[str]] = Field(
+        None, alias="fail_ewaybill_order_id", description="失败的单号"
+    )
 
 
 class EWaybillCreateTemplateRequest(BaseRequest):
@@ -463,7 +483,9 @@ class EWaybillGetAcctRequest(BaseRequest):
 
 
 class GetDeliveryCompanyListNewRequest(BaseRequest):
-    ewaybill_only: bool = Field(description="是否仅返回支持电子面单功能的快递公司。")
+    e_waybill_only: bool = Field(
+        alias="ewaybill_only", description="是否仅返回支持电子面单功能的快递公司。"
+    )
 
 
 class EWaybillGetDeliveryListRequest(BaseRequest):
@@ -474,8 +496,9 @@ class EWaybillGetDeliveryListRequest(BaseRequest):
 class EWaybillPreCreateOrderRequest(BaseRequest):
     delivery_id: str = Field(description="快递公司id。")
     site_code: Optional[str] = Field(None, description="网点编码。")
-    ewaybill_acct_id: str = Field(
-        description="物流账号客户编码：每绑定一个物流商网点/月结账号分配一个acct_id。"
+    e_waybill_acct_id: str = Field(
+        alias="ewaybill_acct_id",
+        description="物流账号客户编码：每绑定一个物流商网点/月结账号分配一个acct_id。",
     )
     sender: JSONObject = Field(description="寄件人,传明文。")
     ec_order_list: List[JSONObject] = Field(description="代发单信息/供货单信息。")
@@ -486,13 +509,15 @@ class EWaybillPreCreateOrderRequest(BaseRequest):
 
 
 class EWaybillCreateOrderRequest(BaseRequest):
-    ewaybill_order_id: str = Field(
-        description="电子面单订单id，全局唯一id（从预取号接口获取或者自定义）,注意该字段类型用String传递，但是数据内容要求是Uint64。"
+    e_waybill_order_id: str = Field(
+        alias="ewaybill_order_id",
+        description="电子面单订单id，全局唯一id（从预取号接口获取或者自定义）,注意该字段类型用String传递，但是数据内容要求是Uint64。",
     )
     delivery_id: str = Field(description="快递公司id，可通过获取快递公司列表查询。")
     site_code: Optional[str] = Field(None, description="网点编码。")
-    ewaybill_acct_id: str = Field(
-        description="物流账号编码：每绑定一个物流商网点/月结账号分配一个acct_id（从ewaybill_getacct接口获取）。"
+    e_waybill_acct_id: str = Field(
+        alias="ewaybill_acct_id",
+        description="物流账号编码：每绑定一个物流商网点/月结账号分配一个acct_id（从ewaybill_getacct接口获取）。",
     )
     sender: JSONObject = Field(description="寄件人，传明文。")
     ec_order_list: List[JSONObject] = Field(
@@ -516,13 +541,17 @@ class EWaybillCreateOrderRequest(BaseRequest):
 
 
 class EWaybillAddSubOrderRequest(BaseRequest):
-    ewaybill_order_id: int = Field(description="电子面单订单号。")
+    e_waybill_order_id: int = Field(
+        alias="ewaybill_order_id", description="电子面单订单号。"
+    )
     waybill_id: str = Field(description="运单号。")
     delivery_id: str = Field(description="物流服务商标识。")
     add_package_quantity: int = Field(description="追加的包裹数量。")
     template_id: Optional[str] = Field(None, description="模板 ID。")
     shop_id: str = Field(description="店铺标识。")
-    ewaybill_acct_id: str = Field(description="电子面单账号标识。")
+    e_waybill_acct_id: str = Field(
+        alias="ewaybill_acct_id", description="电子面单账号标识。"
+    )
     subpackage_list: Optional[List[JSONObject]] = Field(
         None, description="子包裹信息列表。"
     )
@@ -530,17 +559,23 @@ class EWaybillAddSubOrderRequest(BaseRequest):
 
 
 class EWaybillCancelOrderRequest(BaseRequest):
-    ewaybill_order_id: str = Field(description="电子面单订单id，全局唯一id。")
+    e_waybill_order_id: str = Field(
+        alias="ewaybill_order_id", description="电子面单订单id，全局唯一id。"
+    )
     delivery_id: str = Field(description="快递公司id。")
     waybill_id: str = Field(description="快递单号。")
 
 
 class EWaybillGetOrderRequest(BaseRequest):
-    ewaybill_order_id: str = Field(description="电子面单订单id，全局唯一id。")
+    e_waybill_order_id: str = Field(
+        alias="ewaybill_order_id", description="电子面单订单id，全局唯一id。"
+    )
 
 
 class GetPrintContentSupplierRequest(BaseRequest):
-    ewaybill_order_id: str = Field(description="电子面单订单id，全局唯一id。")
+    e_waybill_order_id: str = Field(
+        alias="ewaybill_order_id", description="电子面单订单id，全局唯一id。"
+    )
     template_id: str = Field(
         description="模板id, 如无需使用后台模板，可直接传递template_type做为默认模板， 如‘single’。"
     )
@@ -550,7 +585,9 @@ class GetPrintContentSupplierRequest(BaseRequest):
 
 
 class EWaybillPrintOrderRequest(BaseRequest):
-    ewaybill_order_id: str = Field(description="电子面单订单id，全局唯一id。")
+    e_waybill_order_id: str = Field(
+        alias="ewaybill_order_id", description="电子面单订单id，全局唯一id。"
+    )
     delivery_id: str = Field(description="快递公司id。")
     waybill_id: str = Field(description="快递单号。")
     re_print: int = Field(description="1 补打单成功 0 首次打单成功。")

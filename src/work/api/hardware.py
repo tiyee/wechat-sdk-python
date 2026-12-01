@@ -6,8 +6,8 @@ from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.hardware import (
     GetDeviceFeatureBody,
     GetDeviceFeatureResponse,
-    GetHardwareCheckinDataBody,
-    GetHardwareCheckinDataResponse,
+    GetHardwareCheckInDataBody,
+    GetHardwareCheckInDataResponse,
 )
 
 
@@ -35,8 +35,8 @@ class HardwareAPI(WorkAPI):
         )
 
     def get_hardware_check_in_data(
-        self, **fields: Unpack[GetHardwareCheckinDataBody]
-    ) -> GetHardwareCheckinDataResponse:
+        self, **fields: Unpack[GetHardwareCheckInDataBody]
+    ) -> GetHardwareCheckInDataResponse:
         """接口英文名：get_hardware_checkin_data
 
         该接口用于获取设备打卡数据。
@@ -44,18 +44,18 @@ class HardwareAPI(WorkAPI):
         代开发应用暂不支持此接口。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetHardwareCheckinDataBody]
-        :returns: GetHardwareCheckinDataResponse 对象，保留微信返回的业务字段。
-        :rtype: GetHardwareCheckinDataResponse
+        :type fields: Unpack[GetHardwareCheckInDataBody]
+        :returns: GetHardwareCheckInDataResponse 对象，保留微信返回的业务字段。
+        :rtype: GetHardwareCheckInDataResponse
 
         https://developer.work.weixin.qq.com/document/path/94126
         """
         return self._request(
             "POST",
             "/cgi-bin/hardware/get_hardware_checkin_data",
-            json=self._checked_body(GetHardwareCheckinDataBody, fields),
+            json=self._checked_body(GetHardwareCheckInDataBody, fields),
             unsupported=("customized",),
-            result_processor=response_parser(GetHardwareCheckinDataResponse),
+            result_processor=response_parser(GetHardwareCheckInDataResponse),
         )
 
     get_hardware_checkin_data = get_hardware_check_in_data

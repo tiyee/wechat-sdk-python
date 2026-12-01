@@ -1,9 +1,9 @@
 from typing import TYPE_CHECKING
 
-from .apimgnt import ApiMgnt
+from .api_mgnt import ApiMgnt
 from .brand import BrandAPI
 from .category_rule import CategoryRuleAPI
-from .channels_shop_aftersale import ChannelsShopAfterSale
+from .channels_shop_after_sale import ChannelsShopAfterSale
 from .channels_shop_category import ChannelsShopCategoryAPI
 from .channels_shop_delivery import ChannelsShopDelivery
 from .channels_shop_order import ChannelsShopOrderAPI
@@ -15,17 +15,17 @@ from .funds import Funds
 from .homepage import Homepage
 from .kf import KfAPI
 from .league import League
-from .miniandstore import MiniAndStore
-from .platformkf import PlatformKfAPI
+from .mini_and_store import MiniAndStore
+from .platform_kf import PlatformKfAPI
 from .qic import QicAPI
-from .storemanage import StoreManageAPI
+from .store_manage import StoreManageAPI
 from .subsidy import Subsidy
 from .supplier import Supplier
 from .supply import SupplyAPI
 from .vip import VipAPI
 from .warehouse import WarehouseAPI
 from .wecom import WeComAPI
-from .wxamember import WxaMember
+from .wxa_member import WxaMember
 
 if TYPE_CHECKING:
     from wechat_sdk.store.client import StoreClient

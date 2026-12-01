@@ -1,21 +1,21 @@
 from typing import TYPE_CHECKING
 
 from .bill import BillAPI
-from .businesscircle import BusinessCircleAPI
+from .business_circle import BusinessCircleAPI
 from .certificates import CertificatesAPI
 from .combine_transactions import CombineTransactionsAPI
 from .fund_app import FundAppAPI
 from .marketing import MarketingAPI
 from .med_ins import MedInsAPI
 from .merchant_service import MerchantServiceAPI
-from .offlineface import OfflineFaceAPI
-from .offlinefacemch import OfflineFaceMchAPI
+from .offline_face import OfflineFaceAPI
+from .offline_face_mch import OfflineFaceMchAPI
 from .partner_transactions import PartnerTransactionsAPI
-from .payscore import PayScoreAPI
-from .profitsharing import ProfitSharingAPI
+from .pay_score import PayScoreAPI
+from .profit_sharing import ProfitSharingAPI
 from .refund import RefundAPI
 from .security import SecurityAPI
-from .smartguide import SmartGuideAPI
+from .smart_guide import SmartGuideAPI
 from .transactions import TransactionsAPI
 from .vehicle import VehicleAPI
 

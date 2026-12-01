@@ -20,6 +20,7 @@ class GetRedPacketCoverUrlResponse(BaseResponse):
 
 class GetRedPacketCoverUrlRequest(BaseRequest):
     open_id: str = Field(alias="openid", description="可领取用户的openid。")
-    ctoken: str = Field(
-        description="在红包封面平台获取发放ctoken（需要指定可以发放的appid）。"
+    c_token: str = Field(
+        alias="ctoken",
+        description="在红包封面平台获取发放ctoken（需要指定可以发放的appid）。",
     )

@@ -156,7 +156,7 @@ class StocksAPI(PayResource):
         :type stock_id: str
         :param stock_creator_mch_id: 创建批次的商户号。
         :type stock_creator_mch_id: str
-        :returns: GetStockResponse 对象，包含 stock_id、stock_creator_mchid、stock_name、status 等字段。
+        :returns: GetStockResponse 对象，包含 stock_id、stock_creator_mch_id、stock_name、status 等字段。
         :rtype: GetStockResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012460564.md

@@ -132,7 +132,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type expect_time: Optional[int]
         :param take_mode: 分单策略，【0：线下网点签约，1：总部签约结算】，不传默认线下网点签约。
         :type take_mode: Optional[int]
-        :returns: AddOrderResponse 对象，包含 order_id、waybill_id、delivery_resultcode、delivery_resultmsg 等字段。
+        :returns: AddOrderResponse 对象，包含 order_id、waybill_id、delivery_result_code、delivery_result_msg 等字段。
         :rtype: AddOrderResponse
 
         适用账号：小程序（仅认证）。
@@ -260,7 +260,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type order_id: str
         :param open_id: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
         :type open_id: Optional[str]
-        :returns: CancelOrderResponse 对象，包含 delivery_resultcode、delivery_resultmsg。
+        :returns: CancelOrderResponse 对象，包含 delivery_result_code、delivery_result_msg。
         :rtype: CancelOrderResponse
 
         适用账号：小程序（仅认证）。
@@ -390,7 +390,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type open_id: Optional[str]
         :param order_id: 订单标识。
         :type order_id: Optional[str]
-        :returns: GetPathResponse 对象，包含 openid、delivery_id、waybill_id、path_item_num 等字段。
+        :returns: GetPathResponse 对象，包含 open_id、delivery_id、waybill_id、path_item_num 等字段。
         :rtype: GetPathResponse
 
         适用账号：小程序（仅认证）。
@@ -416,7 +416,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
 
         该接口用于获取打印员。
 
-        :returns: GetPrinterResponse 对象，包含 count、openid、tagid_list。
+        :returns: GetPrinterResponse 对象，包含 count、open_id、tag_id_list。
         :rtype: GetPrinterResponse
 
         适用账号：小程序（仅认证）。

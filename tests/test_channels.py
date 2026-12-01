@@ -26,7 +26,8 @@ def test_inventory():
     contracts = {}
     for line in inventory.splitlines():
         if line.startswith("### `"):
-            group = line.split("`")[1]
+            _, group, _, filename, _ = line.split("`")
+            assert filename == group.replace(".", "/") + ".py"
         elif row := re.fullmatch(
             r"\| `(\w+)` \| `(\w+)` \| `(GET|POST) (/[^`]+)` \| \[.*?\]\(([^)]+)\) \|",
             line,
@@ -44,6 +45,8 @@ def test_inventory():
             (f"local_life.{name}", resource)
             for name, resource in vars(client.local_life).items()
         )
+        for group, resource in groups.items():
+            assert type(resource).__module__ == f"wechat_sdk.channels.api.{group}"
         methods = {
             f"{group}.{name}": inspect.getdoc(method)
             for group, resource in groups.items()

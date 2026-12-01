@@ -2,7 +2,7 @@ from wechat_sdk.pay._resource import PayResource
 
 from .favor import FavorAPI
 from .partnerships import PartnershipsAPI
-from .paygiftactivity import PayGiftActivityAPI
+from .pay_gift_activity import PayGiftActivityAPI
 
 
 class MarketingAPI(PayResource):

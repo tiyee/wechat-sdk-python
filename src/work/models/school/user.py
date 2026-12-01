@@ -98,14 +98,14 @@ class CreateStudentBody(TypedDict, total=False):
     department: Required[list[JSONValue]]
 
 
-class GetHealthQrcodeBody(TypedDict, total=False):
+class GetHealthQrCodeBody(TypedDict, total=False):
     """获取企业成员健康码的 JSON 业务字段。"""
 
     type: Required[JSONValue]
     user_ids: Required[Annotated[list[JSONValue], Field(alias="userids")]]
 
 
-class GetHealthQrcodeResponse(StatusResponse):
+class GetHealthQrCodeResponse(StatusResponse):
     """获取企业成员健康码的返回字段。"""
 
     result_list: JSONValue = Field(None, description="二维码列表")
@@ -171,3 +171,7 @@ class UpdateStudentBody(TypedDict, total=False):
     new_student_user_id: Annotated[JSONValue, Field(alias="new_student_userid")]
     name: JSONValue
     department: list[JSONValue]
+
+
+GetHealthQrcodeBody = GetHealthQrCodeBody
+GetHealthQrcodeResponse = GetHealthQrCodeResponse

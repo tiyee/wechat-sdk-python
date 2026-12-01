@@ -12,7 +12,7 @@ from ..core._callback import (
     encode_xml,
     xml_root,
 )
-from ..core.request import JSON
+from ..core.request import JSON, renamed_keywords
 from .events import _EVENT_TYPES, EventMessage, ScanSubscribeEvent
 from .messages import _MESSAGE_TYPES, Message
 from .replies import Reply
@@ -75,14 +75,15 @@ class Callback:
             callback_max_skew_seconds=callback_max_skew_seconds,
         )
 
+    @renamed_keywords(echostr="echo_str")
     def verify_url(
-        self, *, signature: str, timestamp: str, nonce: str, echostr: str
+        self, *, signature: str, timestamp: str, nonce: str, echo_str: str
     ) -> bytes:
         """校验微信接入请求，返回可直接写入 HTTP 响应的 echostr。"""
         if not timestamp or not nonce:
             raise ValueError("Missing callback timestamp or nonce")
         self._protocol.verify(timestamp, nonce, signature)
-        return echostr.encode("utf-8")
+        return echo_str.encode("utf-8")
 
     def receive(
         self,
@@ -128,8 +129,8 @@ class Callback:
         message = incoming.message
         body = encode_xml(
             {
-                "ToUserName": message.FromUserName,
-                "FromUserName": message.ToUserName,
+                "ToUserName": message.from_user_name,
+                "FromUserName": message.to_user_name,
                 "CreateTime": int(time.time()),
                 "MsgType": reply._msg_type,
                 **reply._payload(message),

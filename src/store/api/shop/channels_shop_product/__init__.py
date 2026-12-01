@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 
 from .gift import GiftAPI
-from .giftactivity import GiftActivityAPI
-from .limiteddiscounttask import LimitedDiscountTaskAPI
+from .gift_activity import GiftActivityAPI
+from .limited_discount_task import LimitedDiscountTaskAPI
 from .shop import ShopAPI
 from .stock import StockAPI
 

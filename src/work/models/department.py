@@ -33,7 +33,7 @@ class ListResponse(StatusResponse):
     department: JSONValue = Field(None, description="部门列表数据")
 
 
-class SimplelistResponse(StatusResponse):
+class SimpleListResponse(StatusResponse):
     """获取子部门ID列表的返回字段。"""
 
     department_id: JSONValue = Field(None, description="部门列表数据")
@@ -46,3 +46,6 @@ class UpdateBody(TypedDict, total=False):
     name_en: JSONValue
     parent_id: Annotated[JSONValue, Field(alias="parentid")]
     order: JSONValue
+
+
+SimplelistResponse = SimpleListResponse

@@ -54,7 +54,7 @@ class GetTradeResponse(StatusResponse):
     pay_time: JSONValue = Field(None, description="交易时间")
 
 
-class GetuserinfoResponse(StatusResponse):
+class GetUserInfoResponse(StatusResponse):
     """获取家校访问用户身份的返回字段。"""
 
     device_id: JSONValue = Field(
@@ -119,3 +119,6 @@ class SetUpgradeInfoResponse(StatusResponse):
         None,
         description="下次升级的时间，只有年月日有效，如果该学校今年已经升过年级，那本参数会给明年对应日期的时间戳",
     )
+
+
+GetuserinfoResponse = GetUserInfoResponse

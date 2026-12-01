@@ -126,8 +126,10 @@ class InvoiceBizSetAttrResponse(BaseResponse):
     auth_field: Optional[InvoiceBizSetAttrAuthField] = Field(
         None, description="授权页字段（set_auth_field、get_auth_field返回）"
     )
-    paymch_info: Optional[InvoiceBizSetAttrPayMchInfo] = Field(
-        None, description="微信商户号与开票平台关系信息（get_pay_mch返回）"
+    pay_mch_info: Optional[InvoiceBizSetAttrPayMchInfo] = Field(
+        None,
+        alias="paymch_info",
+        description="微信商户号与开票平台关系信息（get_pay_mch返回）",
     )
     contact: Optional[InvoiceBizSetAttrContact] = Field(
         None, description="联系方式信息(get_contact返回）"
@@ -174,8 +176,10 @@ class InvoiceBizSetAttrRequest(BaseRequest):
     auth_field: Optional[JSONObject] = Field(
         None, description="授权页字段（set_auth_field使用）。"
     )
-    paymch_info: Optional[JSONObject] = Field(
-        None, description="微信商户号与开票平台关系信息（set_pay_mch使用）。"
+    pay_mch_info: Optional[JSONObject] = Field(
+        None,
+        alias="paymch_info",
+        description="微信商户号与开票平台关系信息（set_pay_mch使用）。",
     )
     contact: Optional[JSONObject] = Field(
         None, description="设置联系方式（set_contact）时提交的联系信息。"

@@ -4,7 +4,7 @@ from wechat_sdk.core.models import JSONValue, StatusResponse
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.oa.approval import (
-    CopytemplateResponse,
+    CopyTemplateResponse,
     CreateTemplateBody,
     CreateTemplateResponse,
     UpdateTemplateBody,
@@ -12,7 +12,7 @@ from wechat_sdk.work.models.oa.approval import (
 
 
 class ApprovalAPI(WorkAPI):
-    def copy_template(self, **fields: JSONValue) -> CopytemplateResponse:
+    def copy_template(self, **fields: JSONValue) -> CopyTemplateResponse:
         """接口英文名：copytemplate
 
         该接口用于复制/更新模板到企业。
@@ -21,8 +21,8 @@ class ApprovalAPI(WorkAPI):
         :type fields: JSONValue
         自建应用、代开发应用暂不支持此接口。
 
-        :returns: CopytemplateResponse 对象，保留微信返回的业务字段。
-        :rtype: CopytemplateResponse
+        :returns: CopyTemplateResponse 对象，保留微信返回的业务字段。
+        :rtype: CopyTemplateResponse
 
         https://developer.work.weixin.qq.com/document/path/92630
         """
@@ -31,7 +31,7 @@ class ApprovalAPI(WorkAPI):
             "/cgi-bin/oa/approval/copytemplate",
             json=fields,
             unsupported=("self-built", "customized"),
-            result_processor=response_parser(CopytemplateResponse),
+            result_processor=response_parser(CopyTemplateResponse),
         )
 
     def create_template(

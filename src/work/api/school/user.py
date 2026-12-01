@@ -19,8 +19,8 @@ from wechat_sdk.work.models.school.user import (
     BatchUpdateStudentResponse,
     CreateParentBody,
     CreateStudentBody,
-    GetHealthQrcodeBody,
-    GetHealthQrcodeResponse,
+    GetHealthQrCodeBody,
+    GetHealthQrCodeResponse,
     GetResponse,
     GetTeacherCustomizeHealthInfoBody,
     GetTeacherCustomizeHealthInfoResponse,
@@ -256,24 +256,24 @@ class UserAPI(WorkAPI):
         )
 
     def get_health_qr_code(
-        self, **fields: Unpack[GetHealthQrcodeBody]
-    ) -> GetHealthQrcodeResponse:
+        self, **fields: Unpack[GetHealthQrCodeBody]
+    ) -> GetHealthQrCodeResponse:
         """接口英文名：get_health_qrcode
 
         该接口用于获取企业成员健康码。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetHealthQrcodeBody]
-        :returns: GetHealthQrcodeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetHealthQrcodeResponse
+        :type fields: Unpack[GetHealthQrCodeBody]
+        :returns: GetHealthQrCodeResponse 对象，保留微信返回的业务字段。
+        :rtype: GetHealthQrCodeResponse
 
         https://developer.work.weixin.qq.com/document/path/96794
         """
         return self._request(
             "POST",
             "/cgi-bin/school/user/get_health_qrcode",
-            json=self._checked_body(GetHealthQrcodeBody, fields),
-            result_processor=response_parser(GetHealthQrcodeResponse),
+            json=self._checked_body(GetHealthQrCodeBody, fields),
+            result_processor=response_parser(GetHealthQrCodeResponse),
         )
 
     def get_teacher_customize_health_info(

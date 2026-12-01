@@ -204,7 +204,7 @@ class CommentAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 查询每页中的数量，默认值为 8。
         :type limit: Optional[int]
-        :returns: GetCCommentListResponse 对象，包含 offset、total、commentList。
+        :returns: GetCCommentListResponse 对象，包含 offset、total、comment_list。
         :rtype: GetCCommentListResponse
 
         适用账号：小程序。
@@ -237,7 +237,7 @@ class CommentAPI(MiniAppAPI):
 
         :param comment_id: 评价的 id。
         :type comment_id: str
-        :returns: GetCommentInfoResponse 对象，包含 info、processInfo、oldComment。
+        :returns: GetCommentInfoResponse 对象，包含 info、process_info、old_comment。
         :rtype: GetCommentInfoResponse
 
         适用账号：小程序。

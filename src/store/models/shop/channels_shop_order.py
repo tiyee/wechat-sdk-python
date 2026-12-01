@@ -181,11 +181,11 @@ class GetOrderOrderOrderDetailProductInfos(BaseResponse):
     sale_price: Optional[int] = Field(None, description="售卖单价，单位为分")
     sku_cnt: Optional[int] = Field(None, description="sku数量")
     title: Optional[str] = Field(None, description="商品标题")
-    on_aftersale_sku_cnt: Optional[int] = Field(
-        None, description="正在售后/退款流程中的 sku 数量"
+    on_after_sale_sku_cnt: Optional[int] = Field(
+        None, alias="on_aftersale_sku_cnt", description="正在售后/退款流程中的 sku 数量"
     )
-    finish_aftersale_sku_cnt: Optional[int] = Field(
-        None, description="完成售后/退款的 sku 数量"
+    finish_after_sale_sku_cnt: Optional[int] = Field(
+        None, alias="finish_aftersale_sku_cnt", description="完成售后/退款的 sku 数量"
     )
     sku_code: Optional[str] = Field(None, description="sku编码（商家自定义编码）")
     market_price: Optional[int] = Field(None, description="市场单价，单位为分")
@@ -256,8 +256,10 @@ class GetOrderOrderOrderDetailProductInfos(BaseResponse):
     free_gift_info: Optional[GetOrderOrderOrderDetailProductInfosFreeGiftInfo] = Field(
         None, description="赠品信息"
     )
-    bulkbuy_discounted_price: Optional[int] = Field(
-        None, description="订单内商品维度一起买优惠金额"
+    bulk_buy_discounted_price: Optional[int] = Field(
+        None,
+        alias="bulkbuy_discounted_price",
+        description="订单内商品维度一起买优惠金额",
     )
     national_subsidy_discounted_price: Optional[int] = Field(
         None, description="订单内商品维度国补优惠金额"
@@ -354,8 +356,8 @@ class GetOrderOrderOrderDetailPriceInfo(BaseResponse):
     vip_discounted_price: Optional[int] = Field(
         None, description="订单维度会员权益优惠金额"
     )
-    bulkbuy_discounted_price: Optional[int] = Field(
-        None, description="订单维度一起买优惠金额"
+    bulk_buy_discounted_price: Optional[int] = Field(
+        None, alias="bulkbuy_discounted_price", description="订单维度一起买优惠金额"
     )
     national_subsidy_discounted_price: Optional[int] = Field(
         None, description="订单维度国补优惠金额"
@@ -535,8 +537,8 @@ class GetOrderOrderOrderDetailDeliveryInfo(BaseResponse):
     recharge_info: Optional[GetOrderOrderOrderDetailDeliveryInfoRechargeInfo] = Field(
         None, description="当deliver_method=3的时候返回，虚拟商品充值账户信息"
     )
-    ewaybill_order_code: Optional[str] = Field(
-        None, description="电子面单跨店铺取号的订单密钥"
+    e_waybill_order_code: Optional[str] = Field(
+        None, alias="ewaybill_order_code", description="电子面单跨店铺取号的订单密钥"
     )
     quality_inspect_type: Optional[int] = Field(
         None,
@@ -759,18 +761,20 @@ class GetOrderOrderOrderDetail(BaseResponse):
 
 
 class GetOrderOrderAfterSaleDetailAfterSaleOrderList(BaseResponse):
-    aftersale_order_id: Optional[Union[int, str]] = Field(None, description="售后单ID")
+    after_sale_order_id: Optional[Union[int, str]] = Field(
+        None, alias="aftersale_order_id", description="售后单ID"
+    )
     status: Optional[int] = Field(
         None, description="售后单状态(已废弃，请勿使用，售后信息请调用售后接口）"
     )
 
 
 class GetOrderOrderAfterSaleDetail(BaseResponse):
-    aftersale_order_list: Optional[
+    after_sale_order_list: Optional[
         list[GetOrderOrderAfterSaleDetailAfterSaleOrderList]
-    ] = Field(None, description="售后单列表")
-    on_aftersale_order_cnt: Optional[JSONNumber] = Field(
-        None, description="正在售后流程的售后单数"
+    ] = Field(None, alias="aftersale_order_list", description="售后单列表")
+    on_after_sale_order_cnt: Optional[JSONNumber] = Field(
+        None, alias="on_aftersale_order_cnt", description="正在售后流程的售后单数"
     )
 
 
@@ -825,8 +829,8 @@ class GetOrderOrder(BaseResponse):
     order_detail: Optional[GetOrderOrderOrderDetail] = Field(
         None, description="订单详细数据信息"
     )
-    aftersale_detail: Optional[GetOrderOrderAfterSaleDetail] = Field(
-        None, description="售后信息"
+    after_sale_detail: Optional[GetOrderOrderAfterSaleDetail] = Field(
+        None, alias="aftersale_detail", description="售后信息"
     )
     open_id: Optional[str] = Field(
         None,
@@ -942,8 +946,9 @@ class DelayVirtualNumberResponse(BaseResponse):
 
 
 class PrivateNumberAddPhoneResponse(BaseResponse):
-    qrcode_url: Optional[str] = Field(
+    qr_code_url: Optional[str] = Field(
         None,
+        alias="qrcode_url",
         description="认证链接，获取认证链接后在手机上打开进入运营商的页面进行实名认证",
     )
     status: Optional[int] = Field(
@@ -1038,8 +1043,9 @@ class SearchOrderRequest(BaseRequest):
         min_length=1,
         description="搜索条件，备注：搜索条件下的参数必须至少设置一个字段，否则接口报错。",
     )
-    on_aftersale_order_exist: Optional[int] = Field(
+    on_after_sale_order_exist: Optional[int] = Field(
         None,
+        alias="on_aftersale_order_exist",
         description="售后筛选：省略查全部订单，0 查无进行中售后的订单，1 查至少有一笔进行中售后的订单。",
     )
     status: Optional[int] = Field(None, description="订单状态。")
@@ -1154,7 +1160,7 @@ class DelayVirtualNumberRequest(BaseRequest):
 class PrivateNumberAddPhoneRequest(BaseRequest):
     mobile: str = Field(description="待认证的手机号。")
     verify_code: str = Field(description="通过获取短信验证码接口获取的短信验证码。")
-    wxusername: str = Field(description="小店成员的微信号。")
+    wx_username: str = Field(alias="wxusername", description="小店成员的微信号。")
 
 
 class PrivateNumberSendVerifyCodeRequest(BaseRequest):

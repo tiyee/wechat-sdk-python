@@ -26,7 +26,7 @@ class GetDailySummaryResponse(BaseResponse):
 
 
 class GetPerformanceDataDataBodyTablesLinesFields(BaseResponse):
-    refdate: Optional[str] = Field(None, description="日期")
+    ref_date: Optional[str] = Field(None, alias="refdate", description="日期")
     value: Optional[str] = Field(None, description="性能数据值")
 
 
@@ -172,9 +172,15 @@ class GetVisitPageList(BaseResponse):
     page_path: Optional[str] = Field(None, description="页面路径")
     page_visit_pv: Optional[int] = Field(None, ge=0, description="访问次数")
     page_visit_uv: Optional[int] = Field(None, description="访问人数")
-    page_staytime_pv: Optional[JSONNumber] = Field(None, description="次均停留时长")
-    entrypage_pv: Optional[int] = Field(None, description="进入页次数")
-    exitpage_pv: Optional[int] = Field(None, description="退出页次数")
+    page_stay_time_pv: Optional[JSONNumber] = Field(
+        None, alias="page_staytime_pv", description="次均停留时长"
+    )
+    entry_page_pv: Optional[int] = Field(
+        None, alias="entrypage_pv", description="进入页次数"
+    )
+    exit_page_pv: Optional[int] = Field(
+        None, alias="exitpage_pv", description="退出页次数"
+    )
     page_share_pv: Optional[int] = Field(None, description="转发次数")
     page_share_uv: Optional[int] = Field(None, description="转发人数")
 

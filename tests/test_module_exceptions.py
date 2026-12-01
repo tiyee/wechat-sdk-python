@@ -236,13 +236,19 @@ def test_client_exception_supports_explicit_http_context():
         )
         response = httpx.Response(400, request=request)
         error = ClientException(
-            42, "invalid argument", client=client, request=request, response=response
+            err_code=42,
+            err_msg="invalid argument",
+            client=client,
+            request=request,
+            response=response,
         )
         assert (
             (error.errcode, error.errmsg)
+            == (error.err_code, error.err_msg)
             == (error.code, error.message)
             == (42, "invalid argument")
         )
+        assert ClientException(errcode=42, errmsg="invalid argument").code == 42
         assert error.client is client
         assert error.request is request
         assert error.response is response

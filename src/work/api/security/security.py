@@ -4,7 +4,7 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.api.security.admin_oper_log import AdminOperLogAPI
 from wechat_sdk.work.api.security.member_oper_log import MemberOperLogAPI
-from wechat_sdk.work.api.security.trustdevice import TrustdeviceAPI
+from wechat_sdk.work.api.security.trust_device import TrustDeviceAPI
 from wechat_sdk.work.api.security.vip import VipAPI
 from wechat_sdk.work.models.security.security import (
     GetFileOperRecordBody,
@@ -20,7 +20,7 @@ class SecurityAPI(WorkAPI):
         super().__init__(client)
         self.admin_oper_log = AdminOperLogAPI(client)
         self.member_oper_log = MemberOperLogAPI(client)
-        self.trust_device = self.trustdevice = TrustdeviceAPI(client)
+        self.trust_device = self.trustdevice = TrustDeviceAPI(client)
         self.vip = VipAPI(client)
 
     def get_file_oper_record(

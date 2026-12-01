@@ -1,7 +1,7 @@
 """微信公众号 notify 接口分组。"""
 
 from ....core import BaseWeChatClient
-from .autoreplies import AutoRepliesAPI
+from .auto_replies import AutoRepliesAPI
 from .message import MessageAPI
 from .notify import SubscribeNotifyAPI
 from .subscribe import SubscribeAPI

@@ -18,7 +18,7 @@ class CallbacksAPI(PayResource):
 
         该接口用于查询代金券消息通知地址。
 
-        :returns: GetCallbackResponse 对象，包含 notify_url、mchid。
+        :returns: GetCallbackResponse 对象，包含 notify_url、mch_id。
         :rtype: GetCallbackResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012464070.md

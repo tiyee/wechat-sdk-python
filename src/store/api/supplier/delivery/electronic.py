@@ -342,7 +342,7 @@ class ElectronicAPI(StoreAPI):
         :type site_code: Optional[str]
         :param remark: 备注。
         :type remark: Optional[str]
-        :returns: EWaybillPreCreateOrderResponse 对象中的 ewaybill_order_id 表示电子面单订单id，用于取号接口请求参数。
+        :returns: EWaybillPreCreateOrderResponse 对象中的 e_waybill_order_id 表示电子面单订单id，用于取号接口请求参数。
         :rtype: EWaybillPreCreateOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_precreateorder.md
@@ -448,7 +448,7 @@ class ElectronicAPI(StoreAPI):
             - subpackage_list（对象列表，包裹的体积和重量信息，顺丰支持该字段）
 
         :type delivery_info: Optional[JSON]
-        :returns: EWaybillCreateOrderResponse 对象，包含 ewaybill_order_id、waybill_id、delivery_error_msg、print_info 等字段。
+        :returns: EWaybillCreateOrderResponse 对象，包含 e_waybill_order_id、waybill_id、delivery_error_msg、print_info 等字段。
         :rtype: EWaybillCreateOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_createorder.md
@@ -690,7 +690,7 @@ class ElectronicAPI(StoreAPI):
             - re_print（数值，1 补打单成功 0 首次打单成功）
 
         :type req_list: List[JSON]
-        :returns: EWaybillBatchPrintOrderResponse 对象，包含 succ_ewaybill_order_id、fail_ewaybill_order_id。
+        :returns: EWaybillBatchPrintOrderResponse 对象，包含 succ_e_waybill_order_id、fail_e_waybill_order_id。
         :rtype: EWaybillBatchPrintOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_batchprintorder.md

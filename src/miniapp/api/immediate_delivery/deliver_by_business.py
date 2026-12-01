@@ -62,7 +62,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type shop_no: str
         :param remark: 备注。
         :type remark: Optional[str]
-        :returns: AbnormalConfirmResponse 对象，包含 resultcode、resultmsg。
+        :returns: AbnormalConfirmResponse 对象，包含 result_code、result_msg。
         :rtype: AbnormalConfirmResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -193,7 +193,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type sender: Optional[JSON]
         :param sub_biz_id: 子商户id，区分小程序内部多个子商户。
         :type sub_biz_id: Optional[str]
-        :returns: AddLocalOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。
+        :returns: AddLocalOrderResponse 对象，包含 result_code、result_msg、fee、deliver_fee 等字段。
         :rtype: AddLocalOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -256,7 +256,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_sign: Optional[str]
         :param shop_no: 商家门店编号，在配送公司登记，如果只有一个门店，闪送shop_no必填，值为店铺id。
         :type shop_no: str
-        :returns: AddTipsResponse 对象，包含 resultcode、resultmsg。
+        :returns: AddTipsResponse 对象，包含 result_code、result_msg。
         :rtype: AddTipsResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -289,7 +289,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         :param delivery_id: 配送公司ID。
         :type delivery_id: str
-        :returns: BindLocalAccountResponse 对象，包含 resultcode、resultmsg。
+        :returns: BindLocalAccountResponse 对象，包含 result_code、result_msg。
         :rtype: BindLocalAccountResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -338,7 +338,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_sign: Optional[str]
         :param waybill_id: 配送单id（顺丰同城必填）。
         :type waybill_id: Optional[str]
-        :returns: CancelLocalOrderResponse 对象，包含 resultcode、resultmsg、deduct_fee、desc。
+        :returns: CancelLocalOrderResponse 对象，包含 result_code、result_msg、deduct_fee、desc。
         :rtype: CancelLocalOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -370,7 +370,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于获取已支持的配送公司列表。
 
-        :returns: GetAllImmeDeliveryResponse 对象，包含 resultcode、resultmsg、list。
+        :returns: GetAllImmeDeliveryResponse 对象，包含 result_code、result_msg、list。
         :rtype: GetAllImmeDeliveryResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -390,7 +390,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于拉取已绑定账号。
 
-        :returns: GetBindAccountResponse 对象，包含 resultcode、resultmsg、shop_list。
+        :returns: GetBindAccountResponse 对象，包含 result_code、result_msg、shop_list。
         :rtype: GetBindAccountResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -426,7 +426,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_sign: Optional[str]
         :param shop_no: 商家门店编号， 在配送公司登记，如果只有一个门店，可以不填。
         :type shop_no: Optional[str]
-        :returns: GetLocalOrderResponse 对象，包含 resultcode、resultmsg、order_status、waybill_id 等字段。
+        :returns: GetLocalOrderResponse 对象，包含 result_code、result_msg、order_status、waybill_id 等字段。
         :rtype: GetLocalOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -473,7 +473,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type action_time: int
         :param action_msg: 附加信息。
         :type action_msg: Optional[str]
-        :returns: MockUpdateOrderResponse 对象，包含 resultcode、resultmsg。
+        :returns: MockUpdateOrderResponse 对象，包含 result_code、result_msg。
         :rtype: MockUpdateOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -500,7 +500,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于申请开通即时配送。
 
-        :returns: OpenDeliveryResponse 对象，包含 resultcode、resultmsg。
+        :returns: OpenDeliveryResponse 对象，包含 result_code、result_msg。
         :rtype: OpenDeliveryResponse
 
         适用账号：小程序（仅认证）。
@@ -618,7 +618,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
             - coordinate_type（数值）
 
         :type sender: Optional[JSON]
-        :returns: PreAddOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。
+        :returns: PreAddOrderResponse 对象，包含 result_code、result_msg、fee、deliver_fee 等字段。
         :rtype: PreAddOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -682,7 +682,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type cancel_reason_id: Optional[int]
         :param cancel_reason: 取消原因。
         :type cancel_reason: Optional[str]
-        :returns: PreCancelOrderResponse 对象，包含 resultcode、resultmsg、deduct_fee、desc。
+        :returns: PreCancelOrderResponse 对象，包含 result_code、result_msg、deduct_fee、desc。
         :rtype: PreCancelOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -736,7 +736,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_sign: Optional[str]
         :param action_msg: 附加信息。
         :type action_msg: Optional[str]
-        :returns: RealMockUpdateOrderResponse 对象，包含 resultcode、resultmsg。
+        :returns: RealMockUpdateOrderResponse 对象，包含 result_code、result_msg。
         :rtype: RealMockUpdateOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -867,7 +867,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type sender: Optional[JSON]
         :param sub_biz_id: 子商户id，区分小程序内部多个子商户。
         :type sub_biz_id: Optional[str]
-        :returns: ReorderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。
+        :returns: ReorderResponse 对象，包含 result_code、result_msg、fee、deliver_fee 等字段。
         :rtype: ReorderResponse
 
         适用账号：以微信实际开通的业务权限为准。

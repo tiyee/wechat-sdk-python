@@ -7,7 +7,7 @@ from wechat_sdk.core.models import JSONObject
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class HangupBody(TypedDict, total=False):
+class HangUpBody(TypedDict, total=False):
     """挂断 MRA 呼叫的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -54,3 +54,6 @@ class SetRaiseHandBody(TypedDict, total=False):
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     raise_hand: Required[bool]
     mra: JSONObject
+
+
+HangupBody = HangUpBody

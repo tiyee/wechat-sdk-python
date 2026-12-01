@@ -13,7 +13,7 @@ class GetApiDomainIpResponse(StatusResponse):
     ip_list: JSONValue = Field(None, description="企业微信服务器IP段")
 
 
-class GetJsapiTicketResponse(StatusResponse):
+class GetJsApiTicketResponse(StatusResponse):
     """获取企业的 JS-SDK 签名票据的返回字段。"""
 
     ticket: JSONValue = Field(
@@ -37,7 +37,11 @@ class GetLaunchCodeResponse(StatusResponse):
     )
 
 
-class GetcallbackipResponse(StatusResponse):
+class GetCallbackIpResponse(StatusResponse):
     """获取企业微信回调服务器的 IP 段的返回字段。"""
 
     ip_list: JSONValue = Field(None, description="企业微信服务器IP段")
+
+
+GetJsapiTicketResponse = GetJsApiTicketResponse
+GetcallbackipResponse = GetCallbackIpResponse

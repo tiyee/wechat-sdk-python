@@ -4,67 +4,67 @@ from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.card.invoice.reimburse import (
-    GetinvoiceinfobatchBody,
-    GetinvoiceinfobatchResponse,
-    GetinvoiceinfoBody,
-    GetinvoiceinfoResponse,
-    UpdateinvoicestatusBody,
-    UpdatestatusbatchBody,
+    GetInvoiceInfoBatchBody,
+    GetInvoiceInfoBatchResponse,
+    GetInvoiceInfoBody,
+    GetInvoiceInfoResponse,
+    UpdateInvoiceStatusBody,
+    UpdateStatusBatchBody,
 )
 
 
 class ReimburseAPI(WorkAPI):
     def get_invoice_info(
-        self, **fields: Unpack[GetinvoiceinfoBody]
-    ) -> GetinvoiceinfoResponse:
+        self, **fields: Unpack[GetInvoiceInfoBody]
+    ) -> GetInvoiceInfoResponse:
         """接口英文名：getinvoiceinfo
 
         该接口用于查询电子发票。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetinvoiceinfoBody]
-        :returns: GetinvoiceinfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetinvoiceinfoResponse
+        :type fields: Unpack[GetInvoiceInfoBody]
+        :returns: GetInvoiceInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetInvoiceInfoResponse
 
         https://developer.work.weixin.qq.com/document/path/90284
         """
         return self._request(
             "POST",
             "/cgi-bin/card/invoice/reimburse/getinvoiceinfo",
-            json=self._checked_body(GetinvoiceinfoBody, fields),
-            result_processor=response_parser(GetinvoiceinfoResponse),
+            json=self._checked_body(GetInvoiceInfoBody, fields),
+            result_processor=response_parser(GetInvoiceInfoResponse),
         )
 
     def get_invoice_info_batch(
-        self, **fields: Unpack[GetinvoiceinfobatchBody]
-    ) -> GetinvoiceinfobatchResponse:
+        self, **fields: Unpack[GetInvoiceInfoBatchBody]
+    ) -> GetInvoiceInfoBatchResponse:
         """接口英文名：getinvoiceinfobatch
 
         该接口用于批量查询电子发票。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetinvoiceinfobatchBody]
-        :returns: GetinvoiceinfobatchResponse 对象，保留微信返回的业务字段。
-        :rtype: GetinvoiceinfobatchResponse
+        :type fields: Unpack[GetInvoiceInfoBatchBody]
+        :returns: GetInvoiceInfoBatchResponse 对象，保留微信返回的业务字段。
+        :rtype: GetInvoiceInfoBatchResponse
 
         https://developer.work.weixin.qq.com/document/path/90287
         """
         return self._request(
             "POST",
             "/cgi-bin/card/invoice/reimburse/getinvoiceinfobatch",
-            json=self._checked_body(GetinvoiceinfobatchBody, fields),
-            result_processor=response_parser(GetinvoiceinfobatchResponse),
+            json=self._checked_body(GetInvoiceInfoBatchBody, fields),
+            result_processor=response_parser(GetInvoiceInfoBatchResponse),
         )
 
     def update_invoice_status(
-        self, **fields: Unpack[UpdateinvoicestatusBody]
+        self, **fields: Unpack[UpdateInvoiceStatusBody]
     ) -> StatusResponse:
         """接口英文名：updateinvoicestatus
 
         该接口用于更新发票状态。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateinvoicestatusBody]
+        :type fields: Unpack[UpdateInvoiceStatusBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -73,19 +73,19 @@ class ReimburseAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/card/invoice/reimburse/updateinvoicestatus",
-            json=self._checked_body(UpdateinvoicestatusBody, fields),
+            json=self._checked_body(UpdateInvoiceStatusBody, fields),
             result_processor=response_parser(StatusResponse),
         )
 
     def update_status_batch(
-        self, **fields: Unpack[UpdatestatusbatchBody]
+        self, **fields: Unpack[UpdateStatusBatchBody]
     ) -> StatusResponse:
         """接口英文名：updatestatusbatch
 
         该接口用于批量更新发票状态。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdatestatusbatchBody]
+        :type fields: Unpack[UpdateStatusBatchBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -94,7 +94,7 @@ class ReimburseAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/card/invoice/reimburse/updatestatusbatch",
-            json=self._checked_body(UpdatestatusbatchBody, fields),
+            json=self._checked_body(UpdateStatusBatchBody, fields),
             result_processor=response_parser(StatusResponse),
         )
 

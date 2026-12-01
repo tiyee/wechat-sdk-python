@@ -64,7 +64,7 @@ class ComplaintAPI(MiniAppAPI):
 
         :param complaint_order_id: 订单id。
         :type complaint_order_id: str
-        :returns: GetOrderDetailResponse 对象，包含 complaintOrder、item、returnBill。
+        :returns: GetOrderDetailResponse 对象，包含 complaint_order、item、return_bill。
         :rtype: GetOrderDetailResponse
 
         适用账号：小程序。

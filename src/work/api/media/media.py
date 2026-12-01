@@ -11,7 +11,7 @@ from wechat_sdk.work.models.media.media import (
     MediaDownload,
     UploadByUrlBody,
     UploadByUrlResponse,
-    UploadimgResponse,
+    UploadImgResponse,
 )
 from wechat_sdk.work.models.multipart import MediaUploadResponse
 
@@ -163,21 +163,21 @@ class MediaAPI(WorkAPI):
             result_processor=response_parser(UploadByUrlResponse),
         )
 
-    def upload_img(self, *, media: Upload) -> UploadimgResponse:
+    def upload_img(self, *, media: Upload) -> UploadImgResponse:
         """接口英文名：uploadimg
 
         该接口用于上传图片。
 
         :type media: Upload
-        :returns: UploadimgResponse 对象，保留微信返回的业务字段。
-        :rtype: UploadimgResponse
+        :returns: UploadImgResponse 对象，保留微信返回的业务字段。
+        :rtype: UploadImgResponse
 
         https://developer.work.weixin.qq.com/document/path/90256
         """
         return self._upload(
             "/cgi-bin/media/uploadimg",
             media=media,
-            result_processor=response_parser(UploadimgResponse),
+            result_processor=response_parser(UploadImgResponse),
         )
 
     uploadimg = upload_img

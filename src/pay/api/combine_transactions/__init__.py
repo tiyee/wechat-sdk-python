@@ -30,7 +30,7 @@ class CombineTransactionsAPI(PayResource):
 
         :param combine_out_trade_no: 合单商户订单号。
         :type combine_out_trade_no: str
-        :returns: GetOrderResponse 对象，包含 combine_appid、combine_mchid、combine_payer_info、sub_orders 等字段。
+        :returns: GetOrderResponse 对象，包含 combine_app_id、combine_mch_id、combine_payer_info、sub_orders 等字段。
         :rtype: GetOrderResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4013421222.md

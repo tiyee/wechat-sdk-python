@@ -29,7 +29,7 @@ class ReimburserAPI(OfficialAccountAPI):
         :type card_id: str
         :param encrypt_code: 加密的卡券码。
         :type encrypt_code: str
-        :returns: InvoiceBxGetInvoiceResponse 对象，包含 card_id、begin_time、end_time、openid 等字段。
+        :returns: InvoiceBxGetInvoiceResponse 对象，包含 card_id、begin_time、end_time、open_id 等字段。
         :rtype: InvoiceBxGetInvoiceResponse
 
         适用账号：服务号（可调用）。

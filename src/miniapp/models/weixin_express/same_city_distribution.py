@@ -22,7 +22,9 @@ class IntracityAddOrderResponse(BaseResponse):
 
 
 class IntracityBalanceQueryBalanceDetailOrderList(BaseResponse):
-    payorder_id: Optional[str] = Field(None, description="充值订单号")
+    pay_order_id: Optional[str] = Field(
+        None, alias="payorder_id", description="充值订单号"
+    )
     charge_amt: Optional[JSONNumber] = Field(None, description="充值金额")
     unused_amt: Optional[JSONNumber] = Field(None, description="未使用的余额")
     begin_time: Optional[int] = Field(None, description="充值生效时间，时间戳类型")
@@ -62,7 +64,9 @@ class IntracityCancelOrderResponse(BaseResponse):
         None, description="订单状态，详情看其他说明订单状态列表"
     )
     app_id: Optional[str] = Field(None, alias="appid", description="小程序appid")
-    deductfee: Optional[JSONNumber] = Field(None, description="违约金")
+    deduct_fee: Optional[JSONNumber] = Field(
+        None, alias="deductfee", description="违约金"
+    )
 
 
 class IntracityCreateStoreResponse(BaseResponse):
@@ -201,8 +205,12 @@ class IntracityQueryOrderResponse(BaseResponse):
     service_trans_id: Optional[str] = Field(None, description="运力ID")
     delivery_no: Optional[str] = Field(None, description="运力订单号")
     distance: Optional[float] = Field(None, description="配送距离，单位：米")
-    actualfee: Optional[int] = Field(None, description="实际支付费用，单位：分")
-    deductfee: Optional[int] = Field(None, description="违约金，单位：分")
+    actual_fee: Optional[int] = Field(
+        None, alias="actualfee", description="实际支付费用，单位：分"
+    )
+    deduct_fee: Optional[int] = Field(
+        None, alias="deductfee", description="违约金，单位：分"
+    )
     create_time: Optional[int] = Field(None, description="发单时间")
     accept_time: Optional[int] = Field(None, description="配送员接单时间，时间戳")
     finish_time: Optional[int] = Field(None, description="配送员送达时间，时间戳")
@@ -263,7 +271,9 @@ class IntracityStoreRefundResponse(BaseResponse):
 
 
 class IntracityStoreChargeResponse(BaseResponse):
-    payurl: Optional[str] = Field(None, description="充值页面地址，请求成功时返回")
+    pay_url: Optional[str] = Field(
+        None, alias="payurl", description="充值页面地址，请求成功时返回"
+    )
     app_id: Optional[str] = Field(
         None, alias="appid", description="小程序appid，请求成功时返回"
     )

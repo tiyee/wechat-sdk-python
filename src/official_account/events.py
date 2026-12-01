@@ -2,26 +2,26 @@
 
 from typing import Optional
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 
 from .messages import Message, PushFields
 
 
 class EventMessage(Message):
-    Event: str
+    event: str = Field(alias="Event")
 
 
 class SubscribeEvent(EventMessage):
-    EventKey: Optional[str] = None
+    event_key: Optional[str] = Field(None, alias="EventKey")
 
 
 class ScanSubscribeEvent(SubscribeEvent):
-    EventKey: str
-    Ticket: str
+    event_key: str = Field(alias="EventKey")
+    ticket: str = Field(alias="Ticket")
 
     @property
     def scene(self) -> str:
-        return self.EventKey.removeprefix("qrscene_")
+        return self.event_key.removeprefix("qrscene_")
 
 
 class UnsubscribeEvent(EventMessage):
@@ -29,32 +29,32 @@ class UnsubscribeEvent(EventMessage):
 
 
 class ScanEvent(EventMessage):
-    EventKey: str
-    Ticket: str
+    event_key: str = Field(alias="EventKey")
+    ticket: str = Field(alias="Ticket")
 
 
 class LocationEvent(EventMessage):
-    Latitude: float
-    Longitude: float
-    Precision: float
+    latitude: float = Field(alias="Latitude")
+    longitude: float = Field(alias="Longitude")
+    precision: float = Field(alias="Precision")
 
 
 class MenuEvent(EventMessage):
-    EventKey: str
-    MenuId: Optional[str] = None
+    event_key: str = Field(alias="EventKey")
+    menu_id: Optional[str] = Field(None, alias="MenuId")
 
 
 class ScanDetails(PushFields):
-    ScanType: str
-    ScanResult: str
+    scan_type: str = Field(alias="ScanType")
+    scan_result: str = Field(alias="ScanResult")
 
 
 class MenuScanEvent(MenuEvent):
-    ScanCodeInfo: ScanDetails
+    scan_code_info: ScanDetails = Field(alias="ScanCodeInfo")
 
 
 class Picture(PushFields):
-    PicMd5Sum: str
+    pic_md5_sum: str = Field(alias="PicMd5Sum")
 
 
 class PictureList(PushFields):
@@ -68,24 +68,24 @@ class PictureList(PushFields):
 
 
 class PictureDetails(PushFields):
-    Count: int
-    PicList: PictureList
+    count: int = Field(alias="Count")
+    pic_list: PictureList = Field(alias="PicList")
 
 
 class MenuPictureEvent(MenuEvent):
-    SendPicsInfo: PictureDetails
+    send_pics_info: PictureDetails = Field(alias="SendPicsInfo")
 
 
 class SelectedLocation(PushFields):
-    Location_X: float
-    Location_Y: float
-    Scale: int
-    Label: str
-    Poiname: Optional[str] = None
+    location_x: float = Field(alias="Location_X")
+    location_y: float = Field(alias="Location_Y")
+    scale: int = Field(alias="Scale")
+    label: str = Field(alias="Label")
+    poi_name: Optional[str] = Field(None, alias="Poiname")
 
 
 class MenuLocationEvent(MenuEvent):
-    SendLocationInfo: SelectedLocation
+    send_location_info: SelectedLocation = Field(alias="SendLocationInfo")
 
 
 _EVENT_TYPES = {

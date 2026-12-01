@@ -35,11 +35,11 @@ class AddOrderWaybillData(BaseResponse):
 class AddOrderResponse(BaseResponse):
     order_id: Optional[str] = Field(None, description="订单ID，下单成功时返回")
     waybill_id: Optional[str] = Field(None, description="运单ID，下单成功时返回")
-    delivery_resultcode: Optional[JSONNumber] = Field(
-        None, description="快递侧错误码，下单失败时返回"
+    delivery_result_code: Optional[JSONNumber] = Field(
+        None, alias="delivery_resultcode", description="快递侧错误码，下单失败时返回"
     )
-    delivery_resultmsg: Optional[str] = Field(
-        None, description="快递侧错误信息，下单失败时返回"
+    delivery_result_msg: Optional[str] = Field(
+        None, alias="delivery_resultmsg", description="快递侧错误信息，下单失败时返回"
     )
     waybill_data: Optional[list[AddOrderWaybillData]] = Field(
         None, description="运单信息，下单成功时返回"
@@ -68,10 +68,12 @@ class BatchGetOrderResponse(BaseResponse):
 
 
 class CancelOrderResponse(BaseResponse):
-    delivery_resultcode: Optional[JSONNumber] = Field(
-        None, description="运力返回的错误码"
+    delivery_result_code: Optional[JSONNumber] = Field(
+        None, alias="delivery_resultcode", description="运力返回的错误码"
     )
-    delivery_resultmsg: Optional[str] = Field(None, description="运力返回的错误信息")
+    delivery_result_msg: Optional[str] = Field(
+        None, alias="delivery_resultmsg", description="运力返回的错误信息"
+    )
 
 
 class GetAllAccountListServiceType(BaseResponse):

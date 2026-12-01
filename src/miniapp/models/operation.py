@@ -29,8 +29,12 @@ class GetFeedbackMediaParams(BaseRequest):
 
 class RealTimeLogSearchParams(BaseRequest):
     date: CompactDateString = Field(description="YYYYMMDD格式的日期，仅支持最近7天")
-    begintime: int = Field(ge=0, description="开始时间，必须是 date 指定日期的时间")
-    endtime: int = Field(ge=0, description="结束时间，必须是 date 指定日期的时间")
+    begin_time: int = Field(
+        alias="begintime", ge=0, description="开始时间，必须是 date 指定日期的时间"
+    )
+    end_time: int = Field(
+        alias="endtime", ge=0, description="结束时间，必须是 date 指定日期的时间"
+    )
     start: Optional[int] = Field(
         0, ge=0, description="开始返回的数据下标，用作分页，默认为0"
     )
@@ -57,16 +61,24 @@ class RealTimeLogSearchParams(BaseRequest):
 
 
 class GetDomainInfoResponse(BaseResponse):
-    requestdomain: Optional[list[str]] = Field(None, description="request合法域名列表")
-    wsrequestdomain: Optional[list[str]] = Field(None, description="socket合法域名列表")
-    uploaddomain: Optional[list[JSONValue]] = Field(
-        None, description="uploadFile合法域名列表"
+    request_domain: Optional[list[str]] = Field(
+        None, alias="requestdomain", description="request合法域名列表"
     )
-    downloaddomain: Optional[list[str]] = Field(
-        None, description="downloadFile合法域名列表"
+    ws_request_domain: Optional[list[str]] = Field(
+        None, alias="wsrequestdomain", description="socket合法域名列表"
     )
-    udpdomain: Optional[list[str]] = Field(None, description="udp合法域名列表")
-    bizdomain: Optional[list[JSONValue]] = Field(None, description="业务域名列表")
+    upload_domain: Optional[list[JSONValue]] = Field(
+        None, alias="uploaddomain", description="uploadFile合法域名列表"
+    )
+    download_domain: Optional[list[str]] = Field(
+        None, alias="downloaddomain", description="downloadFile合法域名列表"
+    )
+    udp_domain: Optional[list[str]] = Field(
+        None, alias="udpdomain", description="udp合法域名列表"
+    )
+    biz_domain: Optional[list[JSONValue]] = Field(
+        None, alias="bizdomain", description="业务域名列表"
+    )
 
 
 class GetFeedbackList(BaseResponse):
@@ -134,7 +146,9 @@ class GetJsErrDetailData(BaseResponse):
     ds: Optional[str] = Field(None, alias="Ds", description="日期")
     os_name: Optional[str] = Field(None, alias="OsName", description="操作系统名称")
     open_id: Optional[str] = Field(None, alias="openId", description="用户的 OpenID")
-    pluginversion: Optional[str] = Field(None, description="插件版本")
+    plugin_version: Optional[str] = Field(
+        None, alias="pluginversion", description="插件版本"
+    )
     app_id: Optional[str] = Field(None, alias="appId", description="应用的 AppID")
     device_model: Optional[str] = Field(
         None, alias="DeviceModel", description="设备型号"
@@ -209,7 +223,9 @@ class GetVersionListCvList(BaseResponse):
 
 
 class GetVersionListResponse(BaseResponse):
-    cvlist: Optional[list[GetVersionListCvList]] = Field(None, description="版本列表")
+    cv_list: Optional[list[GetVersionListCvList]] = Field(
+        None, alias="cvlist", description="版本列表"
+    )
 
 
 class RealTimeLogSearchDataListMsg(BaseResponse):
@@ -310,7 +326,7 @@ class GetJsErrListRequest(BaseRequest):
     end_time: str = Field(alias="endTime", description="结束时间，格式 “xxxx-xx-xx”。")
     keyword: str = Field(description="从错误中搜索关键词，关键词过滤。")
     open_id: str = Field(alias="openid", description="发生错误的用户 openId。")
-    orderby: str = Field(description='排序字段 "uv", "pv" 二选一。')
+    order_by: str = Field(alias="orderby", description='排序字段 "uv", "pv" 二选一。')
     desc: str = Field(description='排序规则 "1" orderby字段降序，"2" orderby字段升序。')
     offset: int = Field(description="分页起始值。")
     limit: int = Field(le=30, description="一次拉取最大值， 最大 30。")
@@ -331,6 +347,7 @@ class GetPerformanceRequest(BaseRequest):
     scene: str = Field(
         description="访问来源，当 type 为 1 或者 2 的时候才生效，通过 getSceneList 接口获取。"
     )
-    networktype: str = Field(
-        description='网络环境, 当 type 为 2 的时候才生效，可选值 "@_all:"，wifi, 4g, 3g, 2g。'
+    network_type: str = Field(
+        alias="networktype",
+        description='网络环境, 当 type 为 2 的时候才生效，可选值 "@_all:"，wifi, 4g, 3g, 2g。',
     )

@@ -22,13 +22,13 @@ class GetTfaInfoResponse(StatusResponse):
     )
 
 
-class GetuserdetailBody(TypedDict, total=False):
+class GetUserDetailBody(TypedDict, total=False):
     """获取访问用户敏感信息的 JSON 业务字段。"""
 
     user_ticket: Required[JSONValue]
 
 
-class GetuserdetailResponse(StatusResponse):
+class GetUserDetailResponse(StatusResponse):
     """获取访问用户敏感信息的返回字段。"""
 
     user_id: JSONValue = Field(None, alias="userid", description="成员UserID")
@@ -55,7 +55,7 @@ class GetuserdetailResponse(StatusResponse):
     )
 
 
-class GetuserinfoResponse(StatusResponse):
+class GetUserInfoResponse(StatusResponse):
     """获取访问用户身份的返回字段。"""
 
     user_id: JSONValue = Field(None, alias="userid", description="成员UserID")
@@ -71,3 +71,8 @@ class GetuserinfoResponse(StatusResponse):
     external_user_id: Optional[str] = Field(
         None, alias="external_userid", description="外部联系人 ID"
     )
+
+
+GetuserdetailBody = GetUserDetailBody
+GetuserdetailResponse = GetUserDetailResponse
+GetuserinfoResponse = GetUserInfoResponse

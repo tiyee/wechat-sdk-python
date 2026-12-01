@@ -8,7 +8,7 @@ from wechat_sdk.core import MemoryTokenStore
 from wechat_sdk.core.models import AccessTokenResponse
 from wechat_sdk.official_account import OfficialAccountClient
 from wechat_sdk.official_account.models.public import FreePublishGetResponse
-from wechat_sdk.official_account.models.wedata.news import GetArticleReadResponse
+from wechat_sdk.official_account.models.we_data.news import GetArticleReadResponse
 
 
 def get_credentials(app_id: str, secret: str) -> AccessTokenResponse:

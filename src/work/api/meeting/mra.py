@@ -4,7 +4,7 @@ from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.meeting.mra import (
-    HangupBody,
+    HangUpBody,
     QueryStatusBody,
     QueryStatusResponse,
     SetDefaultLayoutBody,
@@ -13,7 +13,7 @@ from wechat_sdk.work.models.meeting.mra import (
 
 
 class MraAPI(WorkAPI):
-    def hang_up(self, **fields: Unpack[HangupBody]) -> StatusResponse:
+    def hang_up(self, **fields: Unpack[HangUpBody]) -> StatusResponse:
         """接口英文名：hangup
 
         该接口用于挂断 MRA 呼叫。
@@ -21,7 +21,7 @@ class MraAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[HangupBody]
+        :type fields: Unpack[HangUpBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -30,7 +30,7 @@ class MraAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/meeting/mra/hangup",
-            json=self._checked_body(HangupBody, fields),
+            json=self._checked_body(HangUpBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(StatusResponse),
         )

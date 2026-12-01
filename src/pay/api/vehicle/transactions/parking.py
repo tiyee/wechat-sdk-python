@@ -60,7 +60,7 @@ class ParkingAPI(PayResource):
             - device_id（str，停车场设备ID）
 
         :type parking_info: Optional[JSON]
-        :returns: DeductResponse 对象，包含 sp_mchid、description、create_time、out_trade_no 等字段。
+        :returns: DeductResponse 对象，包含 sp_mch_id、description、create_time、out_trade_no 等字段。
         :rtype: DeductResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012534352.md

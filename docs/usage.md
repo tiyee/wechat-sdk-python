@@ -21,6 +21,8 @@
 
 从旧版升级时，请将调用处的连写方法名和资源属性改为蛇形命名，例如将 `client.notify.template.sendtemplatemessage` 改为 `client.notify.template.send_template_message`。直接导入模型类的代码也需要使用新的大驼峰类名。接口文档首行保留微信官方英文名。企业微信应用消息使用 `to_user`、`msg_type` 等 Python 关键字，SDK 将它们序列化为 `touser`、`msgtype`。旧版关键字仍可使用。直接调用 `client.request()` 或传入嵌套字典时，使用微信协议字段名。
 
+直接从 `api` 或 `models` 导入的代码也需要更新模块路径。例如，视频号直播看板使用 `from wechat_sdk.channels.api.live_dashboard import LiveDashboardAPI`，小店会员模型使用 `from wechat_sdk.store.models.shop.wxa_member.shop import V3GetWxaInfoResponse`。
+
 ## 企业微信
 
 先按凭据来源选择 Client，再调用与请求地址对应的方法。比如 `/cgi-bin/user/get` 对应 `client.user.get(user_id=...)`，`/cgi-bin/kf/account/list` 对应 `client.kf.account.list(...)`。路径直接位于 `/cgi-bin/` 下时使用 `client.cgi_bin`。路径末段是 Python 关键字时追加下划线，如 `client.kf.account.del_()`。同一段同时代表接口和子路径时保留两种调用方式，例如 `client.media.get(media_id=...)` 和 `client.media.get.js_sdk(media_id=...)`。[接口和权限清单](work-api.md)
@@ -188,7 +190,7 @@ def handle_get(query):
         timestamp=query["timestamp"],
         nonce=query["nonce"],
         signature=query["signature"],
-        echostr=query["echostr"],
+        echo_str=query["echostr"],
     )
 
 
@@ -203,7 +205,7 @@ def handle_post(query, raw_body):
     )
     if isinstance(incoming.message, TextMessage):
         return callback.reply(
-            incoming, TextReply(Content="收到：" + incoming.message.Content)
+            incoming, TextReply(content="收到：" + incoming.message.content)
         )
     return callback.ack()
 ```
@@ -218,17 +220,17 @@ GET 成功时以 HTTP 200 原样写回返回的字节。POST 传入原始请求�
 
 三种模式均可直接返回 `callback.ack()`。兼容模式下，仅解密后的字段进入业务处理。密文无效时回调失败。[消息加解密](https://developers.weixin.qq.com/doc/service/guide/dev/push/encryption.html)
 
-`incoming.message` 使用微信字段名。普通消息通过 `official_account.messages` 下的文本、图片、语音、视频、小视频、地理位置和链接类型分派。事件类型位于 `official_account.events`。扫码关注属于 `ScanSubscribeEvent`（也是 `SubscribeEvent`），通过 `.scene` 取得去掉 `qrscene_` 前缀的值。已关注用户扫码属于 `ScanEvent`，场景值在 `EventKey`。菜单图片通过 `SendPicsInfo.PicList.item` 读取，一张图也返回列表。未知事件可读取 `EventMessage.Event`，通过 `model_dump(exclude_unset=True)` 取得推送字段。[普通消息](https://developers.weixin.qq.com/doc/service/guide/product/message/Receiving_standard_messages.html) · [事件推送](https://developers.weixin.qq.com/doc/service/guide/product/message/Receiving_event_pushes.html) · [菜单事件](https://developers.weixin.qq.com/doc/service/guide/product/menu/Custom_Menu_Push_Events.html)
+`incoming.message` 通过蛇形属性访问微信推送的字段。普通消息通过 `official_account.messages` 下的文本、图片、语音、视频、小视频、地理位置和链接类型分派。事件类型位于 `official_account.events`。扫码关注属于 `ScanSubscribeEvent`（也是 `SubscribeEvent`），通过 `.scene` 取得去掉 `qrscene_` 前缀的值。已关注用户扫码属于 `ScanEvent`，场景值在 `event_key`。菜单图片通过 `send_pics_info.pic_list.item` 读取，一张图也返回列表。未知事件可读取 `EventMessage.event`，通过 `model_dump(exclude_unset=True)` 取得推送字段。[普通消息](https://developers.weixin.qq.com/doc/service/guide/product/message/Receiving_standard_messages.html) · [事件推送](https://developers.weixin.qq.com/doc/service/guide/product/message/Receiving_event_pushes.html) · [菜单事件](https://developers.weixin.qq.com/doc/service/guide/product/menu/Custom_Menu_Push_Events.html)
 
 从 `wechat_sdk.official_account.replies` 导入回复类型，构造后传给 `callback.reply(incoming, reply)`。
 
 | 回复内容 | 构造示例 |
 | --- | --- |
-| 文本 | `TextReply(Content="你好")` |
-| 图片、语音 | `ImageReply(MediaId="素材ID")`、`VoiceReply(MediaId="素材ID")` |
-| 视频、音乐 | `VideoReply(MediaId="素材ID", Title="介绍")`、`MusicReply(ThumbMediaId="封面ID", MusicUrl="音乐链接")` |
-| 图文 | `NewsReply(Articles=[Article(Title="标题", Description="摘要", PicUrl="封面链接", Url="文章链接")])` |
-| 人工客服 | `CustomerServiceReply()` 自动分配，或通过 `KfAccount` 指定客服。 |
+| 文本 | `TextReply(content="你好")` |
+| 图片、语音 | `ImageReply(media_id="素材ID")`、`VoiceReply(media_id="素材ID")` |
+| 视频、音乐 | `VideoReply(media_id="素材ID", title="介绍")`、`MusicReply(thumb_media_id="封面ID", music_url="音乐链接")` |
+| 图文 | `NewsReply(articles=[Article(title="标题", description="摘要", pic_url="封面链接", url="文章链接")])` |
+| 人工客服 | `CustomerServiceReply()` 自动分配，或通过 `kf_account` 指定客服。 |
 | 平台 AI | `AIReply()`。账号须按平台要求开通 AI 回复并完成文章学习。 |
 
 图文数量由 SDK 按来信场景校验并填写。客服和 AI 转接适用于用户发来的消息。订阅号与服务号能否使用某项平台能力，以当前账号权限为准。[被动回复](https://developers.weixin.qq.com/doc/service/guide/product/message/Passive_user_reply_message.html) · [转发客服](https://developers.weixin.qq.com/doc/service/guide/product/kf/forwarding.html)
@@ -323,11 +325,11 @@ with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as cli
 
 结构化响应可通过属性读取，也可用 `result.model_dump(exclude_unset=True)` 导出微信实际返回的字段。声明返回 `StatusResponse` 的操作接口在成功时返回该对象。下载小程序码、素材等文件时可直接读取返回的 `bytes`。
 
-微信拒绝业务请求时，客户端直接抛出当前模块的异常，即使 HTTP 状态为 200。比如小程序登录失败可捕获 `wechat_sdk.miniapp.exceptions.MiniAppAPIError`，支付 V3 请求失败可捕获 `wechat_sdk.pay.exceptions.PayAPIError`。两者都提供 `errcode`、`errmsg` 和原始 HTTP 响应 `response`。可从 `wechat_sdk` 导入以下异常类型，或用 `ClientException` 统一捕获客户端异常。
+微信拒绝业务请求时，客户端直接抛出当前模块的异常，即使 HTTP 状态为 200。比如小程序登录失败可捕获 `wechat_sdk.miniapp.exceptions.MiniAppAPIError`，支付 V3 请求失败可捕获 `wechat_sdk.pay.exceptions.PayAPIError`。两者都提供 `err_code`、`err_msg` 和原始 HTTP 响应 `response`。可从 `wechat_sdk` 导入以下异常类型，或用 `ClientException` 统一捕获客户端异常。
 
 | 异常 | 调用方可用的信息和处理方式 |
 | --- | --- |
-| `WeChatBusinessError` | 读取 `exc.errcode` 和 `exc.errmsg`，判断凭据无效、参数错误等业务原因。 |
+| `WeChatBusinessError` | 读取 `exc.err_code` 和 `exc.err_msg`，判断凭据无效、参数错误等业务原因。 |
 | `WeChatNetworkError` | 连接中断或超时时，请求结果可能未知。涉及支付时，先查询交易状态。 |
 | `WeChatSystemError` | 微信系统繁忙、响应格式异常或验签失败时，可读取 `exc.status_code` 和 `exc.message`。 |
 

@@ -9,8 +9,8 @@ from wechat_sdk.work.models.export import (
     GetResultResponse,
     SimpleUserBody,
     SimpleUserResponse,
-    TaguserBody,
-    TaguserResponse,
+    TagUserBody,
+    TagUserResponse,
     UserBody,
     UserResponse,
 )
@@ -74,23 +74,23 @@ class ExportAPI(WorkAPI):
             result_processor=response_parser(SimpleUserResponse),
         )
 
-    def tag_user(self, **fields: Unpack[TaguserBody]) -> TaguserResponse:
+    def tag_user(self, **fields: Unpack[TagUserBody]) -> TagUserResponse:
         """接口英文名：taguser
 
         该接口用于导出标签成员。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[TaguserBody]
-        :returns: TaguserResponse 对象，保留微信返回的业务字段。
-        :rtype: TaguserResponse
+        :type fields: Unpack[TagUserBody]
+        :returns: TagUserResponse 对象，保留微信返回的业务字段。
+        :rtype: TagUserResponse
 
         https://developer.work.weixin.qq.com/document/path/94853
         """
         return self._request(
             "POST",
             "/cgi-bin/export/taguser",
-            json=self._checked_body(TaguserBody, fields),
-            result_processor=response_parser(TaguserResponse),
+            json=self._checked_body(TagUserBody, fields),
+            result_processor=response_parser(TagUserResponse),
         )
 
     def user(self, **fields: Unpack[UserBody]) -> UserResponse:

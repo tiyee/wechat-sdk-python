@@ -333,7 +333,9 @@ class GetSupplyProductProduct(BaseResponse):
     out_product_id: Optional[str] = Field(None, description="商家自定义货品ID")
     title: Optional[str] = Field(None, description="标题")
     short_title: Optional[str] = Field(None, description="短标题")
-    aftersale_desc: Optional[str] = Field(None, description="售后描述")
+    after_sale_desc: Optional[str] = Field(
+        None, alias="aftersale_desc", description="售后描述"
+    )
     head_imgs: Optional[list[str]] = Field(None, description="主图")
     head_videos: Optional[list[GetSupplyProductProductHeadVideos]] = Field(
         None, description="视频头图"
@@ -394,7 +396,9 @@ class GetSupplyProductEditProduct(BaseResponse):
     out_product_id: Optional[str] = Field(None, description="商家自定义货品ID")
     title: Optional[str] = Field(None, description="标题")
     short_title: Optional[str] = Field(None, description="短标题")
-    aftersale_desc: Optional[str] = Field(None, description="售后描述")
+    after_sale_desc: Optional[str] = Field(
+        None, alias="aftersale_desc", description="售后描述"
+    )
     head_imgs: Optional[list[JSONValue]] = Field(None, description="主图")
     head_videos: Optional[list[GetSupplyProductProductHeadVideos]] = Field(
         None, description="视频头图"
@@ -502,7 +506,9 @@ class AddSupplyProductRequest(BaseRequest):
     )
     short_title: Optional[str] = Field(None, description="货品短标题。")
     out_product_id: Optional[str] = Field(None, description="商家自定义货品ID。")
-    aftersale_desc: Optional[str] = Field(None, description="售后描述。")
+    after_sale_desc: Optional[str] = Field(
+        None, alias="aftersale_desc", description="售后描述。"
+    )
     head_imgs: List[JSONValue] = Field(
         min_length=3,
         max_length=9,
@@ -544,7 +550,9 @@ class UpdateSupplyProductRequest(BaseRequest):
         description="货品标题，至少3个字符，最长120个字符。",
     )
     short_title: Optional[str] = Field(None, description="货品短标题。")
-    aftersale_desc: Optional[str] = Field(None, description="售后描述。")
+    after_sale_desc: Optional[str] = Field(
+        None, alias="aftersale_desc", description="售后描述。"
+    )
     head_imgs: List[JSONValue] = Field(
         min_length=3,
         max_length=9,

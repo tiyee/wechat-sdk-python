@@ -15,7 +15,7 @@ class BasicAPI(MiniAppAPI):
 
         该接口用于获取交易保障标状态。
 
-        :returns: GetGuaranteeStatusResponse 对象，包含 isActived、msg、reasons。
+        :returns: GetGuaranteeStatusResponse 对象，包含 is_actived、msg、reasons。
         :rtype: GetGuaranteeStatusResponse
 
         适用账号：小程序。
@@ -39,7 +39,7 @@ class BasicAPI(MiniAppAPI):
         :type offset: int
         :param limit: 获取从第offset条开始的limit条记录（序号从 0 开始），最大不超过 100。
         :type limit: int
-        :returns: GetPenaltyListResponse 对象，包含 appealList、currentScore、totalNum。
+        :returns: GetPenaltyListResponse 对象，包含 appeal_list、current_score、total_num。
         :rtype: GetPenaltyListResponse
 
         适用账号：小程序。

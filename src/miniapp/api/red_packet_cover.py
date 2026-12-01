@@ -8,10 +8,10 @@ from wechat_sdk.miniapp.models.red_packet_cover import (
 
 
 class RedPacketCoverAPI(MiniAppAPI):
-    @renamed_keywords(openid="open_id")
+    @renamed_keywords(openid="open_id", ctoken="c_token")
     @validate_request
     def get_red_packet_cover_url(
-        self, open_id: str, ctoken: str
+        self, open_id: str, c_token: str
     ) -> GetRedPacketCoverUrlResponse:
         """接口英文名：getRedPacketCoverUrl
 
@@ -19,8 +19,8 @@ class RedPacketCoverAPI(MiniAppAPI):
 
         :param open_id: 可领取用户的openid。
         :type open_id: str
-        :param ctoken: 在红包封面平台获取发放ctoken（需要指定可以发放的appid）。
-        :type ctoken: str
+        :param c_token: 在红包封面平台获取发放ctoken（需要指定可以发放的appid）。
+        :type c_token: str
         :returns: GetRedPacketCoverUrlResponse 对象，业务结果位于 data，其中的字段有 url。
         :rtype: GetRedPacketCoverUrlResponse
 
@@ -33,7 +33,7 @@ class RedPacketCoverAPI(MiniAppAPI):
             "POST",
             "/redpacketcover/wxapp/cover_url/get_by_token",
             json=GetRedPacketCoverUrlRequest(
-                openid=open_id, ctoken=ctoken
+                openid=open_id, ctoken=c_token
             ).to_payload(),
             result_processor=response_parser(GetRedPacketCoverUrlResponse),
         )

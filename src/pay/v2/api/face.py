@@ -86,7 +86,7 @@ class FaceAPI(V2Resource):
         :type raw_data: str
         :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
         :type options: Any
-        :returns: 默认返回 GetWxPayFaceAuthInfoResponse 对象，包含 authinfo、expires_in。自定义处理时返回最后一个回调的结果。
+        :returns: 默认返回 GetWxPayFaceAuthInfoResponse 对象，包含 auth_info、expires_in。自定义处理时返回最后一个回调的结果。
         :rtype: Union[GetWxPayFaceAuthInfoResponse, ResultT, DecodedT]
 
         https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/android/facepay.html

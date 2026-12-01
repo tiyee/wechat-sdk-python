@@ -9,7 +9,7 @@ from typing import Any, Callable, Mapping, Optional, Sequence, overload
 
 import httpx
 
-from wechat_sdk.core.request import RequestParser, parse_body
+from wechat_sdk.core.request import RequestParser, parse_body, renamed_keywords
 from wechat_sdk.core.responses import ResultT
 
 from .._transport import ClientSession, check_unsigned_gateway, send_http
@@ -43,13 +43,14 @@ class PayV3Client(PayResources, ClientSession):
     network_error = PayNetworkError
     system_error = PaySystemError
 
+    @renamed_keywords(wechatpay_serial="wechat_pay_serial")
     def __init__(
         self,
         *,
         merchant: MerchantCredential,
         platforms: Sequence[PlatformCredential],
         app_id: Optional[str] = None,
-        wechatpay_serial: Optional[str] = None,
+        wechat_pay_serial: Optional[str] = None,
         api_v3_key: Optional[bytes] = None,
         timeout: float = 10.0,
         http_client: Optional[httpx.Client] = None,
@@ -64,11 +65,11 @@ class PayV3Client(PayResources, ClientSession):
         self.platforms = {p.identifier: p for p in platforms}
         if len(self.platforms) != len(platforms):
             raise ValueError("Duplicate platform credential identifier")
-        if wechatpay_serial is not None and wechatpay_serial not in self.platforms:
+        if wechat_pay_serial is not None and wechat_pay_serial not in self.platforms:
             raise PayCryptoError("Unknown encryption credential")
         self._encryption_platform = (
-            self.platforms[wechatpay_serial]
-            if wechatpay_serial is not None
+            self.platforms[wechat_pay_serial]
+            if wechat_pay_serial is not None
             else platforms[0]
         )
         self.api_v3_key = api_v3_key

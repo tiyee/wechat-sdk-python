@@ -672,7 +672,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type verify_code: str
         :param wx_username: 小店成员的微信号。
         :type wx_username: str
-        :returns: PrivateNumberAddPhoneResponse 对象，包含 qrcode_url、status。
+        :returns: PrivateNumberAddPhoneResponse 对象，包含 qr_code_url、status。
         :rtype: PrivateNumberAddPhoneResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_privatenumberaddphone.md

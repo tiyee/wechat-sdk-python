@@ -127,7 +127,7 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
             - user_card（对象，用户信息结构体）
 
         :type card_ext: JSON
-        :returns: NoTaxInvoiceInsertResponse 对象，包含 code、openid。
+        :returns: NoTaxInvoiceInsertResponse 对象，包含 code、open_id。
         :rtype: NoTaxInvoiceInsertResponse
 
         适用账号：服务号（需申请）。

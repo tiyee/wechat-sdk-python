@@ -273,8 +273,8 @@ class GetCategoryDetailAttr(BaseResponse):
     sale_attr_list: Optional[list[GetCategoryDetailAttrSaleAttrList]] = Field(
         None, description="销售属性，建议使用最新接口获取类目下商品发布规则"
     )
-    transactionfee_info: Optional[GetCategoryDetailAttrTransactionFeeInfo] = Field(
-        None, description="交易费信息"
+    transaction_fee_info: Optional[GetCategoryDetailAttrTransactionFeeInfo] = Field(
+        None, alias="transactionfee_info", description="交易费信息"
     )
     coupon_rule: Optional[GetCategoryDetailAttrCouponRule] = Field(
         None, description="折扣规则"
@@ -354,14 +354,30 @@ class GetCategoryRelationDetailAuditInfo(BaseResponse):
     brand_list: Optional[list[GetCategoryDetailAttrBrandList]] = Field(
         None, description="品牌列表"
     )
-    baobeihan: Optional[list[JSONValue]] = Field(None, description="报备函")
-    jingyingzhengming: Optional[list[JSONValue]] = Field(None, description="经营证明")
-    jingyingpingtai: Optional[str] = Field(None, description="经营平台")
-    zhanghaomingcheng: Optional[str] = Field(None, description="帐号名称")
-    ruzhuzhizhi: Optional[list[JSONValue]] = Field(None, description="入驻证明")
-    daihuokoubei: Optional[list[JSONValue]] = Field(None, description="带货口碑")
-    jingyingliushui: Optional[list[JSONValue]] = Field(None, description="经营流水")
-    buchongcailiao: Optional[list[JSONValue]] = Field(None, description="补充材料")
+    baobei_han: Optional[list[JSONValue]] = Field(
+        None, alias="baobeihan", description="报备函"
+    )
+    jingying_zhengming: Optional[list[JSONValue]] = Field(
+        None, alias="jingyingzhengming", description="经营证明"
+    )
+    jingying_pingtai: Optional[str] = Field(
+        None, alias="jingyingpingtai", description="经营平台"
+    )
+    zhanghao_mingcheng: Optional[str] = Field(
+        None, alias="zhanghaomingcheng", description="帐号名称"
+    )
+    ruzhu_zhizhi: Optional[list[JSONValue]] = Field(
+        None, alias="ruzhuzhizhi", description="入驻证明"
+    )
+    daihuo_koubei: Optional[list[JSONValue]] = Field(
+        None, alias="daihuokoubei", description="带货口碑"
+    )
+    jingying_liushui: Optional[list[JSONValue]] = Field(
+        None, alias="jingyingliushui", description="经营流水"
+    )
+    buchong_cailiao: Optional[list[JSONValue]] = Field(
+        None, alias="buchongcailiao", description="补充材料"
+    )
     license_group_list: Optional[
         list[GetCategoryRelationDetailAuditInfoLicenseGroupList]
     ] = Field(None, description="证照信息")
@@ -392,14 +408,30 @@ class GetBizCatFlowListListAuditInfo(BaseResponse):
     brand_list: Optional[list[GetCategoryDetailAttrBrandList]] = Field(
         None, description="品牌列表"
     )
-    baobeihan: Optional[list[JSONValue]] = Field(None, description="报备函")
-    jingyingzhengming: Optional[list[JSONValue]] = Field(None, description="经营证明")
-    jingyingpingtai: Optional[str] = Field(None, description="经营平台")
-    zhanghaomingcheng: Optional[str] = Field(None, description="帐号名称")
-    ruzhuzhizhi: Optional[list[JSONValue]] = Field(None, description="入驻证明")
-    daihuokoubei: Optional[list[JSONValue]] = Field(None, description="带货口碑")
-    jingyingliushui: Optional[list[JSONValue]] = Field(None, description="营流水")
-    buchongcailiao: Optional[list[JSONValue]] = Field(None, description="补充材料")
+    baobei_han: Optional[list[JSONValue]] = Field(
+        None, alias="baobeihan", description="报备函"
+    )
+    jingying_zhengming: Optional[list[JSONValue]] = Field(
+        None, alias="jingyingzhengming", description="经营证明"
+    )
+    jingying_pingtai: Optional[str] = Field(
+        None, alias="jingyingpingtai", description="经营平台"
+    )
+    zhanghao_mingcheng: Optional[str] = Field(
+        None, alias="zhanghaomingcheng", description="帐号名称"
+    )
+    ruzhu_zhizhi: Optional[list[JSONValue]] = Field(
+        None, alias="ruzhuzhizhi", description="入驻证明"
+    )
+    daihuo_koubei: Optional[list[JSONValue]] = Field(
+        None, alias="daihuokoubei", description="带货口碑"
+    )
+    jingying_liushui: Optional[list[JSONValue]] = Field(
+        None, alias="jingyingliushui", description="营流水"
+    )
+    buchong_cailiao: Optional[list[JSONValue]] = Field(
+        None, alias="buchongcailiao", description="补充材料"
+    )
     license_group_list: Optional[
         list[GetCategoryRelationDetailAuditInfoLicenseGroupList]
     ] = Field(None, description="证照信息")

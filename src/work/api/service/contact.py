@@ -3,8 +3,8 @@ from typing_extensions import Unpack
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.service.contact import (
-    BatchsearchBody,
-    BatchsearchResponse,
+    BatchSearchBody,
+    BatchSearchResponse,
     IdTranslateBody,
     IdTranslateResponse,
     SearchBody,
@@ -15,24 +15,24 @@ from wechat_sdk.work.models.service.contact import (
 
 
 class ContactAPI(WorkAPI):
-    def batch_search(self, **fields: Unpack[BatchsearchBody]) -> BatchsearchResponse:
+    def batch_search(self, **fields: Unpack[BatchSearchBody]) -> BatchSearchResponse:
         """接口英文名：batchsearch
 
         该接口用于通讯录批量搜索。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchsearchBody]
-        :returns: BatchsearchResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchsearchResponse
+        :type fields: Unpack[BatchSearchBody]
+        :returns: BatchSearchResponse 对象，保留微信返回的业务字段。
+        :rtype: BatchSearchResponse
 
         https://developer.work.weixin.qq.com/document/path/91844
         """
         return self._request(
             "POST",
             "/cgi-bin/service/contact/batchsearch",
-            json=self._checked_body(BatchsearchBody, fields),
+            json=self._checked_body(BatchSearchBody, fields),
             credential="provider",
-            result_processor=response_parser(BatchsearchResponse),
+            result_processor=response_parser(BatchSearchResponse),
         )
 
     def id_translate(self, **fields: Unpack[IdTranslateBody]) -> IdTranslateResponse:

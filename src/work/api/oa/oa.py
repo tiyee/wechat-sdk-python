@@ -5,18 +5,18 @@ from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.api.oa.approval import ApprovalAPI
 from wechat_sdk.work.api.oa.calendar import CalendarAPI
 from wechat_sdk.work.api.oa.journal import JournalAPI
-from wechat_sdk.work.api.oa.meetingroom.meetingroom import MeetingroomAPI
+from wechat_sdk.work.api.oa.meeting_room.meeting_room import MeetingRoomAPI
 from wechat_sdk.work.api.oa.schedule import ScheduleAPI
 from wechat_sdk.work.api.oa.vacation import VacationAPI
 from wechat_sdk.work.models.oa.oa import (
-    ApplyeventBody,
-    ApplyeventResponse,
-    GetapprovaldetailBody,
-    GetapprovaldetailResponse,
-    GetapprovalinfoBody,
-    GetapprovalinfoResponse,
-    GettemplatedetailBody,
-    GettemplatedetailResponse,
+    ApplyEventBody,
+    ApplyEventResponse,
+    GetApprovalDetailBody,
+    GetApprovalDetailResponse,
+    GetApprovalInfoBody,
+    GetApprovalInfoResponse,
+    GetTemplateDetailBody,
+    GetTemplateDetailResponse,
 )
 
 
@@ -26,19 +26,19 @@ class OaAPI(WorkAPI):
         self.approval = ApprovalAPI(client)
         self.calendar = CalendarAPI(client)
         self.journal = JournalAPI(client)
-        self.meeting_room = self.meetingroom = MeetingroomAPI(client)
+        self.meeting_room = self.meetingroom = MeetingRoomAPI(client)
         self.schedule = ScheduleAPI(client)
         self.vacation = VacationAPI(client)
 
-    def apply_event(self, **fields: Unpack[ApplyeventBody]) -> ApplyeventResponse:
+    def apply_event(self, **fields: Unpack[ApplyEventBody]) -> ApplyEventResponse:
         """接口英文名：applyevent
 
         该接口用于提交审批申请。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ApplyeventBody]
-        :returns: ApplyeventResponse 对象，保留微信返回的业务字段。
-        :rtype: ApplyeventResponse
+        :type fields: Unpack[ApplyEventBody]
+        :returns: ApplyEventResponse 对象，保留微信返回的业务字段。
+        :rtype: ApplyEventResponse
 
         https://developer.work.weixin.qq.com/document/path/91853
         """
@@ -46,76 +46,76 @@ class OaAPI(WorkAPI):
             "POST",
             "/cgi-bin/oa/applyevent",
             json=self._checked_body(
-                ApplyeventBody,
+                ApplyEventBody,
                 fields,
                 required=("process",)
                 if fields.get("use_template_approver", 0) == 0
                 else (),
             ),
-            result_processor=response_parser(ApplyeventResponse),
+            result_processor=response_parser(ApplyEventResponse),
         )
 
     def get_approval_detail(
-        self, **fields: Unpack[GetapprovaldetailBody]
-    ) -> GetapprovaldetailResponse:
+        self, **fields: Unpack[GetApprovalDetailBody]
+    ) -> GetApprovalDetailResponse:
         """接口英文名：getapprovaldetail
 
         该接口用于获取审批申请详情。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetapprovaldetailBody]
-        :returns: GetapprovaldetailResponse 对象，保留微信返回的业务字段。
-        :rtype: GetapprovaldetailResponse
+        :type fields: Unpack[GetApprovalDetailBody]
+        :returns: GetApprovalDetailResponse 对象，保留微信返回的业务字段。
+        :rtype: GetApprovalDetailResponse
 
         https://developer.work.weixin.qq.com/document/path/91983
         """
         return self._request(
             "POST",
             "/cgi-bin/oa/getapprovaldetail",
-            json=self._checked_body(GetapprovaldetailBody, fields),
-            result_processor=response_parser(GetapprovaldetailResponse),
+            json=self._checked_body(GetApprovalDetailBody, fields),
+            result_processor=response_parser(GetApprovalDetailResponse),
         )
 
     def get_approval_info(
-        self, **fields: Unpack[GetapprovalinfoBody]
-    ) -> GetapprovalinfoResponse:
+        self, **fields: Unpack[GetApprovalInfoBody]
+    ) -> GetApprovalInfoResponse:
         """接口英文名：getapprovalinfo
 
         该接口用于批量获取审批单号。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetapprovalinfoBody]
-        :returns: GetapprovalinfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetapprovalinfoResponse
+        :type fields: Unpack[GetApprovalInfoBody]
+        :returns: GetApprovalInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetApprovalInfoResponse
 
         https://developer.work.weixin.qq.com/document/path/91816
         """
         return self._request(
             "POST",
             "/cgi-bin/oa/getapprovalinfo",
-            json=self._checked_body(GetapprovalinfoBody, fields),
-            result_processor=response_parser(GetapprovalinfoResponse),
+            json=self._checked_body(GetApprovalInfoBody, fields),
+            result_processor=response_parser(GetApprovalInfoResponse),
         )
 
     def get_template_detail(
-        self, **fields: Unpack[GettemplatedetailBody]
-    ) -> GettemplatedetailResponse:
+        self, **fields: Unpack[GetTemplateDetailBody]
+    ) -> GetTemplateDetailResponse:
         """接口英文名：gettemplatedetail
 
         该接口用于获取审批模板详情。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GettemplatedetailBody]
-        :returns: GettemplatedetailResponse 对象，保留微信返回的业务字段。
-        :rtype: GettemplatedetailResponse
+        :type fields: Unpack[GetTemplateDetailBody]
+        :returns: GetTemplateDetailResponse 对象，保留微信返回的业务字段。
+        :rtype: GetTemplateDetailResponse
 
         https://developer.work.weixin.qq.com/document/path/91982
         """
         return self._request(
             "POST",
             "/cgi-bin/oa/gettemplatedetail",
-            json=self._checked_body(GettemplatedetailBody, fields),
-            result_processor=response_parser(GettemplatedetailResponse),
+            json=self._checked_body(GetTemplateDetailBody, fields),
+            result_processor=response_parser(GetTemplateDetailResponse),
         )
 
     applyevent = apply_event

@@ -100,7 +100,7 @@ def test_encrypted_callback_uses_configured_window(monkeypatch):
         app_id="wx-demo", encoding_aes_key=AES_KEY, callback_max_skew_seconds=5
     ) as account:
         monkeypatch.setattr(time, "time", lambda: int(TS) + 5)
-        assert encrypted_request(account.callback).message.Content == "你好"
+        assert encrypted_request(account.callback).message.content == "你好"
         monkeypatch.setattr(time, "time", lambda: int(TS) + 6)
         with pytest.raises(ValueError, match="timestamp"):
             encrypted_request(account.callback)
@@ -108,24 +108,24 @@ def test_encrypted_callback_uses_configured_window(monkeypatch):
 
 def test_url_echo_and_passive_text(callback):
     query = dict(timestamp=TS, nonce=NONCE, signature=sign(TS, NONCE))
-    assert callback.verify_url(**query, echostr="001+&中文") == "001+&中文".encode()
+    assert callback.verify_url(**query, echo_str="001+&中文") == "001+&中文".encode()
     with pytest.raises(ValueError, match="signature"):
-        callback.verify_url(**{**query, "signature": "bad"}, echostr="123")
+        callback.verify_url(**{**query, "signature": "bad"}, echo_str="123")
     incoming = receive(
         callback,
         fields="<Content><![CDATA[你好<&>]]></Content><MsgDataId>0008</MsgDataId><Idx>2</Idx>",
     )
     msg = incoming.message
     assert isinstance(msg, messages.TextMessage)
-    assert (msg.Content, msg.MsgId, msg.MsgDataId, msg.Idx) == (
+    assert (msg.content, msg.msg_id, msg.msg_data_id, msg.idx) == (
         "你好<&>",
         9223372036854775807,
         "0008",
         2,
     )
-    content = f"收到：{msg.Content}\r\n]]>"
+    content = f"收到：{msg.content}\r\n]]>"
     before = int(time.time())
-    xml = ET.fromstring(callback.reply(incoming, replies.TextReply(Content=content)))
+    xml = ET.fromstring(callback.reply(incoming, replies.TextReply(content=content)))
     assert xml.findtext("ToUserName") == "alice"
     assert xml.findtext("FromUserName") == "gh_demo"
     assert before <= int(xml.findtext("CreateTime")) <= int(time.time())
@@ -172,7 +172,7 @@ def test_url_echo_and_passive_text(callback):
 def test_messages(callback, kind, fields, model):
     msg = receive(callback, kind, fields).message
     assert type(msg) is model
-    assert msg.MsgType == kind
+    assert msg.msg_type == msg.MsgType == kind
     if kind == "future":
         assert msg.Repeated == ["one", "two"]
 
@@ -228,16 +228,16 @@ def pictures(count):
 def test_events(callback, event, fields, model):
     msg = receive(callback, "event", f"<Event>{event}</Event>" + fields).message
     assert type(msg) is model
-    assert msg.Event == event and msg.MsgType == "event"
+    assert msg.event == event and msg.msg_type == "event"
     if isinstance(msg, events.MenuPictureEvent):
-        pics = msg.SendPicsInfo
-        assert [item.PicMd5Sum for item in pics.PicList.item] == ["abc"] * pics.Count
+        pics = msg.send_pics_info
+        assert [item.pic_md5_sum for item in pics.pic_list.item] == ["abc"] * pics.count
     elif isinstance(msg, events.ScanSubscribeEvent):
-        assert msg.scene == "001" and msg.EventKey == "qrscene_001"
+        assert msg.scene == "001" and msg.event_key == "qrscene_001"
     elif isinstance(msg, events.MenuLocationEvent):
-        assert msg.SendLocationInfo.Location_X == 23.1
+        assert msg.send_location_info.location_x == 23.1
     elif isinstance(msg, events.MenuScanEvent):
-        assert msg.ScanCodeInfo.ScanResult == "result"
+        assert msg.scan_code_info.scan_result == "result"
     elif event == "future_event":
         assert msg.Nested == {"x": "123"}
 
@@ -245,15 +245,15 @@ def test_events(callback, event, fields, model):
 @pytest.mark.parametrize(
     ("reply", "msg_type", "fields"),
     [
-        (replies.ImageReply(MediaId="image"), "image", {"Image/MediaId": "image"}),
+        (replies.ImageReply(media_id="image"), "image", {"Image/MediaId": "image"}),
         (replies.VoiceReply(MediaId="voice"), "voice", {"Voice/MediaId": "voice"}),
         (
-            replies.VideoReply(MediaId="v", Title="t"),
+            replies.VideoReply(media_id="v", title="t"),
             "video",
             {"Video/MediaId": "v", "Video/Title": "t", "Video/Description": None},
         ),
         (
-            replies.MusicReply(ThumbMediaId="m", MusicUrl="a", HQMusicUrl="b"),
+            replies.MusicReply(thumb_media_id="m", music_url="a", hq_music_url="b"),
             "music",
             {"Music/ThumbMediaId": "m", "Music/MusicUrl": "a", "Music/HQMusicUrl": "b"},
         ),
@@ -263,7 +263,7 @@ def test_events(callback, event, fields, model):
             {"TransInfo": None},
         ),
         (
-            replies.CustomerServiceReply(KfAccount="test@demo"),
+            replies.CustomerServiceReply(kf_account="test@demo"),
             "transfer_customer_service",
             {"TransInfo/KfAccount": "test@demo"},
         ),
@@ -277,12 +277,14 @@ def test_reply_shapes(callback, reply, msg_type, fields):
 
 
 def test_news_limits_and_transfers(callback):
-    article = replies.Article(Title="标题", Description="说明", PicUrl="pic", Url="url")
+    article = replies.Article(
+        title="标题", description="说明", pic_url="pic", url="url"
+    )
     incoming = receive(callback)
     event = receive(callback, "event", "<Event>subscribe</Event>")
     for count, request in [(1, incoming), (8, event)]:
         root = ET.fromstring(
-            callback.reply(request, replies.NewsReply(Articles=[article] * count))
+            callback.reply(request, replies.NewsReply(articles=[article] * count))
         )
         assert root.findtext("MsgType") == "news"
         assert root.findtext("ArticleCount") == str(count)
@@ -291,14 +293,14 @@ def test_news_limits_and_transfers(callback):
         ] * count
     for count in (0, 9):
         with pytest.raises(ValidationError):
-            replies.NewsReply(Articles=[article] * count)
+            replies.NewsReply(articles=[article] * count)
     with pytest.raises(ValueError, match="one news article"):
-        callback.reply(incoming, replies.NewsReply(Articles=[article, article]))
+        callback.reply(incoming, replies.NewsReply(articles=[article, article]))
     for transfer in (replies.CustomerServiceReply(), replies.AIReply()):
         with pytest.raises(ValueError, match="user messages"):
             callback.reply(event, transfer)
     with pytest.raises(ValueError, match="XML text"):
-        callback.reply(incoming, replies.TextReply(Content="a\x00b"))
+        callback.reply(incoming, replies.TextReply(content="a\x00b"))
 
 
 @pytest.mark.parametrize(
@@ -402,7 +404,7 @@ def test_independent_encrypted_roundtrip(mode):
         cb = account.callback
         assert (
             cb.verify_url(
-                signature=sign(TS, NONCE), timestamp=TS, nonce=NONCE, echostr="007"
+                signature=sign(TS, NONCE), timestamp=TS, nonce=NONCE, echo_str="007"
             )
             == b"007"
         )
@@ -412,15 +414,15 @@ def test_independent_encrypted_roundtrip(mode):
             else b""
         )
         incoming = encrypted_request(cb, clear=clear)
-        assert incoming.message.Content == "你好"
-        body = cb.reply(incoming, replies.TextReply(Content="收到：你好"))
+        assert incoming.message.content == "你好"
+        body = cb.reply(incoming, replies.TextReply(content="收到：你好"))
         result = open_reply(body, NONCE)
         assert (
             result.findtext("ToUserName"),
             result.findtext("FromUserName"),
             result.findtext("Content"),
         ) == ("alice", "gh_demo", "收到：你好")
-        assert cb.reply(incoming, replies.TextReply(Content="收到：你好")) != body
+        assert cb.reply(incoming, replies.TextReply(content="收到：你好")) != body
         assert cb.ack() == b"success"
         with pytest.raises(ValueError, match="signature"):
             encrypted_request(cb, signature=sign(TS, NONCE), clear=clear)
@@ -433,7 +435,7 @@ def test_independent_encrypted_roundtrip(mode):
         with pytest.raises(ValueError, match="recipient"):
             encrypted_request(other.callback)
         with pytest.raises(ValueError, match="client"):
-            other.callback.reply(incoming, replies.TextReply(Content="hi"))
+            other.callback.reply(incoming, replies.TextReply(content="hi"))
 
 
 def test_concurrent_requests_keep_sender_and_nonce(callback):
@@ -443,7 +445,7 @@ def test_concurrent_requests_keep_sender_and_nonce(callback):
         )
         targets = pool.map(
             lambda inc: ET.fromstring(
-                callback.reply(inc, replies.TextReply(Content="你好"))
+                callback.reply(inc, replies.TextReply(content="你好"))
             ).findtext("ToUserName"),
             reversed(pending),
         )
@@ -457,7 +459,7 @@ def test_concurrent_requests_keep_sender_and_nonce(callback):
         for inc, nonce in zip(requests, ("first", "second")):
             assert (
                 open_reply(
-                    cb.reply(inc, replies.TextReply(Content=nonce)), nonce
+                    cb.reply(inc, replies.TextReply(content=nonce)), nonce
                 ).findtext("Content")
                 == nonce
             )

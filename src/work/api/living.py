@@ -14,10 +14,10 @@ from wechat_sdk.work.models.living import (
     GetLivingInfoResponse,
     GetLivingShareInfoBody,
     GetLivingShareInfoResponse,
-    GetUserAllLivingidBody,
-    GetUserAllLivingidResponse,
-    GetUserLivingidBody,
-    GetUserLivingidResponse,
+    GetUserAllLivingIdBody,
+    GetUserAllLivingIdResponse,
+    GetUserLivingIdBody,
+    GetUserLivingIdResponse,
     GetWatchStatBody,
     GetWatchStatResponse,
     ModifyBody,
@@ -146,45 +146,45 @@ class LivingAPI(WorkAPI):
         )
 
     def get_user_all_living_id(
-        self, **fields: Unpack[GetUserAllLivingidBody]
-    ) -> GetUserAllLivingidResponse:
+        self, **fields: Unpack[GetUserAllLivingIdBody]
+    ) -> GetUserAllLivingIdResponse:
         """接口英文名：get_user_all_livingid
 
         该接口用于获取老师直播ID列表。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserAllLivingidBody]
-        :returns: GetUserAllLivingidResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserAllLivingidResponse
+        :type fields: Unpack[GetUserAllLivingIdBody]
+        :returns: GetUserAllLivingIdResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserAllLivingIdResponse
 
         https://developer.work.weixin.qq.com/document/path/93739
         """
         return self._request(
             "POST",
             "/cgi-bin/living/get_user_all_livingid",
-            json=self._checked_body(GetUserAllLivingidBody, fields),
-            result_processor=response_parser(GetUserAllLivingidResponse),
+            json=self._checked_body(GetUserAllLivingIdBody, fields),
+            result_processor=response_parser(GetUserAllLivingIdResponse),
         )
 
     def get_user_living_id(
-        self, **fields: Unpack[GetUserLivingidBody]
-    ) -> GetUserLivingidResponse:
+        self, **fields: Unpack[GetUserLivingIdBody]
+    ) -> GetUserLivingIdResponse:
         """接口英文名：get_user_livingid
 
         该接口用于获取成员直播ID列表。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserLivingidBody]
-        :returns: GetUserLivingidResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserLivingidResponse
+        :type fields: Unpack[GetUserLivingIdBody]
+        :returns: GetUserLivingIdResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserLivingIdResponse
 
         https://developer.work.weixin.qq.com/document/path/92735
         """
         return self._request(
             "POST",
             "/cgi-bin/living/get_user_livingid",
-            json=self._checked_body(GetUserLivingidBody, fields),
-            result_processor=response_parser(GetUserLivingidResponse),
+            json=self._checked_body(GetUserLivingIdBody, fields),
+            result_processor=response_parser(GetUserLivingIdResponse),
         )
 
     def get_watch_stat(

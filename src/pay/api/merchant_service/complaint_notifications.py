@@ -20,7 +20,7 @@ class ComplaintNotificationsAPI(PayResource):
 
         :param url: 通知地址。
         :type url: str
-        :returns: CreateCallbackResponse 对象，包含 mchid、url。
+        :returns: CreateCallbackResponse 对象，包含 mch_id、url。
         :rtype: CreateCallbackResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012458679.md
@@ -38,7 +38,7 @@ class ComplaintNotificationsAPI(PayResource):
 
         该接口用于查询投诉通知回调地址。
 
-        :returns: GetCallbackResponse 对象，包含 mchid、url。
+        :returns: GetCallbackResponse 对象，包含 mch_id、url。
         :rtype: GetCallbackResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012459014.md
@@ -57,7 +57,7 @@ class ComplaintNotificationsAPI(PayResource):
 
         :param url: 通知地址。
         :type url: str
-        :returns: UpdateCallbackResponse 对象，包含 mchid、url。
+        :returns: UpdateCallbackResponse 对象，包含 mch_id、url。
         :rtype: UpdateCallbackResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012459282.md

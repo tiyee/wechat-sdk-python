@@ -209,7 +209,7 @@ class GetQualityResponse(StatusResponse):
     has_more: Optional[bool] = Field(None, description="是否还有待拉取的列表")
 
 
-class GetRealtimeAttendeeListBody(TypedDict, total=False):
+class GetRealTimeAttendeeListBody(TypedDict, total=False):
     """获取实时会中成员列表的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -218,7 +218,7 @@ class GetRealtimeAttendeeListBody(TypedDict, total=False):
     limit: int
 
 
-class GetRealtimeAttendeeListResponse(StatusResponse):
+class GetRealTimeAttendeeListResponse(StatusResponse):
     """获取实时会中成员列表的返回字段。"""
 
     status: JSONValue = Field(None, description="status")
@@ -231,7 +231,7 @@ class GetRealtimeAttendeeListResponse(StatusResponse):
     )
 
 
-class GetUserMeetingidBody(TypedDict, total=False):
+class GetUserMeetingIdBody(TypedDict, total=False):
     """获取成员会议ID列表的 JSON 业务字段。"""
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
@@ -241,7 +241,7 @@ class GetUserMeetingidBody(TypedDict, total=False):
     limit: int
 
 
-class GetUserMeetingidResponse(StatusResponse):
+class GetUserMeetingIdResponse(StatusResponse):
     """获取成员会议ID列表的返回字段。"""
 
     next_cursor: Optional[str] = Field(
@@ -289,3 +289,9 @@ class UpdateResponse(StatusResponse):
         None,
         description="参会人中包含无效会议账号的userid，仅在购买会议专业版企业由于部分参会人无有效会议账号时返回",
     )
+
+
+GetRealtimeAttendeeListBody = GetRealTimeAttendeeListBody
+GetRealtimeAttendeeListResponse = GetRealTimeAttendeeListResponse
+GetUserMeetingidBody = GetUserMeetingIdBody
+GetUserMeetingidResponse = GetUserMeetingIdResponse

@@ -6,14 +6,14 @@ from typing_extensions import Required, TypedDict
 from wechat_sdk.core.models import JSONObject, JSONValue, StatusResponse
 
 
-class CalloutBody(TypedDict, total=False):
+class CallOutBody(TypedDict, total=False):
     """批量外呼的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     phone_numbers: Required[list[JSONValue]]
 
 
-class CalloutResponse(StatusResponse):
+class CallOutResponse(StatusResponse):
     """批量外呼的返回字段。"""
 
     phone_numbers: Optional[list[JSONObject]] = Field(
@@ -24,7 +24,7 @@ class CalloutResponse(StatusResponse):
     )
 
 
-class GetCalloutStatusBody(TypedDict, total=False):
+class GetCallOutStatusBody(TypedDict, total=False):
     """获取会议的外呼状态的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -32,7 +32,7 @@ class GetCalloutStatusBody(TypedDict, total=False):
     limit: int
 
 
-class GetCalloutStatusResponse(StatusResponse):
+class GetCallOutStatusResponse(StatusResponse):
     """获取会议的外呼状态的返回字段。"""
 
     phone_numbers: Optional[list[JSONObject]] = Field(
@@ -44,16 +44,24 @@ class GetCalloutStatusResponse(StatusResponse):
     has_more: Optional[bool] = Field(None, description="是否还有待拉取的列表")
 
 
-class GetTmpOpenidBody(TypedDict, total=False):
+class GetTmpOpenIdBody(TypedDict, total=False):
     """获取电话入会的成员ID的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     phone_numbers: Required[list[JSONObject]]
 
 
-class GetTmpOpenidResponse(StatusResponse):
+class GetTmpOpenIdResponse(StatusResponse):
     """获取电话入会的成员ID的返回字段。"""
 
     tmp_open_id_list: Optional[list[JSONObject]] = Field(
         None, alias="tmp_openid_list", description="返回的 tmp_openid 对象数组"
     )
+
+
+CalloutBody = CallOutBody
+CalloutResponse = CallOutResponse
+GetCalloutStatusBody = GetCallOutStatusBody
+GetCalloutStatusResponse = GetCallOutStatusResponse
+GetTmpOpenidBody = GetTmpOpenIdBody
+GetTmpOpenidResponse = GetTmpOpenIdResponse

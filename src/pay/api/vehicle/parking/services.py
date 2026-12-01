@@ -20,7 +20,7 @@ class ServicesAPI(PayResource):
         :type open_id: str
         :param plate_color: 车牌颜色。
         :type plate_color: str
-        :returns: FindResponse 对象，包含 plate_number、plate_color、service_open_time、openid 等字段。
+        :returns: FindResponse 对象，包含 plate_number、plate_color、service_open_time、open_id 等字段。
         :rtype: FindResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012534043.md

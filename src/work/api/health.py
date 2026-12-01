@@ -8,8 +8,8 @@ from wechat_sdk.work.models.health import (
     GetHealthReportStatResponse,
     GetReportAnswerBody,
     GetReportAnswerResponse,
-    GetReportJobidsBody,
-    GetReportJobidsResponse,
+    GetReportJobIdsBody,
+    GetReportJobIdsResponse,
     GetReportJobInfoBody,
     GetReportJobInfoResponse,
 )
@@ -89,8 +89,8 @@ class HealthAPI(WorkAPI):
         )
 
     def get_report_job_ids(
-        self, **fields: Unpack[GetReportJobidsBody]
-    ) -> GetReportJobidsResponse:
+        self, **fields: Unpack[GetReportJobIdsBody]
+    ) -> GetReportJobIdsResponse:
         """接口英文名：get_report_jobids
 
         该接口用于获取健康上报任务ID列表。
@@ -98,18 +98,18 @@ class HealthAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetReportJobidsBody]
-        :returns: GetReportJobidsResponse 对象，保留微信返回的业务字段。
-        :rtype: GetReportJobidsResponse
+        :type fields: Unpack[GetReportJobIdsBody]
+        :returns: GetReportJobIdsResponse 对象，保留微信返回的业务字段。
+        :rtype: GetReportJobIdsResponse
 
         https://developer.work.weixin.qq.com/document/path/93677
         """
         return self._request(
             "POST",
             "/cgi-bin/health/get_report_jobids",
-            json=wire_body(GetReportJobidsBody, fields),
+            json=wire_body(GetReportJobIdsBody, fields),
             unsupported=("customized", "third-party"),
-            result_processor=response_parser(GetReportJobidsResponse),
+            result_processor=response_parser(GetReportJobIdsResponse),
         )
 
     get_report_jobids = get_report_job_ids

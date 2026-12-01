@@ -1,6 +1,6 @@
 from wechat_sdk.pay._resource import PayResource
 
-from .elecsign import ElecSignAPI
+from .elec_sign import ElecSignAPI
 from .transfer_bills import TransferBillsAPI
 from .user_confirm_authorization import UserConfirmAuthorizationAPI
 

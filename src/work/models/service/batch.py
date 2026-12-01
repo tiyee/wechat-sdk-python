@@ -6,7 +6,7 @@ from typing_extensions import Required, TypedDict
 from wechat_sdk.core.models import JSONValue, StatusResponse
 
 
-class GetresultResponse(StatusResponse):
+class GetResultResponse(StatusResponse):
     """获取异步任务结果的返回字段。"""
 
     status: JSONValue = Field(
@@ -19,7 +19,7 @@ class GetresultResponse(StatusResponse):
     result: JSONValue = Field(None, description="详细的处理结果")
 
 
-class UseridToOpenuseridBody(TypedDict, total=False):
+class UserIdToOpenUserIdBody(TypedDict, total=False):
     """批量将成员 userid 转为服务商的 open_userid的 JSON 业务字段。"""
 
     open_user_id_list: Required[
@@ -28,7 +28,7 @@ class UseridToOpenuseridBody(TypedDict, total=False):
     source_bot_id: Required[Annotated[JSONValue, Field(alias="source_botid")]]
 
 
-class UseridToOpenuseridResponse(StatusResponse):
+class UserIdToOpenUserIdResponse(StatusResponse):
     """批量将成员 userid 转为服务商的 open_userid的返回字段。"""
 
     items: JSONValue = Field(None, description="ID转换结果")
@@ -38,3 +38,8 @@ class UseridToOpenuseridResponse(StatusResponse):
     invalid_open_user_id_list: JSONValue = Field(
         None, alias="invalid_open_userid_list", description="无法转换的open_userid列表"
     )
+
+
+GetresultResponse = GetResultResponse
+UseridToOpenuseridBody = UserIdToOpenUserIdBody
+UseridToOpenuseridResponse = UserIdToOpenUserIdResponse

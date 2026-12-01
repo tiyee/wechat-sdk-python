@@ -29,4 +29,6 @@ class DeliveryCompensationRequest(BaseRequest):
 
 
 class GetDeliveryCompanyListNewRequest(BaseRequest):
-    ewaybill_only: bool = Field(description="是否仅返回支持电子面单功能的快递公司。")
+    e_waybill_only: bool = Field(
+        alias="ewaybill_only", description="是否仅返回支持电子面单功能的快递公司。"
+    )

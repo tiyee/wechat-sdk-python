@@ -2,8 +2,9 @@
 
 from typing import Annotated, ClassVar, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import ConfigDict, Field
 
+from ..core.models import _AliasedFields
 from ..core.request import JSON
 from .events import EventMessage
 from .messages import Message
@@ -11,8 +12,10 @@ from .messages import Message
 _RequiredText = Annotated[str, Field(min_length=1)]
 
 
-class _Fields(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True, hide_input_in_errors=True)
+class _Fields(_AliasedFields):
+    model_config = ConfigDict(
+        serialize_by_alias=True, extra="forbid", frozen=True, hide_input_in_errors=True
+    )
 
 
 class Reply(_Fields):
@@ -28,57 +31,59 @@ class Reply(_Fields):
 
 class TextReply(Reply):
     _msg_type = "text"
-    Content: _RequiredText
+    content: _RequiredText = Field(alias="Content")
 
 
 class ImageReply(Reply):
     _msg_type = "image"
     _element = "Image"
-    MediaId: _RequiredText
+    media_id: _RequiredText = Field(alias="MediaId")
 
 
 class VoiceReply(Reply):
     _msg_type = "voice"
     _element = "Voice"
-    MediaId: _RequiredText
+    media_id: _RequiredText = Field(alias="MediaId")
 
 
 class VideoReply(Reply):
     _msg_type = "video"
     _element = "Video"
-    MediaId: _RequiredText
-    Title: Optional[str] = None
-    Description: Optional[str] = None
+    media_id: _RequiredText = Field(alias="MediaId")
+    title: Optional[str] = Field(None, alias="Title")
+    description: Optional[str] = Field(None, alias="Description")
 
 
 class MusicReply(Reply):
     _msg_type = "music"
     _element = "Music"
-    ThumbMediaId: _RequiredText
-    Title: Optional[str] = None
-    Description: Optional[str] = None
-    MusicUrl: Optional[str] = None
-    HQMusicUrl: Optional[str] = None
+    thumb_media_id: _RequiredText = Field(alias="ThumbMediaId")
+    title: Optional[str] = Field(None, alias="Title")
+    description: Optional[str] = Field(None, alias="Description")
+    music_url: Optional[str] = Field(None, alias="MusicUrl")
+    hq_music_url: Optional[str] = Field(None, alias="HQMusicUrl")
 
 
 class Article(_Fields):
-    Title: str
-    Description: str
-    PicUrl: str
-    Url: str
+    title: str = Field(alias="Title")
+    description: str = Field(alias="Description")
+    pic_url: str = Field(alias="PicUrl")
+    url: str = Field(alias="Url")
 
 
 class NewsReply(Reply):
     _msg_type = "news"
-    Articles: Annotated[tuple[Article, ...], Field(min_length=1, max_length=8)]
+    articles: Annotated[tuple[Article, ...], Field(min_length=1, max_length=8)] = Field(
+        alias="Articles"
+    )
 
     def _payload(self, incoming: Message) -> JSON:
         single_article = {"text", "image", "voice", "video", "news", "location"}
-        if incoming.MsgType in single_article and len(self.Articles) > 1:
+        if incoming.msg_type in single_article and len(self.articles) > 1:
             raise ValueError("This message accepts only one news article")
         return {
-            "ArticleCount": len(self.Articles),
-            "Articles": {"item": [article.model_dump() for article in self.Articles]},
+            "ArticleCount": len(self.articles),
+            "Articles": {"item": [article.model_dump() for article in self.articles]},
         }
 
 
@@ -92,11 +97,11 @@ class _TransferReply(Reply):
 class CustomerServiceReply(_TransferReply):
     _msg_type = "transfer_customer_service"
     _element = "TransInfo"
-    KfAccount: Optional[_RequiredText] = None
+    kf_account: Optional[_RequiredText] = Field(None, alias="KfAccount")
 
     def _payload(self, incoming: Message) -> JSON:
         fields = super()._payload(incoming)
-        return fields if self.KfAccount is not None else {}
+        return fields if self.kf_account is not None else {}
 
 
 class AIReply(_TransferReply):

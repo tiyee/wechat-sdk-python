@@ -19,7 +19,7 @@ class ChargeAPI(MiniAppAPI):
 
         :param spu_id: 商品SPU ID。
         :type spu_id: str
-        :returns: GetRecentAverageUsageResponse 对象中的 averageData 表示最近月平均用量，经模糊化处理，非精确值。
+        :returns: GetRecentAverageUsageResponse 对象中的 average_data 表示最近月平均用量，经模糊化处理，非精确值。
         :rtype: GetRecentAverageUsageResponse
 
         适用账号：小程序。
@@ -49,7 +49,7 @@ class ChargeAPI(MiniAppAPI):
         :type offset: int
         :param limit: 每页个数，最大20。
         :type limit: int
-        :returns: GetUsageDetailResponse 对象，包含 effectiveUse、effectiveAll、all、startServiceTime 等字段。
+        :returns: GetUsageDetailResponse 对象，包含 effective_use、effective_all、all、start_service_time 等字段。
         :rtype: GetUsageDetailResponse
 
         适用账号：小程序。

@@ -5,32 +5,32 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.batch import (
-    GetresultResponse,
+    GetResultResponse,
     InviteBody,
     InviteResponse,
-    OpenuseridToUseridBody,
-    OpenuseridToUseridResponse,
-    ReplacepartyBody,
-    ReplacepartyResponse,
-    ReplaceuserBody,
-    ReplaceuserResponse,
-    SyncuserBody,
-    SyncuserResponse,
-    UseridToOpenuseridBody,
-    UseridToOpenuseridResponse,
+    OpenUserIdToUserIdBody,
+    OpenUserIdToUserIdResponse,
+    ReplacePartyBody,
+    ReplacePartyResponse,
+    ReplaceUserBody,
+    ReplaceUserResponse,
+    SyncUserBody,
+    SyncUserResponse,
+    UserIdToOpenUserIdBody,
+    UserIdToOpenUserIdResponse,
 )
 
 
 class BatchAPI(WorkAPI):
     @renamed_keywords(jobid="job_id")
-    def get_result(self, *, job_id: str) -> GetresultResponse:
+    def get_result(self, *, job_id: str) -> GetResultResponse:
         """接口英文名：getresult
 
         该接口用于获取异步任务结果。
 
         :type job_id: str
-        :returns: GetresultResponse 对象，保留微信返回的业务字段。
-        :rtype: GetresultResponse
+        :returns: GetResultResponse 对象，保留微信返回的业务字段。
+        :rtype: GetResultResponse
 
         https://developer.work.weixin.qq.com/document/path/90983
         """
@@ -38,7 +38,7 @@ class BatchAPI(WorkAPI):
             "GET",
             "/cgi-bin/batch/getresult",
             params={"jobid": job_id},
-            result_processor=response_parser(GetresultResponse),
+            result_processor=response_parser(GetResultResponse),
         )
 
     def invite(self, **fields: Unpack[InviteBody]) -> InviteResponse:
@@ -61,108 +61,108 @@ class BatchAPI(WorkAPI):
         )
 
     def open_user_id_to_user_id(
-        self, **fields: Unpack[OpenuseridToUseridBody]
-    ) -> OpenuseridToUseridResponse:
+        self, **fields: Unpack[OpenUserIdToUserIdBody]
+    ) -> OpenUserIdToUserIdResponse:
         """接口英文名：openuserid_to_userid
 
         该接口用于将服务商或机器人的密文成员 ID 转为企业 userid。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[OpenuseridToUseridBody]
+        :type fields: Unpack[OpenUserIdToUserIdBody]
         代开发应用、第三方应用暂不支持此接口。
 
-        :returns: OpenuseridToUseridResponse 对象，保留微信返回的业务字段。
-        :rtype: OpenuseridToUseridResponse
+        :returns: OpenUserIdToUserIdResponse 对象，保留微信返回的业务字段。
+        :rtype: OpenUserIdToUserIdResponse
 
         https://developer.work.weixin.qq.com/document/path/95884
         """
         return self._request(
             "POST",
             "/cgi-bin/batch/openuserid_to_userid",
-            json=self._checked_body(OpenuseridToUseridBody, fields),
+            json=self._checked_body(OpenUserIdToUserIdBody, fields),
             unsupported=("customized", "third-party"),
-            result_processor=response_parser(OpenuseridToUseridResponse),
+            result_processor=response_parser(OpenUserIdToUserIdResponse),
         )
 
-    def replace_party(self, **fields: Unpack[ReplacepartyBody]) -> ReplacepartyResponse:
+    def replace_party(self, **fields: Unpack[ReplacePartyBody]) -> ReplacePartyResponse:
         """接口英文名：replaceparty
 
         该接口用于全量覆盖部门。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ReplacepartyBody]
-        :returns: ReplacepartyResponse 对象，保留微信返回的业务字段。
-        :rtype: ReplacepartyResponse
+        :type fields: Unpack[ReplacePartyBody]
+        :returns: ReplacePartyResponse 对象，保留微信返回的业务字段。
+        :rtype: ReplacePartyResponse
 
         https://developer.work.weixin.qq.com/document/path/90982
         """
         return self._request(
             "POST",
             "/cgi-bin/batch/replaceparty",
-            json=self._checked_body(ReplacepartyBody, fields),
-            result_processor=response_parser(ReplacepartyResponse),
+            json=self._checked_body(ReplacePartyBody, fields),
+            result_processor=response_parser(ReplacePartyResponse),
         )
 
-    def replace_user(self, **fields: Unpack[ReplaceuserBody]) -> ReplaceuserResponse:
+    def replace_user(self, **fields: Unpack[ReplaceUserBody]) -> ReplaceUserResponse:
         """接口英文名：replaceuser
 
         该接口用于全量覆盖成员。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ReplaceuserBody]
-        :returns: ReplaceuserResponse 对象，保留微信返回的业务字段。
-        :rtype: ReplaceuserResponse
+        :type fields: Unpack[ReplaceUserBody]
+        :returns: ReplaceUserResponse 对象，保留微信返回的业务字段。
+        :rtype: ReplaceUserResponse
 
         https://developer.work.weixin.qq.com/document/path/90981
         """
         return self._request(
             "POST",
             "/cgi-bin/batch/replaceuser",
-            json=self._checked_body(ReplaceuserBody, fields),
-            result_processor=response_parser(ReplaceuserResponse),
+            json=self._checked_body(ReplaceUserBody, fields),
+            result_processor=response_parser(ReplaceUserResponse),
         )
 
-    def sync_user(self, **fields: Unpack[SyncuserBody]) -> SyncuserResponse:
+    def sync_user(self, **fields: Unpack[SyncUserBody]) -> SyncUserResponse:
         """接口英文名：syncuser
 
         该接口用于增量更新成员。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SyncuserBody]
-        :returns: SyncuserResponse 对象，保留微信返回的业务字段。
-        :rtype: SyncuserResponse
+        :type fields: Unpack[SyncUserBody]
+        :returns: SyncUserResponse 对象，保留微信返回的业务字段。
+        :rtype: SyncUserResponse
 
         https://developer.work.weixin.qq.com/document/path/90980
         """
         return self._request(
             "POST",
             "/cgi-bin/batch/syncuser",
-            json=self._checked_body(SyncuserBody, fields),
-            result_processor=response_parser(SyncuserResponse),
+            json=self._checked_body(SyncUserBody, fields),
+            result_processor=response_parser(SyncUserResponse),
         )
 
     def user_id_to_open_user_id(
-        self, **fields: Unpack[UseridToOpenuseridBody]
-    ) -> UseridToOpenuseridResponse:
+        self, **fields: Unpack[UserIdToOpenUserIdBody]
+    ) -> UserIdToOpenUserIdResponse:
         """接口英文名：userid_to_openuserid
 
         该接口用于将企业 userid 转为服务商的 open_userid。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UseridToOpenuseridBody]
+        :type fields: Unpack[UserIdToOpenUserIdBody]
         自建应用暂不支持此接口。
 
-        :returns: UseridToOpenuseridResponse 对象，保留微信返回的业务字段。
-        :rtype: UseridToOpenuseridResponse
+        :returns: UserIdToOpenUserIdResponse 对象，保留微信返回的业务字段。
+        :rtype: UserIdToOpenUserIdResponse
 
         https://developer.work.weixin.qq.com/document/path/96516
         """
         return self._request(
             "POST",
             "/cgi-bin/batch/userid_to_openuserid",
-            json=self._checked_body(UseridToOpenuseridBody, fields),
+            json=self._checked_body(UserIdToOpenUserIdBody, fields),
             unsupported=("self-built",),
-            result_processor=response_parser(UseridToOpenuseridResponse),
+            result_processor=response_parser(UserIdToOpenUserIdResponse),
         )
 
     getresult = get_result

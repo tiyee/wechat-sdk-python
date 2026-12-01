@@ -49,7 +49,9 @@ class SupplyOrderGetSupplyOrderSupplyOrderDetailProductInfosSupplyOrderProductIn
 ):
     supply_order_id: Optional[str] = Field(None, description="供货单号")
     delivery_status: Optional[int] = Field(None, description="发货状态，枚举值见下")
-    aftersale_status: Optional[int] = Field(None, description="售后状态，枚举值见下")
+    after_sale_status: Optional[int] = Field(
+        None, alias="aftersale_status", description="售后状态，枚举值见下"
+    )
     cancel_time: Optional[int] = Field(None, description="取消原因，枚举值见下")
     cancel_scene: Optional[JSONNumber] = Field(None, description="取消场景")
     preshipment_change_sku_state: Optional[JSONNumber] = Field(
@@ -63,7 +65,9 @@ class SupplyOrderGetSupplyOrderSupplyOrderDetailProductInfosSupplyProductInfo(
 ):
     supply_order_id: Optional[str] = Field(None, description="供货订单号")
     delivery_status: Optional[int] = Field(None, description="配送状态")
-    aftersale_status: Optional[int] = Field(None, description="售后状态")
+    after_sale_status: Optional[int] = Field(
+        None, alias="aftersale_status", description="售后状态"
+    )
     cancel_time: Optional[int] = Field(None, description="取消时间")
     cancel_scene: Optional[int] = Field(None, description="取消场景")
     preshipment_change_sku_state: Optional[int] = Field(
@@ -97,11 +101,11 @@ class SupplyOrderGetSupplyOrderSupplyOrderDetailProductInfos(BaseResponse):
         SupplyOrderGetSupplyOrderSupplyOrderDetailProductInfosSupplyOrderProductInfo
     ] = Field(None, description="供货信息")
     sale_price: Optional[int] = Field(None, description="销售价")
-    on_aftersale_sku_cnt: Optional[int] = Field(
-        None, description="售后处理中的商品件数"
+    on_after_sale_sku_cnt: Optional[int] = Field(
+        None, alias="on_aftersale_sku_cnt", description="售后处理中的商品件数"
     )
-    finish_aftersale_sku_cnt: Optional[int] = Field(
-        None, description="已完成售后的商品件数"
+    finish_after_sale_sku_cnt: Optional[int] = Field(
+        None, alias="finish_aftersale_sku_cnt", description="已完成售后的商品件数"
     )
     market_price: Optional[int] = Field(None, description="市场价")
     real_price: Optional[int] = Field(None, description="实际价格")
@@ -132,7 +136,9 @@ class SupplyOrderGetSupplyOrderSupplyOrderDetailProductInfos(BaseResponse):
         None, description="更换商品规格的信息"
     )
     free_gift_info: Optional[dict[str, JSONValue]] = Field(None, description="赠品信息")
-    bulkbuy_discounted_price: Optional[int] = Field(None, description="团购优惠金额")
+    bulk_buy_discounted_price: Optional[int] = Field(
+        None, alias="bulkbuy_discounted_price", description="团购优惠金额"
+    )
     national_subsidy_discounted_price: Optional[int] = Field(
         None, description="国补优惠金额"
     )
@@ -249,7 +255,9 @@ class SupplyOrderGetSupplyOrderSupplyOrderDetailDeliveryInfo(BaseResponse):
     )
     address_apply_time: Optional[int] = Field(None, description="地址变更申请时间")
     recharge_info: Optional[dict[str, JSONValue]] = Field(None, description="充值信息")
-    ewaybill_order_code: Optional[str] = Field(None, description="电子面单号")
+    e_waybill_order_code: Optional[str] = Field(
+        None, alias="ewaybill_order_code", description="电子面单号"
+    )
     quality_inspect_type: Optional[int] = Field(None, description="质检类型")
     quality_inspect_info: Optional[dict[str, JSONValue]] = Field(
         None, description="质检信息"
@@ -272,7 +280,9 @@ class SupplyOrderGetSupplyOrderSupplyOrderDetailExtInfo(BaseResponse):
 
 
 class SupplyOrderGetSupplyOrderSupplyOrderDetailAfterSaleOrders(BaseResponse):
-    aftersale_order_id: Optional[str] = Field(None, description="售后单号")
+    after_sale_order_id: Optional[str] = Field(
+        None, alias="aftersale_order_id", description="售后单号"
+    )
 
 
 class SupplyOrderGetSupplyOrderSupplyOrderDetailGreetingCardInfo(BaseResponse):

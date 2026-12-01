@@ -177,13 +177,14 @@ class AuthAPI(InvoiceAuthAPI):
             result_processor=response_parser(InvoiceBizGetAuthUrlResponse),
         )
 
+    @renamed_keywords(paymch_info="pay_mch_info")
     @validate_request
     def invoice_biz_set_attr(
         self,
         action: str,
         *,
         auth_field: Optional[JSON] = None,
-        paymch_info: Optional[JSON] = None,
+        pay_mch_info: Optional[JSON] = None,
         contact: Optional[JSON] = None,
     ) -> InvoiceBizSetAttrResponse:
         """接口英文名：invoicebizsetattr
@@ -198,19 +199,19 @@ class AuthAPI(InvoiceAuthAPI):
             - biz_field（对象，授权页单位发票字段）
 
         :type auth_field: Optional[JSON]
-        :param paymch_info: 微信商户号与开票平台关系信息（set_pay_mch使用）。
+        :param pay_mch_info: 微信商户号与开票平台关系信息（set_pay_mch使用）。
 
             - mchid（str，微信支付商户号）
             - s_pappid（str，为该商户提供开票服务的开票平台 id ，由开票平台提供给商户）
 
-        :type paymch_info: Optional[JSON]
+        :type pay_mch_info: Optional[JSON]
         :param contact: 设置联系方式（set_contact）时提交的联系信息。
 
             - time_out（数值，开票超时时间）
             - phone（str，联系电话）
 
         :type contact: Optional[JSON]
-        :returns: InvoiceBizSetAttrResponse 对象，包含 auth_field、paymch_info、contact。
+        :returns: InvoiceBizSetAttrResponse 对象，包含 auth_field、pay_mch_info、contact。
         :rtype: InvoiceBizSetAttrResponse
 
         适用账号：服务号（可调用）。
@@ -223,7 +224,7 @@ class AuthAPI(InvoiceAuthAPI):
             "/card/invoice/setbizattr",
             params=parse_query(InvoiceBizSetAttrParams, {"action": action}),
             json=InvoiceBizSetAttrRequest(
-                auth_field=auth_field, paymch_info=paymch_info, contact=contact
+                auth_field=auth_field, paymch_info=pay_mch_info, contact=contact
             ).to_payload(),
             result_processor=response_parser(InvoiceBizSetAttrResponse),
         )

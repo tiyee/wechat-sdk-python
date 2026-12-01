@@ -2,8 +2,8 @@ from typing import TYPE_CHECKING
 
 from .background import BackgroundAPI
 from .banner import BannerAPI
-from .shoptype import ShopTypeAPI
-from .storewindow import StoreWindowAPI
+from .shop_type import ShopTypeAPI
+from .store_window import StoreWindowAPI
 
 if TYPE_CHECKING:
     from wechat_sdk.store.client import StoreClient

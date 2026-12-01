@@ -19,7 +19,7 @@ class TransactionsAPI(PayResource):
 
         :param out_trade_no: 商户订单号。
         :type out_trade_no: str
-        :returns: GetOrderResponse 对象，包含 sp_mchid、description、create_time、out_trade_no 等字段。
+        :returns: GetOrderResponse 对象，包含 sp_mch_id、description、create_time、out_trade_no 等字段。
         :rtype: GetOrderResponse
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012534308.md

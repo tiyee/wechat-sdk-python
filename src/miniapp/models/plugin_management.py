@@ -13,7 +13,9 @@ class ManagePluginPluginList(BaseResponse):
         description="插件状态。1表示申请中；2表示申请通过；3表示被拒绝；4表示申请已超时",
     )
     nickname: Optional[str] = Field(None, description="插件昵称")
-    headimgurl: Optional[str] = Field(None, description="插件头像")
+    head_img_url: Optional[str] = Field(
+        None, alias="headimgurl", description="插件头像"
+    )
 
 
 class ManagePluginResponse(BaseResponse):
@@ -31,7 +33,9 @@ class ManagePluginApplicationApplyList(BaseResponse):
     app_id: Optional[str] = Field(None, alias="appid", description="使用者的appid")
     status: Optional[int] = Field(None, description="插件状态")
     nickname: Optional[str] = Field(None, description="使用者的昵称")
-    headimgurl: Optional[str] = Field(None, description="使用者的头像")
+    head_img_url: Optional[str] = Field(
+        None, alias="headimgurl", description="使用者的头像"
+    )
     reason: Optional[str] = Field(None, description="使用者的申请说明")
     apply_url: Optional[str] = Field(None, description="使用者的小程序码")
     create_time: Optional[str] = Field(None, description="使用者的申请时间")

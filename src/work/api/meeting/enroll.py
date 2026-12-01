@@ -13,8 +13,8 @@ from wechat_sdk.work.models.meeting.enroll import (
     ImportResponse,
     ListBody,
     ListResponse,
-    QueryByTmpOpenidBody,
-    QueryByTmpOpenidResponse,
+    QueryByTmpOpenIdBody,
+    QueryByTmpOpenIdResponse,
     SetConfigBody,
     SetConfigResponse,
 )
@@ -132,8 +132,8 @@ class EnrollAPI(WorkAPI):
         )
 
     def query_by_tmp_open_id(
-        self, **fields: Unpack[QueryByTmpOpenidBody]
-    ) -> QueryByTmpOpenidResponse:
+        self, **fields: Unpack[QueryByTmpOpenIdBody]
+    ) -> QueryByTmpOpenIdResponse:
         """接口英文名：query_by_tmp_openid
 
         该接口用于获取会议成员报名 ID。
@@ -141,18 +141,18 @@ class EnrollAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[QueryByTmpOpenidBody]
-        :returns: QueryByTmpOpenidResponse 对象，保留微信返回的业务字段。
-        :rtype: QueryByTmpOpenidResponse
+        :type fields: Unpack[QueryByTmpOpenIdBody]
+        :returns: QueryByTmpOpenIdResponse 对象，保留微信返回的业务字段。
+        :rtype: QueryByTmpOpenIdResponse
 
         https://developer.work.weixin.qq.com/document/path/98794
         """
         return self._request(
             "POST",
             "/cgi-bin/meeting/enroll/query_by_tmp_openid",
-            json=self._checked_body(QueryByTmpOpenidBody, fields),
+            json=self._checked_body(QueryByTmpOpenIdBody, fields),
             unsupported=("customized", "third-party"),
-            result_processor=response_parser(QueryByTmpOpenidResponse),
+            result_processor=response_parser(QueryByTmpOpenIdResponse),
         )
 
     def set_config(self, **fields: Unpack[SetConfigBody]) -> SetConfigResponse:

@@ -9,15 +9,27 @@ from account_contracts import mock_account
 from pydantic import ValidationError
 
 from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.models.minidrama.auditdrama import AuditDramaRequest
+from wechat_sdk.miniapp.models.mini_drama.audit_drama import AuditDramaRequest
 from wechat_sdk.miniapp.models.novel.business import ListBookRequest
-from wechat_sdk.miniapp.models.qrcode_link.qr_code import GetUnlimitedQRCodeRequest
+from wechat_sdk.miniapp.models.qr_code_link.qr_code import GetUnlimitedQRCodeRequest
 from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.models.usermanage.userinfo import UpdateRemarkRequest
+from wechat_sdk.official_account.models.user_manage.user_info import UpdateRemarkRequest
 from wechat_sdk.store.models.shop.channels_shop_order import (
     PullShopUserBookingListRequest,
 )
-from wechat_sdk.store.models.shop.platformkf import GetMchTicketListRequest
+from wechat_sdk.store.models.shop.league.item import BatchAddHeadSupplierItemRequest
+from wechat_sdk.store.models.shop.platform_kf import GetMchTicketListRequest
+
+
+@pytest.mark.parametrize(
+    "field", ["head_supplier_app_id", "headsupplier_app_id", "headsupplier_appid"]
+)
+def test_head_supplier_request_accepts_previous_names_and_uses_wire_key(field):
+    request = BatchAddHeadSupplierItemRequest(**{field: "merchant"}, list=[])
+    assert request.head_supplier_app_id == "merchant"
+    request.headsupplier_app_id = "updated"
+    assert request.head_supplier_app_id == request.headsupplier_app_id == "updated"
+    assert request.to_payload() == {"headsupplier_appid": "updated", "list": []}
 
 
 @pytest.mark.parametrize(

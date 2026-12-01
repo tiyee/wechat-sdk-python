@@ -53,7 +53,7 @@ def verify():
             timestamp=query["timestamp"],
             nonce=query["nonce"],
             signature=query["signature"],
-            echostr=query["echostr"],
+            echo_str=query["echostr"],
         )
     except (KeyError, ValueError):
         return Response(status=400)
@@ -77,9 +77,9 @@ def receive():
 
     message = incoming.message
     if isinstance(message, TextMessage):
-        reply = TextReply(Content=f"收到：{message.Content}")
+        reply = TextReply(content=f"收到：{message.content}")
     elif isinstance(message, SubscribeEvent):
-        reply = TextReply(Content="欢迎关注！")
+        reply = TextReply(content="欢迎关注！")
     else:
         return Response(callback.ack(), mimetype="text/plain")
     return Response(callback.reply(incoming, reply), mimetype="application/xml")
@@ -129,15 +129,15 @@ with app.test_client() as http:
 
 ## 按消息类型处理业务
 
-从 `incoming.message` 读取微信原字段。下列常见场景需要根据消息或事件类型选择字段。
+从 `incoming.message` 读取消息模型的属性。下列常见场景需要根据消息或事件类型选择字段。
 
 | 场景 | 分派条件 | 业务字段 |
 | --- | --- | --- |
-| 用户发文字或图片 | `TextMessage`、`ImageMessage` | 文本读 `Content`，图片读 `MediaId`、`PicUrl`。普通消息的 `MsgId` 是 Python 整数。 |
-| 扫码关注、已关注后扫码 | `ScanSubscribeEvent`、`ScanEvent` | 前者的 `scene` 已去掉 `qrscene_`，后者的场景值在 `EventKey`。单独处理扫码欢迎语时，将 `ScanSubscribeEvent` 分支放在其父类 `SubscribeEvent` 前面。 |
-| 用户发送位置、平台上报位置 | `LocationMessage`、`LocationEvent` | 前者读 `Location_X`、`Location_Y`、`Label`，后者读 `Latitude`、`Longitude`、`Precision`。 |
-| 菜单点击或菜单发图 | `MenuEvent`、`MenuPictureEvent` | 用 `Event` 区分 `CLICK`、`VIEW` 等操作。菜单发图的 `SendPicsInfo.PicList.item` 是列表，每项含 `PicMd5Sum`。 |
-| 收到 SDK 尚未建模的事件 | `EventMessage` | 从 `Event` 取得平台原始事件名，用 `model_dump(exclude_unset=True)` 读取附加字段。 |
+| 用户发文字或图片 | `TextMessage`、`ImageMessage` | 文本读 `content`，图片读 `media_id`、`pic_url`。普通消息的 `msg_id` 是 Python 整数。 |
+| 扫码关注、已关注后扫码 | `ScanSubscribeEvent`、`ScanEvent` | 前者的 `scene` 已去掉 `qrscene_`，后者的场景值在 `event_key`。单独处理扫码欢迎语时，将 `ScanSubscribeEvent` 分支放在其父类 `SubscribeEvent` 前面。 |
+| 用户发送位置、平台上报位置 | `LocationMessage`、`LocationEvent` | 前者读 `location_x`、`location_y`、`label`，后者读 `latitude`、`longitude`、`precision`。 |
+| 菜单点击或菜单发图 | `MenuEvent`、`MenuPictureEvent` | 用 `event` 区分 `CLICK`、`VIEW` 等操作。菜单发图的 `send_pics_info.pic_list.item` 是列表，每项含 `pic_md5_sum`。 |
+| 收到 SDK 尚未建模的事件 | `EventMessage` | 从 `event` 取得平台原始事件名，用 `model_dump(exclude_unset=True)` 读取附加字段。 |
 
 普通消息类从 `wechat_sdk.official_account.messages` 导入，事件类从 `wechat_sdk.official_account.events` 导入。图片、语音、视频和音乐回复可以引用已上传的素材。图文回复的数量取决于来信场景，文本消息最多回复一篇图文。人工客服和平台 AI 可接收用户消息转接，AI 回复需要账号已开通并完成文章学习。[各类回复构造示例](usage.md#接收用户消息与被动回复) · [微信被动回复说明](https://developers.weixin.qq.com/doc/service/guide/product/message/Passive_user_reply_message.html)
 

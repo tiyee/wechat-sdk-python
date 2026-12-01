@@ -2,7 +2,7 @@
 
 from typing import Callable, TypeVar
 
-from wechat_sdk.official_account.models.webdev.access import (
+from wechat_sdk.official_account.models.web_dev.access import (
     SnsAccessTokenResponse,
     SnsRefreshTokenResponse,
 )

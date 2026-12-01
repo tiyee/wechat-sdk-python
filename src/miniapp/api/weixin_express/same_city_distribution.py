@@ -317,7 +317,7 @@ class SameCityDistributionAPI(MiniAppAPI):
 
         该接口用于查询扣费主体。
 
-        :returns: IntracityGetPayModeResponse 对象，包含 pay_mode、pay_appid、pay_component_appid。
+        :returns: IntracityGetPayModeResponse 对象，包含 pay_mode、pay_app_id、pay_component_app_id。
         :rtype: IntracityGetPayModeResponse
 
         适用账号：以微信实际开通的业务权限为准。
@@ -643,7 +643,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type wx_store_id: Optional[str]
         :param pay_mode: 充值主体 门店：PAY_MODE_STORE。
         :type pay_mode: Optional[str]
-        :returns: IntracityStoreChargeResponse 对象，包含 payurl、wx_store_id。
+        :returns: IntracityStoreChargeResponse 对象，包含 pay_url、wx_store_id。
         :rtype: IntracityStoreChargeResponse
 
         适用账号：以微信实际开通的业务权限为准。

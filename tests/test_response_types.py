@@ -14,7 +14,7 @@ from pydantic import BaseModel, TypeAdapter, ValidationError
 from typing_extensions import get_type_hints
 
 import wechat_sdk
-from wechat_sdk.channels.api.livedashboard import LiveDashboardAPI
+from wechat_sdk.channels.api.live_dashboard import LiveDashboardAPI
 from wechat_sdk.core.models import (
     AccessTokenResponse,
     BaseResponse,
@@ -29,14 +29,14 @@ from wechat_sdk.miniapp.models.user_login import Code2SessionResponse
 from wechat_sdk.official_account import OfficialAccountClient
 from wechat_sdk.official_account.api.base import BaseAPI
 from wechat_sdk.official_account.api.material.temporary import TemporaryAPI
-from wechat_sdk.official_account.models.custommenu import (
+from wechat_sdk.official_account.models.custom_menu import (
     GetMenuMenuButton,
     GetMenuMenuButtonSubButton,
 )
 from wechat_sdk.pay.api.transactions import TransactionsAPI
 from wechat_sdk.pay.api.transactions.requests import GoodsDetail
 from wechat_sdk.pay.models.merchant_service.complaints_v2 import GetComplaintsParams
-from wechat_sdk.pay.v2.models.orderquery import GetOrderResponse
+from wechat_sdk.pay.v2.models.order_query import GetOrderResponse
 from wechat_sdk.store import StoreClient
 from wechat_sdk.store.exceptions import StoreSystemError
 

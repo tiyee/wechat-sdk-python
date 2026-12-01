@@ -37,7 +37,7 @@ class BatchAuthResponse(StatusResponse):
     result: JSONValue = Field(None, description="result")
 
 
-class CorpidToOpencorpidBody(TypedDict, total=False):
+class CorpIdToOpenCorpIdBody(TypedDict, total=False):
     """corpid转换的 JSON 业务字段。"""
 
     corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
@@ -56,7 +56,7 @@ class FetchDeviceLogBody(TypedDict, total=False):
     hint: JSONValue
 
 
-class FinishOpenidMigrationBody(TypedDict, total=False):
+class FinishOpenIdMigrationBody(TypedDict, total=False):
     """代开发应用设置迁移完成的 JSON 业务字段。"""
 
     corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
@@ -86,7 +86,7 @@ class GetAdminListResponse(StatusResponse):
     )
 
 
-class GetAppQrcodeBody(TypedDict, total=False):
+class GetAppQrCodeBody(TypedDict, total=False):
     """获取应用二维码的 JSON 业务字段。"""
 
     app_id: Annotated[JSONValue, Field(alias="appid")]
@@ -287,7 +287,7 @@ class GetRegisterInfoResponse(StatusResponse):
     template_id: JSONValue = Field(None, description="推广包ID")
 
 
-class Getuserinfo3rdResponse(StatusResponse):
+class GetUserInfo3rdResponse(StatusResponse):
     """获取访问用户身份的返回字段。"""
 
     corp_id: JSONValue = Field(None, alias="CorpId", description="用户所属企业的corpid")
@@ -356,3 +356,9 @@ class SetSessionInfoBody(TypedDict, total=False):
 
     pre_auth_code: Required[JSONValue]
     session_info: Required[JSONObject]
+
+
+CorpidToOpencorpidBody = CorpIdToOpenCorpIdBody
+FinishOpenidMigrationBody = FinishOpenIdMigrationBody
+GetAppQrcodeBody = GetAppQrCodeBody
+Getuserinfo3rdResponse = GetUserInfo3rdResponse

@@ -46,7 +46,9 @@ class GetFundsFlowDetailFundsFlowRelatedInfoList(BaseResponse):
         description="关联类型, 1 订单， 2售后，3 提现，4 运费险， 5 服务保障， 6 送礼物, 7 群送礼关联订单号列表, 8 同城配送门店 id，12 平台补贴",
     )
     order_id: Optional[str] = Field(None, description="关联订单号")
-    aftersale_id: Optional[str] = Field(None, description="关联售后单号")
+    after_sale_id: Optional[str] = Field(
+        None, alias="aftersale_id", description="关联售后单号"
+    )
     withdraw_id: Optional[str] = Field(None, description="关联提现单号")
     bookkeeping_time: Optional[str] = Field(None, description="记账时间")
     insurance_id: Optional[str] = Field(None, description="关联运费险单号")
@@ -107,7 +109,9 @@ class SubmitWithdrawResponse(BaseResponse):
     withdraw_id: Optional[str] = Field(
         None, description="二维码ticket,可用于获取二维码和查询二维码状态"
     )
-    qrcode_ticket: Optional[str] = Field(None, description="提现单号")
+    qr_code_ticket: Optional[str] = Field(
+        None, alias="qrcode_ticket", description="提现单号"
+    )
 
 
 class ListOrderFlowDataListProductListParamList(BaseResponse):

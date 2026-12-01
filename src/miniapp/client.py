@@ -17,8 +17,8 @@ from ..core.session import _cached_access_token
 from .api.ad import AdAPI
 from .api.b2b import B2BAPI
 from .api.charge import ChargeAPI
-from .api.cityservice import CityServiceAPI
-from .api.cloudbase import CloudBaseAPI
+from .api.city_service import CityServiceAPI
+from .api.cloud_base import CloudBaseAPI
 from .api.data_analysis import DataAnalysisAPI
 from .api.drama_others_api import DramaOthersApiAPI
 from .api.express import ExpressAPI
@@ -28,9 +28,9 @@ from .api.img_ocr import ImgOcrAPI
 from .api.immediate_delivery import ImmediateDeliveryAPI
 from .api.kf_mgnt import KfMgntAPI
 from .api.kf_work import KfWorkAPI
-from .api.laboruse import LaborUseAPI
-from .api.livebroadcast import LiveBroadcastAPI
-from .api.minidrama import MiniDramaAPI
+from .api.labor_use import LaborUseAPI
+from .api.live_broadcast import LiveBroadcastAPI
+from .api.mini_drama import MiniDramaAPI
 from .api.mp_access_token import MpAccessTokenAPI
 from .api.mp_message_management import MpMessageManagementAPI
 from .api.nearby_poi import NearbyPoiAPI
@@ -39,7 +39,7 @@ from .api.open_api_mgnt import OpenApiMgntAPI
 from .api.operation import OperationAPI
 from .api.order_shipping import OrderShippingAPI
 from .api.plugin_management import PluginManagementAPI
-from .api.qrcode_link import QrCodeLinkAPI
+from .api.qr_code_link import QrCodeLinkAPI
 from .api.red_packet_cover import RedPacketCoverAPI
 from .api.sec_center import SecCenterAPI
 from .api.soter import SoterAPI
@@ -49,8 +49,8 @@ from .api.user_info import UserInfoAPI
 from .api.user_login import UserLoginAPI
 from .api.virtual_payment import VirtualPaymentAPI
 from .api.weixin_express import WeixinExpressAPI
+from .api.wx_search import WxSearchAPI
 from .api.wx_service_market import WxServiceMarketAPI
-from .api.wxsearch import WxSearchAPI
 from .base_api import MiniAppAPI
 from .events import Callback
 from .exceptions import MiniAppAPIError, MiniAppNetworkError, MiniAppSystemError

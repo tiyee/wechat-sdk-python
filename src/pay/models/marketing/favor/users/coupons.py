@@ -61,7 +61,7 @@ class GetCouponsData(BaseResponse):
     no_cash: bool = Field(description="是否无资金流")
     available_begin_time: str = Field(description="可用开始时间")
     available_end_time: str = Field(description="可用结束时间")
-    singleitem: bool = Field(description="是否单品优惠")
+    single_item: bool = Field(alias="singleitem", description="是否单品优惠")
     normal_coupon_information: Optional[GetCouponsDataNormalCouponInformation] = Field(
         None, description="满减券或消费金信息"
     )
@@ -101,7 +101,7 @@ class GetCouponResponse(BaseResponse):
     no_cash: bool = Field(description="是否无资金流")
     available_begin_time: str = Field(description="可用开始时间")
     available_end_time: str = Field(description="可用结束时间")
-    singleitem: bool = Field(description="是否单品优惠")
+    single_item: bool = Field(alias="singleitem", description="是否单品优惠")
     normal_coupon_information: Optional[GetCouponsDataNormalCouponInformation] = Field(
         None, description="满减券或消费金信息"
     )
