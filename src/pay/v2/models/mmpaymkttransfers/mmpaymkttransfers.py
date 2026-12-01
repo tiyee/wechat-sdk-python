@@ -47,3 +47,9 @@ class GetHbInfoResponse(BaseResponse):
     remark: Optional[str] = Field(None, description="活动描述")
     act_name: Optional[str] = Field(None, description="活动名称")
     hblist: Optional[list[GetHbInfoHbList]] = Field(None, description="红包领取记录")
+
+
+class WorkRedpackQueryResponse(BaseResponse):
+    mch_billno: str = Field(description="商户红包订单号")
+    detail_id: str = Field(description="微信红包单号")
+    status: str = Field(description="红包状态")

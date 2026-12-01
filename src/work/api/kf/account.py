@@ -1,0 +1,91 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.kf.account import (
+    AddBody,
+    AddResponse,
+    DelBody,
+    ListBody,
+    ListResponse,
+    UpdateBody,
+)
+
+
+class AccountAPI(WorkAPI):
+    def add(self, **fields: Unpack[AddBody]) -> AddResponse:
+        """接口英文名：add
+
+        该接口用于添加客服账号。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[AddBody]
+        :returns: AddResponse 对象，保留微信返回的业务字段。
+        :rtype: AddResponse
+
+        https://developer.work.weixin.qq.com/document/path/94662
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/kf/account/add",
+            json=self._checked_body(AddBody, fields),
+            result_processor=response_parser(AddResponse),
+        )
+
+    def del_(self, **fields: Unpack[DelBody]) -> StatusResponse:
+        """接口英文名：del
+
+        该接口用于删除客服账号。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[DelBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/94663
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/kf/account/del",
+            json=self._checked_body(DelBody, fields),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def list(self, **fields: Unpack[ListBody]) -> ListResponse:
+        """接口英文名：list
+
+        该接口用于获取客服账号列表。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[ListBody]
+        :returns: ListResponse 对象，保留微信返回的业务字段。
+        :rtype: ListResponse
+
+        https://developer.work.weixin.qq.com/document/path/94661
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/kf/account/list",
+            json=fields,
+            result_processor=response_parser(ListResponse),
+        )
+
+    def update(self, **fields: Unpack[UpdateBody]) -> StatusResponse:
+        """接口英文名：update
+
+        该接口用于修改客服账号。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[UpdateBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/94664
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/kf/account/update",
+            json=self._checked_body(UpdateBody, fields),
+            result_processor=response_parser(StatusResponse),
+        )

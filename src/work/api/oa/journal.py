@@ -1,0 +1,112 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.oa.journal import (
+    DownloadWedriveFileBody,
+    DownloadWedriveFileResponse,
+    GetRecordDetailBody,
+    GetRecordDetailResponse,
+    GetRecordListBody,
+    GetRecordListResponse,
+    GetStatListBody,
+    GetStatListResponse,
+)
+
+
+class JournalAPI(WorkAPI):
+    def download_wedrive_file(
+        self, **fields: Unpack[DownloadWedriveFileBody]
+    ) -> DownloadWedriveFileResponse:
+        """接口英文名：download_wedrive_file
+
+        该接口用于下载微盘文件。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[DownloadWedriveFileBody]
+        :returns: DownloadWedriveFileResponse 对象，保留微信返回的业务字段。
+        :rtype: DownloadWedriveFileResponse
+
+        https://developer.work.weixin.qq.com/document/path/98021
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/oa/journal/download_wedrive_file",
+            json=self._checked_body(DownloadWedriveFileBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=self._downloads(
+                response_parser(DownloadWedriveFileResponse), "download_url"
+            ),
+        )
+
+    def get_record_detail(
+        self, **fields: Unpack[GetRecordDetailBody]
+    ) -> GetRecordDetailResponse:
+        """接口英文名：get_record_detail
+
+        该接口用于获取汇报记录详情。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetRecordDetailBody]
+        :returns: GetRecordDetailResponse 对象，保留微信返回的业务字段。
+        :rtype: GetRecordDetailResponse
+
+        https://developer.work.weixin.qq.com/document/path/93394
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/oa/journal/get_record_detail",
+            json=self._checked_body(GetRecordDetailBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetRecordDetailResponse),
+        )
+
+    def get_record_list(
+        self, **fields: Unpack[GetRecordListBody]
+    ) -> GetRecordListResponse:
+        """接口英文名：get_record_list
+
+        该接口用于批量获取汇报记录单号。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetRecordListBody]
+        :returns: GetRecordListResponse 对象，保留微信返回的业务字段。
+        :rtype: GetRecordListResponse
+
+        https://developer.work.weixin.qq.com/document/path/93393
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/oa/journal/get_record_list",
+            json=self._checked_body(GetRecordListBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetRecordListResponse),
+        )
+
+    def get_stat_list(self, **fields: Unpack[GetStatListBody]) -> GetStatListResponse:
+        """接口英文名：get_stat_list
+
+        该接口用于获取汇报统计数据。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetStatListBody]
+        :returns: GetStatListResponse 对象，保留微信返回的业务字段。
+        :rtype: GetStatListResponse
+
+        https://developer.work.weixin.qq.com/document/path/93395
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/oa/journal/get_stat_list",
+            json=self._checked_body(GetStatListBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetStatListResponse),
+        )

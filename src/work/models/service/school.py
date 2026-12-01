@@ -1,0 +1,15 @@
+from typing import Optional
+
+from pydantic import Field
+
+from wechat_sdk.core.models import JSONObject, JSONValue, StatusResponse
+
+
+class Getuserinfo3rdResponse(StatusResponse):
+    """获取家校访问用户身份的返回字段。"""
+
+    parents: JSONValue = Field(None, description="家长列表")
+    students: Optional[list[JSONObject]] = Field(
+        None, description="学生所在学校和账号列表"
+    )
+    DeviceId: Optional[str] = Field(None, description="移动端设备号")

@@ -1,0 +1,124 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.externalpay import (
+    GetBillListBody,
+    GetBillListResponse,
+    GetFundFlowBody,
+    GetFundFlowResponse,
+    GetmerchantBody,
+    GetmerchantResponse,
+    GetPaymentInfoBody,
+    GetPaymentInfoResponse,
+    SetMchUseScopeBody,
+)
+
+
+class ExternalpayAPI(WorkAPI):
+    def get_bill_list(self, **fields: Unpack[GetBillListBody]) -> GetBillListResponse:
+        """接口英文名：get_bill_list
+
+        该接口用于获取对外收款记录。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetBillListBody]
+        :returns: GetBillListResponse 对象，保留微信返回的业务字段。
+        :rtype: GetBillListResponse
+
+        https://developer.work.weixin.qq.com/document/path/93667
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/externalpay/get_bill_list",
+            json=self._checked_body(GetBillListBody, fields),
+            result_processor=response_parser(GetBillListResponse),
+        )
+
+    def get_fund_flow(self, **fields: Unpack[GetFundFlowBody]) -> GetFundFlowResponse:
+        """接口英文名：get_fund_flow
+
+        该接口用于获取资金流水。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetFundFlowBody]
+        :returns: GetFundFlowResponse 对象，保留微信返回的业务字段。
+        :rtype: GetFundFlowResponse
+
+        https://developer.work.weixin.qq.com/document/path/98100
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/externalpay/get_fund_flow",
+            json=self._checked_body(GetFundFlowBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetFundFlowResponse),
+        )
+
+    def get_payment_info(
+        self, **fields: Unpack[GetPaymentInfoBody]
+    ) -> GetPaymentInfoResponse:
+        """接口英文名：get_payment_info
+
+        该接口用于获取收款项目的商户单号。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetPaymentInfoBody]
+        :returns: GetPaymentInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetPaymentInfoResponse
+
+        https://developer.work.weixin.qq.com/document/path/95944
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/externalpay/get_payment_info",
+            json=self._checked_body(GetPaymentInfoBody, fields),
+            result_processor=response_parser(GetPaymentInfoResponse),
+        )
+
+    def getmerchant(self, **fields: Unpack[GetmerchantBody]) -> GetmerchantResponse:
+        """接口英文名：getmerchant
+
+        该接口用于查询商户号详情。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetmerchantBody]
+        :returns: GetmerchantResponse 对象，保留微信返回的业务字段。
+        :rtype: GetmerchantResponse
+
+        https://developer.work.weixin.qq.com/document/path/93666
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/externalpay/getmerchant",
+            json=self._checked_body(GetmerchantBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetmerchantResponse),
+        )
+
+    def set_mch_use_scope(self, **fields: Unpack[SetMchUseScopeBody]) -> StatusResponse:
+        """接口英文名：set_mch_use_scope
+
+        该接口用于设置商户号使用范围。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[SetMchUseScopeBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/93666
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/externalpay/set_mch_use_scope",
+            json=self._checked_body(SetMchUseScopeBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(StatusResponse),
+        )

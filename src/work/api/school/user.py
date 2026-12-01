@@ -1,0 +1,368 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.school.user import (
+    BatchCreateParentBody,
+    BatchCreateParentResponse,
+    BatchCreateStudentBody,
+    BatchCreateStudentResponse,
+    BatchDeleteParentBody,
+    BatchDeleteParentResponse,
+    BatchDeleteStudentBody,
+    BatchDeleteStudentResponse,
+    BatchUpdateParentBody,
+    BatchUpdateParentResponse,
+    BatchUpdateStudentBody,
+    BatchUpdateStudentResponse,
+    CreateParentBody,
+    CreateStudentBody,
+    GetHealthQrcodeBody,
+    GetHealthQrcodeResponse,
+    GetResponse,
+    GetTeacherCustomizeHealthInfoBody,
+    GetTeacherCustomizeHealthInfoResponse,
+    ListParentResponse,
+    ListResponse,
+    UpdateParentBody,
+    UpdateStudentBody,
+)
+
+
+class UserAPI(WorkAPI):
+    def batch_create_parent(
+        self, **fields: Unpack[BatchCreateParentBody]
+    ) -> BatchCreateParentResponse:
+        """接口英文名：batch_create_parent
+
+        该接口用于批量创建家长。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[BatchCreateParentBody]
+        :returns: BatchCreateParentResponse 对象，保留微信返回的业务字段。
+        :rtype: BatchCreateParentResponse
+
+        https://developer.work.weixin.qq.com/document/path/92334
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/batch_create_parent",
+            json=self._checked_body(BatchCreateParentBody, fields),
+            result_processor=response_parser(BatchCreateParentResponse),
+        )
+
+    def batch_create_student(
+        self, **fields: Unpack[BatchCreateStudentBody]
+    ) -> BatchCreateStudentResponse:
+        """接口英文名：batch_create_student
+
+        该接口用于批量创建学生。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[BatchCreateStudentBody]
+        :returns: BatchCreateStudentResponse 对象，保留微信返回的业务字段。
+        :rtype: BatchCreateStudentResponse
+
+        https://developer.work.weixin.qq.com/document/path/92328
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/batch_create_student",
+            json=self._checked_body(BatchCreateStudentBody, fields),
+            result_processor=response_parser(BatchCreateStudentResponse),
+        )
+
+    def batch_delete_parent(
+        self, **fields: Unpack[BatchDeleteParentBody]
+    ) -> BatchDeleteParentResponse:
+        """接口英文名：batch_delete_parent
+
+        该接口用于批量删除家长。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[BatchDeleteParentBody]
+        :returns: BatchDeleteParentResponse 对象，保留微信返回的业务字段。
+        :rtype: BatchDeleteParentResponse
+
+        https://developer.work.weixin.qq.com/document/path/92335
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/batch_delete_parent",
+            json=self._checked_body(BatchDeleteParentBody, fields),
+            result_processor=response_parser(BatchDeleteParentResponse),
+        )
+
+    def batch_delete_student(
+        self, **fields: Unpack[BatchDeleteStudentBody]
+    ) -> BatchDeleteStudentResponse:
+        """接口英文名：batch_delete_student
+
+        该接口用于批量删除学生。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[BatchDeleteStudentBody]
+        :returns: BatchDeleteStudentResponse 对象，保留微信返回的业务字段。
+        :rtype: BatchDeleteStudentResponse
+
+        https://developer.work.weixin.qq.com/document/path/92329
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/batch_delete_student",
+            json=self._checked_body(BatchDeleteStudentBody, fields),
+            result_processor=response_parser(BatchDeleteStudentResponse),
+        )
+
+    def batch_update_parent(
+        self, **fields: Unpack[BatchUpdateParentBody]
+    ) -> BatchUpdateParentResponse:
+        """接口英文名：batch_update_parent
+
+        该接口用于批量更新家长。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[BatchUpdateParentBody]
+        :returns: BatchUpdateParentResponse 对象，保留微信返回的业务字段。
+        :rtype: BatchUpdateParentResponse
+
+        https://developer.work.weixin.qq.com/document/path/92336
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/batch_update_parent",
+            json=self._checked_body(BatchUpdateParentBody, fields),
+            result_processor=response_parser(BatchUpdateParentResponse),
+        )
+
+    def batch_update_student(
+        self, **fields: Unpack[BatchUpdateStudentBody]
+    ) -> BatchUpdateStudentResponse:
+        """接口英文名：batch_update_student
+
+        该接口用于批量更新学生。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[BatchUpdateStudentBody]
+        :returns: BatchUpdateStudentResponse 对象，保留微信返回的业务字段。
+        :rtype: BatchUpdateStudentResponse
+
+        https://developer.work.weixin.qq.com/document/path/92330
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/batch_update_student",
+            json=self._checked_body(BatchUpdateStudentBody, fields),
+            result_processor=response_parser(BatchUpdateStudentResponse),
+        )
+
+    def create_parent(self, **fields: Unpack[CreateParentBody]) -> StatusResponse:
+        """接口英文名：create_parent
+
+        该接口用于创建家长。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[CreateParentBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/92331
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/create_parent",
+            json=self._checked_body(CreateParentBody, fields),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def create_student(self, **fields: Unpack[CreateStudentBody]) -> StatusResponse:
+        """接口英文名：create_student
+
+        该接口用于创建学生。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[CreateStudentBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/92325
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/create_student",
+            json=self._checked_body(CreateStudentBody, fields),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def delete_parent(self, *, userid: str) -> StatusResponse:
+        """接口英文名：delete_parent
+
+        该接口用于删除家长。
+
+        :type userid: str
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/92332
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/school/user/delete_parent",
+            params={"userid": userid},
+            allow_retry=False,
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def delete_student(self, *, userid: str) -> StatusResponse:
+        """接口英文名：delete_student
+
+        该接口用于删除学生。
+
+        :type userid: str
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/92326
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/school/user/delete_student",
+            params={"userid": userid},
+            allow_retry=False,
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def get(self, *, userid: str) -> GetResponse:
+        """接口英文名：get
+
+        该接口用于读取学生或家长。
+
+        :type userid: str
+        :returns: GetResponse 对象，保留微信返回的业务字段。
+        :rtype: GetResponse
+
+        https://developer.work.weixin.qq.com/document/path/92337
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/school/user/get",
+            params={"userid": userid},
+            result_processor=response_parser(GetResponse),
+        )
+
+    def get_health_qrcode(
+        self, **fields: Unpack[GetHealthQrcodeBody]
+    ) -> GetHealthQrcodeResponse:
+        """接口英文名：get_health_qrcode
+
+        该接口用于获取企业成员健康码。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetHealthQrcodeBody]
+        :returns: GetHealthQrcodeResponse 对象，保留微信返回的业务字段。
+        :rtype: GetHealthQrcodeResponse
+
+        https://developer.work.weixin.qq.com/document/path/96794
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/get_health_qrcode",
+            json=self._checked_body(GetHealthQrcodeBody, fields),
+            result_processor=response_parser(GetHealthQrcodeResponse),
+        )
+
+    def get_teacher_customize_health_info(
+        self, **fields: Unpack[GetTeacherCustomizeHealthInfoBody]
+    ) -> GetTeacherCustomizeHealthInfoResponse:
+        """接口英文名：get_teacher_customize_health_info
+
+        该接口用于获取企业成员健康信息。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetTeacherCustomizeHealthInfoBody]
+        :returns: GetTeacherCustomizeHealthInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetTeacherCustomizeHealthInfoResponse
+
+        https://developer.work.weixin.qq.com/document/path/96793
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/get_teacher_customize_health_info",
+            json=self._checked_body(GetTeacherCustomizeHealthInfoBody, fields),
+            result_processor=response_parser(GetTeacherCustomizeHealthInfoResponse),
+        )
+
+    def list(self, *, department_id: int) -> ListResponse:
+        """接口英文名：list
+
+        该接口用于获取部门学生详情。
+
+        :type department_id: int
+        :returns: ListResponse 对象，保留微信返回的业务字段。
+        :rtype: ListResponse
+
+        https://developer.work.weixin.qq.com/document/path/92338
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/school/user/list",
+            params={"department_id": department_id},
+            result_processor=response_parser(ListResponse),
+        )
+
+    def list_parent(self, *, department_id: int) -> ListParentResponse:
+        """接口英文名：list_parent
+
+        该接口用于获取部门家长详情。
+
+        :type department_id: int
+        :returns: ListParentResponse 对象，保留微信返回的业务字段。
+        :rtype: ListParentResponse
+
+        https://developer.work.weixin.qq.com/document/path/92446
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/school/user/list_parent",
+            params={"department_id": department_id},
+            result_processor=response_parser(ListParentResponse),
+        )
+
+    def update_parent(self, **fields: Unpack[UpdateParentBody]) -> StatusResponse:
+        """接口英文名：update_parent
+
+        该接口用于更新家长。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[UpdateParentBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/92333
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/update_parent",
+            json=self._checked_body(UpdateParentBody, fields),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def update_student(self, **fields: Unpack[UpdateStudentBody]) -> StatusResponse:
+        """接口英文名：update_student
+
+        该接口用于更新学生。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[UpdateStudentBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/92327
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/school/user/update_student",
+            json=self._checked_body(UpdateStudentBody, fields),
+            result_processor=response_parser(StatusResponse),
+        )

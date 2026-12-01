@@ -1,0 +1,68 @@
+from pydantic import Field
+from typing_extensions import Required, TypedDict
+
+from wechat_sdk.core.models import JSONObject, JSONValue, StatusResponse
+
+
+class ApplyeventBody(TypedDict, total=False):
+    """提交审批申请的 JSON 业务字段。"""
+
+    creator_userid: Required[JSONValue]
+    template_id: Required[JSONValue]
+    use_template_approver: JSONValue
+    choose_department: JSONValue
+    process: JSONObject
+    apply_data: Required[JSONObject]
+    summary_list: Required[list[JSONValue]]
+
+
+class ApplyeventResponse(StatusResponse):
+    """提交审批申请的返回字段。"""
+
+    sp_no: JSONValue = Field(None, description="表单提交成功后，返回的表单编号")
+
+
+class GetapprovaldetailBody(TypedDict, total=False):
+    """获取审批申请详情的 JSON 业务字段。"""
+
+    sp_no: Required[JSONValue]
+
+
+class GetapprovaldetailResponse(StatusResponse):
+    """获取审批申请详情的返回字段。"""
+
+    info: JSONValue = Field(None, description="info")
+
+
+class GetapprovalinfoBody(TypedDict, total=False):
+    """批量获取审批单号的 JSON 业务字段。"""
+
+    starttime: Required[JSONValue]
+    endtime: Required[JSONValue]
+    new_cursor: JSONValue
+    size: JSONValue
+    filters: list[JSONValue]
+
+
+class GetapprovalinfoResponse(StatusResponse):
+    """批量获取审批单号的返回字段。"""
+
+    sp_no_list: JSONValue = Field(
+        None, description="审批单号列表，包含满足条件的审批申请"
+    )
+
+
+class GettemplatedetailBody(TypedDict, total=False):
+    """获取审批模板详情的 JSON 业务字段。"""
+
+    template_id: Required[JSONValue]
+
+
+class GettemplatedetailResponse(StatusResponse):
+    """获取审批模板详情的返回字段。"""
+
+    template_names: JSONValue = Field(
+        None,
+        description="模板名称，若配置了多语言则会包含中英文的模板名称，默认为zh_CN中文",
+    )
+    template_content: JSONValue = Field(None, description="模板控件信息")

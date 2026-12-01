@@ -21,6 +21,7 @@ class PayResources:
         self.mch = MchAPI(client)
         self.face = FaceAPI(client)
         self.mm_pay_mkt_transfers = MmPayMktTransfersAPI(client)
+        self.mmpaymkttransfers = self.mm_pay_mkt_transfers
         self.download_bill = DownloadBillAPI(client)
         self.download_fund_flow = DownloadFundFlowAPI(client)
         self.micro_pay = MicroPayAPI(client)

@@ -1,0 +1,53 @@
+from pydantic import Field
+from typing_extensions import Required, TypedDict
+
+from wechat_sdk.core.models import JSONValue
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+
+
+class GetinvoiceinfoBody(TypedDict, total=False):
+    """查询电子发票的 JSON 业务字段。"""
+
+    card_id: Required[JSONValue]
+    encrypt_code: Required[JSONValue]
+
+
+class GetinvoiceinfoResponse(StatusResponse):
+    """查询电子发票的返回字段。"""
+
+    card_id: JSONValue = Field(None, description="card_id")
+    begin_time: JSONValue = Field(None, description="begin_time")
+    end_time: JSONValue = Field(None, description="end_time")
+    openid: JSONValue = Field(None, description="openid")
+    type: JSONValue = Field(None, description="type")
+    payee: JSONValue = Field(None, description="payee")
+    detail: JSONValue = Field(None, description="detail")
+    user_info: JSONValue = Field(None, description="user_info")
+
+
+class GetinvoiceinfobatchBody(TypedDict, total=False):
+    """批量查询电子发票的 JSON 业务字段。"""
+
+    item_list: Required[list[JSONValue]]
+
+
+class GetinvoiceinfobatchResponse(StatusResponse):
+    """批量查询电子发票的返回字段。"""
+
+    item_list: JSONValue = Field(None, description="item_list")
+
+
+class UpdateinvoicestatusBody(TypedDict, total=False):
+    """更新发票状态的 JSON 业务字段。"""
+
+    card_id: Required[JSONValue]
+    encrypt_code: Required[JSONValue]
+    reimburse_status: Required[JSONValue]
+
+
+class UpdatestatusbatchBody(TypedDict, total=False):
+    """批量更新发票状态的 JSON 业务字段。"""
+
+    openid: Required[JSONValue]
+    reimburse_status: Required[JSONValue]
+    invoice_list: Required[list[JSONValue]]

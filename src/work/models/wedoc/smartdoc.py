@@ -1,0 +1,219 @@
+from typing import Optional
+
+from pydantic import Field
+from typing_extensions import Required, TypedDict
+
+from wechat_sdk.core.models import JSONObject, JSONValue
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+
+
+class AddBlocksBody(TypedDict, total=False):
+    """添加内容块的 JSON 业务字段。"""
+
+    docid: Required[str]
+    page_id: Required[str]
+    blocks: Required[list[JSONValue]]
+
+
+class AddBlocksResponse(StatusResponse):
+    """添加内容块的返回字段。"""
+
+    blocks: JSONValue = Field(
+        None, description="添加成功后返回的 Block 列表（含生成的 ID）"
+    )
+
+
+class AddPageBody(TypedDict, total=False):
+    """添加页面的 JSON 业务字段。"""
+
+    docid: Required[str]
+    info: Required[JSONObject]
+
+
+class AddPageResponse(StatusResponse):
+    """添加页面的返回字段。"""
+
+    info: JSONValue = Field(
+        None, description="添加成功后返回的页面信息（含生成的 page_id）"
+    )
+
+
+class AddSmartsheetBody(TypedDict, total=False):
+    """添加数据表的 JSON 业务字段。"""
+
+    docid: Required[str]
+    info: Required[JSONObject]
+
+
+class AddSmartsheetResponse(StatusResponse):
+    """添加数据表的返回字段。"""
+
+    info: Optional[JSONObject] = Field(None, description="添加成功后返回的数据表信息")
+
+
+class CancelPublishBody(TypedDict, total=False):
+    """取消发布智能文档的 JSON 业务字段。"""
+
+    docid: Required[str]
+
+
+class DeleteBlocksBody(TypedDict, total=False):
+    """删除内容块的 JSON 业务字段。"""
+
+    docid: Required[str]
+    page_id: Required[str]
+    ids: Required[list[str]]
+
+
+class DeletePageBody(TypedDict, total=False):
+    """删除页面的 JSON 业务字段。"""
+
+    docid: Required[str]
+    page_id: Required[str]
+
+
+class DeleteSmartsheetBody(TypedDict, total=False):
+    """删除数据表的 JSON 业务字段。"""
+
+    docid: Required[str]
+    block_id: Required[str]
+
+
+class ExportTaskBody(TypedDict, total=False):
+    """提交导出任务的 JSON 业务字段。"""
+
+    docid: Required[str]
+    content_type: Required[int]
+    url: JSONValue
+    page_id: str
+
+
+class ExportTaskResponse(StatusResponse):
+    """提交导出任务的返回字段。"""
+
+    task_id: Optional[str] = Field(
+        None, description="异步任务 ID，用于调用 查询任务结果 接口轮询任务状态与结果"
+    )
+
+
+class GetBlockListBody(TypedDict, total=False):
+    """获取内容块列表的 JSON 业务字段。"""
+
+    docid: Required[str]
+    page_id: Required[str]
+    ids: list[str]
+    start: int
+    limit: int
+
+
+class GetBlockListResponse(StatusResponse):
+    """获取内容块列表的返回字段。"""
+
+    blocks: JSONValue = Field(None, description="返回的 Block 列表")
+    has_more: Optional[str] = Field(None, description="true表示还有更多，false表示没有")
+    next_start: Optional[int] = Field(None, description="下一批的起始点")
+
+
+class GetExportResultBody(TypedDict, total=False):
+    """查询任务结果的 JSON 业务字段。"""
+
+    task_id: Required[str]
+
+
+class GetExportResultResponse(StatusResponse):
+    """查询任务结果的返回字段。"""
+
+    task_done: Optional[bool] = Field(
+        None, description="任务是否已完成：`true` - 已完成，`content` 字段有效"
+    )
+    content: Optional[str] = Field(None, description="任务完成时返回的内容")
+
+
+class GetPageHierarchyBody(TypedDict, total=False):
+    """获取页面结构的 JSON 业务字段。"""
+
+    docid: Required[str]
+
+
+class GetPageHierarchyResponse(StatusResponse):
+    """获取页面结构的返回字段。"""
+
+    pages: Optional[list[JSONObject]] = Field(None, description="页面层级列表")
+
+
+class GetSmartsheetInfoBody(TypedDict, total=False):
+    """获取数据源的 JSON 业务字段。"""
+
+    docid: Required[str]
+
+
+class GetSmartsheetInfoResponse(StatusResponse):
+    """获取数据源的返回字段。"""
+
+    ss_docid: Optional[str] = Field(None, description="绑定的数据表docid")
+
+
+class PublishBody(TypedDict, total=False):
+    """发布智能文档的 JSON 业务字段。"""
+
+    docid: Required[str]
+    publish_range: int
+    auth_list: list[JSONObject]
+
+
+class PublishResponse(StatusResponse):
+    """发布智能文档的返回字段。"""
+
+    share_code: Optional[str] = Field(None, description="分享码")
+    publish_url: Optional[str] = Field(None, description="发布页访问链接，格式为 `")
+    version: Optional[int] = Field(None, description="发布版本号")
+    publish_time: Optional[int] = Field(None, description="发布时间戳（秒）")
+    publish_doc_title: Optional[str] = Field(None, description="发布页标题")
+
+
+class PublishSettingBody(TypedDict, total=False):
+    """修改发布页可查看范围的 JSON 业务字段。"""
+
+    docid: Required[str]
+    publish_range: int
+    auth_list: list[JSONObject]
+
+
+class UpdateBlocksBody(TypedDict, total=False):
+    """更新内容块的 JSON 业务字段。"""
+
+    docid: Required[str]
+    page_id: Required[str]
+    blocks: Required[list[JSONValue]]
+
+
+class UpdateBlocksResponse(StatusResponse):
+    """更新内容块的返回字段。"""
+
+    blocks: JSONValue = Field(None, description="更新成功后返回的 Block 列表")
+
+
+class UpdatePageBody(TypedDict, total=False):
+    """更新页面的 JSON 业务字段。"""
+
+    docid: Required[str]
+    info: Required[JSONObject]
+
+
+class UpdatePageResponse(StatusResponse):
+    """更新页面的返回字段。"""
+
+    info: JSONValue = Field(None, description="更新后的页面信息")
+
+
+class UpdateSmartsheetBody(TypedDict, total=False):
+    """更新数据表的 JSON 业务字段。"""
+
+    docid: Required[str]
+    info: Required[JSONObject]
+
+
+class UpdateSmartsheetResponse(StatusResponse):
+    """更新数据表的返回字段。"""
+
+    info: Optional[JSONObject] = Field(None, description="更新成功后返回的数据表信息")

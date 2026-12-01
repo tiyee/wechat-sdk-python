@@ -1,0 +1,234 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._media import payment_image
+from wechat_sdk.work.api import Upload, WorkAPI
+from wechat_sdk.work.models.miniapppay import (
+    ApplyMchBody,
+    ApplyMchResponse,
+    CloseOrderBody,
+    CreateOrderBody,
+    CreateOrderResponse,
+    GetApplymentStatusBody,
+    GetApplymentStatusResponse,
+    GetBillBody,
+    GetBillResponse,
+    GetOrderBody,
+    GetOrderResponse,
+    GetRefundDetailBody,
+    GetRefundDetailResponse,
+    GetSignBody,
+    GetSignResponse,
+    RefundBody,
+    RefundResponse,
+    UploadImageResponse,
+)
+
+
+class MiniapppayAPI(WorkAPI):
+    DOWNLOAD_HOSTS = ("api.mch.weixin.qq.com",)
+    DOWNLOAD_SUBDOMAINS = ()
+
+    def apply_mch(self, **fields: Unpack[ApplyMchBody]) -> ApplyMchResponse:
+        """接口英文名：apply_mch
+
+        该接口用于提交创建对外收款账户的申请单。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[ApplyMchBody]
+        :returns: ApplyMchResponse 对象，保留微信返回的业务字段。
+        :rtype: ApplyMchResponse
+
+        https://developer.work.weixin.qq.com/document/path/98973
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/apply_mch",
+            json=self._checked_body(ApplyMchBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(ApplyMchResponse),
+        )
+
+    def close_order(self, **fields: Unpack[CloseOrderBody]) -> StatusResponse:
+        """接口英文名：close_order
+
+        该接口用于关闭订单。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[CloseOrderBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/97324
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/close_order",
+            json=self._checked_body(CloseOrderBody, fields),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def create_order(self, **fields: Unpack[CreateOrderBody]) -> CreateOrderResponse:
+        """接口英文名：create_order
+
+        该接口用于小程序下单。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[CreateOrderBody]
+        :returns: CreateOrderResponse 对象，保留微信返回的业务字段。
+        :rtype: CreateOrderResponse
+
+        https://developer.work.weixin.qq.com/document/path/97322
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/create_order",
+            json=self._checked_body(CreateOrderBody, fields),
+            result_processor=response_parser(CreateOrderResponse),
+        )
+
+    def get_applyment_status(
+        self, **fields: Unpack[GetApplymentStatusBody]
+    ) -> GetApplymentStatusResponse:
+        """接口英文名：get_applyment_status
+
+        该接口用于查询申请单状态。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetApplymentStatusBody]
+        :returns: GetApplymentStatusResponse 对象，保留微信返回的业务字段。
+        :rtype: GetApplymentStatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/98974
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/get_applyment_status",
+            json=self._checked_body(GetApplymentStatusBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetApplymentStatusResponse),
+        )
+
+    def get_bill(self, **fields: Unpack[GetBillBody]) -> GetBillResponse:
+        """接口英文名：get_bill
+
+        该接口用于交易账单申请。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetBillBody]
+        :returns: GetBillResponse 对象，保留微信返回的业务字段。
+        :rtype: GetBillResponse
+
+        https://developer.work.weixin.qq.com/document/path/98115
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/get_bill",
+            json=self._checked_body(GetBillBody, fields),
+            result_processor=self._downloads(
+                response_parser(GetBillResponse), "download_url"
+            ),
+        )
+
+    def get_order(self, **fields: Unpack[GetOrderBody]) -> GetOrderResponse:
+        """接口英文名：get_order
+
+        该接口用于查询订单。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetOrderBody]
+        :returns: GetOrderResponse 对象，保留微信返回的业务字段。
+        :rtype: GetOrderResponse
+
+        https://developer.work.weixin.qq.com/document/path/97323
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/get_order",
+            json=self._checked_body(GetOrderBody, fields),
+            result_processor=response_parser(GetOrderResponse),
+        )
+
+    def get_refund_detail(
+        self, **fields: Unpack[GetRefundDetailBody]
+    ) -> GetRefundDetailResponse:
+        """接口英文名：get_refund_detail
+
+        该接口用于查询退款。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetRefundDetailBody]
+        :returns: GetRefundDetailResponse 对象，保留微信返回的业务字段。
+        :rtype: GetRefundDetailResponse
+
+        https://developer.work.weixin.qq.com/document/path/97352
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/get_refund_detail",
+            json=self._checked_body(GetRefundDetailBody, fields),
+            result_processor=response_parser(GetRefundDetailResponse),
+        )
+
+    def get_sign(self, **fields: Unpack[GetSignBody]) -> GetSignResponse:
+        """接口英文名：get_sign
+
+        该接口用于获取支付签名。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetSignBody]
+        :returns: GetSignResponse 对象，保留微信返回的业务字段。
+        :rtype: GetSignResponse
+
+        https://developer.work.weixin.qq.com/document/path/98130
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/get_sign",
+            json=self._checked_body(GetSignBody, fields),
+            result_processor=response_parser(GetSignResponse),
+        )
+
+    def refund(self, **fields: Unpack[RefundBody]) -> RefundResponse:
+        """接口英文名：refund
+
+        该接口用于申请退款。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[RefundBody]
+        :returns: RefundResponse 对象，保留微信返回的业务字段。
+        :rtype: RefundResponse
+
+        https://developer.work.weixin.qq.com/document/path/97333
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/miniapppay/refund",
+            json=self._checked_body(RefundBody, fields),
+            result_processor=response_parser(RefundResponse),
+        )
+
+    def upload_image(self, *, media: Upload) -> UploadImageResponse:
+        """接口英文名：upload_image
+
+        该接口用于提交图片。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :type media: Upload
+        :returns: UploadImageResponse 对象，保留微信返回的业务字段。
+        :rtype: UploadImageResponse
+
+        https://developer.work.weixin.qq.com/document/path/98972
+        """
+        return self._upload(
+            "/cgi-bin/miniapppay/upload_image",
+            media=payment_image(media),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(UploadImageResponse),
+        )

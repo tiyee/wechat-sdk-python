@@ -1,0 +1,110 @@
+from pydantic import Field
+from typing_extensions import Required, TypedDict
+
+from wechat_sdk.core.models import AccessTokenResponse as AccessTokenResponse
+from wechat_sdk.core.models import JSONValue
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+
+
+class GetChainCorpinfoBody(TypedDict, total=False):
+    """获取企业上下游通讯录下的企业信息的 JSON 业务字段。"""
+
+    chain_id: Required[JSONValue]
+    corpid: JSONValue
+    pending_corpid: JSONValue
+
+
+class GetChainCorpinfoListBody(TypedDict, total=False):
+    """获取企业上下游通讯录分组下的企业详情列表的 JSON 业务字段。"""
+
+    chain_id: Required[JSONValue]
+    groupid: JSONValue
+    need_pending: JSONValue
+    cursor: JSONValue
+    limit: JSONValue
+
+
+class GetChainCorpinfoListResponse(StatusResponse):
+    """获取企业上下游通讯录分组下的企业详情列表的返回字段。"""
+
+    has_more: JSONValue = Field(None, description="开启分页时告知是否还有更多记录")
+    next_cursor: JSONValue = Field(None, description="下次请求时应传入的cursor")
+    group_corps: JSONValue = Field(None, description="分组列表数据")
+
+
+class GetChainCorpinfoResponse(StatusResponse):
+    """获取企业上下游通讯录下的企业信息的返回字段。"""
+
+    corp_name: JSONValue = Field(None, description="企业名称")
+    qualification_status: JSONValue = Field(
+        None,
+        description="企业是否验证或认证，1表示未验证，2表示已验证，3表示已认证，已加入的企业返回",
+    )
+    custom_id: JSONValue = Field(
+        None,
+        description="上下游企业自定义id，返回批量导入上下游联系人时指定的企业自定义id，如未指定则该字段为空",
+    )
+    groupid: JSONValue = Field(None, description="企业所属上下游的分组id")
+    is_joined: JSONValue = Field(None, description="企业是否已加入")
+
+
+class GetChainGroupBody(TypedDict, total=False):
+    """获取上下游通讯录分组的 JSON 业务字段。"""
+
+    chain_id: Required[JSONValue]
+    groupid: JSONValue
+
+
+class GetChainGroupResponse(StatusResponse):
+    """获取上下游通讯录分组的返回字段。"""
+
+    groups: JSONValue = Field(None, description="分组列表数据")
+
+
+class GetChainListResponse(StatusResponse):
+    """获取上下游列表的返回字段。"""
+
+    chains: JSONValue = Field(None, description="企业上下游列表")
+
+
+class GetChainUserCustomIdBody(TypedDict, total=False):
+    """查询成员自定义id的 JSON 业务字段。"""
+
+    chain_id: Required[JSONValue]
+    corpid: Required[JSONValue]
+    userid: Required[JSONValue]
+
+
+class GetChainUserCustomIdResponse(StatusResponse):
+    """查询成员自定义id的返回字段。"""
+
+    user_custom_id: JSONValue = Field(None, description="成员自定义 id")
+
+
+class ListAppShareInfoBody(TypedDict, total=False):
+    """获取应用共享信息的 JSON 业务字段。"""
+
+    agentid: Required[JSONValue]
+    business_type: JSONValue
+    corpid: JSONValue
+    limit: JSONValue
+    cursor: JSONValue
+
+
+class ListAppShareInfoResponse(StatusResponse):
+    """获取应用共享信息的返回字段。"""
+
+    ending: JSONValue = Field(None, description="1表示拉取完毕，0表示数据没有拉取完")
+    corp_list: JSONValue = Field(None, description="应用共享信息")
+    next_cursor: JSONValue = Field(
+        None,
+        description="分页游标，再下次请求时填写以获取之后分页的记录，如果已经没有更多的数据则返回空",
+    )
+
+
+class RemoveCorpBody(TypedDict, total=False):
+    """移除企业的 JSON 业务字段。"""
+
+    chain_id: Required[JSONValue]
+    corpid: JSONValue
+    pending_corpid: JSONValue

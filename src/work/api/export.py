@@ -1,0 +1,111 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.export import (
+    DepartmentBody,
+    DepartmentResponse,
+    GetResultResponse,
+    SimpleUserBody,
+    SimpleUserResponse,
+    TaguserBody,
+    TaguserResponse,
+    UserBody,
+    UserResponse,
+)
+
+
+class ExportAPI(WorkAPI):
+    def department(self, **fields: Unpack[DepartmentBody]) -> DepartmentResponse:
+        """接口英文名：department
+
+        该接口用于导出部门。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[DepartmentBody]
+        :returns: DepartmentResponse 对象，保留微信返回的业务字段。
+        :rtype: DepartmentResponse
+
+        https://developer.work.weixin.qq.com/document/path/94852
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/export/department",
+            json=self._checked_body(DepartmentBody, fields),
+            result_processor=response_parser(DepartmentResponse),
+        )
+
+    def get_result(self, *, jobid: str) -> GetResultResponse:
+        """接口英文名：get_result
+
+        该接口用于获取导出结果。
+
+        :type jobid: str
+        :returns: GetResultResponse 对象，保留微信返回的业务字段。
+        :rtype: GetResultResponse
+
+        https://developer.work.weixin.qq.com/document/path/94854
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/export/get_result",
+            params={"jobid": jobid},
+            result_processor=self._downloads(response_parser(GetResultResponse), "url"),
+        )
+
+    def simple_user(self, **fields: Unpack[SimpleUserBody]) -> SimpleUserResponse:
+        """接口英文名：simple_user
+
+        该接口用于导出成员。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[SimpleUserBody]
+        :returns: SimpleUserResponse 对象，保留微信返回的业务字段。
+        :rtype: SimpleUserResponse
+
+        https://developer.work.weixin.qq.com/document/path/94849
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/export/simple_user",
+            json=self._checked_body(SimpleUserBody, fields),
+            result_processor=response_parser(SimpleUserResponse),
+        )
+
+    def taguser(self, **fields: Unpack[TaguserBody]) -> TaguserResponse:
+        """接口英文名：taguser
+
+        该接口用于导出标签成员。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[TaguserBody]
+        :returns: TaguserResponse 对象，保留微信返回的业务字段。
+        :rtype: TaguserResponse
+
+        https://developer.work.weixin.qq.com/document/path/94853
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/export/taguser",
+            json=self._checked_body(TaguserBody, fields),
+            result_processor=response_parser(TaguserResponse),
+        )
+
+    def user(self, **fields: Unpack[UserBody]) -> UserResponse:
+        """接口英文名：user
+
+        该接口用于导出成员详情。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[UserBody]
+        :returns: UserResponse 对象，保留微信返回的业务字段。
+        :rtype: UserResponse
+
+        https://developer.work.weixin.qq.com/document/path/94851
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/export/user",
+            json=self._checked_body(UserBody, fields),
+            result_processor=response_parser(UserResponse),
+        )

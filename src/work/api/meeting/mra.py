@@ -1,0 +1,104 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.meeting.mra import (
+    HangupBody,
+    QueryStatusBody,
+    QueryStatusResponse,
+    SetDefaultLayoutBody,
+    SetRaiseHandBody,
+)
+
+
+class MraAPI(WorkAPI):
+    def hangup(self, **fields: Unpack[HangupBody]) -> StatusResponse:
+        """接口英文名：hangup
+
+        该接口用于挂断 MRA 呼叫。
+
+        仅已配置在会议可调用列表中的自建应用可调用。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[HangupBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/98789
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/meeting/mra/hangup",
+            json=self._checked_body(HangupBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def query_status(self, **fields: Unpack[QueryStatusBody]) -> QueryStatusResponse:
+        """接口英文名：query_status
+
+        该接口用于获取 MRA 状态信息。
+
+        仅已配置在会议可调用列表中的自建应用可调用。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[QueryStatusBody]
+        :returns: QueryStatusResponse 对象，保留微信返回的业务字段。
+        :rtype: QueryStatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/98786
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/meeting/mra/query_status",
+            json=self._checked_body(QueryStatusBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(QueryStatusResponse),
+        )
+
+    def set_default_layout(
+        self, **fields: Unpack[SetDefaultLayoutBody]
+    ) -> StatusResponse:
+        """接口英文名：set_default_layout
+
+        该接口用于切换 MRA 默认布局。
+
+        仅已配置在会议可调用列表中的自建应用可调用。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[SetDefaultLayoutBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/98787
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/meeting/mra/set_default_layout",
+            json=self._checked_body(SetDefaultLayoutBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(StatusResponse),
+        )
+
+    def set_raise_hand(self, **fields: Unpack[SetRaiseHandBody]) -> StatusResponse:
+        """接口英文名：set_raise_hand
+
+        该接口用于设置 MRA 举手或手放下。
+
+        仅已配置在会议可调用列表中的自建应用可调用。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[SetRaiseHandBody]
+        :returns: StatusResponse 对象，保留微信返回的业务字段。
+        :rtype: StatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/98788
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/meeting/mra/set_raise_hand",
+            json=self._checked_body(SetRaiseHandBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(StatusResponse),
+        )

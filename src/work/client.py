@@ -1,28 +1,34 @@
-"""Client for WeCom APIs."""
+"""Clients for enterprise applications, third-party suites and service providers."""
 
+import base64
+import hashlib
+import hmac
+import secrets
 from functools import partial
-from typing import Any, Callable, Optional, overload
+from time import time
+from typing import Callable, Optional, Union
 
 import httpx
 
-from wechat_sdk.core.responses import ResultT
-
-from .._transport import ClientSession, raise_http_error, send_with_retries
 from ..core import TokenStore
-from ..core.response_decoder import decode_body
-from ..core.session import add_access_token
-from .api import WorkAPI
-from .exceptions import WorkAPIError, WorkNetworkError, WorkSystemError
-from .response_decoder import ResponseDecoder
-from .result_processor import ResultProcessor
+from ..core.request import validate_request
+from ._session import WorkSession
+
+Ticket = Union[str, Callable[[], str]]
 
 
-class WorkClient(ClientSession):
-    api_class = WorkAPI
-    system_codes = (-1,)
-    api_error = WorkAPIError
-    network_error = WorkNetworkError
-    system_error = WorkSystemError
+def _current_ticket(ticket: Ticket) -> str:
+    value = ticket() if callable(ticket) else ticket
+    if not value:
+        raise ValueError("Configure the latest ticket received through the callback")
+    return value
+
+
+class WorkClient(WorkSession):
+    """自建应用使用企业 ID 和该应用的 secret 获取企业凭据。"""
+
+    role = "self-built"
+    default_credential = "corp"
 
     def __init__(
         self,
@@ -44,70 +50,275 @@ class WorkClient(ClientSession):
             token_store=token_store,
             max_retries=max_retries,
         )
-        self.response_decoder = ResponseDecoder(self)
-        self.result_processor = ResultProcessor(self)
 
-    @overload
-    def request(
-        self,
-        method: str,
-        path: str,
-        *,
-        result_processor: Callable[[Any], ResultT],
-        **options: Any,
-    ) -> ResultT: ...
-    @overload
-    def request(
-        self, method: str, path: str, *, result_processor: None = None, **options: Any
-    ) -> Any: ...
+    def _token_source(self, kind):
+        if kind == "corp":
+            return (
+                self._require_credential("app_id"),
+                self._require_credential("secret_id"),
+            ), self.cgi_bin.gettoken
+        if kind == "downstream":
+            raise ValueError(
+                "Bind the downstream application with for_downstream(corpid=..., agentid=...)"
+            )
+        return super()._token_source(kind)
 
-    def request(
+    def get_access_token(self) -> str:
+        """接口英文名：gettoken
+
+        该接口用于获取当前企业应用的调用凭据，并在有效期内复用。
+
+        :returns: 当前身份的凭据字符串。
+        :rtype: str
+        """
+        return self._token_record("corp")[2]
+
+    @validate_request
+    def for_downstream(
+        self, *, corpid: str, agentid: int, business_type: int = 0
+    ) -> "WorkClient":
+        """绑定一个已授权下级企业的共享应用，按需获取并缓存其凭据。
+
+        派生客户端有独立的凭据存储，在上游客户端关闭前使用。
+        """
+        return _DownstreamClient(self, corpid, agentid, business_type)
+
+
+class _DownstreamClient(WorkClient):
+    def __init__(
+        self, upstream: WorkClient, corpid: str, agentid: int, business_type: int
+    ):
+        super().__init__(
+            app_id=corpid,
+            http_client=upstream._client,
+            max_retries=upstream.max_retries,
+        )
+        self.role = upstream.role
+        self._target = (corpid, agentid, business_type)
+        self._fetch_downstream = partial(
+            upstream.corpgroup.corp.gettoken,
+            corpid=corpid,
+            agentid=agentid,
+            business_type=business_type,
+        )
+
+    def _token_source(self, kind):
+        if kind == "corp":
+            return self._target, self._fetch_downstream
+        return super()._token_source(kind)
+
+    def _token_record(self, kind):
+        # All enterprise routes on this client share its bound downstream credential.
+        return super()._token_record("corp" if kind == "downstream" else kind)
+
+
+class WorkCustomizedClient(WorkClient):
+    """代开发自建应用使用授权企业 ID 和代开发应用的 permanent_code 作为 secret。"""
+
+    role = "customized"
+
+
+class WorkThirdPartyClient(WorkSession):
+    """第三方应用可调用套件接口，并可绑定一家授权企业调用企业接口。"""
+
+    role = "third-party"
+    default_credential = "suite"
+
+    def __init__(
         self,
-        method: str,
-        path: str,
         *,
-        api=None,
-        inject_access_token=True,
-        allow_retry=True,
-        allow_binary=False,
-        allow_csv=False,
-        response_decoder=None,
-        result_processor=None,
+        suite_id: str,
+        suite_secret: str,
+        suite_ticket: Ticket,
+        auth_corpid: Optional[str] = None,
+        permanent_code: Optional[str] = None,
         **options,
     ):
-        url = (api or self.api_class)._url(path)
-        if options.pop("follow_redirects", False):
-            raise ValueError("WeChat API requests cannot follow redirects")
-        if inject_access_token:
-            add_access_token(self, url, options)
-        handle_response = partial(
-            self._handle_result,
-            method=method,
-            url=url,
-            result_processor=result_processor,
-            allow_binary=allow_binary,
-            allow_csv=allow_csv,
-            response_decoder=response_decoder,
-        )
-        return send_with_retries(
-            self, method, url, handle_response, allow_retry=allow_retry, **options
-        )
+        self.suite_id = suite_id
+        self.suite_secret = suite_secret
+        self.suite_ticket = suite_ticket
+        self.auth_corpid = auth_corpid
+        self.permanent_code = permanent_code
+        super().__init__(**options)
 
-    def _parse_response(self, response, path, **options):
-        data = decode_body(self, response, **options)
-        if isinstance(data, dict):
-            self.result_processor.check_error(path, data, response.status_code)
-        if not response.is_success:
-            raise_http_error(self, response.status_code)
-        if isinstance(data, dict) or (
-            isinstance(data, bytes)
-            and (
-                options.get("allow_binary")
-                or options.get("allow_csv")
-                or options.get("response_decoder") is not None
-            )
-        ):
-            return data
-        raise self.system_error(
-            "WeChat response must be a JSON object", status_code=response.status_code
-        )
+    def _suite_credentials(self):
+        return {
+            "suite_id": self._require_credential("suite_id"),
+            "suite_secret": self._require_credential("suite_secret"),
+            "suite_ticket": _current_ticket(self.suite_ticket),
+        }
+
+    def _corp_authorization(self):
+        return {
+            "auth_corpid": self._require_credential("auth_corpid"),
+            "permanent_code": self._require_credential("permanent_code"),
+        }
+
+    def _token_source(self, kind):
+        suite = (self.suite_id, self.suite_secret)
+        if kind == "suite":
+            return suite, self.service.get_suite_token
+        if kind == "corp":
+            return (
+                *suite,
+                *self._corp_authorization().values(),
+            ), self.service.get_corp_token
+        return super()._token_source(kind)
+
+    def get_access_token(self) -> str:
+        """接口英文名：get_corp_token
+
+        该接口用于获取当前授权企业的调用凭据，并在有效期内复用。
+
+        :returns: 当前身份的凭据字符串。
+        :rtype: str
+        """
+        return self._token_record("corp")[2]
+
+    def get_suite_access_token(self) -> str:
+        """接口英文名：get_suite_token
+
+        该接口用于获取当前套件或代开发模板的调用凭据，并在有效期内复用。
+
+        :returns: 当前身份的凭据字符串。
+        :rtype: str
+        """
+        return self._token_record("suite")[2]
+
+
+class WorkProviderClient(WorkSession):
+    """服务商凭据用于服务商管理、接口许可和收银台等接口。"""
+
+    role = "provider"
+    default_credential = "provider"
+
+    def __init__(
+        self,
+        *,
+        corpid: str,
+        provider_secret: str,
+        pay_key: Optional[str] = None,
+        **options,
+    ):
+        self.corpid = corpid
+        self.provider_secret = provider_secret
+        self.pay_key = pay_key
+        super().__init__(**options)
+
+    def _token_source(self, kind):
+        if kind == "provider":
+            return (self.corpid, self.provider_secret), self.service.get_provider_token
+        return super()._token_source(kind)
+
+    def _sign_order(self, fields):
+        def pairs(data):
+            for key, value in data.items():
+                if isinstance(value, dict):
+                    yield from pairs(value)
+                elif isinstance(value, list):
+                    for item in value:
+                        yield from pairs({key: item})
+                elif value is not None and value != "":
+                    if isinstance(value, bool):
+                        value = str(value).lower()
+                    yield f"{key}={value}"
+
+        if "sig" in fields:
+            raise ValueError("The provider client computes the order signature")
+        data = dict(fields)
+        data.setdefault("ts", int(time()))
+        data.setdefault("nonce_str", secrets.token_hex(16))
+        canonical = "&".join(sorted(pairs(data))).encode()
+        key = self._require_credential("pay_key").encode()
+        data["sig"] = base64.b64encode(hmac.digest(key, canonical, "sha256")).decode()
+        return data
+
+    def get_provider_access_token(self) -> str:
+        """接口英文名：get_provider_token
+
+        该接口用于获取当前服务商的调用凭据，并在有效期内复用。
+
+        :returns: 当前身份的凭据字符串。
+        :rtype: str
+        """
+        return self._token_record("provider")[2]
+
+
+class WorkBotClient(WorkSession):
+    """智能机器人使用管理后台配置的机器人 ID 和 Secret。"""
+
+    role = "bot"
+    default_credential = "bot"
+
+    def __init__(self, *, bot_id: str, secret_id: str, **options):
+        self.bot_id = bot_id
+        self.secret_id = secret_id
+        super().__init__(**options)
+
+    def _bot_signature(self):
+        timestamp = int(time())
+        nonce = secrets.token_hex(16)
+        secret = self._require_credential("secret_id")
+        bot_id = self._require_credential("bot_id")
+        signature = hashlib.sha256(
+            f"{secret}{bot_id}{timestamp}{nonce}".encode()
+        ).hexdigest()
+        return {
+            "bot_id": bot_id,
+            "time": timestamp,
+            "nonce": nonce,
+            "signature": signature,
+        }
+
+    def _token_source(self, kind):
+        if kind == "bot":
+            return (self.bot_id, self.secret_id), self.aibot.get_token
+        return super()._token_source(kind)
+
+
+class WorkHardwareClient(WorkSession):
+    """硬件服务商按型号取证，也可绑定设备 SN 和设备密钥。"""
+
+    role = "hardware"
+    default_credential = "model"
+
+    def __init__(
+        self,
+        *,
+        model_id: str,
+        model_secret: str,
+        model_ticket: Ticket,
+        device_sn: Optional[str] = None,
+        device_secret: Optional[str] = None,
+        **options,
+    ):
+        self.model_id = model_id
+        self.model_secret = model_secret
+        self.model_ticket = model_ticket
+        self.device_sn = device_sn
+        self.device_secret = device_secret
+        super().__init__(**options)
+
+    def _model_credentials(self):
+        return {
+            "model_id": self._require_credential("model_id"),
+            "model_secret": self._require_credential("model_secret"),
+            "model_ticket": _current_ticket(self.model_ticket),
+        }
+
+    def _device_credentials(self):
+        return {
+            "device_sn": self._require_credential("device_sn"),
+            "device_secret": self._require_credential("device_secret"),
+        }
+
+    def _token_source(self, kind):
+        identity = (self.model_id, self.model_secret)
+        if kind == "model":
+            return identity, self.openhw.get_model_token
+        if kind == "device":
+            return (
+                *identity,
+                *self._device_credentials().values(),
+            ), self.openhw.get_device_token
+        return super()._token_source(kind)

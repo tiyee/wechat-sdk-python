@@ -1,0 +1,241 @@
+from pydantic import Field
+from typing_extensions import Required, TypedDict
+
+from wechat_sdk.core.models import JSONObject, JSONValue
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+
+
+class CheckMemberAuthBody(TypedDict, total=False):
+    """查询成员用户是否已授权的 JSON 业务字段。"""
+
+    open_userid: JSONValue
+
+
+class CheckMemberAuthResponse(StatusResponse):
+    """查询成员用户是否已授权的返回字段。"""
+
+    is_member_auth: JSONValue = Field(None, description="成员授权模式下，该成员已授权")
+
+
+class ConvertToOpenidResponse(StatusResponse):
+    """userid转openid的返回字段。"""
+
+    openid: JSONValue = Field(None, description="企业微信成员userid对应的openid")
+
+
+class ConvertToUseridResponse(StatusResponse):
+    """openid转userid的返回字段。"""
+
+    userid: JSONValue = Field(None, description="该openid在企业微信对应的成员userid")
+
+
+class CreateBody(TypedDict, total=False):
+    """创建成员的 JSON 业务字段。"""
+
+    alias: JSONValue
+    mobile: JSONValue
+    department: list[JSONValue]
+    order: list[JSONValue]
+    position: JSONValue
+    gender: JSONValue
+    email: JSONValue
+    biz_mail: JSONValue
+    is_leader_in_dept: list[JSONValue]
+    direct_leader: list[JSONValue]
+    enable: JSONValue
+    avatar_mediaid: JSONValue
+    telephone: JSONValue
+    address: JSONValue
+    main_department: JSONValue
+    extattr: JSONObject
+    to_invite: JSONValue
+    external_position: JSONValue
+    external_profile: JSONObject
+
+
+class CreateResponse(StatusResponse):
+    """创建成员的返回字段。"""
+
+    created_department_list: JSONValue = Field(
+        None, description="因填写不存在的部门，新增的部门列表"
+    )
+
+
+class GetResponse(StatusResponse):
+    """读取成员的返回字段。"""
+
+    userid: JSONValue = Field(None, description="成员UserID")
+    name: JSONValue = Field(None, description="成员名称")
+    department: JSONValue = Field(
+        None, description="成员所属部门id列表，仅返回该应用有查看权限的部门id"
+    )
+    order: JSONValue = Field(None, description="部门内的排序值，默认为0")
+    position: JSONValue = Field(None, description="职务信息")
+    mobile: JSONValue = Field(
+        None, description="手机号码，代开发自建应用需要管理员授权且成员oauth2授权获取"
+    )
+    gender: JSONValue = Field(None, description="性别")
+    email: JSONValue = Field(
+        None, description="邮箱，代开发自建应用需要管理员授权且成员oauth2授权获取"
+    )
+    biz_mail: JSONValue = Field(
+        None, description="企业邮箱，代开发自建应用需要管理员授权且成员oauth2授权获取"
+    )
+    is_leader_in_dept: JSONValue = Field(
+        None, description="表示在所在的部门内是否为部门负责人，数量与department一致"
+    )
+    direct_leader: JSONValue = Field(
+        None,
+        description="直属上级UserID，返回在应用可见范围内的直属上级列表，最多有1个直属上级",
+    )
+    avatar: JSONValue = Field(None, description="头像url")
+    thumb_avatar: JSONValue = Field(None, description="头像缩略图url")
+    telephone: JSONValue = Field(None, description="座机")
+    alias: JSONValue = Field(None, description="别名")
+    address: JSONValue = Field(None, description="地址")
+    open_userid: JSONValue = Field(None, description="全局唯一")
+    main_department: JSONValue = Field(
+        None, description="主部门，仅当应用对主部门有查看权限时返回"
+    )
+    extattr: JSONValue = Field(None, description="扩展属性，字段详见成员扩展属性")
+    status: JSONValue = Field(
+        None, description="激活状态: 1=已激活，2=已禁用，4=未激活，5=退出企业"
+    )
+    qr_code: JSONValue = Field(
+        None,
+        description="员工个人二维码，扫描可添加为外部联系人(注意返回的是一个url，可在浏览器上打开该url以展示二维码)",
+    )
+    external_position: JSONValue = Field(
+        None,
+        description="对外职务，如果设置了该值，则以此作为对外展示的职务，否则以position来展示",
+    )
+    external_profile: JSONValue = Field(
+        None, description="成员对外属性，字段详情见对外属性"
+    )
+
+
+class GetUseridByEmailBody(TypedDict, total=False):
+    """邮箱获取userid的 JSON 业务字段。"""
+
+    email: Required[JSONValue]
+    email_type: JSONValue
+
+
+class GetUseridByEmailResponse(StatusResponse):
+    """邮箱获取userid的返回字段。"""
+
+    userid: JSONValue = Field(None, description="成员UserID")
+
+
+class GetuseridBody(TypedDict, total=False):
+    """手机号获取userid的 JSON 业务字段。"""
+
+    mobile: Required[JSONValue]
+
+
+class GetuseridResponse(StatusResponse):
+    """手机号获取userid的返回字段。"""
+
+    userid: JSONValue = Field(None, description="成员UserID")
+
+
+class GetuserinfoResponse(StatusResponse):
+    """通过授权码获取企业成员身份的返回字段。"""
+
+    UserId: JSONValue = Field(None, description="成员UserID")
+
+
+class ListIdBody(TypedDict, total=False):
+    """获取成员ID列表的 JSON 业务字段。"""
+
+    cursor: JSONValue
+    limit: JSONValue
+
+
+class ListIdResponse(StatusResponse):
+    """获取成员ID列表的返回字段。"""
+
+    next_cursor: JSONValue = Field(
+        None, description="分页游标，下次请求时填写以获取之后分页的记录"
+    )
+    dept_user: JSONValue = Field(None, description="用户-部门关系列表")
+
+
+class ListMemberAuthBody(TypedDict, total=False):
+    """获取成员授权列表的 JSON 业务字段。"""
+
+    cursor: JSONValue
+    limit: JSONValue
+
+
+class ListMemberAuthResponse(StatusResponse):
+    """获取成员授权列表的返回字段。"""
+
+    next_cursor: JSONValue = Field(
+        None,
+        description="当前数据最后一个key值，如果下次调用带上该值则从该key值往后拉，用于实现分页拉取，返回空字符串代表已经是最后一页",
+    )
+    member_auth_list: JSONValue = Field(None, description="成员授权列表")
+
+
+class ListResponse(StatusResponse):
+    """获取部门成员详情的返回字段。"""
+
+    userlist: JSONValue = Field(None, description="成员列表")
+
+
+class ListSelectedTicketUserBody(TypedDict, total=False):
+    """获取选人ticket对应的用户的 JSON 业务字段。"""
+
+    selected_ticket: Required[JSONValue]
+
+
+class ListSelectedTicketUserResponse(StatusResponse):
+    """获取选人ticket对应的用户的返回字段。"""
+
+    operator_open_userid: JSONValue = Field(None, description="选人用户的open_userid")
+    open_userid_list: JSONValue = Field(
+        None, description="此次选人操作中，在应用可见范围内的open_userid列表"
+    )
+    unauth_open_userid_list: JSONValue = Field(
+        None, description="此次选人操作中，不在应用可见范围内的open_userid列表"
+    )
+    total: JSONValue = Field(None, description="用户选择的总人数")
+
+
+class SimplelistResponse(StatusResponse):
+    """获取部门成员的返回字段。"""
+
+    userlist: JSONValue = Field(None, description="成员列表")
+
+
+class TfaSuccBody(TypedDict, total=False):
+    """使用二次验证的 JSON 业务字段。"""
+
+    userid: Required[JSONValue]
+    tfa_code: Required[JSONValue]
+
+
+class UpdateBody(TypedDict, total=False):
+    """更新成员的 JSON 业务字段。"""
+
+    name: JSONValue
+    department: list[JSONValue]
+    order: list[JSONValue]
+    position: JSONValue
+    mobile: JSONValue
+    gender: JSONValue
+    email: JSONValue
+    biz_mail: JSONValue
+    biz_mail_alias: JSONObject
+    is_leader_in_dept: list[JSONValue]
+    direct_leader: list[JSONValue]
+    enable: JSONValue
+    avatar_mediaid: JSONValue
+    telephone: JSONValue
+    alias: JSONValue
+    address: JSONValue
+    main_department: JSONValue
+    extattr: JSONObject
+    external_position: JSONValue
+    external_profile: JSONObject

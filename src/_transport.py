@@ -121,6 +121,7 @@ def send_with_retries(client, method, url, handle_response, *, allow_retry, **kw
                 "/cgi-bin/menu/delete",
                 "/sns/oauth2/access_token",
                 "/sns/jscode2session",
+                "/miniprogram/jscode2session",
             )
         ):
             retries = 0

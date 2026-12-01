@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING, TypeVar, Union
 
 from .._resource import MerchantAPI
 
@@ -8,6 +8,16 @@ if TYPE_CHECKING:
 
 DecodedT = TypeVar("DecodedT")
 ResultT = TypeVar("ResultT")
+
+
+def xml_positive_int(value: Union[int, str], field: str) -> int:
+    """Read a positive XML integer without changing its signed representation."""
+    digits = str(value)
+    if digits.isascii() and digits.isdecimal():
+        number = int(digits)
+        if number > 0:
+            return number
+    raise ValueError(f"{field} must be a positive integer")
 
 
 class V2Resource(MerchantAPI["PayV2Client"]):

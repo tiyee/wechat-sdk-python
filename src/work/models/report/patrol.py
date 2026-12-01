@@ -1,0 +1,83 @@
+from pydantic import Field
+from typing_extensions import Required, TypedDict
+
+from wechat_sdk.core.models import JSONValue, StatusResponse
+
+
+class CategoryStatisticBody(TypedDict, total=False):
+    """获取上报事件分类统计的 JSON 业务字段。"""
+
+    category_id: JSONValue
+
+
+class CategoryStatisticResponse(StatusResponse):
+    """获取上报事件分类统计的返回字段。"""
+
+    dashboard_list: JSONValue = Field(None, description="dashboard_list")
+
+
+class GetCorpStatusBody(TypedDict, total=False):
+    """获取单位巡查上报数据统计的 JSON 业务字段。"""
+
+    grid_id: JSONValue
+
+
+class GetCorpStatusResponse(StatusResponse):
+    """获取单位巡查上报数据统计的返回字段。"""
+
+    processing: JSONValue = Field(None, description="办理中")
+    added_today: JSONValue = Field(None, description="今日上报")
+    solved_today: JSONValue = Field(None, description="今日办结")
+    total_case: JSONValue = Field(None, description="累计上报")
+    to_be_assigned: JSONValue = Field(None, description="待分配")
+    total_solved: JSONValue = Field(None, description="累计办结")
+
+
+class GetGridInfoResponse(StatusResponse):
+    """获取配置的网格及网格负责人的返回字段。"""
+
+    grid_list: JSONValue = Field(None, description="grid_list")
+
+
+class GetOrderInfoBody(TypedDict, total=False):
+    """获取巡查上报的事件详情信息的 JSON 业务字段。"""
+
+    order_id: Required[JSONValue]
+
+
+class GetOrderInfoResponse(StatusResponse):
+    """获取巡查上报的事件详情信息的返回字段。"""
+
+    order_info: JSONValue = Field(None, description="order_info")
+
+
+class GetOrderListBody(TypedDict, total=False):
+    """获取巡查上报事件列表的 JSON 业务字段。"""
+
+    begin_create_time: JSONValue
+    begin_modify_time: JSONValue
+    cursor: JSONValue
+    limit: JSONValue
+
+
+class GetOrderListResponse(StatusResponse):
+    """获取巡查上报事件列表的返回字段。"""
+
+    next_cursor: JSONValue = Field(
+        None, description="获取下一页数据的凭据，为空字符串代表是最后一页"
+    )
+    order_list: JSONValue = Field(None, description="order_list")
+
+
+class GetUserStatusBody(TypedDict, total=False):
+    """获取个人巡查上报数据统计的 JSON 业务字段。"""
+
+    userid: Required[JSONValue]
+
+
+class GetUserStatusResponse(StatusResponse):
+    """获取个人巡查上报数据统计的返回字段。"""
+
+    processing: JSONValue = Field(None, description="办理中")
+    added_today: JSONValue = Field(None, description="今日上报")
+    solved_today: JSONValue = Field(None, description="今日办结")

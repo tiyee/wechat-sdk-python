@@ -9,7 +9,7 @@
 | 微信小店 | `from wechat_sdk.store import StoreClient` |
 | 视频号 | `from wechat_sdk.channels import ChannelsClient` |
 | 微信开放平台 | `from wechat_sdk.open_platform import OpenPlatformClient` |
-| 企业微信 | `from wechat_sdk.work.client import WorkClient` |
+| 企业微信 | `from wechat_sdk.work import WorkClient, WorkCustomizedClient, WorkThirdPartyClient, WorkProviderClient` |
 | 微信支付 | `from wechat_sdk.pay import PayV2Client, PayV3Client` |
 | x402 支付 | `from wechat_sdk.pay.aipay import X402Client` |
 
@@ -20,6 +20,70 @@
 通过 `token_store.set("access_token", token)` 注入外部凭据时，每个账号应使用独立的存储命名空间。仅依赖外部供证的应用需要在失效后写入新 token。跨进程共享自定义存储时，可实现 `discard_if_equal(key, value)` 原子比较并删除旧值，避免延迟到达的错误响应清除新凭据。仅实现 `get` 和 `set` 的存储也可使用，SDK 会比对当前值并写入空字符串表示失效。
 
 从旧版升级时，请将调用处的连写方法名和资源属性改为蛇形命名，例如将 `client.notify.template.sendtemplatemessage` 改为 `client.notify.template.send_template_message`。直接导入模型类的代码也需要使用新的大驼峰类名。接口文档首行保留微信官方英文名，业务参数沿用微信协议字段名。
+
+## 企业微信
+
+先按凭据来源选择 Client，再调用与请求地址对应的方法。比如 `/cgi-bin/user/get` 对应 `client.user.get(userid=...)`，`/cgi-bin/kf/account/list` 对应 `client.kf.account.list(...)`。路径直接位于 `/cgi-bin/` 下时使用 `client.cgi_bin`。路径末段是 Python 关键字时追加下划线，如 `client.kf.account.del_()`。同一段同时代表接口和子路径时保留两种调用方式，例如 `client.media.get(media_id=...)` 和 `client.media.get.jssdk(media_id=...)`。[接口和权限清单](work-api.md)
+
+| 调用身份 | Client | 配置 |
+| --- | --- | --- |
+| 企业自建应用 | `WorkClient` | `app_id` 填企业 corpid，`secret_id` 填应用 secret |
+| 服务商代开发的自建应用 | `WorkCustomizedClient` | `app_id` 填授权企业 corpid，`secret_id` 填模板授权取得的 permanent_code |
+| 第三方应用或代开发模板 | `WorkThirdPartyClient` | `suite_id`、`suite_secret`、`suite_ticket`。第三方应用代企业调用时另传 `auth_corpid` 和 `permanent_code` |
+| 服务商 | `WorkProviderClient` | 服务商 `corpid` 和 `provider_secret`。调用收银台订单接口时另配 `pay_key` |
+| 智能机器人 | `WorkBotClient` | `bot_id` 和 `secret_id` |
+| 智能硬件 | `WorkHardwareClient` | `model_id`、`model_secret`、`model_ticket`。调用设备接口时另传 `device_sn` 和 `device_secret` |
+
+```python
+from os import environ
+
+from wechat_sdk.work import WorkClient, WorkProviderClient, WorkThirdPartyClient
+
+with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as app:
+    member = app.user.get(userid="zhangsan")
+    groups = app.hr.get_fields().group_list
+
+with WorkThirdPartyClient(
+    suite_id=environ["SUITE_ID"],
+    suite_secret=environ["SUITE_SECRET"],
+    suite_ticket=lambda: environ["SUITE_TICKET"],
+    auth_corpid=environ["AUTH_CORPID"],
+    permanent_code=environ["PERMANENT_CODE"],
+) as suite:
+    member = suite.user.get(userid="zhangsan")
+
+with WorkProviderClient(
+    corpid=environ["PROVIDER_CORPID"], provider_secret=environ["PROVIDER_SECRET"]
+) as provider:
+    order = provider.license.get_order(order_id=environ["ORDER_ID"])
+```
+
+将回调收到的最新 ticket 写入自己的存储。`suite_ticket` 和 `model_ticket` 可以传字符串，也可以传每次取证时读取最新值的无参函数。未绑定企业时可先用 `suite.service.v2.get_permanent_code(auth_code=...)` 换取永久授权码。各 Client 按企业、应用和凭据种类缓存 token，临近到期时续取。自建应用也可使用独立的 `token_store` 注入已有 `access_token`。
+
+人事助手要求自建应用已加入“人事助手 → 可调用接口的应用”。第三方及代开发应用调用花名册接口时，SDK 会在发请求前报错。群机器人 Webhook 使用目标群的 `key`，无需配置企业凭据。注册推广产生的通讯录同步方法使用 `get_register_info` 返回的临时 `contact_sync.access_token`。
+
+### 使用下游企业凭据
+
+上游企业调用共享应用时，先用目标企业的 `corpid` 和应用 `agentid` 取得绑定该应用的 Client。`business_type=1` 表示上下游企业，默认值 0 表示企业互联或局校互联。派生 Client 按需获取并续取独立的下游凭据，可在上游 Client 的连接关闭前复用。
+
+```python
+with WorkClient(app_id=upstream_corpid, secret_id=app_secret) as upstream:
+    downstream = upstream.for_downstream(corpid=target_corpid, agentid=target_agentid, business_type=1)
+    session = downstream.miniprogram.transfer_session(userid=userid, session_key=upstream_session_key)
+```
+
+已有下游凭据的应用也可创建独立的 `WorkClient(token_store=...)`，在该存储的 `access_token` 键注入并维护下游 token。服务商查询发票或标记开票状态时只需服务商凭据。调用收银台订单接口时，通过 `WorkProviderClient(..., pay_key=...)` 配置订单签名密钥。
+
+### 分块下载临时素材
+
+`media.get(media_id=...)` 默认返回文件字节。分块下载时可传 `with_metadata=True`，获得响应状态、响应头和本次内容。HTTP 206 的 `Content-Range` 包含本片末字节位置和文件总长度，末位置加一等于总长度时即为最后一片。
+
+```python
+part = app.media.get(media_id=media_id, byte_range="bytes=0-65535", with_metadata=True)
+chunk = part.content
+if part.status_code == 206:
+    byte_range = part.headers["Content-Range"]
+```
 
 ## 调用尚未封装的接口
 

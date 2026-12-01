@@ -1,0 +1,158 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.report.patrol import (
+    CategoryStatisticBody,
+    CategoryStatisticResponse,
+    GetCorpStatusBody,
+    GetCorpStatusResponse,
+    GetGridInfoResponse,
+    GetOrderInfoBody,
+    GetOrderInfoResponse,
+    GetOrderListBody,
+    GetOrderListResponse,
+    GetUserStatusBody,
+    GetUserStatusResponse,
+)
+
+
+class PatrolAPI(WorkAPI):
+    def category_statistic(
+        self, **fields: Unpack[CategoryStatisticBody]
+    ) -> CategoryStatisticResponse:
+        """接口英文名：category_statistic
+
+        该接口用于获取上报事件分类统计。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[CategoryStatisticBody]
+        :returns: CategoryStatisticResponse 对象，保留微信返回的业务字段。
+        :rtype: CategoryStatisticResponse
+
+        https://developer.work.weixin.qq.com/document/path/93534
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/report/patrol/category_statistic",
+            json=fields,
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(CategoryStatisticResponse),
+        )
+
+    def get_corp_status(
+        self, **fields: Unpack[GetCorpStatusBody]
+    ) -> GetCorpStatusResponse:
+        """接口英文名：get_corp_status
+
+        该接口用于获取单位巡查上报数据统计。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetCorpStatusBody]
+        :returns: GetCorpStatusResponse 对象，保留微信返回的业务字段。
+        :rtype: GetCorpStatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/93532
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/report/patrol/get_corp_status",
+            json=fields,
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetCorpStatusResponse),
+        )
+
+    def get_grid_info(self) -> GetGridInfoResponse:
+        """接口英文名：get_grid_info
+
+        该接口用于获取配置的网格及网格负责人。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :returns: GetGridInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetGridInfoResponse
+
+        https://developer.work.weixin.qq.com/document/path/93531
+        """
+        return self._request(
+            "GET",
+            "/cgi-bin/report/patrol/get_grid_info",
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetGridInfoResponse),
+        )
+
+    def get_order_info(
+        self, **fields: Unpack[GetOrderInfoBody]
+    ) -> GetOrderInfoResponse:
+        """接口英文名：get_order_info
+
+        该接口用于获取巡查上报的事件详情信息。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetOrderInfoBody]
+        :returns: GetOrderInfoResponse 对象，保留微信返回的业务字段。
+        :rtype: GetOrderInfoResponse
+
+        https://developer.work.weixin.qq.com/document/path/93535
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/report/patrol/get_order_info",
+            json=self._checked_body(GetOrderInfoBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetOrderInfoResponse),
+        )
+
+    def get_order_list(
+        self, **fields: Unpack[GetOrderListBody]
+    ) -> GetOrderListResponse:
+        """接口英文名：get_order_list
+
+        该接口用于获取巡查上报事件列表。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetOrderListBody]
+        :returns: GetOrderListResponse 对象，保留微信返回的业务字段。
+        :rtype: GetOrderListResponse
+
+        https://developer.work.weixin.qq.com/document/path/93536
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/report/patrol/get_order_list",
+            json=fields,
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetOrderListResponse),
+        )
+
+    def get_user_status(
+        self, **fields: Unpack[GetUserStatusBody]
+    ) -> GetUserStatusResponse:
+        """接口英文名：get_user_status
+
+        该接口用于获取个人巡查上报数据统计。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetUserStatusBody]
+        :returns: GetUserStatusResponse 对象，保留微信返回的业务字段。
+        :rtype: GetUserStatusResponse
+
+        https://developer.work.weixin.qq.com/document/path/93533
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/report/patrol/get_user_status",
+            json=self._checked_body(GetUserStatusBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetUserStatusResponse),
+        )

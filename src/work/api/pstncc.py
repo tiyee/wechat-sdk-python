@@ -1,0 +1,56 @@
+from typing_extensions import Unpack
+
+from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work.api import WorkAPI
+from wechat_sdk.work.models.pstncc import (
+    CallBody,
+    CallResponse,
+    GetstatesBody,
+    GetstatesResponse,
+)
+
+
+class PstnccAPI(WorkAPI):
+    def call(self, **fields: Unpack[CallBody]) -> CallResponse:
+        """接口英文名：call
+
+        该接口用于发起语音电话。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[CallBody]
+        :returns: CallResponse 对象，保留微信返回的业务字段。
+        :rtype: CallResponse
+
+        https://developer.work.weixin.qq.com/document/path/91627
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/pstncc/call",
+            json=self._checked_body(CallBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(CallResponse),
+        )
+
+    def getstates(self, **fields: Unpack[GetstatesBody]) -> GetstatesResponse:
+        """接口英文名：getstates
+
+        该接口用于获取接听状态。
+
+        代开发应用、第三方应用暂不支持此接口。
+
+        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type fields: Unpack[GetstatesBody]
+        :returns: GetstatesResponse 对象，保留微信返回的业务字段。
+        :rtype: GetstatesResponse
+
+        https://developer.work.weixin.qq.com/document/path/91628
+        """
+        return self._request(
+            "POST",
+            "/cgi-bin/pstncc/getstates",
+            json=self._checked_body(GetstatesBody, fields),
+            unsupported=("customized", "third-party"),
+            result_processor=response_parser(GetstatesResponse),
+        )

@@ -1,0 +1,80 @@
+from typing import Optional
+
+from pydantic import Field
+from typing_extensions import Required, TypedDict
+
+from wechat_sdk.core.models import JSONObject
+from wechat_sdk.core.models import StatusResponse as StatusResponse
+
+
+class AddBody(TypedDict, total=False):
+    """添加会议高级布局的 JSON 业务字段。"""
+
+    meetingid: Required[str]
+    layout_list: Required[list[JSONObject]]
+
+
+class AddResponse(StatusResponse):
+    """添加会议高级布局的返回字段。"""
+
+    layout_list: Optional[list[JSONObject]] = Field(
+        None, description="布局对象列表，详见**LayoutResponse"
+    )
+
+
+class ApplyBody(TypedDict, total=False):
+    """设置高级布局的 JSON 业务字段。"""
+
+    meetingid: Required[str]
+    layout_id: Required[str]
+    user_list: list[JSONObject]
+
+
+class BatchDeleteBody(TypedDict, total=False):
+    """批量删除布局的 JSON 业务字段。"""
+
+    meetingid: Required[str]
+    layout_id_list: Required[list[str]]
+
+
+class GetUserLayoutBody(TypedDict, total=False):
+    """获取用户布局的 JSON 业务字段。"""
+
+    meetingid: Required[str]
+    tmp_openid: Required[str]
+    instance_id: Required[int]
+
+
+class GetUserLayoutResponse(StatusResponse):
+    """获取用户布局的返回字段。"""
+
+    selected_layout_id: Optional[str] = Field(None, description="会议应用的布局 ID")
+    layout_name: Optional[str] = Field(None, description="布局名称")
+    layout_type: Optional[int] = Field(None, description="布局类型：")
+    page_list: Optional[list[JSONObject]] = Field(
+        None, description="布局单页对象列表，详见**LayoutPage"
+    )
+
+
+class ListBody(TypedDict, total=False):
+    """获取会议布局列表的 JSON 业务字段。"""
+
+    meetingid: Required[str]
+
+
+class ListResponse(StatusResponse):
+    """获取会议布局列表的返回字段。"""
+
+    selected_layout_id: Optional[str] = Field(None, description="会议应用的布局 ID")
+    layout_list: Optional[list[JSONObject]] = Field(
+        None, description="布局对象列表，详见**Layout"
+    )
+
+
+class UpdateBody(TypedDict, total=False):
+    """修改会议高级布局的 JSON 业务字段。"""
+
+    meetingid: Required[str]
+    layout_id: Required[str]
+    layout_name: str
+    page_list: Required[list[JSONObject]]

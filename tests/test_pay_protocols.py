@@ -540,3 +540,288 @@ def test_v2_frontend_signatures():
         fields = {k: v[0] for k, v in parse_qs(urlsplit(url).query).items()}
         assert fields["sign"] == signature(fields, "HMAC-SHA256")
         assert urlsplit(url).fragment == "wechat_pay&wechat_redirect"
+
+
+@pytest.mark.parametrize(
+    "method,values,response,signed_fields",
+    [
+        (
+            "sendworkwxredpack",
+            dict(
+                mch_billno="order",
+                re_openid="member",
+                total_amount=100,
+                wishing="祝福",
+                act_name="活动",
+                remark="备注",
+                agentid=1,
+            ),
+            dict(
+                mch_billno="order",
+                wxappid="corp",
+                re_openid="member",
+                total_amount="100",
+            ),
+            (
+                "act_name",
+                "mch_billno",
+                "mch_id",
+                "nonce_str",
+                "re_openid",
+                "total_amount",
+                "wxappid",
+            ),
+        ),
+        (
+            "queryworkwxredpack",
+            dict(mch_billno="order"),
+            dict(mch_billno="order", detail_id="红包", status="RECEIVED"),
+            (),
+        ),
+        (
+            "promotion.paywwsptrans2pocket",
+            dict(
+                partner_trade_no="order",
+                openid="member",
+                amount=125,
+                desc="报销",
+                check_name="NO_CHECK",
+                spbill_create_ip="127.0.0.1",
+                ww_msg_type="NORMAL_MSG",
+                act_name="报销",
+            ),
+            dict(
+                partner_trade_no="order", payment_no="单号", payment_time="2026-12-01"
+            ),
+            (
+                "amount",
+                "appid",
+                "desc",
+                "mch_id",
+                "nonce_str",
+                "openid",
+                "partner_trade_no",
+                "ww_msg_type",
+            ),
+        ),
+        (
+            "promotion.querywwsptrans2pocket",
+            dict(partner_trade_no="order"),
+            dict(partner_trade_no="order", detail_id="单号", status="SUCCESS"),
+            (),
+        ),
+    ],
+)
+def test_wecom_pay_uses_certificate_and_both_signatures(
+    method, values, response, signed_fields
+):
+    def handle(request):
+        assert request.url.path == "/mmpaymkttransfers/" + method.replace(".", "/")
+        assert request.url.host == "api.mch.weixin.qq.com"
+        body = read_xml(request.content)
+        assert body["sign"] == signature(body)
+        assert body["mch_id"] == "merchant"
+        assert body["wxappid" if method == "sendworkwxredpack" else "appid"] == "corp"
+        if signed_fields:
+            canonical = "&".join(
+                [
+                    *(key + "=" + body[key] for key in signed_fields),
+                    "secret=work-secret",
+                ]
+            )
+            assert (
+                body["workwx_sign"]
+                == hashlib.md5(canonical.encode()).hexdigest().upper()
+            )
+        else:
+            assert "workwx_sign" not in body
+        data = dict(
+            mch_id="merchant", return_code="SUCCESS", result_code="SUCCESS", **response
+        )
+        if "redpack" in method:
+            data["sign"] = signature(data)
+        return httpx.Response(200, content=xml(data))
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as cert_http:
+        with PayV2Client(
+            appid="corp",
+            mchid="merchant",
+            api_key=V2_KEY,
+            secret_id="work-secret",
+            cert_http_client=cert_http,
+        ) as client:
+            resource = attrgetter("mmpaymkttransfers." + method)(client)
+            result = resource(**values)
+            assert result.result_code == "SUCCESS"
+    with PayV2Client(appid="corp", mchid="merchant", api_key=V2_KEY) as client:
+        with pytest.raises(ValueError, match="certificate"):
+            attrgetter("mmpaymkttransfers." + method)(client)(**values)
+
+
+WORK_REDPACK = dict(
+    mch_billno="order",
+    re_openid="recipient",
+    wishing="祝福",
+    act_name="活动",
+    remark="奖励",
+    total_amount=100,
+)
+WORK_EMPLOYEE_PAYMENT = dict(
+    partner_trade_no="order",
+    openid="member",
+    desc="报销",
+    check_name="NO_CHECK",
+    spbill_create_ip="127.0.0.1",
+    ww_msg_type="NORMAL_MSG",
+    act_name="报销",
+    amount=125,
+)
+
+
+@pytest.mark.parametrize(
+    ("method", "values", "field"),
+    [
+        (
+            "sendworkwxredpack",
+            {**WORK_REDPACK, "sender_name": "活动", "agentid": "1"},
+            "sender_name",
+        ),
+        ("sendworkwxredpack", {**WORK_REDPACK, "total_amount": "99"}, "scene_id"),
+        (
+            "sendworkwxredpack",
+            {**WORK_REDPACK, "total_amount": 20001, "scene_id": " "},
+            "scene_id",
+        ),
+        ("sendworkwxredpack", {**WORK_REDPACK, "total_amount": "1.00"}, "total_amount"),
+        (
+            "promotion.paywwsptrans2pocket",
+            {**WORK_EMPLOYEE_PAYMENT, "check_name": "FORCE_CHECK"},
+            "re_user_name",
+        ),
+        (
+            "promotion.paywwsptrans2pocket",
+            {
+                **WORK_EMPLOYEE_PAYMENT,
+                "check_name": "FORCE_CHECK",
+                "re_user_name": "  ",
+            },
+            "re_user_name",
+        ),
+        (
+            "promotion.paywwsptrans2pocket",
+            {
+                **WORK_EMPLOYEE_PAYMENT,
+                "ww_msg_type": "APPROVAL_MSG",
+                "approval_type": 1,
+            },
+            "approval_number",
+        ),
+        (
+            "promotion.paywwsptrans2pocket",
+            {
+                **WORK_EMPLOYEE_PAYMENT,
+                "ww_msg_type": "APPROVAL_MSG",
+                "approval_number": "ticket",
+            },
+            "approval_type",
+        ),
+        (
+            "promotion.paywwsptrans2pocket",
+            {
+                **WORK_EMPLOYEE_PAYMENT,
+                "ww_msg_type": "APPROVAL_MSG",
+                "approval_number": "ticket",
+                "approval_type": "2",
+            },
+            "approval_type",
+        ),
+    ],
+)
+def test_wecom_pay_rejects_inconsistent_fields_before_signing(method, values, field):
+    with PayV2Client(appid="corp", mchid="merchant", api_key=V2_KEY) as client:
+        with pytest.raises(ValueError, match=field):
+            attrgetter(method)(client.mmpaymkttransfers)(**values)
+
+
+@pytest.mark.parametrize(
+    ("method", "values"),
+    [
+        ("sendworkwxredpack", {**WORK_REDPACK, "total_amount": "00100"}),
+        (
+            "sendworkwxredpack",
+            {
+                **WORK_REDPACK,
+                "total_amount": 20000,
+                "sender_name": "活动",
+                "agentid": "",
+            },
+        ),
+        (
+            "sendworkwxredpack",
+            {
+                **WORK_REDPACK,
+                "total_amount": "99",
+                "scene_id": "PRODUCT_4",
+                "agentid": "1",
+            },
+        ),
+        (
+            "sendworkwxredpack",
+            {**WORK_REDPACK, "total_amount": 20001, "scene_id": "PRODUCT_4"},
+        ),
+        (
+            "promotion.paywwsptrans2pocket",
+            {
+                **WORK_EMPLOYEE_PAYMENT,
+                "amount": "00125",
+                "check_name": "FORCE_CHECK",
+                "re_user_name": "张三",
+                "ww_msg_type": "APPROVAL_MSG",
+                "approval_number": "000123",
+                "approval_type": "1",
+            },
+        ),
+    ],
+)
+def test_wecom_pay_signs_valid_conditional_fields_as_supplied(method, values):
+    def handle(request):
+        sent = read_xml(request.content)
+        for key, value in values.items():
+            if value == "":
+                assert key not in sent
+            else:
+                assert sent[key] == str(value)
+        assert sent["sign"] == signature(sent)
+        data = {
+            "return_code": "SUCCESS",
+            "result_code": "SUCCESS",
+            "mch_id": "merchant",
+        }
+        if method == "sendworkwxredpack":
+            data.update(
+                wxappid="corp",
+                mch_billno="order",
+                re_openid="recipient",
+                total_amount=sent["total_amount"],
+            )
+            data["sign"] = signature(data)
+        else:
+            data.update(
+                partner_trade_no="order",
+                payment_no="payment",
+                payment_time="2026-12-01",
+            )
+        return httpx.Response(200, content=xml(data))
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as http:
+        with PayV2Client(
+            appid="corp",
+            mchid="merchant",
+            api_key=V2_KEY,
+            secret_id="work-secret",
+            cert_http_client=http,
+        ) as client:
+            assert (
+                attrgetter(method)(client.mmpaymkttransfers)(**values).result_code
+                == "SUCCESS"
+            )

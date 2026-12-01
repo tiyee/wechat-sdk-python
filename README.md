@@ -57,6 +57,29 @@ with OfficialAccountClient(
     print(result.tagid_list)
 ```
 
+## 企业微信
+
+企业自建应用使用 `WorkClient`。将企业 ID 写入环境变量 `CORPID`，将自建应用的 Secret 写入 `APP_SECRET`。客户端会自动获取并缓存 `access_token`。
+
+下面的示例向一位成员发送文本消息。`AGENT_ID` 是同一应用的 AgentId，`USERID` 是该应用可见范围内成员的账号。
+
+```python
+from os import environ
+
+from wechat_sdk.work import WorkClient
+
+with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as client:
+    result = client.message.send(
+        agentid=int(environ["AGENT_ID"]),
+        touser=environ["USERID"],
+        msgtype="text",
+        text={"content": "这是一条来自自建应用的测试消息。"},
+    )
+    print(result.msgid)
+```
+
+接入代开发应用、第三方应用、服务商、智能机器人或智能硬件时，按调用身份选择客户端。[各身份的凭据配置](docs/usage.md#企业微信) · [服务端接口与权限清单](docs/work-api.md)
+
 ## 微信支付 V3 服务商收款
 
 服务商用自己的 AppID、商户号、API 证书和私钥创建 `PayV3Client`，并配置微信支付公钥用于验签。同一个客户端可以为多个子商户收款。下单、查单和关单时，均传入原订单所属的子商户号 `sub_mchid`。[客户端配置示例](docs/usage.md#微信支付)
@@ -104,9 +127,10 @@ def create_miniapp_payment(
 | 公众号 | [模板消息](docs/usage.md#发送模板消息) · [素材与网页授权](docs/usage.md#素材与网页授权) | [订阅号](docs/official-account-api.md#订阅号) · [服务号](docs/official-account-api.md#服务号) |
 | 微信小店 | [角色选择与佣金单查询](docs/usage.md#微信小店接口) | [商家、达人、带货机构和供货商接口](docs/store-api-inventory.md) |
 | 视频号 | [客户端与账号凭据](docs/usage.md#选择客户端) | [基础、直播、橱窗与本地生活接口](docs/channels-api-inventory.md) |
+| 企业微信 | [自建、代开发、第三方及服务商配置](docs/usage.md#企业微信) | [服务端接口和权限](docs/work-api.md) |
 | 微信支付与 x402 | [Native 下单](docs/usage.md#微信支付) · [服务商收款](#微信支付-v3-服务商收款) · [支付接入示例](docs/pay.md) | [支付接口与普通商户产品目录](docs/pay-api.md) |
 
-开放平台、企业微信和其他业务的导入方式见[客户端列表](docs/usage.md#选择客户端)。接入时可查阅[返回值与异常](docs/usage.md#返回值与异常)、[凭据与通信加密](docs/usage.md#凭据与通信加密)及[调用尚未封装的接口](docs/usage.md#调用尚未封装的接口)。
+开放平台和其他业务的导入方式见[客户端列表](docs/usage.md#选择客户端)。接入时可查阅[返回值与异常](docs/usage.md#返回值与异常)、[凭据与通信加密](docs/usage.md#凭据与通信加密)及[调用尚未封装的接口](docs/usage.md#调用尚未封装的接口)。
 
 ## 回调
 

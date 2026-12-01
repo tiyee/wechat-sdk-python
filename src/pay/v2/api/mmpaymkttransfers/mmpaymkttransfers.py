@@ -1,15 +1,20 @@
-from typing import Any, Callable, Union, overload
+from typing import Any, Callable, Optional, Union, overload
 
 import httpx
 
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import fields
-from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
+from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource, xml_positive_int
 from wechat_sdk.pay.v2.models.mmpaymkttransfers import (
     GetHbInfoResponse,
     SendRedPackResponse,
 )
+from wechat_sdk.pay.v2.models.mmpaymkttransfers.mmpaymkttransfers import (
+    WorkRedpackQueryResponse,
+)
+
+from .promotion import PromotionAPI
 
 
 class MmPayMktTransfersAPI(V2Resource):
@@ -207,4 +212,88 @@ class MmPayMktTransfersAPI(V2Resource):
             "/mmpaymkttransfers/gethbinfo",
             fields(mch_billno=mch_billno, bill_type=bill_type, **options),
             default_processor=response_parser(GetHbInfoResponse),
+        )
+
+    def _init_children(self):
+        self.promotion = PromotionAPI(self.client)
+
+    def sendworkwxredpack(
+        self,
+        *,
+        mch_billno: str,
+        re_openid: str,
+        total_amount: Union[int, str],
+        wishing: str,
+        act_name: str,
+        remark: str,
+        sender_name: Optional[str] = None,
+        agentid: Optional[Union[int, str]] = None,
+        scene_id: Optional[str] = None,
+        **options: Union[int, str],
+    ) -> SendRedPackResponse:
+        """接口英文名：sendworkwxredpack
+
+        该接口用于向企业成员发放企业红包。
+
+        :type mch_billno: str
+        :type re_openid: str
+        :type total_amount: Union[int, str]
+        :type wishing: str
+        :type act_name: str
+        :type remark: str
+        :param sender_name: 个人名义发放时使用的发送者名称，与 agentid 互斥。
+        :type sender_name: Optional[str]
+        :param agentid: 企业应用名义发放时使用的应用 ID。
+        :type agentid: Optional[Union[int, str]]
+        :param scene_id: 红包场景，金额低于 100 分或高于 20000 分时必填。
+        :type scene_id: Optional[str]
+        :type options: Union[int, str]
+        :returns: SendRedPackResponse 对象，包含商户订单号、收款人和金额。
+        :rtype: SendRedPackResponse
+
+        https://developer.work.weixin.qq.com/document/path/90275
+        """
+        if sender_name == "":
+            sender_name = None
+        if agentid == "":
+            agentid = None
+        if sender_name is not None and agentid is not None:
+            raise ValueError("sender_name and agentid are mutually exclusive")
+        amount = xml_positive_int(total_amount, "total_amount")
+        if not 100 <= amount <= 20000 and not (
+            isinstance(scene_id, str) and scene_id.strip()
+        ):
+            raise ValueError("scene_id is required outside the 100–20000 fen range")
+        return self._call(
+            "/mmpaymkttransfers/sendworkwxredpack",
+            dict(
+                mch_billno=mch_billno,
+                re_openid=re_openid,
+                total_amount=total_amount,
+                wishing=wishing,
+                act_name=act_name,
+                remark=remark,
+                sender_name=sender_name,
+                agentid=agentid,
+                scene_id=scene_id,
+                **options,
+            ),
+            default_processor=response_parser(SendRedPackResponse),
+        )
+
+    def queryworkwxredpack(self, *, mch_billno: str) -> WorkRedpackQueryResponse:
+        """接口英文名：queryworkwxredpack
+
+        该接口用于查询企业红包订单的领取状态。
+
+        :type mch_billno: str
+        :returns: WorkRedpackQueryResponse 对象，包含红包单号和状态。
+        :rtype: WorkRedpackQueryResponse
+
+        https://developer.work.weixin.qq.com/document/path/90276
+        """
+        return self._call(
+            "/mmpaymkttransfers/queryworkwxredpack",
+            {"mch_billno": mch_billno},
+            default_processor=response_parser(WorkRedpackQueryResponse),
         )

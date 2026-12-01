@@ -41,7 +41,35 @@ from .frontend import PayV2Frontend
 from .response_decoder import ResponseDecoder, _xml_fields
 from .result_processor import ResultProcessor
 
+_WORK_REDPACK = "/mmpaymkttransfers/sendworkwxredpack"
+_WORK_PAYMENT = "/mmpaymkttransfers/promotion/paywwsptrans2pocket"
+_WORK_PAYMENT_QUERY = "/mmpaymkttransfers/promotion/querywwsptrans2pocket"
+_WORK_SIGNATURE_FIELDS = {
+    _WORK_REDPACK: (
+        "act_name",
+        "mch_billno",
+        "mch_id",
+        "nonce_str",
+        "re_openid",
+        "total_amount",
+        "wxappid",
+    ),
+    _WORK_PAYMENT: (
+        "amount",
+        "appid",
+        "desc",
+        "mch_id",
+        "nonce_str",
+        "openid",
+        "partner_trade_no",
+        "ww_msg_type",
+    ),
+}
 _CERT_PATHS = {
+    _WORK_REDPACK,
+    _WORK_PAYMENT,
+    _WORK_PAYMENT_QUERY,
+    "/mmpaymkttransfers/queryworkwxredpack",
     "/secapi/pay/reverse",
     "/secapi/pay/refund",
     "/pay/downloadfundflow",
@@ -50,6 +78,8 @@ _CERT_PATHS = {
 }
 _FILES = {"/pay/downloadbill", "/pay/downloadfundflow"}
 _UNSIGNED = {
+    _WORK_PAYMENT,
+    _WORK_PAYMENT_QUERY,
     "/mmpaymkttransfers/sendredpack",
     "/mmpaymkttransfers/gethbinfo",
     "/payitil/report",
@@ -95,6 +125,7 @@ class PayV2Client(PayResources, ClientSession):
         appid: str,
         mchid: str,
         api_key: str,
+        secret_id: Optional[str] = None,
         http_client=None,
         cert_http_client=None,
         cert=None,
@@ -104,6 +135,7 @@ class PayV2Client(PayResources, ClientSession):
             raise ValueError("V2 appid, mchid and api_key are required")
         if cert is not None and cert_http_client is not None:
             raise ValueError("Provide cert or cert_http_client")
+        self.secret_id = secret_id
         self._key = api_key
         self._cert_client = cert_http_client
         self._owns_cert = cert is not None
@@ -192,7 +224,11 @@ class PayV2Client(PayResources, ClientSession):
                 params[name] = json.dumps(
                     params[name], ensure_ascii=False, separators=(",", ":")
                 )
-        app_key = "wxappid" if path.endswith("/sendredpack") else "appid"
+        app_key = (
+            "wxappid"
+            if path.endswith("/sendredpack") or path == _WORK_REDPACK
+            else "appid"
+        )
         if {
             "appid",
             "wxappid",
@@ -222,6 +258,17 @@ class PayV2Client(PayResources, ClientSession):
             or path == "/tools/authcodetoopenid"
         ) and algorithm != "MD5":
             raise ValueError("This V2 endpoint requires MD5")
+        if path in _WORK_SIGNATURE_FIELDS:
+            if "workwx_sign" in params or algorithm != "MD5":
+                raise ValueError("The client computes WeCom V2 signatures using MD5")
+            secret = self._require_credential("secret_id")
+            pairs = [
+                f"{k}={params[k]}"
+                for k in _WORK_SIGNATURE_FIELDS[path]
+                if params.get(k) not in (None, "")
+            ]
+            message = "&".join([*pairs, "secret=" + secret]).encode()
+            params["workwx_sign"] = hashlib.md5(message).hexdigest().upper()
         params["sign"] = self.sign(params, algorithm)
         response = send_http(
             self,
@@ -296,7 +343,11 @@ class PayV2Client(PayResources, ClientSession):
                 )
             ):
                 raise PayV2CryptoError("Invalid V2 response signature")
-        app_key = "wxappid" if path.endswith("/sendredpack") else "appid"
+        app_key = (
+            "wxappid"
+            if path.endswith("/sendredpack") or path == _WORK_REDPACK
+            else "appid"
+        )
         if (
             data.get("mch_id", self.mchid) != self.mchid
             or data.get(app_key, self.appid) != self.appid
