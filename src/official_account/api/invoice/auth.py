@@ -11,10 +11,10 @@ from wechat_sdk.official_account.models.invoice.auth import (
     InvoiceBizGetAuthDataResponse,
     InvoiceBizGetAuthUrlRequest,
     InvoiceBizGetAuthUrlResponse,
-    InvoicebizrejectinsertRequest,
+    InvoiceBizRejectInsertRequest,
     InvoiceBizSetAttrParams,
-    InvoicebizsetattrRequest,
-    InvoicebizsetattrResponse,
+    InvoiceBizSetAttrRequest,
+    InvoiceBizSetAttrResponse,
     StatusResponse,
 )
 
@@ -24,7 +24,7 @@ from ...base_api import OfficialAccountAPI
 
 class InvoiceAuthAPI(OfficialAccountAPI):
     @validate_request
-    def getticket(self, *, type: str = "wx_card") -> GetTicketResponse:
+    def get_ticket(self, *, type: str = "wx_card") -> GetTicketResponse:
         """接口英文名：getTicket
 
         该接口用于获取微信卡券签名所需的临时票据，用于发票授权。
@@ -48,7 +48,7 @@ class InvoiceAuthAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def invoicebizgetauthdata(
+    def invoice_biz_get_auth_data(
         self, order_id: str, s_pappid: str
     ) -> InvoiceBizGetAuthDataResponse:
         """接口英文名：invoiceBizGetAuthData
@@ -78,7 +78,7 @@ class InvoiceAuthAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def invoicebizrejectinsert(
+    def invoice_biz_reject_insert(
         self,
         s_pappid: str,
         order_id: str,
@@ -110,7 +110,7 @@ class InvoiceAuthAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/card/invoice/rejectinsert",
-            json=InvoicebizrejectinsertRequest(
+            json=InvoiceBizRejectInsertRequest(
                 s_pappid=s_pappid, order_id=order_id, reason=reason, url=url
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
@@ -119,7 +119,7 @@ class InvoiceAuthAPI(OfficialAccountAPI):
 
 class AuthAPI(InvoiceAuthAPI):
     @validate_request
-    def invoicebizgetauthurl(
+    def invoice_biz_get_auth_url(
         self,
         s_pappid: str,
         order_id: str,
@@ -175,14 +175,14 @@ class AuthAPI(InvoiceAuthAPI):
         )
 
     @validate_request
-    def invoicebizsetattr(
+    def invoice_biz_set_attr(
         self,
         action: str,
         *,
         auth_field: Optional[JSON] = None,
         paymch_info: Optional[JSON] = None,
         contact: Optional[JSON] = None,
-    ) -> InvoicebizsetattrResponse:
+    ) -> InvoiceBizSetAttrResponse:
         """接口英文名：invoicebizsetattr
 
         该接口用于查询或设置开票授权页和商户信息。
@@ -207,8 +207,8 @@ class AuthAPI(InvoiceAuthAPI):
             - phone（str，联系电话）
 
         :type contact: Optional[JSON]
-        :returns: InvoicebizsetattrResponse 对象，包含 auth_field、paymch_info、contact。
-        :rtype: InvoicebizsetattrResponse
+        :returns: InvoiceBizSetAttrResponse 对象，包含 auth_field、paymch_info、contact。
+        :rtype: InvoiceBizSetAttrResponse
 
         适用账号：服务号（可调用）。
         按 action 传对应的字段，查询操作发送空 JSON 对象。
@@ -219,8 +219,8 @@ class AuthAPI(InvoiceAuthAPI):
             "POST",
             "/card/invoice/setbizattr",
             params=parse_query(InvoiceBizSetAttrParams, {"action": action}),
-            json=InvoicebizsetattrRequest(
+            json=InvoiceBizSetAttrRequest(
                 auth_field=auth_field, paymch_info=paymch_info, contact=contact
             ).to_payload(),
-            result_processor=response_parser(InvoicebizsetattrResponse),
+            result_processor=response_parser(InvoiceBizSetAttrResponse),
         )

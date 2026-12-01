@@ -6,23 +6,23 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetLeadsinfobyrequestidUserDataLeadsData(BaseResponse):
+class GetLeadsInfoByRequestIdUserDataLeadsData(BaseResponse):
     title: Optional[str] = Field(None, description="标题")
     value: Optional[str] = Field(None, description="值")
 
 
-class GetLeadsinfobyrequestidUserData(BaseResponse):
+class GetLeadsInfoByRequestIdUserData(BaseResponse):
     anchor_nickname: Optional[str] = Field(None, description="名称")
     live_start_time: Optional[int] = Field(None, description="直播开始时间")
     live_description: Optional[str] = Field(None, description="直播描述")
     close_flag: Optional[JSONNumber] = Field(None, description="关闭标识")
-    leads_data: Optional[list[GetLeadsinfobyrequestidUserDataLeadsData]] = Field(
+    leads_data: Optional[list[GetLeadsInfoByRequestIdUserDataLeadsData]] = Field(
         None, description="线索数据"
     )
 
 
-class GetLeadsinfobyrequestidResponse(BaseResponse):
-    user_data: Optional[list[GetLeadsinfobyrequestidUserData]] = Field(
+class GetLeadsInfoByRequestIdResponse(BaseResponse):
+    user_data: Optional[list[GetLeadsInfoByRequestIdUserData]] = Field(
         None, description="用户留资信息列表"
     )
     last_buffer: Optional[str] = Field(
@@ -31,16 +31,16 @@ class GetLeadsinfobyrequestidResponse(BaseResponse):
     continue_flag: Optional[bool] = Field(None, description="是否还有留资信息")
 
 
-class GetLeadsinfobycomponentidUserData(BaseResponse):
+class GetLeadsInfoByComponentIdUserData(BaseResponse):
     anchor_nickname: Optional[str] = Field(None, description="主播昵称")
     live_start_time: Optional[int] = Field(None, description="直播开始时间")
-    leads_data: Optional[list[GetLeadsinfobyrequestidUserDataLeadsData]] = Field(
+    leads_data: Optional[list[GetLeadsInfoByRequestIdUserDataLeadsData]] = Field(
         None, description="线索数据"
     )
 
 
-class GetLeadsinfobycomponentidResponse(BaseResponse):
-    user_data: Optional[list[GetLeadsinfobycomponentidUserData]] = Field(
+class GetLeadsInfoByComponentIdResponse(BaseResponse):
+    user_data: Optional[list[GetLeadsInfoByComponentIdUserData]] = Field(
         None, description="用户留资信息列表"
     )
     last_buffer: Optional[str] = Field(
@@ -103,7 +103,7 @@ class GetLeadsComponentIdResponse(BaseResponse):
     continue_flag: Optional[bool] = Field(None, description="是否还有留资组件Id")
 
 
-class GetLeadsinfobyrequestidRequest(BaseRequest):
+class GetLeadsInfoByRequestIdRequest(BaseRequest):
     request_id: str = Field(description="用于查询某个留资组件某场直播收集的留资信息。")
     last_buffer: Optional[str] = Field(
         None,
@@ -112,7 +112,7 @@ class GetLeadsinfobyrequestidRequest(BaseRequest):
     version: int = Field(description="接口版本号。")
 
 
-class GetLeadsinfobycomponentidRequest(BaseRequest):
+class GetLeadsInfoByComponentIdRequest(BaseRequest):
     leads_component_id: str = Field(
         description="用于查询某个留资组件某段时间内收集的留资信息。"
     )

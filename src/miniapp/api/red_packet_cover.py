@@ -9,7 +9,7 @@ from wechat_sdk.miniapp.models.red_packet_cover import (
 
 class RedPacketCoverAPI(MiniAppAPI):
     @validate_request
-    def getredpacketcoverurl(
+    def get_red_packet_cover_url(
         self, openid: str, ctoken: str
     ) -> GetRedPacketCoverUrlResponse:
         """接口英文名：getRedPacketCoverUrl

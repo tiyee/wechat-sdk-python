@@ -64,7 +64,7 @@ class DraftManageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def draft_batchget(
+    def draft_batch_get(
         self,
         offset: int,
         count: int,
@@ -214,7 +214,7 @@ class DraftManageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getdraft(self, media_id: str) -> GetDraftResponse:
+    def get_draft(self, media_id: str) -> GetDraftResponse:
         """接口英文名：getDraft
 
         该接口用于根据素材 ID 读取草稿内容。

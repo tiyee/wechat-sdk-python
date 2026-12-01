@@ -4,26 +4,26 @@ from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cityservice.elder_medical import (
-    CityServiceGetMedrealnameRequest,
-    CityServiceGetMedrealnameResponse,
+    CityServiceGetMedRealNameRequest,
+    CityServiceGetMedRealNameResponse,
     CityServiceGetMsgRelationRequest,
     CityServiceGetMsgRelationResponse,
-    IntpEldermedGetHospnoticelistRequest,
-    IntpEldermedGetHospnoticelistResponse,
-    IntpEldermedPublichopsnoticeRequest,
-    IntpEldermedPublichopsnoticeResponse,
+    IntpElderMedGetHospNoticeListRequest,
+    IntpElderMedGetHospNoticeListResponse,
+    IntpElderMedPublicHopsNoticeRequest,
+    IntpElderMedPublicHopsNoticeResponse,
     PreviewHopsNoticeRequest,
     PreviewHopsNoticeResponse,
-    SetHopsnoticeRequest,
-    SetHopsnoticeResponse,
+    SetHopsNoticeRequest,
+    SetHopsNoticeResponse,
 )
 
 
 class ElderMedicalAPI(MiniAppAPI):
     @validate_request
-    def cityservice_getmedrealname(
+    def city_service_get_med_real_name(
         self, app_id: str, open_id: str, wxmed_authcode: str
-    ) -> CityServiceGetMedrealnameResponse:
+    ) -> CityServiceGetMedRealNameResponse:
         """接口英文名：cityservice_getmedrealname
 
         该接口用于查询用户实名API。
@@ -34,8 +34,8 @@ class ElderMedicalAPI(MiniAppAPI):
         :type open_id: str
         :param wxmed_authcode: 实名信息code，对应url中的wxmed_authcode，有效期10分钟。
         :type wxmed_authcode: str
-        :returns: CityServiceGetMedrealnameResponse 对象，包含 cipher_real_name、cipher_algorithm、key_version、app_id 等字段。
-        :rtype: CityServiceGetMedrealnameResponse
+        :returns: CityServiceGetMedRealNameResponse 对象，包含 cipher_real_name、cipher_algorithm、key_version、app_id 等字段。
+        :rtype: CityServiceGetMedRealNameResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -45,14 +45,14 @@ class ElderMedicalAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cityservice/getmedrealname",
-            json=CityServiceGetMedrealnameRequest(
+            json=CityServiceGetMedRealNameRequest(
                 app_id=app_id, open_id=open_id, wxmed_authcode=wxmed_authcode
             ).to_payload(),
-            result_processor=response_parser(CityServiceGetMedrealnameResponse),
+            result_processor=response_parser(CityServiceGetMedRealNameResponse),
         )
 
     @validate_request
-    def cityservice_getmsgrelation(
+    def city_service_get_msg_relation(
         self, business_id: str, open_id: str
     ) -> CityServiceGetMsgRelationResponse:
         """接口英文名：cityservice_getmsgrelation
@@ -81,9 +81,9 @@ class ElderMedicalAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intp_eldermed_gethospnoticelist(
+    def intp_elder_med_get_hosp_notice_list(
         self, app_id: str, notice_type: int
-    ) -> IntpEldermedGetHospnoticelistResponse:
+    ) -> IntpElderMedGetHospNoticeListResponse:
         """接口英文名：intp_eldermed_gethospnoticelist
 
         该接口用于查询所有公告。
@@ -92,8 +92,8 @@ class ElderMedicalAPI(MiniAppAPI):
         :type app_id: str
         :param notice_type: 公告类型。
         :type notice_type: int
-        :returns: IntpEldermedGetHospnoticelistResponse 对象，包含 notice_list、preview_openid。
-        :rtype: IntpEldermedGetHospnoticelistResponse
+        :returns: IntpElderMedGetHospNoticeListResponse 对象，包含 notice_list、preview_openid。
+        :rtype: IntpElderMedGetHospNoticeListResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -103,16 +103,16 @@ class ElderMedicalAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/intp/eldermedical/gethospnoticelist",
-            json=IntpEldermedGetHospnoticelistRequest(
+            json=IntpElderMedGetHospNoticeListRequest(
                 app_id=app_id, notice_type=notice_type
             ).to_payload(),
-            result_processor=response_parser(IntpEldermedGetHospnoticelistResponse),
+            result_processor=response_parser(IntpElderMedGetHospNoticeListResponse),
         )
 
     @validate_request
-    def intp_eldermed_publichopsnotice(
+    def intp_elder_med_public_hops_notice(
         self, app_id: str, notice_type: int, notice_id: int
-    ) -> IntpEldermedPublichopsnoticeResponse:
+    ) -> IntpElderMedPublicHopsNoticeResponse:
         """接口英文名：intp_eldermed_publichopsnotice
 
         该接口用于正式发布公告。
@@ -123,8 +123,8 @@ class ElderMedicalAPI(MiniAppAPI):
         :type notice_type: int
         :param notice_id: 公告ID。
         :type notice_id: int
-        :returns: IntpEldermedPublichopsnoticeResponse 对象中的 notice_id 表示公告ID。
-        :rtype: IntpEldermedPublichopsnoticeResponse
+        :returns: IntpElderMedPublicHopsNoticeResponse 对象中的 notice_id 表示公告ID。
+        :rtype: IntpElderMedPublicHopsNoticeResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -134,14 +134,14 @@ class ElderMedicalAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/intp/eldermedical/publichopsnotice",
-            json=IntpEldermedPublichopsnoticeRequest(
+            json=IntpElderMedPublicHopsNoticeRequest(
                 app_id=app_id, notice_type=notice_type, notice_id=notice_id
             ).to_payload(),
-            result_processor=response_parser(IntpEldermedPublichopsnoticeResponse),
+            result_processor=response_parser(IntpElderMedPublicHopsNoticeResponse),
         )
 
     @validate_request
-    def previewhopsnotice(
+    def preview_hops_notice(
         self,
         app_id: str,
         notice_type: int,
@@ -185,14 +185,14 @@ class ElderMedicalAPI(MiniAppAPI):
         )
 
     @validate_request
-    def sethopsnotice(
+    def set_hops_notice(
         self,
         app_id: str,
         notice_type: int,
         notice_content: str,
         *,
         notice_id: Optional[int] = None,
-    ) -> SetHopsnoticeResponse:
+    ) -> SetHopsNoticeResponse:
         """接口英文名：sethopsnotice
 
         该接口用于添加公告草稿。
@@ -205,8 +205,8 @@ class ElderMedicalAPI(MiniAppAPI):
         :type notice_content: str
         :param notice_id: 公告ID，不传notice_id则新增一条草稿，传notice_id不新增，会覆盖指定草稿的内容。
         :type notice_id: Optional[int]
-        :returns: SetHopsnoticeResponse 对象中的 notice_id 表示草稿ID。
-        :rtype: SetHopsnoticeResponse
+        :returns: SetHopsNoticeResponse 对象中的 notice_id 表示草稿ID。
+        :rtype: SetHopsNoticeResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -216,11 +216,11 @@ class ElderMedicalAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/intp/eldermedical/sethopsnotice",
-            json=SetHopsnoticeRequest(
+            json=SetHopsNoticeRequest(
                 app_id=app_id,
                 notice_type=notice_type,
                 notice_content=notice_content,
                 notice_id=notice_id,
             ).to_payload(),
-            result_processor=response_parser(SetHopsnoticeResponse),
+            result_processor=response_parser(SetHopsNoticeResponse),
         )

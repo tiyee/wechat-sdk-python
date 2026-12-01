@@ -1,6 +1,7 @@
 """Pluggable storage for access tokens and tickets."""
 
 import json
+from threading import Lock
 from time import time
 from typing import (
     TYPE_CHECKING,
@@ -38,12 +39,21 @@ class MemoryTokenStore:
 
     def __init__(self) -> None:
         self._values: Dict[str, str] = {}
+        self._lock = Lock()
 
     def get(self, key: str) -> Optional[str]:
-        return self._values.get(key)
+        with self._lock:
+            return self._values.get(key)
 
     def set(self, key: str, value: str) -> None:
-        self._values[key] = value
+        with self._lock:
+            self._values[key] = value
+
+    def discard_if_equal(self, key: str, value: str) -> None:
+        """Remove the rejected credential only if it is still current."""
+        with self._lock:
+            if self._values.get(key) == value:
+                del self._values[key]
 
 
 def _cached_access_token(
@@ -61,7 +71,7 @@ def _cached_access_token(
     key = f"stable_access_token:{app_id}"
     record = store.get(key)
     now = time()
-    if record is not None:
+    if record:
         cached = json.loads(record)
         if now < cached["refresh_at"]:
             return cached["access_token"]
@@ -84,13 +94,13 @@ def add_access_token(
     url: httpx.URL,
     options: dict,
     fetch: Optional[Callable[[], str]] = None,
-) -> None:
-    """Add a token only when neither the caller nor the HTTP client supplied one."""
+) -> Optional[str]:
+    """Return the injected token, or None if the caller supplied the credential."""
     params = url.params.merge(options.get("params") or {})
     if "access_token" in params or "access_token" in client._client.params:
         if "access_token" in url.params and options.get("params"):
             options["params"] = params
-        return
+        return None
     token = None
     if fetch is not None:
         token = fetch()
@@ -98,3 +108,4 @@ def add_access_token(
         token = client.token_store.get("access_token")
     if token is not None:
         options["params"] = params.set("access_token", token)
+    return token

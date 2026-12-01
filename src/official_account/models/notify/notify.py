@@ -25,21 +25,21 @@ class GetCategoryResponse(BaseResponse):
     data: Optional[list[GetCategoryData]] = Field(None, description="类目列表")
 
 
-class GetPubnewtemplatekeywordsData(BaseResponse):
+class GetPubNewTemplateKeywordsData(BaseResponse):
     kid: Optional[JSONNumber] = Field(None, description="关键词 id，选用模板时需要")
     name: Optional[str] = Field(None, description="关键词内容")
     example: Optional[str] = Field(None, description="关键词内容对应的示例")
     rule: Optional[str] = Field(None, description="参数类型")
 
 
-class GetPubnewtemplatekeywordsResponse(BaseResponse):
+class GetPubNewTemplateKeywordsResponse(BaseResponse):
     count: Optional[int] = Field(None, description="模版标题列表总数")
-    data: Optional[list[GetPubnewtemplatekeywordsData]] = Field(
+    data: Optional[list[GetPubNewTemplateKeywordsData]] = Field(
         None, description="关键词列表"
     )
 
 
-class GetPubNewTemplatetitlesData(BaseResponse):
+class GetPubNewTemplateTitlesData(BaseResponse):
     tid: Optional[JSONNumber] = Field(None, description="模版标题 id")
     title: Optional[str] = Field(None, description="模版标题")
     type: Optional[int] = Field(
@@ -50,9 +50,9 @@ class GetPubNewTemplatetitlesData(BaseResponse):
     )
 
 
-class GetPubNewTemplatetitlesResponse(BaseResponse):
+class GetPubNewTemplateTitlesResponse(BaseResponse):
     count: Optional[int] = Field(None, description="模版标题列表总数")
-    data: Optional[list[GetPubNewTemplatetitlesData]] = Field(
+    data: Optional[list[GetPubNewTemplateTitlesData]] = Field(
         None, description="模板标题列表"
     )
 
@@ -93,7 +93,7 @@ class AddWxaNewTemplateRequest(BaseRequest):
     sceneDesc: str = Field(max_length=15, description="服务场景描述，15个字以内。")
 
 
-class DelwxanewtemplateRequest(BaseRequest):
+class DelWxaNewTemplateRequest(BaseRequest):
     priTmplId: str = Field(description="要删除的模板id。")
 
 

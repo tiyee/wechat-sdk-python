@@ -11,13 +11,13 @@ from wechat_sdk.store.models.shop.league.promoter import (
     GetTalentProductDataRequest,
     GetTalentProductDataResponse,
     StatusResponse,
-    UpdatetalentRequest,
+    UpdateTalentRequest,
 )
 
 
 class PromoterAPI(StoreAPI):
     @validate_request
-    def getpromoter(
+    def get_promoter(
         self,
         *,
         talent_appid: Optional[str] = None,
@@ -46,7 +46,7 @@ class PromoterAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromoterlist(
+    def get_promoter_list(
         self, *, page_size: int, page_index: Optional[int] = 1
     ) -> GetPromoterListResponse:
         """接口英文名：getpromoterlist
@@ -72,7 +72,7 @@ class PromoterAPI(StoreAPI):
         )
 
     @validate_request
-    def gettalentproductdata(
+    def get_talent_product_data(
         self,
         *,
         get_data_type: int,
@@ -110,7 +110,7 @@ class PromoterAPI(StoreAPI):
         )
 
     @validate_request
-    def updatetalent(
+    def update_talent(
         self, *, talent_appid: str, upd_talent_type: int
     ) -> StatusResponse:
         """接口英文名：updatetalent
@@ -129,7 +129,7 @@ class PromoterAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/talent/update",
-            json=UpdatetalentRequest(
+            json=UpdateTalentRequest(
                 talent_appid=talent_appid, upd_talent_type=upd_talent_type
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

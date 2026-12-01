@@ -225,12 +225,12 @@ class GetAllBrandsLogicRequest(BaseRequest):
     )
 
 
-class CancelauditbrandlogicRequest(BaseRequest):
+class CancelAuditBrandLogicRequest(BaseRequest):
     brand_id: str = Field(description="品牌库中的品牌编号。")
     audit_id: str = Field(description="要撤销的审核单 ID，提交审核成功后返回。")
 
 
-class DeletebrandlogicRequest(BaseRequest):
+class DeleteBrandLogicRequest(BaseRequest):
     brand_id: str = Field(description="品牌库中的品牌编号。")
 
 

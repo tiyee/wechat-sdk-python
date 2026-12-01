@@ -5,11 +5,11 @@ from typing import Optional
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.qrcode.qrcodejump import (
-    QrcodeJumpAddRequest,
-    QrcodeJumpDeleteRequest,
-    QrcodeJumpGetRequest,
+    QrCodeJumpAddRequest,
+    QrCodeJumpDeleteRequest,
+    QrCodeJumpGetRequest,
     QrCodeJumpGetResponse,
-    QrcodeJumpPublishRequest,
+    QrCodeJumpPublishRequest,
     StatusResponse,
 )
 
@@ -18,7 +18,7 @@ from ...base_api import OfficialAccountAPI
 
 class QRCodeJumpAPI(OfficialAccountAPI):
     @validate_request
-    def qrcodejumpadd(
+    def qr_code_jump_add(
         self,
         prefix: str,
         path: str,
@@ -58,7 +58,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/wxopen/qrcodejumpadd",
-            json=QrcodeJumpAddRequest(
+            json=QrCodeJumpAddRequest(
                 prefix=prefix,
                 appid=appid,
                 path=path,
@@ -71,7 +71,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def qrcodejumpdelete(
+    def qr_code_jump_delete(
         self,
         prefix: str,
         *,
@@ -96,12 +96,12 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/wxopen/qrcodejumpdelete",
-            json=QrcodeJumpDeleteRequest(prefix=prefix, appid=appid).to_payload(),
+            json=QrCodeJumpDeleteRequest(prefix=prefix, appid=appid).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def qrcodejumpget(
+    def qr_code_jump_get(
         self,
         *,
         appid: Optional[str] = None,
@@ -135,7 +135,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/wxopen/qrcodejumpget",
-            json=QrcodeJumpGetRequest(
+            json=QrCodeJumpGetRequest(
                 appid=appid,
                 get_type=get_type,
                 prefix_list=prefix_list,
@@ -146,7 +146,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def qrcodejumppublish(self, prefix: str) -> StatusResponse:
+    def qr_code_jump_publish(self, prefix: str) -> StatusResponse:
         """接口英文名：qrcodeJumpPublish
 
         该接口用于发布已配置的跳转规则，使匹配的二维码可以打开正式版小程序页面。
@@ -164,6 +164,6 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/wxopen/qrcodejumppublish",
-            json=QrcodeJumpPublishRequest(prefix=prefix).to_payload(),
+            json=QrCodeJumpPublishRequest(prefix=prefix).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

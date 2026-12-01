@@ -20,13 +20,13 @@ class AddEntityShopResponse(BaseResponse):
     data: Optional[AddEntityShopData] = Field(None, description="新增信息")
 
 
-class CreateNewpoidData(BaseResponse):
+class CreateNewPoiIdData(BaseResponse):
     base_id: Optional[int] = Field(None, description="审核单id")
     rich_id: Optional[int] = Field(None, description="门店资料标识")
 
 
-class CreateNewpoidResponse(BaseResponse):
-    data: Optional[CreateNewpoidData] = Field(None, description="数据")
+class CreateNewPoiIdResponse(BaseResponse):
+    data: Optional[CreateNewPoiIdData] = Field(None, description="数据")
 
 
 class GetDistrictListResultLocation(BaseResponse):
@@ -69,25 +69,25 @@ class GetWxaStoreAuditInfoResponse(BaseResponse):
     data: Optional[GetWxaStoreAuditInfoData] = Field(None, description="审核结果")
 
 
-class GetWxastorecatelistDataAllCategoryInfoCategoriesQualifyExterListInnerList(
+class GetWxaStoreCateListDataAllCategoryInfoCategoriesQualifyExterListInnerList(
     BaseResponse
 ):
     name: Optional[str] = Field(None, description="资质名称")
 
 
-class GetWxastorecatelistDataAllCategoryInfoCategoriesQualifyExterList(BaseResponse):
+class GetWxaStoreCateListDataAllCategoryInfoCategoriesQualifyExterList(BaseResponse):
     inner_list: Optional[
-        list[GetWxastorecatelistDataAllCategoryInfoCategoriesQualifyExterListInnerList]
+        list[GetWxaStoreCateListDataAllCategoryInfoCategoriesQualifyExterListInnerList]
     ] = Field(None, description="分组内的资质条件")
 
 
-class GetWxastorecatelistDataAllCategoryInfoCategoriesQualify(BaseResponse):
+class GetWxaStoreCateListDataAllCategoryInfoCategoriesQualify(BaseResponse):
     exter_list: Optional[
-        list[GetWxastorecatelistDataAllCategoryInfoCategoriesQualifyExterList]
+        list[GetWxaStoreCateListDataAllCategoryInfoCategoriesQualifyExterList]
     ] = Field(None, description="资质条件分组")
 
 
-class GetWxastorecatelistDataAllCategoryInfoCategories(BaseResponse):
+class GetWxaStoreCateListDataAllCategoryInfoCategories(BaseResponse):
     id: Optional[int] = Field(None, description="类目id")
     level: Optional[JSONNumber] = Field(
         None, description="类目的级别，一级或者二级类目"
@@ -99,26 +99,26 @@ class GetWxastorecatelistDataAllCategoryInfoCategories(BaseResponse):
     name: Optional[str] = Field(None, description="类目名称")
     children: Optional[list[int]] = Field(None, description="子节点")
     father: Optional[int] = Field(None, description="父节点")
-    qualify: Optional[GetWxastorecatelistDataAllCategoryInfoCategoriesQualify] = Field(
+    qualify: Optional[GetWxaStoreCateListDataAllCategoryInfoCategoriesQualify] = Field(
         None, description="类目资质要求"
     )
     scene: Optional[int] = Field(None, description="业务场景")
 
 
-class GetWxastorecatelistDataAllCategoryInfo(BaseResponse):
-    categories: Optional[list[GetWxastorecatelistDataAllCategoryInfoCategories]] = (
+class GetWxaStoreCateListDataAllCategoryInfo(BaseResponse):
+    categories: Optional[list[GetWxaStoreCateListDataAllCategoryInfoCategories]] = (
         Field(None, description="类目列表")
     )
 
 
-class GetWxastorecatelistData(BaseResponse):
-    all_category_info: Optional[GetWxastorecatelistDataAllCategoryInfo] = Field(
+class GetWxaStoreCateListData(BaseResponse):
+    all_category_info: Optional[GetWxaStoreCateListDataAllCategoryInfo] = Field(
         None, description="类目信息"
     )
 
 
-class GetWxastorecatelistResponse(BaseResponse):
-    data: Optional[GetWxastorecatelistData] = Field(None, description="数据")
+class GetWxaStoreCateListResponse(BaseResponse):
+    data: Optional[GetWxaStoreCateListData] = Field(None, description="数据")
 
 
 class NewGetPoiBusinessBaseInfoPhotoList(BaseResponse):
@@ -270,7 +270,7 @@ class AddEntityShopRequest(BaseRequest):
     )
 
 
-class ApplywxastoreRequest(BaseRequest):
+class ApplyWxaStoreRequest(BaseRequest):
     first_catid: int = Field(description="一级类目id。")
     second_catid: int = Field(description="二级类目id。")
     headimg_mediaid: str = Field(
@@ -287,7 +287,7 @@ class ApplywxastoreRequest(BaseRequest):
     other_files: Optional[str] = Field(None, description="补充材料，临时素材mediaid。")
 
 
-class CreateNewpoidRequest(BaseRequest):
+class CreateNewPoiIdRequest(BaseRequest):
     name: str = Field(description="名字。")
     longitude: str = Field(description="经度。")
     latitude: str = Field(description="纬度。")
@@ -310,14 +310,14 @@ class GetWxaStoreAuditInfoRequest(BaseRequest):
     audit_id: int = Field(description="审核单id。")
 
 
-class ModifywxastoreRequest(BaseRequest):
+class ModifyWxaStoreRequest(BaseRequest):
     headimg_mediaid: str = Field(
         description="门店头像的临时素材mediaid，不改可传空值。"
     )
     intro: str = Field(description="门店小程序的介绍，不改可传空值。")
 
 
-class NewdelpoiRequest(BaseRequest):
+class NewDelPoiRequest(BaseRequest):
     poi_id: str = Field(description="为门店小程序添加门店，审核成功后返回的门店id。")
 
 

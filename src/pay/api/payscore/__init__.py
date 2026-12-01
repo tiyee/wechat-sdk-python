@@ -1,8 +1,8 @@
 from wechat_sdk.pay._resource import PayResource
 
-from .serviceorder import ServiceorderAPI
+from .serviceorder import ServiceOrderAPI
 
 
-class PayscoreAPI(PayResource):
+class PayScoreAPI(PayResource):
     def _init_children(self) -> None:
-        self.serviceorder = ServiceorderAPI(self.client)
+        self.service_order = ServiceOrderAPI(self.client)

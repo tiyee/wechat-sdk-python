@@ -13,11 +13,11 @@ from wechat_sdk.miniapp.models.minidrama.usagedata import (
 )
 
 
-class UsagedataAPI(MiniAppAPI):
+class UsageDataAPI(MiniAppAPI):
     DOWNLOAD_HOSTS = ("log-download.cdn.qcloud.com",)
 
     @validate_request
-    def getcdnlogs(
+    def get_cdn_logs(
         self,
         start_time: int,
         end_time: int,
@@ -64,7 +64,7 @@ class UsagedataAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getcdnusagedata(
+    def get_cdn_usage_data(
         self,
         start_time: int,
         end_time: int,
@@ -105,7 +105,7 @@ class UsagedataAPI(MiniAppAPI):
         )
 
     @validate_request
-    def listpackages(
+    def list_packages(
         self,
         status: int,
         offset: int,

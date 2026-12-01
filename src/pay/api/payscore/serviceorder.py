@@ -19,7 +19,7 @@ from wechat_sdk.pay.models.payscore.serviceorder import (
 )
 
 
-class ServiceorderAPI(PayResource):
+class ServiceOrderAPI(PayResource):
     @validate_request
     def create_order(
         self,

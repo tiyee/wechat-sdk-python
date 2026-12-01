@@ -5,7 +5,7 @@ from pydantic import Field
 from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 from wechat_sdk.store.models.shop.league._shared import (
-    ListSpupromotiontalentsListBaseTalentInfo,
+    ListSpuPromotionTalentsListBaseTalentInfo,
 )
 
 
@@ -24,7 +24,7 @@ class GetPromoterTalentFeatureInfo(BaseResponse):
 
 
 class GetPromoterTalent(BaseResponse):
-    base_talent_info: Optional[ListSpupromotiontalentsListBaseTalentInfo] = Field(
+    base_talent_info: Optional[ListSpuPromotionTalentsListBaseTalentInfo] = Field(
         None, description="带货者基础信息"
     )
     data: Optional[GetPromoterTalentData] = Field(None, description="带货者数据信息")
@@ -107,6 +107,6 @@ class GetTalentProductDataRequest(BaseRequest):
     talent_appid: str = Field(description="带货者appid。")
 
 
-class UpdatetalentRequest(BaseRequest):
+class UpdateTalentRequest(BaseRequest):
     talent_appid: str = Field(description="带货者appid。")
     upd_talent_type: int = Field(description="编辑操作类型。")

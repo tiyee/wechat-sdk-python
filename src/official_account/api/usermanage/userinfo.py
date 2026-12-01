@@ -7,7 +7,7 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.usermanage.userinfo import (
     BatchBlacklistRequest,
     BatchUnblacklistRequest,
-    BatchUserinfoRequest,
+    BatchUserInfoRequest,
     BatchUserInfoResponse,
     GetBlacklistRequest,
     GetBlacklistResponse,
@@ -25,7 +25,7 @@ from ...base_api import OfficialAccountAPI
 
 class UserInfoAPI(OfficialAccountAPI):
     @validate_request
-    def batchblacklist(self, openid_list: list[str]) -> StatusResponse:
+    def batch_blacklist(self, openid_list: list[str]) -> StatusResponse:
         """接口英文名：batchBlacklist
 
         该接口用于按 OpenID 批量将用户加入账号黑名单。
@@ -49,7 +49,7 @@ class UserInfoAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def batchunblacklist(self, openid_list: list[str]) -> StatusResponse:
+    def batch_unblacklist(self, openid_list: list[str]) -> StatusResponse:
         """接口英文名：batchUnblacklist
 
         该接口用于按 OpenID 批量将用户移出账号黑名单。
@@ -73,7 +73,7 @@ class UserInfoAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def batchuserinfo(self, user_list: list[JSON]) -> BatchUserInfoResponse:
+    def batch_user_info(self, user_list: list[JSON]) -> BatchUserInfoResponse:
         """接口英文名：batchUserinfo
 
         该接口用于根据一组 OpenID 批量查询用户基本信息。
@@ -97,12 +97,12 @@ class UserInfoAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/info/batchget",
-            json=BatchUserinfoRequest(user_list=user_list).to_payload(),
+            json=BatchUserInfoRequest(user_list=user_list).to_payload(),
             result_processor=response_parser(BatchUserInfoResponse),
         )
 
     @validate_request
-    def getblacklist(
+    def get_blacklist(
         self, *, begin_openid: Optional[str] = None
     ) -> GetBlacklistResponse:
         """接口英文名：getBlacklist
@@ -128,7 +128,7 @@ class UserInfoAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getfans(self, *, next_openid: Optional[str] = None) -> GetFansResponse:
+    def get_fans(self, *, next_openid: Optional[str] = None) -> GetFansResponse:
         """接口英文名：getFans
 
         该接口用于分页获取关注当前账号的用户 OpenID。
@@ -152,7 +152,7 @@ class UserInfoAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def updateremark(self, openid: str, remark: str) -> StatusResponse:
+    def update_remark(self, openid: str, remark: str) -> StatusResponse:
         """接口英文名：updateRemark
 
         该接口用于为指定关注者设置备注名。
@@ -179,7 +179,7 @@ class UserInfoAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def userinfo(
+    def user_info(
         self,
         openid: str,
         *,

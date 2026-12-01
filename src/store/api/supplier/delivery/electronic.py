@@ -4,32 +4,32 @@ from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.delivery.electronic import (
-    EwaybillAddSubOrderRequest,
-    EwaybillAddSubOrderResponse,
-    EwaybillBatchPrintOrderRequest,
-    EwaybillBatchPrintOrderResponse,
-    EwaybillCancelOrderRequest,
-    EwaybillCancelOrderResponse,
-    EwaybillCreateOrderRequest,
-    EwaybillCreateOrderResponse,
-    EwaybillCreateTemplateRequest,
-    EwaybillCreateTemplateResponse,
-    EwaybillDeltemplateRequest,
-    EwaybillGetAcctRequest,
-    EwaybillGetAcctResponse,
-    EwaybillGetDeliveryListRequest,
-    EwaybillGetDeliveryListResponse,
-    EwaybillGetOrderRequest,
-    EwaybillGetOrderResponse,
-    EwaybillGetTemplatebyidRequest,
-    EwaybillGetTemplatebyidResponse,
-    EwaybillGetTemplateConfigResponse,
-    EwaybillGetTemplateRequest,
-    EwaybillGetTemplateResponse,
-    EwaybillPrecreateorderRequest,
-    EwaybillPrecreateorderResponse,
-    EwaybillPrintorderRequest,
-    EwaybillUpdatetemplateRequest,
+    EWaybillAddSubOrderRequest,
+    EWaybillAddSubOrderResponse,
+    EWaybillBatchPrintOrderRequest,
+    EWaybillBatchPrintOrderResponse,
+    EWaybillCancelOrderRequest,
+    EWaybillCancelOrderResponse,
+    EWaybillCreateOrderRequest,
+    EWaybillCreateOrderResponse,
+    EWaybillCreateTemplateRequest,
+    EWaybillCreateTemplateResponse,
+    EWaybillDelTemplateRequest,
+    EWaybillGetAcctRequest,
+    EWaybillGetAcctResponse,
+    EWaybillGetDeliveryListRequest,
+    EWaybillGetDeliveryListResponse,
+    EWaybillGetOrderRequest,
+    EWaybillGetOrderResponse,
+    EWaybillGetTemplateByIdRequest,
+    EWaybillGetTemplateByIdResponse,
+    EWaybillGetTemplateConfigResponse,
+    EWaybillGetTemplateRequest,
+    EWaybillGetTemplateResponse,
+    EWaybillPreCreateOrderRequest,
+    EWaybillPreCreateOrderResponse,
+    EWaybillPrintOrderRequest,
+    EWaybillUpdateTemplateRequest,
     GetDeliveryCompanyListNewRequest,
     GetDeliveryCompanyListNewResponse,
     GetPrintContentSupplierRequest,
@@ -40,28 +40,28 @@ from wechat_sdk.store.models.supplier.delivery.electronic import (
 
 class ElectronicAPI(StoreAPI):
     @validate_request
-    def ewaybill_get_template_config(
+    def e_waybill_get_template_config(
         self,
-    ) -> EwaybillGetTemplateConfigResponse:
+    ) -> EWaybillGetTemplateConfigResponse:
         """接口英文名：ewaybill_get_template_config
 
         该接口用于获取面单标准模板。
 
-        :returns: 包含 config 的 EwaybillGetTemplateConfigResponse 对象。
-        :rtype: EwaybillGetTemplateConfigResponse
+        :returns: 包含 config 的 EWaybillGetTemplateConfigResponse 对象。
+        :rtype: EWaybillGetTemplateConfigResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_get_template_config.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/template/config",
-            result_processor=response_parser(EwaybillGetTemplateConfigResponse),
+            result_processor=response_parser(EWaybillGetTemplateConfigResponse),
         )
 
     @validate_request
-    def ewaybill_createtemplate(
+    def e_waybill_create_template(
         self, *, delivery_id: str, info: JSON
-    ) -> EwaybillCreateTemplateResponse:
+    ) -> EWaybillCreateTemplateResponse:
         """接口英文名：ewaybill_createtemplate
 
         该接口用于新增面单模板。
@@ -77,22 +77,22 @@ class ElectronicAPI(StoreAPI):
             - options（对象列表，模板信息选项，总数必须为8个，顺序按照数组序）
 
         :type info: JSON
-        :returns: EwaybillCreateTemplateResponse 对象，包含 delivery_id、template_id。
-        :rtype: EwaybillCreateTemplateResponse
+        :returns: EWaybillCreateTemplateResponse 对象，包含 delivery_id、template_id。
+        :rtype: EWaybillCreateTemplateResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_createtemplate.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/template/create",
-            json=EwaybillCreateTemplateRequest(
+            json=EWaybillCreateTemplateRequest(
                 delivery_id=delivery_id, info=info
             ).to_payload(),
-            result_processor=response_parser(EwaybillCreateTemplateResponse),
+            result_processor=response_parser(EWaybillCreateTemplateResponse),
         )
 
     @validate_request
-    def ewaybill_deltemplate(
+    def e_waybill_del_template(
         self, *, delivery_id: str, template_id: str
     ) -> StatusResponse:
         """接口英文名：ewaybill_deltemplate
@@ -111,14 +111,14 @@ class ElectronicAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/template/delete",
-            json=EwaybillDeltemplateRequest(
+            json=EWaybillDelTemplateRequest(
                 delivery_id=delivery_id, template_id=template_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def ewaybill_updatetemplate(
+    def e_waybill_update_template(
         self, *, delivery_id: str, info: JSON
     ) -> StatusResponse:
         """接口英文名：ewaybill_updatetemplate
@@ -145,38 +145,38 @@ class ElectronicAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/template/update",
-            json=EwaybillUpdatetemplateRequest(
+            json=EWaybillUpdateTemplateRequest(
                 delivery_id=delivery_id, info=info
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def ewaybill_gettemplate(
+    def e_waybill_get_template(
         self, *, delivery_id: Optional[str] = None
-    ) -> EwaybillGetTemplateResponse:
+    ) -> EWaybillGetTemplateResponse:
         """接口英文名：ewaybill_gettemplate
 
         该接口用于获取面单模板信息。
 
         :param delivery_id: 快递公司编码。
         :type delivery_id: Optional[str]
-        :returns: EwaybillGetTemplateResponse 对象中的 total_template 表示所有快递公司模板信息汇总。
-        :rtype: EwaybillGetTemplateResponse
+        :returns: EWaybillGetTemplateResponse 对象中的 total_template 表示所有快递公司模板信息汇总。
+        :rtype: EWaybillGetTemplateResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_gettemplate.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/template/get",
-            json=EwaybillGetTemplateRequest(delivery_id=delivery_id).to_payload(),
-            result_processor=response_parser(EwaybillGetTemplateResponse),
+            json=EWaybillGetTemplateRequest(delivery_id=delivery_id).to_payload(),
+            result_processor=response_parser(EWaybillGetTemplateResponse),
         )
 
     @validate_request
-    def ewaybill_gettemplatebyid(
+    def e_waybill_get_template_by_id(
         self, *, delivery_id: str, template_id: str
-    ) -> EwaybillGetTemplatebyidResponse:
+    ) -> EWaybillGetTemplateByIdResponse:
         """接口英文名：ewaybill_gettemplatebyid
 
         该接口用于根据模板ID获取面单模板信息。
@@ -185,22 +185,22 @@ class ElectronicAPI(StoreAPI):
         :type delivery_id: str
         :param template_id: 模板id。
         :type template_id: str
-        :returns: EwaybillGetTemplatebyidResponse 对象中的 template_info 表示模板信息。
-        :rtype: EwaybillGetTemplatebyidResponse
+        :returns: EWaybillGetTemplateByIdResponse 对象中的 template_info 表示模板信息。
+        :rtype: EWaybillGetTemplateByIdResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_gettemplatebyid.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/template/getbyid",
-            json=EwaybillGetTemplatebyidRequest(
+            json=EWaybillGetTemplateByIdRequest(
                 delivery_id=delivery_id, template_id=template_id
             ).to_payload(),
-            result_processor=response_parser(EwaybillGetTemplatebyidResponse),
+            result_processor=response_parser(EWaybillGetTemplateByIdResponse),
         )
 
     @validate_request
-    def ewaybill_getacct(
+    def e_waybill_get_acct(
         self,
         *,
         need_balance: bool,
@@ -209,7 +209,7 @@ class ElectronicAPI(StoreAPI):
         status: Optional[int] = None,
         offset: Optional[int] = 0,
         acct_id: Optional[str] = None,
-    ) -> EwaybillGetAcctResponse:
+    ) -> EWaybillGetAcctResponse:
         """接口英文名：ewaybill_getacct
 
         该接口用于查询开通的电子面单网点/账号信息。
@@ -226,15 +226,15 @@ class ElectronicAPI(StoreAPI):
         :type offset: Optional[int]
         :param acct_id: 物流账号编码：每绑定一个物流商网点/月结账号分配一个acct_id。
         :type acct_id: Optional[str]
-        :returns: EwaybillGetAcctResponse 对象，包含 total_num、account_list。
-        :rtype: EwaybillGetAcctResponse
+        :returns: EWaybillGetAcctResponse 对象，包含 total_num、account_list。
+        :rtype: EWaybillGetAcctResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_getacct.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/account/get",
-            json=EwaybillGetAcctRequest(
+            json=EWaybillGetAcctRequest(
                 delivery_id=delivery_id,
                 need_balance=need_balance,
                 status=status,
@@ -242,11 +242,11 @@ class ElectronicAPI(StoreAPI):
                 limit=limit,
                 acct_id=acct_id,
             ).to_payload(),
-            result_processor=response_parser(EwaybillGetAcctResponse),
+            result_processor=response_parser(EWaybillGetAcctResponse),
         )
 
     @validate_request
-    def getdeliverycompanylistnew(
+    def get_delivery_company_list_new(
         self, *, ewaybill_only: bool
     ) -> GetDeliveryCompanyListNewResponse:
         """接口英文名：getdeliverycompanylistnew
@@ -270,9 +270,9 @@ class ElectronicAPI(StoreAPI):
         )
 
     @validate_request
-    def ewaybill_getdeliverylist(
+    def e_waybill_get_delivery_list(
         self, *, delivery_id: Optional[str] = None, status: Optional[int] = None
-    ) -> EwaybillGetDeliveryListResponse:
+    ) -> EWaybillGetDeliveryListResponse:
         """接口英文名：ewaybill_getdeliverylist
 
         该接口用于查询开通的快递公司列表。
@@ -281,22 +281,22 @@ class ElectronicAPI(StoreAPI):
         :type delivery_id: Optional[str]
         :param status: 状态过滤, 不填则全选。
         :type status: Optional[int]
-        :returns: EwaybillGetDeliveryListResponse 对象，包含 shop_id、list。
-        :rtype: EwaybillGetDeliveryListResponse
+        :returns: EWaybillGetDeliveryListResponse 对象，包含 shop_id、list。
+        :rtype: EWaybillGetDeliveryListResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_getdeliverylist.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/delivery/get",
-            json=EwaybillGetDeliveryListRequest(
+            json=EWaybillGetDeliveryListRequest(
                 delivery_id=delivery_id, status=status
             ).to_payload(),
-            result_processor=response_parser(EwaybillGetDeliveryListResponse),
+            result_processor=response_parser(EWaybillGetDeliveryListResponse),
         )
 
     @validate_request
-    def ewaybill_precreateorder(
+    def e_waybill_pre_create_order(
         self,
         *,
         delivery_id: str,
@@ -306,7 +306,7 @@ class ElectronicAPI(StoreAPI):
         shop_id: str,
         site_code: Optional[str] = None,
         remark: Optional[str] = None,
-    ) -> EwaybillPrecreateorderResponse:
+    ) -> EWaybillPreCreateOrderResponse:
         """接口英文名：ewaybill_precreateorder
 
         该接口用于为电子面单预取号。
@@ -340,15 +340,15 @@ class ElectronicAPI(StoreAPI):
         :type site_code: Optional[str]
         :param remark: 备注。
         :type remark: Optional[str]
-        :returns: EwaybillPrecreateorderResponse 对象中的 ewaybill_order_id 表示电子面单订单id，用于取号接口请求参数。
-        :rtype: EwaybillPrecreateorderResponse
+        :returns: EWaybillPreCreateOrderResponse 对象中的 ewaybill_order_id 表示电子面单订单id，用于取号接口请求参数。
+        :rtype: EWaybillPreCreateOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_precreateorder.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/order/precreate",
-            json=EwaybillPrecreateorderRequest(
+            json=EWaybillPreCreateOrderRequest(
                 delivery_id=delivery_id,
                 site_code=site_code,
                 ewaybill_acct_id=ewaybill_acct_id,
@@ -357,11 +357,11 @@ class ElectronicAPI(StoreAPI):
                 remark=remark,
                 shop_id=shop_id,
             ).to_payload(),
-            result_processor=response_parser(EwaybillPrecreateorderResponse),
+            result_processor=response_parser(EWaybillPreCreateOrderResponse),
         )
 
     @validate_request
-    def ewaybill_createorder(
+    def e_waybill_create_order(
         self,
         *,
         ewaybill_order_id: str,
@@ -377,7 +377,7 @@ class ElectronicAPI(StoreAPI):
         order_vas_list: Optional[List[JSON]] = None,
         ext_info: Optional[JSON] = None,
         delivery_info: Optional[JSON] = None,
-    ) -> EwaybillCreateOrderResponse:
+    ) -> EWaybillCreateOrderResponse:
         """接口英文名：ewaybill_createorder
 
         该接口用于为电子面单申请运单号。
@@ -443,15 +443,15 @@ class ElectronicAPI(StoreAPI):
             - subpackage_list（对象列表，包裹的体积和重量信息，顺丰支持该字段）
 
         :type delivery_info: Optional[JSON]
-        :returns: EwaybillCreateOrderResponse 对象，包含 ewaybill_order_id、waybill_id、delivery_error_msg、print_info 等字段。
-        :rtype: EwaybillCreateOrderResponse
+        :returns: EWaybillCreateOrderResponse 对象，包含 ewaybill_order_id、waybill_id、delivery_error_msg、print_info 等字段。
+        :rtype: EWaybillCreateOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_createorder.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/order/create",
-            json=EwaybillCreateOrderRequest(
+            json=EWaybillCreateOrderRequest(
                 ewaybill_order_id=ewaybill_order_id,
                 delivery_id=delivery_id,
                 site_code=site_code,
@@ -466,11 +466,11 @@ class ElectronicAPI(StoreAPI):
                 ext_info=ext_info,
                 delivery_info=delivery_info,
             ).to_payload(),
-            result_processor=response_parser(EwaybillCreateOrderResponse),
+            result_processor=response_parser(EWaybillCreateOrderResponse),
         )
 
     @validate_request
-    def ewaybill_addsuborder(
+    def e_waybill_add_sub_order(
         self,
         *,
         ewaybill_order_id: int,
@@ -482,7 +482,7 @@ class ElectronicAPI(StoreAPI):
         template_id: Optional[str] = None,
         subpackage_list: Optional[List[JSON]] = None,
         sub_order_ext_info: Optional[str] = None,
-    ) -> EwaybillAddSubOrderResponse:
+    ) -> EWaybillAddSubOrderResponse:
         """接口英文名：ewaybill_addsuborder
 
         该接口用于为已取号的电子面单追加子件。
@@ -513,15 +513,15 @@ class ElectronicAPI(StoreAPI):
         :type subpackage_list: Optional[List[JSON]]
         :param sub_order_ext_info: 子订单扩展信息。
         :type sub_order_ext_info: Optional[str]
-        :returns: EwaybillAddSubOrderResponse 对象，包含 delivery_error_msg、waybill_id、waybill_id_list、print_info 等字段。
-        :rtype: EwaybillAddSubOrderResponse
+        :returns: EWaybillAddSubOrderResponse 对象，包含 delivery_error_msg、waybill_id、waybill_id_list、print_info 等字段。
+        :rtype: EWaybillAddSubOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_addsuborder.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/order/addsuborder",
-            json=EwaybillAddSubOrderRequest(
+            json=EWaybillAddSubOrderRequest(
                 ewaybill_order_id=ewaybill_order_id,
                 waybill_id=waybill_id,
                 delivery_id=delivery_id,
@@ -532,13 +532,13 @@ class ElectronicAPI(StoreAPI):
                 subpackage_list=subpackage_list,
                 sub_order_ext_info=sub_order_ext_info,
             ).to_payload(),
-            result_processor=response_parser(EwaybillAddSubOrderResponse),
+            result_processor=response_parser(EWaybillAddSubOrderResponse),
         )
 
     @validate_request
-    def ewaybill_cancelorder(
+    def e_waybill_cancel_order(
         self, *, ewaybill_order_id: str, delivery_id: str, waybill_id: str
-    ) -> EwaybillCancelOrderResponse:
+    ) -> EWaybillCancelOrderResponse:
         """接口英文名：ewaybill_cancelorder
 
         该接口用于取消电子面单订单。
@@ -549,42 +549,44 @@ class ElectronicAPI(StoreAPI):
         :type delivery_id: str
         :param waybill_id: 快递单号。
         :type waybill_id: str
-        :returns: EwaybillCancelOrderResponse 对象中的 delivery_error_msg 表示快递公司错误码。
-        :rtype: EwaybillCancelOrderResponse
+        :returns: EWaybillCancelOrderResponse 对象中的 delivery_error_msg 表示快递公司错误码。
+        :rtype: EWaybillCancelOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_cancelorder.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/order/cancel",
-            json=EwaybillCancelOrderRequest(
+            json=EWaybillCancelOrderRequest(
                 ewaybill_order_id=ewaybill_order_id,
                 delivery_id=delivery_id,
                 waybill_id=waybill_id,
             ).to_payload(),
-            result_processor=response_parser(EwaybillCancelOrderResponse),
+            result_processor=response_parser(EWaybillCancelOrderResponse),
         )
 
     @validate_request
-    def ewaybill_getorder(self, *, ewaybill_order_id: str) -> EwaybillGetOrderResponse:
+    def e_waybill_get_order(
+        self, *, ewaybill_order_id: str
+    ) -> EWaybillGetOrderResponse:
         """接口英文名：ewaybill_getorder
 
         该接口用于查询面单详情。
 
         :param ewaybill_order_id: 电子面单订单id，全局唯一id。
         :type ewaybill_order_id: str
-        :returns: EwaybillGetOrderResponse 对象中的 order_info 表示电子面单列表。
-        :rtype: EwaybillGetOrderResponse
+        :returns: EWaybillGetOrderResponse 对象中的 order_info 表示电子面单列表。
+        :rtype: EWaybillGetOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_getorder.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/order/get",
-            json=EwaybillGetOrderRequest(
+            json=EWaybillGetOrderRequest(
                 ewaybill_order_id=ewaybill_order_id
             ).to_payload(),
-            result_processor=response_parser(EwaybillGetOrderResponse),
+            result_processor=response_parser(EWaybillGetOrderResponse),
         )
 
     @validate_request
@@ -622,7 +624,7 @@ class ElectronicAPI(StoreAPI):
         )
 
     @validate_request
-    def ewaybill_printorder(
+    def e_waybill_print_order(
         self,
         *,
         ewaybill_order_id: str,
@@ -650,7 +652,7 @@ class ElectronicAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/order/print",
-            json=EwaybillPrintorderRequest(
+            json=EWaybillPrintOrderRequest(
                 ewaybill_order_id=ewaybill_order_id,
                 delivery_id=delivery_id,
                 waybill_id=waybill_id,
@@ -660,9 +662,9 @@ class ElectronicAPI(StoreAPI):
         )
 
     @validate_request
-    def ewaybill_batchprintorder(
+    def e_waybill_batch_print_order(
         self, *, req_list: List[JSON]
-    ) -> EwaybillBatchPrintOrderResponse:
+    ) -> EWaybillBatchPrintOrderResponse:
         """接口英文名：ewaybill_batchprintorder
 
         该接口用于批量打印通知。
@@ -676,14 +678,14 @@ class ElectronicAPI(StoreAPI):
             - re_print（数值，1 补打单成功 0 首次打单成功）
 
         :type req_list: List[JSON]
-        :returns: EwaybillBatchPrintOrderResponse 对象，包含 succ_ewaybill_order_id、fail_ewaybill_order_id。
-        :rtype: EwaybillBatchPrintOrderResponse
+        :returns: EWaybillBatchPrintOrderResponse 对象，包含 succ_ewaybill_order_id、fail_ewaybill_order_id。
+        :rtype: EWaybillBatchPrintOrderResponse
 
         https://developers.weixin.qq.com/doc/store/supplier/api/delivery/electronic/api_ewaybill_batchprintorder.md
         """
         return self._request(
             "POST",
             "/channels/ec/logistics/ewaybill/biz/order/batchprint",
-            json=EwaybillBatchPrintOrderRequest(req_list=req_list).to_payload(),
-            result_processor=response_parser(EwaybillBatchPrintOrderResponse),
+            json=EWaybillBatchPrintOrderRequest(req_list=req_list).to_payload(),
+            result_processor=response_parser(EWaybillBatchPrintOrderResponse),
         )

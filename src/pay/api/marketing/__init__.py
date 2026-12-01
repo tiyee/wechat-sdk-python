@@ -2,11 +2,11 @@ from wechat_sdk.pay._resource import PayResource
 
 from .favor import FavorAPI
 from .partnerships import PartnershipsAPI
-from .paygiftactivity import PaygiftactivityAPI
+from .paygiftactivity import PayGiftActivityAPI
 
 
 class MarketingAPI(PayResource):
     def _init_children(self) -> None:
         self.favor = FavorAPI(self.client)
         self.partnerships = PartnershipsAPI(self.client)
-        self.paygiftactivity = PaygiftactivityAPI(self.client)
+        self.pay_gift_activity = PayGiftActivityAPI(self.client)

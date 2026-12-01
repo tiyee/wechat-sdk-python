@@ -28,7 +28,7 @@ from wechat_sdk.store.models.shop.compass import (
 
 class CompassAPI(StoreAPI):
     @validate_request
-    def getshopfinderauthorizationlist(
+    def get_shop_finder_authorization_list(
         self,
     ) -> GetShopFinderAuthorizationListResponse:
         """接口英文名：getshopfinderauthorizationlist
@@ -47,7 +47,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopfinderlist(
+    def get_shop_finder_list(
         self, *, ds: str, version: Optional[str] = None
     ) -> GetShopFinderListResponse:
         """接口英文名：getshopfinderlist
@@ -71,7 +71,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopfinderoverall(self, *, ds: str) -> GetShopFinderOverallResponse:
+    def get_shop_finder_overall(self, *, ds: str) -> GetShopFinderOverallResponse:
         """接口英文名：getshopfinderoverall
 
         该接口用于获取带货数据概览。
@@ -91,7 +91,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopfinderproductlist(
+    def get_shop_finder_product_list(
         self,
         *,
         ds: str,
@@ -126,7 +126,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopfinderproductoverall(
+    def get_shop_finder_product_overall(
         self,
         *,
         ds: str,
@@ -161,7 +161,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshoplivelist(self, *, ds: str, finder_id: str) -> GetShopLiveListResponse:
+    def get_shop_live_list(self, *, ds: str, finder_id: str) -> GetShopLiveListResponse:
         """接口英文名：getshoplivelist
 
         该接口用于获取店铺开播列表。
@@ -183,7 +183,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopoverall(self, *, ds: str) -> GetShopOverallResponse:
+    def get_shop_overall(self, *, ds: str) -> GetShopOverallResponse:
         """接口英文名：getshopoverall
 
         该接口用于获取电商数据概览。
@@ -203,7 +203,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopproductdata(
+    def get_shop_product_data(
         self, *, ds: str, product_id: int
     ) -> GetShopProductDataResponse:
         """接口英文名：getshopproductdata
@@ -227,7 +227,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopproductlist(
+    def get_shop_product_list(
         self, *, ds: str, limit: Optional[int] = 10, offset: Optional[int] = None
     ) -> GetShopProductListResponse:
         """接口英文名：getshopproductlist
@@ -255,7 +255,7 @@ class CompassAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopsaleprofiledata(
+    def get_shop_sale_profile_data(
         self, *, ds: str, type: int
     ) -> GetShopSaleProfileDataResponse:
         """接口英文名：getshopsaleprofiledata

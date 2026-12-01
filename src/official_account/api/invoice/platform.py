@@ -4,9 +4,9 @@ from wechat_sdk.core.models import EmptyRequest
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.platform import (
-    InsertinvoiceRequest,
-    InsertinvoiceResponse,
-    InvoicekpupdatainvoicestatusRequest,
+    InsertInvoiceRequest,
+    InsertInvoiceResponse,
+    InvoiceKpUpdataInvoiceStatusRequest,
     InvoicePlatformCreateCardRequest,
     InvoicePlatformCreateCardResponse,
     InvoicePlatformGetPdfRequest,
@@ -22,7 +22,7 @@ from ...base_api import OfficialAccountAPI
 
 class InvoicePlatformAPI(OfficialAccountAPI):
     @validate_request
-    def invoicekpupdatainvoicestatus(
+    def invoice_kp_updata_invoice_status(
         self, card_id: str, code: str, reimburse_status: str
     ) -> StatusResponse:
         """接口英文名：invoicekpupdatainvoicestatus
@@ -47,14 +47,14 @@ class InvoicePlatformAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/card/invoice/platform/updatestatus",
-            json=InvoicekpupdatainvoicestatusRequest(
+            json=InvoiceKpUpdataInvoiceStatusRequest(
                 card_id=card_id, code=code, reimburse_status=reimburse_status
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def invoiceplatformgetpdf(
+    def invoice_platform_get_pdf(
         self, action: str, s_media_id: str
     ) -> InvoicePlatformGetPdfResponse:
         """接口英文名：invoiceplatformgetpdf
@@ -84,7 +84,7 @@ class InvoicePlatformAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def invoiceplatformsetpdf(self, pdf: File) -> InvoicePlatformSetPdfResponse:
+    def invoice_platform_set_pdf(self, pdf: File) -> InvoicePlatformSetPdfResponse:
         """接口英文名：invoiceplatformsetpdf
 
         该接口用于上传发票或消费凭证 PDF，获取关联卡券所需的文件标识。
@@ -110,7 +110,7 @@ class InvoicePlatformAPI(OfficialAccountAPI):
             )
 
     @validate_request
-    def setinvoiceurl(self) -> SetInvoiceUrlResponse:
+    def set_invoice_url(self) -> SetInvoiceUrlResponse:
         """接口英文名：setinvoiceurl
 
         该接口用于获取包含开票平台识别码的专属预开票链接。
@@ -134,9 +134,9 @@ class InvoicePlatformAPI(OfficialAccountAPI):
 
 class PlatformAPI(InvoicePlatformAPI):
     @validate_request
-    def insertinvoice(
+    def insert_invoice(
         self, order_id: str, card_id: str, appid: str, card_ext: JSON
-    ) -> InsertinvoiceResponse:
+    ) -> InsertInvoiceResponse:
         """接口英文名：insertinvoice
 
         该接口用于将用户已授权的电子发票以卡券形式放入微信卡包。
@@ -153,8 +153,8 @@ class PlatformAPI(InvoicePlatformAPI):
             - user_card（对象，用户信息结构体）
 
         :type card_ext: JSON
-        :returns: InsertinvoiceResponse 对象，包含 code、openid、unionid。
-        :rtype: InsertinvoiceResponse
+        :returns: InsertInvoiceResponse 对象，包含 code、openid、unionid。
+        :rtype: InsertInvoiceResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/platform/api_insertinvoice.html
@@ -163,14 +163,14 @@ class PlatformAPI(InvoicePlatformAPI):
         return self._request(
             "POST",
             "/card/invoice/insert",
-            json=InsertinvoiceRequest(
+            json=InsertInvoiceRequest(
                 order_id=order_id, card_id=card_id, appid=appid, card_ext=card_ext
             ).to_payload(),
-            result_processor=response_parser(InsertinvoiceResponse),
+            result_processor=response_parser(InsertInvoiceResponse),
         )
 
     @validate_request
-    def invoiceplatformcreatecard(
+    def invoice_platform_create_card(
         self, invoice_info: JSON
     ) -> InvoicePlatformCreateCardResponse:
         """接口英文名：invoiceplatformcreatecard

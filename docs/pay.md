@@ -1,6 +1,6 @@
 # 微信支付接入示例
 
-以下示例使用 README 中初始化的普通商户客户端 `client`。每次创建交易、退款、转账或授权前，先在业务系统保存对应的商户单号。网络超时时，用原单号查询微信侧的处理状态。
+收款与退款示例沿用[微信支付入门示例](usage.md#微信支付)中的普通商户客户端 `client`。每次创建交易、退款、转账或授权前，先在业务系统保存对应的商户单号。网络超时时，用原单号查询微信侧的处理状态。
 
 ## 收款与退款
 
@@ -37,13 +37,39 @@ refund = refunds.get_refund(out_refund_no=refund_no)
 
 合单查单使用 `client.combine_transactions.get_order(combine_out_trade_no=...)`。关闭合单时传入原合单号及需要关闭的 `sub_orders`。支付结果以验签后的通知或查单响应为准。
 
+## 服务商代子商户收款
+
+用服务商的 AppID、商户号和私钥创建 `PayV3Client`。同一个 Client 可以服务多个子商户，每笔下单、查单和关单都传入该笔订单的 `sub_mchid`。以下示例在子商户的小程序内收款。
+
+```python
+orders = client.partner_transactions
+prepay = orders.jsapi.prepay(
+    sub_mchid=sub_mchid,
+    sub_appid=sub_appid,
+    payer={"sub_openid": sub_openid},
+    description="商品",
+    out_trade_no=order_no,
+    amount={"total": 125},
+    notify_url=payment_notify_url,
+)
+launch = client.frontend.payment(
+    channel="miniapp", prepay_id=prepay.prepay_id, sub_appid=sub_appid
+)
+# 小程序将 launch 传给 wx.requestPayment。
+order = orders.get_order(sub_mchid=sub_mchid, out_trade_no=order_no)
+```
+
+在服务商自己的公众号或小程序内支付时，使用 `payer={"sp_openid": sp_openid}`，调起签名使用 Client 的 AppID。App、H5 和 Native 支付分别使用 `orders.app.prepay`、`orders.h5.prepay` 和 `orders.native.prepay`。子商户 App 调起支付时，给 `frontend.payment` 同时传入原订单的 `sub_appid` 和 `sub_mchid`。未支付的订单可用 `orders.close_order(sub_mchid=sub_mchid, out_trade_no=order_no)` 关闭。[微信支付服务商接入指引](https://pay.wechatpay.cn/doc/v3/partner/4012069859)
+
+服务商收款回调使用 `client.notifications.parse(headers, raw_body, scenario="partner_payment")`。SDK 验签、解密并检查服务商商户号。入账前，按原订单核对 `sub_mchid`、商户订单号、金额和币种，并按通知 ID 幂等处理。
+
 ## 账单、电子回单和图片
 
 ```python
-bill = client.bill.get_tradebill(bill_date="2026-11-20", tar_type="GZIP")
+bill = client.bill.get_trade_bill(bill_date="2026-11-20", tar_type="GZIP")
 content = client.bill.download(**bill.model_dump(exclude_unset=True))
 
-receipts = client.fund_app.mch_transfer.elecsign
+receipts = client.fund_app.mch_transfer.elec_sign
 receipts.create_receipt(out_bill_no=bill_no)
 receipt = receipts.get_receipt(out_bill_no=bill_no)
 if receipt.state == "FINISHED":
@@ -92,7 +118,7 @@ response = client.notifications.acknowledge()  # 在事务成功提交后向微�
 
 支付分详情页和发券使用 V2 签名。下文的 `v2` 是通过 `PayV2Client(appid=appid, mchid=mchid, api_key=api_v2_key)` 创建的客户端。
 
-- 支付分创单返回的 `package` 传给 `frontend.score_confirm(channel=..., package=...)`。打开详情页用 `v2.frontend.score_detail(channel=..., service_id=..., out_order_no=...)`。JSAPI 使用 `jsapi`，Android、iOS、鸿蒙使用 `app`，小程序使用 `miniapp`。旧版小程序跳转使用 `miniapp_legacy`。用户返回后，用 `client.payscore.serviceorder.get_order(service_id=..., query_id=...)` 核对订单。
+- 支付分创单返回的 `package` 传给 `frontend.score_confirm(channel=..., package=...)`。打开详情页用 `v2.frontend.score_detail(channel=..., service_id=..., out_order_no=...)`。JSAPI 使用 `jsapi`，Android、iOS、鸿蒙使用 `app`，小程序使用 `miniapp`。旧版小程序跳转使用 `miniapp_legacy`。用户返回后，用 `client.pay_score.service_order.get_order(service_id=..., query_id=...)` 核对订单。
 - 停车开通使用 `frontend.parking(channel=..., openid=..., plate_number=..., plate_color=...)`。返回后调用 `vehicle.parking.services.find` 查询开通状态。停车入场通知使用 `parking_entry`，离场扣费结果使用 `parking_payment`。垫资还款参数由 `frontend.parking_repayment(channel=..., openid=...)` 生成。
 - 发券插件使用 `v2.frontend.coupon_plugin(coupons=[{"stock_id": stock_id, "out_request_no": request_no}])` 填充 `send-coupon` 组件。H5 使用 `v2.frontend.coupon_url(stock_id=..., out_request_no=..., open_id=...)` 生成跳转链接。按发券结果核对每张券的状态，可通过 `marketing.favor.users.coupons.get_coupon` 查询详情。
 
@@ -135,14 +161,14 @@ with PayV2Client(
     api_key=api_v2_key,
     cert=("apiclient_cert.pem", "apiclient_key.pem"),
 ) as v2:
-    auth = v2.face.get_wxpayface_authinfo(
+    auth = v2.face.get_wx_pay_face_auth_info(
         rawdata=terminal_rawdata,
         device_id=device_id,
         store_id=store_id,
         store_name=store_name,
     )
     # 终端用 authinfo 换取付款码后，商户服务端再发起扣款。
-    result = v2.micropay.pay(
+    result = v2.micro_pay.pay(
         body="商品",
         total_fee=125,
         spbill_create_ip=merchant_ip,
@@ -151,6 +177,6 @@ with PayV2Client(
     )
 ```
 
-付款码扣款超时或返回 `USERPAYING`、`SYSTEMERROR` 时，保留原单号，调用 `v2.orderquery.get_order(out_trade_no=order_no)` 核对状态，再将最终结果返回终端。退款、撤销、资金账单和红包走商户证书连接。V2 退款通知将原始 XML 传给 `v2.decrypt_refund_notification`，持久化退款结果后用 `v2.refund_acknowledgement()` 返回 XML。校园离线刷脸使用 API v3 的 `offlinefacemch` 和 `offlineface` 资源。
+付款码扣款超时或返回 `USERPAYING`、`SYSTEMERROR` 时，保留原单号，调用 `v2.order_query.get_order(out_trade_no=order_no)` 核对状态，再将最终结果返回终端。退款、撤销、资金账单和红包走商户证书连接。V2 退款通知将原始 XML 传给 `v2.decrypt_refund_notification`，持久化退款结果后用 `v2.refund_acknowledgement()` 返回 XML。校园离线刷脸使用 API v3 的 `offline_face_mch` 和 `offline_face` 资源。
 
 医保一码付需要省中台先解码，再查询一码付状态并取得自费付款凭据。微信直连扣款复用上面的 V2 付款码接口。省中台或收单机构提供的实际地址、请求契约和测试环境是这一段联调的前置条件。

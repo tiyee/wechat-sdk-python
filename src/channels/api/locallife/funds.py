@@ -13,7 +13,7 @@ from wechat_sdk.core.responses import response_parser
 
 class FundsAPI(ChannelsAPI):
     @validate_request
-    def getfundsflowlist(
+    def get_funds_flow_list(
         self,
         *,
         page: Optional[int] = None,
@@ -59,7 +59,7 @@ class FundsAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getvoucherbilllist(
+    def get_voucher_bill_list(
         self, *, product_id: str, bill_date: str, page_size: int, page_ctx: str
     ) -> GetVoucherBillListResponse:
         """接口英文名：getvoucherbilllist

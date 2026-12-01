@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class EcgetbankbynumData(BaseResponse):
+class EcGetBankByNumData(BaseResponse):
     bank_code: Optional[str] = Field(None, description="银行编码")
     bank_id: Optional[int] = Field(None, description="银行联号")
     bank_name: Optional[str] = Field(None, description="银行名称（不包括支行）")
@@ -14,8 +14,8 @@ class EcgetbankbynumData(BaseResponse):
     account_bank: Optional[str] = Field(None, description="开户银行")
 
 
-class EcgetbankbynumResponse(BaseResponse):
-    data: Optional[list[EcgetbankbynumData]] = Field(None, description="银行信息")
+class EcGetBankByNumResponse(BaseResponse):
+    data: Optional[list[EcGetBankByNumData]] = Field(None, description="银行信息")
     total_count: Optional[int] = Field(None, description="总数")
 
 
@@ -72,7 +72,7 @@ class EcGetSubBranchResponse(BaseResponse):
     account_bank: Optional[str] = Field(None, description="银行名称")
 
 
-class EcgetbankbynumRequest(BaseRequest):
+class EcGetBankByNumRequest(BaseRequest):
     account_number: str = Field(description="银行卡号。")
 
 

@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class EcsgetproductcardinfoResponse(BaseResponse):
+class EcsGetProductCardInfoResponse(BaseResponse):
     product_key: Optional[str] = Field(
         None, description="商品 key，部分文章类型插入商品卡片需要该 key"
     )
@@ -15,7 +15,7 @@ class EcsgetproductcardinfoResponse(BaseResponse):
     )
 
 
-class EcsgetproductcardinfoRequest(BaseRequest):
+class EcsGetProductCardInfoRequest(BaseRequest):
     product_id: str = Field(description="商品id。")
     article_type: str = Field(
         description="文章类型，当前支持：图片消息(newspic)、图文消息(news)。"

@@ -62,9 +62,9 @@ class GetAddressRequest(BaseRequest):
     address_id: str = Field(description="地址id。")
 
 
-class UpdateaddressRequest(BaseRequest):
+class UpdateAddressRequest(BaseRequest):
     address_detail: JSONObject = Field(description="地址信息。")
 
 
-class DeleteaddressRequest(BaseRequest):
+class DeleteAddressRequest(BaseRequest):
     address_id: str = Field(description="地址id。")

@@ -6,12 +6,12 @@ from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import fields
 from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
-from wechat_sdk.pay.v2.models.mch.newcustoms import CustomdeclareredeclareResponse
+from wechat_sdk.pay.v2.models.mch.newcustoms import CustomDeclareRedeclareResponse
 
 
-class NewcustomsAPI(V2Resource):
+class NewCustomsAPI(V2Resource):
     @overload
-    def customdeclareredeclare(
+    def custom_declare_redeclare(
         self,
         *,
         customs: str,
@@ -23,7 +23,7 @@ class NewcustomsAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def customdeclareredeclare(
+    def custom_declare_redeclare(
         self,
         *,
         customs: str,
@@ -35,7 +35,7 @@ class NewcustomsAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def customdeclareredeclare(
+    def custom_declare_redeclare(
         self,
         *,
         customs: str,
@@ -47,7 +47,7 @@ class NewcustomsAPI(V2Resource):
         **options: Any,
     ) -> DecodedT: ...
     @overload
-    def customdeclareredeclare(
+    def custom_declare_redeclare(
         self,
         *,
         customs: str,
@@ -57,10 +57,10 @@ class NewcustomsAPI(V2Resource):
         response_decoder: None = None,
         result_processor: None = None,
         **options: Any,
-    ) -> CustomdeclareredeclareResponse: ...
+    ) -> CustomDeclareRedeclareResponse: ...
 
     @validate_request
-    def customdeclareredeclare(
+    def custom_declare_redeclare(
         self,
         *,
         customs: str,
@@ -68,7 +68,7 @@ class NewcustomsAPI(V2Resource):
         transaction_id: Optional[str] = None,
         out_trade_no: Optional[str] = None,
         **options: Any,
-    ) -> Union[CustomdeclareredeclareResponse, ResultT, DecodedT]:
+    ) -> Union[CustomDeclareRedeclareResponse, ResultT, DecodedT]:
         """接口英文名：POST /cgi-bin/mch/newcustoms/customdeclareredeclare
 
         该接口用于重推报关。
@@ -83,8 +83,8 @@ class NewcustomsAPI(V2Resource):
         :type out_trade_no: Optional[str]
         :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
         :type options: Any
-        :returns: 默认返回 CustomdeclareredeclareResponse 对象，包含 state、transaction_id、sub_order_no、sub_order_id 等字段。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[CustomdeclareredeclareResponse, ResultT, DecodedT]
+        :returns: 默认返回 CustomDeclareRedeclareResponse 对象，包含 state、transaction_id、sub_order_no、sub_order_id 等字段。自定义处理时返回最后一个回调的结果。
+        :rtype: Union[CustomDeclareRedeclareResponse, ResultT, DecodedT]
 
         https://pay.weixin.qq.com/doc/v2/merchant/4011985318.md
         """
@@ -101,5 +101,5 @@ class NewcustomsAPI(V2Resource):
                 out_trade_no=out_trade_no,
                 **options,
             ),
-            default_processor=response_parser(CustomdeclareredeclareResponse),
+            default_processor=response_parser(CustomDeclareRedeclareResponse),
         )

@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import Field
+from pydantic import AwareDatetime, Field
 
 from wechat_sdk.core.models import BaseResponse
 
@@ -16,8 +16,8 @@ class GetCertificatesDataEncryptCertificate(BaseResponse):
 
 class GetCertificatesData(BaseResponse):
     serial_no: str = Field(min_length=1, description="微信支付平台证书的序列号")
-    effective_time: Optional[int] = Field(None, description="证书启用时间")
-    expire_time: Optional[int] = Field(None, description="证书弃用时间")
+    effective_time: Optional[AwareDatetime] = Field(None, description="证书启用时间")
+    expire_time: Optional[AwareDatetime] = Field(None, description="证书弃用时间")
     encrypt_certificate: GetCertificatesDataEncryptCertificate = Field(
         description="证书信息"
     )

@@ -15,13 +15,13 @@ from wechat_sdk.miniapp.models.livebroadcast.commodity_management import (
     ResubmitAuditRequest,
     ResubmitAuditResponse,
     StatusResponse,
-    UpdateGoodsinfoRequest,
+    UpdateGoodsInfoRequest,
 )
 
 
 class CommodityManagementAPI(MiniAppAPI):
     @validate_request
-    def addgoods(self, goodsInfo: JSON) -> AddGoodsResponse:
+    def add_goods(self, goodsInfo: JSON) -> AddGoodsResponse:
         """接口英文名：addGoods
 
         该接口用于添加并提审商品。
@@ -53,7 +53,7 @@ class CommodityManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deletegoodsinfo(self, goodsId: int) -> StatusResponse:
+    def delete_goods_info(self, goodsId: int) -> StatusResponse:
         """接口英文名：deleteGoodsInfo
 
         该接口用于删除商品。
@@ -76,7 +76,7 @@ class CommodityManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getgoodsauditinfo(self, goods_ids: List[int]) -> GetGoodsAuditInfoResponse:
+    def get_goods_audit_info(self, goods_ids: List[int]) -> GetGoodsAuditInfoResponse:
         """接口英文名：getGoodsAuditInfo
 
         该接口用于获取商品的信息与审核状态。
@@ -99,7 +99,7 @@ class CommodityManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getgoodsinfo(
+    def get_goods_info(
         self,
         offset: int,
         status: int,
@@ -134,7 +134,7 @@ class CommodityManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def resetaudit(self, goodsId: int, auditId: int) -> StatusResponse:
+    def reset_audit(self, goodsId: int, auditId: int) -> StatusResponse:
         """接口英文名：resetAudit
 
         该接口用于撤回商品审核。
@@ -159,7 +159,7 @@ class CommodityManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def resubmitaudit(self, goodsId: int) -> ResubmitAuditResponse:
+    def resubmit_audit(self, goodsId: int) -> ResubmitAuditResponse:
         """接口英文名：resubmitAudit
 
         该接口用于重新提交商品审核。
@@ -182,7 +182,7 @@ class CommodityManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updategoodsinfo(self, goodsInfo: JSON) -> StatusResponse:
+    def update_goods_info(self, goodsInfo: JSON) -> StatusResponse:
         """接口英文名：updateGoodsinfo
 
         该接口用于更新商品。
@@ -210,6 +210,6 @@ class CommodityManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/update",
-            json=UpdateGoodsinfoRequest(goodsInfo=goodsInfo).to_payload(),
+            json=UpdateGoodsInfoRequest(goodsInfo=goodsInfo).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

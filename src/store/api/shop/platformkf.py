@@ -14,9 +14,9 @@ from wechat_sdk.store.models.shop.platformkf import (
 )
 
 
-class PlatformkfAPI(StoreAPI):
+class PlatformKfAPI(StoreAPI):
     @validate_request
-    def getticketclassconfig(self) -> GetTicketClassConfigResponse:
+    def get_ticket_class_config(self) -> GetTicketClassConfigResponse:
         """接口英文名：GetTicketClassConfig
 
         该接口用于查询工单分类配置。
@@ -33,7 +33,7 @@ class PlatformkfAPI(StoreAPI):
         )
 
     @validate_request
-    def getmchticketlist(
+    def get_mch_ticket_list(
         self,
         *,
         ticket_state: Optional[int] = None,
@@ -87,7 +87,7 @@ class PlatformkfAPI(StoreAPI):
         )
 
     @validate_request
-    def getmchticketdetail(self, *, ticket_id: str) -> GetMchTicketDetailResponse:
+    def get_mch_ticket_detail(self, *, ticket_id: str) -> GetMchTicketDetailResponse:
         """接口英文名：GetMchTicketDetail
 
         该接口用于查询工单详情。
@@ -107,7 +107,7 @@ class PlatformkfAPI(StoreAPI):
         )
 
     @validate_request
-    def operatemchticket(
+    def operate_mch_ticket(
         self,
         *,
         ticket_id: str,

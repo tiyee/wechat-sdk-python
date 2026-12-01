@@ -5,7 +5,7 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.funds.funds import (
     GetBalanceResponse,
-    GetBankacctResponse,
+    GetBankAcctResponse,
     GetFundsFlowDetailRequest,
     GetFundsFlowDetailResponse,
     GetFundsFlowListRequest,
@@ -16,7 +16,7 @@ from wechat_sdk.store.models.shop.funds.funds import (
     GetWithdrawListResponse,
     ListOrderFlowRequest,
     ListOrderFlowResponse,
-    SetbankacctRequest,
+    SetBankAcctRequest,
     StatusResponse,
     SubmitWithdrawRequest,
     SubmitWithdrawResponse,
@@ -25,7 +25,7 @@ from wechat_sdk.store.models.shop.funds.funds import (
 
 class FundsAPI(StoreAPI):
     @validate_request
-    def getbalance(self) -> GetBalanceResponse:
+    def get_balance(self) -> GetBalanceResponse:
         """接口英文名：getbalance
 
         该接口用于获取账户余额。
@@ -42,24 +42,24 @@ class FundsAPI(StoreAPI):
         )
 
     @validate_request
-    def getbankacct(self) -> GetBankacctResponse:
+    def get_bank_acct(self) -> GetBankAcctResponse:
         """接口英文名：getbankacct
 
         该接口用于获取结算账户。
 
-        :returns: 包含 account_info 的 GetBankacctResponse 对象。
-        :rtype: GetBankacctResponse
+        :returns: 包含 account_info 的 GetBankAcctResponse 对象。
+        :rtype: GetBankAcctResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/funds/api_getbankacct.md
         """
         return self._request(
             "POST",
             "/channels/ec/funds/getbankacct",
-            result_processor=response_parser(GetBankacctResponse),
+            result_processor=response_parser(GetBankAcctResponse),
         )
 
     @validate_request
-    def getfundsflowdetail(self, *, flow_id: str) -> GetFundsFlowDetailResponse:
+    def get_funds_flow_detail(self, *, flow_id: str) -> GetFundsFlowDetailResponse:
         """接口英文名：getfundsflowdetail
 
         该接口用于获取资金流水详情。
@@ -79,7 +79,7 @@ class FundsAPI(StoreAPI):
         )
 
     @validate_request
-    def getfundsflowlist(
+    def get_funds_flow_list(
         self,
         *,
         page: Optional[int] = None,
@@ -125,7 +125,7 @@ class FundsAPI(StoreAPI):
         )
 
     @validate_request
-    def getwithdrawdetail(self, *, withdraw_id: str) -> GetWithdrawDetailResponse:
+    def get_withdraw_detail(self, *, withdraw_id: str) -> GetWithdrawDetailResponse:
         """接口英文名：getwithdrawdetail
 
         该接口用于获取提现记录。
@@ -145,7 +145,7 @@ class FundsAPI(StoreAPI):
         )
 
     @validate_request
-    def getwithdrawlist(
+    def get_withdraw_list(
         self,
         *,
         page_num: int,
@@ -183,7 +183,7 @@ class FundsAPI(StoreAPI):
         )
 
     @validate_request
-    def setbankacct(self, *, account_info: JSON) -> StatusResponse:
+    def set_bank_acct(self, *, account_info: JSON) -> StatusResponse:
         """接口英文名：setbankacct
 
         该接口用于修改结算账户。
@@ -208,12 +208,12 @@ class FundsAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/funds/setbankacct",
-            json=SetbankacctRequest(account_info=account_info).to_payload(),
+            json=SetBankAcctRequest(account_info=account_info).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def submitwithdraw(
+    def submit_withdraw(
         self,
         *,
         amount: int,
@@ -245,7 +245,7 @@ class FundsAPI(StoreAPI):
         )
 
     @validate_request
-    def listorderflow(
+    def list_order_flow(
         self,
         *,
         order_settle_state: int,

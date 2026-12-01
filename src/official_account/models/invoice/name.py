@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class InvoicebizgetselecttitleurlResponse(BaseResponse):
+class InvoiceBizGetSelectTitleUrlResponse(BaseResponse):
     url: Optional[str] = Field(None, description="专属抬头链接")
 
 
@@ -24,7 +24,7 @@ class InvoiceScanTitleResponse(BaseResponse):
     bank_no: Optional[str] = Field(None, description="银行号码")
 
 
-class InvoicebizgetselecttitleurlRequest(BaseRequest):
+class InvoiceBizGetSelectTitleUrlRequest(BaseRequest):
     attach: Optional[str] = Field(
         None, description="附加字段，用户提交发票时会发给商户。"
     )

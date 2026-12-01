@@ -21,7 +21,7 @@ class SetInvoiceUrlResponse(BaseResponse):
     invoice_url: Optional[str] = Field(None, description="该开票平台专用的授权链接")
 
 
-class InsertinvoiceResponse(BaseResponse):
+class InsertInvoiceResponse(BaseResponse):
     code: Optional[str] = Field(None, description="发票code")
     openid: Optional[str] = Field(None, description="获得发票用户的openid")
     unionid: Optional[str] = Field(
@@ -36,7 +36,7 @@ class InvoicePlatformCreateCardResponse(BaseResponse):
     )
 
 
-class InvoicekpupdatainvoicestatusRequest(BaseRequest):
+class InvoiceKpUpdataInvoiceStatusRequest(BaseRequest):
     card_id: str = Field(description="发票 id。")
     code: str = Field(description="发票 code。")
     reimburse_status: str = Field(description="发票报销状态。")
@@ -47,7 +47,7 @@ class InvoicePlatformGetPdfRequest(BaseRequest):
     s_media_id: str = Field(description="发票s_media_id。")
 
 
-class InsertinvoiceRequest(BaseRequest):
+class InsertInvoiceRequest(BaseRequest):
     order_id: str = Field(description="发票order_id，既商户给用户授权开票的订单号。")
     card_id: str = Field(description="发票card_id。")
     appid: str = Field(description="该订单号授权时使用的appid，一般为商户appid。")

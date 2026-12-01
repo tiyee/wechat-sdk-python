@@ -9,7 +9,7 @@ from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
 from wechat_sdk.pay.v2.models.orderquery import GetOrderResponse
 
 
-class OrderqueryAPI(V2Resource):
+class OrderQueryAPI(V2Resource):
     @overload
     def get_order(
         self,

@@ -5,7 +5,7 @@ from .draftmanage import DraftManageAPI
 from .shop import ShopAPI
 
 
-class Draftbox:
+class DraftBox:
     def __init__(self, client: BaseWeChatClient) -> None:
-        self.draftmanage = DraftManageAPI(client)
+        self.draft_manage = DraftManageAPI(client)
         self.shop = ShopAPI(client)

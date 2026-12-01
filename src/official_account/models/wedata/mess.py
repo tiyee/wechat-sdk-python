@@ -12,7 +12,7 @@ from wechat_sdk.core.models import (
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetUpstreammsgList(BaseResponse):
+class GetUpstreamMsgList(BaseResponse):
     ref_date: Optional[str] = Field(
         None, description="数据的日期，需在begin_date和end_date之间"
     )
@@ -26,11 +26,11 @@ class GetUpstreammsgList(BaseResponse):
     msg_count: Optional[int] = Field(None, description="上行发送了消息的消息总数")
 
 
-class GetUpstreammsgResponse(BaseResponse):
-    list: Optional[List[GetUpstreammsgList]] = Field(None, description="数据列表")
+class GetUpstreamMsgResponse(BaseResponse):
+    list: Optional[List[GetUpstreamMsgList]] = Field(None, description="数据列表")
 
 
-class GetUpstreammsgdistList(BaseResponse):
+class GetUpstreamMsgDistList(BaseResponse):
     ref_date: Optional[str] = Field(
         None, description="数据的日期，需在begin_date和end_date之间"
     )
@@ -43,25 +43,25 @@ class GetUpstreammsgdistList(BaseResponse):
     )
 
 
-class GetUpstreammsgdistResponse(BaseResponse):
-    list: Optional[Union[GetUpstreammsgdistList, List[GetUpstreammsgdistList]]] = Field(
+class GetUpstreamMsgDistResponse(BaseResponse):
+    list: Optional[Union[GetUpstreamMsgDistList, List[GetUpstreamMsgDistList]]] = Field(
         None, description="数据列表"
     )
 
 
-class GetUpstreammsgdistmonthResponse(BaseResponse):
-    list: Optional[Union[GetUpstreammsgdistList, List[GetUpstreammsgdistList]]] = Field(
+class GetUpstreamMsgDistMonthResponse(BaseResponse):
+    list: Optional[Union[GetUpstreamMsgDistList, List[GetUpstreamMsgDistList]]] = Field(
         None, description="数据列表"
     )
 
 
-class GetUpstreammsgdistweekResponse(BaseResponse):
-    list: Optional[Union[GetUpstreammsgdistList, List[GetUpstreammsgdistList]]] = Field(
+class GetUpstreamMsgDistWeekResponse(BaseResponse):
+    list: Optional[Union[GetUpstreamMsgDistList, List[GetUpstreamMsgDistList]]] = Field(
         None, description="数据列表"
     )
 
 
-class GetUpstreammsghourList(BaseResponse):
+class GetUpstreamMsgHourList(BaseResponse):
     ref_date: Optional[str] = Field(
         None, description="数据的日期，需在begin_date和end_date之间"
     )
@@ -76,19 +76,19 @@ class GetUpstreammsghourList(BaseResponse):
     ref_hour: Optional[int] = Field(None, description="统计时段所在的小时")
 
 
-class GetUpstreammsghourResponse(BaseResponse):
-    list: Optional[List[GetUpstreammsghourList]] = Field(None, description="数据列表")
+class GetUpstreamMsgHourResponse(BaseResponse):
+    list: Optional[List[GetUpstreamMsgHourList]] = Field(None, description="数据列表")
 
 
-class GetUpstreammsgmonthResponse(BaseResponse):
-    list: Optional[List[GetUpstreammsgList]] = Field(None, description="数据列表")
+class GetUpstreamMsgMonthResponse(BaseResponse):
+    list: Optional[List[GetUpstreamMsgList]] = Field(None, description="数据列表")
 
 
-class GetUpstreammsgweekResponse(BaseResponse):
-    list: Optional[List[GetUpstreammsgList]] = Field(None, description="数据列表")
+class GetUpstreamMsgWeekResponse(BaseResponse):
+    list: Optional[List[GetUpstreamMsgList]] = Field(None, description="数据列表")
 
 
-class GetUpstreammsgRequest(BaseRequest):
+class GetUpstreamMsgRequest(BaseRequest):
     begin_date: ISODateString = Field(
         description="起始日期(格式: yyyy-MM-dd)，与end_date差值小于7天。"
     )
@@ -97,7 +97,7 @@ class GetUpstreammsgRequest(BaseRequest):
     )
 
 
-class GetUpstreammsgdistRequest(BaseRequest):
+class GetUpstreamMsgDistRequest(BaseRequest):
     begin_date: ISODateString = Field(
         description="起始日期(格式: yyyy-MM-dd)，跨度不超过15天。"
     )
@@ -106,7 +106,7 @@ class GetUpstreammsgdistRequest(BaseRequest):
     )
 
 
-class GetUpstreammsgdistmonthRequest(BaseRequest):
+class GetUpstreamMsgDistMonthRequest(BaseRequest):
     begin_date: ISODateString = Field(
         description="起始日期(格式: yyyy-MM-dd)，跨度不超过15天。"
     )
@@ -115,7 +115,7 @@ class GetUpstreammsgdistmonthRequest(BaseRequest):
     )
 
 
-class GetUpstreammsgdistweekRequest(BaseRequest):
+class GetUpstreamMsgDistWeekRequest(BaseRequest):
     begin_date: ISODateString = Field(
         description="起始日期(格式: yyyy-MM-dd)，跨度不超过15天。"
     )
@@ -124,21 +124,21 @@ class GetUpstreammsgdistweekRequest(BaseRequest):
     )
 
 
-class GetUpstreammsghourRequest(BaseRequest):
+class GetUpstreamMsgHourRequest(BaseRequest):
     begin_date: ISODateString = Field(description="起始日期(格式: yyyy-MM-dd)。")
     end_date: Annotated[ISODateString, date_span((0,))] = Field(
         description="结束日期(必须为同一天)。"
     )
 
 
-class GetUpstreammsgmonthRequest(BaseRequest):
+class GetUpstreamMsgMonthRequest(BaseRequest):
     begin_date: ISODateString = Field(description="起始日期(格式: yyyy-MM-dd)。")
     end_date: Annotated[ISODateString, date_span((0,))] = Field(
         description="结束日期(必须为同一天)。"
     )
 
 
-class GetUpstreammsgweekRequest(BaseRequest):
+class GetUpstreamMsgWeekRequest(BaseRequest):
     begin_date: ISODateString = Field(description="起始日期(格式: yyyy-MM-dd)。")
     end_date: Annotated[ISODateString, date_span((0,))] = Field(
         description="结束日期(必须为同一天)。"

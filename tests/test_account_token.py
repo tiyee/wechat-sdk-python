@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from wechat_sdk.channels import ChannelsClient
-from wechat_sdk.core import MemoryTokenStore, WeChatTransportError
+from wechat_sdk.core import MemoryTokenStore, WeChatAPIError, WeChatTransportError
 from wechat_sdk.miniapp import MiniAppClient
 from wechat_sdk.official_account import OfficialAccountClient
 from wechat_sdk.store import StoreClient
@@ -17,10 +17,10 @@ from wechat_sdk.store import StoreClient
 @pytest.mark.parametrize(
     ("client_type", "method"),
     [
-        (OfficialAccountClient, "base.getcallbackip"),
-        (MiniAppClient, "open_api_mgnt.getcallbackip"),
-        (ChannelsClient, "basic.getcallbackip"),
-        (StoreClient, "talent.basics.getcallbackip"),
+        (OfficialAccountClient, "base.get_callback_ip"),
+        (MiniAppClient, "open_api_mgnt.get_callback_ip"),
+        (ChannelsClient, "basic.get_callback_ip"),
+        (StoreClient, "talent.basics.get_callback_ip"),
     ],
 )
 def test_business_requests_fetch_reuse_and_renew(client_type, method, monkeypatch):
@@ -81,11 +81,11 @@ def test_business_methods_use_client_token_and_oauth_skips_it():
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         client = OfficialAccountClient(app_id="a", secret_id="s", http_client=http)
-        client.webdev.access.snsaccesstoken("code")
+        client.web_dev.access.sns_access_token("code")
         client.token_store.set("access_token", "external")
-        client.base.getcallbackip()
+        client.base.get_callback_ip()
         with pytest.raises(ValidationError):
-            client.base.getcallbackip(access_token="explicit")
+            client.base.get_callback_ip(access_token="explicit")
         assert client.get_access_token() == "external"
     assert seen == [None, "external"]
 
@@ -140,5 +140,114 @@ def test_failed_fetch_does_not_send_business_request_or_poison_cache(bad):
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         client = OfficialAccountClient(app_id="a", secret_id="s", http_client=http)
         with pytest.raises(WeChatTransportError):
-            client.base.getcallbackip()
+            client.base.get_callback_ip()
         assert client.get_access_token() == "ok"
+
+
+@pytest.mark.parametrize(
+    "client_type", [OfficialAccountClient, MiniAppClient, ChannelsClient, StoreClient]
+)
+@pytest.mark.parametrize("code", [40001, "40014", 42001])
+def test_rejected_global_token_expires_without_replaying_request(client_type, code):
+    issued = []
+    sent = []
+
+    def handler(request):
+        if request.url.path == "/cgi-bin/stable_token":
+            issued.append(f"token-{len(issued)}")
+            return httpx.Response(
+                200, json={"access_token": issued[-1], "expires_in": 7200}
+            )
+        sent.append(request.url.params["access_token"])
+        return httpx.Response(200, json={"errcode": code if len(sent) == 1 else 0})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        client = client_type(app_id="a", secret_id="s", http_client=http, max_retries=2)
+        with pytest.raises(WeChatAPIError) as exc:
+            client.request("POST", "/business")
+        assert exc.value.code == int(code)
+        assert sent == issued == ["token-0"]
+        client.request("POST", "/business")
+        assert sent == issued == ["token-0", "token-1"]
+
+
+def test_manual_invalidation_clears_only_current_account_and_fetches_lazily():
+    issued = []
+    store = MemoryTokenStore()
+
+    def handler(request):
+        appid = json.loads(request.content)["appid"]
+        issued.append(appid)
+        return httpx.Response(
+            200, json={"access_token": f"{appid}-{len(issued)}", "expires_in": 7200}
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+
+        def client(appid):
+            return OfficialAccountClient(
+                app_id=appid, secret_id="s", token_store=store, http_client=http
+            )
+
+        a, b = client("a"), client("b")
+        assert a.get_access_token() == "a-1"
+        assert b.get_access_token() == "b-2"
+        store.set("access_token", "external")
+        a.invalidate_access_token()
+        a.invalidate_access_token()
+        assert b.get_access_token() == "b-2"
+        assert issued == ["a", "b"]
+        assert client("a").get_access_token() == "a-3"
+
+
+@pytest.mark.parametrize(
+    "options,code,rotate,expected",
+    [
+        ({}, 40014, False, None),
+        ({}, 42001, True, "replacement"),
+        ({}, 45009, False, "stored"),
+        ({"params": {"access_token": "stored"}}, 40001, False, "stored"),
+        ({"inject_access_token": False}, 42001, False, "stored"),
+        ({"response_decoder": lambda response: response.content}, 40001, False, None),
+    ],
+)
+def test_invalidation_matches_injected_token_and_wechat_errcode(
+    options, code, rotate, expected
+):
+    store = MemoryTokenStore()
+    store.set("access_token", "stored")
+
+    def handler(request):
+        if rotate:
+            store.set("access_token", "replacement")
+        return httpx.Response(200, json={"errcode": code})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        client = OfficialAccountClient(token_store=store, http_client=http)
+        with pytest.raises(WeChatAPIError) as exc:
+            client.request("GET", "/business", **options)
+        assert exc.value.code == code
+        assert store.get("access_token") == expected
+
+
+def test_legacy_store_discards_stable_token_using_get_and_set():
+    class Store(dict):
+        set = dict.__setitem__
+
+    store = Store()
+    responses = iter(["old", "new"])
+
+    def handler(request):
+        if request.url.path == "/cgi-bin/stable_token":
+            return httpx.Response(
+                200, json={"access_token": next(responses), "expires_in": 7200}
+            )
+        return httpx.Response(200, json={"errcode": 42001})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        client = MiniAppClient(
+            app_id="a", secret_id="s", token_store=store, http_client=http
+        )
+        with pytest.raises(WeChatAPIError):
+            client.request("GET", "/business")
+        assert client.get_access_token() == "new"

@@ -4,21 +4,21 @@ from wechat_sdk.core.request import parse_query, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.transaction_guarantee.comment import (
-    AddCommenTreplyRequest,
-    AddCommenTreplyResponse,
+    AddCommentReplyRequest,
+    AddCommentReplyResponse,
     AddReplyRequest,
     AddReplyResponse,
     CommentIdParams,
     ConfirmCompromiseRequest,
     ConfirmCompromiseResponse,
-    DeleteCommenTreplyRequest,
-    DeleteCommenTreplyResponse,
+    DeleteCommentReplyRequest,
+    DeleteCommentReplyResponse,
     DeleteReplyRequest,
     DeleteReplyResponse,
-    GetCcommentListParams,
-    GetCcommentListResponse,
+    GetCCommentListParams,
+    GetCCommentListResponse,
     GetCommentInfoResponse,
-    GetCommenTreplyListResponse,
+    GetCommentReplyListResponse,
     ResetApiKfQuotaRequest,
     ResetApiKfQuotaResponse,
 )
@@ -26,9 +26,9 @@ from wechat_sdk.miniapp.models.transaction_guarantee.comment import (
 
 class CommentAPI(MiniAppAPI):
     @validate_request
-    def addcommentreply(
+    def add_comment_reply(
         self, commentId: str, replyId: str, content: str
-    ) -> AddCommenTreplyResponse:
+    ) -> AddCommentReplyResponse:
         """接口英文名：addCommenTreply
 
         该接口用于创建回复。
@@ -39,8 +39,8 @@ class CommentAPI(MiniAppAPI):
         :type replyId: str
         :param content: 回复评论的内容。
         :type content: str
-        :returns: AddCommenTreplyResponse 对象中的 success 表示请求是否成功状态。
-        :rtype: AddCommenTreplyResponse
+        :returns: AddCommentReplyResponse 对象中的 success 表示请求是否成功状态。
+        :rtype: AddCommentReplyResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -50,14 +50,14 @@ class CommentAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/comment/commentreply/add",
-            json=AddCommenTreplyRequest(
+            json=AddCommentReplyRequest(
                 commentId=commentId, replyId=replyId, content=content
             ).to_payload(),
-            result_processor=response_parser(AddCommenTreplyResponse),
+            result_processor=response_parser(AddCommentReplyResponse),
         )
 
     @validate_request
-    def addreply(self, commentId: str, content: str) -> AddReplyResponse:
+    def add_reply(self, commentId: str, content: str) -> AddReplyResponse:
         """接口英文名：addReply
 
         该接口用于创建评论。
@@ -82,7 +82,7 @@ class CommentAPI(MiniAppAPI):
         )
 
     @validate_request
-    def confirmcompromise(
+    def confirm_compromise(
         self, commentId: str, picList: List[Any], content: str
     ) -> ConfirmCompromiseResponse:
         """接口英文名：confirmCompromise
@@ -113,9 +113,9 @@ class CommentAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deletecommentreply(
+    def delete_comment_reply(
         self, commentId: str, replyId: str, commentReplyId: str
-    ) -> DeleteCommenTreplyResponse:
+    ) -> DeleteCommentReplyResponse:
         """接口英文名：deleteCommenTreply
 
         该接口用于删除回复。
@@ -126,8 +126,8 @@ class CommentAPI(MiniAppAPI):
         :type replyId: str
         :param commentReplyId: 回复评论的 id。
         :type commentReplyId: str
-        :returns: DeleteCommenTreplyResponse 对象中的 success 表示请求是否成功状态。
-        :rtype: DeleteCommenTreplyResponse
+        :returns: DeleteCommentReplyResponse 对象中的 success 表示请求是否成功状态。
+        :rtype: DeleteCommentReplyResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -137,14 +137,14 @@ class CommentAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/comment/commentreply/delete",
-            json=DeleteCommenTreplyRequest(
+            json=DeleteCommentReplyRequest(
                 commentId=commentId, replyId=replyId, commentReplyId=commentReplyId
             ).to_payload(),
-            result_processor=response_parser(DeleteCommenTreplyResponse),
+            result_processor=response_parser(DeleteCommentReplyResponse),
         )
 
     @validate_request
-    def deletereply(self, commentId: str, replyId: str) -> DeleteReplyResponse:
+    def delete_reply(self, commentId: str, replyId: str) -> DeleteReplyResponse:
         """接口英文名：deleteReply
 
         该接口用于删除评论。
@@ -169,7 +169,7 @@ class CommentAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getccommentlist(
+    def get_c_comment_list(
         self,
         startTime: str,
         endTime: str,
@@ -177,7 +177,7 @@ class CommentAPI(MiniAppAPI):
         filterType: Optional[int] = None,
         offset: Optional[int] = 0,
         limit: Optional[int] = 8,
-    ) -> GetCcommentListResponse:
+    ) -> GetCCommentListResponse:
         """接口英文名：getCcommentList
 
         该接口用于查询评价列表。
@@ -192,8 +192,8 @@ class CommentAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 查询每页中的数量，默认值为 8。
         :type limit: Optional[int]
-        :returns: GetCcommentListResponse 对象，包含 offset、total、commentList。
-        :rtype: GetCcommentListResponse
+        :returns: GetCCommentListResponse 对象，包含 offset、total、commentList。
+        :rtype: GetCCommentListResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -204,7 +204,7 @@ class CommentAPI(MiniAppAPI):
             "GET",
             "/wxaapi/comment/mpcommentlist/get",
             params=parse_query(
-                GetCcommentListParams,
+                GetCCommentListParams,
                 {
                     "startTime": startTime,
                     "endTime": endTime,
@@ -213,11 +213,11 @@ class CommentAPI(MiniAppAPI):
                     "limit": limit,
                 },
             ),
-            result_processor=response_parser(GetCcommentListResponse),
+            result_processor=response_parser(GetCCommentListResponse),
         )
 
     @validate_request
-    def getcommentinfo(self, commentId: str) -> GetCommentInfoResponse:
+    def get_comment_info(self, commentId: str) -> GetCommentInfoResponse:
         """接口英文名：getCommentInfo
 
         该接口用于查询评价详情。
@@ -240,15 +240,15 @@ class CommentAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getcommentreplylist(self, commentId: str) -> GetCommenTreplyListResponse:
+    def get_comment_reply_list(self, commentId: str) -> GetCommentReplyListResponse:
         """接口英文名：getCommenTreplyList
 
         该接口用于查询评论列表。
 
         :param commentId: 评价的 id。
         :type commentId: str
-        :returns: GetCommenTreplyListResponse 对象中的 list 表示评论（评论回复第一条内容）。
-        :rtype: GetCommenTreplyListResponse
+        :returns: GetCommentReplyListResponse 对象中的 list 表示评论（评论回复第一条内容）。
+        :rtype: GetCommentReplyListResponse
 
         适用账号：小程序。
         调用凭据：access_token 或 authorizer_access_token。
@@ -259,11 +259,11 @@ class CommentAPI(MiniAppAPI):
             "GET",
             "/wxaapi/comment/replyandcommentreplylist/get",
             params=parse_query(CommentIdParams, {"commentId": commentId}),
-            result_processor=response_parser(GetCommenTreplyListResponse),
+            result_processor=response_parser(GetCommentReplyListResponse),
         )
 
     @validate_request
-    def resetapikfquota(self, commentId: str) -> ResetApiKfQuotaResponse:
+    def reset_api_kf_quota(self, commentId: str) -> ResetApiKfQuotaResponse:
         """接口英文名：resetApiKfQuota
 
         该接口用于重置Api客服quota。

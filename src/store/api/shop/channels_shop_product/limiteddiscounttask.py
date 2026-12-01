@@ -6,19 +6,19 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_product.limiteddiscounttask import (
     AddLimitedDiscountTaskRequest,
     AddLimitedDiscountTaskResponse,
-    DeletelimiteddiscounttaskRequest,
+    DeleteLimitedDiscountTaskRequest,
     GetLimitedDiscountTaskListRequest,
     GetLimitedDiscountTaskListResponse,
     StatusResponse,
-    StoplimiteddiscounttaskRequest,
+    StopLimitedDiscountTaskRequest,
     UpdateLimitedDiscountTaskRequest,
     UpdateLimitedDiscountTaskResponse,
 )
 
 
-class LimiteddiscounttaskAPI(StoreAPI):
+class LimitedDiscountTaskAPI(StoreAPI):
     @validate_request
-    def addlimiteddiscounttask(
+    def add_limited_discount_task(
         self,
         *,
         product_id: str,
@@ -74,7 +74,7 @@ class LimiteddiscounttaskAPI(StoreAPI):
         )
 
     @validate_request
-    def getlimiteddiscounttasklist(
+    def get_limited_discount_task_list(
         self,
         *,
         page_size: int = 10,
@@ -106,7 +106,7 @@ class LimiteddiscounttaskAPI(StoreAPI):
         )
 
     @validate_request
-    def stoplimiteddiscounttask(self, *, task_id: str) -> StatusResponse:
+    def stop_limited_discount_task(self, *, task_id: str) -> StatusResponse:
         """接口英文名：stoplimiteddiscounttask
 
         该接口用于停止限时抢购任务。
@@ -121,12 +121,12 @@ class LimiteddiscounttaskAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/limiteddiscounttask/stop",
-            json=StoplimiteddiscounttaskRequest(task_id=task_id).to_payload(),
+            json=StopLimitedDiscountTaskRequest(task_id=task_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def deletelimiteddiscounttask(self, *, task_id: str) -> StatusResponse:
+    def delete_limited_discount_task(self, *, task_id: str) -> StatusResponse:
         """接口英文名：deletelimiteddiscounttask
 
         该接口用于删除限时抢购任务。
@@ -141,12 +141,12 @@ class LimiteddiscounttaskAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/limiteddiscounttask/delete",
-            json=DeletelimiteddiscounttaskRequest(task_id=task_id).to_payload(),
+            json=DeleteLimitedDiscountTaskRequest(task_id=task_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def updatelimiteddiscounttask(
+    def update_limited_discount_task(
         self,
         *,
         task_id: str,

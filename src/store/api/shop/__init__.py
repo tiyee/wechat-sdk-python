@@ -1,9 +1,9 @@
 from typing import TYPE_CHECKING
 
-from .apimgnt import Apimgnt
+from .apimgnt import ApiMgnt
 from .brand import BrandAPI
 from .category_rule import CategoryRuleAPI
-from .channels_shop_aftersale import ChannelsShopAftersale
+from .channels_shop_aftersale import ChannelsShopAfterSale
 from .channels_shop_category import ChannelsShopCategoryAPI
 from .channels_shop_delivery import ChannelsShopDelivery
 from .channels_shop_order import ChannelsShopOrderAPI
@@ -15,17 +15,17 @@ from .funds import Funds
 from .homepage import Homepage
 from .kf import KfAPI
 from .league import League
-from .miniandstore import Miniandstore
-from .platformkf import PlatformkfAPI
+from .miniandstore import MiniAndStore
+from .platformkf import PlatformKfAPI
 from .qic import QicAPI
-from .storemanage import StoremanageAPI
+from .storemanage import StoreManageAPI
 from .subsidy import Subsidy
 from .supplier import Supplier
 from .supply import SupplyAPI
 from .vip import VipAPI
 from .warehouse import WarehouseAPI
-from .wecom import WecomAPI
-from .wxamember import Wxamember
+from .wecom import WeComAPI
+from .wxamember import WxaMember
 
 if TYPE_CHECKING:
     from wechat_sdk.store.client import StoreClient
@@ -33,10 +33,10 @@ if TYPE_CHECKING:
 
 class Shop:
     def __init__(self, client: "StoreClient") -> None:
-        self.apimgnt = Apimgnt(client)
+        self.api_mgnt = ApiMgnt(client)
         self.brand = BrandAPI(client)
         self.category_rule = CategoryRuleAPI(client)
-        self.channels_shop_aftersale = ChannelsShopAftersale(client)
+        self.channels_shop_after_sale = ChannelsShopAfterSale(client)
         self.channels_shop_category = ChannelsShopCategoryAPI(client)
         self.channels_shop_delivery = ChannelsShopDelivery(client)
         self.channels_shop_order = ChannelsShopOrderAPI(client)
@@ -48,14 +48,14 @@ class Shop:
         self.homepage = Homepage(client)
         self.kf = KfAPI(client)
         self.league = League(client)
-        self.miniandstore = Miniandstore(client)
-        self.platformkf = PlatformkfAPI(client)
+        self.mini_and_store = MiniAndStore(client)
+        self.platform_kf = PlatformKfAPI(client)
         self.qic = QicAPI(client)
-        self.storemanage = StoremanageAPI(client)
+        self.store_manage = StoreManageAPI(client)
         self.subsidy = Subsidy(client)
         self.supplier = Supplier(client)
         self.supply = SupplyAPI(client)
         self.vip = VipAPI(client)
         self.warehouse = WarehouseAPI(client)
-        self.wecom = WecomAPI(client)
-        self.wxamember = Wxamember(client)
+        self.wecom = WeComAPI(client)
+        self.wxa_member = WxaMember(client)

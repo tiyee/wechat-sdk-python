@@ -9,7 +9,7 @@ from wechat_sdk.store.models.shop.apimgnt.common import (
 
 class CommonAPI(StableAccountAPI):
     @validate_request
-    def getridinfo(self, *, rid: str) -> RidInfoResponse:
+    def get_rid_info(self, *, rid: str) -> RidInfoResponse:
         """接口英文名：getRidInfo
 
         该接口用于查询rid信息。

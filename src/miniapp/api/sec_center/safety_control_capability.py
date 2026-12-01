@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.sec_center.safety_control_capability import (
 
 class SafetyControlCapabilityAPI(MiniAppAPI):
     @validate_request
-    def getuserriskrank(
+    def get_user_risk_rank(
         self,
         openid: str,
         scene: int,

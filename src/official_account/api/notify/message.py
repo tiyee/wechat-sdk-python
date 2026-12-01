@@ -28,7 +28,7 @@ from ...base_api import OfficialAccountAPI
 
 class MessageAPI(OfficialAccountAPI):
     @validate_request
-    def deletemassmsg(
+    def delete_mass_msg(
         self,
         *,
         msg_id: Optional[int] = None,
@@ -65,7 +65,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getspeed(self) -> GetSpeedResponse:
+    def get_speed(self) -> GetSpeedResponse:
         """接口英文名：getSpeed
 
         该接口用于查询账号当前的消息群发速度。
@@ -87,7 +87,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def massmsgget(self, msg_id: str) -> MassMsgGetResponse:
+    def mass_msg_get(self, msg_id: str) -> MassMsgGetResponse:
         """接口英文名：massmsgget
 
         该接口用于根据消息 ID 查询群发任务的发送状态。
@@ -200,7 +200,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def sendall(
+    def send_all(
         self,
         filter: JSON,
         msgtype: str,
@@ -292,7 +292,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def setspeed(self, speed: int) -> StatusResponse:
+    def set_speed(self, speed: int) -> StatusResponse:
         """接口英文名：setSpeed
 
         该接口用于调整账号的消息群发速度。
@@ -316,7 +316,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def uploadimage(self, media: File) -> UploadImageResponse:
+    def upload_image(self, media: File) -> UploadImageResponse:
         """接口英文名：uploadImage
 
         该接口用于上传文章或贴图中使用的图片，并返回可插入正文的图片 URL。
@@ -338,7 +338,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def uploadnewsmsg(self, articles: list[JSON]) -> UploadNewsMsgResponse:
+    def upload_news_msg(self, articles: list[JSON]) -> UploadNewsMsgResponse:
         """接口英文名：uploadnewsmsg
 
         该接口用于上传旧版群发接口使用的图文消息素材。
@@ -375,7 +375,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def masssend(
+    def mass_send(
         self,
         touser: list[str],
         msgtype: str,

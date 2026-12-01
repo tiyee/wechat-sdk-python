@@ -102,11 +102,11 @@ class GetLimitedDiscountTaskListRequest(BaseRequest):
     )
 
 
-class StoplimiteddiscounttaskRequest(BaseRequest):
+class StopLimitedDiscountTaskRequest(BaseRequest):
     task_id: str = Field(description="限时抢购任务 ID。")
 
 
-class DeletelimiteddiscounttaskRequest(BaseRequest):
+class DeleteLimitedDiscountTaskRequest(BaseRequest):
     task_id: str = Field(description="限时抢购任务 ID。")
 
 

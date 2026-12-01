@@ -6,8 +6,8 @@ from .qrcodes import QRCodesAPI
 from .shorten import ShortenAPI
 
 
-class Qrcode:
+class QrCode:
     def __init__(self, client: BaseWeChatClient) -> None:
-        self.qrcodes = QRCodesAPI(client)
+        self.qr_codes = QRCodesAPI(client)
         self.shorten = ShortenAPI(client)
-        self.qrcodejump = QRCodeJumpAPI(client)
+        self.qr_code_jump = QRCodeJumpAPI(client)

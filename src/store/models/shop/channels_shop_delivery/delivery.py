@@ -17,7 +17,7 @@ class GetDeliveryCompanyListNewResponse(BaseResponse):
     )
 
 
-class SenddeliveryRequest(BaseRequest):
+class SendDeliveryRequest(BaseRequest):
     order_id: int = Field(description="订单id。")
     delivery_list: List[JSONObject] = Field(description="物流信息。")
 

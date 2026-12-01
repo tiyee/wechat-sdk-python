@@ -6,16 +6,16 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.homepage.storewindow import (
     GetStoreWindowProductListRequest,
     GetStoreWindowProductListResponse,
-    HidestorewindowproductRequest,
-    ReorderstorewindowproductRequest,
-    SettopstorewindowproductRequest,
+    HideStoreWindowProductRequest,
+    ReorderStoreWindowProductRequest,
+    SetTopStoreWindowProductRequest,
     StatusResponse,
 )
 
 
-class StorewindowAPI(StoreAPI):
+class StoreWindowAPI(StoreAPI):
     @validate_request
-    def getstorewindowproductlist(
+    def get_store_window_product_list(
         self, *, page_size: int = 10, next_key: Optional[str] = None
     ) -> GetStoreWindowProductListResponse:
         """接口英文名：getstorewindowproductlist
@@ -41,7 +41,7 @@ class StorewindowAPI(StoreAPI):
         )
 
     @validate_request
-    def reorderstorewindowproduct(
+    def reorder_store_window_product(
         self, *, product_id: str, index_num: int
     ) -> StatusResponse:
         """接口英文名：reorderstorewindowproduct
@@ -60,14 +60,14 @@ class StorewindowAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/store/window/product/reorder",
-            json=ReorderstorewindowproductRequest(
+            json=ReorderStoreWindowProductRequest(
                 product_id=product_id, index_num=index_num
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def hidestorewindowproduct(
+    def hide_store_window_product(
         self, *, product_id: str, is_set_hide: int
     ) -> StatusResponse:
         """接口英文名：hidestorewindowproduct
@@ -86,14 +86,14 @@ class StorewindowAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/store/window/product/hide",
-            json=HidestorewindowproductRequest(
+            json=HideStoreWindowProductRequest(
                 product_id=product_id, is_set_hide=is_set_hide
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def settopstorewindowproduct(
+    def set_top_store_window_product(
         self, *, product_id: str, is_set_top: int
     ) -> StatusResponse:
         """接口英文名：settopstorewindowproduct
@@ -112,7 +112,7 @@ class StorewindowAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/store/window/product/settop",
-            json=SettopstorewindowproductRequest(
+            json=SetTopStoreWindowProductRequest(
                 product_id=product_id, is_set_top=is_set_top
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

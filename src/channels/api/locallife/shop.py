@@ -4,17 +4,17 @@ from wechat_sdk.channels.api._api import ChannelsAPI
 from wechat_sdk.channels.models.locallife.shop import (
     AddLocalProductRequest,
     AddLocalProductResponse,
-    CancelauditproductRequest,
-    DeleteproductRequest,
-    DelistingproductRequest,
+    CancelAuditProductRequest,
+    DeleteProductRequest,
+    DelistingProductRequest,
     GetLocalProductListRequest,
     GetLocalProductListResponse,
     GetLocalProductRequest,
     GetLocalProductResponse,
-    ListingproductRequest,
+    ListingProductRequest,
     StatusResponse,
-    UpdatelocalauditfreeRequest,
-    UpdatelocalproductRequest,
+    UpdateLocalAuditFreeRequest,
+    UpdateLocalProductRequest,
 )
 from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
@@ -22,7 +22,7 @@ from wechat_sdk.core.responses import response_parser
 
 class ShopAPI(ChannelsAPI):
     @validate_request
-    def addlocalproduct(
+    def add_local_product(
         self,
         *,
         product_type: int,
@@ -96,7 +96,7 @@ class ShopAPI(ChannelsAPI):
         )
 
     @validate_request
-    def listingproduct(self, *, product_id: str) -> StatusResponse:
+    def listing_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：listingproduct
 
         该接口用于上架团购商品。
@@ -111,12 +111,12 @@ class ShopAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/product/listing",
-            json=ListingproductRequest(product_id=product_id).to_payload(),
+            json=ListingProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def cancelauditproduct(self, *, product_id: str) -> StatusResponse:
+    def cancel_audit_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：cancelauditproduct
 
         该接口用于撤回商品审核。
@@ -131,12 +131,12 @@ class ShopAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/product/audit/cancel",
-            json=CancelauditproductRequest(product_id=product_id).to_payload(),
+            json=CancelAuditProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getlocalproductlist(
+    def get_local_product_list(
         self,
         *,
         status: Optional[int] = None,
@@ -168,7 +168,7 @@ class ShopAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getlocalproduct(
+    def get_local_product(
         self, *, product_id: str, data_type: Optional[int] = 1
     ) -> GetLocalProductResponse:
         """接口英文名：getlocalproduct
@@ -194,7 +194,7 @@ class ShopAPI(ChannelsAPI):
         )
 
     @validate_request
-    def updatelocalauditfree(
+    def update_local_audit_free(
         self, *, product_id: str, skus: List[JSON]
     ) -> StatusResponse:
         """接口英文名：updatelocalauditfree
@@ -213,14 +213,14 @@ class ShopAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/product/locallife/auditfree",
-            json=UpdatelocalauditfreeRequest(
+            json=UpdateLocalAuditFreeRequest(
                 product_id=product_id, skus=skus
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def updatelocalproduct(
+    def update_local_product(
         self,
         *,
         product_id: str,
@@ -279,7 +279,7 @@ class ShopAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/product/locallife/update",
-            json=UpdatelocalproductRequest(
+            json=UpdateLocalProductRequest(
                 product_id=product_id,
                 product_type=product_type,
                 product_name=product_name,
@@ -298,7 +298,7 @@ class ShopAPI(ChannelsAPI):
         )
 
     @validate_request
-    def delistingproduct(self, *, product_id: str) -> StatusResponse:
+    def delisting_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：delistingproduct
 
         该接口用于下架团购商品。
@@ -313,12 +313,12 @@ class ShopAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/product/delisting",
-            json=DelistingproductRequest(product_id=product_id).to_payload(),
+            json=DelistingProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def deleteproduct(self, *, product_id: str) -> StatusResponse:
+    def delete_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：deleteproduct
 
         该接口用于删除团购商品。
@@ -333,6 +333,6 @@ class ShopAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/product/delete",
-            json=DeleteproductRequest(product_id=product_id).to_payload(),
+            json=DeleteProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

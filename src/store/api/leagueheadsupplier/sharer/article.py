@@ -4,8 +4,8 @@ from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.article import (
-    GetShopmparticlelistRequest,
-    GetShopmparticlelistResponse,
+    GetShopMpArticleListRequest,
+    GetShopMpArticleListResponse,
     GetTalentBizArticleListRequest,
     GetTalentBizArticleListResponse,
 )
@@ -13,7 +13,7 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.article import (
 
 class ArticleAPI(StoreAPI):
     @validate_request
-    def getshopmparticlelist(
+    def get_shop_mp_article_list(
         self,
         *,
         page_size: int,
@@ -22,7 +22,7 @@ class ArticleAPI(StoreAPI):
         promoter_type: int,
         sharer_appid: str,
         next_key: Optional[str] = None,
-    ) -> GetShopmparticlelistResponse:
+    ) -> GetShopMpArticleListResponse:
         """接口英文名：getshopmparticlelist
 
         该接口用于获取小店关联账号的文章列表。
@@ -39,15 +39,15 @@ class ArticleAPI(StoreAPI):
         :type sharer_appid: str
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetShopmparticlelistResponse 对象，包含 next_key、has_more、article_list。
-        :rtype: GetShopmparticlelistResponse
+        :returns: GetShopMpArticleListResponse 对象，包含 next_key、has_more、article_list。
+        :rtype: GetShopMpArticleListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/article/api_getshopmparticlelist.md
         """
         return self._request(
             "POST",
             "/channels/ec/promoter/get_shop_mp_article_list",
-            json=GetShopmparticlelistRequest(
+            json=GetShopMpArticleListRequest(
                 next_key=next_key,
                 page_size=page_size,
                 shop_appid=shop_appid,
@@ -55,11 +55,11 @@ class ArticleAPI(StoreAPI):
                 promoter_type=promoter_type,
                 sharer_appid=sharer_appid,
             ).to_payload(),
-            result_processor=response_parser(GetShopmparticlelistResponse),
+            result_processor=response_parser(GetShopMpArticleListResponse),
         )
 
     @validate_request
-    def gettalentbizarticlelist(
+    def get_talent_biz_article_list(
         self,
         *,
         talent_appid: str,

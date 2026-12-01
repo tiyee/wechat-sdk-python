@@ -216,7 +216,7 @@ class NotifyConfirmReceiveRequest(BaseRequest):
     received_time: int = Field(description="快递签收时间，时间戳形式。")
 
 
-class OpspecialorderRequest(BaseRequest):
+class OpSpecialOrderRequest(BaseRequest):
     order_id: str = Field(
         description="需要特殊发货报备的订单号，可传入微信支付单号或商户单号。"
     )
@@ -226,11 +226,11 @@ class OpspecialorderRequest(BaseRequest):
     )
 
 
-class SetMsgJumPpathRequest(BaseRequest):
+class SetMsgJumpPathRequest(BaseRequest):
     path: str = Field(description="商户自定义跳转路径。")
 
 
-class SetwxatradetypecgiRequest(BaseRequest):
+class SetWxaTradeTypeCgiRequest(BaseRequest):
     trade_type: int = Field(description="申请变更后的目标交易类型。")
     material_list: List[JSONObject] = Field(
         max_length=10, description="申请材料列表，最多10个，其中视频最多3个。"

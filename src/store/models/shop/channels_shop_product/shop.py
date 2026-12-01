@@ -167,7 +167,7 @@ class GetProductProductSizeChart(BaseResponse):
     )
 
 
-class GetProductProductTimingOnsaleInfo(BaseResponse):
+class GetProductProductTimingOnSaleInfo(BaseResponse):
     status: Optional[int] = Field(None, description="状态枚举")
     onsale_time: Optional[int] = Field(
         None, description="开售时间，秒级时间戳，0为未配置时间"
@@ -281,7 +281,7 @@ class GetProductProduct(BaseResponse):
     hide_in_window: Optional[JSONNumber] = Field(
         None, description="是否在店铺首页隐藏。0：不隐藏；1：隐藏"
     )
-    timing_onsale_info: Optional[GetProductProductTimingOnsaleInfo] = Field(
+    timing_onsale_info: Optional[GetProductProductTimingOnSaleInfo] = Field(
         None, description="商品待开售信息"
     )
     short_title: Optional[str] = Field(None, description="短标题")
@@ -389,7 +389,7 @@ class UpdateProductResponse(BaseResponse):
     data: Optional[UpdateProductData] = Field(None, description="商品信息")
 
 
-class GetProducth5UrlResponse(BaseResponse):
+class GetProductH5UrlResponse(BaseResponse):
     product_h5url: Optional[str] = Field(None, description="商品 H5 短链")
 
 
@@ -442,7 +442,7 @@ class ExternalProductMapPingResponse(BaseResponse):
     )
 
 
-class CategoryprecheckResponse(BaseResponse):
+class CategoryPreCheckResponse(BaseResponse):
     all_pass: Optional[bool] = Field(None, description="检查类目是否可用")
     fail_reasons: Optional[list[JSONValue]] = Field(
         None, description="校验不通过的原因（可能为多个）"
@@ -517,7 +517,7 @@ class ExternalProductMapPingNewResponse(BaseResponse):
     )
 
 
-class ProductbrandrecommendResponse(BaseResponse):
+class ProductBrandRecommendResponse(BaseResponse):
     brand_id: Optional[int] = Field(None, description="品牌 id")
     brand_name_chinese: Optional[str] = Field(None, description="品牌中文名称")
     brand_name_english: Optional[str] = Field(None, description="品牌英文名称")
@@ -527,7 +527,7 @@ class AddProductThirdPartySourceResponse(BaseResponse):
     third_party_source_id: Optional[int] = Field(None, description="货源id")
 
 
-class GetProductrestrictedinfoDataRestrictedInfoListSceneInfo(BaseResponse):
+class GetProductRestrictedInfoDataRestrictedInfoListSceneInfo(BaseResponse):
     scene: Optional[JSONNumber] = Field(
         None,
         description="受限场景：1=直播间，2=短视频，3=店铺主页及达人橱窗，4=搜索，5=广告，6=订单及卡片，7=优选联盟，8=商品推荐，9=商品售卖，10=隐藏不合规信息",
@@ -538,21 +538,21 @@ class GetProductrestrictedinfoDataRestrictedInfoListSceneInfo(BaseResponse):
     )
 
 
-class GetProductrestrictedinfoDataRestrictedInfoList(BaseResponse):
+class GetProductRestrictedInfoDataRestrictedInfoList(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品ID")
     scene_info: Optional[
-        list[GetProductrestrictedinfoDataRestrictedInfoListSceneInfo]
+        list[GetProductRestrictedInfoDataRestrictedInfoListSceneInfo]
     ] = Field(None, description="受限场景列表（同场景多来源保留全部条目）")
 
 
-class GetProductrestrictedinfoData(BaseResponse):
+class GetProductRestrictedInfoData(BaseResponse):
     restricted_info_list: Optional[
-        list[GetProductrestrictedinfoDataRestrictedInfoList]
+        list[GetProductRestrictedInfoDataRestrictedInfoList]
     ] = Field(None, description="商品受限信息列表，按请求 product_ids 顺序对齐")
 
 
-class GetProductrestrictedinfoResponse(BaseResponse):
-    data: Optional[GetProductrestrictedinfoData] = Field(
+class GetProductRestrictedInfoResponse(BaseResponse):
+    data: Optional[GetProductRestrictedInfoData] = Field(
         None, description="接口返回的业务数据"
     )
 
@@ -660,7 +660,7 @@ class AddProductRequest(BaseRequest):
     )
 
 
-class DeleteproductRequest(BaseRequest):
+class DeleteProductRequest(BaseRequest):
     product_id: str = Field(description="商品 ID （赠品 ID ）。")
 
 
@@ -780,7 +780,7 @@ class UpdateProductRequest(BaseRequest):
     )
 
 
-class UpdateproductauditfreeRequest(BaseRequest):
+class UpdateProductAuditFreeRequest(BaseRequest):
     product_id: int = Field(description="平台生成的 id。")
     spu_code: Optional[str] = Field(None, description="商品编码。")
     skus: List[RequestObject[ProductSkuFields]] = Field(
@@ -808,19 +808,19 @@ class UpdateproductauditfreeRequest(BaseRequest):
     )
 
 
-class ListingproductRequest(BaseRequest):
+class ListingProductRequest(BaseRequest):
     product_id: str = Field(description="商品 ID （赠品 ID ）。")
 
 
-class DelistingproductRequest(BaseRequest):
+class DelistingProductRequest(BaseRequest):
     product_id: str = Field(description="商品 ID （赠品 ID ）。")
 
 
-class CancelauditproductRequest(BaseRequest):
+class CancelAuditProductRequest(BaseRequest):
     product_id: str = Field(description="商品 ID （赠品 ID ）。")
 
 
-class GetProducth5UrlRequest(BaseRequest):
+class GetProductH5UrlRequest(BaseRequest):
     product_id: str = Field(description="商品 ID。")
     wecom_corp_id: Optional[str] = Field(
         None,
@@ -877,12 +877,12 @@ class ProductClassifyRequest(BaseRequest):
     cat_id: Optional[str] = Field(None, description="类目 id, 请求类型为 2 时必填。")
 
 
-class BegintimingsaleRequest(BaseRequest):
+class BeginTimingSaleRequest(BaseRequest):
     product_id: int = Field(description="商品 ID。")
     task_id: int = Field(description="定时开售任务 ID, 商品里的字段。")
 
 
-class CanceltimingsaleRequest(BaseRequest):
+class CancelTimingSaleRequest(BaseRequest):
     product_id: int = Field(description="商品 ID。")
 
 
@@ -897,11 +897,11 @@ class ExternalProductMapPingRequest(BaseRequest):
     )
 
 
-class CategoryprecheckRequest(BaseRequest):
+class CategoryPreCheckRequest(BaseRequest):
     cat_id: Optional[int] = Field(None, description="叶子类目 id。")
 
 
-class SetproductauditstrategyRequest(BaseRequest):
+class SetProductAuditStrategyRequest(BaseRequest):
     audit_strategy: JSONObject = Field(description="上架策略。")
 
 
@@ -922,7 +922,7 @@ class ExternalProductMapPingNewRequest(BaseRequest):
     )
 
 
-class ProductbrandrecommendRequest(BaseRequest):
+class ProductBrandRecommendRequest(BaseRequest):
     cat_id: int = Field(description="叶子类目 id。")
     head_imgs: List[JSONValue] = Field(min_length=1, description="主图，至少传一张。")
     detail_imgs: Optional[List[JSONValue]] = Field(None, description="详情图。")
@@ -941,5 +941,5 @@ class AddProductThirdPartySourceRequest(BaseRequest):
     product_source_info: JSONObject = Field(description="商品在货源平台的信息。")
 
 
-class GetProductrestrictedinfoRequest(BaseRequest):
+class GetProductRestrictedInfoRequest(BaseRequest):
     product_ids: List[int] = Field(description="商品 ID 列表。")

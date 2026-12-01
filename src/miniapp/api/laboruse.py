@@ -10,9 +10,9 @@ from wechat_sdk.miniapp.models.laboruse import (
 )
 
 
-class LaboruseAPI(MiniAppAPI):
+class LaborUseAPI(MiniAppAPI):
     @validate_request
-    def sendemployeerelationmsg(
+    def send_employee_relation_msg(
         self, template_id: str, page: str, touser: str, data: str
     ) -> StatusResponse:
         """接口英文名：SendEmployeeRelationMsg
@@ -45,7 +45,7 @@ class LaboruseAPI(MiniAppAPI):
         )
 
     @validate_request
-    def unbinduserb2cauthinfo(self, openid_list: List[Any]) -> StatusResponse:
+    def unbind_user_b2c_auth_info(self, openid_list: List[Any]) -> StatusResponse:
         """接口英文名：UnbindUserB2CAuthInfo
 
         该接口用于解绑用工关系。

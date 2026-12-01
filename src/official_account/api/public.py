@@ -7,8 +7,8 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.public import (
     FreePublishBatchGetRequest,
     FreePublishBatchGetResponse,
-    FreepublishDeleteRequest,
-    FreepublishGetarticleRequest,
+    FreePublishDeleteRequest,
+    FreePublishGetArticleRequest,
     FreePublishGetArticleResponse,
     FreePublishGetRequest,
     FreePublishGetResponse,
@@ -22,7 +22,7 @@ from ..base_api import OfficialAccountAPI
 
 class PublicAPI(OfficialAccountAPI):
     @validate_request
-    def freepublish_batchget(
+    def free_publish_batch_get(
         self,
         offset: int,
         count: int,
@@ -58,7 +58,7 @@ class PublicAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def freepublish_get(self, publish_id: str) -> FreePublishGetResponse:
+    def free_publish_get(self, publish_id: str) -> FreePublishGetResponse:
         """接口英文名：freepublish_get
 
         该接口用于根据发布任务 ID 查询状态和发布结果。
@@ -82,7 +82,7 @@ class PublicAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def freepublish_submit(self, media_id: str) -> FreePublishSubmitResponse:
+    def free_publish_submit(self, media_id: str) -> FreePublishSubmitResponse:
         """接口英文名：freepublish_submit
 
         该接口用于将指定草稿提交发布并获取发布任务 ID。
@@ -107,7 +107,7 @@ class PublicAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def freepublishdelete(
+    def free_publish_delete(
         self,
         article_id: str,
         *,
@@ -133,14 +133,16 @@ class PublicAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/freepublish/delete",
-            json=FreepublishDeleteRequest(
+            json=FreePublishDeleteRequest(
                 article_id=article_id, index=index
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def freepublishgetarticle(self, article_id: str) -> FreePublishGetArticleResponse:
+    def free_publish_get_article(
+        self, article_id: str
+    ) -> FreePublishGetArticleResponse:
         """接口英文名：freepublishGetarticle
 
         该接口用于根据文章 ID 获取已发布的图文内容。
@@ -159,6 +161,6 @@ class PublicAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/freepublish/getarticle",
-            json=FreepublishGetarticleRequest(article_id=article_id).to_payload(),
+            json=FreePublishGetArticleRequest(article_id=article_id).to_payload(),
             result_processor=response_parser(FreePublishGetArticleResponse),
         )

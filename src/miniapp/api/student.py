@@ -9,7 +9,7 @@ from wechat_sdk.miniapp.models.student import (
 
 class StudentAPI(MiniAppAPI):
     @validate_request
-    def quickcheckstudentidentity(
+    def quick_check_student_identity(
         self, openid: str, wx_studentcheck_code: str
     ) -> QuickCheckStudentIdentityResponse:
         """接口英文名：quickCheckStudentIdentity

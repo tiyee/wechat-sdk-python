@@ -18,15 +18,15 @@ class DeleteTcbCloudFileResponse(BaseResponse):
     )
 
 
-class GetDownLoadTcbFileLinkFileList(BaseResponse):
+class GetDownloadTcbFileLinkFileList(BaseResponse):
     fileid: Optional[str] = Field(None, description="文件ID")
     download_url: Optional[str] = Field(None, description="下载链接")
     status: Optional[int] = Field(None, description="状态码")
     errmsg: Optional[str] = Field(None, description="该文件错误信息")
 
 
-class GetDownLoadTcbFileLinkResponse(BaseResponse):
-    file_list: Optional[list[GetDownLoadTcbFileLinkFileList]] = Field(
+class GetDownloadTcbFileLinkResponse(BaseResponse):
+    file_list: Optional[list[GetDownloadTcbFileLinkFileList]] = Field(
         None, description="文件列表"
     )
 

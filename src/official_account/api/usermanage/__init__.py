@@ -6,8 +6,8 @@ from .tag import TagAPI
 from .userinfo import UserInfoAPI
 
 
-class Usermanage:
+class UserManage:
     def __init__(self, client: BaseWeChatClient) -> None:
-        self.changeopenid = ChangeOpenIDAPI(client)
+        self.change_openid = ChangeOpenIDAPI(client)
         self.tag = TagAPI(client)
-        self.userinfo = UserInfoAPI(client)
+        self.user_info = UserInfoAPI(client)

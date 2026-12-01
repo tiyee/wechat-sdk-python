@@ -5,14 +5,14 @@ from pydantic import Field
 from wechat_sdk.core.models import BaseResponse
 
 
-class GetAftersaleOrderAfterSaleOrderVirtualTelNumInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderVirtualTelNumInfo(BaseResponse):
     virtual_tel_number: Optional[str] = Field(None, description="虚拟号码")
     virtual_tel_expire_time: Optional[int] = Field(None, description="虚拟号码过期时间")
 
 
-class GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture(BaseResponse):
     ticket_url: Optional[str] = Field(None, description="图片临时访问 URL")
 
 
-class GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo(BaseResponse):
     ticket_url: Optional[str] = Field(None, description="视频临时访问 URL")

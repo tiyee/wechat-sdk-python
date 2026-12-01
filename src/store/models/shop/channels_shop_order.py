@@ -681,7 +681,7 @@ class GetOrderOrderOrderDetailRefundInfo(BaseResponse):
     )
 
 
-class GetOrderOrderOrderDetailGuideInfoWecomGuideInfos(BaseResponse):
+class GetOrderOrderOrderDetailGuideInfoWeComGuideInfos(BaseResponse):
     sku_id: Optional[str] = Field(None, description="商品skuid")
     corp_id: Optional[str] = Field(None, description="企业ID")
     user_id: Optional[str] = Field(None, description="企微用户ID")
@@ -693,7 +693,7 @@ class GetOrderOrderOrderDetailGuideInfoWecomGuideInfos(BaseResponse):
 
 class GetOrderOrderOrderDetailGuideInfo(BaseResponse):
     wecom_guide_infos: Optional[
-        list[GetOrderOrderOrderDetailGuideInfoWecomGuideInfos]
+        list[GetOrderOrderOrderDetailGuideInfoWeComGuideInfos]
     ] = Field(None, description="企微导购信息")
 
 
@@ -748,16 +748,16 @@ class GetOrderOrderOrderDetail(BaseResponse):
     )
 
 
-class GetOrderOrderAftersaleDetailAftersaleOrderList(BaseResponse):
+class GetOrderOrderAfterSaleDetailAfterSaleOrderList(BaseResponse):
     aftersale_order_id: Optional[Union[int, str]] = Field(None, description="售后单ID")
     status: Optional[int] = Field(
         None, description="售后单状态(已废弃，请勿使用，售后信息请调用售后接口）"
     )
 
 
-class GetOrderOrderAftersaleDetail(BaseResponse):
+class GetOrderOrderAfterSaleDetail(BaseResponse):
     aftersale_order_list: Optional[
-        list[GetOrderOrderAftersaleDetailAftersaleOrderList]
+        list[GetOrderOrderAfterSaleDetailAfterSaleOrderList]
     ] = Field(None, description="售后单列表")
     on_aftersale_order_cnt: Optional[JSONNumber] = Field(
         None, description="正在售后流程的售后单数"
@@ -812,7 +812,7 @@ class GetOrderOrder(BaseResponse):
     order_detail: Optional[GetOrderOrderOrderDetail] = Field(
         None, description="订单详细数据信息"
     )
-    aftersale_detail: Optional[GetOrderOrderAftersaleDetail] = Field(
+    aftersale_detail: Optional[GetOrderOrderAfterSaleDetail] = Field(
         None, description="售后信息"
     )
     openid: Optional[str] = Field(
@@ -863,7 +863,7 @@ class GetPresentSubOrderResponse(BaseResponse):
     order_ids: Optional[list[str]] = Field(None, description="订单号列表")
 
 
-class GetPreshipmentChangeSkuWaitHandleListResponse(BaseResponse):
+class GetPreShipmentChangeSkuWaitHandleListResponse(BaseResponse):
     order_ids: Optional[list[str]] = Field(
         None, description="等待商家处理的换款请求订单id"
     )
@@ -1025,7 +1025,7 @@ class SearchOrderRequest(BaseRequest):
     next_key: Optional[str] = Field(None, description="分页参数，上一页请求返回。")
 
 
-class ChangeorderpriceRequest(BaseRequest):
+class ChangeOrderPriceRequest(BaseRequest):
     order_id: int = Field(description="订单id，可通过获取订单列表接口获取。")
     change_order_infos: List[JSONObject] = Field(description="商品信息。")
     change_express: bool = Field(description="是否修改运费。")
@@ -1041,7 +1041,7 @@ class ChangeorderpriceRequest(BaseRequest):
         return self
 
 
-class ChangemerchantnotesRequest(BaseRequest):
+class ChangeMerchantNotesRequest(BaseRequest):
     order_id: str = Field(description="订单id，可通过获取订单列表接口获取。")
     merchant_notes: str = Field(description="备注内容。")
     merchant_notes_tag_color: Optional[int] = Field(
@@ -1049,12 +1049,12 @@ class ChangemerchantnotesRequest(BaseRequest):
     )
 
 
-class ChangeorderaddressRequest(BaseRequest):
+class ChangeOrderAddressRequest(BaseRequest):
     order_id: int = Field(description="订单id，可通过获取订单列表接口获取。")
     user_address: JSONObject = Field(description="新地址。")
 
 
-class ChangedeliveryinfoRequest(BaseRequest):
+class ChangeDeliveryInfoRequest(BaseRequest):
     order_id: int = Field(description="订单id，可通过获取订单列表接口获取。")
     delivery_list: Optional[List[JSONObject]] = Field(
         None, description="整单物流信息，不支持拆单。"
@@ -1064,20 +1064,20 @@ class ChangedeliveryinfoRequest(BaseRequest):
     )
 
 
-class AcceptorderaddressmodifyapplyRequest(BaseRequest):
+class AcceptOrderAddressModifyApplyRequest(BaseRequest):
     order_id: str = Field(description="订单id，可通过获取订单列表接口获取。")
 
 
-class RejectorderaddressmodifyapplyRequest(BaseRequest):
+class RejectOrderAddressModifyApplyRequest(BaseRequest):
     order_id: str = Field(description="订单 ID，可通过 获取订单列表 接口获取。")
 
 
-class SubmitfreshinspectinfoRequest(BaseRequest):
+class SubmitFreshInspectInfoRequest(BaseRequest):
     order_id: str = Field(description="订单id。")
     audit_items: List[JSONObject] = Field(description="审核项。")
 
 
-class PresentnoteRequest(BaseRequest):
+class PresentNoteRequest(BaseRequest):
     present_order_id: str = Field(description="礼物订单ID。")
     notes: str = Field(description="礼物订单备注信息。")
 
@@ -1086,16 +1086,16 @@ class GetPresentSubOrderRequest(BaseRequest):
     present_order_id: str = Field(description="礼物单号。")
 
 
-class GetPreshipmentChangeSkuWaitHandleListRequest(BaseRequest):
+class GetPreShipmentChangeSkuWaitHandleListRequest(BaseRequest):
     page: int = Field(description="分页参数。")
     page_size: int = Field(description="每一页需要展示的条数。")
 
 
-class ApprovepreshipmentchangeskuRequest(BaseRequest):
+class ApprovePreShipmentChangeSkuRequest(BaseRequest):
     order_id: str = Field(description="订单id。")
 
 
-class RejectpreshipmentchangeskuRequest(BaseRequest):
+class RejectPreShipmentChangeSkuRequest(BaseRequest):
     order_id: str = Field(description="订单id。")
 
 
@@ -1103,7 +1103,7 @@ class DecodeSensitiveInfoRequest(BaseRequest):
     order_id: str = Field(description="订单 id。")
 
 
-class ApplyrealnumberRequest(BaseRequest):
+class ApplyRealNumberRequest(BaseRequest):
     order_id: str = Field(description="订单号。")
     apply_type: int = Field(description="申请原因枚举值。")
     apply_reason: str = Field(description="申请原因。")
@@ -1135,7 +1135,7 @@ class PrivateNumberAddPhoneRequest(BaseRequest):
     wxusername: str = Field(description="小店成员的微信号。")
 
 
-class PrivatenumbersendverifycodeRequest(BaseRequest):
+class PrivateNumberSendVerifyCodeRequest(BaseRequest):
     mobile: str = Field(description="需要实名认证的手机号。")
 
 
@@ -1143,7 +1143,7 @@ class PrivateNumberGetShopPhoneRequest(BaseRequest):
     mobile: str = Field(description="用于查询的手机号。")
 
 
-class SubmitdeliverynegotiationRequest(BaseRequest):
+class SubmitDeliveryNegotiationRequest(BaseRequest):
     order_id: str = Field(description="订单ID。")
     predict_delivery_time: int = Field(description="预计发货时间(秒级时间戳)。")
     reason: int = Field(description="协商原因。")

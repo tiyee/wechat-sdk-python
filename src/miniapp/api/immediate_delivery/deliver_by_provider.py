@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_provider import (
 
 class DeliverByProviderAPI(MiniAppAPI):
     @validate_request
-    def updateorder(
+    def update_order(
         self,
         wx_token: str,
         order_status: int,

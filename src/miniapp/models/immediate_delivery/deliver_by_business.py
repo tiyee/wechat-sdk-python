@@ -177,7 +177,7 @@ class RealMockUpdateOrderResponse(BaseResponse):
     resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
 
 
-class ReOrderResponse(BaseResponse):
+class ReorderResponse(BaseResponse):
     resultcode: Optional[JSONNumber] = Field(None, description="运力返回的错误码")
     resultmsg: Optional[str] = Field(None, description="运力返回的错误描述")
     fee: Optional[int] = Field(
@@ -341,7 +341,7 @@ class RealMockUpdateOrderRequest(BaseRequest):
     )
 
 
-class ReOrderRequest(BaseRequest):
+class ReorderRequest(BaseRequest):
     shopid: str = Field(description="商家id，由配送公司分配的appkey。")
     shop_order_id: Annotated[str, max_utf8_bytes(128)] = Field(
         description="唯一标识订单的 ID，由商户生成, 不超过128字节。"

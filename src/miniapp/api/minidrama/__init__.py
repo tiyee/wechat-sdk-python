@@ -2,25 +2,25 @@ from typing import TYPE_CHECKING
 
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 
-from .auditdrama import AuditdramaAPI
-from .authorizeapp import AuthorizeappAPI
-from .authorizecopyright import AuthorizecopyrightAPI
-from .authorizedrama import AuthorizedramaAPI
-from .usagedata import UsagedataAPI
-from .vod_fileupload import VodFileuploadAPI
+from .auditdrama import AuditDramaAPI
+from .authorizeapp import AuthorizeAppAPI
+from .authorizecopyright import AuthorizeCopyrightAPI
+from .authorizedrama import AuthorizeDramaAPI
+from .usagedata import UsageDataAPI
+from .vod_fileupload import VodFileUploadAPI
 from .vod_media import VodMediaAPI
 
 if TYPE_CHECKING:
     from wechat_sdk.miniapp.client import MiniAppClient
 
 
-class MinidramaAPI(MiniAppAPI):
+class MiniDramaAPI(MiniAppAPI):
     def __init__(self, client: "MiniAppClient") -> None:
         super().__init__(client)
-        self.auditdrama = AuditdramaAPI(client)
-        self.authorizeapp = AuthorizeappAPI(client)
-        self.authorizecopyright = AuthorizecopyrightAPI(client)
-        self.authorizedrama = AuthorizedramaAPI(client)
-        self.usagedata = UsagedataAPI(client)
-        self.vod_fileupload = VodFileuploadAPI(client)
+        self.audit_drama = AuditDramaAPI(client)
+        self.authorize_app = AuthorizeAppAPI(client)
+        self.authorize_copyright = AuthorizeCopyrightAPI(client)
+        self.authorize_drama = AuthorizeDramaAPI(client)
+        self.usage_data = UsageDataAPI(client)
+        self.vod_file_upload = VodFileUploadAPI(client)
         self.vod_media = VodMediaAPI(client)

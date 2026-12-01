@@ -9,7 +9,7 @@ from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
 from wechat_sdk.pay.v2.models.micropay import PayResponse
 
 
-class MicropayAPI(V2Resource):
+class MicroPayAPI(V2Resource):
     @overload
     def pay(
         self,

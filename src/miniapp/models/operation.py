@@ -168,7 +168,7 @@ class GetSceneListResponse(BaseResponse):
     scene: Optional[list[GetSceneListScene]] = Field(None, description="访问来源")
 
 
-class GetVersionListCvlist(BaseResponse):
+class GetVersionListCvList(BaseResponse):
     type: Optional[int] = Field(
         None, description="查询类型 1 代表客户端，2 代表服务直达"
     )
@@ -176,7 +176,7 @@ class GetVersionListCvlist(BaseResponse):
 
 
 class GetVersionListResponse(BaseResponse):
-    cvlist: Optional[list[GetVersionListCvlist]] = Field(None, description="版本列表")
+    cvlist: Optional[list[GetVersionListCvList]] = Field(None, description="版本列表")
 
 
 class RealTimeLogSearchDataListMsg(BaseResponse):

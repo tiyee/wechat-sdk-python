@@ -4,9 +4,9 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.favorite.shopfavorite import GetFavoritesCountResponse
 
 
-class ShopfavoriteAPI(StoreAPI):
+class ShopFavoriteAPI(StoreAPI):
     @validate_request
-    def getfavoritescount(self) -> GetFavoritesCountResponse:
+    def get_favorites_count(self) -> GetFavoritesCountResponse:
         """接口英文名：GetFavoritesCount
 
         该接口用于获取店铺收藏的人数。

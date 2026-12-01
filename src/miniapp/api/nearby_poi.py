@@ -16,7 +16,7 @@ from wechat_sdk.miniapp.models.nearby_poi import (
 
 class NearbyPoiAPI(MiniAppAPI):
     @validate_request
-    def addnearbypoi(
+    def add_nearby_poi(
         self,
         pic_list: str,
         service_infos: str,
@@ -111,7 +111,7 @@ class NearbyPoiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deletenearbypoi(self, poi_id: str) -> StatusResponse:
+    def delete_nearby_poi(self, poi_id: str) -> StatusResponse:
         """接口英文名：deleteNearbyPoi
 
         该接口用于按附近地点 ID 删除当前小程序已添加的门店地点。
@@ -134,7 +134,9 @@ class NearbyPoiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getnearbypoilist(self, page: int, page_rows: int) -> GetNearbyPoiListResponse:
+    def get_nearby_poi_list(
+        self, page: int, page_rows: int
+    ) -> GetNearbyPoiListResponse:
         """接口英文名：getNearbyPoiList
 
         该接口用于分页查询当前小程序的附近门店和剩余可添加地点数。
@@ -161,7 +163,7 @@ class NearbyPoiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setshowstatus(self, poi_id: str, status: int) -> StatusResponse:
+    def set_show_status(self, poi_id: str, status: int) -> StatusResponse:
         """接口英文名：setShowStatus
 
         该接口用于显示或隐藏当前小程序在「附近的小程序」中的指定门店。

@@ -215,14 +215,14 @@ class GetPromoterSingleProductPromotionInfoResponse(BaseResponse):
     )
 
 
-class GetSharerproductcommissioninfoResponse(BaseResponse):
+class GetSharerProductCommissionInfoResponse(BaseResponse):
     commission_ratio: Optional[JSONNumber] = Field(
         None, description="分佣比例，范围为【100000 - 900000】，代表【10%-90%】"
     )
     is_set: Optional[bool] = Field(None, description="是否设置了这个商品的佣金率")
 
 
-class GetPromoterproductsharestatsResponse(BaseResponse):
+class GetPromoterProductShareStatsResponse(BaseResponse):
     share_count: Optional[int] = Field(None, description="转发人次")
     share_user_count: Optional[int] = Field(
         None, description="转发人数（同一用户算一次）"
@@ -322,12 +322,12 @@ class GetPromoterSingleProductPromotionInfoRequest(BaseRequest):
     )
 
 
-class GetSharerproductcommissioninfoRequest(BaseRequest):
+class GetSharerProductCommissionInfoRequest(BaseRequest):
     sharer_appid: str = Field(description="推客在微信电商平台注册的身份标识。")
     product_id: int = Field(description="要设置的商品 id。")
 
 
-class SetsharerproductcommissioninfoRequest(BaseRequest):
+class SetSharerProductCommissionInfoRequest(BaseRequest):
     sharer_appid: str = Field(description="推客在微信电商平台注册的身份标识。")
     commission_ratio: str = Field(
         pattern=r"^0*(?:[1-9][0-9]{5}|1000000)$",
@@ -336,7 +336,7 @@ class SetsharerproductcommissioninfoRequest(BaseRequest):
     product_id: int = Field(description="要设置的商品 id。")
 
 
-class GetPromoterproductsharestatsRequest(BaseRequest):
+class GetPromoterProductShareStatsRequest(BaseRequest):
     sharer_appid: str = Field(description="推客appid。")
     product_id: int = Field(description="商品ID。")
     start_time: int = Field(description="开始时间戳(秒)。")

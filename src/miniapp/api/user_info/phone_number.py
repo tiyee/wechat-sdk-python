@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.user_info.phone_number import (
 
 class PhoneNumberAPI(MiniAppAPI):
     @validate_request
-    def getphonenumber(
+    def get_phone_number(
         self,
         code: str,
         *,

@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.kf_work import (
 
 class KfWorkAPI(MiniAppAPI):
     @validate_request
-    def bindkfwork(self, corpid: str) -> StatusResponse:
+    def bind_kf_work(self, corpid: str) -> StatusResponse:
         """接口英文名：bindKfWork
 
         该接口用于绑定微信客服。
@@ -34,7 +34,7 @@ class KfWorkAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getkfworkbound(self) -> GetKfWorkBoundResponse:
+    def get_kf_work_bound(self) -> GetKfWorkBoundResponse:
         """接口英文名：getKfWorkBound
 
         该接口用于查询绑定情况。
@@ -54,7 +54,7 @@ class KfWorkAPI(MiniAppAPI):
         )
 
     @validate_request
-    def unbindkfwork(self, corpid: str) -> StatusResponse:
+    def unbind_kf_work(self, corpid: str) -> StatusResponse:
         """接口英文名：unbindKfWork
 
         该接口用于解除绑定微信客服。

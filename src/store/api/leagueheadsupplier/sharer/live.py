@@ -4,27 +4,27 @@ from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.live import (
-    GetLivecommissionproductlistRequest,
-    GetLivecommissionproductlistResponse,
+    GetLiveCommissionProductListRequest,
+    GetLiveCommissionProductListResponse,
     GetLiveNoticePromoterShareLinkRequest,
     GetLiveNoticePromoterShareLinkResponse,
     GetLiveNoticeRecordListRequest,
     GetLiveNoticeRecordListResponse,
     GetLiveNoticeRecordQrCodeRequest,
     GetLiveNoticeRecordQrCodeResponse,
-    GetLivenoticereservationinfoRequest,
-    GetLivenoticereservationinfoResponse,
-    GetLivenoticestatsRequest,
-    GetLivenoticestatsResponse,
-    GetLiveprotectionqrcodeResponse,
+    GetLiveNoticeReservationInfoRequest,
+    GetLiveNoticeReservationInfoResponse,
+    GetLiveNoticeStatsRequest,
+    GetLiveNoticeStatsResponse,
+    GetLiveProtectionQrCodeResponse,
     GetLiveRecordListRequest,
     GetLiveRecordListResponse,
     GetLiveRecordQrCodeRequest,
     GetLiveRecordQrCodeResponse,
-    GetPromoterlivestatsRequest,
-    GetPromoterlivestatsResponse,
-    GetShoplivecommissionproductlistRequest,
-    GetShoplivecommissionproductlistResponse,
+    GetPromoterLiveStatsRequest,
+    GetPromoterLiveStatsResponse,
+    GetShopLiveCommissionProductListRequest,
+    GetShopLiveCommissionProductListResponse,
     GetShopLiveNoticePromoterShareLinkRequest,
     GetShopLiveNoticePromoterShareLinkResponse,
     GetShopLiveNoticeRecordListRequest,
@@ -40,28 +40,28 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.live import (
 
 class LiveAPI(StoreAPI):
     @validate_request
-    def getliveprotectionqrcode(
+    def get_live_protection_qr_code(
         self,
-    ) -> GetLiveprotectionqrcodeResponse:
+    ) -> GetLiveProtectionQrCodeResponse:
         """接口英文名：getliveprotectionqrcode
 
         该接口用于获取直播大场保护的提报二维码。
 
-        :returns: GetLiveprotectionqrcodeResponse 对象中的 qrcode_url 表示二维码的 url。
-        :rtype: GetLiveprotectionqrcodeResponse
+        :returns: GetLiveProtectionQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
+        :rtype: GetLiveProtectionQrCodeResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getliveprotectionqrcode.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/liveprotection/getqrcode",
-            result_processor=response_parser(GetLiveprotectionqrcodeResponse),
+            result_processor=response_parser(GetLiveProtectionQrCodeResponse),
         )
 
     @validate_request
-    def getlivecommissionproductlist(
+    def get_live_commission_product_list(
         self, *, talent_appid: str, page_size: int, next_key: Optional[str] = None
-    ) -> GetLivecommissionproductlistResponse:
+    ) -> GetLiveCommissionProductListResponse:
         """接口英文名：getlivecommissionproductlist
 
         该接口用于获取某个带货者当前直播的带货商品列表。
@@ -72,22 +72,22 @@ class LiveAPI(StoreAPI):
         :type page_size: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetLivecommissionproductlistResponse 对象，包含 next_key、has_more、product_list。
-        :rtype: GetLivecommissionproductlistResponse
+        :returns: GetLiveCommissionProductListResponse 对象，包含 next_key、has_more、product_list。
+        :rtype: GetLiveCommissionProductListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivecommissionproductlist.md
         """
         return self._request(
             "POST",
             "/channels/ec/promoter/get_live_commission_product_list",
-            json=GetLivecommissionproductlistRequest(
+            json=GetLiveCommissionProductListRequest(
                 talent_appid=talent_appid, next_key=next_key, page_size=page_size
             ).to_payload(),
-            result_processor=response_parser(GetLivecommissionproductlistResponse),
+            result_processor=response_parser(GetLiveCommissionProductListResponse),
         )
 
     @validate_request
-    def getlivenoticerecordlist(
+    def get_live_notice_record_list(
         self, *, talent_appid: str
     ) -> GetLiveNoticeRecordListResponse:
         """接口英文名：getlivenoticerecordlist
@@ -109,7 +109,7 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getlivenoticerecordqrcode(
+    def get_live_notice_record_qr_code(
         self, *, talent_appid: str, notice_id: str, sharer_appid: str
     ) -> GetLiveNoticeRecordQrCodeResponse:
         """接口英文名：getlivenoticerecordqrcode
@@ -139,9 +139,9 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getlivenoticereservationinfo(
+    def get_live_notice_reservation_info(
         self, *, live_notice_id: str, sharer_appid: str
-    ) -> GetLivenoticereservationinfoResponse:
+    ) -> GetLiveNoticeReservationInfoResponse:
         """接口英文名：getlivenoticereservationinfo
 
         该接口用于获取直播预约的单个推客的推广预约人数。
@@ -150,22 +150,22 @@ class LiveAPI(StoreAPI):
         :type live_notice_id: str
         :param sharer_appid: 推客 appid。
         :type sharer_appid: str
-        :returns: GetLivenoticereservationinfoResponse 对象中的 count 表示预约人数。
-        :rtype: GetLivenoticereservationinfoResponse
+        :returns: GetLiveNoticeReservationInfoResponse 对象中的 count 表示预约人数。
+        :rtype: GetLiveNoticeReservationInfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivenoticereservationinfo.md
         """
         return self._request(
             "POST",
             "/channels/ec/promoter/get_live_notice_reservation_info",
-            json=GetLivenoticereservationinfoRequest(
+            json=GetLiveNoticeReservationInfoRequest(
                 live_notice_id=live_notice_id, sharer_appid=sharer_appid
             ).to_payload(),
-            result_processor=response_parser(GetLivenoticereservationinfoResponse),
+            result_processor=response_parser(GetLiveNoticeReservationInfoResponse),
         )
 
     @validate_request
-    def getliverecordlist(
+    def get_live_record_list(
         self,
         *,
         talent_appid: str,
@@ -199,7 +199,7 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getliverecordqrcode(
+    def get_live_record_qr_code(
         self, *, talent_appid: str, export_id: str, sharer_appid: str
     ) -> GetLiveRecordQrCodeResponse:
         """接口英文名：getliverecordqrcode
@@ -229,7 +229,7 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getshoplivecommissionproductlist(
+    def get_shop_live_commission_product_list(
         self,
         *,
         page_size: int,
@@ -237,7 +237,7 @@ class LiveAPI(StoreAPI):
         promoter_id: str,
         promoter_type: int,
         next_key: Optional[str] = None,
-    ) -> GetShoplivecommissionproductlistResponse:
+    ) -> GetShopLiveCommissionProductListResponse:
         """接口英文名：getshoplivecommissionproductlist
 
         该接口用于获取小店关联账号的当前直播的自营商品列表。
@@ -252,26 +252,26 @@ class LiveAPI(StoreAPI):
         :type promoter_type: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetShoplivecommissionproductlistResponse 对象，包含 next_key、product_list、has_more。
-        :rtype: GetShoplivecommissionproductlistResponse
+        :returns: GetShopLiveCommissionProductListResponse 对象，包含 next_key、product_list、has_more。
+        :rtype: GetShopLiveCommissionProductListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getshoplivecommissionproductlist.md
         """
         return self._request(
             "POST",
             "/channels/ec/promoter/get_shop_live_commission_product_list",
-            json=GetShoplivecommissionproductlistRequest(
+            json=GetShopLiveCommissionProductListRequest(
                 next_key=next_key,
                 page_size=page_size,
                 shop_appid=shop_appid,
                 promoter_id=promoter_id,
                 promoter_type=promoter_type,
             ).to_payload(),
-            result_processor=response_parser(GetShoplivecommissionproductlistResponse),
+            result_processor=response_parser(GetShopLiveCommissionProductListResponse),
         )
 
     @validate_request
-    def getshoplivenoticerecordlist(
+    def get_shop_live_notice_record_list(
         self, *, shop_appid: str, promoter_id: str, promoter_type: int
     ) -> GetShopLiveNoticeRecordListResponse:
         """接口英文名：getshoplivenoticerecordlist
@@ -301,7 +301,7 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getshoplivenoticerecordqrcode(
+    def get_shop_live_notice_record_qr_code(
         self,
         *,
         shop_appid: str,
@@ -343,7 +343,7 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopliverecordlist(
+    def get_shop_live_record_list(
         self,
         *,
         shop_appid: str,
@@ -385,7 +385,7 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopliverecordqrcode(
+    def get_shop_live_record_qr_code(
         self,
         *,
         shop_appid: str,
@@ -427,7 +427,7 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getshoplivenoticepromotersharelink(
+    def get_shop_live_notice_promoter_share_link(
         self,
         *,
         shop_appid: str,
@@ -471,7 +471,7 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getlivenoticepromotersharelink(
+    def get_live_notice_promoter_share_link(
         self,
         *,
         mini_program_appid: str,
@@ -509,9 +509,9 @@ class LiveAPI(StoreAPI):
         )
 
     @validate_request
-    def getlivenoticestats(
+    def get_live_notice_stats(
         self, *, sharer_appid: str, live_notice_id: str, start_time: int, end_time: int
-    ) -> GetLivenoticestatsResponse:
+    ) -> GetLiveNoticeStatsResponse:
         """接口英文名：getlivenoticestats
 
         该接口用于获取直播预告推广统计数据。
@@ -524,27 +524,27 @@ class LiveAPI(StoreAPI):
         :type start_time: int
         :param end_time: 结束时间戳(秒)。
         :type end_time: int
-        :returns: GetLivenoticestatsResponse 对象，包含 notice_count、notice_user_count、join_count、join_user_count。
-        :rtype: GetLivenoticestatsResponse
+        :returns: GetLiveNoticeStatsResponse 对象，包含 notice_count、notice_user_count、join_count、join_user_count。
+        :rtype: GetLiveNoticeStatsResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getlivenoticestats.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/promoteraction/getlivenoticestats",
-            json=GetLivenoticestatsRequest(
+            json=GetLiveNoticeStatsRequest(
                 sharer_appid=sharer_appid,
                 live_notice_id=live_notice_id,
                 start_time=start_time,
                 end_time=end_time,
             ).to_payload(),
-            result_processor=response_parser(GetLivenoticestatsResponse),
+            result_processor=response_parser(GetLiveNoticeStatsResponse),
         )
 
     @validate_request
-    def getpromoterlivestats(
+    def get_promoter_live_stats(
         self, *, sharer_appid: str, live_id: str, start_time: int, end_time: int
-    ) -> GetPromoterlivestatsResponse:
+    ) -> GetPromoterLiveStatsResponse:
         """接口英文名：getpromoterlivestats
 
         该接口用于获取直播推广统计数据。
@@ -557,19 +557,19 @@ class LiveAPI(StoreAPI):
         :type start_time: int
         :param end_time: 查询范围的结束时间戳(秒)。
         :type end_time: int
-        :returns: GetPromoterlivestatsResponse 对象，包含 share_count、share_user_count、join_count、join_user_count。
-        :rtype: GetPromoterlivestatsResponse
+        :returns: GetPromoterLiveStatsResponse 对象，包含 share_count、share_user_count、join_count、join_user_count。
+        :rtype: GetPromoterLiveStatsResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/live/api_getpromoterlivestats.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/promoteraction/getlivestats",
-            json=GetPromoterlivestatsRequest(
+            json=GetPromoterLiveStatsRequest(
                 sharer_appid=sharer_appid,
                 live_id=live_id,
                 start_time=start_time,
                 end_time=end_time,
             ).to_payload(),
-            result_processor=response_parser(GetPromoterlivestatsResponse),
+            result_processor=response_parser(GetPromoterLiveStatsResponse),
         )

@@ -36,7 +36,7 @@ class QrCodeJumpGetResponse(BaseResponse):
     )
 
 
-class QrcodeJumpAddRequest(BaseRequest):
+class QrCodeJumpAddRequest(BaseRequest):
     prefix: str = Field(description="二维码规则。")
     appid: Optional[str] = Field(
         None, description="扫了服务号二维码之后要跳转的小程序的appid。"
@@ -60,12 +60,12 @@ class QrcodeJumpAddRequest(BaseRequest):
     )
 
 
-class QrcodeJumpDeleteRequest(BaseRequest):
+class QrCodeJumpDeleteRequest(BaseRequest):
     prefix: str = Field(description="二维码规则。")
     appid: Optional[str] = Field(None, description="小程序appid。")
 
 
-class QrcodeJumpGetRequest(BaseRequest):
+class QrCodeJumpGetRequest(BaseRequest):
     appid: Optional[str] = Field(None, description="小程序的appid。")
     get_type: Optional[int] = Field(
         0,
@@ -84,5 +84,5 @@ class QrcodeJumpGetRequest(BaseRequest):
     )
 
 
-class QrcodeJumpPublishRequest(BaseRequest):
+class QrCodeJumpPublishRequest(BaseRequest):
     prefix: str = Field(description="二维码规则。")

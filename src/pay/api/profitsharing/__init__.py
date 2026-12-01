@@ -7,7 +7,7 @@ from .return_orders import ReturnOrdersAPI
 from .transactions import TransactionsAPI
 
 
-class ProfitsharingAPI(PayResource):
+class ProfitSharingAPI(PayResource):
     def _init_children(self) -> None:
         self.bills = BillsAPI(self.client)
         self.orders = OrdersAPI(self.client)

@@ -18,7 +18,7 @@ from ..base_api import OfficialAccountAPI
 
 class BaseAPI(OfficialAccountAPI):
     @validate_request
-    def callbackcheck(self, action: str, check_operator: str) -> CallbackCheckResponse:
+    def callback_check(self, action: str, check_operator: str) -> CallbackCheckResponse:
         """接口英文名：callbackCheck
 
         该接口用于检测微信与开发者回调服务器的网络连通性。
@@ -46,7 +46,7 @@ class BaseAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getaccesstoken(
+    def get_access_token(
         self,
     ) -> AccessTokenResponse:
         """接口英文名：getAccessToken
@@ -78,7 +78,7 @@ class BaseAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getapidomainip(self) -> ServerIPResponse:
+    def get_api_domain_ip(self) -> ServerIPResponse:
         """接口英文名：getApiDomainIp
 
         该接口用于查询开发者服务器访问微信 API 时可能连接的 IP 地址。
@@ -99,7 +99,7 @@ class BaseAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getcallbackip(self) -> ServerIPResponse:
+    def get_callback_ip(self) -> ServerIPResponse:
         """接口英文名：getCallbackIp
 
         该接口用于查询微信向开发者服务器推送消息时使用的来源 IP 地址。
@@ -120,7 +120,7 @@ class BaseAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getstableaccesstoken(
+    def get_stable_access_token(
         self, *, force_refresh: Optional[bool] = False
     ) -> AccessTokenResponse:
         """接口英文名：getStableAccessToken

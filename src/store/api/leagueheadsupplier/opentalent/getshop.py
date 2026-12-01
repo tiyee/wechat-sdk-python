@@ -4,36 +4,36 @@ from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.opentalent.getshop import (
-    AddCooperativeitemRequest,
-    AddCooperativeitemResponse,
-    AddSecondheadsupplierItemRequest,
+    AddCooperativeItemRequest,
+    AddCooperativeItemResponse,
+    AddSecondHeadSupplierItemRequest,
     AddSubItemRequest,
     AddSubItemResponse,
-    GetCooperativeitemlistRequest,
-    GetCooperativeitemlistResponse,
+    GetCooperativeItemListRequest,
+    GetCooperativeItemListResponse,
     GetItemPromotionDetailRequest,
     GetItemPromotionDetailResponse,
     GetSecondHeadSupplierItemListRequest,
     GetSecondHeadSupplierItemListResponse,
     GetSubItemListRequest,
     GetSubItemListResponse,
-    ListSelectionproductsRequest,
-    ListSelectionproductsResponse,
+    ListSelectionProductsRequest,
+    ListSelectionProductsResponse,
     StatusResponse,
-    UpdateSecondheadsupplierItemRequest,
+    UpdateSecondHeadSupplierItemRequest,
 )
 
 
-class GetshopAPI(StoreAPI):
+class GetShopAPI(StoreAPI):
     @validate_request
-    def getcooperativeitemlist(
+    def get_cooperative_item_list(
         self,
         *,
         commission_type: int,
         page_size: int,
         listing_time_range: Optional[JSON] = None,
         next_key: Optional[str] = None,
-    ) -> GetCooperativeitemlistResponse:
+    ) -> GetCooperativeItemListResponse:
         """接口英文名：getcooperativeitemlist
 
         该接口用于获取合作商品列表。
@@ -50,25 +50,25 @@ class GetshopAPI(StoreAPI):
         :type listing_time_range: Optional[JSON]
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :returns: GetCooperativeitemlistResponse 对象，包含 list、next_key。
-        :rtype: GetCooperativeitemlistResponse
+        :returns: GetCooperativeItemListResponse 对象，包含 list、next_key。
+        :rtype: GetCooperativeItemListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_getcooperativeitemlist.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/cooperativeitem/list/get",
-            json=GetCooperativeitemlistRequest(
+            json=GetCooperativeItemListRequest(
                 commission_type=commission_type,
                 listing_time_range=listing_time_range,
                 page_size=page_size,
                 next_key=next_key,
             ).to_payload(),
-            result_processor=response_parser(GetCooperativeitemlistResponse),
+            result_processor=response_parser(GetCooperativeItemListResponse),
         )
 
     @validate_request
-    def listselectionproducts(
+    def list_selection_products(
         self,
         *,
         plan_type: Optional[int] = None,
@@ -80,7 +80,7 @@ class GetshopAPI(StoreAPI):
         page_size: Optional[int] = None,
         next_key: Optional[str] = None,
         from_head_supplier_appid: Optional[str] = None,
-    ) -> ListSelectionproductsResponse:
+    ) -> ListSelectionProductsResponse:
         """接口英文名：listselectionproducts
 
         该接口用于获取机构选品广场商品列表。
@@ -119,15 +119,15 @@ class GetshopAPI(StoreAPI):
         :type next_key: Optional[str]
         :param from_head_supplier_appid: 来源带货机构的 AppID。
         :type from_head_supplier_appid: Optional[str]
-        :returns: ListSelectionproductsResponse 对象，包含 product_list、next_key。
-        :rtype: ListSelectionproductsResponse
+        :returns: ListSelectionProductsResponse 对象，包含 product_list、next_key。
+        :rtype: ListSelectionProductsResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_listselectionproducts.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/selectionproducts/list/get",
-            json=ListSelectionproductsRequest(
+            json=ListSelectionProductsRequest(
                 plan_type=plan_type,
                 spu_item_condition=spu_item_condition,
                 category=category,
@@ -138,11 +138,11 @@ class GetshopAPI(StoreAPI):
                 next_key=next_key,
                 from_head_supplier_appid=from_head_supplier_appid,
             ).to_payload(),
-            result_processor=response_parser(ListSelectionproductsResponse),
+            result_processor=response_parser(ListSelectionProductsResponse),
         )
 
     @validate_request
-    def getitempromotiondetail(
+    def get_item_promotion_detail(
         self, *, head_supplier_item_link: str
     ) -> GetItemPromotionDetailResponse:
         """接口英文名：getitempromotiondetail
@@ -166,7 +166,7 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def addsubitem(
+    def add_sub_item(
         self,
         *,
         cooperative_item_id: int,
@@ -200,7 +200,7 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def getsubitemlist(
+    def get_sub_item_list(
         self,
         *,
         cooperative_item_id: int,
@@ -239,9 +239,9 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def addcooperativeitem(
+    def add_cooperative_item(
         self, *, head_supplier_item_link: str, hidden_flag: Optional[int] = None
-    ) -> AddCooperativeitemResponse:
+    ) -> AddCooperativeItemResponse:
         """接口英文名：addcooperativeitem
 
         该接口用于机构添加合作商品。
@@ -250,22 +250,22 @@ class GetshopAPI(StoreAPI):
         :type head_supplier_item_link: str
         :param hidden_flag: 是否在机构主页隐藏。
         :type hidden_flag: Optional[int]
-        :returns: AddCooperativeitemResponse 对象中的 cooperative_item_id 表示机构合作计划id。
-        :rtype: AddCooperativeitemResponse
+        :returns: AddCooperativeItemResponse 对象中的 cooperative_item_id 表示机构合作计划id。
+        :rtype: AddCooperativeItemResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/opentalent/getshop/api_addcooperativeitem.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/cooperativeitem/add",
-            json=AddCooperativeitemRequest(
+            json=AddCooperativeItemRequest(
                 head_supplier_item_link=head_supplier_item_link, hidden_flag=hidden_flag
             ).to_payload(),
-            result_processor=response_parser(AddCooperativeitemResponse),
+            result_processor=response_parser(AddCooperativeItemResponse),
         )
 
     @validate_request
-    def add_secondheadsupplier_item(
+    def add_second_head_supplier_item(
         self,
         *,
         cooperative_item_id: int,
@@ -302,7 +302,7 @@ class GetshopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/secondheadsupplieritem/add",
-            json=AddSecondheadsupplierItemRequest(
+            json=AddSecondHeadSupplierItemRequest(
                 cooperative_item_id=cooperative_item_id,
                 head_supplier_item_link=head_supplier_item_link,
                 plan_type=plan_type,
@@ -315,7 +315,7 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def get_secondheadsupplier_itemlist(
+    def get_second_head_supplier_item_list(
         self,
         *,
         plan_type: int,
@@ -365,7 +365,7 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def update_secondheadsupplier_item(
+    def update_second_head_supplier_item(
         self,
         *,
         plan_type: int,
@@ -399,7 +399,7 @@ class GetshopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/secondheadsupplieritem/update",
-            json=UpdateSecondheadsupplierItemRequest(
+            json=UpdateSecondHeadSupplierItemRequest(
                 plan_type=plan_type,
                 update_type=update_type,
                 cooperative_item_id=cooperative_item_id,

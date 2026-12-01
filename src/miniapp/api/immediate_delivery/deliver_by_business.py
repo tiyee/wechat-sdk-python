@@ -27,15 +27,15 @@ from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_business import (
     PreCancelOrderResponse,
     RealMockUpdateOrderRequest,
     RealMockUpdateOrderResponse,
-    ReOrderRequest,
-    ReOrderResponse,
+    ReorderRequest,
+    ReorderResponse,
 )
 
 
 class DeliverByBusinessAPI(MiniAppAPI):
     @_legacy_positionals("shop_no")
     @validate_request
-    def abnormalconfirm(
+    def abnormal_confirm(
         self,
         shopid: str,
         shop_order_id: str,
@@ -87,7 +87,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
     @_legacy_positionals("shop_no")
     @validate_request
-    def addlocalorder(
+    def add_local_order(
         self,
         shopid: str,
         shop_order_id: str,
@@ -224,7 +224,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
     @_legacy_positionals("shop_no")
     @validate_request
-    def addtips(
+    def add_tips(
         self,
         shopid: str,
         shop_order_id: str,
@@ -279,7 +279,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def bindlocalaccount(self, delivery_id: str) -> BindLocalAccountResponse:
+    def bind_local_account(self, delivery_id: str) -> BindLocalAccountResponse:
         """接口英文名：bindLocalAccount
 
         该接口用于发起绑定请求。
@@ -302,7 +302,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def cancellocalorder(
+    def cancel_local_order(
         self,
         shopid: str,
         shop_order_id: str,
@@ -361,7 +361,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getallimmedelivery(self) -> GetAllImmeDeliveryResponse:
+    def get_all_imme_delivery(self) -> GetAllImmeDeliveryResponse:
         """接口英文名：getAllImmeDelivery
 
         该接口用于获取已支持的配送公司列表。
@@ -381,7 +381,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getbindaccount(self) -> GetBindAccountResponse:
+    def get_bind_account(self) -> GetBindAccountResponse:
         """接口英文名：getBindAccount
 
         该接口用于拉取已绑定账号。
@@ -401,7 +401,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getlocalorder(
+    def get_local_order(
         self,
         shopid: str,
         shop_order_id: str,
@@ -444,7 +444,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def mockupdateorder(
+    def mock_update_order(
         self,
         shopid: str,
         shop_order_id: str,
@@ -489,7 +489,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def opendelivery(self) -> OpenDeliveryResponse:
+    def open_delivery(self) -> OpenDeliveryResponse:
         """接口英文名：openDelivery
 
         该接口用于申请开通即时配送。
@@ -510,7 +510,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
     @_legacy_positionals("sub_biz_id")
     @validate_request
-    def preaddorder(
+    def pre_add_order(
         self,
         shopid: str,
         shop_order_id: str,
@@ -642,7 +642,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def precancelorder(
+    def pre_cancel_order(
         self,
         shopid: str,
         shop_order_id: str,
@@ -701,7 +701,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def realmockupdateorder(
+    def real_mock_update_order(
         self,
         shopid: str,
         shop_order_id: str,
@@ -769,7 +769,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         shop_no: str,
         sender: Optional[JSON] = None,
         sub_biz_id: Optional[str] = None,
-    ) -> ReOrderResponse:
+    ) -> ReorderResponse:
         """接口英文名：reOrder
 
         该接口用于重新下单。
@@ -857,8 +857,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type sender: Optional[JSON]
         :param sub_biz_id: 子商户id，区分小程序内部多个子商户。
         :type sub_biz_id: Optional[str]
-        :returns: ReOrderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。
-        :rtype: ReOrderResponse
+        :returns: ReorderResponse 对象，包含 resultcode、resultmsg、fee、deliverfee 等字段。
+        :rtype: ReorderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -868,7 +868,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/local/business/order/readd",
-            json=ReOrderRequest(
+            json=ReorderRequest(
                 shopid=shopid,
                 shop_order_id=shop_order_id,
                 delivery_id=delivery_id,
@@ -885,5 +885,5 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 shop_no=shop_no,
                 sub_biz_id=sub_biz_id,
             ).to_payload(),
-            result_processor=response_parser(ReOrderResponse),
+            result_processor=response_parser(ReorderResponse),
         )

@@ -19,7 +19,7 @@ from wechat_sdk.miniapp.models.data_analysis.others import (
 
 class OthersAPI(MiniAppAPI):
     @validate_request
-    def getdailysummary(
+    def get_daily_summary(
         self, begin_date: str, end_date: str
     ) -> GetDailySummaryResponse:
         """接口英文名：getDailySummary
@@ -50,7 +50,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getperformancedata(
+    def get_performance_data(
         self, module: int, time: JSON, params: List[JSON]
     ) -> GetPerformanceDataResponse:
         """接口英文名：getPerformanceData
@@ -91,7 +91,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getuserportrait(
+    def get_user_portrait(
         self, begin_date: str, end_date: str
     ) -> GetUserPortraitResponse:
         """接口英文名：getUserPortrait
@@ -121,7 +121,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getvisitdistribution(
+    def get_visit_distribution(
         self, begin_date: str, end_date: str
     ) -> GetVisitDistributionResponse:
         """接口英文名：getVisitDistribution
@@ -151,7 +151,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getvisitpage(self, begin_date: str, end_date: str) -> GetVisitPageResponse:
+    def get_visit_page(self, begin_date: str, end_date: str) -> GetVisitPageResponse:
         """接口英文名：getVisitPage
 
         该接口用于获取访问页面数据。

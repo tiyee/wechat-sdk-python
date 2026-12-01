@@ -15,7 +15,7 @@ from wechat_sdk.store.models.shop.supply import (
 
 class SupplyAPI(StoreAPI):
     @validate_request
-    def supplyorder_list(
+    def supply_order_list(
         self,
         *,
         create_time_range: Optional[JSON] = None,
@@ -74,7 +74,7 @@ class SupplyAPI(StoreAPI):
         )
 
     @validate_request
-    def supplyorder_get(self, *, supply_order_id: str) -> SupplyOrderGetResponse:
+    def supply_order_get(self, *, supply_order_id: str) -> SupplyOrderGetResponse:
         """接口英文名：supplyorder_get
 
         该接口用于查询供货单详情。
@@ -94,7 +94,7 @@ class SupplyAPI(StoreAPI):
         )
 
     @validate_request
-    def supplyorder_search(
+    def supply_order_search(
         self, *, search_condition: JSON, page_info: Optional[JSON] = None
     ) -> SupplyOrderSearchResponse:
         """接口英文名：supplyorder_search

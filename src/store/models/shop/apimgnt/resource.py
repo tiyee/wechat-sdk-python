@@ -62,20 +62,20 @@ class QualificationUploadResponse(BaseResponse):
     data: Optional[QualificationUploadData] = Field(None, description="文件信息")
 
 
-class ImgUploadv2ImgInfo(BaseResponse):
+class ImgUploadV2ImgInfo(BaseResponse):
     img_url: Optional[str] = Field(None, description="图片 url")
 
 
-class ImgUploadv2Response(BaseResponse):
-    img_info: Optional[ImgUploadv2ImgInfo] = Field(None, description="图片信息")
+class ImgUploadV2Response(BaseResponse):
+    img_info: Optional[ImgUploadV2ImgInfo] = Field(None, description="图片信息")
 
 
-class VideoInituploadData(BaseResponse):
+class VideoInitUploadData(BaseResponse):
     video_upload_key: Optional[str] = Field(None, description="用于关联本次上传流程")
 
 
-class VideoInituploadResponse(BaseResponse):
-    data: Optional[VideoInituploadData] = Field(None, description="接口返回的业务数据")
+class VideoInitUploadResponse(BaseResponse):
+    data: Optional[VideoInitUploadData] = Field(None, description="接口返回的业务数据")
 
 
 class VideoUploadPartData(BaseResponse):
@@ -88,21 +88,21 @@ class VideoUploadPartResponse(BaseResponse):
     data: Optional[VideoUploadPartData] = Field(None, description="视频上传结果")
 
 
-class VideoGetPlayinfoData(BaseResponse):
+class VideoGetPlayInfoData(BaseResponse):
     url: Optional[str] = Field(None, description="视频临时URL")
 
 
-class VideoGetPlayinfoResponse(BaseResponse):
-    data: Optional[VideoGetPlayinfoData] = Field(None, description="视频播放信息")
+class VideoGetPlayInfoResponse(BaseResponse):
+    data: Optional[VideoGetPlayInfoData] = Field(None, description="视频播放信息")
 
 
-class VideoInituploadRequest(BaseRequest):
+class VideoInitUploadRequest(BaseRequest):
     scene_type: int = Field(description="上传场景类型。")
     file_type: str = Field(description="文件类型。")
     file_size: int = Field(description="文件大小，单位：字节。")
 
 
-class VideoFinishuploadRequest(BaseRequest):
+class VideoFinishUploadRequest(BaseRequest):
     video_upload_key: str = Field(description="通过video_initupload接口获取。")
     finish_parts: List[JSONObject] = Field(
         description="文件分片列表，按分块偏移从小到大排列，并且上传块编号连续。"

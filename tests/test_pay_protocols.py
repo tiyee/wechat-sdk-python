@@ -58,7 +58,7 @@ V2_RESPONSES = json.loads(
 
 V2_CASES = [
     (
-        "micropay.pay",
+        "micro_pay.pay",
         "/pay/micropay",
         False,
         {
@@ -71,14 +71,14 @@ V2_CASES = [
         },
     ),
     (
-        "orderquery.get_order",
+        "order_query.get_order",
         "/pay/orderquery",
         False,
         {"out_trade_no": "order001"},
     ),
-    ("secapi.reverse", "/secapi/pay/reverse", True, {"out_trade_no": "order001"}),
+    ("sec_api.reverse", "/secapi/pay/reverse", True, {"out_trade_no": "order001"}),
     (
-        "secapi.refund.create_refund",
+        "sec_api.refund.create_refund",
         "/secapi/pay/refund",
         True,
         {
@@ -89,25 +89,25 @@ V2_CASES = [
         },
     ),
     (
-        "refundquery.get_refund",
+        "refund_query.get_refund",
         "/pay/refundquery",
         False,
         {"out_refund_no": "refund001"},
     ),
     (
-        "downloadbill.download",
+        "download_bill.download",
         "/pay/downloadbill",
         False,
         {"bill_date": "20261120"},
     ),
     (
-        "downloadfundflow.download",
+        "download_fund_flow.download",
         "/pay/downloadfundflow",
         True,
         {"bill_date": "20261120", "account_type": "Basic"},
     ),
     (
-        "payitil.report",
+        "pay_itil.report",
         "/payitil/report",
         False,
         {
@@ -117,13 +117,13 @@ V2_CASES = [
         },
     ),
     (
-        "tools.authcodetoopenid.get_openid",
+        "tools.auth_code_to_openid.get_openid",
         "/tools/authcodetoopenid",
         False,
         {"auth_code": "101234"},
     ),
     (
-        "mmpaymkttransfers.sendredpack",
+        "mm_pay_mkt_transfers.send_red_pack",
         "/mmpaymkttransfers/sendredpack",
         True,
         {
@@ -139,13 +139,13 @@ V2_CASES = [
         },
     ),
     (
-        "mmpaymkttransfers.gethbinfo",
+        "mm_pay_mkt_transfers.get_hb_info",
         "/mmpaymkttransfers/gethbinfo",
         True,
         {"mch_billno": "bill001", "bill_type": "MCHT"},
     ),
     (
-        "mch.customs.customdeclareorder",
+        "mch.customs.custom_declare_order",
         "/cgi-bin/mch/customs/customdeclareorder",
         False,
         {
@@ -156,13 +156,13 @@ V2_CASES = [
         },
     ),
     (
-        "mch.customs.customdeclarequery",
+        "mch.customs.custom_declare_query",
         "/cgi-bin/mch/customs/customdeclarequery",
         False,
         {"transaction_id": "wx-order", "customs": "GUANGZHOU"},
     ),
     (
-        "mch.newcustoms.customdeclareredeclare",
+        "mch.new_customs.custom_declare_redeclare",
         "/cgi-bin/mch/newcustoms/customdeclareredeclare",
         False,
         {
@@ -172,7 +172,7 @@ V2_CASES = [
         },
     ),
     (
-        "face.get_wxpayface_authinfo",
+        "face.get_wx_pay_face_auth_info",
         "/face/get_wxpayface_authinfo",
         False,
         {
@@ -217,7 +217,7 @@ def test_v2_contract(entry, path, cert, params, omitted):
         assert all(data[k] == v for k, v in params.items())
         assert (
             data["mch_id"] == "123"
-            and data["wxappid" if entry.endswith("sendredpack") else "appid"] == "wx"
+            and data["wxappid" if entry.endswith("send_red_pack") else "appid"] == "wx"
         )
         algo = data.get("sign_type", "MD5")
         assert data["sign"] == signature(data, algo)
@@ -236,7 +236,7 @@ def test_v2_contract(entry, path, cert, params, omitted):
             result.pop(field)
         if entry.startswith("face."):
             result.update(authinfo="device-credential", expires_in="3600")
-        if not entry.startswith(("mmpaymkttransfers.", "payitil.")):
+        if not entry.startswith(("mm_pay_mkt_transfers.", "pay_itil.")):
             result["sign"] = signature(result, algo)
         return httpx.Response(200, content=xml(result))
 
@@ -330,9 +330,9 @@ def test_v2_unknown_payment_queries_original_order_and_errors():
             appid="wx", mchid="123", api_key=V2_KEY, http_client=http
         ) as client:
             with pytest.raises(PayV2NetworkError):
-                client.micropay.pay(**V2_CASES[0][3])
+                client.micro_pay.pay(**V2_CASES[0][3])
             assert (
-                client.orderquery.get_order(
+                client.order_query.get_order(
                     out_trade_no="order001",
                     response_decoder=lambda response: read_xml(response.content)[
                         "trade_state"
@@ -342,16 +342,16 @@ def test_v2_unknown_payment_queries_original_order_and_errors():
                 == "success"
             )
             with pytest.raises(WeChatAPIError, match="ORDERNOTEXIST"):
-                client.orderquery.get_order(out_trade_no="missing")
+                client.order_query.get_order(out_trade_no="missing")
             with pytest.raises(PayCryptoError):
-                client.orderquery.get_order(
+                client.order_query.get_order(
                     out_trade_no="order001",
                     response_decoder=lambda _: pytest.fail(
                         "decoder ran before signature verification"
                     ),
                 )
             with pytest.raises(PayV2APIError, match="20002") as caught:
-                client.downloadbill.download(bill_date="20260101")
+                client.download_bill.download(bill_date="20260101")
             assert caught.value.status_code == 400
             assert caught.value.client is client
             assert caught.value.request is caught.value.response.request
@@ -360,7 +360,7 @@ def test_v2_unknown_payment_queries_original_order_and_errors():
                 == caught.value.errcode
             )
             with pytest.raises(ValueError, match="TLS certificate"):
-                client.secapi.reverse(out_trade_no="order001")
+                client.sec_api.reverse(out_trade_no="order001")
     assert paths[:2] == ["/pay/micropay", "/pay/orderquery"]
 
 
@@ -377,7 +377,7 @@ def test_v2_signed_system_error():
     ) as http:
         client = PayV2Client(appid="wx", mchid="123", api_key=V2_KEY, http_client=http)
         with pytest.raises(PayV2SystemError) as caught:
-            client.orderquery.get_order(out_trade_no="order001")
+            client.order_query.get_order(out_trade_no="order001")
         assert (caught.value.code, caught.value.retryable) == ("SYSTEMERROR", False)
 
 
@@ -393,7 +393,7 @@ def test_v2_signed_result_with_errcode():
     with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as http:
         client = PayV2Client(appid="wx", mchid="123", api_key=V2_KEY, http_client=http)
         with pytest.raises(PayV2APIError) as caught:
-            client.orderquery.get_order(out_trade_no="order001")
+            client.order_query.get_order(out_trade_no="order001")
         assert (caught.value.errcode, caught.value.errmsg) == (42, "denied")
 
 
@@ -464,12 +464,19 @@ def make_frontend(private_key):
         client.close()
 
 
-@pytest.mark.parametrize("appid", ["wx-ordinary", "wx-combine"])
+@pytest.mark.parametrize("appid", ["wx-ordinary", "wx-combine", "wx-sub"])
 @pytest.mark.parametrize("channel", ["jsapi", "miniapp", "app", "ios"])
 def test_frontend_payment_signature(make_frontend, private_key, appid, channel):
-    frontend = make_frontend(appid)
-    params = frontend.payment(channel=channel, prepay_id="wx-prepay")
     app = channel in {"app", "ios"}
+    frontend = make_frontend("wx-sp" if appid == "wx-sub" else appid)
+    options = {}
+    if appid == "wx-sub":
+        options["sub_appid"] = appid
+        if app:
+            options["sub_mchid"] = "456"
+    params = frontend.payment(channel=channel, prepay_id="wx-prepay", **options)
+    if app:
+        assert params["partnerId"] == ("456" if appid == "wx-sub" else "123")
     package = params["prepayId" if app else "package"]
     assert package == ("wx-prepay" if app else "prepay_id=wx-prepay")
     message = (

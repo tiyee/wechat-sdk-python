@@ -6,7 +6,7 @@ from wechat_sdk.core.models import max_utf8_bytes
 from wechat_sdk.core.request import parse_query, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.openpoc.ai import (
-    AddVoiceTorecoForTextParams,
+    AddVoiceToRecoForTextParams,
     QueryRecoResultForTextParams,
     QueryRecoResultForTextResponse,
     StatusResponse,
@@ -20,7 +20,7 @@ from ...base_api import OfficialAccountAPI
 
 class AIAPI(OfficialAccountAPI):
     @validate_request
-    def addvoicetorecofortext(
+    def add_voice_to_reco_for_text(
         self,
         format: str,
         voice_id: str,
@@ -55,14 +55,14 @@ class AIAPI(OfficialAccountAPI):
             media,
             maximum_bytes=1024 * 1024,
             params=parse_query(
-                AddVoiceTorecoForTextParams,
+                AddVoiceToRecoForTextParams,
                 {"format": format, "voice_id": voice_id, "lang": lang},
             ),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def queryrecoresultfortext(
+    def query_reco_result_for_text(
         self,
         voice_id: str,
         *,
@@ -96,7 +96,7 @@ class AIAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def translatecontent(
+    def translate_content(
         self, lfrom: str, lto: str, content: Annotated[str, max_utf8_bytes(600)]
     ) -> TranslateContentResponse:
         """接口英文名：translateContent

@@ -14,7 +14,7 @@ from wechat_sdk.store.models.leagueheadsupplier.balance import (
 
 class BalanceAPI(StoreAPI):
     @validate_request
-    def getbalance(self) -> GetBalanceResponse:
+    def get_balance(self) -> GetBalanceResponse:
         """接口英文名：getbalance
 
         该接口用于获取机构账户余额。
@@ -31,7 +31,7 @@ class BalanceAPI(StoreAPI):
         )
 
     @validate_request
-    def getfundsflowdetail(self, *, flow_id: str) -> GetFundsFlowDetailResponse:
+    def get_funds_flow_detail(self, *, flow_id: str) -> GetFundsFlowDetailResponse:
         """接口英文名：getfundsflowdetail
 
         该接口用于获取资金流水详情。
@@ -51,7 +51,7 @@ class BalanceAPI(StoreAPI):
         )
 
     @validate_request
-    def getfundsflowlist(
+    def get_funds_flow_list(
         self,
         *,
         page: Optional[int] = None,

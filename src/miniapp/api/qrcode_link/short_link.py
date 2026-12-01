@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.qrcode_link.short_link import (
 
 class ShortLinkAPI(MiniAppAPI):
     @validate_request
-    def generateshortlink(
+    def generate_short_link(
         self,
         page_url: str,
         *,

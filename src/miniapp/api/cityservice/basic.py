@@ -19,7 +19,7 @@ from wechat_sdk.miniapp.models.cityservice.basic import (
 
 class BasicAPI(MiniAppAPI):
     @validate_request
-    def checkrealnameinfo(
+    def check_real_name_info(
         self,
         openid: str,
         real_name: str,
@@ -63,7 +63,7 @@ class BasicAPI(MiniAppAPI):
         )
 
     @validate_request
-    def cityservice_sendmsgdata(
+    def city_service_send_msg_data(
         self,
         openid: str,
         biz_template_id: str,
@@ -120,7 +120,7 @@ class BasicAPI(MiniAppAPI):
         )
 
     @validate_request
-    def cityserviceservicehomepath(
+    def city_service_service_home_path(
         self,
         page_type: int,
         src_channel: int,
@@ -190,7 +190,7 @@ class BasicAPI(MiniAppAPI):
         )
 
     @validate_request
-    def transportcode_getbusinessview(
+    def transport_code_get_business_view(
         self, path_type: int
     ) -> TransportCodeGetBusinessViewResponse:
         """接口英文名：transportcode_getbusinessview

@@ -4,8 +4,8 @@ from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.funds.bank import (
-    EcgetbankbynumRequest,
-    EcgetbankbynumResponse,
+    EcGetBankByNumRequest,
+    EcGetBankByNumResponse,
     EcGetBankListRequest,
     EcGetBankListResponse,
     EcGetCityRequest,
@@ -18,27 +18,27 @@ from wechat_sdk.store.models.shop.funds.bank import (
 
 class BankAPI(StoreAPI):
     @validate_request
-    def ecgetbankbynum(self, *, account_number: str) -> EcgetbankbynumResponse:
+    def ec_get_bank_by_num(self, *, account_number: str) -> EcGetBankByNumResponse:
         """接口英文名：ecgetbankbynum
 
         该接口用于根据卡号查银行信息。
 
         :param account_number: 银行卡号。
         :type account_number: str
-        :returns: EcgetbankbynumResponse 对象，包含 data、total_count。
-        :rtype: EcgetbankbynumResponse
+        :returns: EcGetBankByNumResponse 对象，包含 data、total_count。
+        :rtype: EcGetBankByNumResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetbankbynum.md
         """
         return self._request(
             "POST",
             "/shop/funds/getbankbynum",
-            json=EcgetbankbynumRequest(account_number=account_number).to_payload(),
-            result_processor=response_parser(EcgetbankbynumResponse),
+            json=EcGetBankByNumRequest(account_number=account_number).to_payload(),
+            result_processor=response_parser(EcGetBankByNumResponse),
         )
 
     @validate_request
-    def ecgetbanklist(
+    def ec_get_bank_list(
         self,
         *,
         offset: Optional[int] = None,
@@ -73,7 +73,7 @@ class BankAPI(StoreAPI):
         )
 
     @validate_request
-    def ecgetcity(self, *, province_code: int) -> EcGetCityResponse:
+    def ec_get_city(self, *, province_code: int) -> EcGetCityResponse:
         """接口英文名：ecgetcity
 
         该接口用于查询城市列表。
@@ -93,7 +93,7 @@ class BankAPI(StoreAPI):
         )
 
     @validate_request
-    def ecgetprovince(self) -> EcGetProvinceResponse:
+    def ec_get_province(self) -> EcGetProvinceResponse:
         """接口英文名：ecgetprovince
 
         该接口用于查询大陆银行省份列表。
@@ -110,7 +110,7 @@ class BankAPI(StoreAPI):
         )
 
     @validate_request
-    def ecgetsubbranch(
+    def ec_get_sub_branch(
         self,
         *,
         bank_code: str,

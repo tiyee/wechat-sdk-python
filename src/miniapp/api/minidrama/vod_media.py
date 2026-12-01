@@ -25,7 +25,7 @@ class VodMediaAPI(MiniAppAPI):
     DOWNLOAD_SUBDOMAINS = ("wxapp.tc.qq.com",)
 
     @validate_request
-    def deletemedia(self, media_id: int) -> StatusResponse:
+    def delete_media(self, media_id: int) -> StatusResponse:
         """接口英文名：deleteMedia
 
         该接口用于删除媒资。
@@ -48,7 +48,7 @@ class VodMediaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getmedia(self, media_id: int) -> GetMediaResponse:
+    def get_media(self, media_id: int) -> GetMediaResponse:
         """接口英文名：getMedia
 
         该接口用于获取媒资详细信息。
@@ -77,7 +77,7 @@ class VodMediaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getmedialink(
+    def get_media_link(
         self,
         media_id: int,
         t: int,
@@ -135,7 +135,7 @@ class VodMediaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def listmedia(
+    def list_media(
         self,
         *,
         drama_id: Optional[int] = None,

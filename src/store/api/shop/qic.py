@@ -4,47 +4,47 @@ from wechat_sdk.core.request import JSON, parse_query, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.qic import (
-    GetInspectconfigResponse,
+    GetInspectConfigResponse,
     GetInspectSubmitConfigParams,
-    GetInspectsubmitconfigResponse,
+    GetInspectSubmitConfigResponse,
     PrintInspectCodeRequest,
     PrintInspectCodeResponse,
-    RegisterlogisticsRequest,
+    RegisterLogisticsRequest,
     StatusResponse,
-    SubmitinspectinfoRequest,
+    SubmitInspectInfoRequest,
 )
 
 
 class QicAPI(StoreAPI):
     @validate_request
-    def getinspectconfig(self) -> GetInspectconfigResponse:
+    def get_inspect_config(self) -> GetInspectConfigResponse:
         """接口英文名：getinspectconfig
 
         该接口用于查询质检仓配置。
 
-        :returns: GetInspectconfigResponse 对象中的 inspect_config 表示质检仓配置信息。
-        :rtype: GetInspectconfigResponse
+        :returns: GetInspectConfigResponse 对象中的 inspect_config 表示质检仓配置信息。
+        :rtype: GetInspectConfigResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/qic/api_getinspectconfig.md
         """
         return self._request(
             "GET",
             "/channels/ec/qic/inspect/config/get",
-            result_processor=response_parser(GetInspectconfigResponse),
+            result_processor=response_parser(GetInspectConfigResponse),
         )
 
     @validate_request
-    def getinspectsubmitconfig(
+    def get_inspect_submit_config(
         self, *, order_id: Optional[str] = None
-    ) -> GetInspectsubmitconfigResponse:
+    ) -> GetInspectSubmitConfigResponse:
         """接口英文名：getinspectsubmitconfig
 
         该接口用于查询送检配置模板信息。
 
         :param order_id: 订单id。
         :type order_id: Optional[str]
-        :returns: GetInspectsubmitconfigResponse 对象中的 submit_config 表示送检配置模板信息。
-        :rtype: GetInspectsubmitconfigResponse
+        :returns: GetInspectSubmitConfigResponse 对象中的 submit_config 表示送检配置模板信息。
+        :rtype: GetInspectSubmitConfigResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/qic/api_getinspectsubmitconfig.md
         """
@@ -52,11 +52,11 @@ class QicAPI(StoreAPI):
             "GET",
             "/channels/ec/qic/inspect/submitconfig/get",
             params=parse_query(GetInspectSubmitConfigParams, {"order_id": order_id}),
-            result_processor=response_parser(GetInspectsubmitconfigResponse),
+            result_processor=response_parser(GetInspectSubmitConfigResponse),
         )
 
     @validate_request
-    def printinspectcode(self, *, order_id: str) -> PrintInspectCodeResponse:
+    def print_inspect_code(self, *, order_id: str) -> PrintInspectCodeResponse:
         """接口英文名：printinspectcode
 
         该接口用于打印质检码。
@@ -76,7 +76,9 @@ class QicAPI(StoreAPI):
         )
 
     @validate_request
-    def submitinspectinfo(self, *, order_id: str, inspect_info: JSON) -> StatusResponse:
+    def submit_inspect_info(
+        self, *, order_id: str, inspect_info: JSON
+    ) -> StatusResponse:
         """接口英文名：submitinspectinfo
 
         该接口用于绑定送检信息。
@@ -114,14 +116,14 @@ class QicAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/qic/inspect/submit",
-            json=SubmitinspectinfoRequest(
+            json=SubmitInspectInfoRequest(
                 order_id=order_id, inspect_info=inspect_info
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def registerlogistics(
+    def register_logistics(
         self, *, order_id_list: List[Any], logistics_info: JSON
     ) -> StatusResponse:
         """接口英文名：registerlogistics
@@ -146,7 +148,7 @@ class QicAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/qic/inspect/register_logistics",
-            json=RegisterlogisticsRequest(
+            json=RegisterLogisticsRequest(
                 order_id_list=order_id_list, logistics_info=logistics_info
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

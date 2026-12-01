@@ -10,7 +10,7 @@ from wechat_sdk.core.responses import response_parser
 
 class LiveAPI(ChannelsAPI):
     @validate_request
-    def getfinderliverecordlist(
+    def get_finder_live_record_list(
         self,
     ) -> GetFinderLiveRecordListResponse:
         """接口英文名：getfinderliverecordlist
@@ -30,7 +30,7 @@ class LiveAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getfinderlivenoticerecordlist(
+    def get_finder_live_notice_record_list(
         self,
     ) -> GetFinderLiveNoticeRecordListResponse:
         """接口英文名：getfinderlivenoticerecordlist

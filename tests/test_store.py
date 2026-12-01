@@ -22,7 +22,7 @@ ROUTES = [
     json.loads(line)
     for line in (TESTS / "fixtures/store_routes.jsonl").read_text().splitlines()
 ]
-ROLE_COUNTS = {"shop": 291, "talent": 12, "leagueheadsupplier": 86, "supplier": 70}
+ROLE_COUNTS = {"shop": 291, "talent": 12, "league_head_supplier": 86, "supplier": 70}
 
 
 @pytest.mark.parametrize("partnum", [0, 10001])
@@ -31,7 +31,7 @@ def test_video_upload_validates_query_before_sending_file(partnum):
         StoreClient, lambda _: pytest.fail("unexpected HTTP request")
     ) as client:
         with pytest.raises(ValidationError, match="partnum"):
-            client.shop.apimgnt.resource.video_uploadpart(
+            client.shop.api_mgnt.resource.video_upload_part(
                 video_upload_key="key", partnum=partnum, media=b"video"
             )
 
@@ -41,7 +41,7 @@ def test_inventory_matches_public_methods_and_contracts():
     document = (TESTS.parent / "docs/store-api-inventory.md").read_text()
     for line in document.splitlines():
         if line.startswith("### `"):
-            module = line.split("`")[1][:-3].replace("/", ".")
+            module = line.split("`")[1]
         elif match := re.fullmatch(
             r"\| `([^`]+)` \| `([^`]+)` \| \[.*?\]\((.*?)\) \|", line
         ):
@@ -182,17 +182,17 @@ def test_talent_commission_and_window():
     "method,query,body",
     [
         (
-            "shop.apimgnt.resource.img_upload",
+            "shop.api_mgnt.resource.img_upload",
             {"upload_type": 1, "resp_type": 0},
             {"img_url": "https://example.org/image"},
         ),
         (
-            "shop.apimgnt.resource.img_uploadv2",
+            "shop.api_mgnt.resource.img_upload_v2",
             {"upload_type": 1, "scene_type": 0},
             {"img_url": "https://example.org/image"},
         ),
         (
-            "shop.miniandstore.basic.uploadec",
+            "shop.mini_and_store.basic.upload_ec",
             {"upload_type": 1},
             {"file_url": "https://example.org/file", "openid": "buyer"},
         ),
@@ -223,7 +223,7 @@ def test_media_download_and_error():
         )
 
     with mock_account(StoreClient, handler) as client:
-        get = client.shop.apimgnt.resource.getdatabymediaid
+        get = client.shop.api_mgnt.resource.get_data_by_media_id
         assert get(media_id="media") == PNG
         with pytest.raises(StoreAPIError) as exc:
             get(media_id="bad")
@@ -250,18 +250,20 @@ def test_download_url_is_checked_before_returning(url):
 
     with mock_account(StoreClient, handler) as client:
         with pytest.raises(WeChatTransportError, match="download URL"):
-            client.shop.miniandstore.basic.getdownloadurl(openid="buyer", order_id="O1")
+            client.shop.mini_and_store.basic.get_download_url(
+                openid="buyer", order_id="O1"
+            )
 
 
 @pytest.mark.parametrize(
     "method,kwargs",
     [
         (
-            "shop.channels_shop_delivery.delivery.senddelivery",
+            "shop.channels_shop_delivery.delivery.send_delivery",
             {"order_id": 42, "delivery_list": []},
         ),
-        ("shop.apimgnt.common.getaccesstoken", {}),
-        ("supplier.basics.clearquotabyappsecret", {}),
+        ("shop.api_mgnt.common.get_access_token", {}),
+        ("supplier.basics.clear_quota_by_app_secret", {}),
     ],
 )
 def test_write_and_token_issuance_are_sent_once(method, kwargs):
@@ -384,20 +386,20 @@ def test_product_upload_category_and_stock(tmp_path):
     with mock_account(StoreClient, handler) as client:
         shop = client.shop
         for source in (path, image, PNG):
-            uploaded = shop.apimgnt.resource.img_uploadv2(
+            uploaded = shop.api_mgnt.resource.img_upload_v2(
                 upload_type=0, scene_type=0, media=source
             )
             uploaded_urls.append(uploaded.img_info.img_url)
         assert not image.closed
-        categories = shop.channels_shop_category.getallcategory().cats_v2
-        product = shop.channels_shop_product.shop.addproduct(
+        categories = shop.channels_shop_category.get_all_category().cats_v2
+        product = shop.channels_shop_product.shop.add_product(
             title="蓝色商品",
             head_imgs=uploaded_urls,
             cats_v2=[categories[0].cat_and_qua[0].cat.model_dump(exclude_unset=True)],
             skus=[sku],
             listing=0,
         )
-        result = shop.channels_shop_product.stock.getstock(
+        result = shop.channels_shop_product.stock.get_stock(
             product_id=product.data.product_id, sku_id="S1"
         )
         assert result.data.normal_stock_num == 3
@@ -417,7 +419,7 @@ def test_shop_coupon_creation_and_lookup():
 
     with mock_account(StoreClient, handler) as client:
         coupon = client.shop.coupon
-        result = coupon.createcoupon(
+        result = coupon.create_coupon(
             type=2,
             name="店铺券",
             discount_info={"discount_fee": 50},
@@ -425,7 +427,7 @@ def test_shop_coupon_creation_and_lookup():
             receive_info={"limit_num_one_person": 1, "total_num": 100},
             valid_info={"valid_type": 2, "valid_day_num": 7},
         )
-        assert coupon.getcoupon(coupon_id=result.data.coupon_id).coupon.status == 2
+        assert coupon.get_coupon(coupon_id=result.data.coupon_id).coupon.status == 2
 
 
 def test_agency_promotes_cooperative_product_for_a_talent():
@@ -449,21 +451,21 @@ def test_agency_promotes_cooperative_product_for_a_talent():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(StoreClient, handler, app_id="agency") as client:
-        agency = client.leagueheadsupplier
-        item = agency.opentalent.getshop.getcooperativeitemlist(
+        agency = client.league_head_supplier
+        item = agency.open_talent.get_shop.get_cooperative_item_list(
             commission_type=1, page_size=1
         ).list[0]
-        agency.opentalent.window.addwindow(
+        agency.open_talent.window.add_window(
             product_id=item.product_id,
             opentalentid="talent",
             product_link=item.head_supplier_item_link,
             is_hide_for_window=False,
         )
-        result = agency.sharer.getshop.getproductpromotionlinkinfo(
+        result = agency.sharer.get_shop.get_product_promotion_link_info(
             product_id=item.product_id, shop_appid="shop", sharer_appid="sharer"
         )
         assert result.short_link == "weixinstore/short"
-        agency.order.getorderlist(appid="shop", page_size=1, sharer_appid="sharer")
+        agency.order.get_order_list(appid="shop", page_size=1, sharer_appid="sharer")
     assert events[1] == {
         "product_id": 17,
         "opentalentid": "talent",
@@ -481,9 +483,9 @@ def test_agency_promotes_cooperative_product_for_a_talent():
 @pytest.mark.parametrize(
     "group",
     [
-        "shop.apimgnt.common",
+        "shop.api_mgnt.common",
         "talent.basics",
-        "leagueheadsupplier.basic",
+        "league_head_supplier.basic",
         "supplier.basics",
     ],
 )
@@ -512,9 +514,9 @@ def test_role_uses_its_accounts_credentials_for_quota(group):
         StoreClient, handler, app_id=role, secret_id=f"{role}-secret"
     ) as client:
         api = attrgetter(group)(client)
-        client.token_store.set("access_token", api.getaccesstoken().access_token)
-        assert api.getapiquota(cgi_path="/cgi-bin/token").quota.daily_limit == 2000
-        api.clearquota()
+        client.token_store.set("access_token", api.get_access_token().access_token)
+        assert api.get_api_quota(cgi_path="/cgi-bin/token").quota.daily_limit == 2000
+        api.clear_quota()
 
 
 def test_store_quota_encryption_and_unsigned_response():
@@ -554,7 +556,7 @@ def test_store_quota_encryption_and_unsigned_response():
         StoreClient(encryption=platform_config) as platform,
         mock_account(StoreClient, handler, encryption=config) as client,
     ):
-        assert client.shop.apimgnt.common.getapiquota(
+        assert client.shop.api_mgnt.common.get_api_quota(
             cgi_path="/cgi-bin/token"
         ).model_dump(exclude_unset=True) == {"quota": {"daily_limit": 123}}
     with mock_account(
@@ -563,19 +565,19 @@ def test_store_quota_encryption_and_unsigned_response():
         encryption=config,
     ) as client:
         with pytest.raises(WeChatTransportError):
-            client.talent.basics.clearquota()
+            client.talent.basics.clear_quota()
 
 
 @pytest.mark.parametrize(
     "method,args,response",
     [
         (
-            "shop.kf.cosupload",
+            "shop.kf.cos_upload",
             {"msg_type": "file", "open_id": "buyer", "file": b"content"},
             {"cos_url": "https://example.org/file"},
         ),
         (
-            "shop.apimgnt.resource.video_getplayinfo",
+            "shop.api_mgnt.resource.video_get_play_info",
             {"video_upload_key": "key"},
             {"data": {"url": "https://notwxapp.tc.qq.com/video"}},
         ),
@@ -604,7 +606,7 @@ def test_custom_file_upload_preserves_filename_and_mime_type():
 
     with mock_account(StoreClient, handler) as client:
         with BytesIO(b"CAD data") as stream:
-            result = client.shop.miniandstore.basic.uploadec(
+            result = client.shop.mini_and_store.basic.upload_ec(
                 upload_type=0,
                 openid="buyer",
                 file=("drawing.dwg", stream, "application/acad"),
@@ -650,6 +652,6 @@ def test_blindbox_multiple_items_on_wire():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(StoreClient, handler) as client:
-        client.shop.channels_shop_order.setblindboxitem(
+        client.shop.channels_shop_order.set_blind_box_item(
             order_id="order", item_list=items
         )

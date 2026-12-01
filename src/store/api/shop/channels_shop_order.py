@@ -4,15 +4,15 @@ from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_order import (
-    AcceptorderaddressmodifyapplyRequest,
-    ApplyrealnumberRequest,
+    AcceptOrderAddressModifyApplyRequest,
+    ApplyRealNumberRequest,
     ApplyVirtualNumberAgainRequest,
     ApplyVirtualNumberAgainResponse,
-    ApprovepreshipmentchangeskuRequest,
-    ChangedeliveryinfoRequest,
-    ChangemerchantnotesRequest,
-    ChangeorderaddressRequest,
-    ChangeorderpriceRequest,
+    ApprovePreShipmentChangeSkuRequest,
+    ChangeDeliveryInfoRequest,
+    ChangeMerchantNotesRequest,
+    ChangeOrderAddressRequest,
+    ChangeOrderPriceRequest,
     DecodeSensitiveInfoRequest,
     DecodeSensitiveInfoResponse,
     DelayVirtualNumberRequest,
@@ -23,35 +23,35 @@ from wechat_sdk.store.models.shop.channels_shop_order import (
     GetOrderResponse,
     GetPresentSubOrderRequest,
     GetPresentSubOrderResponse,
-    GetPreshipmentChangeSkuWaitHandleListRequest,
-    GetPreshipmentChangeSkuWaitHandleListResponse,
+    GetPreShipmentChangeSkuWaitHandleListRequest,
+    GetPreShipmentChangeSkuWaitHandleListResponse,
     GetRealNumberViewAuditRequest,
     GetRealNumberViewAuditResponse,
-    PresentnoteRequest,
+    PresentNoteRequest,
     PrivateNumberAddPhoneRequest,
     PrivateNumberAddPhoneResponse,
     PrivateNumberGetShopPhoneRequest,
     PrivateNumberGetShopPhoneResponse,
-    PrivatenumbersendverifycodeRequest,
+    PrivateNumberSendVerifyCodeRequest,
     PullShopUserBookingListRequest,
     PullShopUserBookingListResponse,
     QueryDeliveryNegotiationRequest,
     QueryDeliveryNegotiationResponse,
-    RejectorderaddressmodifyapplyRequest,
-    RejectpreshipmentchangeskuRequest,
+    RejectOrderAddressModifyApplyRequest,
+    RejectPreShipmentChangeSkuRequest,
     SearchOrderRequest,
     SearchOrderResponse,
     SetBlindBoxItemRequest,
     SetBlindBoxItemResponse,
     StatusResponse,
-    SubmitdeliverynegotiationRequest,
-    SubmitfreshinspectinfoRequest,
+    SubmitDeliveryNegotiationRequest,
+    SubmitFreshInspectInfoRequest,
 )
 
 
 class ChannelsShopOrderAPI(StoreAPI):
     @validate_request
-    def getorderlist(
+    def get_order_list(
         self,
         *,
         create_time_range: Optional[JSON] = None,
@@ -105,7 +105,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def getorder(self, *, order_id: str) -> GetOrderResponse:
+    def get_order(self, *, order_id: str) -> GetOrderResponse:
         """接口英文名：getorder
 
         该接口用于获取订单详情。
@@ -125,7 +125,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def searchorder(
+    def search_order(
         self,
         *,
         search_condition: JSON,
@@ -179,7 +179,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def changeorderprice(
+    def change_order_price(
         self,
         *,
         order_id: int,
@@ -213,7 +213,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/price/update",
-            json=ChangeorderpriceRequest(
+            json=ChangeOrderPriceRequest(
                 order_id=order_id,
                 change_order_infos=change_order_infos,
                 change_express=change_express,
@@ -223,7 +223,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def changemerchantnotes(
+    def change_merchant_notes(
         self,
         *,
         order_id: str,
@@ -248,7 +248,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/merchantnotes/update",
-            json=ChangemerchantnotesRequest(
+            json=ChangeMerchantNotesRequest(
                 order_id=order_id,
                 merchant_notes=merchant_notes,
                 merchant_notes_tag_color=merchant_notes_tag_color,
@@ -257,7 +257,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def changeorderaddress(
+    def change_order_address(
         self, *, order_id: int, user_address: JSON
     ) -> StatusResponse:
         """接口英文名：changeorderaddress
@@ -288,14 +288,14 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/address/update",
-            json=ChangeorderaddressRequest(
+            json=ChangeOrderAddressRequest(
                 order_id=order_id, user_address=user_address
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def changedeliveryinfo(
+    def change_delivery_info(
         self,
         *,
         order_id: int,
@@ -332,7 +332,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/deliveryinfo/update",
-            json=ChangedeliveryinfoRequest(
+            json=ChangeDeliveryInfoRequest(
                 order_id=order_id,
                 delivery_list=delivery_list,
                 change_infos=change_infos,
@@ -341,7 +341,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def acceptorderaddressmodifyapply(self, *, order_id: str) -> StatusResponse:
+    def accept_order_address_modify_apply(self, *, order_id: str) -> StatusResponse:
         """接口英文名：acceptorderaddressmodifyapply
 
         该接口用于同意用户修改收货地址申请。
@@ -356,12 +356,12 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/addressmodify/accept",
-            json=AcceptorderaddressmodifyapplyRequest(order_id=order_id).to_payload(),
+            json=AcceptOrderAddressModifyApplyRequest(order_id=order_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def rejectorderaddressmodifyapply(self, *, order_id: str) -> StatusResponse:
+    def reject_order_address_modify_apply(self, *, order_id: str) -> StatusResponse:
         """接口英文名：rejectorderaddressmodifyapply
 
         该接口用于拒绝用户修改收货地址申请。
@@ -376,12 +376,12 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/addressmodify/reject",
-            json=RejectorderaddressmodifyapplyRequest(order_id=order_id).to_payload(),
+            json=RejectOrderAddressModifyApplyRequest(order_id=order_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def submitfreshinspectinfo(
+    def submit_fresh_inspect_info(
         self, *, order_id: str, audit_items: List[JSON]
     ) -> StatusResponse:
         """接口英文名：submitfreshinspectinfo
@@ -405,14 +405,14 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/freshinspect/submit",
-            json=SubmitfreshinspectinfoRequest(
+            json=SubmitFreshInspectInfoRequest(
                 order_id=order_id, audit_items=audit_items
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def presentnote(self, *, present_order_id: str, notes: str) -> StatusResponse:
+    def present_note(self, *, present_order_id: str, notes: str) -> StatusResponse:
         """接口英文名：presentnote
 
         该接口用于为礼物订单添加备注。
@@ -429,14 +429,14 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/presentnote/add",
-            json=PresentnoteRequest(
+            json=PresentNoteRequest(
                 present_order_id=present_order_id, notes=notes
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getpresentsuborder(
+    def get_present_sub_order(
         self, *, present_order_id: str
     ) -> GetPresentSubOrderResponse:
         """接口英文名：getpresentsuborder
@@ -460,9 +460,9 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def getpreshipmentchangeskuwaithandlelist(
+    def get_pre_shipment_change_sku_wait_handle_list(
         self, *, page: int, page_size: int
-    ) -> GetPreshipmentChangeSkuWaitHandleListResponse:
+    ) -> GetPreShipmentChangeSkuWaitHandleListResponse:
         """接口英文名：getpreshipmentchangeskuwaithandlelist
 
         该接口用于获取所有待发货前更换sku待处理请求。
@@ -471,24 +471,24 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type page: int
         :param page_size: 每一页需要展示的条数。
         :type page_size: int
-        :returns: GetPreshipmentChangeSkuWaitHandleListResponse 对象中的 order_ids 表示等待商家处理的换款请求订单id。
-        :rtype: GetPreshipmentChangeSkuWaitHandleListResponse
+        :returns: GetPreShipmentChangeSkuWaitHandleListResponse 对象中的 order_ids 表示等待商家处理的换款请求订单id。
+        :rtype: GetPreShipmentChangeSkuWaitHandleListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-order/api_getpreshipmentchangeskuwaithandlelist.md
         """
         return self._request(
             "POST",
             "/channels/ec/order/preshipmentchangesku/get",
-            json=GetPreshipmentChangeSkuWaitHandleListRequest(
+            json=GetPreShipmentChangeSkuWaitHandleListRequest(
                 page=page, page_size=page_size
             ).to_payload(),
             result_processor=response_parser(
-                GetPreshipmentChangeSkuWaitHandleListResponse
+                GetPreShipmentChangeSkuWaitHandleListResponse
             ),
         )
 
     @validate_request
-    def approvepreshipmentchangesku(self, *, order_id: str) -> StatusResponse:
+    def approve_pre_shipment_change_sku(self, *, order_id: str) -> StatusResponse:
         """接口英文名：approvepreshipmentchangesku
 
         该接口用于同意待发货前更换sku请求。
@@ -503,12 +503,12 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/preshipmentchangesku/approve",
-            json=ApprovepreshipmentchangeskuRequest(order_id=order_id).to_payload(),
+            json=ApprovePreShipmentChangeSkuRequest(order_id=order_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def rejectpreshipmentchangesku(self, *, order_id: str) -> StatusResponse:
+    def reject_pre_shipment_change_sku(self, *, order_id: str) -> StatusResponse:
         """接口英文名：rejectpreshipmentchangesku
 
         该接口用于拒绝待发货前更换sku请求。
@@ -523,12 +523,12 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/preshipmentchangesku/reject",
-            json=RejectpreshipmentchangeskuRequest(order_id=order_id).to_payload(),
+            json=RejectPreShipmentChangeSkuRequest(order_id=order_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def decodesensitiveinfo(self, *, order_id: str) -> DecodeSensitiveInfoResponse:
+    def decode_sensitive_info(self, *, order_id: str) -> DecodeSensitiveInfoResponse:
         """接口英文名：decodesensitiveinfo
 
         该接口用于解密订单中的详细收货信息。
@@ -548,7 +548,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def applyrealnumber(
+    def apply_real_number(
         self,
         *,
         order_id: str,
@@ -576,7 +576,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/realnumber/apply",
-            json=ApplyrealnumberRequest(
+            json=ApplyRealNumberRequest(
                 order_id=order_id,
                 apply_type=apply_type,
                 apply_reason=apply_reason,
@@ -586,7 +586,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def getrealnumberviewaudit(
+    def get_real_number_view_audit(
         self, *, order_id: str
     ) -> GetRealNumberViewAuditResponse:
         """接口英文名：getrealnumberviewaudit
@@ -608,7 +608,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def applyvirtualnumberagain(
+    def apply_virtual_number_again(
         self, *, order_id: str
     ) -> ApplyVirtualNumberAgainResponse:
         """接口英文名：applyvirtualnumberagain
@@ -630,7 +630,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def delayvirtualnumber(
+    def delay_virtual_number(
         self, *, order_id: str, has_delay_times: Optional[int] = 0
     ) -> DelayVirtualNumberResponse:
         """接口英文名：delayvirtualnumber
@@ -656,7 +656,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def privatenumberaddphone(
+    def private_number_add_phone(
         self, *, mobile: str, verify_code: str, wxusername: str
     ) -> PrivateNumberAddPhoneResponse:
         """接口英文名：privatenumberaddphone
@@ -684,7 +684,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def privatenumbersendverifycode(self, *, mobile: str) -> StatusResponse:
+    def private_number_send_verify_code(self, *, mobile: str) -> StatusResponse:
         """接口英文名：privatenumbersendverifycode
 
         该接口用于获取短信验证码。
@@ -699,12 +699,12 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/merchant/privatenumber/sendverifycode",
-            json=PrivatenumbersendverifycodeRequest(mobile=mobile).to_payload(),
+            json=PrivateNumberSendVerifyCodeRequest(mobile=mobile).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def privatenumbergetshopphone(
+    def private_number_get_shop_phone(
         self, *, mobile: str
     ) -> PrivateNumberGetShopPhoneResponse:
         """接口英文名：PrivateNumberGetShopPhone
@@ -726,7 +726,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def submitdeliverynegotiation(
+    def submit_delivery_negotiation(
         self,
         *,
         order_id: str,
@@ -754,7 +754,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/deliverynegotiation/submit",
-            json=SubmitdeliverynegotiationRequest(
+            json=SubmitDeliveryNegotiationRequest(
                 order_id=order_id,
                 predict_delivery_time=predict_delivery_time,
                 reason=reason,
@@ -764,7 +764,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def querydeliverynegotiation(
+    def query_delivery_negotiation(
         self, *, order_id_list: List[int]
     ) -> QueryDeliveryNegotiationResponse:
         """接口英文名：querydeliverynegotiation
@@ -788,7 +788,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def pullshopuserbookinglist(
+    def pull_shop_user_booking_list(
         self,
         *,
         time_range_order_create: JSON,
@@ -843,7 +843,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         )
 
     @validate_request
-    def setblindboxitem(
+    def set_blind_box_item(
         self, *, order_id: str, item_list: Union[JSON, List[JSON]]
     ) -> SetBlindBoxItemResponse:
         """接口英文名：setblindboxitem

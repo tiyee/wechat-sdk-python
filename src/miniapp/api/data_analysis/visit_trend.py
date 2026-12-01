@@ -13,7 +13,7 @@ from wechat_sdk.miniapp.models.data_analysis.visit_trend import (
 
 class VisitTrendAPI(MiniAppAPI):
     @validate_request
-    def getdailyvisittrend(
+    def get_daily_visit_trend(
         self, begin_date: str, end_date: str
     ) -> GetDailyVisitTrendResponse:
         """接口英文名：getDailyVisitTrend
@@ -44,7 +44,7 @@ class VisitTrendAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getmonthlyvisittrend(
+    def get_monthly_visit_trend(
         self, begin_date: str, end_date: str
     ) -> GetMonthlyVisitTrendResponse:
         """接口英文名：getMonthlyVisitTrend
@@ -75,7 +75,7 @@ class VisitTrendAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getweeklyvisittrend(
+    def get_weekly_visit_trend(
         self, begin_date: str, end_date: str
     ) -> GetWeeklyVisitTrendResponse:
         """接口英文名：getWeeklyVisitTrend

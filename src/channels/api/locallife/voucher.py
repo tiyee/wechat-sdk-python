@@ -3,7 +3,7 @@ from typing import List
 from wechat_sdk.channels.api._api import ChannelsAPI
 from wechat_sdk.channels.models.locallife.voucher import (
     StatusResponse,
-    UpdatestockRequest,
+    UpdateStockRequest,
     UploadVoucherCodeRequest,
     UploadVoucherCodeResponse,
 )
@@ -13,7 +13,7 @@ from wechat_sdk.core.responses import response_parser
 
 class VoucherAPI(ChannelsAPI):
     @validate_request
-    def uploadvouchercode(
+    def upload_voucher_code(
         self, *, product_id: str, sku_id: str, codes: List[str]
     ) -> UploadVoucherCodeResponse:
         """接口英文名：uploadvouchercode
@@ -41,7 +41,7 @@ class VoucherAPI(ChannelsAPI):
         )
 
     @validate_request
-    def updatestock(
+    def update_stock(
         self, *, product_id: str, sku_id: str, diff_type: int, num: int
     ) -> StatusResponse:
         """接口英文名：updatestock
@@ -64,7 +64,7 @@ class VoucherAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/product/stock/update",
-            json=UpdatestockRequest(
+            json=UpdateStockRequest(
                 product_id=product_id, sku_id=sku_id, diff_type=diff_type, num=num
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

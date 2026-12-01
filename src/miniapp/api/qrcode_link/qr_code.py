@@ -14,7 +14,7 @@ from wechat_sdk.miniapp.models.qrcode_link.qr_code import (
 
 class QrCodeAPI(MiniAppAPI):
     @validate_request
-    def createqrcode(
+    def create_qr_code(
         self,
         path: str,
         *,
@@ -46,7 +46,7 @@ class QrCodeAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getqrcode(
+    def get_qr_code(
         self,
         path: str,
         *,
@@ -97,7 +97,7 @@ class QrCodeAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getunlimitedqrcode(
+    def get_unlimited_qr_code(
         self,
         scene: str,
         *,

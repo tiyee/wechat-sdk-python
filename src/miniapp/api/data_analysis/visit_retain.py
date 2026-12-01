@@ -13,7 +13,9 @@ from wechat_sdk.miniapp.models.data_analysis.visit_retain import (
 
 class VisitRetainAPI(MiniAppAPI):
     @validate_request
-    def getdailyretain(self, begin_date: str, end_date: str) -> GetDailyRetainResponse:
+    def get_daily_retain(
+        self, begin_date: str, end_date: str
+    ) -> GetDailyRetainResponse:
         """接口英文名：getDailyRetain
 
         该接口用于获取用户访问小程序日留存。
@@ -41,7 +43,7 @@ class VisitRetainAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getmonthlyretain(
+    def get_monthly_retain(
         self, begin_date: str, end_date: str
     ) -> GetMonthlyRetainResponse:
         """接口英文名：getMonthlyRetain
@@ -71,7 +73,7 @@ class VisitRetainAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getweeklyretain(
+    def get_weekly_retain(
         self, begin_date: str, end_date: str
     ) -> GetWeeklyRetainResponse:
         """接口英文名：getWeeklyRetain

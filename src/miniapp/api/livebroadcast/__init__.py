@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from wechat_sdk.miniapp.client import MiniAppClient
 
 
-class LivebroadcastAPI(MiniAppAPI):
+class LiveBroadcastAPI(MiniAppAPI):
     def __init__(self, client: "MiniAppClient") -> None:
         super().__init__(client)
         self.commodity_management = CommodityManagementAPI(client)

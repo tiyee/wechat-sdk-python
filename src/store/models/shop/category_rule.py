@@ -157,7 +157,7 @@ class GetCategoryProductRuleExtraServiceList(BaseResponse):
     extra_service_value: Optional[str] = Field(None, description="额外服务参数可选值")
 
 
-class GetCategoryProductRulePresaleRuleDeliveryAfterPresale(BaseResponse):
+class GetCategoryProductRulePreSaleRuleDeliveryAfterPreSale(BaseResponse):
     presale_cycle_span: Optional[JSONNumber] = Field(
         None, description="预售结束后发货，预售周期最大可设置天数"
     )
@@ -169,7 +169,7 @@ class GetCategoryProductRulePresaleRuleDeliveryAfterPresale(BaseResponse):
     )
 
 
-class GetCategoryProductRulePresaleRuleDeliveryAfterPay(BaseResponse):
+class GetCategoryProductRulePreSaleRuleDeliveryAfterPay(BaseResponse):
     min_delay_day: Optional[JSONNumber] = Field(
         None, description="付款后发货，最小发货延迟时间"
     )
@@ -178,12 +178,12 @@ class GetCategoryProductRulePresaleRuleDeliveryAfterPay(BaseResponse):
     )
 
 
-class GetCategoryProductRulePresaleRule(BaseResponse):
+class GetCategoryProductRulePreSaleRule(BaseResponse):
     presale_switch: Optional[bool] = Field(None, description="是否支持预售")
     delivery_after_presale: Optional[
-        GetCategoryProductRulePresaleRuleDeliveryAfterPresale
+        GetCategoryProductRulePreSaleRuleDeliveryAfterPreSale
     ] = Field(None, description="预售结束后发货规则")
-    delivery_after_pay: Optional[GetCategoryProductRulePresaleRuleDeliveryAfterPay] = (
+    delivery_after_pay: Optional[GetCategoryProductRulePreSaleRuleDeliveryAfterPay] = (
         Field(None, description="付款后发货规则")
     )
     product_price_threshold: Optional[str] = Field(None, description="商品价格最低要求")
@@ -231,7 +231,7 @@ class GetCategoryProductRuleResponse(BaseResponse):
         None, description="额外服务，对应 添加商品 extra_service里的参数"
     )
     is_need_bar_code: Optional[bool] = Field(None, description="是否必填sku条形码")
-    presale_rule: Optional[GetCategoryProductRulePresaleRule] = Field(
+    presale_rule: Optional[GetCategoryProductRulePreSaleRule] = Field(
         None, description="预售规则"
     )
     brand_info: Optional[GetCategoryProductRuleBrandInfo] = Field(

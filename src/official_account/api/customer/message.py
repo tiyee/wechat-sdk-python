@@ -18,7 +18,7 @@ from ...base_api import OfficialAccountAPI
 
 class MessageAPI(OfficialAccountAPI):
     @validate_request
-    def getmsglist(
+    def get_msg_list(
         self, starttime: int, endtime: int, msgid: int, number: int
     ) -> GetMsgListResponse:
         """接口英文名：getMsgList
@@ -53,7 +53,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def sendcustommessage(
+    def send_custom_message(
         self,
         touser: str,
         msgtype: str,

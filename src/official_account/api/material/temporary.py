@@ -24,7 +24,7 @@ class TemporaryAPI(OfficialAccountAPI):
     DOWNLOAD_SUBDOMAINS = ("wxapp.tc.qq.com",)
 
     @validate_request
-    def gethdvoice(self, media_id: str) -> Union[bytes, GetMediaResponse]:
+    def get_hd_voice(self, media_id: str) -> Union[bytes, GetMediaResponse]:
         """接口英文名：getHDVoice
 
         该接口用于下载通过微信 JS-SDK 上传的高清语音素材。
@@ -52,7 +52,7 @@ class TemporaryAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getmedia(self, media_id: str) -> Union[bytes, GetMediaResponse]:
+    def get_media(self, media_id: str) -> Union[bytes, GetMediaResponse]:
         """接口英文名：getMedia
 
         该接口用于根据素材 ID 下载临时多媒体素材或获取其下载地址。
@@ -80,7 +80,7 @@ class TemporaryAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def uploadtempmedia(self, type: str, media: File) -> UploadTempMediaResponse:
+    def upload_temp_media(self, type: str, media: File) -> UploadTempMediaResponse:
         """接口英文名：uploadTempMedia
 
         该接口用于上传临时多媒体素材并获取素材 ID。

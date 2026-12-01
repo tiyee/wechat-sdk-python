@@ -39,16 +39,16 @@ class BizLicenseOcrResponse(BaseResponse):
     img_size: Optional[ImgAiCropImgSize] = Field(None, description="图片大小")
 
 
-class CommocrItems(BaseResponse):
+class CommOcrItems(BaseResponse):
     pos: Optional[ImgQrCodeCodeResultsPos] = Field(None, description="位置信息")
 
 
-class CommocrResponse(BaseResponse):
-    items: Optional[list[CommocrItems]] = Field(None, description="识别结果")
+class CommOcrResponse(BaseResponse):
+    items: Optional[list[CommOcrItems]] = Field(None, description="识别结果")
     img_size: Optional[ImgAiCropImgSize] = Field(None, description="图片大小")
 
 
-class DrivinglicenseocrResponse(BaseResponse):
+class DrivingLicenseOcrResponse(BaseResponse):
     id_num: Optional[str] = Field(None, description="证号")
     name: Optional[str] = Field(None, description="姓名")
     sex: Optional[str] = Field(None, description="性别")
@@ -61,7 +61,7 @@ class DrivinglicenseocrResponse(BaseResponse):
     official_seal: Optional[str] = Field(None, description="印章文构")
 
 
-class DrivingocrResponse(BaseResponse):
+class DrivingOcrResponse(BaseResponse):
     plate_num: Optional[str] = Field(None, description="车牌号码")
     vehicle_type: Optional[str] = Field(None, description="车辆类型")
     owner: Optional[str] = Field(None, description="所有人")

@@ -12,18 +12,18 @@ from wechat_sdk.store.models.shop.league.item import (
     GetItemListResponse,
     GetItemRequest,
     GetItemResponse,
-    ListSpupromotionplansRequest,
-    ListSpupromotionplansResponse,
-    ListSpupromotiontalentsRequest,
-    ListSpupromotiontalentsResponse,
-    UpditemRequest,
-    UpditemResponse,
+    ListSpuPromotionPlansRequest,
+    ListSpuPromotionPlansResponse,
+    ListSpuPromotionTalentsRequest,
+    ListSpuPromotionTalentsResponse,
+    UpdItemRequest,
+    UpdItemResponse,
 )
 
 
 class ItemAPI(StoreAPI):
     @validate_request
-    def batchadditem(
+    def batch_add_item(
         self,
         *,
         type: int,
@@ -78,7 +78,7 @@ class ItemAPI(StoreAPI):
         )
 
     @validate_request
-    def getitem(
+    def get_item(
         self, *, type: int, product_id: int, promotion_plan_id: Optional[int] = None
     ) -> GetItemResponse:
         """接口英文名：getitem
@@ -106,7 +106,7 @@ class ItemAPI(StoreAPI):
         )
 
     @validate_request
-    def batchaddheadsupplieritem(
+    def batch_add_head_supplier_item(
         self,
         *,
         headsupplier_appid: str,
@@ -155,7 +155,7 @@ class ItemAPI(StoreAPI):
         )
 
     @validate_request
-    def getitemlist(
+    def get_item_list(
         self,
         *,
         page_size: int,
@@ -197,7 +197,7 @@ class ItemAPI(StoreAPI):
         )
 
     @validate_request
-    def upditem(
+    def upd_item(
         self,
         *,
         type: int,
@@ -206,7 +206,7 @@ class ItemAPI(StoreAPI):
         operate_type: int,
         ratio: Optional[int] = None,
         exclusive_info: Optional[JSON] = None,
-    ) -> UpditemResponse:
+    ) -> UpdItemResponse:
         """接口英文名：upditem
 
         该接口用于更新联盟推广计划信息。
@@ -230,15 +230,15 @@ class ItemAPI(StoreAPI):
             - del_talent_appids（列表，删除推广达人列表，不超过20个）
 
         :type exclusive_info: Optional[JSON]
-        :returns: UpditemResponse 对象，包含 promotion_plan_id、fail_talent_appids。
-        :rtype: UpditemResponse
+        :returns: UpdItemResponse 对象，包含 promotion_plan_id、fail_talent_appids。
+        :rtype: UpdItemResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_upditem.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/item/upd",
-            json=UpditemRequest(
+            json=UpdItemRequest(
                 type=type,
                 product_id=product_id,
                 promotion_plan_id=promotion_plan_id,
@@ -246,18 +246,18 @@ class ItemAPI(StoreAPI):
                 ratio=ratio,
                 exclusive_info=exclusive_info,
             ).to_payload(),
-            result_processor=response_parser(UpditemResponse),
+            result_processor=response_parser(UpdItemResponse),
         )
 
     @validate_request
-    def listspupromotionplans(
+    def list_spu_promotion_plans(
         self,
         *,
         product_id: int,
         page_index: int = 1,
         page_size: int,
         promotion_plan_type: Optional[int] = None,
-    ) -> ListSpupromotionplansResponse:
+    ) -> ListSpuPromotionPlansResponse:
         """接口英文名：listspupromotionplans
 
         该接口用于获取商品推广计划列表。
@@ -270,25 +270,25 @@ class ItemAPI(StoreAPI):
         :type page_size: int
         :param promotion_plan_type: 推广计划类型。
         :type promotion_plan_type: Optional[int]
-        :returns: ListSpupromotionplansResponse 对象，包含 total_num、continue_flag、list。
-        :rtype: ListSpupromotionplansResponse
+        :returns: ListSpuPromotionPlansResponse 对象，包含 total_num、continue_flag、list。
+        :rtype: ListSpuPromotionPlansResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_listspupromotionplans.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/promotion/plan/list",
-            json=ListSpupromotionplansRequest(
+            json=ListSpuPromotionPlansRequest(
                 product_id=product_id,
                 page_index=page_index,
                 page_size=page_size,
                 promotion_plan_type=promotion_plan_type,
             ).to_payload(),
-            result_processor=response_parser(ListSpupromotionplansResponse),
+            result_processor=response_parser(ListSpuPromotionPlansResponse),
         )
 
     @validate_request
-    def listspupromotiontalents(
+    def list_spu_promotion_talents(
         self,
         *,
         product_id: int,
@@ -296,7 +296,7 @@ class ItemAPI(StoreAPI):
         page_size: int,
         promotion_plan_id: int,
         talent_appid: Optional[str] = None,
-    ) -> ListSpupromotiontalentsResponse:
+    ) -> ListSpuPromotionTalentsResponse:
         """接口英文名：listspupromotiontalents
 
         该接口用于获取商品推广带货者列表。
@@ -311,20 +311,20 @@ class ItemAPI(StoreAPI):
         :type promotion_plan_id: int
         :param talent_appid: 带货者appid。
         :type talent_appid: Optional[str]
-        :returns: ListSpupromotiontalentsResponse 对象，包含 total_num、continue_flag、list。
-        :rtype: ListSpupromotiontalentsResponse
+        :returns: ListSpuPromotionTalentsResponse 对象，包含 total_num、continue_flag、list。
+        :rtype: ListSpuPromotionTalentsResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_listspupromotiontalents.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/promotion/talent/list",
-            json=ListSpupromotiontalentsRequest(
+            json=ListSpuPromotionTalentsRequest(
                 product_id=product_id,
                 page_index=page_index,
                 page_size=page_size,
                 promotion_plan_id=promotion_plan_id,
                 talent_appid=talent_appid,
             ).to_payload(),
-            result_processor=response_parser(ListSpupromotiontalentsResponse),
+            result_processor=response_parser(ListSpuPromotionTalentsResponse),
         )

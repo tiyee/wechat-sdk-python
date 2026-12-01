@@ -28,7 +28,7 @@ from wechat_sdk.miniapp.models.express.express_by_business import (
 
 class ExpressByBusinessAPI(MiniAppAPI):
     @validate_request
-    def addorder(
+    def add_order(
         self,
         order_id: str,
         openid: str,
@@ -164,7 +164,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def batchgetorder(self, order_list: List[JSON]) -> BatchGetOrderResponse:
+    def batch_get_order(self, order_list: List[JSON]) -> BatchGetOrderResponse:
         """接口英文名：batchGetOrder
 
         该接口用于批量获取运单数据。
@@ -193,7 +193,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def bindaccount(
+    def bind_account(
         self,
         type: str,
         biz_id: str,
@@ -238,7 +238,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def cancelorder(
+    def cancel_order(
         self,
         delivery_id: str,
         waybill_id: str,
@@ -279,7 +279,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getallaccount(self) -> GetAllAccountResponse:
+    def get_all_account(self) -> GetAllAccountResponse:
         """接口英文名：getAllAccount
 
         该接口用于获取所有绑定的物流账号。
@@ -300,7 +300,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getalldelivery(self) -> GetAllDeliveryResponse:
+    def get_all_delivery(self) -> GetAllDeliveryResponse:
         """接口英文名：getAllDelivery
 
         该接口用于获取支持的快递公司列表。
@@ -321,7 +321,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getorder(
+    def get_order(
         self,
         order_id: str,
         delivery_id: str,
@@ -366,7 +366,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getpath(
+    def get_path(
         self,
         delivery_id: str,
         waybill_id: str,
@@ -407,7 +407,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getprinter(self) -> GetPrinterResponse:
+    def get_printer(self) -> GetPrinterResponse:
         """接口英文名：getPrinter
 
         该接口用于获取打印员。
@@ -428,7 +428,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getquota(self, delivery_id: str, biz_id: str) -> GetQuotaResponse:
+    def get_quota(self, delivery_id: str, biz_id: str) -> GetQuotaResponse:
         """接口英文名：getQuota
 
         该接口用于获取电子面单余额。
@@ -453,7 +453,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def testupdateorder(
+    def test_update_order(
         self,
         biz_id: str,
         order_id: str,
@@ -505,7 +505,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updateprinter(
+    def update_printer(
         self,
         openid: str,
         update_type: str,

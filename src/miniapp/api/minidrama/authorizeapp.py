@@ -13,9 +13,9 @@ from wechat_sdk.miniapp.models.minidrama.authorizeapp import (
 )
 
 
-class AuthorizeappAPI(MiniAppAPI):
+class AuthorizeAppAPI(MiniAppAPI):
     @validate_request
-    def authorizeapp(
+    def authorize_app(
         self,
         authorized_appid: str,
         *,
@@ -47,7 +47,7 @@ class AuthorizeappAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deauthorizeapp(self, authorized_appid: str) -> StatusResponse:
+    def deauthorize_app(self, authorized_appid: str) -> StatusResponse:
         """接口英文名：deauthorizeApp
 
         该接口用于解除账号授权。
@@ -70,7 +70,7 @@ class AuthorizeappAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getauthorizeapps(self) -> GetAuthorizeAppsResponse:
+    def get_authorize_apps(self) -> GetAuthorizeAppsResponse:
         """接口英文名：getAuthorizeApps
 
         该接口用于查询账号授权信息。
@@ -90,7 +90,7 @@ class AuthorizeappAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getauthorizedobjects(
+    def get_authorized_objects(
         self,
         *,
         authorizer_appid: Optional[str] = None,

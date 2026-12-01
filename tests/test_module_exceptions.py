@@ -123,13 +123,13 @@ def test_module_errors_preserve_business_and_http_details(
     "method, payload",
     [
         (
-            lambda c: c.cityservice.elder_medical.cityservice_getmsgrelation(
+            lambda c: c.city_service.elder_medical.city_service_get_msg_relation(
                 "1", "user"
             ),
             {"err_code": "42", "err_msg": "denied"},
         ),
         (
-            lambda c: c.immediate_delivery.deliver_by_business.getallimmedelivery(),
+            lambda c: c.immediate_delivery.deliver_by_business.get_all_imme_delivery(),
             {"errcode": 0, "resultcode": 42, "resultmsg": "denied"},
         ),
         (lambda c: c.ad.get_user_action_sets(), {"ret": 42, "message": "denied"}),

@@ -6,32 +6,32 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetArticlereadListDetailReadUserSource(BaseResponse):
+class GetArticleReadListDetailReadUserSource(BaseResponse):
     user_count: Optional[int] = Field(None, description="阅读人数")
     scene_desc: Optional[str] = Field(None, description="阅读场景来源")
 
 
-class GetArticlereadListDetail(BaseResponse):
+class GetArticleReadListDetail(BaseResponse):
     read_user: Optional[JSONNumber] = Field(
         None, description="阅读人数（即read_user_source里面来源为全部的阅读人数）"
     )
-    read_user_source: Optional[list[GetArticlereadListDetailReadUserSource]] = Field(
+    read_user_source: Optional[list[GetArticleReadListDetailReadUserSource]] = Field(
         None, description="阅读数据（包含来源）"
     )
 
 
-class GetArticlereadList(BaseResponse):
+class GetArticleReadList(BaseResponse):
     ref_date: Optional[str] = Field(None, description="统计日期")
     msgid: Optional[str] = Field(
         None, description="请注意：这里的msgid实际上是由msgid（图文消息id"
     )
-    detail: Optional[GetArticlereadListDetail] = Field(
+    detail: Optional[GetArticleReadListDetail] = Field(
         None, description="每篇文章的详细数据"
     )
 
 
-class GetArticlereadResponse(BaseResponse):
-    list: Optional[List[GetArticlereadList]] = Field(
+class GetArticleReadResponse(BaseResponse):
+    list: Optional[List[GetArticleReadList]] = Field(
         None, description="日期内文章数据列表"
     )
     is_delay: Optional[Union[bool, str]] = Field(
@@ -192,7 +192,7 @@ class GetArticleTotalDetailListDetailList(BaseResponse):
     read_user: Optional[JSONNumber] = Field(
         None, description="阅读人数（即read_user_source里面来源为全部的阅读人数）"
     )
-    read_user_source: Optional[list[GetArticlereadListDetailReadUserSource]] = Field(
+    read_user_source: Optional[list[GetArticleReadListDetailReadUserSource]] = Field(
         None, description="阅读数据（包含来源）"
     )
     share_user: Optional[JSONNumber] = Field(None, description="分享人数")
@@ -242,7 +242,7 @@ class GetBizSummaryListDetail(BaseResponse):
     read_user: Optional[JSONNumber] = Field(
         None, description="阅读人数（即read_user_source里面来源为全部的阅读人数）"
     )
-    read_user_source: Optional[list[GetArticlereadListDetailReadUserSource]] = Field(
+    read_user_source: Optional[list[GetArticleReadListDetailReadUserSource]] = Field(
         None, description="阅读数据（包含来源）"
     )
     share_user: Optional[JSONNumber] = Field(None, description="分享人数")
@@ -270,7 +270,7 @@ class GetBizSummaryResponse(BaseResponse):
     )
 
 
-class GetUserreadList(BaseResponse):
+class GetUserReadList(BaseResponse):
     ref_date: Optional[str] = Field(
         None, description="数据的日期，需在begin_date和end_date之间"
     )
@@ -292,11 +292,11 @@ class GetUserreadList(BaseResponse):
     add_to_fav_count: Optional[int] = Field(None, description="收藏的次数")
 
 
-class GetUserreadResponse(BaseResponse):
-    list: Optional[List[GetUserreadList]] = Field(None, description="数据列表")
+class GetUserReadResponse(BaseResponse):
+    list: Optional[List[GetUserReadList]] = Field(None, description="数据列表")
 
 
-class GetUserreadhourList(BaseResponse):
+class GetUserReadHourList(BaseResponse):
     ref_date: Optional[str] = Field(
         None, description="数据的日期，需在begin_date和end_date之间"
     )
@@ -319,8 +319,8 @@ class GetUserreadhourList(BaseResponse):
     add_to_fav_count: Optional[int] = Field(None, description="收藏的次数")
 
 
-class GetUserreadhourResponse(BaseResponse):
-    list: Optional[List[GetUserreadhourList]] = Field(None, description="数据列表")
+class GetUserReadHourResponse(BaseResponse):
+    list: Optional[List[GetUserReadHourList]] = Field(None, description="数据列表")
 
 
 class GetUserShareList(BaseResponse):
@@ -354,7 +354,7 @@ class GetUserShareHourResponse(BaseResponse):
     list: Optional[List[GetUserShareHourList]] = Field(None, description="数据列表")
 
 
-class GetArticlereadRequest(BaseRequest):
+class GetArticleReadRequest(BaseRequest):
     begin_date: str = Field(description="起始日期(YYYY-MM-DD)。")
     end_date: str = Field(description="结束日期(最大值为昨日)。")
 
@@ -384,12 +384,12 @@ class GetBizSummaryRequest(BaseRequest):
     end_date: str = Field(description="结束日期(最大值为昨日)。")
 
 
-class GetUserreadRequest(BaseRequest):
+class GetUserReadRequest(BaseRequest):
     begin_date: str = Field(description="起始日期(YYYY-MM-DD)。")
     end_date: str = Field(description="结束日期(最大值为昨日)。")
 
 
-class GetUserreadhourRequest(BaseRequest):
+class GetUserReadHourRequest(BaseRequest):
     begin_date: str = Field(description="起始日期(YYYY-MM-DD)。")
     end_date: str = Field(description="结束日期(最大值为昨日)。")
 

@@ -82,7 +82,7 @@ class GetCloudBaseStatisticsResponse(BaseResponse):
     total_num: Optional[int] = Field(None, description="总行数")
 
 
-class GetCloudBaseVoIpSignResponse(BaseResponse):
+class GetCloudBaseVoIPSignResponse(BaseResponse):
     signature: Optional[str] = Field(None, description="签名")
 
 
@@ -124,7 +124,7 @@ class GetOpenDataResponse(BaseResponse):
     )
 
 
-class CloudbaseReportAPIRequest(BaseRequest):
+class CloudBaseReportAPIRequest(BaseRequest):
     report_action: str = Field(
         description="上报动作，目前支持（sendSmsTask：发送短信；openH5：H5 打开）。"
     )

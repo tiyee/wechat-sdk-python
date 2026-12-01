@@ -13,7 +13,7 @@ from wechat_sdk.miniapp.models.livebroadcast.subscribe_management import (
 
 class SubscribeManagementAPI(MiniAppAPI):
     @validate_request
-    def getfollowers(
+    def get_followers(
         self,
         *,
         limit: Optional[int] = 200,
@@ -43,7 +43,7 @@ class SubscribeManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def pushmessage(self, room_id: int, user_openid: List[Any]) -> PushMessageResponse:
+    def push_message(self, room_id: int, user_openid: List[Any]) -> PushMessageResponse:
         """接口英文名：pushMessage
 
         该接口用于发送直播开始事件。

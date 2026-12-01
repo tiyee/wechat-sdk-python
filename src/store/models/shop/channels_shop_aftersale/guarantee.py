@@ -11,8 +11,8 @@ from wechat_sdk.core.models import (
 )
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 from wechat_sdk.store.models.shop.channels_shop_aftersale._shared import (
-    GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture,
-    GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo,
+    GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture,
+    GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo,
 )
 
 
@@ -40,10 +40,10 @@ class GetGuaranteeOrderGuaranteeOrderFakeOnePayFourInfoNewIdentifyProofPicList(
     BaseResponse
 ):
     type: Optional[int] = Field(None, description="媒体类型。1：图片；2：视频")
-    picture: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
+    picture: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
         None, description="图片信息，type 为 1 时有值"
     )
-    video: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
+    video: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
         None, description="视频信息，type 为 2 时有值"
     )
     video_play_length: Optional[JSONNumber] = Field(
@@ -53,10 +53,10 @@ class GetGuaranteeOrderGuaranteeOrderFakeOnePayFourInfoNewIdentifyProofPicList(
 
 class GetGuaranteeOrderGuaranteeOrderFakeOnePayFourInfoNewFeeProofPicList(BaseResponse):
     type: Optional[int] = Field(None, description="媒体类型。1：图片；2：视频")
-    picture: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
+    picture: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
         None, description="图片信息，type 为 1 时有值"
     )
-    video: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
+    video: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
         None, description="视频信息，type 为 2 时有值"
     )
     video_play_length: Optional[JSONNumber] = Field(
@@ -88,10 +88,10 @@ class GetGuaranteeOrderGuaranteeOrderFakeOnePayFourInfo(BaseResponse):
 
 class GetGuaranteeOrderGuaranteeOrderBadPayInfoTitlePicListNewMediaList(BaseResponse):
     type: Optional[int] = Field(None, description="媒体类型。1：图片；2：视频")
-    picture: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
+    picture: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
         None, description="图片信息，type 为 1 时有值"
     )
-    video: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
+    video: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
         None, description="视频信息，type 为 2 时有值"
     )
     video_play_length: Optional[JSONNumber] = Field(
@@ -113,10 +113,10 @@ class GetGuaranteeOrderGuaranteeOrderBadPayInfoTitlePicList(BaseResponse):
 
 class GetGuaranteeOrderGuaranteeOrderBadPayInfoNewPicList(BaseResponse):
     type: Optional[int] = Field(None, description="媒体类型。1：图片；2：视频")
-    picture: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
+    picture: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
         None, description="图片信息，type 为 1 时有值"
     )
-    video: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
+    video: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
         None, description="视频信息，type 为 2 时有值"
     )
     video_play_length: Optional[JSONNumber] = Field(
@@ -282,17 +282,17 @@ class GetGuaranteeOrderRequest(BaseRequest):
     guarantee_order_id: int = Field(description="保障单号。")
 
 
-class MerchantacceptguaranteeRequest(BaseRequest):
+class MerchantAcceptGuaranteeRequest(BaseRequest):
     guarantee_order_id: int = Field(description="保障单号。")
 
 
-class MerchantmodifyguaranteeRequest(BaseRequest):
+class MerchantModifyGuaranteeRequest(BaseRequest):
     guarantee_order_id: int = Field(description="保障单号。")
     bad_level: int = Field(description="商家修改坏损比例，可填10/30/50/80/100。")
     merchant_remark: Optional[str] = Field(None, description="商家备注。")
 
 
-class MerchantproofguaranteeRequest(BaseRequest):
+class MerchantProofGuaranteeRequest(BaseRequest):
     guarantee_order_id: int = Field(description="保障单号。")
     content: str = Field(description="商家举证文字内容。")
     pic_list: Optional[List[JSONValue]] = Field(
@@ -304,7 +304,7 @@ class MerchantproofguaranteeRequest(BaseRequest):
     )
 
 
-class MerchantrefuseguaranteeRequest(BaseRequest):
+class MerchantRefuseGuaranteeRequest(BaseRequest):
     guarantee_order_id: int = Field(description="保障单号。")
     reason: str = Field(description="商家拒绝原因。")
     pic_list: Optional[List[JSONValue]] = Field(

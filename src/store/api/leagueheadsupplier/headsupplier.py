@@ -15,9 +15,9 @@ from wechat_sdk.store.models.leagueheadsupplier.headsupplier import (
 )
 
 
-class HeadsupplierAPI(StoreAPI):
+class HeadSupplierAPI(StoreAPI):
     @validate_request
-    def getshop(self, *, appid: str) -> GetShopResponse:
+    def get_shop(self, *, appid: str) -> GetShopResponse:
         """接口英文名：getshop
 
         该接口用于获取合作小店详情。
@@ -37,7 +37,7 @@ class HeadsupplierAPI(StoreAPI):
         )
 
     @validate_request
-    def getshoplist(
+    def get_shop_list(
         self, *, page_size: int, next_key: Optional[str] = None
     ) -> GetShopListResponse:
         """接口英文名：getshoplist
@@ -63,7 +63,7 @@ class HeadsupplierAPI(StoreAPI):
         )
 
     @validate_request
-    def getshoplocktime(self, *, shop_appid: str) -> GetShopLockTimeResponse:
+    def get_shop_lock_time(self, *, shop_appid: str) -> GetShopLockTimeResponse:
         """接口英文名：getshoplocktime
 
         该接口用于获取店铺自定义的推广锁客时效。

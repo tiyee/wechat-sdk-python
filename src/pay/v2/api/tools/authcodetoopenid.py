@@ -9,7 +9,7 @@ from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
 from wechat_sdk.pay.v2.models.tools.authcodetoopenid import GetOpenIDResponse
 
 
-class AuthcodetoopenidAPI(V2Resource):
+class AuthCodeToOpenIdAPI(V2Resource):
     @overload
     def get_openid(
         self,

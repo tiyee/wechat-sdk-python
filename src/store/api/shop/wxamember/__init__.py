@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from wechat_sdk.store.client import StoreClient
 
 
-class Wxamember:
+class WxaMember:
     def __init__(self, client: "StoreClient") -> None:
         self.shop = ShopAPI(client)
         self.wxa = WxaAPI(client)

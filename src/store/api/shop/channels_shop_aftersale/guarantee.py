@@ -6,10 +6,10 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_aftersale.guarantee import (
     GetGuaranteeOrderRequest,
     GetGuaranteeOrderResponse,
-    MerchantacceptguaranteeRequest,
-    MerchantmodifyguaranteeRequest,
-    MerchantproofguaranteeRequest,
-    MerchantrefuseguaranteeRequest,
+    MerchantAcceptGuaranteeRequest,
+    MerchantModifyGuaranteeRequest,
+    MerchantProofGuaranteeRequest,
+    MerchantRefuseGuaranteeRequest,
     SearchGuaranteeOrderRequest,
     SearchGuaranteeOrderResponse,
     StatusResponse,
@@ -18,7 +18,7 @@ from wechat_sdk.store.models.shop.channels_shop_aftersale.guarantee import (
 
 class GuaranteeAPI(StoreAPI):
     @validate_request
-    def getguaranteeorder(
+    def get_guarantee_order(
         self, *, guarantee_order_id: int
     ) -> GetGuaranteeOrderResponse:
         """接口英文名：getguaranteeorder
@@ -42,7 +42,7 @@ class GuaranteeAPI(StoreAPI):
         )
 
     @validate_request
-    def merchantacceptguarantee(self, *, guarantee_order_id: int) -> StatusResponse:
+    def merchant_accept_guarantee(self, *, guarantee_order_id: int) -> StatusResponse:
         """接口英文名：merchantacceptguarantee
 
         该接口用于商家同意保障单申请。
@@ -57,14 +57,14 @@ class GuaranteeAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/merchantacceptguarantee",
-            json=MerchantacceptguaranteeRequest(
+            json=MerchantAcceptGuaranteeRequest(
                 guarantee_order_id=guarantee_order_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def merchantmodifyguarantee(
+    def merchant_modify_guarantee(
         self,
         *,
         guarantee_order_id: int,
@@ -89,7 +89,7 @@ class GuaranteeAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/merchantmodifyguarantee",
-            json=MerchantmodifyguaranteeRequest(
+            json=MerchantModifyGuaranteeRequest(
                 guarantee_order_id=guarantee_order_id,
                 bad_level=bad_level,
                 merchant_remark=merchant_remark,
@@ -98,7 +98,7 @@ class GuaranteeAPI(StoreAPI):
         )
 
     @validate_request
-    def merchantproofguarantee(
+    def merchant_proof_guarantee(
         self,
         *,
         guarantee_order_id: int,
@@ -133,7 +133,7 @@ class GuaranteeAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/merchantproofguarantee",
-            json=MerchantproofguaranteeRequest(
+            json=MerchantProofGuaranteeRequest(
                 guarantee_order_id=guarantee_order_id,
                 content=content,
                 pic_list=pic_list,
@@ -143,7 +143,7 @@ class GuaranteeAPI(StoreAPI):
         )
 
     @validate_request
-    def merchantrefuseguarantee(
+    def merchant_refuse_guarantee(
         self,
         *,
         guarantee_order_id: int,
@@ -178,7 +178,7 @@ class GuaranteeAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/merchantrefuseguarantee",
-            json=MerchantrefuseguaranteeRequest(
+            json=MerchantRefuseGuaranteeRequest(
                 guarantee_order_id=guarantee_order_id,
                 reason=reason,
                 pic_list=pic_list,
@@ -188,7 +188,7 @@ class GuaranteeAPI(StoreAPI):
         )
 
     @validate_request
-    def searchguaranteeorder(
+    def search_guarantee_order(
         self,
         *,
         limit: int,

@@ -689,7 +689,7 @@ class GetOrderOrderOrderDetailGreetingCardInfo(BaseResponse):
     greeting_message: Optional[str] = Field(None, description="贺卡内容，用户必填")
 
 
-class GetOrderOrderOrderDetailGuideInfoWecomGuideInfos(BaseResponse):
+class GetOrderOrderOrderDetailGuideInfoWeComGuideInfos(BaseResponse):
     sku_id: Optional[str] = Field(None, description="商品skuid")
     corp_id: Optional[str] = Field(None, description="企业ID")
     user_id: Optional[str] = Field(None, description="企微用户ID")
@@ -701,7 +701,7 @@ class GetOrderOrderOrderDetailGuideInfoWecomGuideInfos(BaseResponse):
 
 class GetOrderOrderOrderDetailGuideInfo(BaseResponse):
     wecom_guide_infos: Optional[
-        list[GetOrderOrderOrderDetailGuideInfoWecomGuideInfos]
+        list[GetOrderOrderOrderDetailGuideInfoWeComGuideInfos]
     ] = Field(None, description="企微导购信息")
 
 
@@ -756,16 +756,16 @@ class GetOrderOrderOrderDetail(BaseResponse):
     )
 
 
-class GetOrderOrderAftersaleDetailAftersaleOrderList(BaseResponse):
+class GetOrderOrderAfterSaleDetailAfterSaleOrderList(BaseResponse):
     aftersale_order_id: Optional[Union[int, str]] = Field(None, description="售后单ID")
     status: Optional[int] = Field(
         None, description="售后单状态(已废弃，请勿使用，售后信息请调用售后接口）"
     )
 
 
-class GetOrderOrderAftersaleDetail(BaseResponse):
+class GetOrderOrderAfterSaleDetail(BaseResponse):
     aftersale_order_list: Optional[
-        list[GetOrderOrderAftersaleDetailAftersaleOrderList]
+        list[GetOrderOrderAfterSaleDetailAfterSaleOrderList]
     ] = Field(None, description="售后单列表")
     on_aftersale_order_cnt: Optional[JSONNumber] = Field(
         None, description="正在售后流程的售后单数"
@@ -820,7 +820,7 @@ class GetOrderOrder(BaseResponse):
     order_detail: Optional[GetOrderOrderOrderDetail] = Field(
         None, description="订单详细数据信息"
     )
-    aftersale_detail: Optional[GetOrderOrderAftersaleDetail] = Field(
+    aftersale_detail: Optional[GetOrderOrderAfterSaleDetail] = Field(
         None, description="售后信息"
     )
     openid: Optional[str] = Field(

@@ -322,7 +322,7 @@ class IntracityGetPayModeRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
 
 
-class IntracityMocknotifyRequest(BaseRequest):
+class IntracityMockNotifyRequest(BaseRequest):
     wx_order_id: Optional[str] = Field(
         None, description="微信订单号，可以单独使用wx_order_id。"
     )
@@ -335,7 +335,7 @@ class IntracityMocknotifyRequest(BaseRequest):
     order_status: int = Field(description="订单状态，详见其他说明订单状态列表。")
 
 
-class IntracityPreaddorderRequest(BaseRequest):
+class IntracityPreAddOrderRequest(BaseRequest):
     wx_store_id: str = Field(description="微信门店编号。")
     user_name: str = Field(description="收件人姓名。")
     user_phone: str = Field(description="收件人手机号。")
@@ -377,7 +377,7 @@ class IntracityQueryStoreRequest(BaseRequest):
     out_store_id: Optional[str] = Field(None, description="自定义门店编号。")
 
 
-class IntracitySetpaymodeRequest(BaseRequest):
+class IntracitySetPayModeRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     pay_mode: str = Field(description="扣费主体。")
 
@@ -406,6 +406,6 @@ class IntracityStoreChargeRequest(BaseRequest):
     )
 
 
-class IntracityUpdatestoreRequest(BaseRequest):
+class IntracityUpdateStoreRequest(BaseRequest):
     keys: JSONObject = Field(description="门店编号。")
     content: JSONObject = Field(description="更新内容。")

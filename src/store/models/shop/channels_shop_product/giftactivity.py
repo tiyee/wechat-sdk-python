@@ -38,5 +38,5 @@ class DeleteGiftActivityRequest(BaseRequest):
     activity_id: int = Field(description="买赠活动 ID。")
 
 
-class StopgiftactivityRequest(BaseRequest):
+class StopGiftActivityRequest(BaseRequest):
     activity_id: str = Field(description="买赠活动 ID。")

@@ -2,7 +2,7 @@ from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.homepage.banner import (
-    CancelbannerapplyRequest,
+    CancelBannerApplyRequest,
     GetBannerResponse,
     StatusResponse,
     SubmitBannerApplyRequest,
@@ -12,7 +12,7 @@ from wechat_sdk.store.models.shop.homepage.banner import (
 
 class BannerAPI(StoreAPI):
     @validate_request
-    def submitbannerapply(self, *, banner: JSON) -> SubmitBannerApplyResponse:
+    def submit_banner_apply(self, *, banner: JSON) -> SubmitBannerApplyResponse:
         """接口英文名：submitbannerapply
 
         该接口用于提交精选展示位申请。
@@ -37,7 +37,7 @@ class BannerAPI(StoreAPI):
         )
 
     @validate_request
-    def getbanner(self) -> GetBannerResponse:
+    def get_banner(self) -> GetBannerResponse:
         """接口英文名：getbanner
 
         该接口用于查询精选展示位。
@@ -54,7 +54,7 @@ class BannerAPI(StoreAPI):
         )
 
     @validate_request
-    def removebanner(self) -> StatusResponse:
+    def remove_banner(self) -> StatusResponse:
         """接口英文名：removebanner
 
         该接口用于清空精选展示位并撤销流程中的申请。
@@ -71,7 +71,7 @@ class BannerAPI(StoreAPI):
         )
 
     @validate_request
-    def cancelbannerapply(self, *, apply_id: int) -> StatusResponse:
+    def cancel_banner_apply(self, *, apply_id: int) -> StatusResponse:
         """接口英文名：cancelbannerapply
 
         该接口用于撤销精选展示位申请。
@@ -86,6 +86,6 @@ class BannerAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/basics/homepage/banner/apply/cancel",
-            json=CancelbannerapplyRequest(apply_id=apply_id).to_payload(),
+            json=CancelBannerApplyRequest(apply_id=apply_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

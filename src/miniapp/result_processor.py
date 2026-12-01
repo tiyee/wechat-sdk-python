@@ -4,8 +4,8 @@ from ..core.result_processor import AccountResultProcessor, check_error_code
 
 
 class ResultProcessor(AccountResultProcessor):
-    def check_error(self, path, data, status):
-        super().check_error(path, data, status)
+    def check_error(self, path, data, status, *, managed_token=None):
+        super().check_error(path, data, status, managed_token=managed_token)
         if path.startswith("/cgi-bin/express/local/"):
             check_error_code(
                 self.client,

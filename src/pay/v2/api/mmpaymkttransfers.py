@@ -12,9 +12,9 @@ from wechat_sdk.pay.v2.models.mmpaymkttransfers import (
 )
 
 
-class MmpaymkttransfersAPI(V2Resource):
+class MmPayMktTransfersAPI(V2Resource):
     @overload
-    def sendredpack(
+    def send_red_pack(
         self,
         *,
         mch_billno: str,
@@ -31,7 +31,7 @@ class MmpaymkttransfersAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def sendredpack(
+    def send_red_pack(
         self,
         *,
         mch_billno: str,
@@ -48,7 +48,7 @@ class MmpaymkttransfersAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def sendredpack(
+    def send_red_pack(
         self,
         *,
         mch_billno: str,
@@ -65,7 +65,7 @@ class MmpaymkttransfersAPI(V2Resource):
         **options: Any,
     ) -> DecodedT: ...
     @overload
-    def sendredpack(
+    def send_red_pack(
         self,
         *,
         mch_billno: str,
@@ -83,7 +83,7 @@ class MmpaymkttransfersAPI(V2Resource):
     ) -> SendRedPackResponse: ...
 
     @validate_request
-    def sendredpack(
+    def send_red_pack(
         self,
         *,
         mch_billno: str,
@@ -144,7 +144,7 @@ class MmpaymkttransfersAPI(V2Resource):
         )
 
     @overload
-    def gethbinfo(
+    def get_hb_info(
         self,
         *,
         mch_billno: str,
@@ -154,7 +154,7 @@ class MmpaymkttransfersAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def gethbinfo(
+    def get_hb_info(
         self,
         *,
         mch_billno: str,
@@ -164,7 +164,7 @@ class MmpaymkttransfersAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def gethbinfo(
+    def get_hb_info(
         self,
         *,
         mch_billno: str,
@@ -174,7 +174,7 @@ class MmpaymkttransfersAPI(V2Resource):
         **options: Any,
     ) -> DecodedT: ...
     @overload
-    def gethbinfo(
+    def get_hb_info(
         self,
         *,
         mch_billno: str,
@@ -185,7 +185,7 @@ class MmpaymkttransfersAPI(V2Resource):
     ) -> GetHbInfoResponse: ...
 
     @validate_request
-    def gethbinfo(
+    def get_hb_info(
         self, *, mch_billno: str, bill_type: str, **options: Any
     ) -> Union[GetHbInfoResponse, ResultT, DecodedT]:
         """接口英文名：POST /mmpaymkttransfers/gethbinfo

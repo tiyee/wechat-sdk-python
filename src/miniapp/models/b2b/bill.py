@@ -15,7 +15,7 @@ class CreateWqfLinkResponse(BaseResponse):
     expire_time: Optional[str] = Field(None, description="过期时间")
 
 
-class DownLoadBillResponse(BaseResponse):
+class DownloadBillResponse(BaseResponse):
     success_bill_url: Optional[str] = Field(
         None,
         description="微信支付渠道支付成功订单下载链接，包括支付成功时间在当天的订单",
@@ -202,7 +202,7 @@ class GetWqfChargeFeeResponse(BaseResponse):
     expire_time: Optional[str] = Field(None, description="过期时间")
 
 
-class QueryProfitsharingaccountAccountList(BaseResponse):
+class QueryProfitSharingAccountAccountList(BaseResponse):
     sharing_account_type: Optional[str] = Field(
         None, description='枚举值："PAYEE_TYPE_EXTERNAL_USER" - 外部用户'
     )
@@ -216,8 +216,8 @@ class QueryProfitsharingaccountAccountList(BaseResponse):
     )
 
 
-class QueryProfitsharingaccountResponse(BaseResponse):
-    account_list: Optional[list[QueryProfitsharingaccountAccountList]] = Field(
+class QueryProfitSharingAccountResponse(BaseResponse):
+    account_list: Optional[list[QueryProfitSharingAccountAccountList]] = Field(
         None, description="包含多个RetailProfitSharingAccountInfo对象"
     )
 
@@ -382,7 +382,7 @@ class AddProfitSharingAccountRequest(BaseRequest):
     )
 
 
-class CloseB2bOrderRequest(BaseRequest):
+class CloseB2BOrderRequest(BaseRequest):
     mchid: str = Field(description="调用账号的商户号")
     out_trade_no: Optional[str] = Field(None, description="商户订单号。")
     order_id: Optional[str] = Field(None, description="B2b支付订单号。")
@@ -405,7 +405,7 @@ class DelProfitSharingAccountRequest(BaseRequest):
     payee_id: str = Field(description="分账接收方标识。")
 
 
-class DownLoadBillRequest(BaseRequest):
+class DownloadBillRequest(BaseRequest):
     mchid: str = Field(description="调用账号的商户号")
     bill_date: str = Field(description="账单日期，格式:yyyymmdd。")
 
@@ -455,7 +455,7 @@ class ManualWithdrawRequest(BaseRequest):
     out_withdraw_no: str = Field(description="外部提现单号。")
 
 
-class QueryProfitsharingaccountRequest(BaseRequest):
+class QueryProfitSharingAccountRequest(BaseRequest):
     offset: Optional[int] = Field(
         0, description="分账方数据起始位置的偏移量，默认值为0。"
     )
@@ -471,7 +471,7 @@ class QueryProfitSharingOrderRequest(BaseRequest):
     mchid: str = Field(description="调用账号的商户号")
 
 
-class QueryProfitSharingRemainamtRequest(BaseRequest):
+class QueryProfitSharingRemainAmtRequest(BaseRequest):
     mchid: str = Field(description="子商户id。")
     out_trade_no: str = Field(description="订单 id。")
 
@@ -559,13 +559,13 @@ class RetailUploadMchFileRequest(BaseRequest):
     file: str = Field(description="文件二进制流的 Base64 编码。")
 
 
-class SetautoWithdrawRequest(BaseRequest):
+class SetAutoWithdrawRequest(BaseRequest):
     mchid: str = Field(description="调用账号的商户号")
     status: Optional[int] = Field(None, description="自动提现状态。")
     retain_amt: Optional[int] = Field(None, description="留存额。")
 
 
-class SetMchProfitrateRequest(BaseRequest):
+class SetMchProfitRateRequest(BaseRequest):
     sub_mchid: str = Field(description="商户号。")
     profit_rate: int = Field(description="费率 万分比，比如 40 指的是 0.40%。")
 

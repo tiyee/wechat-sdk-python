@@ -4,62 +4,62 @@ from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_aftersale.aftersale import (
-    AcceptapplyRequest,
-    AcceptexchangereshipRequest,
-    ApplyvirtualtelnumRequest,
-    ApplyvirtualtelnumResponse,
-    GenAftersaleOrderRequest,
-    GenAftersaleOrderResponse,
-    GetAftersaleListRequest,
-    GetAftersaleListResponse,
-    GetAftersaleOrderRequest,
-    GetAftersaleOrderResponse,
-    GetAftersaleReasonResponse,
-    GetAftersaleRejectReasonResponse,
-    HandlefastexchangereceiptRequest,
-    MerchantreshipRequest,
-    MerchantupdateaftersaleRequest,
-    MerchantupdatereshipexpressRequest,
-    MmecapiGetAftersalereasonbyorderRequest,
-    MmecapiGetAftersalereasonbyorderResponse,
-    MmecapiGetExchangeableskulistRequest,
-    MmecapiGetExchangeableskulistResponse,
-    RefundpricediffRequest,
-    RefundpricediffResponse,
-    RejectapplyRequest,
-    RejectexchangereshipRequest,
+    AcceptApplyRequest,
+    AcceptExchangeReshipRequest,
+    ApplyVirtualTelNumRequest,
+    ApplyVirtualTelNumResponse,
+    GenAfterSaleOrderRequest,
+    GenAfterSaleOrderResponse,
+    GetAfterSaleListRequest,
+    GetAfterSaleListResponse,
+    GetAfterSaleOrderRequest,
+    GetAfterSaleOrderResponse,
+    GetAfterSaleReasonResponse,
+    GetAfterSaleRejectReasonResponse,
+    HandleFastExchangeReceiptRequest,
+    MerchantReshipRequest,
+    MerchantUpdateAfterSaleRequest,
+    MerchantUpdateReshipExpressRequest,
+    MmecApiGetAfterSaleReasonByOrderRequest,
+    MmecApiGetAfterSaleReasonByOrderResponse,
+    MmecApiGetExchangeableSkuListRequest,
+    MmecApiGetExchangeableSkuListResponse,
+    RefundPriceDiffRequest,
+    RefundPriceDiffResponse,
+    RejectApplyRequest,
+    RejectExchangeReshipRequest,
     StatusResponse,
-    UploadrefundcertificateRequest,
+    UploadRefundCertificateRequest,
 )
 
 
-class AftersaleAPI(StoreAPI):
+class AfterSaleAPI(StoreAPI):
     @validate_request
-    def getaftersaleorder(
+    def get_after_sale_order(
         self, *, after_sale_order_id: str
-    ) -> GetAftersaleOrderResponse:
+    ) -> GetAfterSaleOrderResponse:
         """接口英文名：getaftersaleorder
 
         该接口用于获取售后单。
 
         :param after_sale_order_id: 售后单号。
         :type after_sale_order_id: str
-        :returns: GetAftersaleOrderResponse 对象中的 after_sale_order 表示售后单。
-        :rtype: GetAftersaleOrderResponse
+        :returns: GetAfterSaleOrderResponse 对象中的 after_sale_order 表示售后单。
+        :rtype: GetAfterSaleOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_getaftersaleorder.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/getaftersaleorder",
-            json=GetAftersaleOrderRequest(
+            json=GetAfterSaleOrderRequest(
                 after_sale_order_id=after_sale_order_id
             ).to_payload(),
-            result_processor=response_parser(GetAftersaleOrderResponse),
+            result_processor=response_parser(GetAfterSaleOrderResponse),
         )
 
     @validate_request
-    def acceptapply(
+    def accept_apply(
         self,
         *,
         after_sale_order_id: str,
@@ -84,7 +84,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/acceptapply",
-            json=AcceptapplyRequest(
+            json=AcceptApplyRequest(
                 after_sale_order_id=after_sale_order_id,
                 address_id=address_id,
                 accept_type=accept_type,
@@ -93,7 +93,7 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def acceptexchangereship(
+    def accept_exchange_reship(
         self, *, after_sale_order_id: str, waybill_id: str, delivery_id: str
     ) -> StatusResponse:
         """接口英文名：acceptexchangereship
@@ -114,7 +114,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/acceptexchangereship",
-            json=AcceptexchangereshipRequest(
+            json=AcceptExchangeReshipRequest(
                 after_sale_order_id=after_sale_order_id,
                 waybill_id=waybill_id,
                 delivery_id=delivery_id,
@@ -123,32 +123,32 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def applyvirtualtelnum(
+    def apply_virtual_tel_num(
         self, *, after_sale_order_id: int
-    ) -> ApplyvirtualtelnumResponse:
+    ) -> ApplyVirtualTelNumResponse:
         """接口英文名：applyvirtualtelnum
 
         该接口用于售后单兑换虚拟号。
 
         :param after_sale_order_id: 售后单号。
         :type after_sale_order_id: int
-        :returns: ApplyvirtualtelnumResponse 对象，包含 virtual_tel_number、virtual_tel_expire_time。
-        :rtype: ApplyvirtualtelnumResponse
+        :returns: ApplyVirtualTelNumResponse 对象，包含 virtual_tel_number、virtual_tel_expire_time。
+        :rtype: ApplyVirtualTelNumResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_applyvirtualtelnum.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/applyvirtualtelnum",
-            json=ApplyvirtualtelnumRequest(
+            json=ApplyVirtualTelNumRequest(
                 after_sale_order_id=after_sale_order_id
             ).to_payload(),
             inject_access_token=False,
-            result_processor=response_parser(ApplyvirtualtelnumResponse),
+            result_processor=response_parser(ApplyVirtualTelNumResponse),
         )
 
     @validate_request
-    def genaftersaleorder(
+    def gen_after_sale_order(
         self,
         *,
         request_id: str,
@@ -163,7 +163,7 @@ class AftersaleAPI(StoreAPI):
         desc: Optional[str] = None,
         exchange_sku_info: Optional[JSON] = None,
         voucher_list: Optional[List[JSON]] = None,
-    ) -> GenAftersaleOrderResponse:
+    ) -> GenAfterSaleOrderResponse:
         """接口英文名：genaftersaleorder
 
         该接口用于代用户发起售后。
@@ -202,15 +202,15 @@ class AftersaleAPI(StoreAPI):
             - times_list（对象列表，要退的次及各自金额）
 
         :type voucher_list: Optional[List[JSON]]
-        :returns: GenAftersaleOrderResponse 对象中的 aftersale_id 表示售后ID。
-        :rtype: GenAftersaleOrderResponse
+        :returns: GenAfterSaleOrderResponse 对象中的 aftersale_id 表示售后ID。
+        :rtype: GenAfterSaleOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_genaftersaleorder.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/genaftersaleorder",
-            json=GenAftersaleOrderRequest(
+            json=GenAfterSaleOrderRequest(
                 request_id=request_id,
                 order_id=order_id,
                 product_id=product_id,
@@ -224,11 +224,11 @@ class AftersaleAPI(StoreAPI):
                 exchange_sku_info=exchange_sku_info,
                 voucher_list=voucher_list,
             ).to_payload(),
-            result_processor=response_parser(GenAftersaleOrderResponse),
+            result_processor=response_parser(GenAfterSaleOrderResponse),
         )
 
     @validate_request
-    def getaftersalelist(
+    def get_after_sale_list(
         self,
         *,
         begin_create_time: Optional[int] = None,
@@ -236,7 +236,7 @@ class AftersaleAPI(StoreAPI):
         next_key: Optional[str] = None,
         begin_update_time: Optional[int] = None,
         end_update_time: Optional[int] = None,
-    ) -> GetAftersaleListResponse:
+    ) -> GetAfterSaleListResponse:
         """接口英文名：getaftersalelist
 
         该接口用于获取售后单列表。
@@ -251,26 +251,26 @@ class AftersaleAPI(StoreAPI):
         :type begin_update_time: Optional[int]
         :param end_update_time: 售后单更新结束时间，end_update_time减去begin_update_time不得大于24小时。
         :type end_update_time: Optional[int]
-        :returns: GetAftersaleListResponse 对象，包含 after_sale_order_id_list、has_more、next_key。
-        :rtype: GetAftersaleListResponse
+        :returns: GetAfterSaleListResponse 对象，包含 after_sale_order_id_list、has_more、next_key。
+        :rtype: GetAfterSaleListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_getaftersalelist.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/getaftersalelist",
-            json=GetAftersaleListRequest(
+            json=GetAfterSaleListRequest(
                 begin_create_time=begin_create_time,
                 end_create_time=end_create_time,
                 next_key=next_key,
                 begin_update_time=begin_update_time,
                 end_update_time=end_update_time,
             ).to_payload(),
-            result_processor=response_parser(GetAftersaleListResponse),
+            result_processor=response_parser(GetAfterSaleListResponse),
         )
 
     @validate_request
-    def merchantupdateaftersale(
+    def merchant_update_after_sale(
         self,
         *,
         after_sale_order_id: str,
@@ -326,7 +326,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/merchantupdateaftersale",
-            json=MerchantupdateaftersaleRequest(
+            json=MerchantUpdateAfterSaleRequest(
                 after_sale_order_id=after_sale_order_id,
                 type=type,
                 amount=amount,
@@ -343,24 +343,24 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def getaftersalereason(self) -> GetAftersaleReasonResponse:
+    def get_after_sale_reason(self) -> GetAfterSaleReasonResponse:
         """接口英文名：getaftersalereason
 
         该接口用于获取全量售后原因。
 
-        :returns: GetAftersaleReasonResponse 对象中的 reason_list 表示售后原因列表。
-        :rtype: GetAftersaleReasonResponse
+        :returns: GetAfterSaleReasonResponse 对象中的 reason_list 表示售后原因列表。
+        :rtype: GetAfterSaleReasonResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_getaftersalereason.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/reason/get",
-            result_processor=response_parser(GetAftersaleReasonResponse),
+            result_processor=response_parser(GetAfterSaleReasonResponse),
         )
 
     @validate_request
-    def rejectapply(
+    def reject_apply(
         self,
         *,
         after_sale_order_id: str,
@@ -395,7 +395,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/rejectapply",
-            json=RejectapplyRequest(
+            json=RejectApplyRequest(
                 after_sale_order_id=after_sale_order_id,
                 reject_reason=reject_reason,
                 reject_reason_type=reject_reason_type,
@@ -405,7 +405,7 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def rejectexchangereship(
+    def reject_exchange_reship(
         self,
         *,
         after_sale_order_id: str,
@@ -443,7 +443,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/rejectexchangereship",
-            json=RejectexchangereshipRequest(
+            json=RejectExchangeReshipRequest(
                 after_sale_order_id=after_sale_order_id,
                 reject_reason=reject_reason,
                 reject_reason_type=reject_reason_type,
@@ -454,26 +454,26 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def getaftersalerejectreason(
+    def get_after_sale_reject_reason(
         self,
-    ) -> GetAftersaleRejectReasonResponse:
+    ) -> GetAfterSaleRejectReasonResponse:
         """接口英文名：getaftersalerejectreason
 
         该接口用于获取拒绝售后原因。
 
-        :returns: GetAftersaleRejectReasonResponse 对象中的 reason_list 表示售后拒绝原因列表。
-        :rtype: GetAftersaleRejectReasonResponse
+        :returns: GetAfterSaleRejectReasonResponse 对象中的 reason_list 表示售后拒绝原因列表。
+        :rtype: GetAfterSaleRejectReasonResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_getaftersalerejectreason.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/rejectreason/get",
-            result_processor=response_parser(GetAftersaleRejectReasonResponse),
+            result_processor=response_parser(GetAfterSaleRejectReasonResponse),
         )
 
     @validate_request
-    def uploadrefundcertificate(
+    def upload_refund_certificate(
         self, *, after_sale_order_id: str, refund_certificates: List[Any], desc: str
     ) -> StatusResponse:
         """接口英文名：uploadrefundcertificate
@@ -494,7 +494,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/uploadrefundcertificate",
-            json=UploadrefundcertificateRequest(
+            json=UploadRefundCertificateRequest(
                 after_sale_order_id=after_sale_order_id,
                 refund_certificates=refund_certificates,
                 desc=desc,
@@ -503,7 +503,7 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def refundpricediff(
+    def refund_price_diff(
         self,
         *,
         request_id: str,
@@ -513,7 +513,7 @@ class AftersaleAPI(StoreAPI):
         amount: int,
         reason: str,
         desc: Optional[str] = None,
-    ) -> RefundpricediffResponse:
+    ) -> RefundPriceDiffResponse:
         """接口英文名：refundpricediff
 
         该接口用于代用户发起退差价。
@@ -532,15 +532,15 @@ class AftersaleAPI(StoreAPI):
         :type reason: str
         :param desc: 代发起售后补充说明。
         :type desc: Optional[str]
-        :returns: RefundpricediffResponse 对象中的 aftersale_id 表示售后ID。
-        :rtype: RefundpricediffResponse
+        :returns: RefundPriceDiffResponse 对象中的 aftersale_id 表示售后ID。
+        :rtype: RefundPriceDiffResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_refundpricediff.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/refundpricediff",
-            json=RefundpricediffRequest(
+            json=RefundPriceDiffRequest(
                 request_id=request_id,
                 order_id=order_id,
                 product_id=product_id,
@@ -549,11 +549,11 @@ class AftersaleAPI(StoreAPI):
                 reason=reason,
                 desc=desc,
             ).to_payload(),
-            result_processor=response_parser(RefundpricediffResponse),
+            result_processor=response_parser(RefundPriceDiffResponse),
         )
 
     @validate_request
-    def handlefastexchangereceipt(
+    def handle_fast_exchange_receipt(
         self,
         *,
         after_sale_order_id: str,
@@ -597,7 +597,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/handlefastexchangereceipt",
-            json=HandlefastexchangereceiptRequest(
+            json=HandleFastExchangeReceiptRequest(
                 after_sale_order_id=after_sale_order_id,
                 act=act,
                 reject_reason=reject_reason,
@@ -610,9 +610,9 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def mmecapi_getexchangeableskulist(
+    def mmec_api_get_exchangeable_sku_list(
         self, *, order_id: str, product_id: str, sku_id: str
-    ) -> MmecapiGetExchangeableskulistResponse:
+    ) -> MmecApiGetExchangeableSkuListResponse:
         """接口英文名：mmecapi_getexchangeableskulist
 
         该接口用于查询可换货列表。
@@ -623,22 +623,22 @@ class AftersaleAPI(StoreAPI):
         :type product_id: str
         :param sku_id: sku ID。
         :type sku_id: str
-        :returns: MmecapiGetExchangeableskulistResponse 对象中的 sku_id_list 表示可换 SKU ID 列表。
-        :rtype: MmecapiGetExchangeableskulistResponse
+        :returns: MmecApiGetExchangeableSkuListResponse 对象中的 sku_id_list 表示可换 SKU ID 列表。
+        :rtype: MmecApiGetExchangeableSkuListResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_mmecapi_getexchangeableskulist.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/getexchangeableskulist",
-            json=MmecapiGetExchangeableskulistRequest(
+            json=MmecApiGetExchangeableSkuListRequest(
                 order_id=order_id, product_id=product_id, sku_id=sku_id
             ).to_payload(),
-            result_processor=response_parser(MmecapiGetExchangeableskulistResponse),
+            result_processor=response_parser(MmecApiGetExchangeableSkuListResponse),
         )
 
     @validate_request
-    def merchantreship(
+    def merchant_reship(
         self, *, after_sale_order_id: str, waybill_id: str, delivery_id: str
     ) -> StatusResponse:
         """接口英文名：merchantreship
@@ -659,7 +659,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/merchantreship",
-            json=MerchantreshipRequest(
+            json=MerchantReshipRequest(
                 after_sale_order_id=after_sale_order_id,
                 waybill_id=waybill_id,
                 delivery_id=delivery_id,
@@ -668,7 +668,7 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def merchantupdatereshipexpress(
+    def merchant_update_reship_express(
         self, *, after_sale_order_id: str, waybill_id: str, delivery_id: str
     ) -> StatusResponse:
         """接口英文名：merchantupdatereshipexpress
@@ -689,7 +689,7 @@ class AftersaleAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/merchantupdatereshipexpress",
-            json=MerchantupdatereshipexpressRequest(
+            json=MerchantUpdateReshipExpressRequest(
                 after_sale_order_id=after_sale_order_id,
                 waybill_id=waybill_id,
                 delivery_id=delivery_id,
@@ -698,9 +698,9 @@ class AftersaleAPI(StoreAPI):
         )
 
     @validate_request
-    def mmecapi_getaftersalereasonbyorder(
+    def mmec_api_get_after_sale_reason_by_order(
         self, *, order_id: str, sku_id: str
-    ) -> MmecapiGetAftersalereasonbyorderResponse:
+    ) -> MmecApiGetAfterSaleReasonByOrderResponse:
         """接口英文名：mmecapi_getaftersalereasonbyorder
 
         该接口用于按订单获取可选售后原因。
@@ -709,16 +709,16 @@ class AftersaleAPI(StoreAPI):
         :type order_id: str
         :param sku_id: 商品 SKU ID，必须属于该订单。
         :type sku_id: str
-        :returns: MmecapiGetAftersalereasonbyorderResponse 对象，包含 refund_not_ship_reason_list、refund_not_receive_reason_list、refund_receive_reason_list、refund_return_reason_list 等字段。
-        :rtype: MmecapiGetAftersalereasonbyorderResponse
+        :returns: MmecApiGetAfterSaleReasonByOrderResponse 对象，包含 refund_not_ship_reason_list、refund_not_receive_reason_list、refund_receive_reason_list、refund_return_reason_list 等字段。
+        :rtype: MmecApiGetAfterSaleReasonByOrderResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-aftersale/aftersale/api_mmecapi_getaftersalereasonbyorder.md
         """
         return self._request(
             "POST",
             "/channels/ec/aftersale/reason/getbyorder",
-            json=MmecapiGetAftersalereasonbyorderRequest(
+            json=MmecApiGetAfterSaleReasonByOrderRequest(
                 order_id=order_id, sku_id=sku_id
             ).to_payload(),
-            result_processor=response_parser(MmecapiGetAftersalereasonbyorderResponse),
+            result_processor=response_parser(MmecApiGetAfterSaleReasonByOrderResponse),
         )

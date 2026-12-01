@@ -6,7 +6,7 @@ from .express_msg import ExpressMsgAPI
 from .express_return import ExpressReturnAPI
 from .express_search import ExpressSearchAPI
 from .freight import FreightAPI
-from .msgpush import MsgpushAPI
+from .msgpush import MsgPushAPI
 from .same_city_distribution import SameCityDistributionAPI
 
 if TYPE_CHECKING:
@@ -20,5 +20,5 @@ class WeixinExpressAPI(MiniAppAPI):
         self.express_return = ExpressReturnAPI(client)
         self.express_search = ExpressSearchAPI(client)
         self.freight = FreightAPI(client)
-        self.msgpush = MsgpushAPI(client)
+        self.msg_push = MsgPushAPI(client)
         self.same_city_distribution = SameCityDistributionAPI(client)

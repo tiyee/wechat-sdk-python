@@ -5,8 +5,8 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.role_management import (
     DeleteRoleRequest,
-    GetRoleListdwRequest,
-    GetRoleListdwResponse,
+    GetRoleListDwRequest,
+    GetRoleListDwResponse,
     GetRoleListParams,
     GetRoleListResponse,
     StatusResponse,
@@ -15,7 +15,7 @@ from wechat_sdk.miniapp.models.livebroadcast.role_management import (
 
 class RoleManagementAPI(MiniAppAPI):
     @validate_request
-    def deleterole(self, username: str, role: int) -> StatusResponse:
+    def delete_role(self, username: str, role: int) -> StatusResponse:
         """接口英文名：deleteRole
 
         该接口用于移除成员角色。
@@ -40,7 +40,7 @@ class RoleManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getrolelist(
+    def get_role_list(
         self,
         *,
         offset: Optional[int] = 0,
@@ -76,7 +76,7 @@ class RoleManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getrolelistdw(self, username: str, role: int) -> GetRoleListdwResponse:
+    def get_role_list_dw(self, username: str, role: int) -> GetRoleListDwResponse:
         """接口英文名：getRoleListdw
 
         该接口用于设置成员角色。
@@ -85,8 +85,8 @@ class RoleManagementAPI(MiniAppAPI):
         :type username: str
         :param role: 设置用户的角色。
         :type role: int
-        :returns: GetRoleListdwResponse 对象中的 codeurl 表示如果主播未实名认证，需要先前往“小程序直播”小程序进行实名验证。
-        :rtype: GetRoleListdwResponse
+        :returns: GetRoleListDwResponse 对象中的 codeurl 表示如果主播未实名认证，需要先前往“小程序直播”小程序进行实名验证。
+        :rtype: GetRoleListDwResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -96,6 +96,6 @@ class RoleManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/role/addrole",
-            json=GetRoleListdwRequest(username=username, role=role).to_payload(),
-            result_processor=response_parser(GetRoleListdwResponse),
+            json=GetRoleListDwRequest(username=username, role=role).to_payload(),
+            result_processor=response_parser(GetRoleListDwResponse),
         )

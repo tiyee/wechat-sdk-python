@@ -6,9 +6,9 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.supply.supply_product import (
     AddSupplyProductRequest,
     AddSupplyProductResponse,
-    CancelauditsupplyproductRequest,
-    DeletesupplyproductRequest,
-    DelistingsupplyproductRequest,
+    CancelAuditSupplyProductRequest,
+    DeleteSupplyProductRequest,
+    DelistingSupplyProductRequest,
     ExternalProductMapPingNewRequest,
     ExternalProductMapPingNewResponse,
     GetCategoryProductRuleRequest,
@@ -17,11 +17,11 @@ from wechat_sdk.store.models.supplier.supply.supply_product import (
     GetSupplyProductListResponse,
     GetSupplyProductRequest,
     GetSupplyProductResponse,
-    ListingsupplyproductRequest,
+    ListingSupplyProductRequest,
     ProductClassifyRequest,
     ProductClassifyResponse,
     StatusResponse,
-    UpdatesupplyproductauditfreeRequest,
+    UpdateSupplyProductAuditFreeRequest,
     UpdateSupplyProductRequest,
     UpdateSupplyProductResponse,
 )
@@ -29,7 +29,7 @@ from wechat_sdk.store.models.supplier.supply.supply_product import (
 
 class SupplyProductAPI(StoreAPI):
     @validate_request
-    def getcategoryproductrule(
+    def get_category_product_rule(
         self, *, cat_id: int, release_mode: int, brand_id: Optional[int] = None
     ) -> GetCategoryProductRuleResponse:
         """接口英文名：getcategoryproductrule
@@ -57,7 +57,7 @@ class SupplyProductAPI(StoreAPI):
         )
 
     @validate_request
-    def addsupplyproduct(
+    def add_supply_product(
         self,
         *,
         title: str,
@@ -201,7 +201,7 @@ class SupplyProductAPI(StoreAPI):
         )
 
     @validate_request
-    def updatesupplyproduct(
+    def update_supply_product(
         self,
         *,
         product_id: str,
@@ -346,7 +346,7 @@ class SupplyProductAPI(StoreAPI):
         )
 
     @validate_request
-    def getsupplyproduct(
+    def get_supply_product(
         self, *, product_id: str, data_type: Optional[int] = 1
     ) -> GetSupplyProductResponse:
         """接口英文名：getsupplyproduct
@@ -372,7 +372,7 @@ class SupplyProductAPI(StoreAPI):
         )
 
     @validate_request
-    def getsupplyproductlist(
+    def get_supply_product_list(
         self,
         *,
         page_size: int = 10,
@@ -404,7 +404,7 @@ class SupplyProductAPI(StoreAPI):
         )
 
     @validate_request
-    def deletesupplyproduct(self, *, product_id: str) -> StatusResponse:
+    def delete_supply_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：deletesupplyproduct
 
         该接口用于删除货品。
@@ -419,12 +419,12 @@ class SupplyProductAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/supplier/product/delete",
-            json=DeletesupplyproductRequest(product_id=product_id).to_payload(),
+            json=DeleteSupplyProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def listingsupplyproduct(self, *, product_id: str) -> StatusResponse:
+    def listing_supply_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：listingsupplyproduct
 
         该接口用于上架货品。
@@ -439,12 +439,12 @@ class SupplyProductAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/supplier/product/listing",
-            json=ListingsupplyproductRequest(product_id=product_id).to_payload(),
+            json=ListingSupplyProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def delistingsupplyproduct(self, *, product_id: str) -> StatusResponse:
+    def delisting_supply_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：delistingsupplyproduct
 
         该接口用于下架货品。
@@ -459,12 +459,12 @@ class SupplyProductAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/supplier/product/delisting",
-            json=DelistingsupplyproductRequest(product_id=product_id).to_payload(),
+            json=DelistingSupplyProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def cancelauditsupplyproduct(self, *, product_id: str) -> StatusResponse:
+    def cancel_audit_supply_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：cancelauditsupplyproduct
 
         该接口用于撤回货品审核。
@@ -479,12 +479,12 @@ class SupplyProductAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/supplier/product/audit/cancel",
-            json=CancelauditsupplyproductRequest(product_id=product_id).to_payload(),
+            json=CancelAuditSupplyProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def updatesupplyproductauditfree(
+    def update_supply_product_audit_free(
         self,
         *,
         product_id: int,
@@ -540,7 +540,7 @@ class SupplyProductAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/supplier/product/auditfree",
-            json=UpdatesupplyproductauditfreeRequest(
+            json=UpdateSupplyProductAuditFreeRequest(
                 product_id=product_id,
                 spu_code=spu_code,
                 skus=skus,
@@ -588,7 +588,7 @@ class SupplyProductAPI(StoreAPI):
         )
 
     @validate_request
-    def externalproductmappingnew(
+    def external_product_mapping_new(
         self,
         *,
         cat_id: int,

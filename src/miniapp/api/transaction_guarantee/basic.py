@@ -10,7 +10,7 @@ from wechat_sdk.miniapp.models.transaction_guarantee.basic import (
 
 class BasicAPI(MiniAppAPI):
     @validate_request
-    def getguaranteestatus(self) -> GetGuaranteeStatusResponse:
+    def get_guarantee_status(self) -> GetGuaranteeStatusResponse:
         """接口英文名：GetGuaranteeStatus
 
         该接口用于获取交易保障标状态。
@@ -30,7 +30,7 @@ class BasicAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getpenaltylist(self, offset: int, limit: int) -> GetPenaltyListResponse:
+    def get_penalty_list(self, offset: int, limit: int) -> GetPenaltyListResponse:
         """接口英文名：GetPenaltyList
 
         该接口用于获取小程序交易体验分违规记录。

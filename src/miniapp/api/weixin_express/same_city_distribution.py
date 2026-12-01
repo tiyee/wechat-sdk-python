@@ -16,27 +16,27 @@ from wechat_sdk.miniapp.models.weixin_express.same_city_distribution import (
     IntracityGetCityResponse,
     IntracityGetPayModeRequest,
     IntracityGetPayModeResponse,
-    IntracityMocknotifyRequest,
-    IntracityPreaddorderRequest,
+    IntracityMockNotifyRequest,
+    IntracityPreAddOrderRequest,
     IntracityQueryFlowRequest,
     IntracityQueryFlowResponse,
     IntracityQueryOrderRequest,
     IntracityQueryOrderResponse,
     IntracityQueryStoreRequest,
     IntracityQueryStoreResponse,
-    IntracitySetpaymodeRequest,
+    IntracitySetPayModeRequest,
     IntracityStoreChargeRequest,
     IntracityStoreChargeResponse,
     IntracityStoreRefundRequest,
     IntracityStoreRefundResponse,
-    IntracityUpdatestoreRequest,
+    IntracityUpdateStoreRequest,
     StatusResponse,
 )
 
 
 class SameCityDistributionAPI(MiniAppAPI):
     @validate_request
-    def intracity_addorder(
+    def intracity_add_order(
         self,
         wx_store_id: str,
         store_order_id: str,
@@ -145,7 +145,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_balancequery(
+    def intracity_balance_query(
         self,
         *,
         wx_store_id: Optional[str] = None,
@@ -182,7 +182,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_cancelorder(
+    def intracity_cancel_order(
         self,
         cancel_reason_id: int,
         *,
@@ -227,7 +227,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_createstore(
+    def intracity_create_store(
         self,
         *,
         out_store_id: Optional[str] = None,
@@ -282,7 +282,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_getcity(
+    def intracity_get_city(
         self,
         *,
         service_trans_id: Optional[str] = None,
@@ -311,7 +311,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_getpaymode(self) -> IntracityGetPayModeResponse:
+    def intracity_get_pay_mode(self) -> IntracityGetPayModeResponse:
         """接口英文名：intracity_getpaymode
 
         该接口用于查询扣费主体。
@@ -334,7 +334,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_mocknotify(
+    def intracity_mock_notify(
         self,
         order_status: int,
         *,
@@ -365,7 +365,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/intracity/mocknotify",
-            json=IntracityMocknotifyRequest(
+            json=IntracityMockNotifyRequest(
                 wx_order_id=wx_order_id,
                 wx_store_id=wx_store_id,
                 store_order_id=store_order_id,
@@ -375,7 +375,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_preaddorder(
+    def intracity_pre_add_order(
         self,
         wx_store_id: str,
         user_name: str,
@@ -427,7 +427,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/intracity/preaddorder",
-            json=IntracityPreaddorderRequest(
+            json=IntracityPreAddOrderRequest(
                 wx_store_id=wx_store_id,
                 user_name=user_name,
                 user_phone=user_phone,
@@ -442,7 +442,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_queryflow(
+    def intracity_query_flow(
         self,
         wx_store_id: str,
         flow_type: int,
@@ -491,7 +491,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_queryorder(
+    def intracity_query_order(
         self,
         *,
         wx_store_id: Optional[str] = None,
@@ -528,7 +528,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_querystore(
+    def intracity_query_store(
         self,
         *,
         wx_store_id: Optional[str] = None,
@@ -560,7 +560,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_setpaymode(self, pay_mode: str) -> StatusResponse:
+    def intracity_set_pay_mode(self, pay_mode: str) -> StatusResponse:
         """接口英文名：intracity_setpaymode
 
         该接口用于设置扣费主体。
@@ -578,7 +578,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/intracity/setpaymode",
-            json=IntracitySetpaymodeRequest(
+            json=IntracitySetPayModeRequest(
                 appid=self.client._require_credential("app_id"), pay_mode=pay_mode
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
@@ -622,7 +622,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_storecharge(
+    def intracity_store_charge(
         self,
         service_trans_id: str,
         amount: int,
@@ -663,7 +663,7 @@ class SameCityDistributionAPI(MiniAppAPI):
         )
 
     @validate_request
-    def intracity_updatestore(self, keys: JSON, content: JSON) -> StatusResponse:
+    def intracity_update_store(self, keys: JSON, content: JSON) -> StatusResponse:
         """接口英文名：intracity_updatestore
 
         该接口用于更新门店。
@@ -693,6 +693,6 @@ class SameCityDistributionAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/intracity/updatestore",
-            json=IntracityUpdatestoreRequest(keys=keys, content=content).to_payload(),
+            json=IntracityUpdateStoreRequest(keys=keys, content=content).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

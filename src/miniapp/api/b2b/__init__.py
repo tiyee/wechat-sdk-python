@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from wechat_sdk.miniapp.client import MiniAppClient
 
 
-class B2bAPI(MiniAppAPI):
+class B2BAPI(MiniAppAPI):
     def __init__(self, client: "MiniAppClient") -> None:
         super().__init__(client)
         self.bill = BillAPI(client)

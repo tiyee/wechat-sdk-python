@@ -14,7 +14,7 @@ from ...base_api import OfficialAccountAPI
 
 class InterfaceDataAPI(OfficialAccountAPI):
     @validate_request
-    def getinterfacesummary(
+    def get_interface_summary(
         self, begin_date: str, end_date: str
     ) -> GetInterfaceSummaryResponse:
         """接口英文名：getinterfacesummary
@@ -45,7 +45,7 @@ class InterfaceDataAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getinterfacesummaryhour(
+    def get_interface_summary_hour(
         self, begin_date: str, end_date: str
     ) -> GetInterfaceSummaryHourResponse:
         """接口英文名：getinterfacesummaryhour

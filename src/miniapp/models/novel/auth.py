@@ -18,7 +18,7 @@ class AddBookAuthResponse(BaseResponse):
     )
 
 
-class AddBookauthbyappidResponse(BaseResponse):
+class AddBookAuthByAppIdResponse(BaseResponse):
     results: Optional[list[JSONValue]] = Field(None, description="授权结果列表")
 
 
@@ -43,7 +43,7 @@ class QueryBookAuthResponse(BaseResponse):
     )
 
 
-class QueryBookauthv2AppIDResults(BaseResponse):
+class QueryBookAuthV2AppIDResults(BaseResponse):
     grantor_appid: Optional[str] = Field(None, description="主授权账号appid")
     grantee_appid: Optional[str] = Field(None, description="被授权账号appid")
     expire_time: Optional[int] = Field(
@@ -54,19 +54,19 @@ class QueryBookauthv2AppIDResults(BaseResponse):
     )
 
 
-class QueryBookauthv2BookResults(BaseResponse):
+class QueryBookAuthV2BookResults(BaseResponse):
     book_id: Optional[str] = Field(None, description="书籍标识")
     grantor_appid: Optional[str] = Field(None, description="授权方 AppID")
     grantee_appid: Optional[str] = Field(None, description="被授权方 AppID")
     expire_time: Optional[int] = Field(None, description="过期时间")
 
 
-class QueryBookauthv2Response(BaseResponse):
-    appid_results: Optional[list[QueryBookauthv2AppIDResults]] = Field(
+class QueryBookAuthV2Response(BaseResponse):
+    appid_results: Optional[list[QueryBookAuthV2AppIDResults]] = Field(
         None, description="被授权方列表, 结果按授权过期时间从早到晚排序"
     )
     next_cursor: Optional[str] = Field(None, description="下一页游标")
-    book_results: Optional[list[QueryBookauthv2BookResults]] = Field(
+    book_results: Optional[list[QueryBookAuthV2BookResults]] = Field(
         None, description="书籍查询结果"
     )
 
@@ -75,7 +75,7 @@ class AddBookAuthRequest(BaseRequest):
     books: List[JSONObject] = Field(description="要提交的书籍列表。")
 
 
-class AddBookauthbyappidRequest(BaseRequest):
+class AddBookAuthByAppIdRequest(BaseRequest):
     infos: List[JSONObject] = Field(description="被授权账号列表。")
 
 
@@ -84,7 +84,7 @@ class DelBookAuthRequest(BaseRequest):
     grantee_appid: str = Field(description="被授权账号appid。")
 
 
-class DelbookauthbyappidRequest(BaseRequest):
+class DelBookAuthByAppIdRequest(BaseRequest):
     grantee_appid: str = Field(description="被授权账号appid。")
 
 
@@ -105,7 +105,7 @@ class QueryBookAuthRequest(BaseRequest):
     )
 
 
-class QueryBookauthv2Request(BaseRequest):
+class QueryBookAuthV2Request(BaseRequest):
     type: Optional[int] = Field(
         None, description="填 0 或者不设置: 查授权列表, 填 1: 查被授权列表。"
     )

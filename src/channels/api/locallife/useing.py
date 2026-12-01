@@ -15,7 +15,7 @@ from wechat_sdk.core.responses import response_parser
 
 class UseingAPI(ChannelsAPI):
     @validate_request
-    def getvoucher(
+    def get_voucher(
         self,
         *,
         encrypted_code: Optional[str] = None,
@@ -47,7 +47,7 @@ class UseingAPI(ChannelsAPI):
         )
 
     @validate_request
-    def findvoucher(
+    def find_voucher(
         self,
         *,
         openid: str,
@@ -82,7 +82,7 @@ class UseingAPI(ChannelsAPI):
         )
 
     @validate_request
-    def consumevoucher(
+    def consume_voucher(
         self,
         *,
         consume_request_no: str,

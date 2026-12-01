@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONOb
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class NontaxgetorderItems(BaseResponse):
+class NonTaxGetOrderItems(BaseResponse):
     no: Optional[JSONNumber] = Field(None, description="项目号，如1，2，3")
     item_id: Optional[str] = Field(None, description="项目编码")
     item_name: Optional[str] = Field(None, description="项目名称")
@@ -17,7 +17,7 @@ class NontaxgetorderItems(BaseResponse):
     )
 
 
-class NontaxgetorderPartialRefundInfo(BaseResponse):
+class NonTaxGetOrderPartialRefundInfo(BaseResponse):
     refund_order_id: Optional[str] = Field(None, description="退款订单号")
     refund_reason: Optional[str] = Field(None, description="退款原因")
     refund_fee: Optional[int] = Field(None, description="退款金额（单位是分）")
@@ -30,7 +30,7 @@ class NontaxgetorderPartialRefundInfo(BaseResponse):
     )
 
 
-class NontaxgetorderNotifyHistoryNotifyDetail(BaseResponse):
+class NonTaxGetOrderNotifyHistoryNotifyDetail(BaseResponse):
     notify_time: Optional[int] = Field(None, description="通知时间（时间戳，单位是秒）")
     ret: Optional[JSONNumber] = Field(None, description="微信后台通知总返回码")
     ret_errmsg: Optional[str] = Field(None, description="微信后台通知总返回信息")
@@ -51,19 +51,19 @@ class NontaxgetorderNotifyHistoryNotifyDetail(BaseResponse):
     third_resp_data: Optional[str] = Field(None, description="第三方的返回解密出的data")
 
 
-class NontaxgetorderNotifyHistory(BaseResponse):
+class NonTaxGetOrderNotifyHistory(BaseResponse):
     appid: Optional[str] = Field(None, description="第三方appid")
     name: Optional[str] = Field(None, description="第三方名字")
     notify_detail: Optional[
         Union[
-            NontaxgetorderNotifyHistoryNotifyDetail,
-            list[NontaxgetorderNotifyHistoryNotifyDetail],
+            NonTaxGetOrderNotifyHistoryNotifyDetail,
+            list[NonTaxGetOrderNotifyHistoryNotifyDetail],
         ]
     ] = Field(None, description="通知详情（第一次和最后一次通知）")
     notify_cnt: Optional[int] = Field(None, description="通知次数")
 
 
-class NontaxgetorderResponse(BaseResponse):
+class NonTaxGetOrderResponse(BaseResponse):
     appid: Optional[str] = Field(None, description="微信应用的 AppID")
     openid: Optional[str] = Field(None, description="用户标识")
     order_id: Optional[str] = Field(None, description="订单号")
@@ -100,7 +100,7 @@ class NontaxgetorderResponse(BaseResponse):
     department_name: Optional[str] = Field(None, description="执收单位名称")
     payment_notice_type: Optional[int] = Field(None, description="通知书类型")
     region_code: Optional[str] = Field(None, description="行政区划代码")
-    items: Optional[Union[NontaxgetorderItems, list[NontaxgetorderItems]]] = Field(
+    items: Optional[Union[NonTaxGetOrderItems, list[NonTaxGetOrderItems]]] = Field(
         None, description="缴费子项目详情"
     )
     bill_type_code: Optional[str] = Field(None, description="票据类型编码")
@@ -108,28 +108,28 @@ class NontaxgetorderResponse(BaseResponse):
     payment_info_source: Optional[JSONNumber] = Field(
         None, description="应收款信息来源，1：财政2：委办局"
     )
-    partial_refund_info: Optional[NontaxgetorderPartialRefundInfo] = Field(
+    partial_refund_info: Optional[NonTaxGetOrderPartialRefundInfo] = Field(
         None, description="部分退款信息"
     )
     notify_history: Optional[
-        Union[NontaxgetorderNotifyHistory, list[NontaxgetorderNotifyHistory]]
+        Union[NonTaxGetOrderNotifyHistory, list[NonTaxGetOrderNotifyHistory]]
     ] = Field(None, description="通知历史")
     scene: Optional[str] = Field(None, description="场景")
 
 
-class NontaxgetorderlistResponse(BaseResponse):
+class NonTaxGetOrderListResponse(BaseResponse):
     order_id_list: Optional[list[str]] = Field(None, description="已下单的订单id列表")
     paid_order_id: Optional[str] = Field(None, description="已支付的订单id")
 
 
-class NontaxmicropayResponse(BaseResponse):
+class NonTaxMicroPayResponse(BaseResponse):
     order_id: Optional[str] = Field(None, description="订单号")
 
 
-class NontaxqueryfeeResponse(BaseResponse):
+class NonTaxQueryFeeResponse(BaseResponse):
     user_name: Optional[str] = Field(None, description="用户姓名")
     fee: Optional[int] = Field(None, description="总金额（单位是分）")
-    items: Optional[Union[NontaxgetorderItems, list[NontaxgetorderItems]]] = Field(
+    items: Optional[Union[NonTaxGetOrderItems, list[NonTaxGetOrderItems]]] = Field(
         None, description="缴费子项目详情"
     )
     payment_notice_no: Optional[str] = Field(None, description="缴费通知书编号")
@@ -145,14 +145,14 @@ class NontaxqueryfeeResponse(BaseResponse):
     )
 
 
-class NontaxrefundResponse(BaseResponse):
+class NonTaxRefundResponse(BaseResponse):
     refund_order_id: Optional[str] = Field(None, description="退款订单号")
 
 
-class NontaxunifiedorderResponse(BaseResponse):
+class NonTaxUnifiedOrderResponse(BaseResponse):
     user_name: Optional[str] = Field(None, description="用户姓名")
     fee: Optional[int] = Field(None, description="总金额（单位是分）")
-    items: Optional[Union[NontaxgetorderItems, list[NontaxgetorderItems]]] = Field(
+    items: Optional[Union[NonTaxGetOrderItems, list[NonTaxGetOrderItems]]] = Field(
         None, description="缴费子项目详情"
     )
     payment_notice_no: Optional[str] = Field(None, description="缴费通知书编号")
@@ -168,7 +168,7 @@ class NontaxunifiedorderResponse(BaseResponse):
     )
 
 
-class NontaxdownloadbillRequest(BaseRequest):
+class NonTaxDownloadBillRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     mch_id: str = Field(description="调用账号的商户号")
     bill_date: str = Field(description="对账单日期，格式：20170903。")
@@ -177,13 +177,13 @@ class NontaxdownloadbillRequest(BaseRequest):
     )
 
 
-class NontaxgetorderRequest(BaseRequest):
+class NonTaxGetOrderRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     service_id: Optional[int] = Field(None, description="服务id。")
     order_id: str = Field(description="订单id。")
 
 
-class NontaxgetorderlistRequest(BaseRequest):
+class NonTaxGetOrderListRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     region_code: str = Field(description="行政区划代码。")
     department_code: str = Field(description="执收单位编码。")
@@ -193,7 +193,7 @@ class NontaxgetorderlistRequest(BaseRequest):
     )
 
 
-class NontaxmicropayRequest(BaseRequest):
+class NonTaxMicroPayRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     bank_id: Optional[str] = Field(
         None,
@@ -229,24 +229,24 @@ class NontaxmicropayRequest(BaseRequest):
     )
 
 
-class NontaxmocknotificationRequest(BaseRequest):
+class NonTaxMockNotificationRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     url: str = Field(description="接收通知的url。")
     version: int = Field(1, description="协议版本号，默认为1。")
 
 
-class NontaxmockqueryfeeRequest(BaseRequest):
+class NonTaxMockQueryFeeRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     url: str = Field(description="接收通知的url。")
     version: int = Field(1, description="协议版本号，默认为1。")
 
 
-class NontaxnotifyinconsistentorderRequest(BaseRequest):
+class NonTaxNotifyInconsistentOrderRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     order_id: str = Field(description="订单号。")
 
 
-class NontaxqueryfeeRequest(BaseRequest):
+class NonTaxQueryFeeRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     service_id: int = Field(description="服务id。")
     bank_id: Optional[str] = Field(
@@ -261,7 +261,7 @@ class NontaxqueryfeeRequest(BaseRequest):
     region_code: str = Field(description="行政区划代码。")
 
 
-class NontaxrefundRequest(BaseRequest):
+class NonTaxRefundRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     order_id: str = Field(description="订单号。")
     reason: str = Field(description="退款原因。")
@@ -273,7 +273,7 @@ class NontaxrefundRequest(BaseRequest):
     )
 
 
-class NontaxunifiedorderRequest(BaseRequest):
+class NonTaxUnifiedOrderRequest(BaseRequest):
     appid: str = Field(description="调用账号的 AppID")
     service_id: Optional[int] = Field(None, description="服务id。")
     bank_id: Optional[str] = Field(

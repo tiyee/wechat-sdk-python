@@ -6,7 +6,7 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.supply.supply_category import (
     AddCategoryRequest,
     AddCategoryResponse,
-    CancelauditcategoryRequest,
+    CancelAuditCategoryRequest,
     GetAllCategoryResponse,
     GetBizCatFlowDetailRequest,
     GetBizCatFlowDetailResponse,
@@ -24,7 +24,7 @@ from wechat_sdk.store.models.supplier.supply.supply_category import (
 
 class SupplyCategoryAPI(StoreAPI):
     @validate_request
-    def getallcategory(self) -> GetAllCategoryResponse:
+    def get_all_category(self) -> GetAllCategoryResponse:
         """接口英文名：getallcategory
 
         该接口用于获取所有类目。
@@ -41,7 +41,7 @@ class SupplyCategoryAPI(StoreAPI):
         )
 
     @validate_request
-    def getcategorydetail(self, *, cat_id: int) -> GetCategoryDetailResponse:
+    def get_category_detail(self, *, cat_id: int) -> GetCategoryDetailResponse:
         """接口英文名：getcategorydetail
 
         该接口用于获取类目信息。
@@ -61,7 +61,7 @@ class SupplyCategoryAPI(StoreAPI):
         )
 
     @validate_request
-    def addcategory(self, *, category_info: JSON) -> AddCategoryResponse:
+    def add_category(self, *, category_info: JSON) -> AddCategoryResponse:
         """接口英文名：addcategory
 
         该接口用于申请类目。
@@ -99,7 +99,7 @@ class SupplyCategoryAPI(StoreAPI):
         )
 
     @validate_request
-    def cancelauditcategory(self, *, audit_id: str) -> StatusResponse:
+    def cancel_audit_category(self, *, audit_id: str) -> StatusResponse:
         """接口英文名：cancelauditcategory
 
         该接口用于撤销类目审核。
@@ -114,12 +114,12 @@ class SupplyCategoryAPI(StoreAPI):
         return self._request(
             "POST",
             "/shop/ec/category/audit/cancel",
-            json=CancelauditcategoryRequest(audit_id=audit_id).to_payload(),
+            json=CancelAuditCategoryRequest(audit_id=audit_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getcategoryrelationlist(
+    def get_category_relation_list(
         self, *, is_filter_status: bool, status: Optional[int] = None
     ) -> GetCategoryRelationListResponse:
         """接口英文名：getcategoryrelationlist
@@ -145,7 +145,7 @@ class SupplyCategoryAPI(StoreAPI):
         )
 
     @validate_request
-    def getcategoryrelationdetail(
+    def get_category_relation_detail(
         self, *, category_id: int
     ) -> GetCategoryRelationDetailResponse:
         """接口英文名：getcategoryrelationdetail
@@ -167,7 +167,7 @@ class SupplyCategoryAPI(StoreAPI):
         )
 
     @validate_request
-    def getbizcatflowlist(
+    def get_biz_cat_flow_list(
         self,
         *,
         is_filter_status: bool,
@@ -206,7 +206,7 @@ class SupplyCategoryAPI(StoreAPI):
         )
 
     @validate_request
-    def getbizcatflowdetail(self, *, audit_id: int) -> GetBizCatFlowDetailResponse:
+    def get_biz_cat_flow_detail(self, *, audit_id: int) -> GetBizCatFlowDetailResponse:
         """接口英文名：getbizcatflowdetail
 
         该接口用于获取店铺的类目审核单详情。

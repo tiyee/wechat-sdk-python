@@ -15,7 +15,7 @@ from wechat_sdk.store.models.shop.vip import (
 
 class VipAPI(StoreAPI):
     @validate_request
-    def getvipuserscore(self, *, openid: str) -> GetVipUserScoreResponse:
+    def get_vip_user_score(self, *, openid: str) -> GetVipUserScoreResponse:
         """接口英文名：getvipuserscore
 
         该接口用于获取用户积分。
@@ -35,7 +35,7 @@ class VipAPI(StoreAPI):
         )
 
     @validate_request
-    def getuserinfo(self, *, openid: str) -> GetUserInfoResponse:
+    def get_user_info(self, *, openid: str) -> GetUserInfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于获取用户信息。
@@ -55,7 +55,7 @@ class VipAPI(StoreAPI):
         )
 
     @validate_request
-    def getuserlist(self, *, page_num: int, page_size: int) -> GetUserListResponse:
+    def get_user_list(self, *, page_num: int, page_size: int) -> GetUserListResponse:
         """接口英文名：getuserlist
 
         该接口用于获取用户列表。
@@ -79,7 +79,7 @@ class VipAPI(StoreAPI):
         )
 
     @validate_request
-    def getuserscoreflowrecord(
+    def get_user_score_flow_record(
         self, *, openid: str, page_num: int, page_size: int
     ) -> GetUserScoreFlowRecordResponse:
         """接口英文名：getuserscoreflowrecord

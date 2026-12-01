@@ -10,14 +10,14 @@ from wechat_sdk.miniapp.models.minidrama._shared import (
 )
 
 
-class AuthorizedRamaParams(BaseRequest):
+class AuthorizeDramaParams(BaseRequest):
     drama_id: list[int] = Field(description="授权的剧目ID")
     authorized: Optional[str] = Field(None, description="被授权方小程序id")
     authz_expire_time: Optional[int] = Field(0, description="不传或者传0，表示永久有效")
     authorized_appid: Optional[str] = Field(None, description="被授权的小程序 AppID")
 
 
-class AuthorizedRamaResponse(BaseResponse):
+class AuthorizeDramaResponse(BaseResponse):
     result: Optional[list[AuthorizeCopyrightResult]] = Field(
         None, description="剧目的授权结果"
     )

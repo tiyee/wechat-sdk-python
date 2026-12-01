@@ -11,7 +11,7 @@ from wechat_sdk.core.responses import response_parser
 
 class LiveDashboardAPI(ChannelsAPI):
     @validate_request
-    def getlivelist(self, *, ds: int) -> GetLiveListResponse:
+    def get_live_list(self, *, ds: int) -> GetLiveListResponse:
         """接口英文名：getlivelist
 
         该接口用于获取直播大屏直播列表。
@@ -31,7 +31,7 @@ class LiveDashboardAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getlivedata(self, *, export_id: str) -> GetLiveDataResponse:
+    def get_live_data(self, *, export_id: str) -> GetLiveDataResponse:
         """接口英文名：getlivedata
 
         该接口用于获取直播大屏数据。

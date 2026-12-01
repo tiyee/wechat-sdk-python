@@ -9,5 +9,5 @@ from .servicermanage import ServicerManageAPI
 class Customer:
     def __init__(self, client: BaseWeChatClient) -> None:
         self.message = MessageAPI(client)
-        self.messctrl = MessCtrlAPI(client)
-        self.servicermanage = ServicerManageAPI(client)
+        self.mess_ctrl = MessCtrlAPI(client)
+        self.servicer_manage = ServicerManageAPI(client)

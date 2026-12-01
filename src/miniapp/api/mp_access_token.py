@@ -13,7 +13,7 @@ from wechat_sdk.miniapp.models.mp_access_token import (
 
 class MpAccessTokenAPI(MiniAppAPI):
     @validate_request
-    def getaccesstoken(
+    def get_access_token(
         self,
     ) -> AccessTokenResponse:
         """接口英文名：getAccessToken
@@ -44,7 +44,7 @@ class MpAccessTokenAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getstableaccesstoken(
+    def get_stable_access_token(
         self, *, force_refresh: bool = False
     ) -> AccessTokenResponse:
         """接口英文名：getStableAccessToken

@@ -33,13 +33,13 @@ class InvoiceBizGetAuthUrlResponse(BaseResponse):
     appid: Optional[str] = Field(None, description="source为wxa时才有")
 
 
-class InvoicebizsetattrAuthFieldUserFieldCustomField(BaseResponse):
+class InvoiceBizSetAttrAuthFieldUserFieldCustomField(BaseResponse):
     key: Optional[str] = Field(None, description="字段名")
     is_require: Optional[JSONNumber] = Field(None, description="0：否，1：是， 默认为0")
     notice: Optional[str] = Field(None, description="提示文案")
 
 
-class InvoicebizsetattrAuthFieldUserField(BaseResponse):
+class InvoiceBizSetAttrAuthFieldUserField(BaseResponse):
     show_title: Optional[JSONNumber] = Field(
         None, description="是否填写抬头，0为否，1为是"
     )
@@ -55,12 +55,12 @@ class InvoicebizsetattrAuthFieldUserField(BaseResponse):
     require_email: Optional[JSONNumber] = Field(
         None, description="邮箱是否必填，0位否，1为是（仅 get_auth_field返回）"
     )
-    custom_field: Optional[list[InvoicebizsetattrAuthFieldUserFieldCustomField]] = (
+    custom_field: Optional[list[InvoiceBizSetAttrAuthFieldUserFieldCustomField]] = (
         Field(None, description="自定义字段")
     )
 
 
-class InvoicebizsetattrAuthFieldBizField(BaseResponse):
+class InvoiceBizSetAttrAuthFieldBizField(BaseResponse):
     show_title: Optional[JSONNumber] = Field(
         None, description="是否填写抬头，0为否，1为是"
     )
@@ -94,40 +94,40 @@ class InvoicebizsetattrAuthFieldBizField(BaseResponse):
     require_bank_no: Optional[JSONNumber] = Field(
         None, description="银行账号是否必填，0为否，1为是（仅 get_auth_field返回）"
     )
-    custom_field: Optional[list[InvoicebizsetattrAuthFieldUserFieldCustomField]] = (
+    custom_field: Optional[list[InvoiceBizSetAttrAuthFieldUserFieldCustomField]] = (
         Field(None, description="自定义字段")
     )
 
 
-class InvoicebizsetattrAuthField(BaseResponse):
-    user_field: Optional[InvoicebizsetattrAuthFieldUserField] = Field(
+class InvoiceBizSetAttrAuthField(BaseResponse):
+    user_field: Optional[InvoiceBizSetAttrAuthFieldUserField] = Field(
         None, description="授权页个人发票字段"
     )
-    biz_field: Optional[InvoicebizsetattrAuthFieldBizField] = Field(
+    biz_field: Optional[InvoiceBizSetAttrAuthFieldBizField] = Field(
         None, description="授权页单位发票字段"
     )
 
 
-class InvoicebizsetattrPayMchInfo(BaseResponse):
+class InvoiceBizSetAttrPayMchInfo(BaseResponse):
     mchid: Optional[str] = Field(None, description="微信支付商户号")
     s_pappid: Optional[str] = Field(
         None, description="为该商户提供开票服务的开票平台 id ，由开票平台提供给商户"
     )
 
 
-class InvoicebizsetattrContact(BaseResponse):
+class InvoiceBizSetAttrContact(BaseResponse):
     time_out: Optional[int] = Field(None, description="开票超时时间")
     phone: Optional[str] = Field(None, description="联系电话")
 
 
-class InvoicebizsetattrResponse(BaseResponse):
-    auth_field: Optional[InvoicebizsetattrAuthField] = Field(
+class InvoiceBizSetAttrResponse(BaseResponse):
+    auth_field: Optional[InvoiceBizSetAttrAuthField] = Field(
         None, description="授权页字段（set_auth_field、get_auth_field返回）"
     )
-    paymch_info: Optional[InvoicebizsetattrPayMchInfo] = Field(
+    paymch_info: Optional[InvoiceBizSetAttrPayMchInfo] = Field(
         None, description="微信商户号与开票平台关系信息（get_pay_mch返回）"
     )
-    contact: Optional[InvoicebizsetattrContact] = Field(
+    contact: Optional[InvoiceBizSetAttrContact] = Field(
         None, description="联系方式信息(get_contact返回）"
     )
 
@@ -137,7 +137,7 @@ class InvoiceBizGetAuthDataRequest(BaseRequest):
     s_pappid: str = Field(description="财政局id。")
 
 
-class InvoicebizrejectinsertRequest(BaseRequest):
+class InvoiceBizRejectInsertRequest(BaseRequest):
     s_pappid: str = Field(description="开票平台在微信上的标识，由开票平台告知商户。")
     order_id: str = Field(description="订单 id。")
     reason: str = Field(
@@ -166,7 +166,7 @@ class InvoiceBizGetAuthUrlRequest(BaseRequest):
     )
 
 
-class InvoicebizsetattrRequest(BaseRequest):
+class InvoiceBizSetAttrRequest(BaseRequest):
     auth_field: Optional[JSONObject] = Field(
         None, description="授权页字段（set_auth_field使用）。"
     )

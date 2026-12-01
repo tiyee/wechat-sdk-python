@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from wechat_sdk.miniapp.client import MiniAppClient
 
 
-class QrcodeLinkAPI(MiniAppAPI):
+class QrCodeLinkAPI(MiniAppAPI):
     def __init__(self, client: "MiniAppClient") -> None:
         super().__init__(client)
         self.qr_code = QrCodeAPI(client)

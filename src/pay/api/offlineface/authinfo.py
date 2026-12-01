@@ -9,9 +9,9 @@ from wechat_sdk.pay.models.offlineface.authinfo import (
 )
 
 
-class AuthinfoAPI(PayResource):
+class AuthInfoAPI(PayResource):
     @validate_request
-    def get_authinfo(
+    def get_auth_info(
         self,
         *,
         sub_mchid: str,

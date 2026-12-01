@@ -5,14 +5,14 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.studio_management import (
     AddSubAnchorRequest,
-    AddveAssistantRequest,
+    AddVeAssistantRequest,
     CreateRoomRequest,
     CreateRoomResponse,
     DeleteDoodsRequest,
     DeleteRoomRequest,
     DeleteSubAnchorRequest,
     DownloadGoodsVideoRequest,
-    DownLoadGoodsVideoResponse,
+    DownloadGoodsVideoResponse,
     EditRoomRequest,
     GetAssistantListResponse,
     GetDefaultGoodsKeyResponse,
@@ -29,7 +29,7 @@ from wechat_sdk.miniapp.models.livebroadcast.studio_management import (
     PushGoodsRequest,
     RemoveAssistantRequest,
     SaleGoodsRequest,
-    SetdefaultGoodskeyRequest,
+    SetDefaultGoodsKeyRequest,
     SortGoodsRequest,
     StatusResponse,
     UpdateCommentRequest,
@@ -41,7 +41,7 @@ from wechat_sdk.miniapp.models.livebroadcast.studio_management import (
 
 class StudioManagementAPI(MiniAppAPI):
     @validate_request
-    def addsubanchor(self, roomId: int, username: str) -> StatusResponse:
+    def add_sub_anchor(self, roomId: int, username: str) -> StatusResponse:
         """接口英文名：addSubAnchor
 
         该接口用于添加主播副号。
@@ -66,7 +66,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def addveassistant(self, roomId: int, users: List[JSON]) -> StatusResponse:
+    def add_ve_assistant(self, roomId: int, users: List[JSON]) -> StatusResponse:
         """接口英文名：addveAssistant
 
         该接口用于添加管理直播间小助手。
@@ -91,12 +91,12 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/room/addassistant",
-            json=AddveAssistantRequest(roomId=roomId, users=users).to_payload(),
+            json=AddVeAssistantRequest(roomId=roomId, users=users).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def createroom(
+    def create_room(
         self,
         name: str,
         coverImg: str,
@@ -193,7 +193,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deletedoods(self, roomId: int, goodsId: int) -> StatusResponse:
+    def delete_doods(self, roomId: int, goodsId: int) -> StatusResponse:
         """接口英文名：deleteDoods
 
         该接口用于删除直播间商品。
@@ -218,7 +218,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deleteroom(self, id: int) -> StatusResponse:
+    def delete_room(self, id: int) -> StatusResponse:
         """接口英文名：deleteRoom
 
         该接口用于删除直播间。
@@ -241,7 +241,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deletesubanchor(self, roomId: int) -> StatusResponse:
+    def delete_sub_anchor(self, roomId: int) -> StatusResponse:
         """接口英文名：deleteSubAnchor
 
         该接口用于删除主播副号。
@@ -264,9 +264,9 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def downloadgoodsvideo(
+    def download_goods_video(
         self, roomId: int, goodsId: int
-    ) -> DownLoadGoodsVideoResponse:
+    ) -> DownloadGoodsVideoResponse:
         """接口英文名：downloadGoodsVideo
 
         该接口用于下载商品讲解视频。
@@ -275,8 +275,8 @@ class StudioManagementAPI(MiniAppAPI):
         :type roomId: int
         :param goodsId: 商品ID。
         :type goodsId: int
-        :returns: DownLoadGoodsVideoResponse 对象中的 url 表示讲解链接。
-        :rtype: DownLoadGoodsVideoResponse
+        :returns: DownloadGoodsVideoResponse 对象中的 url 表示讲解链接。
+        :rtype: DownloadGoodsVideoResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -287,11 +287,11 @@ class StudioManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/goods/getVideo",
             json=DownloadGoodsVideoRequest(roomId=roomId, goodsId=goodsId).to_payload(),
-            result_processor=response_parser(DownLoadGoodsVideoResponse),
+            result_processor=response_parser(DownloadGoodsVideoResponse),
         )
 
     @validate_request
-    def editroom(
+    def edit_room(
         self,
         id: int,
         name: str,
@@ -380,7 +380,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getassistantlist(self, roomId: int) -> GetAssistantListResponse:
+    def get_assistant_list(self, roomId: int) -> GetAssistantListResponse:
         """接口英文名：getAssistantList
 
         该接口用于查询直播间小助手。
@@ -403,7 +403,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getdefault_goodskey(self) -> GetDefaultGoodsKeyResponse:
+    def get_default_goods_key(self) -> GetDefaultGoodsKeyResponse:
         """接口英文名：getdefault_goodskey
 
         该接口用于直播挂件获取全局KEY。
@@ -423,7 +423,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getliveinfo(
+    def get_live_info(
         self,
         start: int,
         limit: int,
@@ -461,7 +461,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getpushurl(self, roomId: int) -> GetPushUrlResponse:
+    def get_push_url(self, roomId: int) -> GetPushUrlResponse:
         """接口英文名：getPushUrl
 
         该接口用于获取直播间推流地址。
@@ -484,7 +484,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getsharedcode(
+    def get_shared_code(
         self,
         roomId: int,
         *,
@@ -516,7 +516,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getsubanchor(self, roomId: int) -> GetSubAnchorResponse:
+    def get_sub_anchor(self, roomId: int) -> GetSubAnchorResponse:
         """接口英文名：getSubAnchor
 
         该接口用于获取主播副号。
@@ -539,7 +539,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def importgoods(self, ids: List[int], roomId: int) -> StatusResponse:
+    def import_goods(self, ids: List[int], roomId: int) -> StatusResponse:
         """接口英文名：importGoods
 
         该接口用于导入商品。
@@ -564,7 +564,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def modifyassistant(
+    def modify_assistant(
         self, roomId: int, username: str, nickname: str
     ) -> StatusResponse:
         """接口英文名：modifyAssistant
@@ -595,7 +595,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def modifysubanchor(self, roomId: int, username: str) -> StatusResponse:
+    def modify_sub_anchor(self, roomId: int, username: str) -> StatusResponse:
         """接口英文名：modifySubAnchor
 
         该接口用于修改主播副号。
@@ -620,7 +620,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def pushgoods(self, roomId: int, goodsId: int) -> StatusResponse:
+    def push_goods(self, roomId: int, goodsId: int) -> StatusResponse:
         """接口英文名：pushGoods
 
         该接口用于推送商品。
@@ -645,7 +645,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def removeassistant(self, roomId: int, username: str) -> StatusResponse:
+    def remove_assistant(self, roomId: int, username: str) -> StatusResponse:
         """接口英文名：removeAssistant
 
         该接口用于删除直播间小助手。
@@ -670,7 +670,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def salegoods(self, roomId: int, goodsId: int, onSale: int) -> StatusResponse:
+    def sale_goods(self, roomId: int, goodsId: int, onSale: int) -> StatusResponse:
         """接口英文名：SaleGoods
 
         该接口用于上下架商品。
@@ -699,7 +699,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setdefault_goodskey(self, goodsKey: List[Any]) -> StatusResponse:
+    def set_default_goods_key(self, goodsKey: List[Any]) -> StatusResponse:
         """接口英文名：setdefault_goodskey
 
         该接口用于直播挂件设置全局KEY。
@@ -717,12 +717,12 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/setkey",
-            json=SetdefaultGoodskeyRequest(goodsKey=goodsKey).to_payload(),
+            json=SetDefaultGoodsKeyRequest(goodsKey=goodsKey).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def sortgoods(self, roomId: int, goods: List[JSON]) -> StatusResponse:
+    def sort_goods(self, roomId: int, goods: List[JSON]) -> StatusResponse:
         """接口英文名：sortGoods
 
         该接口用于直播间商品排序。
@@ -751,7 +751,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatecomment(
+    def update_comment(
         self,
         banComment: int,
         *,
@@ -786,7 +786,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatefeedpublic(self, roomId: int, isFeedsPublic: int) -> StatusResponse:
+    def update_feed_public(self, roomId: int, isFeedsPublic: int) -> StatusResponse:
         """接口英文名：updateFeedPublic
 
         该接口用于设置直播间是否允许官方收录。
@@ -813,7 +813,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatekf(self, roomId: int, closeKf: int) -> StatusResponse:
+    def update_kf(self, roomId: int, closeKf: int) -> StatusResponse:
         """接口英文名：updateKF
 
         该接口用于客服功能管理。
@@ -838,7 +838,7 @@ class StudioManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatereplay(self, roomId: int, closeReplay: int) -> StatusResponse:
+    def update_replay(self, roomId: int, closeReplay: int) -> StatusResponse:
         """接口英文名：updateReplay
 
         该接口用于回放功能管理。

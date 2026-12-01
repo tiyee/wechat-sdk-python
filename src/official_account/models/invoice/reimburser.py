@@ -6,14 +6,14 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONOb
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class InvoicebxgetinvoiceUserInfoInfo(BaseResponse):
+class InvoiceBxGetInvoiceUserInfoInfo(BaseResponse):
     name: Optional[str] = Field(None, description="项目的名称")
     num: Optional[int] = Field(None, description="项目的数量")
     unit: Optional[str] = Field(None, description="项目的单位，如个")
     price: Optional[int] = Field(None, description="项目的单价")
 
 
-class InvoicebxgetinvoiceUserInfo(BaseResponse):
+class InvoiceBxGetInvoiceUserInfo(BaseResponse):
     fee: Optional[int] = Field(None, description="发票的金额，以分为单位")
     title: Optional[str] = Field(None, description="发票的抬头")
     billing_time: Optional[int] = Field(
@@ -21,7 +21,7 @@ class InvoicebxgetinvoiceUserInfo(BaseResponse):
     )
     billing_no: Optional[str] = Field(None, description="发票的发票号码")
     billing_code: Optional[str] = Field(None, description="发票的发票代码")
-    info: Optional[list[InvoicebxgetinvoiceUserInfoInfo]] = Field(
+    info: Optional[list[InvoiceBxGetInvoiceUserInfoInfo]] = Field(
         None, description="商品详情结构"
     )
     fee_without_tax: Optional[int] = Field(None, description="不含税金额，以分为单位")
@@ -49,7 +49,7 @@ class InvoicebxgetinvoiceUserInfo(BaseResponse):
     order_id: Optional[str] = Field(None, description="订单标识")
 
 
-class InvoicebxgetinvoiceResponse(BaseResponse):
+class InvoiceBxGetInvoiceResponse(BaseResponse):
     card_id: Optional[str] = Field(None, description="发票id")
     begin_time: Optional[int] = Field(None, description="发票的有效期起始时间")
     end_time: Optional[int] = Field(None, description="发票的有效期截止时间")
@@ -57,7 +57,7 @@ class InvoicebxgetinvoiceResponse(BaseResponse):
     type: Optional[str] = Field(None, description="发票的类型，如广东增值税普通发票")
     payee: Optional[str] = Field(None, description="发票的收款方")
     detail: Optional[str] = Field(None, description="发票详情")
-    user_info: Optional[InvoicebxgetinvoiceUserInfo] = Field(
+    user_info: Optional[InvoiceBxGetInvoiceUserInfo] = Field(
         None, description="用户可在发票票面看到的主要信息"
     )
 
@@ -70,7 +70,7 @@ class InvoiceReimburseGetInvoiceBatchItemList(BaseResponse):
     type: Optional[str] = Field(None, description="发票的类型，如广东增值税普通发票")
     payee: Optional[str] = Field(None, description="发票的收款方")
     detail: Optional[str] = Field(None, description="发票详情")
-    user_info: Optional[InvoicebxgetinvoiceUserInfo] = Field(
+    user_info: Optional[InvoiceBxGetInvoiceUserInfo] = Field(
         None, description="用户可在发票票面看到的主要信息"
     )
 
@@ -81,12 +81,12 @@ class InvoiceReimburseGetInvoiceBatchResponse(BaseResponse):
     )
 
 
-class InvoicebxgetinvoiceRequest(BaseRequest):
+class InvoiceBxGetInvoiceRequest(BaseRequest):
     card_id: str = Field(description="卡券 ID。")
     encrypt_code: str = Field(description="加密的卡券码。")
 
 
-class InvoicebxupdatainvoicestatusRequest(BaseRequest):
+class InvoiceBxUpdataInvoiceStatusRequest(BaseRequest):
     card_id: str = Field(description="卡券 ID。")
     encrypt_code: str = Field(description="加密的卡券码。")
     reimburse_status: str = Field(description="发票报销状态。")
@@ -98,7 +98,7 @@ class InvoiceReimburseGetInvoiceBatchRequest(BaseRequest):
     )
 
 
-class InvoicereimburseupdatestatusbatchRequest(BaseRequest):
+class InvoiceReimburseUpdateStatusBatchRequest(BaseRequest):
     openid: str = Field(description="用户openid。")
     reimburse_status: str = Field(description="发票报销状态。")
     invoice_list: List[JSONObject] = Field(description="发票列表。")

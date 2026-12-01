@@ -231,11 +231,11 @@ class AddLocalProductRequest(BaseRequest):
     )
 
 
-class ListingproductRequest(BaseRequest):
+class ListingProductRequest(BaseRequest):
     product_id: str = Field(description="平台生成的 id。")
 
 
-class CancelauditproductRequest(BaseRequest):
+class CancelAuditProductRequest(BaseRequest):
     product_id: str = Field(description="平台生成的 id。")
 
 
@@ -259,14 +259,14 @@ class GetLocalProductRequest(BaseRequest):
     )
 
 
-class UpdatelocalauditfreeRequest(BaseRequest):
+class UpdateLocalAuditFreeRequest(BaseRequest):
     product_id: str = Field(description="平台生成的id。")
     skus: List[JSONObject] = Field(
         description="每项须传平台分配的 sku_id（str）；sale_price 为该 SKU 的实际售价，单位分。"
     )
 
 
-class UpdatelocalproductRequest(BaseRequest):
+class UpdateLocalProductRequest(BaseRequest):
     product_id: str = Field(description="平台生成的id。")
     product_type: int = Field(
         description="券类型。1. 代金券；2. 兑换券；3. 次卡。创建后不支持修改。"
@@ -305,9 +305,9 @@ class UpdatelocalproductRequest(BaseRequest):
     out_product_id: Optional[str] = Field(None, description="商户侧的商品标识。")
 
 
-class DelistingproductRequest(BaseRequest):
+class DelistingProductRequest(BaseRequest):
     product_id: str = Field(description="平台生成的 id。")
 
 
-class DeleteproductRequest(BaseRequest):
+class DeleteProductRequest(BaseRequest):
     product_id: str = Field(description="平台生成的 id。")

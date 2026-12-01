@@ -4,7 +4,7 @@ from .account import AccountAPI
 from .article import ArticleAPI
 from .clue import ClueAPI
 from .coupon import CouponAPI
-from .getshop import GetshopAPI
+from .getshop import GetShopAPI
 from .live import LiveAPI
 from .video import VideoAPI
 
@@ -18,6 +18,6 @@ class Sharer:
         self.article = ArticleAPI(client)
         self.clue = ClueAPI(client)
         self.coupon = CouponAPI(client)
-        self.getshop = GetshopAPI(client)
+        self.get_shop = GetShopAPI(client)
         self.live = LiveAPI(client)
         self.video = VideoAPI(client)

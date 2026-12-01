@@ -15,7 +15,7 @@ from ...base_api import OfficialAccountAPI
 
 class QRCodesAPI(OfficialAccountAPI):
     @validate_request
-    def createqrcode(
+    def create_qr_code(
         self,
         action_name: str,
         action_info: JSON,

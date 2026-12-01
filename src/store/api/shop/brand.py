@@ -6,8 +6,8 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.brand import (
     AddBrandLogicRequest,
     AddBrandLogicResponse,
-    CancelauditbrandlogicRequest,
-    DeletebrandlogicRequest,
+    CancelAuditBrandLogicRequest,
+    DeleteBrandLogicRequest,
     GetAllBrandsLogicRequest,
     GetAllBrandsLogicResponse,
     GetBrandListLogicRequest,
@@ -24,7 +24,7 @@ from wechat_sdk.store.models.shop.brand import (
 
 class BrandAPI(StoreAPI):
     @validate_request
-    def addbrandlogic(self, *, brand: JSON) -> AddBrandLogicResponse:
+    def add_brand_logic(self, *, brand: JSON) -> AddBrandLogicResponse:
         """接口英文名：addbrandlogic
 
         该接口用于新增品牌资质。
@@ -55,7 +55,7 @@ class BrandAPI(StoreAPI):
         )
 
     @validate_request
-    def getallbrandslogic(
+    def get_all_brands_logic(
         self, *, page_size: int = 10, next_key: Optional[str] = None
     ) -> GetAllBrandsLogicResponse:
         """接口英文名：getallbrandslogic
@@ -81,7 +81,9 @@ class BrandAPI(StoreAPI):
         )
 
     @validate_request
-    def cancelauditbrandlogic(self, *, brand_id: str, audit_id: str) -> StatusResponse:
+    def cancel_audit_brand_logic(
+        self, *, brand_id: str, audit_id: str
+    ) -> StatusResponse:
         """接口英文名：cancelauditbrandlogic
 
         该接口用于撤回品牌资质审核。
@@ -98,14 +100,14 @@ class BrandAPI(StoreAPI):
         return self._request(
             "POST",
             "/shop/ec/brand/audit/cancel",
-            json=CancelauditbrandlogicRequest(
+            json=CancelAuditBrandLogicRequest(
                 brand_id=brand_id, audit_id=audit_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def deletebrandlogic(self, *, brand_id: str) -> StatusResponse:
+    def delete_brand_logic(self, *, brand_id: str) -> StatusResponse:
         """接口英文名：deletebrandlogic
 
         该接口用于删除品牌资质。
@@ -120,12 +122,12 @@ class BrandAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/brand/delete",
-            json=DeletebrandlogicRequest(brand_id=brand_id).to_payload(),
+            json=DeleteBrandLogicRequest(brand_id=brand_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getbrandlogic(self, *, brand_id: str) -> GetBrandLogicResponse:
+    def get_brand_logic(self, *, brand_id: str) -> GetBrandLogicResponse:
         """接口英文名：getbrandlogic
 
         该接口用于获取品牌资质申请详情。
@@ -145,7 +147,7 @@ class BrandAPI(StoreAPI):
         )
 
     @validate_request
-    def getbrandlistlogic(
+    def get_brand_list_logic(
         self,
         *,
         page_size: int = 10,
@@ -177,7 +179,7 @@ class BrandAPI(StoreAPI):
         )
 
     @validate_request
-    def updatebrandlogic(self, *, brand: JSON) -> UpdateBrandLogicResponse:
+    def update_brand_logic(self, *, brand: JSON) -> UpdateBrandLogicResponse:
         """接口英文名：updatebrandlogic
 
         该接口用于更新品牌资质。
@@ -208,7 +210,7 @@ class BrandAPI(StoreAPI):
         )
 
     @validate_request
-    def getvalidbrandlistlogic(
+    def get_valid_brand_list_logic(
         self, *, page_size: int = 10, next_key: Optional[str] = None
     ) -> GetValidBrandListLogicResponse:
         """接口英文名：getvalidbrandlistlogic

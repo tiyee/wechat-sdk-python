@@ -6,14 +6,14 @@ from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.wx_service_market import (
     InvokeServiceRequest,
     InvokeServiceResponse,
-    ServicemarketretrieveRequest,
-    ServicemarketretrieveResponse,
+    ServiceMarketRetrieveRequest,
+    ServiceMarketRetrieveResponse,
 )
 
 
 class WxServiceMarketAPI(MiniAppAPI):
     @validate_request
-    def invokeservice(
+    def invoke_service(
         self,
         service: str,
         api: str,
@@ -59,15 +59,15 @@ class WxServiceMarketAPI(MiniAppAPI):
         )
 
     @validate_request
-    def servicemarketretrieve(self, request_id: str) -> ServicemarketretrieveResponse:
+    def service_market_retrieve(self, request_id: str) -> ServiceMarketRetrieveResponse:
         """接口英文名：servicemarketretrieve
 
         该接口用于异步获取处理数据。
 
         :param request_id: 调用接口invokeService接口返回的request_id。
         :type request_id: str
-        :returns: ServicemarketretrieveResponse 对象，包含 data、request_id。
-        :rtype: ServicemarketretrieveResponse
+        :returns: ServiceMarketRetrieveResponse 对象，包含 data、request_id。
+        :rtype: ServiceMarketRetrieveResponse
 
         适用账号：小程序、公众号、服务号、小游戏、移动应用、视频号助手。
         调用凭据：access_token 或 authorizer_access_token。
@@ -77,6 +77,6 @@ class WxServiceMarketAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/servicemarketretrieve",
-            json=ServicemarketretrieveRequest(request_id=request_id).to_payload(),
-            result_processor=response_parser(ServicemarketretrieveResponse),
+            json=ServiceMarketRetrieveRequest(request_id=request_id).to_payload(),
+            result_processor=response_parser(ServiceMarketRetrieveResponse),
         )

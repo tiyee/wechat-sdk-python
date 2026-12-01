@@ -86,7 +86,7 @@ class GetAddressCodeResponse(BaseResponse):
     )
 
 
-class CreatewarehouseRequest(BaseRequest):
+class CreateWarehouseRequest(BaseRequest):
     out_warehouse_id: str = Field(
         max_length=128,
         description="外部仓库ID，一个店铺下，同一个外部ID只能创建一个仓库，最大128字符。",
@@ -109,20 +109,20 @@ class GetWarehouseRequest(BaseRequest):
     out_warehouse_id: str = Field(description="外部仓库ID，参考查询区域仓库列表接口。")
 
 
-class UpdatewarehousedetailRequest(BaseRequest):
+class UpdateWarehouseDetailRequest(BaseRequest):
     out_warehouse_id: str = Field(description="外部仓库ID，参考查询区域仓库列表接口。")
     name: str = Field(description="仓库名称。")
     intro: str = Field(description="仓库介绍。")
 
 
-class AddcoverlocationsRequest(BaseRequest):
+class AddCoverLocationsRequest(BaseRequest):
     out_warehouse_id: str = Field(description="外部仓库ID，参考查询区域仓库列表接口。")
     cover_locations: List[JSONObject] = Field(
         description="覆盖区域，可从获取区域仓库接口获得。"
     )
 
 
-class DelcoverlocationsRequest(BaseRequest):
+class DelCoverLocationsRequest(BaseRequest):
     out_warehouse_id: str = Field(description="外部仓库ID，参考查询区域仓库列表接口。")
     cover_locations: List[JSONObject] = Field(
         description="覆盖区域，可从获取区域仓库接口获得。"
@@ -136,7 +136,7 @@ class GetAddressPrioritySortRequest(BaseRequest):
     address_id4: Optional[int] = Field(None, description="街道地址编码。")
 
 
-class SetaddressprioritysortRequest(BaseRequest):
+class SetAddressPrioritySortRequest(BaseRequest):
     address_id1: int = Field(description="省份地址编码，可从获取区域仓库接口获得。")
     address_id2: Optional[int] = Field(
         None, description="市地址编码，可从获取区域仓库接口获得。"
@@ -152,7 +152,7 @@ class SetaddressprioritysortRequest(BaseRequest):
     )
 
 
-class UpdatewarehousestockRequest(BaseRequest):
+class UpdateWarehouseStockRequest(BaseRequest):
     product_id: str = Field(description="商品ID。")
     sku_id: str = Field(description="skuID。")
     out_warehouse_id: str = Field(description="外部仓库ID。")

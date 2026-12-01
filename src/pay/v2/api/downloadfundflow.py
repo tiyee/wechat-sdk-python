@@ -7,7 +7,7 @@ from wechat_sdk.pay._resource import fields
 from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
 
 
-class DownloadfundflowAPI(V2Resource):
+class DownloadFundFlowAPI(V2Resource):
     @overload
     def download(
         self,

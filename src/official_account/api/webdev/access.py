@@ -20,7 +20,7 @@ from ...base_api import OfficialAccountAPI
 
 class AccessAPI(OfficialAccountAPI):
     @validate_request
-    def snsaccesstoken(self, code: str) -> SnsAccessTokenResponse:
+    def sns_access_token(self, code: str) -> SnsAccessTokenResponse:
         """接口英文名：snsAccessToken
 
         该接口用于使用网页授权码换取用户的网页授权 access_token 和 OpenID。
@@ -54,7 +54,7 @@ class AccessAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def snsauth(self, openid: str) -> StatusResponse:
+    def sns_auth(self, openid: str) -> StatusResponse:
         """接口英文名：snsAuth
 
         该接口用于检验指定用户的网页授权 access_token 是否有效。
@@ -81,7 +81,7 @@ class AccessAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def snsrefreshtoken(self, refresh_token: str) -> SnsRefreshTokenResponse:
+    def sns_refresh_token(self, refresh_token: str) -> SnsRefreshTokenResponse:
         """接口英文名：snsRefreshToken
 
         该接口用于使用 refresh_token 刷新用户的网页授权 access_token。
@@ -114,7 +114,7 @@ class AccessAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def snsuserinfo(
+    def sns_user_info(
         self, openid: str, *, lang: Optional[str] = None
     ) -> SnsUserInfoResponse:
         """接口英文名：snsUserInfo

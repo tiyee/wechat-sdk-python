@@ -185,7 +185,7 @@ class GetMenuMenu(BaseResponse):
     menuid: Optional[int] = Field(None, description="菜单标识")
 
 
-class GetMenuConditionalmenuMatchRule(BaseResponse):
+class GetMenuConditionalMenuMatchRule(BaseResponse):
     tag_id: Optional[str] = Field(
         None, description="用户标签的id，可通过用户标签管理接口获取"
     )
@@ -197,11 +197,11 @@ class GetMenuConditionalmenuMatchRule(BaseResponse):
     sex: Optional[int] = Field(None, description="性别")
 
 
-class GetMenuConditionalmenu(BaseResponse):
+class GetMenuConditionalMenu(BaseResponse):
     button: Optional[list[GetMenuMenuButton]] = Field(
         None, description="一级菜单数组(1-3个)"
     )
-    matchrule: Optional[GetMenuConditionalmenuMatchRule] = Field(
+    matchrule: Optional[GetMenuConditionalMenuMatchRule] = Field(
         None, description="菜单匹配规则(至少一个非空字段)"
     )
     menuid: Optional[int] = Field(None, description="菜单标识")
@@ -209,7 +209,7 @@ class GetMenuConditionalmenu(BaseResponse):
 
 class GetMenuResponse(BaseResponse):
     menu: Optional[GetMenuMenu] = Field(None, description="默认菜单信息")
-    conditionalmenu: Optional[list[GetMenuConditionalmenu]] = Field(
+    conditionalmenu: Optional[list[GetMenuConditionalMenu]] = Field(
         None, description="个性化菜单列表"
     )
 

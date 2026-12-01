@@ -15,9 +15,9 @@ from wechat_sdk.miniapp.models.order_shipping import (
     IsTradeManagementConfirmationCompletedRequest,
     IsTradeManagementConfirmationCompletedResponse,
     NotifyConfirmReceiveRequest,
-    OpspecialorderRequest,
-    SetMsgJumPpathRequest,
-    SetwxatradetypecgiRequest,
+    OpSpecialOrderRequest,
+    SetMsgJumpPathRequest,
+    SetWxaTradeTypeCgiRequest,
     StatusResponse,
     UploadCombinedShippingInfoRequest,
     UploadShippingInfoRequest,
@@ -26,7 +26,7 @@ from wechat_sdk.miniapp.models.order_shipping import (
 
 class OrderShippingAPI(MiniAppAPI):
     @validate_request
-    def famousbrandapply(self, Application: JSON) -> StatusResponse:
+    def famous_brand_apply(self, Application: JSON) -> StatusResponse:
         """接口英文名：famousBrandApply
 
         该接口用于品牌申请。
@@ -53,7 +53,7 @@ class OrderShippingAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getfamousbrandapplystatus(
+    def get_famous_brand_apply_status(
         self,
     ) -> GetFamousBrandApplyStatusResponse:
         """接口英文名：getFamousBrandApplyStatus
@@ -75,7 +75,7 @@ class OrderShippingAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getorder(
+    def get_order(
         self,
         *,
         transaction_id: Optional[str] = None,
@@ -116,7 +116,7 @@ class OrderShippingAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getorderlist(
+    def get_order_list(
         self,
         *,
         pay_time_range: Optional[JSON] = None,
@@ -164,7 +164,7 @@ class OrderShippingAPI(MiniAppAPI):
         )
 
     @validate_request
-    def istrademanaged(self, appid: Optional[str] = None) -> IsTradeManagedResponse:
+    def is_trade_managed(self, appid: Optional[str] = None) -> IsTradeManagedResponse:
         """接口英文名：isTradeManaged
 
         该接口用于查询小程序是否已开通发货信息管理服务。
@@ -191,7 +191,7 @@ class OrderShippingAPI(MiniAppAPI):
         )
 
     @validate_request
-    def istrademanagementconfirmationcompleted(
+    def is_trade_management_confirmation_completed(
         self, appid: Optional[str] = None
     ) -> IsTradeManagementConfirmationCompletedResponse:
         """接口英文名：isTradeManagementConfirmationCompleted
@@ -222,7 +222,7 @@ class OrderShippingAPI(MiniAppAPI):
         )
 
     @validate_request
-    def notifyconfirmreceive(
+    def notify_confirm_receive(
         self,
         received_time: int,
         *,
@@ -267,7 +267,7 @@ class OrderShippingAPI(MiniAppAPI):
         )
 
     @validate_request
-    def opspecialorder(
+    def op_special_order(
         self,
         order_id: str,
         type: int,
@@ -295,14 +295,14 @@ class OrderShippingAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/sec/order/opspecialorder",
-            json=OpspecialorderRequest(
+            json=OpSpecialOrderRequest(
                 order_id=order_id, type=type, delay_to=delay_to
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def setmsgjumppath(self, path: str) -> StatusResponse:
+    def set_msg_jump_path(self, path: str) -> StatusResponse:
         """接口英文名：setMsgJumPpath
 
         该接口用于消息跳转路径设置。
@@ -320,12 +320,12 @@ class OrderShippingAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/sec/order/set_msg_jump_path",
-            json=SetMsgJumPpathRequest(path=path).to_payload(),
+            json=SetMsgJumpPathRequest(path=path).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def setwxatradetypecgi(
+    def set_wxa_trade_type_cgi(
         self, trade_type: int, material_list: List[JSON], reason: str
     ) -> StatusResponse:
         """接口英文名：setwxatradetypecgi
@@ -354,14 +354,14 @@ class OrderShippingAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/sec/order/setwxatradetypecgi",
-            json=SetwxatradetypecgiRequest(
+            json=SetWxaTradeTypeCgiRequest(
                 trade_type=trade_type, material_list=material_list, reason=reason
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def uploadcombinedshippinginfo(
+    def upload_combined_shipping_info(
         self,
         order_key: JSON,
         upload_time: str,
@@ -419,7 +419,7 @@ class OrderShippingAPI(MiniAppAPI):
         )
 
     @validate_request
-    def uploadshippinginfo(
+    def upload_shipping_info(
         self,
         order_key: JSON,
         logistics_type: int,

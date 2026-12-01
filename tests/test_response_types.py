@@ -75,7 +75,7 @@ def test_endpoint_docstrings_match_the_declared_types():
 
 
 def test_login_required_fields_and_extra_data():
-    login = get_type_hints(UserLoginAPI.code2session)["return"]
+    login = get_type_hints(UserLoginAPI.code2_session)["return"]
     assert login is Code2SessionResponse
     parse = response_parser(Code2SessionResponse)
     with pytest.raises(ValidationError, match="session_key"):
@@ -84,7 +84,9 @@ def test_login_required_fields_and_extra_data():
     session = parse(payload)
     assert session.openid == "user" and session.unionid is None
     assert session.model_dump(exclude_unset=True) == payload
-    assert get_type_hints(BaseAPI.getstableaccesstoken)["return"] is AccessTokenResponse
+    assert (
+        get_type_hints(BaseAPI.get_stable_access_token)["return"] is AccessTokenResponse
+    )
 
 
 @pytest.mark.parametrize(
@@ -95,7 +97,7 @@ def test_login_success_status_requires_business_fields(status):
         MiniAppClient, lambda _: httpx.Response(200, json=status)
     ) as client:
         with pytest.raises(ValidationError, match="session_key"):
-            client.user_login.code2session("code")
+            client.user_login.code2_session("code")
 
 
 def test_business_fields_select_login_model_even_with_success_code():
@@ -122,10 +124,12 @@ def test_status_only_reply_cannot_bypass_oauth_or_download_url_validation(monkey
             lambda *_: pytest.fail("unexpected OAuth token"),
         )
         with pytest.raises(ValidationError, match="access_token"):
-            client.webdev.access.snsaccesstoken("code")
+            client.web_dev.access.sns_access_token("code")
     with mock_account(StoreClient, status_reply) as client:
         with pytest.raises(StoreSystemError, match="download URL"):
-            client.shop.miniandstore.basic.getdownloadurl(openid="buyer", order_id="O1")
+            client.shop.mini_and_store.basic.get_download_url(
+                openid="buyer", order_id="O1"
+            )
 
 
 def test_all_model_fields_publish_descriptions_in_json_schema():
@@ -180,10 +184,10 @@ def test_complaint_query_checks_limits_and_calendar_dates():
 
 
 def test_download_and_nested_live_records():
-    binary, video = get_args(get_type_hints(TemporaryAPI.getmedia)["return"])
+    binary, video = get_args(get_type_hints(TemporaryAPI.get_media)["return"])
     assert binary is bytes
     assert video.model_validate({"video_url": "url"}).video_url == "url"
-    response = get_type_hints(LiveDashboardAPI.getlivelist)["return"]
+    response = get_type_hints(LiveDashboardAPI.get_live_list)["return"]
     record = response.model_validate(
         {"live_items": [{"export_id": "id", "create_time": 12}]}
     ).live_items[0]
@@ -218,14 +222,14 @@ def test_invalid_login_argument_precedes_network(code):
         MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
     ) as client:
         with pytest.raises(ValidationError):
-            client.user_login.code2session(code)
+            client.user_login.code2_session(code)
 
 
 def test_login_reply_is_validated_after_wechat_error_check():
     reply = httpx.Response(200, json={"openid": "user"})
     with mock_account(MiniAppClient, lambda _: reply) as client:
         with pytest.raises(ValidationError, match="session_key"):
-            client.user_login.code2session("code")
+            client.user_login.code2_session("code")
 
 
 def test_each_resource_exports_its_response_models_at_the_matching_path():

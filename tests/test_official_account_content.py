@@ -29,9 +29,9 @@ def test_index_coverage():
 
 
 @pytest.mark.parametrize(
-    "entry,verb,path,query,payload", ROUTES, ids=[row[0] for row in ROUTES]
+    "entry,verb,path,query,payload,document", ROUTES, ids=[row[0] for row in ROUTES]
 )
-def test_documented_route(entry, verb, path, query, payload):
+def test_documented_route(entry, verb, path, query, payload, document):
     check_route(
         OfficialAccountClient,
         "subscription",
@@ -41,10 +41,11 @@ def test_documented_route(entry, verb, path, query, payload):
         query,
         payload,
         {"access_token": "issued", "expires_in": 7200}
-        if entry in {"base.getaccesstoken", "base.getstableaccesstoken"}
+        if entry in {"base.get_access_token", "base.get_stable_access_token"}
         else {"ip_list": []}
-        if entry in {"base.getcallbackip", "base.getapidomainip"}
+        if entry in {"base.get_callback_ip", "base.get_api_domain_ip"}
         else {"errcode": "0"},
+        document,
     )
 
 
@@ -56,11 +57,11 @@ def test_token_requests_and_account_injection():
         return httpx.Response(200, json={"access_token": "new", "expires_in": 7200})
 
     with mock_client(handler) as client:
-        client.base.getaccesstoken()
-        client.base.getstableaccesstoken(force_refresh=False)
-        client.base.getstableaccesstoken(force_refresh=True)
-        client.usermanage.userinfo.getfans(next_openid="cursor")
-        client.usermanage.userinfo.getfans()
+        client.base.get_access_token()
+        client.base.get_stable_access_token(force_refresh=False)
+        client.base.get_stable_access_token(force_refresh=True)
+        client.user_manage.user_info.get_fans(next_openid="cursor")
+        client.user_manage.user_info.get_fans()
     credentials = {
         "appid": "app",
         "secret": "secret",
@@ -78,7 +79,7 @@ def test_token_requests_and_account_injection():
 
 
 @pytest.mark.parametrize(
-    "entry", ["notify.message.uploadimage", "material.permanent.uploadimage"]
+    "entry", ["notify.message.upload_image", "material.permanent.upload_image"]
 )
 def test_article_image(entry, tmp_path):
     file = tmp_path / "cover.png"
@@ -117,11 +118,11 @@ def test_upload_cleanup_on_failure(tmp_path, monkeypatch):
     monkeypatch.setattr(request_module, "open", tracked_open, raising=False)
     with mock_client(lambda request: httpx.Response(503), max_retries=1) as client:
         with pytest.raises(WeChatTransportError):
-            client.notify.message.uploadimage(file)
+            client.notify.message.upload_image(file)
         assert len(opened) == 1 and opened[0].closed
         with file.open("rb") as stream:
             with pytest.raises(WeChatTransportError):
-                client.notify.message.uploadimage(stream)
+                client.notify.message.upload_image(stream)
             assert not stream.closed
 
 
@@ -134,21 +135,21 @@ def test_media_fields_and_string_success_code():
 
     with mock_client(handler) as client:
         desc = {"title": "标题", "introduction": "说明"}
-        client.material.permanent.addmaterial(
+        client.material.permanent.add_material(
             "video", BytesIO(b"video"), description=desc
         )
-        client.customer.servicermanage.uploadkfheadimg("user@account", BytesIO(PNG))
-        response = client.openpoc.ai.addvoicetorecofortext(
+        client.customer.servicer_manage.upload_kf_head_img("user@account", BytesIO(PNG))
+        response = client.open_poc.ai.add_voice_to_reco_for_text(
             "mp3", "audio-id", BytesIO(b"audio")
         )
         assert response.model_dump(exclude_unset=True) == {
             "errcode": "0",
             "errmsg": "ok",
         }
-        assert client.openpoc.ocr.bankcardocr(img=BytesIO(PNG)).model_dump(
+        assert client.open_poc.ocr.bank_card_ocr(img=BytesIO(PNG)).model_dump(
             exclude_unset=True
         ) == response.model_dump(exclude_unset=True)
-        client.openpoc.image.imgaicrop(
+        client.open_poc.image.img_ai_crop(
             img_url="https://example.org/test.png", ratios="1,2.35"
         )
     video = parts(requests[0])
@@ -172,16 +173,16 @@ def test_media_fields_and_string_success_code():
 @pytest.mark.parametrize(
     "entry",
     [
-        "material.temporary.getmedia",
-        "material.temporary.gethdvoice",
-        "material.permanent.getmaterial",
+        "material.temporary.get_media",
+        "material.temporary.get_hd_voice",
+        "material.permanent.get_material",
     ],
 )
 def test_media_downloads(entry):
     binary = b"\xff\x00raw"
     metadata = (
         {"down_url": "https://mpvideo.qpic.cn/video"}
-        if entry.endswith("getmaterial")
+        if entry.endswith("get_material")
         else {"video_url": "https://mpvideo.qpic.cn/video"}
     )
     responses = iter(
@@ -258,36 +259,36 @@ def test_create_draft_and_check_publication():
         return httpx.Response(200, json=result)
 
     with mock_client(handler) as client:
-        cover = client.material.permanent.addmaterial("image", BytesIO(PNG))
-        draft = client.draftbox.draftmanage.draft_add(
+        cover = client.material.permanent.add_material("image", BytesIO(PNG))
+        draft = client.draft_box.draft_manage.draft_add(
             [dict(articles[0], thumb_media_id=cover.media_id)]
         )
-        job = client.public.freepublish_submit(draft.media_id)
-        assert client.public.freepublish_get(job.publish_id).article_id == "article"
+        job = client.public.free_publish_submit(draft.media_id)
+        assert client.public.free_publish_get(job.publish_id).article_id == "article"
 
 
 @pytest.mark.parametrize(
     "entry,body",
     [
         (
-            "custommenu.createcustommenu",
+            "custom_menu.create_custom_menu",
             {"button": [{"type": "click", "name": "帮助", "key": "HELP"}]},
         ),
-        ("usermanage.tag.batchtagging", {"openid_list": ["user"], "tagid": 42}),
+        ("user_manage.tag.batch_tagging", {"openid_list": ["user"], "tagid": 42}),
         (
-            "customer.message.sendcustommessage",
+            "customer.message.send_custom_message",
             {"touser": "user", "msgtype": "text", "text": {"content": "你好"}},
         ),
         (
-            "customer.message.getmsglist",
+            "customer.message.get_msg_list",
             {"starttime": 1, "endtime": 2, "msgid": 1, "number": 10},
         ),
         (
-            "wedata.api.getinterfacesummaryhour",
+            "we_data.api.get_interface_summary_hour",
             {"begin_date": "2026-11-20", "end_date": "2026-11-20"},
         ),
         (
-            "draftbox.draftmanage.draft_batchget",
+            "draft_box.draft_manage.draft_batch_get",
             {"offset": 0, "count": 5, "no_content": 0},
         ),
     ],
@@ -306,14 +307,14 @@ def test_json_contracts(entry, body):
     "entry,body",
     [
         (
-            "notify.message.sendall",
+            "notify.message.send_all",
             {
                 "filter": {"is_to_all": True},
                 "msgtype": "text",
                 "text": {"content": "公告"},
             },
         ),
-        ("public.freepublish_submit", {"media_id": "draft"}),
+        ("public.free_publish_submit", {"media_id": "draft"}),
     ],
 )
 def test_message_and_publish_are_submitted_once(entry, body):
@@ -332,8 +333,8 @@ def test_message_and_publish_are_submitted_once(entry, body):
 @pytest.mark.parametrize(
     "entry,field",
     [
-        ("material.temporary.getmedia", "video_url"),
-        ("material.permanent.getmaterial", "down_url"),
+        ("material.temporary.get_media", "video_url"),
+        ("material.permanent.get_material", "down_url"),
     ],
 )
 def test_material_download_rejects_untrusted_video_host(entry, field):

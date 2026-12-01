@@ -4,7 +4,7 @@ from wechat_sdk.core.request import JSON, parse_query, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cloudbase.others import (
-    CloudbaseReportAPIRequest,
+    CloudBaseReportAPIRequest,
     CreateSendSmsTaskRequest,
     CreateSendSmsTaskResponse,
     DescribeExtensionUploadInfoPostDataRequest,
@@ -16,7 +16,7 @@ from wechat_sdk.miniapp.models.cloudbase.others import (
     GetCloudBaseStatisticsRequest,
     GetCloudBaseStatisticsResponse,
     GetCloudBaseVoIPSignRequest,
-    GetCloudBaseVoIpSignResponse,
+    GetCloudBaseVoIPSignResponse,
     GetCloudTokenRequest,
     GetCloudTokenResponse,
     GetOpenDataParams,
@@ -28,7 +28,7 @@ from wechat_sdk.miniapp.models.cloudbase.others import (
 
 class OthersAPI(MiniAppAPI):
     @validate_request
-    def cloudbasereportapi(
+    def cloud_base_report_api(
         self,
         report_action: str,
         env_id: str,
@@ -68,7 +68,7 @@ class OthersAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/tcb/cloudbasereport",
-            json=CloudbaseReportAPIRequest(
+            json=CloudBaseReportAPIRequest(
                 report_action=report_action,
                 env_id=env_id,
                 activity_id=activity_id,
@@ -81,7 +81,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def createsendsmstask(
+    def create_send_sms_task(
         self,
         env: str,
         file_url: str,
@@ -116,7 +116,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def describeextensionuploadinfo(
+    def describe_extension_upload_info(
         self, ExtensionFiles: List[JSON]
     ) -> DescribeExtensionUploadInfoResponse:
         """接口英文名：describeExtensionUploadInfo
@@ -150,7 +150,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def describesmsrecords(
+    def describe_sms_records(
         self,
         EnvId: str,
         StartDate: str,
@@ -205,7 +205,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getcloudbasestatistics(
+    def get_cloud_base_statistics(
         self,
         action: str,
         begin_date: int,
@@ -254,9 +254,9 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getcloudbasevoipsign(
+    def get_cloud_base_voip_sign(
         self, group_id: str, timestamp: int, nonce: str
-    ) -> GetCloudBaseVoIpSignResponse:
+    ) -> GetCloudBaseVoIPSignResponse:
         """接口英文名：getCloudBaseVoIPSign
 
         该接口用于获取实时语音签名。
@@ -267,8 +267,8 @@ class OthersAPI(MiniAppAPI):
         :type timestamp: int
         :param nonce: 随机字符串，长度应小于 128。
         :type nonce: str
-        :returns: GetCloudBaseVoIpSignResponse 对象中的 signature 表示签名。
-        :rtype: GetCloudBaseVoIpSignResponse
+        :returns: GetCloudBaseVoIPSignResponse 对象中的 signature 表示签名。
+        :rtype: GetCloudBaseVoIPSignResponse
 
         适用账号：小程序、公众号、服务号、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -281,11 +281,11 @@ class OthersAPI(MiniAppAPI):
             json=GetCloudBaseVoIPSignRequest(
                 group_id=group_id, timestamp=timestamp, nonce=nonce
             ).to_payload(),
-            result_processor=response_parser(GetCloudBaseVoIpSignResponse),
+            result_processor=response_parser(GetCloudBaseVoIPSignResponse),
         )
 
     @validate_request
-    def getcloudtoken(self, lifespan: int) -> GetCloudTokenResponse:
+    def get_cloud_token(self, lifespan: int) -> GetCloudTokenResponse:
         """接口英文名：getCloudToken
 
         该接口用于获取腾讯云API调用凭证。
@@ -308,7 +308,7 @@ class OthersAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getopendata(
+    def get_open_data(
         self,
         cloudid_list: List[Any],
         *,

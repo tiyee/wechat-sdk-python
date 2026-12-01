@@ -67,24 +67,24 @@ class ScatterGetBillRequest(BaseRequest):
     )
 
 
-class ScatterdeliverycancelRequest(BaseRequest):
+class ScatterDeliveryCancelRequest(BaseRequest):
     token: str = Field(description="商户侧下单事件中推送的 Token 字段。")
     reason: str = Field(description="取消的原因。")
 
 
-class ScatterdeliveryrefundRequest(BaseRequest):
+class ScatterDeliveryRefundRequest(BaseRequest):
     token: str = Field(description="下单时的Token字段。")
     fee: int = Field(description="退款金额，单位分。")
 
 
-class ScatterupdatecomplainresultRequest(BaseRequest):
+class ScatterUpdateComplainResultRequest(BaseRequest):
     token: str = Field(description="商户侧下单事件中推送的 Token 字段。")
     waybill_id: str = Field(description="运单 ID。")
     result: str = Field(description="处理结果。")
     desc: str = Field(description="处理结果说明。")
 
 
-class ScatterupdateorderfeeRequest(BaseRequest):
+class ScatterUpdateOrderFeeRequest(BaseRequest):
     token: str = Field(description="商户侧下单事件中推送的 Token 字段。")
     waybill_id: str = Field(description="运单 ID。")
     need_pay: int = Field(
@@ -105,7 +105,7 @@ class ScatterupdateorderfeeRequest(BaseRequest):
     )
 
 
-class ScatterupdateorderstatusRequest(BaseRequest):
+class ScatterUpdateOrderStatusRequest(BaseRequest):
     token: str = Field(description="商户侧下单事件中推送的Token字段。")
     waybill_id: Optional[str] = Field(None, description="运单ID。")
     action_time: int = Field(description="轨迹变化Unix时间戳。")

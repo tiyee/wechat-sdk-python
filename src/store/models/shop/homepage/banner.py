@@ -84,5 +84,5 @@ class SubmitBannerApplyRequest(BaseRequest):
     banner: JSONObject = Field(description="精选展示位。")
 
 
-class CancelbannerapplyRequest(BaseRequest):
+class CancelBannerApplyRequest(BaseRequest):
     apply_id: int = Field(description="申请编号。")

@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class MmecapiBasicInfoInfo(BaseResponse):
+class MmecApiBasicInfoInfo(BaseResponse):
     nickname: Optional[str] = Field(None, description="店铺名称")
     headimg_url: Optional[str] = Field(None, description="店铺头像 URL")
     subject_type: Optional[str] = Field(None, description="店铺类型")
@@ -18,11 +18,11 @@ class MmecapiBasicInfoInfo(BaseResponse):
     open_timestamp: Optional[int] = Field(None, description="开店时间戳")
 
 
-class MmecapiBasicInfoResponse(BaseResponse):
-    info: Optional[MmecapiBasicInfoInfo] = Field(None, description="店铺信息")
+class MmecApiBasicInfoResponse(BaseResponse):
+    info: Optional[MmecApiBasicInfoInfo] = Field(None, description="店铺信息")
 
 
-class GetShoph5UrlResponse(BaseResponse):
+class GetShopH5UrlResponse(BaseResponse):
     shop_h5url: Optional[str] = Field(None, description="店铺h5链接")
 
 
@@ -34,7 +34,7 @@ class GetShopTagLinkResponse(BaseResponse):
     shop_taglink: Optional[str] = Field(None, description="店铺微信口令")
 
 
-class GetShoph5UrlRequest(BaseRequest):
+class GetShopH5UrlRequest(BaseRequest):
     wecom_corp_id: Optional[str] = Field(
         None,
         description="小店通过关联账号绑定的企业微信id，获取方式见获取关联账号企微id。",

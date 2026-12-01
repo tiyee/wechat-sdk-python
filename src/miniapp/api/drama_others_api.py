@@ -22,7 +22,7 @@ from wechat_sdk.miniapp.models.drama_others_api import (
 
 class DramaOthersApiAPI(MiniAppAPI):
     @validate_request
-    def batchprocessdramapromotion(
+    def batch_process_drama_promotion(
         self, action_type: int, list: List[JSON]
     ) -> BatchProcessDramaPromotionResponse:
         """接口英文名：batchProcessDramaPromotion
@@ -56,7 +56,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def developergetiaadrama(self, list: List[JSON]) -> DeveloperGetIaaDramaResponse:
+    def developer_get_iaa_drama(self, list: List[JSON]) -> DeveloperGetIaaDramaResponse:
         """接口英文名：developerGetIaaDrama
 
         该接口用于获取短剧变现类型。
@@ -85,7 +85,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def developergetpublisheddrama(
+    def developer_get_published_drama(
         self,
     ) -> DeveloperGetPublishedDramaResponse:
         """接口英文名：developerGetPublishedDrama
@@ -108,7 +108,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def developerpublishdrama(self, list: List[JSON]) -> StatusResponse:
+    def developer_publish_drama(self, list: List[JSON]) -> StatusResponse:
         """接口英文名：developerPublishDrama
 
         该接口用于短剧上架。
@@ -138,7 +138,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def developersetflushdrama(self, list: List[JSON]) -> StatusResponse:
+    def developer_set_flush_drama(self, list: List[JSON]) -> StatusResponse:
         """接口英文名：developerSetFlushDrama
 
         该接口用于刷剧剧目设置。
@@ -167,7 +167,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def developersetiaadrama(self, list: List[JSON]) -> StatusResponse:
+    def developer_set_iaa_drama(self, list: List[JSON]) -> StatusResponse:
         """接口英文名：developerSetIaaDrama
 
         该接口用于设置短剧变现类型。
@@ -197,7 +197,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def developersetrecmddrama(
+    def developer_set_recmd_drama(
         self,
         entry_type: int,
         *,
@@ -240,7 +240,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getfinderevent(
+    def get_finder_event(
         self,
         *,
         event_id_list: Optional[List[Any]] = None,
@@ -267,7 +267,7 @@ class DramaOthersApiAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setplayerdramarecmdswitch(
+    def set_player_drama_recmd_switch(
         self, entry_type: int, switch_status: bool
     ) -> StatusResponse:
         """接口英文名：setPlayerDramaRecmdSwitch

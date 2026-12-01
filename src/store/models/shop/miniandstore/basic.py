@@ -15,7 +15,7 @@ class UploadEcUrlParams(BaseRequest):
     upload_type: Literal[1] = Field(description="上传方式")
 
 
-class GetDownLoadUrlResponse(BaseResponse):
+class GetDownloadUrlResponse(BaseResponse):
     expire_time: Optional[int] = Field(
         None, description="链接到期时间(秒)，有效期10分钟"
     )
@@ -26,7 +26,7 @@ class UploadEcResponse(BaseResponse):
     media_id: Optional[str] = Field(None, description="文件media_id")
 
 
-class GetDownLoadUrlRequest(BaseRequest):
+class GetDownloadUrlRequest(BaseRequest):
     openid: str = Field(description="下单用户openid。")
     order_id: str = Field(description="用户下单的订单号。")
 

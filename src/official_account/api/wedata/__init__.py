@@ -7,7 +7,7 @@ from .news import NewsAPI
 from .user import UserAPI
 
 
-class Wedata:
+class WeData:
     def __init__(self, client: BaseWeChatClient) -> None:
         self.api = InterfaceDataAPI(client)
         self.mess = MessAPI(client)

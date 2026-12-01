@@ -8,9 +8,9 @@ from wechat_sdk.store.models.shop.homepage.shoptype import (
 )
 
 
-class ShoptypeAPI(StoreAPI):
+class ShopTypeAPI(StoreAPI):
     @validate_request
-    def getclassificationtree(self) -> GetClassificationTreeResponse:
+    def get_classification_tree(self) -> GetClassificationTreeResponse:
         """接口英文名：getclassificationtree
 
         该接口用于获取在店铺主页展示的商品分类。
@@ -27,7 +27,7 @@ class ShoptypeAPI(StoreAPI):
         )
 
     @validate_request
-    def getclassificationproductlist(
+    def get_classification_product_list(
         self, *, req: JSON
     ) -> GetClassificationProductListResponse:
         """接口英文名：GetClassificationProductList

@@ -11,18 +11,18 @@ from wechat_sdk.core.models import (
 )
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 from wechat_sdk.store.models.shop.channels_shop_aftersale._shared import (
-    GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture,
-    GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo,
-    GetAftersaleOrderAfterSaleOrderVirtualTelNumInfo,
+    GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture,
+    GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo,
+    GetAfterSaleOrderAfterSaleOrderVirtualTelNumInfo,
 )
 
 
 class GetComplaintOrderHistoryMediaInfos(BaseResponse):
     type: Optional[int] = Field(None, description="媒体类型。1：图片；2：视频")
-    picture: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
+    picture: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
         None, description="图片信息，type 为 1 时有值"
     )
-    video: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
+    video: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
         None, description="视频信息，type 为 2 时有值"
     )
     video_play_length: Optional[int] = Field(None, description="视频播放时长")
@@ -54,12 +54,12 @@ class GetComplaintOrderResponse(BaseResponse):
         None, description="纠纷历史"
     )
     status: Optional[int] = Field(None, description="纠纷单状态")
-    virtual_tel_num_info: Optional[GetAftersaleOrderAfterSaleOrderVirtualTelNumInfo] = (
+    virtual_tel_num_info: Optional[GetAfterSaleOrderAfterSaleOrderVirtualTelNumInfo] = (
         Field(None, description="虚拟号码")
     )
 
 
-class AddcomplaintmaterialRequest(BaseRequest):
+class AddComplaintMaterialRequest(BaseRequest):
     complaint_id: str = Field(description="纠纷单号。")
     content: str = Field(max_length=500, description="留言内容，最多 500 字。")
     media_id_list: Optional[List[JSONValue]] = Field(
@@ -73,7 +73,7 @@ class AddcomplaintmaterialRequest(BaseRequest):
     )
 
 
-class AddcomplaintproofRequest(BaseRequest):
+class AddComplaintProofRequest(BaseRequest):
     complaint_id: str = Field(description="纠纷单号。")
     content: str = Field(max_length=500, description="举证文字内容，最多 500 字。")
     media_id_list: Optional[List[JSONValue]] = Field(
@@ -89,6 +89,6 @@ class GetComplaintOrderRequest(BaseRequest):
     complaint_id: str = Field(description="纠纷单号。")
 
 
-class MmecapiSyncworkorderRequest(BaseRequest):
+class MmecApiSyncWorkOrderRequest(BaseRequest):
     complaint_id: str = Field(description="纠纷单号。")
     work_order_info: JSONObject = Field(description="工单信息。")

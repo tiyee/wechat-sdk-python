@@ -44,7 +44,7 @@ class V3WxaGetShopListResponse(BaseResponse):
     )
 
 
-class V3WxaAdduserinfoRequest(BaseRequest):
+class V3WxaAddUserInfoRequest(BaseRequest):
     session_id: str = Field(
         description="用户操作的会话 id，由小店传递给小程序，有效期 10 分钟。"
     )
@@ -52,7 +52,7 @@ class V3WxaAdduserinfoRequest(BaseRequest):
     info: JSONObject = Field(description="小程序会员信息。")
 
 
-class V3WxaUpdateuserinfoRequest(BaseRequest):
+class V3WxaUpdateUserInfoRequest(BaseRequest):
     wxa_openid: str = Field(description="小程序用户 openid。")
     info: JSONObject = Field(description="小程序会员信息。")
 
@@ -66,5 +66,5 @@ class V3WxaGetUserListRequest(BaseRequest):
     limit: int = Field(description="本次读取数量。")
 
 
-class V3WxaDeluserinfoRequest(BaseRequest):
+class V3WxaDelUserInfoRequest(BaseRequest):
     wxa_openid: str = Field(description="小程序用户 openid。")

@@ -4,8 +4,8 @@ from wechat_sdk.core.request import parse_query, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.authorizedrama import (
-    AuthorizedRamaParams,
-    AuthorizedRamaResponse,
+    AuthorizeDramaParams,
+    AuthorizeDramaResponse,
     DeauthorizeDramaRequest,
     DeauthorizeDramaResponse,
     GetAuthorizedObjectsRequest,
@@ -15,16 +15,16 @@ from wechat_sdk.miniapp.models.minidrama.authorizedrama import (
 )
 
 
-class AuthorizedramaAPI(MiniAppAPI):
+class AuthorizeDramaAPI(MiniAppAPI):
     @validate_request
-    def authorizedrama(
+    def authorize_drama(
         self,
         drama_id: List[int],
         *,
         authorized: Optional[str] = None,
         authz_expire_time: Optional[int] = 0,
         authorized_appid: Optional[str] = None,
-    ) -> AuthorizedRamaResponse:
+    ) -> AuthorizeDramaResponse:
         """接口英文名：authorizedRama
 
         该接口用于增加剧目授权。
@@ -37,8 +37,8 @@ class AuthorizedramaAPI(MiniAppAPI):
         :type authz_expire_time: Optional[int]
         :param authorized_appid: 被授权的小程序 AppID。
         :type authorized_appid: Optional[str]
-        :returns: AuthorizedRamaResponse 对象中的 result 表示剧目的授权结果。
-        :rtype: AuthorizedRamaResponse
+        :returns: AuthorizeDramaResponse 对象中的 result 表示剧目的授权结果。
+        :rtype: AuthorizeDramaResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -49,7 +49,7 @@ class AuthorizedramaAPI(MiniAppAPI):
             "GET",
             "/wxa/sec/vod/authorizedrama",
             params=parse_query(
-                AuthorizedRamaParams,
+                AuthorizeDramaParams,
                 {
                     "drama_id": drama_id,
                     "authorized": authorized,
@@ -58,11 +58,11 @@ class AuthorizedramaAPI(MiniAppAPI):
                 },
             ),
             allow_retry=False,
-            result_processor=response_parser(AuthorizedRamaResponse),
+            result_processor=response_parser(AuthorizeDramaResponse),
         )
 
     @validate_request
-    def deauthorizedrama(
+    def deauthorize_drama(
         self, drama_id: List[int], authorized_appid: str
     ) -> DeauthorizeDramaResponse:
         """接口英文名：deauthorizeDrama
@@ -91,7 +91,7 @@ class AuthorizedramaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getauthorizedobjects(
+    def get_authorized_objects(
         self,
         *,
         authorizer_appid: Optional[str] = None,
@@ -126,7 +126,7 @@ class AuthorizedramaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getauthorizeobjects(
+    def get_authorize_objects(
         self,
         *,
         drama_id: Optional[int] = None,

@@ -134,5 +134,5 @@ class ResubmitAuditRequest(BaseRequest):
     goodsId: int = Field(description="商品ID。")
 
 
-class UpdateGoodsinfoRequest(BaseRequest):
+class UpdateGoodsInfoRequest(BaseRequest):
     goodsInfo: RequestObject[LiveGoods] = Field(description="商品信息。")

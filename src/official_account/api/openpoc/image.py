@@ -16,7 +16,7 @@ from ...base_api import OfficialAccountAPI
 
 class ImageAPI(OfficialAccountAPI):
     @validate_request
-    def imgaicrop(
+    def img_ai_crop(
         self,
         *,
         img_url: Optional[str] = None,
@@ -51,7 +51,7 @@ class ImageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def imgqrcode(
+    def img_qr_code(
         self,
         *,
         img_url: Optional[str] = None,

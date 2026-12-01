@@ -5,7 +5,12 @@ import time
 from dataclasses import dataclass
 from typing import Any, Optional, Union
 
-from ...core._callback import CallbackProtocol, decode_xml, encode_xml
+from ...core._callback import (
+    DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
+    CallbackProtocol,
+    decode_xml,
+    encode_xml,
+)
 from ...core.request import JSON
 from .contracts import EVENTS, EventSpec
 
@@ -76,10 +81,18 @@ class Callback:
     """校验消息推送签名；配置 EncodingAESKey 后对回调与业务应答启用安全模式。"""
 
     def __init__(
-        self, token: str, *, appid: str = "", encoding_aes_key: Optional[str] = None
+        self,
+        token: str,
+        *,
+        appid: str = "",
+        encoding_aes_key: Optional[str] = None,
+        callback_max_skew_seconds: int = DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
     ):
         self._protocol = CallbackProtocol(
-            token, appid=appid, encoding_aes_key=encoding_aes_key
+            token,
+            appid=appid,
+            encoding_aes_key=encoding_aes_key,
+            callback_max_skew_seconds=callback_max_skew_seconds,
         )
 
     def verify(self, timestamp: str, nonce: str, signature: str) -> None:

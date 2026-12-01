@@ -36,5 +36,5 @@ class ImgQrCodeResponse(BaseResponse):
     img_size: Optional[ImgAiCropImgSize] = Field(None, description="图片大小")
 
 
-class ImgsuperresolutionResponse(BaseResponse):
+class ImgSuperResolutionResponse(BaseResponse):
     media_id: Optional[str] = Field(None, description="media id")

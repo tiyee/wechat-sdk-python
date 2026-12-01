@@ -4,7 +4,7 @@ from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.opentalent.window import (
-    AddwindowRequest,
+    AddWindowRequest,
     GetAllWindowRequest,
     GetAllWindowResponse,
     GetWindowAuthRequest,
@@ -13,14 +13,14 @@ from wechat_sdk.store.models.leagueheadsupplier.opentalent.window import (
     GetWindowAuthStatusResponse,
     GetWindowDetailRequest,
     GetWindowDetailResponse,
-    RemovewindowRequest,
+    RemoveWindowRequest,
     StatusResponse,
 )
 
 
 class WindowAPI(StoreAPI):
     @validate_request
-    def addwindow(
+    def add_window(
         self,
         *,
         product_id: int,
@@ -54,7 +54,7 @@ class WindowAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/window/add",
-            json=AddwindowRequest(
+            json=AddWindowRequest(
                 finder_id=finder_id,
                 product_id=product_id,
                 openfinderid=openfinderid,
@@ -66,7 +66,7 @@ class WindowAPI(StoreAPI):
         )
 
     @validate_request
-    def getwindowauth(
+    def get_window_auth(
         self,
         *,
         finder_id: Optional[str] = None,
@@ -98,7 +98,7 @@ class WindowAPI(StoreAPI):
         )
 
     @validate_request
-    def getwindowauthstatus(
+    def get_window_auth_status(
         self,
         *,
         finder_id: Optional[str] = None,
@@ -136,7 +136,7 @@ class WindowAPI(StoreAPI):
         )
 
     @validate_request
-    def getwindowdetail(
+    def get_window_detail(
         self,
         *,
         finder_id: Optional[str] = None,
@@ -179,7 +179,7 @@ class WindowAPI(StoreAPI):
         )
 
     @validate_request
-    def getallwindow(
+    def get_all_window(
         self,
         *,
         offset: int,
@@ -229,7 +229,7 @@ class WindowAPI(StoreAPI):
         )
 
     @validate_request
-    def removewindow(
+    def remove_window(
         self,
         *,
         finder_id: Optional[str] = None,
@@ -260,7 +260,7 @@ class WindowAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/window/remove",
-            json=RemovewindowRequest(
+            json=RemoveWindowRequest(
                 finder_id=finder_id,
                 product_id=product_id,
                 openfinderid=openfinderid,

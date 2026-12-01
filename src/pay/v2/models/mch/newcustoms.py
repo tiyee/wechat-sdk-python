@@ -5,7 +5,7 @@ from pydantic import Field
 from wechat_sdk.core.models import BaseResponse
 
 
-class CustomdeclareredeclareResponse(BaseResponse):
+class CustomDeclareRedeclareResponse(BaseResponse):
     return_code: str = Field(description="返回状态码")
     return_msg: Optional[str] = Field(None, description="返回信息")
     sign_type: str = Field(description="签名类型")

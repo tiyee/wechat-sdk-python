@@ -1,13 +1,13 @@
 from typing import TYPE_CHECKING
 
-from .getshop import GetshopAPI
+from .getshop import GetShopAPI
 from .window import WindowAPI
 
 if TYPE_CHECKING:
     from wechat_sdk.store.client import StoreClient
 
 
-class Opentalent:
+class OpenTalent:
     def __init__(self, client: "StoreClient") -> None:
-        self.getshop = GetshopAPI(client)
+        self.get_shop = GetShopAPI(client)
         self.window = WindowAPI(client)

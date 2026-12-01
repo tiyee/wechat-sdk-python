@@ -3,8 +3,8 @@
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.wedata.user import (
-    GetUsercumulateRequest,
-    GetUsercumulateResponse,
+    GetUserCumulateRequest,
+    GetUserCumulateResponse,
     GetUserSummaryRequest,
     GetUserSummaryResponse,
 )
@@ -14,9 +14,9 @@ from ...base_api import OfficialAccountAPI
 
 class UserAPI(OfficialAccountAPI):
     @validate_request
-    def getusercumulate(
+    def get_user_cumulate(
         self, begin_date: str, end_date: str
-    ) -> GetUsercumulateResponse:
+    ) -> GetUserCumulateResponse:
         """接口英文名：getusercumulate
 
         该接口用于按日期查询账号累计关注人数。
@@ -25,9 +25,9 @@ class UserAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期(最大跨度7天)。
         :type end_date: str
-        :returns: GetUsercumulateResponse 对象。list 属性可为 GetUsercumulateList 对象或其列表，缺省为 None。
+        :returns: GetUserCumulateResponse 对象。list 属性可为 GetUserCumulateList 对象或其列表，缺省为 None。
             每项可读取 ref_date（数据的日期）、cumulate_user（总用户量）。
-        :rtype: GetUsercumulateResponse
+        :rtype: GetUserCumulateResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusercumulate.html
@@ -38,14 +38,16 @@ class UserAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/datacube/getusercumulate",
-            json=GetUsercumulateRequest(
+            json=GetUserCumulateRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=response_parser(GetUsercumulateResponse),
+            result_processor=response_parser(GetUserCumulateResponse),
         )
 
     @validate_request
-    def getusersummary(self, begin_date: str, end_date: str) -> GetUserSummaryResponse:
+    def get_user_summary(
+        self, begin_date: str, end_date: str
+    ) -> GetUserSummaryResponse:
         """接口英文名：getusersummary
 
         该接口用于按日期查询账号新增关注和取消关注的人数。

@@ -6,9 +6,9 @@ from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.img_ocr.ocr import (
     BankCardOcrResponse,
     BizLicenseOcrResponse,
-    CommocrResponse,
-    DrivinglicenseocrResponse,
-    DrivingocrResponse,
+    CommOcrResponse,
+    DrivingLicenseOcrResponse,
+    DrivingOcrResponse,
     IdCardOcrResponse,
     ImageUrlParams,
 )
@@ -16,7 +16,7 @@ from wechat_sdk.miniapp.models.img_ocr.ocr import (
 
 class OcrAPI(MiniAppAPI):
     @validate_request
-    def bankcardocr(
+    def bank_card_ocr(
         self,
         img: File,
         *,
@@ -49,7 +49,7 @@ class OcrAPI(MiniAppAPI):
         )
 
     @validate_request
-    def bizlicenseocr(
+    def biz_license_ocr(
         self,
         img: File,
         *,
@@ -82,12 +82,12 @@ class OcrAPI(MiniAppAPI):
         )
 
     @validate_request
-    def commocr(
+    def comm_ocr(
         self,
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> CommocrResponse:
+    ) -> CommOcrResponse:
         """接口英文名：commocr
 
         该接口用于通用印刷体识别。
@@ -96,8 +96,8 @@ class OcrAPI(MiniAppAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: CommocrResponse 对象，包含 items、img_size。
-        :rtype: CommocrResponse
+        :returns: CommOcrResponse 对象，包含 items、img_size。
+        :rtype: CommOcrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -111,16 +111,16 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=response_parser(CommocrResponse),
+            result_processor=response_parser(CommOcrResponse),
         )
 
     @validate_request
-    def drivinglicenseocr(
+    def driving_license_ocr(
         self,
         img: File,
         *,
         img_url: Optional[str] = None,
-    ) -> DrivinglicenseocrResponse:
+    ) -> DrivingLicenseOcrResponse:
         """接口英文名：drivinglicenseocr
 
         该接口用于驾驶证识别。
@@ -129,8 +129,8 @@ class OcrAPI(MiniAppAPI):
         :type img: File
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
-        :returns: DrivinglicenseocrResponse 对象，包含 id_num、name、sex、address 等字段。
-        :rtype: DrivinglicenseocrResponse
+        :returns: DrivingLicenseOcrResponse 对象，包含 id_num、name、sex、address 等字段。
+        :rtype: DrivingLicenseOcrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -144,16 +144,16 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=response_parser(DrivinglicenseocrResponse),
+            result_processor=response_parser(DrivingLicenseOcrResponse),
         )
 
     @validate_request
-    def drivingocr(
+    def driving_ocr(
         self,
         img: File,
         *,
         img_url: Optional[str] = None,
-    ) -> DrivingocrResponse:
+    ) -> DrivingOcrResponse:
         """接口英文名：drivingocr
 
         该接口用于行驶证识别。
@@ -162,8 +162,8 @@ class OcrAPI(MiniAppAPI):
         :type img: File
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
-        :returns: DrivingocrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。
-        :rtype: DrivingocrResponse
+        :returns: DrivingOcrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。
+        :rtype: DrivingOcrResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -177,11 +177,11 @@ class OcrAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=response_parser(DrivingocrResponse),
+            result_processor=response_parser(DrivingOcrResponse),
         )
 
     @validate_request
-    def idcardocr(
+    def id_card_ocr(
         self,
         *,
         img_url: Optional[str] = None,

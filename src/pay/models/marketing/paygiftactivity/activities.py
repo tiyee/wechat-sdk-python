@@ -190,14 +190,14 @@ class TerminateResponse(BaseResponse):
     activity_id: str = Field(description="活动Id")
 
 
-class AddMerchantsInvalidMerchantIdList(BaseResponse):
+class AddMerchantsInValidMerchantIdList(BaseResponse):
     mchid: Optional[str] = Field(None, max_length=15, description="商户Id")
     invalid_reason: Optional[str] = Field(None, description="无效原因")
 
 
 class AddMerchantsResponse(BaseResponse):
     activity_id: Optional[str] = Field(None, description="活动Id")
-    invalid_merchant_id_list: Optional[list[AddMerchantsInvalidMerchantIdList]] = Field(
+    invalid_merchant_id_list: Optional[list[AddMerchantsInValidMerchantIdList]] = Field(
         None, description="校验失败的发券商户号"
     )
     add_time: Optional[str] = Field(None, description="添加时间")

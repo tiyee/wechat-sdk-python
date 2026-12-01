@@ -8,13 +8,13 @@ from wechat_sdk.core.responses import (
 )
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.kf_mgnt.kf_message import (
-    AddkfaccountRequest,
+    AddKfAccountRequest,
     CustomerServiceAdminParams,
     CustomerServiceListParams,
-    DelkfaccountRequest,
+    DelKfAccountRequest,
     GetKfListResponse,
     GetMediaResponse,
-    GetOnlinekflistResponse,
+    GetOnlineKfListResponse,
     MediaIdParams,
     MediaTypeParams,
     SendCustomMessageRequest,
@@ -29,7 +29,7 @@ class KfMessageAPI(MiniAppAPI):
     DOWNLOAD_SUBDOMAINS = ("wxapp.tc.qq.com",)
 
     @validate_request
-    def addkfaccount(
+    def add_kf_account(
         self,
         kf_account: str,
         nickname: str,
@@ -57,14 +57,14 @@ class KfMessageAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/customservice/kfaccount/add",
-            json=AddkfaccountRequest(
+            json=AddKfAccountRequest(
                 kf_account=kf_account, nickname=nickname, business_id=business_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def cancelkfadmin(
+    def cancel_kf_admin(
         self,
         kf_openid: str,
         *,
@@ -98,7 +98,7 @@ class KfMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def delkfaccount(
+    def del_kf_account(
         self,
         kf_account: str,
         *,
@@ -123,14 +123,14 @@ class KfMessageAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/customservice/kfaccount/del",
-            json=DelkfaccountRequest(
+            json=DelKfAccountRequest(
                 kf_account=kf_account, business_id=business_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getkflist(self, *, business_id: Optional[str] = None) -> GetKfListResponse:
+    def get_kf_list(self, *, business_id: Optional[str] = None) -> GetKfListResponse:
         """接口英文名：getkflist
 
         该接口用于获取所有客服账号。
@@ -153,7 +153,7 @@ class KfMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getmedia(self, media_id: str) -> Union[bytes, GetMediaResponse]:
+    def get_media(self, media_id: str) -> Union[bytes, GetMediaResponse]:
         """接口英文名：getMedia
 
         该接口用于获取临时素材。
@@ -179,17 +179,17 @@ class KfMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getonlinekflist(
+    def get_online_kf_list(
         self, *, business_id: Optional[str] = None
-    ) -> GetOnlinekflistResponse:
+    ) -> GetOnlineKfListResponse:
         """接口英文名：getonlinekflist
 
         该接口用于获取在线客服列表。
 
         :param business_id: 客服子商户的business_id，对于普通小程序客服不需要填business_id。
         :type business_id: Optional[str]
-        :returns: GetOnlinekflistResponse 对象中的 kf_online_list 表示在线客服列表。
-        :rtype: GetOnlinekflistResponse
+        :returns: GetOnlineKfListResponse 对象中的 kf_online_list 表示在线客服列表。
+        :rtype: GetOnlineKfListResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -200,11 +200,11 @@ class KfMessageAPI(MiniAppAPI):
             "GET",
             "/cgi-bin/customservice/getonlinekflist",
             params=parse_query(CustomerServiceListParams, {"business_id": business_id}),
-            result_processor=response_parser(GetOnlinekflistResponse),
+            result_processor=response_parser(GetOnlineKfListResponse),
         )
 
     @validate_request
-    def sendcustommessage(
+    def send_custom_message(
         self,
         touser: str,
         msgtype: str,
@@ -342,7 +342,7 @@ class KfMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setkfadmin(
+    def set_kf_admin(
         self,
         kf_openid: str,
         *,
@@ -411,7 +411,7 @@ class KfMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def uploadtempmedia(self, type: str, media: File) -> UploadTempMediaResponse:
+    def upload_temp_media(self, type: str, media: File) -> UploadTempMediaResponse:
         """接口英文名：uploadTempMedia
 
         该接口用于新增临时素材。

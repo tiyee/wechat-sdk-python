@@ -24,48 +24,93 @@ from ._resource import PayResource
 class PayFrontend(PayResource):
     @overload
     def payment(
-        self, *, channel: Literal["miniapp", "jsapi"], prepay_id: str
+        self,
+        *,
+        channel: Literal["miniapp", "jsapi"],
+        prepay_id: str,
+        sub_appid: Optional[str] = None,
     ) -> WebPayment: ...
     @overload
-    def payment(self, *, channel: Literal["app"], prepay_id: str) -> AppPayment: ...
+    def payment(
+        self,
+        *,
+        channel: Literal["app"],
+        prepay_id: str,
+        sub_appid: Optional[str] = None,
+        sub_mchid: Optional[str] = None,
+    ) -> AppPayment: ...
     @overload
-    def payment(self, *, channel: Literal["ios"], prepay_id: str) -> IOSPayment: ...
+    def payment(
+        self,
+        *,
+        channel: Literal["ios"],
+        prepay_id: str,
+        sub_appid: Optional[str] = None,
+        sub_mchid: Optional[str] = None,
+    ) -> IOSPayment: ...
     @overload
-    def payment(self, *, channel: str, prepay_id: str) -> PaymentParams: ...
+    def payment(
+        self,
+        *,
+        channel: str,
+        prepay_id: str,
+        sub_appid: Optional[str] = None,
+        sub_mchid: Optional[str] = None,
+    ) -> PaymentParams: ...
 
-    def payment(self, *, channel: str, prepay_id: str) -> PaymentParams:
+    def payment(
+        self,
+        *,
+        channel: str,
+        prepay_id: str,
+        sub_appid: Optional[str] = None,
+        sub_mchid: Optional[str] = None,
+    ) -> PaymentParams:
         """接口英文名：wx.requestPayment
 
-        该接口用于为普通或合单订单生成 JSAPI、小程序或 APP 调起支付的参数与签名。
+        该接口用于为普通、服务商或合单订单生成 JSAPI、小程序或 APP 调起支付的参数与签名。
 
         :param channel: 调起支付页面的客户端渠道。
         :type channel: str
         :param prepay_id: 下单接口返回的预支付交易会话标识。
         :type prepay_id: str
+        :param sub_appid: 由子商户应用调起支付时，传入原订单的 sub_appid。
+        :type sub_appid: Optional[str]
+        :param sub_mchid: 由子商户 App 调起时，传入与 sub_appid 绑定的子商户号。
+        :type sub_mchid: Optional[str]
         :returns: PaymentParams 字典。按 channel 返回签名参数。小程序和 JSAPI 使用 paySign，App 使用 sign。
         :rtype: PaymentParams
 
         https://pay.weixin.qq.com/doc/v3/merchant/4012791898.md
         https://pay.weixin.qq.com/doc/v3/merchant/4012791857.md
+        https://pay.wechatpay.cn/doc/v3/partner/4013080233
         https://pay.weixin.qq.com/doc/v3/merchant/4013070351.md
         """
-        appid = self.client._require_credential("app_id")
         app = channel in {"app", "ios"}
         if not app and channel not in {"miniapp", "jsapi"}:
             raise ValueError("Unknown signed payment channel")
-        if not all(value and "\n" not in value for value in (appid, prepay_id)):
+        if app and (sub_appid is None) != (sub_mchid is None):
+            raise ValueError("App payment requires both sub_appid and sub_mchid")
+        if sub_mchid is not None and (not app or not sub_mchid.strip()):
+            raise ValueError("sub_mchid is only used for a sub-merchant App payment")
+        app_id = (
+            self.client._require_credential("app_id")
+            if sub_appid is None
+            else sub_appid
+        )
+        if not all(value and "\n" not in value for value in (app_id, prepay_id)):
             raise ValueError("Invalid appid or prepay_id")
         timestamp, nonce = str(int(time.time())), secrets.token_hex(16)
         package = prepay_id if app else "prepay_id=" + prepay_id
         signature = self.client.sign(
-            f"{appid}\n{timestamp}\n{nonce}\n{package}\n".encode()
+            f"{app_id}\n{timestamp}\n{nonce}\n{package}\n".encode()
         )
         if app:
             app_params: AppPaymentBase = {
                 "timeStamp": timestamp,
                 "nonceStr": nonce,
-                "appId": appid,
-                "partnerId": self.client.mch_id,
+                "appId": app_id,
+                "partnerId": sub_mchid if sub_mchid is not None else self.client.mch_id,
                 "prepayId": prepay_id,
                 "sign": signature,
             }
@@ -80,7 +125,7 @@ class PayFrontend(PayResource):
             "paySign": signature,
         }
         if channel == "jsapi":
-            result["appId"] = appid
+            result["appId"] = app_id
         return result
 
     def medical(
@@ -220,10 +265,10 @@ class PayFrontend(PayResource):
 
 
 def _mini_program(
-    channel: str, appid: str, username: str, path: str, values: dict[str, str]
+    channel: str, app_id: str, username: str, path: str, values: dict[str, str]
 ) -> MiniProgramParams:
     if channel == "miniapp":
-        return {"appId": appid, "path": path, "extraData": values}
+        return {"appId": app_id, "path": path, "extraData": values}
     if channel not in {"app", "h5"}:
         raise ValueError("Unknown mini program launch channel")
     return {"userName": username, "path": path + "?" + _query(values)}

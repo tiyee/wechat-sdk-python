@@ -13,7 +13,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 from wechat_sdk.store.models._shared import WaybillTemplateInfo
 
 
-class EwaybillGetTemplateConfigConfigCustomConfig(BaseResponse):
+class EWaybillGetTemplateConfigConfigCustomConfig(BaseResponse):
     width: Optional[JSONNumber] = Field(
         None, description="自定义区域宽度，（单位px, 10px = 1毫米）"
     )
@@ -28,37 +28,37 @@ class EwaybillGetTemplateConfigConfigCustomConfig(BaseResponse):
     )
 
 
-class EwaybillGetTemplateConfigConfig(BaseResponse):
+class EWaybillGetTemplateConfigConfig(BaseResponse):
     type: Optional[str] = Field(None, description='模板类型 默认填 "single"')
     desc: Optional[str] = Field(None, description='模板描述 默认填 "一联单标准模板"')
     width: Optional[JSONNumber] = Field(None, description="面单宽度，（单位毫米）")
     height: Optional[JSONNumber] = Field(None, description="面单高度，（单位毫米）")
     url: Optional[str] = Field(None, description="标准模板")
-    custom_config: Optional[EwaybillGetTemplateConfigConfigCustomConfig] = Field(
+    custom_config: Optional[EWaybillGetTemplateConfigConfigCustomConfig] = Field(
         None, description="自定义模板配置"
     )
 
 
-class EwaybillGetTemplateConfigResponse(BaseResponse):
-    config: Optional[dict[str, dict[str, EwaybillGetTemplateConfigConfig]]] = Field(
+class EWaybillGetTemplateConfigResponse(BaseResponse):
+    config: Optional[dict[str, dict[str, EWaybillGetTemplateConfigConfig]]] = Field(
         None,
         description="所有快递公司模板信息汇总，delivery_id为快递公司id，template_type为模版类型",
     )
 
 
-class EwaybillCreateTemplateResponse(BaseResponse):
+class EWaybillCreateTemplateResponse(BaseResponse):
     delivery_id: Optional[str] = Field(None, description="快递公司编码")
     template_id: Optional[str] = Field(None, description="模板编码")
 
 
-class EwaybillGetTemplateTotalTemplateTemplateListOptions(BaseResponse):
+class EWaybillGetTemplateTotalTemplateTemplateListOptions(BaseResponse):
     option_id: Optional[int] = Field(None, description="信息类型，填0-7")
     font_size: Optional[int] = Field(None, description="打印字号")
     is_bold: Optional[bool] = Field(None, description="字体是否加粗")
     is_open: Optional[bool] = Field(None, description="是否选用此信息")
 
 
-class EwaybillGetTemplateTotalTemplateTemplateList(BaseResponse):
+class EWaybillGetTemplateTotalTemplateTemplateList(BaseResponse):
     template_id: Optional[str] = Field(None, description="模板id")
     template_name: Optional[str] = Field(
         None, description="模板名，同一快递公司下不可重复"
@@ -70,28 +70,28 @@ class EwaybillGetTemplateTotalTemplateTemplateList(BaseResponse):
     create_time: Optional[Union[int, str]] = Field(None, description="模板创建时间")
     update_time: Optional[Union[int, str]] = Field(None, description="模板更新时间")
     is_default: Optional[bool] = Field(None, description="是否为该快递公司默认模板")
-    options: Optional[list[EwaybillGetTemplateTotalTemplateTemplateListOptions]] = (
+    options: Optional[list[EWaybillGetTemplateTotalTemplateTemplateListOptions]] = (
         Field(None, description="模板信息选项，总数必须为8个，顺序按照数组序")
     )
 
 
-class EwaybillGetTemplateTotalTemplate(BaseResponse):
+class EWaybillGetTemplateTotalTemplate(BaseResponse):
     delivery_id: Optional[str] = Field(None, description="某个快递公司模板信息汇总")
     default_template_id: Optional[str] = Field(
         None, description="该快递公司的默认模板id"
     )
-    template_list: Optional[list[EwaybillGetTemplateTotalTemplateTemplateList]] = Field(
+    template_list: Optional[list[EWaybillGetTemplateTotalTemplateTemplateList]] = Field(
         None, description="模板信息列表"
     )
 
 
-class EwaybillGetTemplateResponse(BaseResponse):
-    total_template: Optional[list[EwaybillGetTemplateTotalTemplate]] = Field(
+class EWaybillGetTemplateResponse(BaseResponse):
+    total_template: Optional[list[EWaybillGetTemplateTotalTemplate]] = Field(
         None, description="所有快递公司模板信息汇总"
     )
 
 
-class EwaybillGetTemplatebyidTemplateInfo(BaseResponse):
+class EWaybillGetTemplateByIdTemplateInfo(BaseResponse):
     template_id: Optional[str] = Field(None, description="模板id")
     template_name: Optional[str] = Field(
         None, description="模板名，同一快递公司下不可重复"
@@ -100,7 +100,7 @@ class EwaybillGetTemplatebyidTemplateInfo(BaseResponse):
         None, description='模板描述 默认填 "一联单标准模板"'
     )
     template_type: Optional[str] = Field(None, description='模板类型 默认填 "single"')
-    options: Optional[list[EwaybillGetTemplateTotalTemplateTemplateListOptions]] = (
+    options: Optional[list[EWaybillGetTemplateTotalTemplateTemplateListOptions]] = (
         Field(None, description="模板信息选项，总数必须为8个，顺序按照数组序")
     )
     is_default: Optional[bool] = Field(None, description="是否为该快递公司默认模板")
@@ -108,13 +108,13 @@ class EwaybillGetTemplatebyidTemplateInfo(BaseResponse):
     update_time: Optional[int] = Field(None, description="模板更新时间")
 
 
-class EwaybillGetTemplatebyidResponse(BaseResponse):
-    template_info: Optional[EwaybillGetTemplatebyidTemplateInfo] = Field(
+class EWaybillGetTemplateByIdResponse(BaseResponse):
+    template_info: Optional[EWaybillGetTemplateByIdTemplateInfo] = Field(
         None, description="模板信息"
     )
 
 
-class EwaybillGetAcctAccountListSiteInfoAddress(BaseResponse):
+class EWaybillGetAcctAccountListSiteInfoAddress(BaseResponse):
     city_code: Optional[str] = Field(None, description="城市编码")
     city_name: Optional[str] = Field(None, description="城市名")
     country_code: Optional[str] = Field(None, description="国家编码")
@@ -127,27 +127,27 @@ class EwaybillGetAcctAccountListSiteInfoAddress(BaseResponse):
     street_name: Optional[str] = Field(None, description="街道名")
 
 
-class EwaybillGetAcctAccountListSiteInfoContact(BaseResponse):
+class EWaybillGetAcctAccountListSiteInfoContact(BaseResponse):
     mobile: Optional[str] = Field(None, description="移动电话")
     name: Optional[str] = Field(None, description="名称")
     phone: Optional[str] = Field(None, description="电话")
 
 
-class EwaybillGetAcctAccountListSiteInfo(BaseResponse):
+class EWaybillGetAcctAccountListSiteInfo(BaseResponse):
     delivery_id: Optional[str] = Field(None, description="快递公司编码")
     site_status: Optional[int] = Field(None, description="网点运营状态")
     site_code: Optional[str] = Field(None, description="网点编码")
     site_name: Optional[str] = Field(None, description="网点名字")
-    address: Optional[EwaybillGetAcctAccountListSiteInfoAddress] = Field(
+    address: Optional[EWaybillGetAcctAccountListSiteInfoAddress] = Field(
         None, description="地址信息"
     )
-    contact: Optional[EwaybillGetAcctAccountListSiteInfoContact] = Field(
+    contact: Optional[EWaybillGetAcctAccountListSiteInfoContact] = Field(
         None, description="联系信息"
     )
     site_fullname: Optional[str] = Field(None, description="地址全名")
 
 
-class EwaybillGetAcctAccountListShare(BaseResponse):
+class EWaybillGetAcctAccountListShare(BaseResponse):
     delivery_id: Optional[str] = Field(None, description="快递公司id")
     site_code: Optional[str] = Field(None, description="网点编码")
     site_name: Optional[str] = Field(None, description="网点名字")
@@ -163,7 +163,7 @@ class EwaybillGetAcctAccountListShare(BaseResponse):
     update_time: Optional[int] = Field(None, description="更新时间")
 
 
-class EwaybillGetAcctAccountListSenderAddress(BaseResponse):
+class EWaybillGetAcctAccountListSenderAddress(BaseResponse):
     province: Optional[str] = Field(None, description="省")
     city: Optional[str] = Field(None, description="市")
     county: Optional[str] = Field(None, description="区县")
@@ -171,7 +171,7 @@ class EwaybillGetAcctAccountListSenderAddress(BaseResponse):
     address: Optional[str] = Field(None, description="详细地址")
 
 
-class EwaybillGetAcctAccountList(BaseResponse):
+class EWaybillGetAcctAccountList(BaseResponse):
     delivery_id: Optional[str] = Field(None, description="快递公司id")
     acct_type: Optional[int] = Field(
         None, description="面单账号类型 0：普通账号 1：共享账号"
@@ -195,13 +195,13 @@ class EwaybillGetAcctAccountList(BaseResponse):
     monthly_card: Optional[str] = Field(
         None, description="月结账号，company_type 为直营型时有效"
     )
-    site_info: Optional[EwaybillGetAcctAccountListSiteInfo] = Field(
+    site_info: Optional[EWaybillGetAcctAccountListSiteInfo] = Field(
         None, description="网点信息"
     )
-    share: Optional[EwaybillGetAcctAccountListShare] = Field(
+    share: Optional[EWaybillGetAcctAccountListShare] = Field(
         None, description="共享账号发起方信息，acct_type 为共享账号时有效"
     )
-    sender_address: Optional[EwaybillGetAcctAccountListSenderAddress] = Field(
+    sender_address: Optional[EWaybillGetAcctAccountListSenderAddress] = Field(
         None, description="绑定的发货地址信息"
     )
     balance_retcode: Optional[JSONNumber] = Field(
@@ -213,34 +213,34 @@ class EwaybillGetAcctAccountList(BaseResponse):
     )
 
 
-class EwaybillGetAcctResponse(BaseResponse):
+class EWaybillGetAcctResponse(BaseResponse):
     total_num: Optional[int] = Field(None, ge=0, description="总条数")
-    account_list: Optional[list[EwaybillGetAcctAccountList]] = Field(
+    account_list: Optional[list[EWaybillGetAcctAccountList]] = Field(
         None, description="账号列表"
     )
 
 
-class EwaybillGetDeliveryListList(BaseResponse):
+class EWaybillGetDeliveryListList(BaseResponse):
     delivery_id: Optional[str] = Field(None, description="快递公司编码")
     delivery_name: Optional[str] = Field(None, description="快递公司名称")
 
 
-class EwaybillGetDeliveryListResponse(BaseResponse):
+class EWaybillGetDeliveryListResponse(BaseResponse):
     shop_id: Optional[str] = Field(
         None, description="店铺id，全局唯一，一个店铺分配一个shop_id"
     )
-    list: Optional[List[EwaybillGetDeliveryListList]] = Field(
+    list: Optional[List[EWaybillGetDeliveryListList]] = Field(
         None, description="快递公司列表"
     )
 
 
-class EwaybillPrecreateorderResponse(BaseResponse):
+class EWaybillPreCreateOrderResponse(BaseResponse):
     ewaybill_order_id: Optional[str] = Field(
         None, description="电子面单订单id，用于取号接口请求参数"
     )
 
 
-class EwaybillCreateOrderWaybillIdList(BaseResponse):
+class EWaybillCreateOrderWaybillIdList(BaseResponse):
     waybill_id: Optional[str] = Field(None, description="快递单号")
     waybill_type: Optional[int] = Field(
         None, description="快递单号类型，1：母单号，2：子单号"
@@ -249,7 +249,7 @@ class EwaybillCreateOrderWaybillIdList(BaseResponse):
     print_info: Optional[str] = Field(None, description="打印信息")
 
 
-class EwaybillCreateOrderOrderRiskInfoRiskEcOrderInfoGoodsList(BaseResponse):
+class EWaybillCreateOrderOrderRiskInfoRiskEcOrderInfoGoodsList(BaseResponse):
     good_name: Optional[str] = Field(None, description="商品名")
     good_count: Optional[int] = Field(None, description="商品个数")
     product_id: Optional[int] = Field(None, description="商品product_id")
@@ -265,10 +265,10 @@ class EwaybillCreateOrderOrderRiskInfoRiskEcOrderInfoGoodsList(BaseResponse):
     )
 
 
-class EwaybillCreateOrderOrderRiskInfoRiskEcOrderInfo(BaseResponse):
+class EWaybillCreateOrderOrderRiskInfoRiskEcOrderInfo(BaseResponse):
     ec_order_id: Optional[int] = Field(None, description="订单id")
     goods_list: Optional[
-        list[EwaybillCreateOrderOrderRiskInfoRiskEcOrderInfoGoodsList]
+        list[EWaybillCreateOrderOrderRiskInfoRiskEcOrderInfoGoodsList]
     ] = Field(None, description="订单商品信息")
     ewaybill_order_code: Optional[str] = Field(
         None, description="电子面单跨店铺取号的订单密文"
@@ -278,14 +278,14 @@ class EwaybillCreateOrderOrderRiskInfoRiskEcOrderInfo(BaseResponse):
     )
 
 
-class EwaybillCreateOrderOrderRiskInfo(BaseResponse):
-    risk_ec_order_info: Optional[EwaybillCreateOrderOrderRiskInfoRiskEcOrderInfo] = (
+class EWaybillCreateOrderOrderRiskInfo(BaseResponse):
+    risk_ec_order_info: Optional[EWaybillCreateOrderOrderRiskInfoRiskEcOrderInfo] = (
         Field(None, description="疑似存在风险的订单目录")
     )
     risk_msg: Optional[str] = Field(None, description="风险信息内容")
 
 
-class EwaybillCreateOrderConsolidationWaybillInfo(BaseResponse):
+class EWaybillCreateOrderConsolidationWaybillInfo(BaseResponse):
     b_segment_delivery_id: Optional[str] = Field(
         None, description="偏远中转集运B段运单的物流商id"
     )
@@ -297,7 +297,7 @@ class EwaybillCreateOrderConsolidationWaybillInfo(BaseResponse):
     )
 
 
-class EwaybillCreateOrderResponse(BaseResponse):
+class EWaybillCreateOrderResponse(BaseResponse):
     ewaybill_order_id: Optional[str] = Field(None, description="电子面单订单id")
     waybill_id: Optional[str] = Field(None, description="快递单号")
     delivery_error_msg: Optional[str] = Field(None, description="快递公司错误码")
@@ -305,18 +305,18 @@ class EwaybillCreateOrderResponse(BaseResponse):
         None,
         description="如果请求参数填了template_id，则返回打印报文信息，可以传给打印组件打印面单",
     )
-    waybill_id_list: Optional[list[EwaybillCreateOrderWaybillIdList]] = Field(
+    waybill_id_list: Optional[list[EWaybillCreateOrderWaybillIdList]] = Field(
         None, description="子母单号列表"
     )
-    order_risk_info: Optional[list[EwaybillCreateOrderOrderRiskInfo]] = Field(
+    order_risk_info: Optional[list[EWaybillCreateOrderOrderRiskInfo]] = Field(
         None, description="商品订单存被判断疑似存在风险时返回"
     )
     consolidation_waybill_info: Optional[
-        list[EwaybillCreateOrderConsolidationWaybillInfo]
+        list[EWaybillCreateOrderConsolidationWaybillInfo]
     ] = Field(None, description="偏远中转集运的补充物流信息，包含B段运单信息")
 
 
-class EwaybillAddSubOrderWaybillIdList(BaseResponse):
+class EWaybillAddSubOrderWaybillIdList(BaseResponse):
     waybill_id: Optional[str] = Field(None, description="快递单号")
     waybill_type: Optional[int] = Field(
         None, description="快递单号类型，1：母单号，2：子单号"
@@ -324,10 +324,10 @@ class EwaybillAddSubOrderWaybillIdList(BaseResponse):
     create_time: Optional[int] = Field(None, description="单号创建时间，秒级时间戳")
 
 
-class EwaybillAddSubOrderResponse(BaseResponse):
+class EWaybillAddSubOrderResponse(BaseResponse):
     delivery_error_msg: Optional[str] = Field(None, description="快递公司错误码")
     waybill_id: Optional[str] = Field(None, description="快递单号")
-    waybill_id_list: Optional[list[EwaybillAddSubOrderWaybillIdList]] = Field(
+    waybill_id_list: Optional[list[EWaybillAddSubOrderWaybillIdList]] = Field(
         None, description="子母单号列表"
     )
     print_info: Optional[str] = Field(
@@ -337,11 +337,11 @@ class EwaybillAddSubOrderResponse(BaseResponse):
     ewaybill_order_id: Optional[str] = Field(None, description="电子面单订单id")
 
 
-class EwaybillCancelOrderResponse(BaseResponse):
+class EWaybillCancelOrderResponse(BaseResponse):
     delivery_error_msg: Optional[str] = Field(None, description="快递公司错误码")
 
 
-class EwaybillGetOrderOrderInfoSender(BaseResponse):
+class EWaybillGetOrderOrderInfoSender(BaseResponse):
     name: Optional[str] = Field(None, description="人名")
     mobile: Optional[str] = Field(None, description="联系电话")
     province: Optional[str] = Field(None, description="省")
@@ -351,7 +351,7 @@ class EwaybillGetOrderOrderInfoSender(BaseResponse):
     address: Optional[str] = Field(None, description="详细地址")
 
 
-class EwaybillGetOrderOrderInfoReceiver(BaseResponse):
+class EWaybillGetOrderOrderInfoReceiver(BaseResponse):
     name: Optional[str] = Field(None, description="人名")
     mobile: Optional[str] = Field(None, description="联系电话")
     province: Optional[str] = Field(None, description="省")
@@ -361,27 +361,27 @@ class EwaybillGetOrderOrderInfoReceiver(BaseResponse):
     address: Optional[str] = Field(None, description="详细地址")
 
 
-class EwaybillGetOrderOrderInfoEcOrderListGoodsList(BaseResponse):
+class EWaybillGetOrderOrderInfoEcOrderListGoodsList(BaseResponse):
     good_name: Optional[str] = Field(None, description="商品名")
     good_count: Optional[int] = Field(None, description="商品个数")
     product_id: Optional[int] = Field(None, description="商品product_id")
     sku_id: Optional[int] = Field(None, description="商品sku_id")
 
 
-class EwaybillGetOrderOrderInfoEcOrderList(BaseResponse):
+class EWaybillGetOrderOrderInfoEcOrderList(BaseResponse):
     ec_order_id: Optional[int] = Field(None, description="订单id")
-    goods_list: Optional[list[EwaybillGetOrderOrderInfoEcOrderListGoodsList]] = Field(
+    goods_list: Optional[list[EWaybillGetOrderOrderInfoEcOrderListGoodsList]] = Field(
         None, description="订单商品信息"
     )
 
 
-class EwaybillGetOrderOrderInfoPathInfo(BaseResponse):
+class EWaybillGetOrderOrderInfoPathInfo(BaseResponse):
     status: Optional[int] = Field(None, description="轨迹状态")
     desc: Optional[str] = Field(None, description="轨迹描述")
     update_time: Optional[int] = Field(None, description="更新时间")
 
 
-class EwaybillGetOrderOrderInfoOrderVasList(BaseResponse):
+class EWaybillGetOrderOrderInfoOrderVasList(BaseResponse):
     vas_type: Optional[str] = Field(
         None, description="增值服务类型，目前支持的增值服务"
     )
@@ -391,20 +391,20 @@ class EwaybillGetOrderOrderInfoOrderVasList(BaseResponse):
     )
 
 
-class EwaybillGetOrderOrderInfoExtInfo(BaseResponse):
+class EWaybillGetOrderOrderInfoExtInfo(BaseResponse):
     temperature_range: Optional[JSONNumber] = Field(
         None,
         description="温层信息，京东专用 0或不传则为月结账号的默认温层信息 1:普通/常温 5:鲜活 6:控温 7:冷藏 8:冷冻 9:深冷",
     )
 
 
-class EwaybillGetOrderOrderInfoLogisticsServiceInfo(BaseResponse):
+class EWaybillGetOrderOrderInfoLogisticsServiceInfo(BaseResponse):
     service_name: Optional[str] = Field(
         None, description="服务名称：device_activation 设备激活（3C产品激活信息采集）"
     )
 
 
-class EwaybillGetOrderOrderInfo(BaseResponse):
+class EWaybillGetOrderOrderInfo(BaseResponse):
     ewaybill_order_id: Optional[str] = Field(
         None, description="电子面单订单id，全局唯一id"
     )
@@ -413,13 +413,13 @@ class EwaybillGetOrderOrderInfo(BaseResponse):
     ewaybill_acct_id: Optional[str] = Field(
         None, description="物流账号编码：每绑定一个物流商网点/月结账号分配一个acct_id"
     )
-    sender: Optional[EwaybillGetOrderOrderInfoSender] = Field(
+    sender: Optional[EWaybillGetOrderOrderInfoSender] = Field(
         None, description="寄件人"
     )
-    receiver: Optional[EwaybillGetOrderOrderInfoReceiver] = Field(
+    receiver: Optional[EWaybillGetOrderOrderInfoReceiver] = Field(
         None, description="收件人"
     )
-    ec_order_list: Optional[list[EwaybillGetOrderOrderInfoEcOrderList]] = Field(
+    ec_order_list: Optional[list[EWaybillGetOrderOrderInfoEcOrderList]] = Field(
         None, description="订单信息"
     )
     remark: Optional[str] = Field(None, description="备注")
@@ -428,29 +428,29 @@ class EwaybillGetOrderOrderInfo(BaseResponse):
     )
     waybill_id: Optional[str] = Field(None, description="快递单号")
     status: Optional[int] = Field(None, description="状态，电子面单状态")
-    path_info: Optional[list[EwaybillGetOrderOrderInfoPathInfo]] = Field(
+    path_info: Optional[list[EWaybillGetOrderOrderInfoPathInfo]] = Field(
         None, description="轨迹信息"
     )
     order_type: Optional[int] = Field(None, description="订单类型")
     monthly_card: Optional[str] = Field(None, description="月结账号")
-    order_vas_list: Optional[list[EwaybillGetOrderOrderInfoOrderVasList]] = Field(
+    order_vas_list: Optional[list[EWaybillGetOrderOrderInfoOrderVasList]] = Field(
         None, description="保价等增值服务"
     )
-    ext_info: Optional[EwaybillGetOrderOrderInfoExtInfo] = Field(
+    ext_info: Optional[EWaybillGetOrderOrderInfoExtInfo] = Field(
         None, description="温层等补充字段"
     )
     logistics_service_info: Optional[
-        list[EwaybillGetOrderOrderInfoLogisticsServiceInfo]
+        list[EWaybillGetOrderOrderInfoLogisticsServiceInfo]
     ] = Field(
         None, description="物流服务列表：3C产品激活信息采集（device_activation）等"
     )
     consolidation_waybill_info: Optional[
-        EwaybillCreateOrderConsolidationWaybillInfo
+        EWaybillCreateOrderConsolidationWaybillInfo
     ] = Field(None, description="集运运单信息")
 
 
-class EwaybillGetOrderResponse(BaseResponse):
-    order_info: Optional[EwaybillGetOrderOrderInfo] = Field(
+class EWaybillGetOrderResponse(BaseResponse):
+    order_info: Optional[EWaybillGetOrderOrderInfo] = Field(
         None, description="电子面单列表"
     )
 
@@ -461,7 +461,7 @@ class GetPrintContentSupplierResponse(BaseResponse):
     )
 
 
-class EwaybillBatchPrintOrderResponse(BaseResponse):
+class EWaybillBatchPrintOrderResponse(BaseResponse):
     succ_ewaybill_order_id: Optional[list[str]] = Field(None, description="成功的单号")
     fail_ewaybill_order_id: Optional[list[str]] = Field(None, description="失败的单号")
 
@@ -494,31 +494,31 @@ class GetServiceResultResponse(BaseResponse):
     )
 
 
-class EwaybillCreateTemplateRequest(BaseRequest):
+class EWaybillCreateTemplateRequest(BaseRequest):
     delivery_id: str = Field(description="快递公司编码。")
     info: RequestObject[WaybillTemplateInfo] = Field(description="模板信息。")
 
 
-class EwaybillDeltemplateRequest(BaseRequest):
+class EWaybillDelTemplateRequest(BaseRequest):
     delivery_id: str = Field(description="快递公司编码。")
     template_id: str = Field(description="模板id。")
 
 
-class EwaybillUpdatetemplateRequest(BaseRequest):
+class EWaybillUpdateTemplateRequest(BaseRequest):
     delivery_id: str = Field(description="快递公司编码。")
     info: RequestObject[WaybillTemplateInfo] = Field(description="模板信息。")
 
 
-class EwaybillGetTemplateRequest(BaseRequest):
+class EWaybillGetTemplateRequest(BaseRequest):
     delivery_id: Optional[str] = Field(None, description="快递公司编码。")
 
 
-class EwaybillGetTemplatebyidRequest(BaseRequest):
+class EWaybillGetTemplateByIdRequest(BaseRequest):
     delivery_id: str = Field(description="快递公司编码。")
     template_id: str = Field(description="模板id。")
 
 
-class EwaybillGetAcctRequest(BaseRequest):
+class EWaybillGetAcctRequest(BaseRequest):
     delivery_id: Optional[str] = Field(None, description="快递公司编码。")
     need_balance: bool = Field(description="是否需要查询库存。")
     status: Optional[int] = Field(None, description="状态过滤。")
@@ -531,12 +531,12 @@ class EwaybillGetAcctRequest(BaseRequest):
     )
 
 
-class EwaybillGetDeliveryListRequest(BaseRequest):
+class EWaybillGetDeliveryListRequest(BaseRequest):
     delivery_id: Optional[str] = Field(None, description="物流服务商标识。")
     status: Optional[int] = Field(None, description="状态过滤, 不填则全选。")
 
 
-class EwaybillPrecreateorderRequest(BaseRequest):
+class EWaybillPreCreateOrderRequest(BaseRequest):
     delivery_id: str = Field(description="快递公司id。")
     site_code: Optional[str] = Field(None, description="网点编码。")
     ewaybill_acct_id: str = Field(
@@ -553,7 +553,7 @@ class EwaybillPrecreateorderRequest(BaseRequest):
     )
 
 
-class EwaybillCreateOrderRequest(BaseRequest):
+class EWaybillCreateOrderRequest(BaseRequest):
     ewaybill_order_id: str = Field(
         description="电子面单订单id，全局唯一id（从预取号接口获取或者自定义）,注意该字段类型用String传递，但是数据内容要求是Uint64。"
     )
@@ -585,7 +585,7 @@ class EwaybillCreateOrderRequest(BaseRequest):
     )
 
 
-class EwaybillAddSubOrderRequest(BaseRequest):
+class EWaybillAddSubOrderRequest(BaseRequest):
     ewaybill_order_id: int = Field(description="电子面单订单号。")
     waybill_id: str = Field(description="运单号。")
     delivery_id: str = Field(description="物流服务商标识。")
@@ -599,13 +599,13 @@ class EwaybillAddSubOrderRequest(BaseRequest):
     sub_order_ext_info: Optional[str] = Field(None, description="子订单扩展信息。")
 
 
-class EwaybillCancelOrderRequest(BaseRequest):
+class EWaybillCancelOrderRequest(BaseRequest):
     ewaybill_order_id: str = Field(description="电子面单订单id，全局唯一id。")
     delivery_id: str = Field(description="快递公司id。")
     waybill_id: str = Field(description="快递单号。")
 
 
-class EwaybillGetOrderRequest(BaseRequest):
+class EWaybillGetOrderRequest(BaseRequest):
     ewaybill_order_id: str = Field(description="电子面单订单id，全局唯一id。")
 
 
@@ -619,14 +619,14 @@ class GetPrintContentSupplierRequest(BaseRequest):
     )
 
 
-class EwaybillPrintorderRequest(BaseRequest):
+class EWaybillPrintOrderRequest(BaseRequest):
     ewaybill_order_id: str = Field(description="电子面单订单id，全局唯一id。")
     delivery_id: str = Field(description="快递公司id。")
     waybill_id: str = Field(description="快递单号。")
     re_print: int = Field(description="1 补打单成功 0 首次打单成功。")
 
 
-class EwaybillBatchPrintOrderRequest(BaseRequest):
+class EWaybillBatchPrintOrderRequest(BaseRequest):
     req_list: List[JSONObject] = Field(description="订单信息。")
 
 
@@ -637,7 +637,7 @@ class GetServiceResultRequest(BaseRequest):
     )
 
 
-class EwaybillUpdateCollectionInfoRequest(BaseRequest):
+class EWaybillUpdateCollectionInfoRequest(BaseRequest):
     waybill_id: str = Field(description="快递单号。")
     delivery_id: Optional[str] = Field(None, description="快递公司ID。")
     order_id: int = Field(description="电子面单取号时关联的商品订单号（37单号）。")

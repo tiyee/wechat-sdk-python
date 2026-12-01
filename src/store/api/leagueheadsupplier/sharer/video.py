@@ -17,7 +17,7 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.video import (
 
 class VideoAPI(StoreAPI):
     @validate_request
-    def getfeedlist(
+    def get_feed_list(
         self,
         *,
         talent_appid: str,
@@ -55,7 +55,7 @@ class VideoAPI(StoreAPI):
         )
 
     @validate_request
-    def getfeedpromotioninfo(
+    def get_feed_promotion_info(
         self,
         *,
         feed_list: List[JSON],
@@ -97,7 +97,7 @@ class VideoAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopfeedlist(
+    def get_shop_feed_list(
         self,
         *,
         page_size: int,
@@ -139,7 +139,7 @@ class VideoAPI(StoreAPI):
         )
 
     @validate_request
-    def getshopfeedpromotioninfo(
+    def get_shop_feed_promotion_info(
         self,
         *,
         shop_appid: str,

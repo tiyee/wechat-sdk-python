@@ -26,7 +26,7 @@ from wechat_sdk.miniapp.models.weixin_express.freight import (
 
 class FreightAPI(MiniAppAPI):
     @validate_request
-    def insurance_freight_applypay(
+    def insurance_freight_apply_pay(
         self, order_id: int
     ) -> InsuranceFreightApplyPayResponse:
         """接口英文名：insurance_freight_applypay
@@ -87,7 +87,7 @@ class FreightAPI(MiniAppAPI):
         )
 
     @validate_request
-    def insurance_freight_createchargeid(
+    def insurance_freight_create_charge_id(
         self, quota: int
     ) -> InsuranceFreightCreateChargeIdResponse:
         """接口英文名：insurance_freight_createchargeid
@@ -112,7 +112,7 @@ class FreightAPI(MiniAppAPI):
         )
 
     @validate_request
-    def insurance_freight_createorder(
+    def insurance_freight_create_order(
         self,
         openid: str,
         order_no: str,
@@ -178,7 +178,7 @@ class FreightAPI(MiniAppAPI):
         )
 
     @validate_request
-    def insurance_freight_getorderlist(
+    def insurance_freight_get_order_list(
         self,
         *,
         openid: Optional[str] = None,
@@ -251,7 +251,7 @@ class FreightAPI(MiniAppAPI):
         )
 
     @validate_request
-    def insurance_freight_getpayorderlist(
+    def insurance_freight_get_pay_order_list(
         self,
         status_list: List[int],
         *,
@@ -286,7 +286,7 @@ class FreightAPI(MiniAppAPI):
         )
 
     @validate_request
-    def insurance_freight_getsummary(
+    def insurance_freight_get_summary(
         self, begin_time: int, end_time: int
     ) -> InsuranceFreightGetSummaryResponse:
         """接口英文名：insurance_freight_getsummary

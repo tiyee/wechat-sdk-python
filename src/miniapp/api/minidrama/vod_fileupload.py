@@ -17,9 +17,9 @@ from wechat_sdk.miniapp.models.minidrama.vod_fileupload import (
 )
 
 
-class VodFileuploadAPI(MiniAppAPI):
+class VodFileUploadAPI(MiniAppAPI):
     @validate_request
-    def applyupload(
+    def apply_upload(
         self,
         media_name: str,
         media_type: str,
@@ -60,7 +60,7 @@ class VodFileuploadAPI(MiniAppAPI):
         )
 
     @validate_request
-    def commitupload(
+    def commit_upload(
         self,
         upload_id: str,
         media_part_infos: List[JSON],
@@ -105,7 +105,7 @@ class VodFileuploadAPI(MiniAppAPI):
         )
 
     @validate_request
-    def gettask(self, task_id: int) -> GetTaskResponse:
+    def get_task(self, task_id: int) -> GetTaskResponse:
         """接口英文名：getTask
 
         该接口用于查询任务。
@@ -128,7 +128,7 @@ class VodFileuploadAPI(MiniAppAPI):
         )
 
     @validate_request
-    def pullupload(
+    def pull_upload(
         self,
         media_name: str,
         media_url: str,
@@ -169,7 +169,7 @@ class VodFileuploadAPI(MiniAppAPI):
         )
 
     @validate_request
-    def singlefileupload(
+    def single_file_upload(
         self,
         media_name: str,
         media_type: str,
@@ -217,7 +217,7 @@ class VodFileuploadAPI(MiniAppAPI):
         )
 
     @validate_request
-    def uploadpart(
+    def upload_part(
         self, upload_id: str, part_number: int, resource_type: int, data: File
     ) -> UploadPartResponse:
         """接口英文名：uploadPart

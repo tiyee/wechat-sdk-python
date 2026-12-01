@@ -4,14 +4,14 @@ from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cityservice.medicalassistant import (
-    CityserviceSendchannelmsgRequest,
+    CityServiceSendChannelMsgRequest,
     StatusResponse,
 )
 
 
-class MedicalassistantAPI(MiniAppAPI):
+class MedicalAssistantAPI(MiniAppAPI):
     @validate_request
-    def cityservice_sendchannelmsg(
+    def city_service_send_channel_msg(
         self,
         status: int,
         open_id: str,
@@ -62,7 +62,7 @@ class MedicalassistantAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cityservice/sendchannelmsg",
-            json=CityserviceSendchannelmsgRequest(
+            json=CityServiceSendChannelMsgRequest(
                 status=status,
                 open_id=open_id,
                 order_id=order_id,

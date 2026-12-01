@@ -8,13 +8,13 @@ from wechat_sdk.core import MemoryTokenStore
 from wechat_sdk.core.models import AccessTokenResponse
 from wechat_sdk.official_account import OfficialAccountClient
 from wechat_sdk.official_account.models.public import FreePublishGetResponse
-from wechat_sdk.official_account.models.wedata.news import GetArticlereadResponse
+from wechat_sdk.official_account.models.wedata.news import GetArticleReadResponse
 
 
-def get_credentials(appid: str, secret: str) -> AccessTokenResponse:
+def get_credentials(app_id: str, secret: str) -> AccessTokenResponse:
     """返回 access_token 和 expires_in，供调用方缓存。"""
-    with OfficialAccountClient(app_id=appid, secret_id=secret) as client:
-        return client.base.getstableaccesstoken()
+    with OfficialAccountClient(app_id=app_id, secret_id=secret) as client:
+        return client.base.get_stable_access_token()
 
 
 def publish_article(
@@ -27,10 +27,10 @@ def publish_article(
         "content": content,
         "thumb_media_id": cover_id,
     }
-    draft = client.draftbox.draftmanage.draft_add(articles=[article])
+    draft = client.draft_box.draft_manage.draft_add(articles=[article])
     if not draft.media_id:
         raise ValueError("草稿响应缺少 media_id")
-    job = client.public.freepublish_submit(media_id=draft.media_id)
+    job = client.public.free_publish_submit(media_id=draft.media_id)
     if job.publish_id is None:
         raise ValueError("发布响应缺少 publish_id")
     return str(job.publish_id)
@@ -39,14 +39,14 @@ def publish_article(
 def publication_status(
     client: OfficialAccountClient, publish_id: str
 ) -> FreePublishGetResponse:
-    return client.public.freepublish_get(publish_id=publish_id)
+    return client.public.free_publish_get(publish_id=publish_id)
 
 
 def followers(client: OfficialAccountClient) -> Iterator[str]:
     """按微信返回的游标读取下一页，包括空列表的情况。"""
     cursor: Optional[str] = None
     while True:
-        page = client.usermanage.userinfo.getfans(next_openid=cursor)
+        page = client.user_manage.user_info.get_fans(next_openid=cursor)
         if page.data and page.data.openid:
             yield from page.data.openid
         cursor = page.next_openid
@@ -54,12 +54,12 @@ def followers(client: OfficialAccountClient) -> Iterator[str]:
             return
 
 
-def daily_reads(token: str, day: str) -> GetArticlereadResponse:
+def daily_reads(token: str, day: str) -> GetArticleReadResponse:
     """按 YYYY-MM-DD 日期查询已开放的每日阅读指标。"""
     store = MemoryTokenStore()
     store.set("access_token", token)
     with OfficialAccountClient(token_store=store) as client:
-        return client.wedata.news.getarticleread(begin_date=day, end_date=day)
+        return client.we_data.news.get_article_read(begin_date=day, end_date=day)
 
 
 def send_template(
@@ -69,7 +69,7 @@ def send_template(
     data: Dict[str, Any],
 ) -> int:
     """返回微信受理消息时分配的 msgid。"""
-    message = client.notify.template.sendtemplatemessage(openid, template_id, data)
+    message = client.notify.template.send_template_message(openid, template_id, data)
     if not isinstance(message.msgid, int):
         raise ValueError("模板消息响应缺少整数 msgid")
     return message.msgid

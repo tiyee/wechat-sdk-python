@@ -29,14 +29,14 @@ class GetKfSessionListResponse(BaseResponse):
     )
 
 
-class GetWaitcaseWaitcaselist(BaseResponse):
+class GetWaitCaseWaitCaseList(BaseResponse):
     latest_time: Optional[int] = Field(None, description="用户的最后一条消息的时间")
     openid: Optional[str] = Field(None, description="用户openid")
 
 
-class GetWaitcaseResponse(BaseResponse):
+class GetWaitCaseResponse(BaseResponse):
     count: Optional[int] = Field(None, description="未接入会话数量")
-    waitcaselist: Optional[list[GetWaitcaseWaitcaselist]] = Field(
+    waitcaselist: Optional[list[GetWaitCaseWaitCaseList]] = Field(
         None,
         max_length=100,
         description="未接入会话列表，最多返回100条数据，按照来访顺序",
@@ -48,6 +48,6 @@ class CloseSessionRequest(BaseRequest):
     openid: str = Field(description="粉丝的openid。")
 
 
-class CreatekfsessionRequest(BaseRequest):
+class CreateKfSessionRequest(BaseRequest):
     kf_account: str = Field(description="完整客服账号，格式为：账号前缀@公众号微信号。")
     openid: str = Field(description="粉丝的openid。")

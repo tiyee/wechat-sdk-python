@@ -4,7 +4,7 @@ from .organizations import OrganizationsAPI
 from .tokens import TokensAPI
 
 
-class OfflinefacemchAPI(PayResource):
+class OfflineFaceMchAPI(PayResource):
     def _init_children(self) -> None:
         self.organizations = OrganizationsAPI(self.client)
         self.tokens = TokensAPI(self.client)

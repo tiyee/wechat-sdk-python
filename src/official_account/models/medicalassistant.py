@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, JSONObject
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class CityserviceSendchannelmsgRequest(BaseRequest):
+class CityServiceSendChannelMsgRequest(BaseRequest):
     status: int = Field(description="消息子状态(如：1501001-预约挂号成功通知)。")
     open_id: str = Field(description="用户openid(公众号/小程序)。")
     order_id: str = Field(description="业务方生成的唯一订单ID。")

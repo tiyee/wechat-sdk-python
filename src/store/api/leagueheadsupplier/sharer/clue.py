@@ -13,7 +13,7 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.clue import (
 
 class ClueAPI(StoreAPI):
     @validate_request
-    def getclue(self, *, order_id: str, sku_id: str) -> GetClueResponse:
+    def get_clue(self, *, order_id: str, sku_id: str) -> GetClueResponse:
         """接口英文名：getclue
 
         该接口用于推客机构获取内容推广的自营商品订单详情。
@@ -35,7 +35,7 @@ class ClueAPI(StoreAPI):
         )
 
     @validate_request
-    def getcluelist(
+    def get_clue_list(
         self,
         *,
         create_time_range: JSON,

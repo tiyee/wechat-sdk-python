@@ -4,9 +4,9 @@ from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.warehouse import (
-    AddcoverlocationsRequest,
-    CreatewarehouseRequest,
-    DelcoverlocationsRequest,
+    AddCoverLocationsRequest,
+    CreateWarehouseRequest,
+    DelCoverLocationsRequest,
     GetAddressCodeRequest,
     GetAddressCodeResponse,
     GetAddressPrioritySortRequest,
@@ -17,16 +17,16 @@ from wechat_sdk.store.models.shop.warehouse import (
     GetWarehouseResponse,
     GetWarehouseStockRequest,
     GetWarehouseStockResponse,
-    SetaddressprioritysortRequest,
+    SetAddressPrioritySortRequest,
     StatusResponse,
-    UpdatewarehousedetailRequest,
-    UpdatewarehousestockRequest,
+    UpdateWarehouseDetailRequest,
+    UpdateWarehouseStockRequest,
 )
 
 
 class WarehouseAPI(StoreAPI):
     @validate_request
-    def createwarehouse(
+    def create_warehouse(
         self,
         *,
         out_warehouse_id: str,
@@ -61,7 +61,7 @@ class WarehouseAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/warehouse/create",
-            json=CreatewarehouseRequest(
+            json=CreateWarehouseRequest(
                 out_warehouse_id=out_warehouse_id,
                 name=name,
                 intro=intro,
@@ -71,7 +71,7 @@ class WarehouseAPI(StoreAPI):
         )
 
     @validate_request
-    def getwarehouselist(
+    def get_warehouse_list(
         self, *, page_size: int, next_key: Optional[str] = None
     ) -> GetWarehouseListResponse:
         """接口英文名：getwarehouselist
@@ -97,7 +97,7 @@ class WarehouseAPI(StoreAPI):
         )
 
     @validate_request
-    def getwarehouse(self, *, out_warehouse_id: str) -> GetWarehouseResponse:
+    def get_warehouse(self, *, out_warehouse_id: str) -> GetWarehouseResponse:
         """接口英文名：getwarehouse
 
         该接口用于获取区域仓库。
@@ -117,7 +117,7 @@ class WarehouseAPI(StoreAPI):
         )
 
     @validate_request
-    def updatewarehousedetail(
+    def update_warehouse_detail(
         self, *, out_warehouse_id: str, name: str, intro: str
     ) -> StatusResponse:
         """接口英文名：updatewarehousedetail
@@ -138,14 +138,14 @@ class WarehouseAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/warehouse/detail/update",
-            json=UpdatewarehousedetailRequest(
+            json=UpdateWarehouseDetailRequest(
                 out_warehouse_id=out_warehouse_id, name=name, intro=intro
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def addcoverlocations(
+    def add_cover_locations(
         self, *, out_warehouse_id: str, cover_locations: List[JSON]
     ) -> StatusResponse:
         """接口英文名：addcoverlocations
@@ -171,14 +171,14 @@ class WarehouseAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/warehouse/coverlocations/add",
-            json=AddcoverlocationsRequest(
+            json=AddCoverLocationsRequest(
                 out_warehouse_id=out_warehouse_id, cover_locations=cover_locations
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def delcoverlocations(
+    def del_cover_locations(
         self, *, out_warehouse_id: str, cover_locations: List[JSON]
     ) -> StatusResponse:
         """接口英文名：delcoverlocations
@@ -204,14 +204,14 @@ class WarehouseAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/warehouse/coverlocations/del",
-            json=DelcoverlocationsRequest(
+            json=DelCoverLocationsRequest(
                 out_warehouse_id=out_warehouse_id, cover_locations=cover_locations
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getaddressprioritysort(
+    def get_address_priority_sort(
         self,
         *,
         address_id1: int,
@@ -249,7 +249,7 @@ class WarehouseAPI(StoreAPI):
         )
 
     @validate_request
-    def setaddressprioritysort(
+    def set_address_priority_sort(
         self,
         *,
         address_id1: int,
@@ -280,7 +280,7 @@ class WarehouseAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/warehouse/address/prioritysort/set",
-            json=SetaddressprioritysortRequest(
+            json=SetAddressPrioritySortRequest(
                 address_id1=address_id1,
                 address_id2=address_id2,
                 address_id3=address_id3,
@@ -291,7 +291,7 @@ class WarehouseAPI(StoreAPI):
         )
 
     @validate_request
-    def updatewarehousestock(
+    def update_warehouse_stock(
         self,
         *,
         product_id: str,
@@ -322,7 +322,7 @@ class WarehouseAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/warehouse/stock/update",
-            json=UpdatewarehousestockRequest(
+            json=UpdateWarehouseStockRequest(
                 product_id=product_id,
                 sku_id=sku_id,
                 out_warehouse_id=out_warehouse_id,
@@ -333,7 +333,7 @@ class WarehouseAPI(StoreAPI):
         )
 
     @validate_request
-    def getwarehousestock(
+    def get_warehouse_stock(
         self, *, product_id: str, sku_id: str, out_warehouse_id: str
     ) -> GetWarehouseStockResponse:
         """接口英文名：getwarehousestock
@@ -361,7 +361,9 @@ class WarehouseAPI(StoreAPI):
         )
 
     @validate_request
-    def getaddresscode(self, *, addr_code: Optional[int] = 0) -> GetAddressCodeResponse:
+    def get_address_code(
+        self, *, addr_code: Optional[int] = 0
+    ) -> GetAddressCodeResponse:
         """接口英文名：getaddresscode
 
         该接口用于获取地址行政编码。

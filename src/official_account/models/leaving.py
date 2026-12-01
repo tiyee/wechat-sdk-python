@@ -29,7 +29,7 @@ class ListCommentResponse(BaseResponse):
     total: Optional[int] = Field(None, description="评论总数")
 
 
-class ClosecommentRequest(BaseRequest):
+class CloseCommentRequest(BaseRequest):
     msg_data_id: int = Field(description="群发返回的msg_data_id。")
     index: Optional[int] = Field(
         0,
@@ -38,17 +38,7 @@ class ClosecommentRequest(BaseRequest):
     )
 
 
-class DelcommentRequest(BaseRequest):
-    msg_data_id: int = Field(description="群发返回的msg_data_id。")
-    index: Optional[int] = Field(
-        0,
-        ge=0,
-        description="多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。",
-    )
-    user_comment_id: int = Field(description="评论id。")
-
-
-class DelreplycommentRequest(BaseRequest):
+class DelCommentRequest(BaseRequest):
     msg_data_id: int = Field(description="群发返回的msg_data_id。")
     index: Optional[int] = Field(
         0,
@@ -58,7 +48,17 @@ class DelreplycommentRequest(BaseRequest):
     user_comment_id: int = Field(description="评论id。")
 
 
-class ElectcommentRequest(BaseRequest):
+class DelReplyCommentRequest(BaseRequest):
+    msg_data_id: int = Field(description="群发返回的msg_data_id。")
+    index: Optional[int] = Field(
+        0,
+        ge=0,
+        description="多图文时，用来指定第几篇图文，从0开始，不带默认操作该msg_data_id的第一篇图文。",
+    )
+    user_comment_id: int = Field(description="评论id。")
+
+
+class ElectCommentRequest(BaseRequest):
     msg_data_id: int = Field(description="群发返回的msg_data_id。")
     index: Optional[int] = Field(
         0,
@@ -91,7 +91,7 @@ class OpenArticleCommentRequest(BaseRequest):
     )
 
 
-class ReplycommentRequest(BaseRequest):
+class ReplyCommentRequest(BaseRequest):
     msg_data_id: int = Field(description="群发返回的msg_data_id。")
     index: Optional[int] = Field(
         0,
@@ -102,7 +102,7 @@ class ReplycommentRequest(BaseRequest):
     content: str = Field(description="回复内容。")
 
 
-class UnelectcommentRequest(BaseRequest):
+class UnelectCommentRequest(BaseRequest):
     msg_data_id: int = Field(description="群发返回的msg_data_id。")
     index: Optional[int] = Field(
         0,

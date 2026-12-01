@@ -10,18 +10,18 @@ from wechat_sdk.store.models.shop.channels_shop_product.gift import (
     GetGiftProductListResponse,
     GetGiftProductRequest,
     GetGiftProductResponse,
-    SetProductasgiftRequest,
-    SetProductasgiftResponse,
+    SetProductAsGiftRequest,
+    SetProductAsGiftResponse,
     StatusResponse,
     UpdateGiftProductRequest,
     UpdateGiftProductResponse,
-    UpdategiftstockRequest,
+    UpdateGiftStockRequest,
 )
 
 
 class GiftAPI(StoreAPI):
     @validate_request
-    def addgiftproduct(
+    def add_gift_product(
         self,
         *,
         title: str,
@@ -103,7 +103,7 @@ class GiftAPI(StoreAPI):
         )
 
     @validate_request
-    def updategiftproduct(
+    def update_gift_product(
         self,
         *,
         product_id: str,
@@ -191,9 +191,9 @@ class GiftAPI(StoreAPI):
         )
 
     @validate_request
-    def setproductasgift(
+    def set_product_as_gift(
         self, *, product_id: str, skus: List[JSON]
-    ) -> SetProductasgiftResponse:
+    ) -> SetProductAsGiftResponse:
         """接口英文名：setproductasgift
 
         该接口用于将在售商品转为赠品。
@@ -207,20 +207,20 @@ class GiftAPI(StoreAPI):
             - stock_num（数值，划拨给赠品的库存数量，将直接从原始商品的库存中扣除，且这部分库存不参与售卖）
 
         :type skus: List[JSON]
-        :returns: SetProductasgiftResponse 对象，包含 product_ids、next_key、total_num。
-        :rtype: SetProductasgiftResponse
+        :returns: SetProductAsGiftResponse 对象，包含 product_ids、next_key、total_num。
+        :rtype: SetProductAsGiftResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/gift/api_setproductasgift.md
         """
         return self._request(
             "POST",
             "/channels/ec/product/gift/onsale/set",
-            json=SetProductasgiftRequest(product_id=product_id, skus=skus).to_payload(),
-            result_processor=response_parser(SetProductasgiftResponse),
+            json=SetProductAsGiftRequest(product_id=product_id, skus=skus).to_payload(),
+            result_processor=response_parser(SetProductAsGiftResponse),
         )
 
     @validate_request
-    def getgiftproduct(
+    def get_gift_product(
         self, *, product_id: str, data_type: Optional[int] = 1
     ) -> GetGiftProductResponse:
         """接口英文名：getgiftproduct
@@ -246,7 +246,7 @@ class GiftAPI(StoreAPI):
         )
 
     @validate_request
-    def getgiftproductlist(
+    def get_gift_product_list(
         self,
         *,
         page_size: int = 10,
@@ -278,7 +278,7 @@ class GiftAPI(StoreAPI):
         )
 
     @validate_request
-    def updategiftstock(
+    def update_gift_stock(
         self, *, product_id: str, sku_id: str, diff_type: int, num: int
     ) -> StatusResponse:
         """接口英文名：updategiftstock
@@ -301,7 +301,7 @@ class GiftAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/gift/stock/update",
-            json=UpdategiftstockRequest(
+            json=UpdateGiftStockRequest(
                 product_id=product_id, sku_id=sku_id, diff_type=diff_type, num=num
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

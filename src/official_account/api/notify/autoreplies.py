@@ -9,9 +9,9 @@ from wechat_sdk.official_account.models.notify.autoreplies import (
 from ...base_api import OfficialAccountAPI
 
 
-class AutorepliesAPI(OfficialAccountAPI):
+class AutoRepliesAPI(OfficialAccountAPI):
     @validate_request
-    def getcurrentautoreplyinfo(
+    def get_current_auto_reply_info(
         self,
     ) -> GetCurrentAutoReplyInfoResponse:
         """接口英文名：getCurrentAutoreplyInfo

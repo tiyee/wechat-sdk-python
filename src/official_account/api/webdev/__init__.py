@@ -5,8 +5,8 @@ from .access import AccessAPI
 from .js import JSAPI
 
 
-class Webdev:
+class WebDev:
     def __init__(self, client: BaseWeChatClient) -> None:
         self.access = AccessAPI(client)
         self.js = JSAPI(client)
-        self.jssdk = self.js
+        self.js_sdk = self.js

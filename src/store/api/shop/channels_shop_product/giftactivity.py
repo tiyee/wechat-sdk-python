@@ -8,13 +8,13 @@ from wechat_sdk.store.models.shop.channels_shop_product.giftactivity import (
     AddGiftActivityResponse,
     DeleteGiftActivityRequest,
     StatusResponse,
-    StopgiftactivityRequest,
+    StopGiftActivityRequest,
 )
 
 
-class GiftactivityAPI(StoreAPI):
+class GiftActivityAPI(StoreAPI):
     @validate_request
-    def addgiftactivity(
+    def add_gift_activity(
         self,
         *,
         title: str,
@@ -66,7 +66,7 @@ class GiftactivityAPI(StoreAPI):
         )
 
     @validate_request
-    def deletegiftactivity(self, *, activity_id: int) -> StatusResponse:
+    def delete_gift_activity(self, *, activity_id: int) -> StatusResponse:
         """接口英文名：deleteGiftActivity
 
         该接口用于删除赠品活动。
@@ -86,7 +86,7 @@ class GiftactivityAPI(StoreAPI):
         )
 
     @validate_request
-    def stopgiftactivity(self, *, activity_id: str) -> StatusResponse:
+    def stop_gift_activity(self, *, activity_id: str) -> StatusResponse:
         """接口英文名：stopgiftactivity
 
         该接口用于停止赠品活动。
@@ -101,6 +101,6 @@ class GiftactivityAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/activity/stop",
-            json=StopgiftactivityRequest(activity_id=activity_id).to_payload(),
+            json=StopGiftActivityRequest(activity_id=activity_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

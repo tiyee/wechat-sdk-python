@@ -98,7 +98,7 @@ class GetAllWindowResponse(BaseResponse):
     total_num: Optional[int] = Field(None, description="商品总数")
 
 
-class AddwindowRequest(BaseRequest):
+class AddWindowRequest(BaseRequest):
     finder_id: Optional[str] = Field(
         None, description="视频号finder_id，未填openfinderid时必填，后续废弃。"
     )
@@ -189,7 +189,7 @@ class GetAllWindowRequest(BaseRequest):
     )
 
 
-class RemovewindowRequest(BaseRequest):
+class RemoveWindowRequest(BaseRequest):
     finder_id: Optional[str] = Field(
         None, description="视频号finder_id，未填openfinderid时必填，后续废弃。"
     )

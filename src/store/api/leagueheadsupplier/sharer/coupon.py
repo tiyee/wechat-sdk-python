@@ -6,8 +6,8 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.coupon import (
     GetCouponToHeadSupplierRequest,
     GetCouponToHeadSupplierResponse,
-    GetPromotecooperativecouponlistRequest,
-    GetPromotecooperativecouponlistResponse,
+    GetPromoteCooperativeCouponListRequest,
+    GetPromoteCooperativeCouponListResponse,
     GetPromoteCouponDetailRequest,
     GetPromoteCouponDetailResponse,
     GetPromoteCouponPromoterShareLinkRequest,
@@ -18,14 +18,14 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.coupon import (
     GetPromoteCouponShortLinkResponse,
     GetPromotePublishCouponListRequest,
     GetPromotePublishCouponListResponse,
-    SetCouponToHeadsupplierRequest,
+    SetCouponToHeadSupplierRequest,
     StatusResponse,
 )
 
 
 class CouponAPI(StoreAPI):
     @validate_request
-    def getpromotecooperativecouponlist(
+    def get_promote_cooperative_coupon_list(
         self,
         *,
         page_size: int,
@@ -33,7 +33,7 @@ class CouponAPI(StoreAPI):
         next_key: Optional[str] = None,
         is_from_head_supplier: Optional[bool] = None,
         from_head_supplier_appid: Optional[str] = None,
-    ) -> GetPromotecooperativecouponlistResponse:
+    ) -> GetPromoteCooperativeCouponListResponse:
         """接口英文名：getpromotecooperativecouponlist
 
         该接口用于获取定向券ID列表。
@@ -48,26 +48,26 @@ class CouponAPI(StoreAPI):
         :type is_from_head_supplier: Optional[bool]
         :param from_head_supplier_appid: 查询特定机构提供的券，仅在is_from_head_supplier为true的情况下有效。
         :type from_head_supplier_appid: Optional[str]
-        :returns: GetPromotecooperativecouponlistResponse 对象，包含 next_key、coupons、has_more。
-        :rtype: GetPromotecooperativecouponlistResponse
+        :returns: GetPromoteCooperativeCouponListResponse 对象，包含 next_key、coupons、has_more。
+        :rtype: GetPromoteCooperativeCouponListResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecooperativecouponlist.md
         """
         return self._request(
             "POST",
             "/channels/ec/promoter/get_cooperative_coupon_list",
-            json=GetPromotecooperativecouponlistRequest(
+            json=GetPromoteCooperativeCouponListRequest(
                 shop_appid=shop_appid,
                 next_key=next_key,
                 page_size=page_size,
                 is_from_head_supplier=is_from_head_supplier,
                 from_head_supplier_appid=from_head_supplier_appid,
             ).to_payload(),
-            result_processor=response_parser(GetPromotecooperativecouponlistResponse),
+            result_processor=response_parser(GetPromoteCooperativeCouponListResponse),
         )
 
     @validate_request
-    def getpromotecoupondetail(
+    def get_promote_coupon_detail(
         self, *, coupon_id: str, from_head_supplier_appid: Optional[str] = None
     ) -> GetPromoteCouponDetailResponse:
         """接口英文名：getpromotecoupondetail
@@ -93,7 +93,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromotecouponpromotersharelink(
+    def get_promote_coupon_promoter_share_link(
         self,
         *,
         coupon_id: str,
@@ -127,7 +127,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromotecouponqrcode(
+    def get_promote_coupon_qr_code(
         self,
         *,
         coupon_id: str,
@@ -161,7 +161,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromotecouponshortlink(
+    def get_promote_coupon_short_link(
         self,
         *,
         coupon_id: str,
@@ -195,7 +195,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromotepublishcouponlist(
+    def get_promote_publish_coupon_list(
         self,
         *,
         page_size: int,
@@ -227,7 +227,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def set_coupon_to_headsupplier(
+    def set_coupon_to_head_supplier(
         self, *, to_head_supplier_appid: str, coupon_id: str
     ) -> StatusResponse:
         """接口英文名：set_coupon_to_headsupplier
@@ -246,14 +246,14 @@ class CouponAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/promoter/set_coupon_to_headsupplier",
-            json=SetCouponToHeadsupplierRequest(
+            json=SetCouponToHeadSupplierRequest(
                 to_head_supplier_appid=to_head_supplier_appid, coupon_id=coupon_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def get_coupon_to_headsupplier(
+    def get_coupon_to_head_supplier(
         self, *, to_head_supplier_appid: str, limit: int, page_context: str
     ) -> GetCouponToHeadSupplierResponse:
         """接口英文名：get_coupon_to_headsupplier

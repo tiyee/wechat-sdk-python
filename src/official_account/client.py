@@ -1,23 +1,19 @@
 """Client for WeChat official account APIs."""
 
-from functools import partial
-from threading import Lock
-from typing import Any, Callable, Optional, overload
+from typing import Optional
 
 import httpx
 
-from wechat_sdk.core.responses import ResultT
-
-from .._transport import ClientSession, raise_http_error, send_with_retries
+from .._account_client import AccountTokenSession
 from ..core import MemoryTokenStore, TokenStore
+from ..core._callback import DEFAULT_CALLBACK_MAX_SKEW_SECONDS
 from ..core.crypto import _APIEncryptionMixin
-from ..core.response_decoder import decode_body
-from ..core.session import _cached_access_token, add_access_token
+from ..core.session import _cached_access_token
 from .api.apimanage import APIManageAPI
 from .api.base import BaseAPI
 from .api.customer import Customer
 from .api.custommenu import CustomMenuAPI
-from .api.draftbox import Draftbox
+from .api.draftbox import DraftBox
 from .api.invoice import Invoice
 from .api.leaving import LeavingAPI
 from .api.material import Material
@@ -25,13 +21,13 @@ from .api.medicalassistant import MedicalAssistantAPI
 from .api.nontaxpay import NonTaxPayAPI
 from .api.notify import Notify
 from .api.onecode import OneCodeAPI
-from .api.openpoc import Openpoc
+from .api.openpoc import OpenPoc
 from .api.public import PublicAPI
-from .api.qrcode import Qrcode
+from .api.qrcode import QrCode
 from .api.stores import Stores
-from .api.usermanage import Usermanage
-from .api.webdev import Webdev
-from .api.wedata import Wedata
+from .api.usermanage import UserManage
+from .api.webdev import WebDev
+from .api.wedata import WeData
 from .base_api import OfficialAccountAPI
 from .callback import Callback, CallbackMode
 from .exceptions import (
@@ -43,7 +39,7 @@ from .response_decoder import ResponseDecoder
 from .result_processor import ResultProcessor
 
 
-class OfficialAccountClient(_APIEncryptionMixin, ClientSession):
+class OfficialAccountClient(_APIEncryptionMixin, AccountTokenSession):
     """微信公众号同步客户端，各接口共用连接池和凭据存储。"""
 
     token_store: TokenStore
@@ -65,10 +61,10 @@ class OfficialAccountClient(_APIEncryptionMixin, ClientSession):
         token_store: Optional[TokenStore] = None,
         max_retries: int = 0,
         callback_token: Optional[str] = None,
+        callback_max_skew_seconds: int = DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
         encoding_aes_key: Optional[str] = None,
         callback_mode: Optional[CallbackMode] = None,
     ) -> None:
-        self._token_lock = Lock()
         self.app_id = app_id
         self.secret_id = secret_id
         self.mch_id = mch_id
@@ -81,6 +77,7 @@ class OfficialAccountClient(_APIEncryptionMixin, ClientSession):
                 callback_token,
                 app_id=self.app_id,
                 encoding_aes_key=encoding_aes_key,
+                callback_max_skew_seconds=callback_max_skew_seconds,
                 mode=callback_mode,
             )
             if callback_token is not None
@@ -94,25 +91,25 @@ class OfficialAccountClient(_APIEncryptionMixin, ClientSession):
         )
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
-        self.apimanage = APIManageAPI(self)
+        self.api_manage = APIManageAPI(self)
         self.base = BaseAPI(self)
         self.customer = Customer(self)
-        self.custommenu = CustomMenuAPI(self)
-        self.draftbox = Draftbox(self)
+        self.custom_menu = CustomMenuAPI(self)
+        self.draft_box = DraftBox(self)
         self.invoice = Invoice(self)
         self.leaving = LeavingAPI(self)
         self.material = Material(self)
-        self.medicalassistant = MedicalAssistantAPI(self)
-        self.nontaxpay = NonTaxPayAPI(self)
+        self.medical_assistant = MedicalAssistantAPI(self)
+        self.non_tax_pay = NonTaxPayAPI(self)
         self.notify = Notify(self)
-        self.onecode = OneCodeAPI(self)
-        self.openpoc = Openpoc(self)
+        self.one_code = OneCodeAPI(self)
+        self.open_poc = OpenPoc(self)
         self.public = PublicAPI(self)
-        self.qrcode = Qrcode(self)
+        self.qr_code = QrCode(self)
         self.stores = Stores(self)
-        self.usermanage = Usermanage(self)
-        self.webdev = Webdev(self)
-        self.wedata = Wedata(self)
+        self.user_manage = UserManage(self)
+        self.web_dev = WebDev(self)
+        self.we_data = WeData(self)
 
     def get_access_token(self) -> str:
         """接口英文名：getStableAccessToken
@@ -124,12 +121,12 @@ class OfficialAccountClient(_APIEncryptionMixin, ClientSession):
         """
         with self._token_lock:
             return _cached_access_token(
-                self, lambda: self.base.getstableaccesstoken(force_refresh=False)
+                self, lambda: self.base.get_stable_access_token(force_refresh=False)
             )
 
     def _oauth_token_key(self, openid: str) -> str:
-        appid = self._require_credential("app_id")
-        return f"oauth_access_token:{appid}:{openid}"
+        app_id = self._require_credential("app_id")
+        return f"oauth_access_token:{app_id}:{openid}"
 
     def _store_oauth_token(self, openid: str, token: str) -> None:
         if openid and token:
@@ -140,68 +137,3 @@ class OfficialAccountClient(_APIEncryptionMixin, ClientSession):
         if not token:
             raise ValueError("Obtain a web OAuth access token for this OpenID first")
         return token
-
-    @overload
-    def request(
-        self,
-        method: str,
-        path: str,
-        *,
-        result_processor: Callable[[Any], ResultT],
-        **options: Any,
-    ) -> ResultT: ...
-    @overload
-    def request(
-        self, method: str, path: str, *, result_processor: None = None, **options: Any
-    ) -> Any: ...
-
-    def request(
-        self,
-        method: str,
-        path: str,
-        *,
-        api=None,
-        inject_access_token=True,
-        allow_retry=True,
-        allow_binary=False,
-        allow_csv=False,
-        response_decoder=None,
-        result_processor=None,
-        **options,
-    ):
-        url = (api or self.api_class)._url(path)
-        if options.pop("follow_redirects", False):
-            raise ValueError("WeChat API requests cannot follow redirects")
-        if inject_access_token:
-            add_access_token(self, url, options, self.get_access_token)
-        handle_response = partial(
-            self._handle_result,
-            method=method,
-            url=url,
-            result_processor=result_processor,
-            allow_binary=allow_binary,
-            allow_csv=allow_csv,
-            response_decoder=response_decoder,
-        )
-        return send_with_retries(
-            self, method, url, handle_response, allow_retry=allow_retry, **options
-        )
-
-    def _parse_response(self, response, path, **options):
-        data = decode_body(self, response, **options)
-        if isinstance(data, dict):
-            self.result_processor.check_error(path, data, response.status_code)
-        if not response.is_success:
-            raise_http_error(self, response.status_code)
-        if isinstance(data, dict) or (
-            isinstance(data, bytes)
-            and (
-                options.get("allow_binary")
-                or options.get("allow_csv")
-                or options.get("response_decoder") is not None
-            )
-        ):
-            return data
-        raise self.system_error(
-            "WeChat response must be a JSON object", status_code=response.status_code
-        )

@@ -13,7 +13,7 @@ from wechat_sdk.core.models import (
 )
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 from wechat_sdk.store.models.shop.league._shared import (
-    ListSpupromotiontalentsListBaseTalentInfo,
+    ListSpuPromotionTalentsListBaseTalentInfo,
 )
 
 
@@ -103,14 +103,14 @@ class GetItemListResponse(BaseResponse):
     total_num: Optional[int] = Field(None, description="商品总数")
 
 
-class UpditemResponse(BaseResponse):
+class UpdItemResponse(BaseResponse):
     promotion_plan_id: Optional[int] = Field(None, description="推广计划id")
     fail_talent_appids: Optional[list[JSONValue]] = Field(
         None, description="更新失败的达人appid列表"
     )
 
 
-class ListSpupromotionplansList(BaseResponse):
+class ListSpuPromotionPlansList(BaseResponse):
     promotion_plan_id: Optional[Union[int, None]] = Field(
         None, description="推广计划id"
     )
@@ -119,17 +119,17 @@ class ListSpupromotionplansList(BaseResponse):
     )
 
 
-class ListSpupromotionplansResponse(BaseResponse):
+class ListSpuPromotionPlansResponse(BaseResponse):
     total_num: Optional[int] = Field(None, description="商品总数")
     continue_flag: Optional[bool] = Field(
         None, description="后面是否还有（true: 还有内容; false: 已结束）"
     )
-    list: Optional[List[ListSpupromotionplansList]] = Field(
+    list: Optional[List[ListSpuPromotionPlansList]] = Field(
         None, description="商品信息列表"
     )
 
 
-class ListSpupromotiontalentsListCommissionInfo(BaseResponse):
+class ListSpuPromotionTalentsListCommissionInfo(BaseResponse):
     promotion_plan_id: Optional[int] = Field(None, description="推广计划id")
     promotion_plan_type: Optional[int] = Field(None, description="推广计划类型")
     ratio: Optional[JSONNumber] = Field(
@@ -137,22 +137,22 @@ class ListSpupromotiontalentsListCommissionInfo(BaseResponse):
     )
 
 
-class ListSpupromotiontalentsList(BaseResponse):
-    base_talent_info: Optional[ListSpupromotiontalentsListBaseTalentInfo] = Field(
+class ListSpuPromotionTalentsList(BaseResponse):
+    base_talent_info: Optional[ListSpuPromotionTalentsListBaseTalentInfo] = Field(
         None, description="带货者基础信息"
     )
-    commission_info: Optional[ListSpupromotiontalentsListCommissionInfo] = Field(
+    commission_info: Optional[ListSpuPromotionTalentsListCommissionInfo] = Field(
         None, description="带货者佣金信息"
     )
     talent_relation_status: Optional[int] = Field(None, description="带货者推广状态")
 
 
-class ListSpupromotiontalentsResponse(BaseResponse):
+class ListSpuPromotionTalentsResponse(BaseResponse):
     total_num: Optional[int] = Field(None, description="商品总数")
     continue_flag: Optional[bool] = Field(
         None, description="后面是否还有（true: 还有内容; false: 已结束）"
     )
-    list: Optional[List[ListSpupromotiontalentsList]] = Field(
+    list: Optional[List[ListSpuPromotionTalentsList]] = Field(
         None, description="商品信息列表"
     )
 
@@ -202,7 +202,7 @@ class GetItemListRequest(BaseRequest):
     type: Optional[int] = Field(None, description="业务类型。")
 
 
-class UpditemRequest(BaseRequest):
+class UpdItemRequest(BaseRequest):
     type: int = Field(description="获取商品推广类别。")
     product_id: int = Field(description="商品id，可从获取联盟商品推广列表接口中获取。")
     promotion_plan_id: int = Field(description="推广计划id。")
@@ -215,14 +215,14 @@ class UpditemRequest(BaseRequest):
     )
 
 
-class ListSpupromotionplansRequest(BaseRequest):
+class ListSpuPromotionPlansRequest(BaseRequest):
     product_id: int = Field(description="商品id。")
     page_index: int = Field(1, ge=1, description="页面下标，下标从1开始，默认为1。")
     page_size: int = Field(le=20, description="单页带货者数（不超过20）。")
     promotion_plan_type: Optional[int] = Field(None, description="推广计划类型。")
 
 
-class ListSpupromotiontalentsRequest(BaseRequest):
+class ListSpuPromotionTalentsRequest(BaseRequest):
     product_id: int = Field(description="商品id。")
     page_index: int = Field(1, ge=1, description="页面下标，下标从1开始，默认为1。")
     page_size: int = Field(le=10, description="单页带货者数（不超过10）。")

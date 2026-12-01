@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONVa
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class CityServiceGetMedrealnameResponse(BaseResponse):
+class CityServiceGetMedRealNameResponse(BaseResponse):
     cipher_real_name: Optional[str] = Field(
         None, description="加密后的实名信息，base64后的加密信息"
     )
@@ -28,15 +28,15 @@ class CityServiceGetMsgRelationResponse(BaseResponse):
     err_msg: Optional[str] = Field(None, description="业务错误说明")
 
 
-class IntpEldermedGetHospnoticelistNoticeList(BaseResponse):
+class IntpElderMedGetHospNoticeListNoticeList(BaseResponse):
     notice_id: Optional[int] = Field(None, description="公告ID")
     content: Optional[str] = Field(None, description="公告内容")
     status: Optional[str] = Field(None, description="公告状态")
     preview_openid: Optional[list[str]] = Field(None, description="预览用户的 OpenID")
 
 
-class IntpEldermedGetHospnoticelistResponse(BaseResponse):
-    notice_list: Optional[list[IntpEldermedGetHospnoticelistNoticeList]] = Field(
+class IntpElderMedGetHospNoticeListResponse(BaseResponse):
+    notice_list: Optional[list[IntpElderMedGetHospNoticeListNoticeList]] = Field(
         None, description="公告列表"
     )
     preview_openid: Optional[list[JSONValue]] = Field(
@@ -44,7 +44,7 @@ class IntpEldermedGetHospnoticelistResponse(BaseResponse):
     )
 
 
-class IntpEldermedPublichopsnoticeResponse(BaseResponse):
+class IntpElderMedPublicHopsNoticeResponse(BaseResponse):
     notice_id: Optional[int] = Field(None, description="公告ID")
 
 
@@ -52,11 +52,11 @@ class PreviewHopsNoticeResponse(BaseResponse):
     notice_id: Optional[int] = Field(None, description="草稿ID")
 
 
-class SetHopsnoticeResponse(BaseResponse):
+class SetHopsNoticeResponse(BaseResponse):
     notice_id: Optional[int] = Field(None, description="草稿ID")
 
 
-class CityServiceGetMedrealnameRequest(BaseRequest):
+class CityServiceGetMedRealNameRequest(BaseRequest):
     app_id: str = Field(description="业务方appid。")
     open_id: str = Field(description="微信用户openid。")
     wxmed_authcode: str = Field(
@@ -69,12 +69,12 @@ class CityServiceGetMsgRelationRequest(BaseRequest):
     open_id: str = Field(description="微信用户openid。")
 
 
-class IntpEldermedGetHospnoticelistRequest(BaseRequest):
+class IntpElderMedGetHospNoticeListRequest(BaseRequest):
     app_id: str = Field(description="业务方公众号的appid。")
     notice_type: int = Field(description="公告类型。")
 
 
-class IntpEldermedPublichopsnoticeRequest(BaseRequest):
+class IntpElderMedPublicHopsNoticeRequest(BaseRequest):
     app_id: str = Field(description="业务方公众号的appid。")
     notice_type: int = Field(description="公告类型。")
     notice_id: int = Field(description="公告ID。")
@@ -88,7 +88,7 @@ class PreviewHopsNoticeRequest(BaseRequest):
     operation: int = Field(description="操作类型。")
 
 
-class SetHopsnoticeRequest(BaseRequest):
+class SetHopsNoticeRequest(BaseRequest):
     app_id: str = Field(description="业务方公众号的appid。")
     notice_type: int = Field(description="公告类型。")
     notice_content: str = Field(

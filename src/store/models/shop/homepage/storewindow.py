@@ -29,16 +29,16 @@ class GetStoreWindowProductListRequest(BaseRequest):
     next_key: Optional[str] = Field(None, description="翻页上下文，由上次请求返回。")
 
 
-class ReorderstorewindowproductRequest(BaseRequest):
+class ReorderStoreWindowProductRequest(BaseRequest):
     product_id: str = Field(description="商品 ID。")
     index_num: int = Field(description="商品重新排序后的新序号，最大移动步长为 500。")
 
 
-class HidestorewindowproductRequest(BaseRequest):
+class HideStoreWindowProductRequest(BaseRequest):
     product_id: str = Field(description="商品 ID。")
     is_set_hide: int = Field(description="是否隐藏。1=隐藏，0=取消隐藏。")
 
 
-class SettopstorewindowproductRequest(BaseRequest):
+class SetTopStoreWindowProductRequest(BaseRequest):
     product_id: str = Field(description="商品 ID。")
     is_set_top: int = Field(description="是否置顶。1=置顶，0=取消置顶。")

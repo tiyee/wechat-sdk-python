@@ -65,7 +65,7 @@ class GetMediaResponse(BaseResponse):
     video_url: Optional[str] = Field(None, description="视频消息素材下载地址")
 
 
-class GetOnlinekflistKfOnlineList(BaseResponse):
+class GetOnlineKfListKfOnlineList(BaseResponse):
     kf_account: Optional[str] = Field(
         None, description="完整客服账号，格式为：账号前缀@公众号微信号"
     )
@@ -79,8 +79,8 @@ class GetOnlinekflistKfOnlineList(BaseResponse):
     kf_openid: Optional[str] = Field(None, description="客服openid")
 
 
-class GetOnlinekflistResponse(BaseResponse):
-    kf_online_list: Optional[list[GetOnlinekflistKfOnlineList]] = Field(
+class GetOnlineKfListResponse(BaseResponse):
+    kf_online_list: Optional[list[GetOnlineKfListKfOnlineList]] = Field(
         None, description="在线客服列表"
     )
 
@@ -91,7 +91,7 @@ class UploadTempMediaResponse(BaseResponse):
     created_at: Optional[int] = Field(None, description="上传时间戳")
 
 
-class AddkfaccountRequest(BaseRequest):
+class AddKfAccountRequest(BaseRequest):
     kf_account: str = Field(
         pattern=r"^[A-Za-z0-9_]{1,10}@[^@]{1,30}$",
         description="完整客服账号，格式为：账号前缀@公众号微信号，账号前缀最多10个字符，必须是英文、数字字符或者下划线，后缀为公众号微信号，长度不超过30个字符。",
@@ -103,7 +103,7 @@ class AddkfaccountRequest(BaseRequest):
     )
 
 
-class DelkfaccountRequest(BaseRequest):
+class DelKfAccountRequest(BaseRequest):
     kf_account: str = Field(description="完整客服帐号，格式为：帐号前缀@公众号微信号。")
     business_id: Optional[str] = Field(
         None,

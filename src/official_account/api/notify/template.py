@@ -24,7 +24,7 @@ from ...base_api import OfficialAccountAPI
 
 class TemplateAPI(OfficialAccountAPI):
     @validate_request
-    def addtemplate(
+    def add_template(
         self, template_id_short: str, keyword_name_list: list[str]
     ) -> AddTemplateResponse:
         """接口英文名：addTemplate
@@ -52,7 +52,7 @@ class TemplateAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def deletetemplate(self, template_id: str) -> StatusResponse:
+    def delete_template(self, template_id: str) -> StatusResponse:
         """接口英文名：deleteTemplate
 
         该接口用于根据模板 ID 删除账号已选用的消息模板。
@@ -74,7 +74,7 @@ class TemplateAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getalltemplates(self) -> GetAllTemplatesResponse:
+    def get_all_templates(self) -> GetAllTemplatesResponse:
         """接口英文名：getAllTemplates
 
         该接口用于列出当前账号已选用的消息模板。
@@ -93,7 +93,7 @@ class TemplateAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getindustry(self) -> GetIndustryResponse:
+    def get_industry(self) -> GetIndustryResponse:
         """接口英文名：getIndustry
 
         该接口用于查询服务号为模板消息设置的所属行业。
@@ -112,7 +112,7 @@ class TemplateAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def queryblocktmplmsg(
+    def query_block_tmpl_msg(
         self, tmpl_msg_id: str, largest_id: int, limit: int
     ) -> QueryBlockTmplMsgResponse:
         """接口英文名：queryBlockTmplMsg
@@ -142,7 +142,7 @@ class TemplateAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def sendtemplatemessage(
+    def send_template_message(
         self,
         touser: str,
         template_id: str,
@@ -195,7 +195,7 @@ class TemplateAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def setindustry(self, industry_id1: str, industry_id2: str) -> StatusResponse:
+    def set_industry(self, industry_id1: str, industry_id2: str) -> StatusResponse:
         """接口英文名：setIndustry
 
         该接口用于设置服务号模板消息所属的行业。

@@ -77,7 +77,7 @@ class RegisterBusinessRequest(BaseRequest):
     )
 
 
-class UpdatebusinessRequest(BaseRequest):
+class UpdateBusinessRequest(BaseRequest):
     business_id: str = Field(description="创建商户时得到的商户id。")
     nickname: Optional[Annotated[str, text_width(4, 30)]] = Field(
         None,

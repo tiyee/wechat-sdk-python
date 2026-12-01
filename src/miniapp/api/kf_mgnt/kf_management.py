@@ -11,13 +11,13 @@ from wechat_sdk.miniapp.models.kf_mgnt.kf_management import (
     RegisterBusinessRequest,
     RegisterBusinessResponse,
     StatusResponse,
-    UpdatebusinessRequest,
+    UpdateBusinessRequest,
 )
 
 
 class KfManagementAPI(MiniAppAPI):
     @validate_request
-    def getbusiness(
+    def get_business(
         self,
         *,
         business_id: Optional[str] = None,
@@ -49,7 +49,7 @@ class KfManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def listbusiness(self, offset: int, count: int) -> ListBusinessResponse:
+    def list_business(self, offset: int, count: int) -> ListBusinessResponse:
         """接口英文名：listbusiness
 
         该接口用于客服子商户拉取多个商户信息。
@@ -74,7 +74,7 @@ class KfManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def registerbusiness(
+    def register_business(
         self,
         account_name: str,
         nickname: str,
@@ -115,7 +115,7 @@ class KfManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatebusiness(
+    def update_business(
         self,
         business_id: str,
         *,
@@ -143,7 +143,7 @@ class KfManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/business/update",
-            json=UpdatebusinessRequest(
+            json=UpdateBusinessRequest(
                 business_id=business_id, nickname=nickname, icon_media_id=icon_media_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

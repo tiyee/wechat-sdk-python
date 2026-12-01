@@ -7,15 +7,15 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.stores.miniapp import (
     AddEntityShopRequest,
     AddEntityShopResponse,
-    ApplywxastoreRequest,
-    CreateNewpoidRequest,
-    CreateNewpoidResponse,
+    ApplyWxaStoreRequest,
+    CreateNewPoiIdRequest,
+    CreateNewPoiIdResponse,
     GetDistrictListResponse,
     GetWxaStoreAuditInfoRequest,
     GetWxaStoreAuditInfoResponse,
-    GetWxastorecatelistResponse,
-    ModifywxastoreRequest,
-    NewdelpoiRequest,
+    GetWxaStoreCateListResponse,
+    ModifyWxaStoreRequest,
+    NewDelPoiRequest,
     NewGetPoiListRequest,
     NewGetPoiListResponse,
     NewGetPoiRequest,
@@ -32,7 +32,7 @@ from ...base_api import OfficialAccountAPI
 
 class MiniAppAPI(OfficialAccountAPI):
     @validate_request
-    def addentityshop(
+    def add_entity_shop(
         self,
         map_poi_id: str,
         pic_list: str,
@@ -95,7 +95,7 @@ class MiniAppAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def applywxastore(
+    def apply_wxa_store(
         self,
         first_catid: int,
         second_catid: int,
@@ -139,7 +139,7 @@ class MiniAppAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/wxa/apply_merchant",
-            json=ApplywxastoreRequest(
+            json=ApplyWxaStoreRequest(
                 first_catid=first_catid,
                 second_catid=second_catid,
                 headimg_mediaid=headimg_mediaid,
@@ -153,7 +153,7 @@ class MiniAppAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def createnewpoid(
+    def create_new_poi_id(
         self,
         name: str,
         longitude: str,
@@ -169,7 +169,7 @@ class MiniAppAPI(OfficialAccountAPI):
         introduct: str,
         districtid: str,
         poi_id: str,
-    ) -> CreateNewpoidResponse:
+    ) -> CreateNewPoiIdResponse:
         """接口英文名：createnewpoid
 
         该接口用于在腾讯地图中创建门店地点。
@@ -202,8 +202,8 @@ class MiniAppAPI(OfficialAccountAPI):
         :type districtid: str
         :param poi_id: 如果是迁移门店， 必须填 poi_id字段。
         :type poi_id: str
-        :returns: CreateNewpoidResponse 对象，业务结果位于 data，其中的字段有 base_id、rich_id。
-        :rtype: CreateNewpoidResponse
+        :returns: CreateNewPoiIdResponse 对象，业务结果位于 data，其中的字段有 base_id、rich_id。
+        :rtype: CreateNewPoiIdResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_createnewpoid.html
@@ -214,7 +214,7 @@ class MiniAppAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/wxa/create_map_poi",
-            json=CreateNewpoidRequest(
+            json=CreateNewPoiIdRequest(
                 name=name,
                 longitude=longitude,
                 latitude=latitude,
@@ -230,11 +230,11 @@ class MiniAppAPI(OfficialAccountAPI):
                 districtid=districtid,
                 poi_id=poi_id,
             ).to_payload(),
-            result_processor=response_parser(CreateNewpoidResponse),
+            result_processor=response_parser(CreateNewPoiIdResponse),
         )
 
     @validate_request
-    def getdistrictlist(self) -> GetDistrictListResponse:
+    def get_district_list(self) -> GetDistrictListResponse:
         """接口英文名：getdistrictlist
 
         该接口用于查询门店地址所需的省、市、区信息。
@@ -255,7 +255,7 @@ class MiniAppAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getwxastoreauditinfo(
+    def get_wxa_store_audit_info(
         self, *, audit_id: Optional[int] = None
     ) -> GetWxaStoreAuditInfoResponse:
         """接口英文名：getwxastoreauditinfo
@@ -284,13 +284,13 @@ class MiniAppAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getwxastorecatelist(self) -> GetWxastorecatelistResponse:
+    def get_wxa_store_cate_list(self) -> GetWxaStoreCateListResponse:
         """接口英文名：getwxastorecatelist
 
         该接口用于查询门店小程序可选类目及相应资质要求。
 
-        :returns: GetWxastorecatelistResponse 对象，业务结果位于 data，其中的字段有 all_category_info。
-        :rtype: GetWxastorecatelistResponse
+        :returns: GetWxaStoreCateListResponse 对象，业务结果位于 data，其中的字段有 all_category_info。
+        :rtype: GetWxaStoreCateListResponse
 
         适用账号：公众号（可调用）、服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_getwxastorecatelist.html
@@ -301,11 +301,11 @@ class MiniAppAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/wxa/get_merchant_category",
-            result_processor=response_parser(GetWxastorecatelistResponse),
+            result_processor=response_parser(GetWxaStoreCateListResponse),
         )
 
     @validate_request
-    def modifywxastore(self, headimg_mediaid: str, intro: str) -> StatusResponse:
+    def modify_wxa_store(self, headimg_mediaid: str, intro: str) -> StatusResponse:
         """接口英文名：modifywxastore
 
         该接口用于修改门店小程序的头像或简介。
@@ -326,14 +326,14 @@ class MiniAppAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/wxa/modify_merchant",
-            json=ModifywxastoreRequest(
+            json=ModifyWxaStoreRequest(
                 headimg_mediaid=headimg_mediaid, intro=intro
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def newdelpoi(self, poi_id: str) -> StatusResponse:
+    def new_del_poi(self, poi_id: str) -> StatusResponse:
         """接口英文名：newdelpoi
 
         该接口用于删除门店小程序中的指定门店。
@@ -352,12 +352,12 @@ class MiniAppAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/wxa/del_store",
-            json=NewdelpoiRequest(poi_id=poi_id).to_payload(),
+            json=NewDelPoiRequest(poi_id=poi_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def newgetpoi(self, poi_id: str) -> NewGetPoiResponse:
+    def new_get_poi(self, poi_id: str) -> NewGetPoiResponse:
         """接口英文名：newgetpoi
 
         该接口用于查询门店小程序中指定门店的详细信息。
@@ -381,7 +381,7 @@ class MiniAppAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def newgetpoilist(self, offset: int, limit: int) -> NewGetPoiListResponse:
+    def new_get_poi_list(self, offset: int, limit: int) -> NewGetPoiListResponse:
         """接口英文名：newgetpoilist
 
         该接口用于分页查询门店小程序中的门店列表。
@@ -407,7 +407,7 @@ class MiniAppAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def newupdatepoi(
+    def new_update_poi(
         self,
         poi_id: str,
         pic_list: str,
@@ -458,7 +458,7 @@ class MiniAppAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def poilistsearch(self, districtid: int, keyword: str) -> PoiListSearchResponse:
+    def poi_list_search(self, districtid: int, keyword: str) -> PoiListSearchResponse:
         """接口英文名：poilistsearch
 
         该接口用于搜索地图上的门店地点信息。

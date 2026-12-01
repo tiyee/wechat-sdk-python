@@ -15,7 +15,7 @@ from wechat_sdk.core.responses import response_parser
 
 class LeadsLiveAPI(ChannelsAPI):
     @validate_request
-    def getfinderattrbyappid(self) -> GetFinderAttrByAppIDResponse:
+    def get_finder_attr_by_app_id(self) -> GetFinderAttrByAppIDResponse:
         """接口英文名：getfinderattrbyappid
 
         该接口用于获取视频号账号信息。
@@ -33,7 +33,7 @@ class LeadsLiveAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getfinderlivedatalist(
+    def get_finder_live_data_list(
         self,
         *,
         start_time: Optional[int] = None,
@@ -65,7 +65,7 @@ class LeadsLiveAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getfinderliveleadsdata(
+    def get_finder_live_leads_data(
         self, *, start_time: int, end_time: int, source_type: Optional[int] = None
     ) -> GetFinderLiveLeadsDataResponse:
         """接口英文名：getfinderliveleadsdata

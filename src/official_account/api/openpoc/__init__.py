@@ -6,7 +6,7 @@ from .image import ImageAPI
 from .ocr import OCRAPI
 
 
-class Openpoc:
+class OpenPoc:
     def __init__(self, client: BaseWeChatClient) -> None:
         self.ai = AIAPI(client)
         self.image = ImageAPI(client)

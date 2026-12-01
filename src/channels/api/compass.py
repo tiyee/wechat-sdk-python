@@ -15,7 +15,7 @@ from wechat_sdk.core.responses import response_parser
 
 class CompassAPI(ChannelsAPI):
     @validate_request
-    def getfinderoverall(self, *, ds: str) -> GetFinderOverallResponse:
+    def get_finder_overall(self, *, ds: str) -> GetFinderOverallResponse:
         """接口英文名：getfinderoverall
 
         该接口用于获取电商概览数据。
@@ -35,7 +35,7 @@ class CompassAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getfinderproductdata(self, *, ds: str) -> GetFinderProductDataResponse:
+    def get_finder_product_data(self, *, ds: str) -> GetFinderProductDataResponse:
         """接口英文名：getfinderproductdata
 
         该接口用于获取带货商品数据。
@@ -55,7 +55,7 @@ class CompassAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getfinderproductlist(self, *, ds: str) -> GetFinderProductListResponse:
+    def get_finder_product_list(self, *, ds: str) -> GetFinderProductListResponse:
         """接口英文名：getfinderproductlist
 
         该接口用于获取带货商品列表。
@@ -75,7 +75,7 @@ class CompassAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getfindersaleprofiledata(
+    def get_finder_sale_profile_data(
         self, *, ds: str, type: int
     ) -> GetFinderSaleProfileDataResponse:
         """接口英文名：getfindersaleprofiledata

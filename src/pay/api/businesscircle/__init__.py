@@ -6,7 +6,7 @@ from .user_authorizations import UserAuthorizationsAPI
 from .users import UsersAPI
 
 
-class BusinesscircleAPI(PayResource):
+class BusinessCircleAPI(PayResource):
     def _init_children(self) -> None:
         self.parkings = ParkingsAPI(self.client)
         self.points = PointsAPI(self.client)

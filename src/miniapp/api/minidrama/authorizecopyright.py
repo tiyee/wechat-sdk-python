@@ -15,9 +15,9 @@ from wechat_sdk.miniapp.models.minidrama.authorizecopyright import (
 )
 
 
-class AuthorizecopyrightAPI(MiniAppAPI):
+class AuthorizeCopyrightAPI(MiniAppAPI):
     @validate_request
-    def authorizecopyright(
+    def authorize_copyright(
         self,
         authorization_type: int,
         *,
@@ -62,7 +62,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deauthorizecopyright(
+    def deauthorize_copyright(
         self,
         authorization_type: int,
         *,
@@ -103,7 +103,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getcopyrightauthorizationlist(
+    def get_copyright_authorization_list(
         self,
         *,
         authorization_type: Optional[int] = 0,
@@ -152,7 +152,7 @@ class AuthorizecopyrightAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getcopyrightauthorizedlist(
+    def get_copyright_authorized_list(
         self,
         *,
         authorizer_appid: Optional[str] = None,

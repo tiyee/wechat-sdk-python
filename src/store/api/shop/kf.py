@@ -14,7 +14,7 @@ class KfAPI(StoreAPI):
     DOWNLOAD_HOST = "channels.weixin.qq.com"
 
     @validate_request
-    def cosupload(
+    def cos_upload(
         self, *, msg_type: str, open_id: str, file: Upload
     ) -> CosUploadResponse:
         """接口英文名：cosupload
@@ -43,7 +43,7 @@ class KfAPI(StoreAPI):
         )
 
     @validate_request
-    def sendmsg(
+    def send_msg(
         self,
         *,
         open_id: str,

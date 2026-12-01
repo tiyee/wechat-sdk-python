@@ -112,7 +112,7 @@ class FreePublishSubmitRequest(BaseRequest):
     media_id: str = Field(description="要发布的草稿的media_id。")
 
 
-class FreepublishDeleteRequest(BaseRequest):
+class FreePublishDeleteRequest(BaseRequest):
     article_id: str = Field(description="成功发布时返回的 article_id。")
     index: Optional[int] = Field(
         0,
@@ -120,5 +120,5 @@ class FreepublishDeleteRequest(BaseRequest):
     )
 
 
-class FreepublishGetarticleRequest(BaseRequest):
+class FreePublishGetArticleRequest(BaseRequest):
     article_id: str = Field(description="要获取的草稿的article_id。")

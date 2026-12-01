@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONVa
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetCcommentListParams(BaseRequest):
+class GetCCommentListParams(BaseRequest):
     startTime: str = Field(description="查询时间段的开始时间")
     endTime: str = Field(description="查询时间段的结束时间")
     filterType: Optional[Literal[1, 2, 3, 4, 5, 6]] = Field(
@@ -25,7 +25,7 @@ class CommentIdParams(BaseRequest):
     commentId: str = Field(min_length=1, description="评价的 id")
 
 
-class AddCommenTreplyResponse(BaseResponse):
+class AddCommentReplyResponse(BaseResponse):
     success: Optional[bool] = Field(None, description="请求是否成功状态")
 
 
@@ -37,7 +37,7 @@ class ConfirmCompromiseResponse(BaseResponse):
     success: Optional[bool] = Field(None, description="请求是否成功状态")
 
 
-class DeleteCommenTreplyResponse(BaseResponse):
+class DeleteCommentReplyResponse(BaseResponse):
     success: Optional[bool] = Field(None, description="请求是否成功状态")
 
 
@@ -45,26 +45,26 @@ class DeleteReplyResponse(BaseResponse):
     success: Optional[bool] = Field(None, description="请求是否成功状态")
 
 
-class GetCcommentListCommentListOrderInfo(BaseResponse):
+class GetCCommentListCommentListOrderInfo(BaseResponse):
     busiOrderId: Optional[str] = Field(
         None,
         description="商户单号：商户系统内部订单号，只能是数字、大小写字母_-*且在同一个商户号下唯一",
     )
 
 
-class GetCcommentListCommentListUserInfo(BaseResponse):
+class GetCCommentListCommentListUserInfo(BaseResponse):
     openid: Optional[str] = Field(None, description="评价用户openid")
     headImg: Optional[str] = Field(None, description="评价用户的头像")
     nickName: Optional[str] = Field(None, description="评价用户的昵称")
 
 
-class GetCcommentListCommentListBizInfo(BaseResponse):
+class GetCCommentListCommentListBizInfo(BaseResponse):
     appid: Optional[str] = Field(None, description="商家小程序的appid")
     headImg: Optional[str] = Field(None, description="商家小程序的头像")
     nickName: Optional[str] = Field(None, description="商家小程序的昵称")
 
 
-class GetCcommentListCommentListContentMedia(BaseResponse):
+class GetCCommentListCommentListContentMedia(BaseResponse):
     img: Optional[str] = Field(None, description="图片cdn")
     thumbImg: Optional[str] = Field(None, description="缩略图cdn")
     video: Optional[str] = Field(
@@ -78,32 +78,32 @@ class GetCcommentListCommentListContentMedia(BaseResponse):
     )
 
 
-class GetCcommentListCommentListContent(BaseResponse):
+class GetCCommentListCommentListContent(BaseResponse):
     txt: Optional[str] = Field(None, description="评价内容")
-    media: Optional[list[GetCcommentListCommentListContentMedia]] = Field(
+    media: Optional[list[GetCCommentListCommentListContentMedia]] = Field(
         None,
         description="评价的媒体文件，如图片、视频, 视频跟图片只能存在一种，不同时存在，如果是图片可以有多张图，如果是视频只会有一个视频",
     )
 
 
-class GetCcommentListCommentListExtInfo(BaseResponse):
+class GetCCommentListCommentListExtInfo(BaseResponse):
     isAlreadySendTmpl: Optional[bool] = Field(
         None, description="是否已发过「差评客服会话」"
     )
 
 
-class GetCcommentListCommentListProductInfoProductList(BaseResponse):
+class GetCCommentListCommentListProductInfoProductList(BaseResponse):
     name: Optional[str] = Field(None, description="商品名")
     picUrl: Optional[str] = Field(None, description="商品图片")
 
 
-class GetCcommentListCommentListProductInfo(BaseResponse):
-    productList: Optional[list[GetCcommentListCommentListProductInfoProductList]] = (
+class GetCCommentListCommentListProductInfo(BaseResponse):
+    productList: Optional[list[GetCCommentListCommentListProductInfoProductList]] = (
         Field(None, description="商品列表")
     )
 
 
-class GetCcommentListCommentList(BaseResponse):
+class GetCCommentListCommentList(BaseResponse):
     commentId: Optional[str] = Field(None, description="评价id")
     amount: Optional[JSONNumber] = Field(None, description="金额,单位是分")
     orderId: Optional[str] = Field(None, description="订单id")
@@ -113,33 +113,33 @@ class GetCcommentListCommentList(BaseResponse):
         None,
         description="微信支付交易单号，一般以420开头，是微信支付接口文档中的transaction_id",
     )
-    orderInfo: Optional[GetCcommentListCommentListOrderInfo] = Field(
+    orderInfo: Optional[GetCCommentListCommentListOrderInfo] = Field(
         None, description="商家订单信息"
     )
-    userInfo: Optional[GetCcommentListCommentListUserInfo] = Field(
+    userInfo: Optional[GetCCommentListCommentListUserInfo] = Field(
         None, description="评价用户信息"
     )
-    bizInfo: Optional[GetCcommentListCommentListBizInfo] = Field(
+    bizInfo: Optional[GetCCommentListCommentListBizInfo] = Field(
         None, description="商家小程序信息"
     )
     score: Optional[JSONNumber] = Field(None, description="评价分数（每100分对应1星）")
-    content: Optional[GetCcommentListCommentListContent] = Field(
+    content: Optional[GetCCommentListCommentListContent] = Field(
         None, description="评价内容"
     )
-    extInfo: Optional[GetCcommentListCommentListExtInfo] = Field(
+    extInfo: Optional[GetCCommentListCommentListExtInfo] = Field(
         None, description="评价额外信息"
     )
-    productInfo: Optional[GetCcommentListCommentListProductInfo] = Field(
+    productInfo: Optional[GetCCommentListCommentListProductInfo] = Field(
         None, description="评价商品信息"
     )
 
 
-class GetCcommentListResponse(BaseResponse):
+class GetCCommentListResponse(BaseResponse):
     offset: Optional[int] = Field(
         None, description="查询的偏移数（从offset开始计数拉取)"
     )
     total: Optional[int] = Field(None, description="评价总数")
-    commentList: Optional[list[GetCcommentListCommentList]] = Field(
+    commentList: Optional[list[GetCCommentListCommentList]] = Field(
         None, description="评价的列表"
     )
 
@@ -150,24 +150,24 @@ class GetCommentInfoInfoContent(BaseResponse):
     orderId: Optional[str] = Field(None, description="订单id")
     createTime: Optional[str] = Field(None, description="创建时间，单位是秒")
     payTime: Optional[str] = Field(None, description="支付时间，单位是秒")
-    orderInfo: Optional[GetCcommentListCommentListOrderInfo] = Field(
+    orderInfo: Optional[GetCCommentListCommentListOrderInfo] = Field(
         None, description="商家订单信息"
     )
-    productInfo: Optional[GetCcommentListCommentListProductInfo] = Field(
+    productInfo: Optional[GetCCommentListCommentListProductInfo] = Field(
         None, description="评价商品信息"
     )
     wxPayId: Optional[str] = Field(
         None,
         description="微信支付交易单号，一般以420开头，是微信支付接口文档中的transaction_id",
     )
-    userInfo: Optional[GetCcommentListCommentListUserInfo] = Field(
+    userInfo: Optional[GetCCommentListCommentListUserInfo] = Field(
         None, description="评价用户信息"
     )
-    bizInfo: Optional[GetCcommentListCommentListBizInfo] = Field(
+    bizInfo: Optional[GetCCommentListCommentListBizInfo] = Field(
         None, description="商家小程序信息"
     )
     score: Optional[str] = Field(None, description="评价分数，每100分对应1星")
-    content: Optional[GetCcommentListCommentListContent] = Field(
+    content: Optional[GetCCommentListCommentListContent] = Field(
         None, description="评价内容"
     )
 
@@ -194,7 +194,7 @@ class GetCommentInfoProcessInfo(BaseResponse):
 
 class GetCommentInfoOldCommentContent(BaseResponse):
     ext: Optional[str] = Field(None, description="评价的文本内容")
-    media: Optional[list[GetCcommentListCommentListContentMedia]] = Field(
+    media: Optional[list[GetCCommentListCommentListContentMedia]] = Field(
         None, description="评价的多媒体内容,跟上面提到的媒体结构一致"
     )
 
@@ -220,59 +220,59 @@ class GetCommentInfoResponse(BaseResponse):
     )
 
 
-class GetCommenTreplyListListReplyReplyContent(BaseResponse):
+class GetCommentReplyListListReplyReplyContent(BaseResponse):
     content: Optional[str] = Field(None, description="回复的内容")
 
 
-class GetCommenTreplyListListReplyReplyObject(BaseResponse):
+class GetCommentReplyListListReplyReplyObject(BaseResponse):
     nickname: Optional[str] = Field(None, description="用户的昵称")
     imgUrl: Optional[str] = Field(None, description="用户的头像")
 
 
-class GetCommenTreplyListListReply(BaseResponse):
+class GetCommentReplyListListReply(BaseResponse):
     commentId: Optional[str] = Field(None, description="评价id")
     replyId: Optional[str] = Field(None, description="评论id")
     createTime: Optional[str] = Field(None, description="创建时间，单位是秒")
     updateTime: Optional[str] = Field(None, description="更新时间，单位是秒")
-    replyContent: Optional[GetCommenTreplyListListReplyReplyContent] = Field(
+    replyContent: Optional[GetCommentReplyListListReplyReplyContent] = Field(
         None, description="回复"
     )
-    replyObject: Optional[GetCommenTreplyListListReplyReplyObject] = Field(
+    replyObject: Optional[GetCommentReplyListListReplyReplyObject] = Field(
         None, description="评论的内容"
     )
 
 
-class GetCommenTreplyListListCommentReplyListCommentReplyContent(BaseResponse):
+class GetCommentReplyListListCommentReplyListCommentReplyContent(BaseResponse):
     content: Optional[str] = Field(None, description="回复的内容")
 
 
-class GetCommenTreplyListListCommentReplyListCommentReplyObject(BaseResponse):
+class GetCommentReplyListListCommentReplyListCommentReplyObject(BaseResponse):
     nickname: Optional[str] = Field(None, description="用户的昵称")
     imgUrl: Optional[str] = Field(None, description="用户的头像")
 
 
-class GetCommenTreplyListListCommentReplyList(BaseResponse):
+class GetCommentReplyListListCommentReplyList(BaseResponse):
     commentId: Optional[str] = Field(None, description="评价id")
     commentReplyId: Optional[str] = Field(None, description="回复id")
     createTime: Optional[str] = Field(None, description="评价创建时间，单位是秒")
     updateTime: Optional[str] = Field(None, description="更新时间，单位是秒")
     commentReplyContent: Optional[
-        GetCommenTreplyListListCommentReplyListCommentReplyContent
+        GetCommentReplyListListCommentReplyListCommentReplyContent
     ] = Field(None, description="回复")
     commentReplyObject: Optional[
-        GetCommenTreplyListListCommentReplyListCommentReplyObject
+        GetCommentReplyListListCommentReplyListCommentReplyObject
     ] = Field(None, description="评论的内容")
 
 
-class GetCommenTreplyListList(BaseResponse):
-    reply: Optional[GetCommenTreplyListListReply] = Field(None, description="评论")
-    commentReplyList: Optional[list[GetCommenTreplyListListCommentReplyList]] = Field(
+class GetCommentReplyListList(BaseResponse):
+    reply: Optional[GetCommentReplyListListReply] = Field(None, description="评论")
+    commentReplyList: Optional[list[GetCommentReplyListListCommentReplyList]] = Field(
         None, description="回复（评论回复第二条及之后的所有集合）"
     )
 
 
-class GetCommenTreplyListResponse(BaseResponse):
-    list: Optional[GetCommenTreplyListList] = Field(
+class GetCommentReplyListResponse(BaseResponse):
+    list: Optional[GetCommentReplyListList] = Field(
         None, description="评论（评论回复第一条内容）"
     )
 
@@ -281,7 +281,7 @@ class ResetApiKfQuotaResponse(BaseResponse):
     success: Optional[bool] = Field(None, description="请求是否成功状态")
 
 
-class AddCommenTreplyRequest(BaseRequest):
+class AddCommentReplyRequest(BaseRequest):
     commentId: str = Field(description="评价的 id。")
     replyId: str = Field(description="评论的 id。")
     content: str = Field(description="回复评论的内容。")
@@ -300,7 +300,7 @@ class ConfirmCompromiseRequest(BaseRequest):
     content: str = Field(description="和解的文本内容。")
 
 
-class DeleteCommenTreplyRequest(BaseRequest):
+class DeleteCommentReplyRequest(BaseRequest):
     commentId: str = Field(description="评价的 id。")
     replyId: str = Field(description="评论的 id。")
     commentReplyId: str = Field(description="回复评论的 id。")

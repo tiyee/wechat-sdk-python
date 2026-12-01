@@ -24,7 +24,7 @@ class GetBalanceResponse(BaseResponse):
     sub_mchid: Optional[str] = Field(None, description="二级商户号")
 
 
-class GetBankacctAccountInfo(BaseResponse):
+class GetBankAcctAccountInfo(BaseResponse):
     bank_account_type: Optional[str] = Field(None, description="账户类型")
     account_bank: Optional[str] = Field(None, description="开户银行")
     bank_address_code: Optional[str] = Field(None, description="开户银行省市编码")
@@ -34,8 +34,8 @@ class GetBankacctAccountInfo(BaseResponse):
     account_name: Optional[str] = Field(None, description="账户名称")
 
 
-class GetBankacctResponse(BaseResponse):
-    account_info: Optional[GetBankacctAccountInfo] = Field(
+class GetBankAcctResponse(BaseResponse):
+    account_info: Optional[GetBankAcctAccountInfo] = Field(
         None, description="银行账户信息"
     )
 
@@ -126,7 +126,7 @@ class ListOrderFlowDataListProductList(BaseResponse):
     is_gift: Optional[bool] = Field(None, description="是否赠品")
 
 
-class ListOrderFlowDataListPostSetTlementExpense(BaseResponse):
+class ListOrderFlowDataListPostSettlementExpense(BaseResponse):
     buyer_refund_amount: Optional[JSONNumber] = Field(None, description="买家退款")
     platform_discount_refund_amount: Optional[JSONNumber] = Field(
         None, description="平台优惠退款金额"
@@ -255,7 +255,7 @@ class ListOrderFlowDataList(BaseResponse):
     pre_freight_refund_amount: Optional[JSONNumber] = Field(
         None, description="预付运费退回金额"
     )
-    post_settlement_expense: Optional[ListOrderFlowDataListPostSetTlementExpense] = (
+    post_settlement_expense: Optional[ListOrderFlowDataListPostSettlementExpense] = (
         Field(None, description="结算后支出")
     )
     refund_before_settlement: Optional[JSONNumber] = Field(
@@ -321,7 +321,7 @@ class GetWithdrawListRequest(BaseRequest):
     end_time: Optional[int] = Field(None, description="结束时间。")
 
 
-class SetbankacctRequest(BaseRequest):
+class SetBankAcctRequest(BaseRequest):
     account_info: JSONObject = Field(description="账号信息。")
 
 

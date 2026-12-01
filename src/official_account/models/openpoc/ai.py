@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class AddVoiceTorecoForTextParams(BaseRequest):
+class AddVoiceToRecoForTextParams(BaseRequest):
     format: Literal["mp3"] = Field(
         description="文件格式（只支持mp3，16k，单声道，最大1M）"
     )

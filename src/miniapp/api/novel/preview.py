@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.novel.preview import (
 
 class PreviewAPI(MiniAppAPI):
     @validate_request
-    def getpreviewsetting(self, book_id: str) -> GetPreviewSettingResponse:
+    def get_preview_setting(self, book_id: str) -> GetPreviewSettingResponse:
         """接口英文名：getPreviewSetting
 
         该接口用于预览设置获取。
@@ -34,7 +34,7 @@ class PreviewAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setpreviewsetting(self, setting: JSON) -> StatusResponse:
+    def set_preview_setting(self, setting: JSON) -> StatusResponse:
         """接口英文名：setPreviewSetting
 
         该接口用于预览设置修改。

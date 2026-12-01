@@ -5,13 +5,13 @@ from typing import Optional
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.fiscal_receipt import (
-    NotaxinvoicecreatecardInvoiceInfoRequest,
-    NotaxinvoicecreatecardRequest,
-    NotaxinvoicecreatecardResponse,
-    NotaxinvoicegetauthurlRequest,
-    NotaxinvoicegetauthurlResponse,
-    NotaxinvoiceinsertRequest,
-    NotaxinvoiceinsertResponse,
+    NoTaxInvoiceCreateCardInvoiceInfoRequest,
+    NoTaxInvoiceCreateCardRequest,
+    NoTaxInvoiceCreateCardResponse,
+    NoTaxInvoiceGetAuthUrlRequest,
+    NoTaxInvoiceGetAuthUrlResponse,
+    NoTaxInvoiceInsertRequest,
+    NoTaxInvoiceInsertResponse,
 )
 
 from ....core.request import JSON
@@ -21,9 +21,9 @@ from .platform import InvoicePlatformAPI
 
 class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
     @validate_request
-    def notaxinvoicecreatecard(
+    def no_tax_invoice_create_card(
         self, base_info: JSON, payee: str
-    ) -> NotaxinvoicecreatecardResponse:
+    ) -> NoTaxInvoiceCreateCardResponse:
         """接口英文名：notaxinvoicecreatecard
 
         该接口用于为执收单位创建财政电子票据模板。
@@ -35,8 +35,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         :type base_info: JSON
         :param payee: 收款方（开票方）全称，显示在财政电子票据详情内。
         :type payee: str
-        :returns: NotaxinvoicecreatecardResponse 对象中的 card_id 表示票据card_id。
-        :rtype: NotaxinvoicecreatecardResponse
+        :returns: NoTaxInvoiceCreateCardResponse 对象中的 card_id 表示票据card_id。
+        :rtype: NoTaxInvoiceCreateCardResponse
 
         适用账号：服务号（需申请）。
         按请求示例将 base_info、payee 包在 invoice_info 内。
@@ -46,16 +46,16 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         return self._request(
             "POST",
             "/nontax/createbillcard",
-            json=NotaxinvoicecreatecardRequest(
-                invoice_info=NotaxinvoicecreatecardInvoiceInfoRequest(
+            json=NoTaxInvoiceCreateCardRequest(
+                invoice_info=NoTaxInvoiceCreateCardInvoiceInfoRequest(
                     base_info=base_info, payee=payee
                 )
             ).to_payload(),
-            result_processor=response_parser(NotaxinvoicecreatecardResponse),
+            result_processor=response_parser(NoTaxInvoiceCreateCardResponse),
         )
 
     @validate_request
-    def notaxinvoicegetauthurl(
+    def no_tax_invoice_get_auth_url(
         self,
         s_pappid: str,
         order_id: str,
@@ -65,7 +65,7 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         ticket: str,
         *,
         redirect_url: Optional[str] = None,
-    ) -> NotaxinvoicegetauthurlResponse:
+    ) -> NoTaxInvoiceGetAuthUrlResponse:
         """接口英文名：notaxinvoicegetauthurl
 
         该接口用于获取供用户授权领取财政电子票据的页面链接。
@@ -84,8 +84,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         :type ticket: str
         :param redirect_url: 授权成功后跳转页面。
         :type redirect_url: Optional[str]
-        :returns: NotaxinvoicegetauthurlResponse 对象，包含 auth_url、expire_time。
-        :rtype: NotaxinvoicegetauthurlResponse
+        :returns: NoTaxInvoiceGetAuthUrlResponse 对象，包含 auth_url、expire_time。
+        :rtype: NoTaxInvoiceGetAuthUrlResponse
 
         适用账号：服务号（需申请）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_notaxinvoicegetauthurl.html
@@ -94,7 +94,7 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         return self._request(
             "POST",
             "/nontax/getbillauthurl",
-            json=NotaxinvoicegetauthurlRequest(
+            json=NoTaxInvoiceGetAuthUrlRequest(
                 s_pappid=s_pappid,
                 order_id=order_id,
                 money=money,
@@ -103,13 +103,13 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
                 redirect_url=redirect_url,
                 ticket=ticket,
             ).to_payload(),
-            result_processor=response_parser(NotaxinvoicegetauthurlResponse),
+            result_processor=response_parser(NoTaxInvoiceGetAuthUrlResponse),
         )
 
     @validate_request
-    def notaxinvoiceinsert(
+    def no_tax_invoice_insert(
         self, order_id: str, card_id: str, appid: str, card_ext: JSON
-    ) -> NotaxinvoiceinsertResponse:
+    ) -> NoTaxInvoiceInsertResponse:
         """接口英文名：notaxinvoiceinsert
 
         该接口用于将指定订单的财政电子票据放入已授权用户的微信卡包。
@@ -125,8 +125,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
             - user_card（对象，用户信息结构体）
 
         :type card_ext: JSON
-        :returns: NotaxinvoiceinsertResponse 对象，包含 code、openid。
-        :rtype: NotaxinvoiceinsertResponse
+        :returns: NoTaxInvoiceInsertResponse 对象，包含 code、openid。
+        :rtype: NoTaxInvoiceInsertResponse
 
         适用账号：服务号（需申请）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/FiscalReceipt/api_notaxinvoiceinsert.html
@@ -135,8 +135,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         return self._request(
             "POST",
             "/nontax/insertbill",
-            json=NotaxinvoiceinsertRequest(
+            json=NoTaxInvoiceInsertRequest(
                 order_id=order_id, card_id=card_id, appid=appid, card_ext=card_ext
             ).to_payload(),
-            result_processor=response_parser(NotaxinvoiceinsertResponse),
+            result_processor=response_parser(NoTaxInvoiceInsertResponse),
         )

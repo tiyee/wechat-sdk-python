@@ -12,23 +12,23 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.account import (
     GetBindShopPromoterListResponse,
     GetBindTalentListRequest,
     GetBindTalentListResponse,
-    GetPromoterregisterandbindstatusRequest,
-    GetPromoterregisterandbindstatusResponse,
-    MmecpromoterHeadsupplierUnbindPromoterRequest,
-    SetsharercommissioninfoRequest,
+    GetPromoterRegisterAndBindStatusRequest,
+    GetPromoterRegisterAndBindStatusResponse,
+    MmecPromoterHeadSupplierUnbindPromoterRequest,
+    SetSharerCommissionInfoRequest,
     StatusResponse,
 )
 
 
 class AccountAPI(StoreAPI):
     @validate_request
-    def getpromoterregisterandbindstatus(
+    def get_promoter_register_and_bind_status(
         self,
         *,
         is_simple_register: bool,
         sharer_openid: Optional[str] = None,
         sharer_appid: Optional[str] = None,
-    ) -> GetPromoterregisterandbindstatusResponse:
+    ) -> GetPromoterRegisterAndBindStatusResponse:
         """接口英文名：getpromoterregisterandbindstatus
 
         该接口用于获取推客的注册状态以及和机构的绑定状态。
@@ -39,24 +39,24 @@ class AccountAPI(StoreAPI):
         :type sharer_openid: Optional[str]
         :param sharer_appid: 推客在微信电商平台注册的身份标识，和 sharer_openid 二选一。
         :type sharer_appid: Optional[str]
-        :returns: GetPromoterregisterandbindstatusResponse 对象，包含 bind_status、register_status、register_business_type、register_query_string 等字段。
-        :rtype: GetPromoterregisterandbindstatusResponse
+        :returns: GetPromoterRegisterAndBindStatusResponse 对象，包含 bind_status、register_status、register_business_type、register_query_string 等字段。
+        :rtype: GetPromoterRegisterAndBindStatusResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/account/api_getpromoterregisterandbindstatus.md
         """
         return self._request(
             "POST",
             "/channels/ec/promoter/get_promoter_register_and_bind_status",
-            json=GetPromoterregisterandbindstatusRequest(
+            json=GetPromoterRegisterAndBindStatusRequest(
                 sharer_openid=sharer_openid,
                 sharer_appid=sharer_appid,
                 is_simple_register=is_simple_register,
             ).to_payload(),
-            result_processor=response_parser(GetPromoterregisterandbindstatusResponse),
+            result_processor=response_parser(GetPromoterRegisterAndBindStatusResponse),
         )
 
     @validate_request
-    def setsharercommissioninfo(
+    def set_sharer_commission_info(
         self, *, sharer_appid: str, commission_ratio: int, commission_type: int
     ) -> StatusResponse:
         """接口英文名：setsharercommissioninfo
@@ -77,7 +77,7 @@ class AccountAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/promoter/set_sharer_commission_info",
-            json=SetsharercommissioninfoRequest(
+            json=SetSharerCommissionInfoRequest(
                 sharer_appid=sharer_appid,
                 commission_ratio=commission_ratio,
                 commission_type=commission_type,
@@ -86,7 +86,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def getbindsharerlist(
+    def get_bind_sharer_list(
         self,
         *,
         page_size: int,
@@ -124,7 +124,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def mmecpromoter_headsupplier_unbind_promoter(
+    def mmec_promoter_head_supplier_unbind_promoter(
         self, *, sharer_appid: str
     ) -> StatusResponse:
         """接口英文名：mmecpromoter_headsupplier_unbind_promoter
@@ -141,7 +141,7 @@ class AccountAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/promoter/headsupplier_unbind_promoter",
-            json=MmecpromoterHeadsupplierUnbindPromoterRequest(
+            json=MmecPromoterHeadSupplierUnbindPromoterRequest(
                 sharer_appid=sharer_appid
             ).to_payload(),
             inject_access_token=False,
@@ -149,7 +149,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def getbindshoplist(
+    def get_bind_shop_list(
         self, *, page_size: int, next_key: Optional[str] = None
     ) -> GetBindShopListResponse:
         """接口英文名：getbindshoplist
@@ -175,7 +175,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def getbindshoppromoterlist(
+    def get_bind_shop_promoter_list(
         self, *, page_size: int, shop_appid: str, next_key: Optional[str] = None
     ) -> GetBindShopPromoterListResponse:
         """接口英文名：getbindshoppromoterlist
@@ -203,7 +203,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def getbindtalentlist(
+    def get_bind_talent_list(
         self,
         *,
         page_size: int,

@@ -12,7 +12,7 @@ from wechat_sdk.official_account.models.usermanage.tag import (
     DeleteTagRequest,
     GetTagFansRequest,
     GetTagFansResponse,
-    GetTagidListRequest,
+    GetTagIdListRequest,
     GetTagIdListResponse,
     GetTagsResponse,
     StatusResponse,
@@ -25,7 +25,7 @@ from ...base_api import OfficialAccountAPI
 
 class TagAPI(OfficialAccountAPI):
     @validate_request
-    def batchtagging(self, openid_list: list[str], tagid: int) -> StatusResponse:
+    def batch_tagging(self, openid_list: list[str], tagid: int) -> StatusResponse:
         """接口英文名：batchTagging
 
         该接口用于为一批用户添加指定标签。
@@ -51,7 +51,7 @@ class TagAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def batchuntagging(self, openid_list: list[str], tagid: int) -> StatusResponse:
+    def batch_untagging(self, openid_list: list[str], tagid: int) -> StatusResponse:
         """接口英文名：batchUntagging
 
         该接口用于为一批用户移除指定标签。
@@ -79,7 +79,7 @@ class TagAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def createtag(self, tag: JSON) -> CreateTagResponse:
+    def create_tag(self, tag: JSON) -> CreateTagResponse:
         """接口英文名：createTag
 
         该接口用于为当前账号创建用户标签。
@@ -106,7 +106,7 @@ class TagAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def deletetag(self, *, tag: Optional[JSON] = None) -> StatusResponse:
+    def delete_tag(self, *, tag: Optional[JSON] = None) -> StatusResponse:
         """接口英文名：deleteTag
 
         该接口用于删除指定的用户标签。
@@ -133,7 +133,7 @@ class TagAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def gettagfans(
+    def get_tag_fans(
         self,
         *,
         tagid: Optional[int] = None,
@@ -164,7 +164,7 @@ class TagAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def gettagidlist(self, openid: str) -> GetTagIdListResponse:
+    def get_tag_id_list(self, openid: str) -> GetTagIdListResponse:
         """接口英文名：getTagidList
 
         该接口用于查询指定用户已有的标签 ID 列表。
@@ -183,12 +183,12 @@ class TagAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/tags/getidlist",
-            json=GetTagidListRequest(openid=openid).to_payload(),
+            json=GetTagIdListRequest(openid=openid).to_payload(),
             result_processor=response_parser(GetTagIdListResponse),
         )
 
     @validate_request
-    def gettags(self) -> GetTagsResponse:
+    def get_tags(self) -> GetTagsResponse:
         """接口英文名：getTags
 
         该接口用于查询当前账号已创建的用户标签。
@@ -209,7 +209,7 @@ class TagAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def updatetag(self, tag: JSON) -> StatusResponse:
+    def update_tag(self, tag: JSON) -> StatusResponse:
         """接口英文名：updateTag
 
         该接口用于修改指定用户标签的名称。

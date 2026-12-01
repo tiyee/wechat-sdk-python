@@ -220,6 +220,6 @@ class GetPresentRequest(BaseRequest):
     present_order_id: str = Field(description="礼物单ID。")
 
 
-class SetPresentWishmessageRequest(BaseRequest):
+class SetPresentWishMessageRequest(BaseRequest):
     present_order_id: str = Field(description="礼物单ID。")
     wish_message: str = Field(description="祝福语信息。")

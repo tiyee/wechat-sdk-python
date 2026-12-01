@@ -5,16 +5,16 @@ from typing import Optional
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.leaving import (
-    ClosecommentRequest,
-    DelcommentRequest,
-    DelreplycommentRequest,
-    ElectcommentRequest,
+    CloseCommentRequest,
+    DelCommentRequest,
+    DelReplyCommentRequest,
+    ElectCommentRequest,
     ListCommentRequest,
     ListCommentResponse,
     OpenArticleCommentRequest,
-    ReplycommentRequest,
+    ReplyCommentRequest,
     StatusResponse,
-    UnelectcommentRequest,
+    UnelectCommentRequest,
 )
 
 from ..base_api import OfficialAccountAPI
@@ -22,7 +22,7 @@ from ..base_api import OfficialAccountAPI
 
 class LeavingAPI(OfficialAccountAPI):
     @validate_request
-    def closecomment(
+    def close_comment(
         self,
         msg_data_id: int,
         *,
@@ -48,12 +48,12 @@ class LeavingAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/comment/close",
-            json=ClosecommentRequest(msg_data_id=msg_data_id, index=index).to_payload(),
+            json=CloseCommentRequest(msg_data_id=msg_data_id, index=index).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def delcomment(
+    def del_comment(
         self,
         msg_data_id: int,
         user_comment_id: int,
@@ -82,14 +82,14 @@ class LeavingAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/comment/delete",
-            json=DelcommentRequest(
+            json=DelCommentRequest(
                 msg_data_id=msg_data_id, index=index, user_comment_id=user_comment_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def delreplycomment(
+    def del_reply_comment(
         self,
         msg_data_id: int,
         user_comment_id: int,
@@ -118,14 +118,14 @@ class LeavingAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/comment/reply/delete",
-            json=DelreplycommentRequest(
+            json=DelReplyCommentRequest(
                 msg_data_id=msg_data_id, index=index, user_comment_id=user_comment_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def electcomment(
+    def elect_comment(
         self,
         msg_data_id: int,
         user_comment_id: int,
@@ -154,14 +154,14 @@ class LeavingAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/comment/markelect",
-            json=ElectcommentRequest(
+            json=ElectCommentRequest(
                 msg_data_id=msg_data_id, index=index, user_comment_id=user_comment_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def listcomment(
+    def list_comment(
         self,
         msg_data_id: int,
         begin: int,
@@ -207,7 +207,7 @@ class LeavingAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def openarticlecomment(
+    def open_article_comment(
         self,
         msg_data_id: int,
         *,
@@ -240,7 +240,7 @@ class LeavingAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def replycomment(
+    def reply_comment(
         self,
         msg_data_id: int,
         user_comment_id: int,
@@ -272,7 +272,7 @@ class LeavingAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/comment/reply/add",
-            json=ReplycommentRequest(
+            json=ReplyCommentRequest(
                 msg_data_id=msg_data_id,
                 index=index,
                 user_comment_id=user_comment_id,
@@ -282,7 +282,7 @@ class LeavingAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def unelectcomment(
+    def unelect_comment(
         self,
         msg_data_id: int,
         user_comment_id: int,
@@ -311,7 +311,7 @@ class LeavingAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/comment/unmarkelect",
-            json=UnelectcommentRequest(
+            json=UnelectCommentRequest(
                 msg_data_id=msg_data_id, index=index, user_comment_id=user_comment_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

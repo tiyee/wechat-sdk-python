@@ -13,7 +13,7 @@ from wechat_sdk.miniapp.models.qrcode_link.url_link import (
 
 class UrlLinkAPI(MiniAppAPI):
     @validate_request
-    def generateurllink(
+    def generate_url_link(
         self,
         *,
         path: Optional[str] = None,
@@ -73,7 +73,7 @@ class UrlLinkAPI(MiniAppAPI):
         )
 
     @validate_request
-    def queryurllink(
+    def query_url_link(
         self,
         *,
         url_link: Optional[str] = None,

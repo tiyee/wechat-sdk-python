@@ -14,7 +14,7 @@ from ...base_api import OfficialAccountAPI
 
 class ShortenAPI(OfficialAccountAPI):
     @validate_request
-    def fetchshorten(self, short_key: str) -> FetchShortenResponse:
+    def fetch_shorten(self, short_key: str) -> FetchShortenResponse:
         """接口英文名：fetchShorten
 
         该接口用于根据短 key 取回此前托管的原始长信息。
@@ -36,7 +36,7 @@ class ShortenAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def genshortkey(
+    def gen_short_key(
         self, long_data: str, expire_seconds: int = 2592000
     ) -> GenShortKeyResponse:
         """接口英文名：genShortKey

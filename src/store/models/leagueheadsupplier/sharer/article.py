@@ -6,14 +6,14 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetShopmparticlelistArticleListArticleInfo(BaseResponse):
+class GetShopMpArticleListArticleListArticleInfo(BaseResponse):
     article_title: Optional[str] = Field(None, description="文章标题")
     cover_image: Optional[str] = Field(None, description="文章封面图")
     promoter_share_link: Optional[str] = Field(None, description="文章推广参数")
     article_url: Optional[str] = Field(None, description="文章 url 内容")
 
 
-class GetShopmparticlelistArticleListProductList(BaseResponse):
+class GetShopMpArticleListArticleListProductList(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品 id")
     product_name: Optional[str] = Field(None, description="商品名称")
     product_img_url: Optional[str] = Field(None, description="商品图片")
@@ -23,21 +23,21 @@ class GetShopmparticlelistArticleListProductList(BaseResponse):
     commission_rate: Optional[JSONNumber] = Field(None, description="商品的佣金比例")
 
 
-class GetShopmparticlelistArticleList(BaseResponse):
-    article_info: Optional[GetShopmparticlelistArticleListArticleInfo] = Field(
+class GetShopMpArticleListArticleList(BaseResponse):
+    article_info: Optional[GetShopMpArticleListArticleListArticleInfo] = Field(
         None, description="文章信息"
     )
-    product_list: Optional[list[GetShopmparticlelistArticleListProductList]] = Field(
+    product_list: Optional[list[GetShopMpArticleListArticleListProductList]] = Field(
         None, description="商品列表"
     )
     create_time: Optional[int] = Field(None, description="创建时间")
     update_time: Optional[int] = Field(None, description="更新时间")
 
 
-class GetShopmparticlelistResponse(BaseResponse):
+class GetShopMpArticleListResponse(BaseResponse):
     next_key: Optional[str] = Field(None, description="下一页的请求参数")
     has_more: Optional[bool] = Field(None, description="是否还有下一页")
-    article_list: Optional[list[GetShopmparticlelistArticleList]] = Field(
+    article_list: Optional[list[GetShopMpArticleListArticleList]] = Field(
         None, description="文章列表"
     )
 
@@ -58,7 +58,7 @@ class GetTalentBizArticleListArticleList(BaseResponse):
     product_info_list: Optional[
         list[GetTalentBizArticleListArticleListProductInfoList]
     ] = Field(None, description="商品列表")
-    article_info: Optional[GetShopmparticlelistArticleListArticleInfo] = Field(
+    article_info: Optional[GetShopMpArticleListArticleListArticleInfo] = Field(
         None, description="文章信息"
     )
     create_time: Optional[int] = Field(None, description="创建时间")
@@ -73,7 +73,7 @@ class GetTalentBizArticleListResponse(BaseResponse):
     )
 
 
-class GetShopmparticlelistRequest(BaseRequest):
+class GetShopMpArticleListRequest(BaseRequest):
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )

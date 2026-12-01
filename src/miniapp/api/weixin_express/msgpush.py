@@ -9,9 +9,9 @@ from wechat_sdk.miniapp.models.weixin_express.msgpush import (
 )
 
 
-class MsgpushAPI(MiniAppAPI):
+class MsgPushAPI(MiniAppAPI):
     @validate_request
-    def deliverypathnotify(
+    def delivery_path_notify(
         self,
         sender: JSON,
         receiver: JSON,
@@ -84,7 +84,7 @@ class MsgpushAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deliveryuserquery(self, phone: str) -> DeliveryUserQueryResponse:
+    def delivery_user_query(self, phone: str) -> DeliveryUserQueryResponse:
         """接口英文名：deliveryUserQuery
 
         该接口用于查询用户手机号状态。

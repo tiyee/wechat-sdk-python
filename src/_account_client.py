@@ -1,0 +1,114 @@
+"""HTTP session for accounts that obtain their own global access token."""
+
+import json
+from functools import partial
+from threading import Lock
+from typing import Any, Callable, Optional, overload
+
+from ._transport import ClientSession, raise_http_error, send_with_retries
+from .core.response_decoder import decode_body
+from .core.responses import ResultT
+from .core.session import add_access_token
+
+
+class AccountTokenSession(ClientSession):
+    def __init__(self, **options):
+        super().__init__(**options)
+        self._token_lock = Lock()
+
+    def invalidate_access_token(self) -> None:
+        """立即作废当前账号缓存的全局 access_token，下次请求时重新获取。"""
+        self._invalidate_cached_token(None)
+
+    def _invalidate_cached_token(self, rejected: Optional[str]) -> None:
+        store = self.token_store
+        with self._token_lock:
+            external = store.get("access_token")
+            if external and (rejected is None or external == rejected):
+                self._discard_token("access_token", external)
+            if self.app_id:
+                key = f"stable_access_token:{self.app_id}"
+                record = store.get(key)
+                if record and (
+                    rejected is None or json.loads(record)["access_token"] == rejected
+                ):
+                    self._discard_token(key, record)
+
+    def _discard_token(self, key: str, value: str) -> None:
+        store = self.token_store
+        discard = getattr(store, "discard_if_equal", None)
+        if discard is not None:
+            discard(key, value)
+        elif store.get(key) == value:
+            store.set(key, "")
+
+    @overload
+    def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        result_processor: Callable[[Any], ResultT],
+        **options: Any,
+    ) -> ResultT: ...
+    @overload
+    def request(
+        self, method: str, path: str, *, result_processor: None = None, **options: Any
+    ) -> Any: ...
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        api=None,
+        inject_access_token=True,
+        allow_retry=True,
+        allow_binary=False,
+        allow_csv=False,
+        response_decoder=None,
+        result_processor=None,
+        **options,
+    ):
+        url = (api or self.api_class)._url(path)
+        if options.pop("follow_redirects", False):
+            raise ValueError("WeChat API requests cannot follow redirects")
+        managed_token = (
+            add_access_token(self, url, options, self.get_access_token)
+            if inject_access_token
+            else None
+        )
+        handle_response = partial(
+            self._handle_result,
+            managed_token=managed_token,
+            method=method,
+            url=url,
+            result_processor=result_processor,
+            allow_binary=allow_binary,
+            allow_csv=allow_csv,
+            response_decoder=response_decoder,
+        )
+        return send_with_retries(
+            self, method, url, handle_response, allow_retry=allow_retry, **options
+        )
+
+    def _parse_response(self, response, path, *, managed_token=None, **options):
+        data = decode_body(self, response, **options)
+        if isinstance(data, dict):
+            self.result_processor.check_error(
+                path, data, response.status_code, managed_token=managed_token
+            )
+        if not response.is_success:
+            raise_http_error(self, response.status_code)
+        if isinstance(data, dict) or (
+            isinstance(data, bytes)
+            and (
+                options.get("allow_binary")
+                or options.get("allow_csv")
+                or options.get("response_decoder") is not None
+            )
+        ):
+            return data
+        raise self.system_error(
+            "WeChat response must be a JSON object", status_code=response.status_code
+        )

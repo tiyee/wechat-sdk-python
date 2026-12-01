@@ -5,7 +5,13 @@ from dataclasses import dataclass, field
 from typing import Literal, Optional
 from xml.etree.ElementTree import ParseError
 
-from ..core._callback import CallbackProtocol, decode_xml, encode_xml, xml_root
+from ..core._callback import (
+    DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
+    CallbackProtocol,
+    decode_xml,
+    encode_xml,
+    xml_root,
+)
 from ..core.request import JSON
 from .events import _EVENT_TYPES, EventMessage, ScanSubscribeEvent
 from .messages import _MESSAGE_TYPES, Message
@@ -48,6 +54,7 @@ class Callback:
         app_id: Optional[str],
         encoding_aes_key: Optional[str],
         mode: Optional[CallbackMode],
+        callback_max_skew_seconds: int = DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
     ):
         if mode is None:
             mode = "secure" if encoding_aes_key is not None else "plain"
@@ -62,7 +69,10 @@ class Callback:
                 "Encrypted callbacks require app_id and a 43-character encoding_aes_key"
             )
         self._protocol = CallbackProtocol(
-            token, appid=app_id or "", encoding_aes_key=encoding_aes_key
+            token,
+            appid=app_id or "",
+            encoding_aes_key=encoding_aes_key,
+            callback_max_skew_seconds=callback_max_skew_seconds,
         )
 
     def verify_url(

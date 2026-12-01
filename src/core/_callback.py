@@ -14,6 +14,8 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from .request import JSON
 
+DEFAULT_CALLBACK_MAX_SKEW_SECONDS = 300
+
 _INVALID_XML_TEXT = re.compile(
     r"[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]"
 )
@@ -69,10 +71,18 @@ class CallbackProtocol:
     """Account-bound verification and encryption for WeChat push messages."""
 
     def __init__(
-        self, token: str, *, appid: str = "", encoding_aes_key: Optional[str] = None
+        self,
+        token: str,
+        *,
+        appid: str = "",
+        encoding_aes_key: Optional[str] = None,
+        callback_max_skew_seconds: int = DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
     ):
         if not token:
             raise ValueError("A callback token is required")
+        if type(callback_max_skew_seconds) is not int or callback_max_skew_seconds < 0:
+            raise ValueError("callback_max_skew_seconds must be a non-negative integer")
+        self._max_skew_seconds = callback_max_skew_seconds
         self._token = token
         self._appid = appid.encode()
         self._key = None
@@ -90,12 +100,19 @@ class CallbackProtocol:
             "".join(sorted((self._token, *values))).encode()
         ).hexdigest()
 
+    def _check_timestamp(self, timestamp: str) -> None:
+        if not timestamp.isascii() or not timestamp.isdecimal():
+            raise ValueError("Invalid callback timestamp")
+        if abs(int(time.time()) - int(timestamp)) > self._max_skew_seconds:
+            raise ValueError("Callback timestamp outside the allowed time window")
+
     def verify(self, timestamp: str, nonce: str, signature: str) -> None:
         """校验 URL 接入验证或明文回调的 signature 参数。"""
         if not hmac.compare_digest(
             self._signature(timestamp, nonce).encode(), signature.encode()
         ):
             raise ValueError("Invalid callback signature")
+        self._check_timestamp(timestamp)
 
     def open(
         self, encrypted: object, timestamp: str, nonce: str, msg_signature: str
@@ -107,6 +124,7 @@ class CallbackProtocol:
             msg_signature.encode(),
         ):
             raise ValueError("Invalid encrypted callback signature")
+        self._check_timestamp(timestamp)
         decryptor = Cipher(
             algorithms.AES(self._key), modes.CBC(self._key[:16])
         ).decryptor()

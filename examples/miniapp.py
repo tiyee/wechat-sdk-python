@@ -44,20 +44,20 @@ def main() -> None:
             app_key="sandbox-key",
             http_client=http,
         ) as client:
-            login = client.user_login.code2session("login-code")
+            login = client.user_login.code2_session("login-code")
             user = login.openid
-            client.mp_message_management.subscribe_message.sendmessage(
+            client.mp_message_management.subscribe_message.send_message(
                 "demo-template", user, {"thing1": {"value": "已发货"}}
             )
-            job = client.cloudbase.database.exportdatabaseitem(
+            job = client.cloud_base.database.export_database_item(
                 "demo-env", "exports/orders.json", 1, 'db.collection("orders").get()'
             )
             if job.job_id is None:
                 raise ValueError("导出响应缺少 job_id")
-            export = client.cloudbase.database.getdatabasemigratestatus(
+            export = client.cloud_base.database.get_database_migrate_status(
                 "demo-env", job.job_id
             )
-            delivery = client.express.express_by_business.getorder(
+            delivery = client.express.express_by_business.get_order(
                 "order-1", "SF", openid=user
             )
             balance = client.virtual_payment.query_user_balance(
@@ -66,10 +66,10 @@ def main() -> None:
                 "127.0.0.1",
                 session_key=login.session_key,
             )
-            part = client.minidrama.vod_fileupload.uploadpart(
+            part = client.mini_drama.vod_file_upload.upload_part(
                 "demo-upload", 1, 1, BytesIO(b"demo-video")
             )
-            student = client.student.quickcheckstudentidentity(user, "student-code")
+            student = client.student.quick_check_student_identity(user, "student-code")
             print(
                 f"登录成功，导出状态 {export.status}，运单 {delivery.waybill_id}，代币余额 {balance.balance}，分片 {part.etag}，学生身份 {student.is_student}"
             )

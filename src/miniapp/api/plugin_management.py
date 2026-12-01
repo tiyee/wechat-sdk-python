@@ -13,7 +13,7 @@ from wechat_sdk.miniapp.models.plugin_management import (
 
 class PluginManagementAPI(MiniAppAPI):
     @validate_request
-    def manageplugin(
+    def manage_plugin(
         self,
         action: str,
         plugin_appid: Optional[str] = None,
@@ -55,7 +55,7 @@ class PluginManagementAPI(MiniAppAPI):
         )
 
     @validate_request
-    def managepluginapplication(
+    def manage_plugin_application(
         self,
         action: str,
         *,

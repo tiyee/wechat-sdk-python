@@ -6,10 +6,10 @@ from wechat_sdk.channels.models.leads import (
     GetLeadsComponentIdResponse,
     GetLeadsComponentPromoteRecordRequest,
     GetLeadsComponentPromoteRecordResponse,
-    GetLeadsinfobycomponentidRequest,
-    GetLeadsinfobycomponentidResponse,
-    GetLeadsinfobyrequestidRequest,
-    GetLeadsinfobyrequestidResponse,
+    GetLeadsInfoByComponentIdRequest,
+    GetLeadsInfoByComponentIdResponse,
+    GetLeadsInfoByRequestIdRequest,
+    GetLeadsInfoByRequestIdResponse,
     GetLeadsRequestIdRequest,
     GetLeadsRequestIdResponse,
 )
@@ -19,9 +19,9 @@ from wechat_sdk.core.responses import response_parser
 
 class LeadsAPI(ChannelsAPI):
     @validate_request
-    def getleadsinfobyrequestid(
+    def get_leads_info_by_request_id(
         self, *, request_id: str, version: int, last_buffer: Optional[str] = None
-    ) -> GetLeadsinfobyrequestidResponse:
+    ) -> GetLeadsInfoByRequestIdResponse:
         """接口英文名：getleadsinfobyrequestid
 
         该接口用于按直播场次获取留资信息详情。
@@ -32,22 +32,22 @@ class LeadsAPI(ChannelsAPI):
         :type version: int
         :param last_buffer: 顺序翻页，传入上次请求返回的last_buffer, 会从上次返回的结果往后翻一页。
         :type last_buffer: Optional[str]
-        :returns: GetLeadsinfobyrequestidResponse 对象，包含 user_data、last_buffer、continue_flag。
-        :rtype: GetLeadsinfobyrequestidResponse
+        :returns: GetLeadsInfoByRequestIdResponse 对象，包含 user_data、last_buffer、continue_flag。
+        :rtype: GetLeadsInfoByRequestIdResponse
 
         https://developers.weixin.qq.com/doc/channels/api/channels/leads/api_getleadsinfobyrequestid.md
         """
         return self._request(
             "POST",
             "/channels/leads/get_leads_info_by_request_id",
-            json=GetLeadsinfobyrequestidRequest(
+            json=GetLeadsInfoByRequestIdRequest(
                 request_id=request_id, last_buffer=last_buffer, version=version
             ).to_payload(),
-            result_processor=response_parser(GetLeadsinfobyrequestidResponse),
+            result_processor=response_parser(GetLeadsInfoByRequestIdResponse),
         )
 
     @validate_request
-    def getleadsinfobycomponentid(
+    def get_leads_info_by_component_id(
         self,
         *,
         leads_component_id: str,
@@ -55,7 +55,7 @@ class LeadsAPI(ChannelsAPI):
         start_time: Optional[int] = None,
         end_time: Optional[int] = None,
         last_buffer: Optional[str] = None,
-    ) -> GetLeadsinfobycomponentidResponse:
+    ) -> GetLeadsInfoByComponentIdResponse:
         """接口英文名：getleadsinfobycomponentid
 
         该接口用于按留资组件和时间范围查询用户留资详情。
@@ -70,26 +70,26 @@ class LeadsAPI(ChannelsAPI):
         :type end_time: Optional[int]
         :param last_buffer: 顺序翻页，传入上次请求返回的last_buffer, 会从上次返回的结果往后翻一页。
         :type last_buffer: Optional[str]
-        :returns: GetLeadsinfobycomponentidResponse 对象，包含 user_data、last_buffer、continue_flag。
-        :rtype: GetLeadsinfobycomponentidResponse
+        :returns: GetLeadsInfoByComponentIdResponse 对象，包含 user_data、last_buffer、continue_flag。
+        :rtype: GetLeadsInfoByComponentIdResponse
 
         https://developers.weixin.qq.com/doc/channels/api/channels/leads/api_getleadsinfobycomponentid.md
         """
         return self._request(
             "POST",
             "/channels/leads/get_leads_info_by_component_id",
-            json=GetLeadsinfobycomponentidRequest(
+            json=GetLeadsInfoByComponentIdRequest(
                 leads_component_id=leads_component_id,
                 start_time=start_time,
                 end_time=end_time,
                 last_buffer=last_buffer,
                 version=version,
             ).to_payload(),
-            result_processor=response_parser(GetLeadsinfobycomponentidResponse),
+            result_processor=response_parser(GetLeadsInfoByComponentIdResponse),
         )
 
     @validate_request
-    def getleadsrequestid(
+    def get_leads_request_id(
         self, *, leads_component_id: str, last_buffer: Optional[str] = None
     ) -> GetLeadsRequestIdResponse:
         """接口英文名：getleadsrequestid
@@ -115,7 +115,7 @@ class LeadsAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getleadscomponentpromoterecord(
+    def get_leads_component_promote_record(
         self,
         *,
         leads_component_id: str,
@@ -153,7 +153,7 @@ class LeadsAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getleadscomponentid(
+    def get_leads_component_id(
         self, *, last_buffer: Optional[str] = None
     ) -> GetLeadsComponentIdResponse:
         """接口英文名：getleadscomponentid

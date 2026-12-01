@@ -6,7 +6,7 @@ from wechat_sdk.store.models.shop.wxamember.shop import V3GetWxaInfoResponse
 
 class ShopAPI(StoreAPI):
     @validate_request
-    def v3_getwxainfo(self) -> V3GetWxaInfoResponse:
+    def v3_get_wxa_info(self) -> V3GetWxaInfoResponse:
         """接口英文名：v3_getwxainfo
 
         该接口用于小店获取关联小程序信息。

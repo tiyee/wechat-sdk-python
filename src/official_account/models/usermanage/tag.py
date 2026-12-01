@@ -63,7 +63,7 @@ class GetTagFansRequest(BaseRequest):
     )
 
 
-class GetTagidListRequest(BaseRequest):
+class GetTagIdListRequest(BaseRequest):
     openid: str = Field(description="用户 openid。")
 
 

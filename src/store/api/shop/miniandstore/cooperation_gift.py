@@ -17,7 +17,7 @@ from wechat_sdk.store.models.shop.miniandstore.cooperation_gift import (
     ListPresentActivityRequest,
     ListPresentActivityResponse,
     SetPresentReceiverRequest,
-    SetPresentWishmessageRequest,
+    SetPresentWishMessageRequest,
     StatusResponse,
 )
 
@@ -295,7 +295,7 @@ class CooperationGiftAPI(StoreAPI):
         )
 
     @validate_request
-    def set_present_wishmessage(
+    def set_present_wish_message(
         self, *, present_order_id: str, wish_message: str
     ) -> StatusResponse:
         """接口英文名：set_present_wishmessage
@@ -314,7 +314,7 @@ class CooperationGiftAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/presentorder/wishmessage/set",
-            json=SetPresentWishmessageRequest(
+            json=SetPresentWishMessageRequest(
                 present_order_id=present_order_id, wish_message=wish_message
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

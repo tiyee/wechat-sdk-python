@@ -16,7 +16,7 @@ from wechat_sdk.miniapp.models.transaction_guarantee.complaint import (
 
 class ComplaintAPI(MiniAppAPI):
     @validate_request
-    def busiappeal(
+    def busi_appeal(
         self,
         complaintOrderId: int,
         *,
@@ -53,7 +53,7 @@ class ComplaintAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getorderdetail(self, complaintOrderId: str) -> GetOrderDetailResponse:
+    def get_order_detail(self, complaintOrderId: str) -> GetOrderDetailResponse:
         """接口英文名：getOrderDetail
 
         该接口用于查询投诉单详情。
@@ -78,7 +78,7 @@ class ComplaintAPI(MiniAppAPI):
         )
 
     @validate_request
-    def respondcomplaint(
+    def respond_complaint(
         self,
         complaintOrderId: int,
         bussiHandle: int,
@@ -119,7 +119,7 @@ class ComplaintAPI(MiniAppAPI):
         )
 
     @validate_request
-    def submitrefund(
+    def submit_refund(
         self,
         complaintOrderId: int,
         acceptReturn: int,
@@ -164,7 +164,7 @@ class ComplaintAPI(MiniAppAPI):
         )
 
     @validate_request
-    def supplyproof(
+    def supply_proof(
         self,
         complaintOrderId: int,
         *,

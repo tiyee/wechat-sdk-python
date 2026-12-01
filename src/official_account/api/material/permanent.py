@@ -31,7 +31,7 @@ class PermanentAPI(OfficialAccountAPI):
     DOWNLOAD_SUBDOMAINS = ("wxapp.tc.qq.com",)
 
     @validate_request
-    def addmaterial(
+    def add_material(
         self,
         type: str,
         media: File,
@@ -76,7 +76,7 @@ class PermanentAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def batchgetmaterial(
+    def batch_get_material(
         self, type: str, offset: int, count: int
     ) -> BatchGetMaterialResponse:
         """接口英文名：batchGetMaterial
@@ -108,7 +108,7 @@ class PermanentAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def delmaterial(self, media_id: str) -> StatusResponse:
+    def del_material(self, media_id: str) -> StatusResponse:
         """接口英文名：delMaterial
 
         该接口用于根据素材 ID 删除指定的永久素材。
@@ -132,7 +132,7 @@ class PermanentAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getmaterial(self, media_id: str) -> Union[bytes, GetMaterialResponse]:
+    def get_material(self, media_id: str) -> Union[bytes, GetMaterialResponse]:
         """接口英文名：getMaterial
 
         该接口用于根据素材 ID 获取永久素材的文件或详情。
@@ -160,7 +160,7 @@ class PermanentAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getmaterialcount(self) -> GetMaterialCountResponse:
+    def get_material_count(self) -> GetMaterialCountResponse:
         """接口英文名：getMaterialCount
 
         该接口用于分别统计账号下各类永久素材的数量。
@@ -181,7 +181,7 @@ class PermanentAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def uploadimage(self, media: File) -> UploadImageResponse:
+    def upload_image(self, media: File) -> UploadImageResponse:
         """接口英文名：uploadImage
 
         该接口用于上传文章或贴图中使用的图片，并返回可插入正文的图片 URL。

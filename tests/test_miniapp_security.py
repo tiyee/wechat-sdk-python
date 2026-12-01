@@ -119,7 +119,7 @@ def test_encrypted_phone_request(keys, fault):
             app_id="wx-app", http_client=http, encryption=config
         ) as client:
             client.token_store.set("access_token", "token")
-            method = client.user_info.phone_number.getphonenumber
+            method = client.user_info.phone_number.get_phone_number
             if fault == "none":
                 assert method("phone-code").model_dump(exclude_unset=True) == {
                     "errcode": 0
@@ -136,10 +136,13 @@ def test_encrypted_phone_request(keys, fault):
                     method("phone-code")
 
 
-def test_secure_callback_and_reply():
+def test_secure_callback_and_reply(monkeypatch):
     key = os.urandom(32)
     with MiniAppClient(
-        app_id="wx-app", callback_token="token", encoding_aes_key=b64(key).rstrip("=")
+        app_id="wx-app",
+        callback_token="token",
+        encoding_aes_key=b64(key).rstrip("="),
+        callback_max_skew_seconds=10,
     ) as client:
         callback = client.callback
     payload = json.dumps(
@@ -168,10 +171,20 @@ def test_secure_callback_and_reply():
             "".join(sorted(["token", ts, nonce, content])).encode()
         ).hexdigest()
 
-    ts = str(int(time.time()))
+    now = int(time.time())
+    monkeypatch.setattr(time, "time", lambda: now)
+    ts = str(now)
     body = json.dumps({"Encrypt": encrypted}).encode()
     with pytest.raises(ValueError, match="signature"):
         callback.receive(body, timestamp=ts, nonce="abc", msg_signature="wrong")
+    future = str(now + 11)
+    with pytest.raises(ValueError, match="timestamp"):
+        callback.receive(
+            body,
+            timestamp=future,
+            nonce="abc",
+            msg_signature=signature(future, "abc", encrypted),
+        )
     event = callback.receive(
         body, timestamp=ts, nonce="abc", msg_signature=signature(ts, "abc", encrypted)
     )

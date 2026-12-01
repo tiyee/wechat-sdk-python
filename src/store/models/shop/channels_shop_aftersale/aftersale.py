@@ -12,13 +12,13 @@ from wechat_sdk.core.models import (
 )
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 from wechat_sdk.store.models.shop.channels_shop_aftersale._shared import (
-    GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture,
-    GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo,
-    GetAftersaleOrderAfterSaleOrderVirtualTelNumInfo,
+    GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture,
+    GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo,
+    GetAfterSaleOrderAfterSaleOrderVirtualTelNumInfo,
 )
 
 
-class GetAftersaleOrderAfterSaleOrderProductInfoGiftProductList(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderProductInfoGiftProductList(BaseResponse):
     product_id: Optional[str] = Field(None, description="商品spuid")
     sku_id: Optional[str] = Field(None, description="商品skuid")
     count: Optional[int] = Field(None, description="退款数量")
@@ -26,34 +26,34 @@ class GetAftersaleOrderAfterSaleOrderProductInfoGiftProductList(BaseResponse):
     task_id: Optional[int] = Field(None, description="任务标识")
 
 
-class GetAftersaleOrderAfterSaleOrderProductInfoVoucherListTimesList(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderProductInfoVoucherListTimesList(BaseResponse):
     serial_id: Optional[str] = Field(None, description="次卡id（次级别key）")
     amount: Optional[int] = Field(None, description="退款金额，单位分")
 
 
-class GetAftersaleOrderAfterSaleOrderProductInfoVoucherList(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderProductInfoVoucherList(BaseResponse):
     vourcher_code: Optional[str] = Field(None, description="本地券券码（券级别key）")
     amount: Optional[int] = Field(None, description="券退款金额，单位分")
     times_list: Optional[
-        list[GetAftersaleOrderAfterSaleOrderProductInfoVoucherListTimesList]
+        list[GetAfterSaleOrderAfterSaleOrderProductInfoVoucherListTimesList]
     ] = Field(None, description="次卡次数明细（仅次卡券有值，普通券为空）")
 
 
-class GetAftersaleOrderAfterSaleOrderProductInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderProductInfo(BaseResponse):
     product_id: Optional[str] = Field(None, description="商品spuid")
     sku_id: Optional[str] = Field(None, description="商品skuid")
     count: Optional[int] = Field(None, description="售后数量")
     fast_refund: Optional[bool] = Field(None, description="是否极速退款")
     gift_product_list: Optional[
-        list[GetAftersaleOrderAfterSaleOrderProductInfoGiftProductList]
+        list[GetAfterSaleOrderAfterSaleOrderProductInfoGiftProductList]
     ] = Field(None, description="赠品信息")
     sku_code: Optional[str] = Field(None, description="商品skucode")
     voucher_list: Optional[
-        list[GetAftersaleOrderAfterSaleOrderProductInfoVoucherList]
+        list[GetAfterSaleOrderAfterSaleOrderProductInfoVoucherList]
     ] = Field(None, description="本地生活券退款明细")
 
 
-class GetAftersaleOrderAfterSaleOrderRefundInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderRefundInfo(BaseResponse):
     amount: Optional[JSONNumber] = Field(None, description="退款金额（分）")
     refund_reason: Optional[JSONNumber] = Field(
         None, description="标明售后单退款直接原因"
@@ -69,7 +69,7 @@ class GetAftersaleOrderAfterSaleOrderRefundInfo(BaseResponse):
     )
 
 
-class GetAftersaleOrderAfterSaleOrderReturnInfoAddressInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderReturnInfoAddressInfo(BaseResponse):
     user_name: Optional[str] = Field(None, description="收货人姓名")
     postal_code: Optional[str] = Field(None, description="邮编")
     province_name: Optional[str] = Field(None, description="国标收货地址第一级地址")
@@ -81,30 +81,30 @@ class GetAftersaleOrderAfterSaleOrderReturnInfoAddressInfo(BaseResponse):
     house_number: Optional[str] = Field(None, description="门牌号")
 
 
-class GetAftersaleOrderAfterSaleOrderReturnInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderReturnInfo(BaseResponse):
     waybill_id: Optional[str] = Field(None, description="快递单号")
     delivery_id: Optional[str] = Field(None, description="物流公司id")
     delivery_name: Optional[str] = Field(None, description="物流公司名称")
     return_type: Optional[int] = Field(
         None, description="退回方式：0-无物流 1-自行寄回 2-上门取件"
     )
-    address_info: Optional[GetAftersaleOrderAfterSaleOrderReturnInfoAddressInfo] = (
+    address_info: Optional[GetAfterSaleOrderAfterSaleOrderReturnInfoAddressInfo] = (
         Field(None, description="退货地址信息")
     )
 
 
-class GetAftersaleOrderAfterSaleOrderMerchantUploadInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderMerchantUploadInfo(BaseResponse):
     reject_reason: Optional[str] = Field(None, description="拒绝原因")
     refund_certificates: Optional[list[JSONValue]] = Field(None, description="退款凭证")
 
 
-class GetAftersaleOrderAfterSaleOrderRefundResp(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderRefundResp(BaseResponse):
     code: Optional[str] = Field(None, description="错误码")
     ret: Optional[JSONNumber] = Field(None, description="状态码")
     message: Optional[str] = Field(None, description="描述")
 
 
-class GetAftersaleOrderAfterSaleOrderExchangeProductInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderExchangeProductInfo(BaseResponse):
     product_id: Optional[str] = Field(None, description="商品spuid")
     old_sku_id: Optional[str] = Field(None, description="旧商品skuid")
     new_sku_id: Optional[str] = Field(None, description="新商品skuid")
@@ -115,7 +115,7 @@ class GetAftersaleOrderAfterSaleOrderExchangeProductInfo(BaseResponse):
     new_sku_code: Optional[str] = Field(None, description="新商品skucode")
 
 
-class GetAftersaleOrderAfterSaleOrderExchangeDeliveryInfoUserAddressInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderExchangeDeliveryInfoUserAddressInfo(BaseResponse):
     user_name: Optional[str] = Field(
         None, description="脱敏后的收货人姓名，订单deliver_method=0必填"
     )
@@ -138,16 +138,16 @@ class GetAftersaleOrderAfterSaleOrderExchangeDeliveryInfoUserAddressInfo(BaseRes
     )
 
 
-class GetAftersaleOrderAfterSaleOrderExchangeDeliveryInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderExchangeDeliveryInfo(BaseResponse):
     waybill_id: Optional[str] = Field(None, description="快递单号")
     delivery_id: Optional[str] = Field(None, description="物流公司id")
     delivery_name: Optional[str] = Field(None, description="物流公司名称")
     user_address_info: Optional[
-        GetAftersaleOrderAfterSaleOrderExchangeDeliveryInfoUserAddressInfo
+        GetAfterSaleOrderAfterSaleOrderExchangeDeliveryInfoUserAddressInfo
     ] = Field(None, description="地址信息")
 
 
-class GetAftersaleOrderAfterSaleOrderDetailsMediaInfos(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderDetailsMediaInfos(BaseResponse):
     media_type: Optional[int] = Field(None, description="媒体类型。1：图片；2：视频")
     picture_media_id: Optional[str] = Field(
         None,
@@ -162,24 +162,24 @@ class GetAftersaleOrderAfterSaleOrderDetailsMediaInfos(BaseResponse):
     )
 
 
-class GetAftersaleOrderAfterSaleOrderDetailsMediaFiles(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderDetailsMediaFiles(BaseResponse):
     type: Optional[int] = Field(None, description="媒体类型。1：图片；2：视频")
-    picture: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
+    picture: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
         None, description="图片信息，type 为 1 时有值"
     )
-    video: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
+    video: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
         None, description="视频信息，type 为 2 时有值"
     )
     video_play_length: Optional[int] = Field(None, description="视频播放时长")
 
 
-class GetAftersaleOrderAfterSaleOrderDetails(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderDetails(BaseResponse):
     desc: Optional[str] = Field(None, description="用户申请售后描述")
     receive_product: Optional[bool] = Field(None, description="用户是否收到货")
-    media_infos: Optional[list[GetAftersaleOrderAfterSaleOrderDetailsMediaInfos]] = (
+    media_infos: Optional[list[GetAfterSaleOrderAfterSaleOrderDetailsMediaInfos]] = (
         Field(None, description="用户举证多媒体信息（旧字段，推荐使用 INLINECODE_18）")
     )
-    media_files: Optional[list[GetAftersaleOrderAfterSaleOrderDetailsMediaFiles]] = (
+    media_files: Optional[list[GetAfterSaleOrderAfterSaleOrderDetailsMediaFiles]] = (
         Field(
             None,
             description="用户举证多媒体信息列表，包含图片和视频（含 C2C 存储的多媒体），推荐使用",
@@ -188,17 +188,17 @@ class GetAftersaleOrderAfterSaleOrderDetails(BaseResponse):
     cancel_time: Optional[int] = Field(None, description="取消时间")
 
 
-class GetAftersaleOrderAfterSaleOrderMerchantUpdateDetailMediaFiles(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderMerchantUpdateDetailMediaFiles(BaseResponse):
     type: Optional[int] = Field(None, description="媒体类型。1：图片；2：视频")
-    picture: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
+    picture: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture] = Field(
         None, description="图片信息，type 为 1 时有值"
     )
-    video: Optional[GetAftersaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
+    video: Optional[GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo] = Field(
         None, description="视频信息，type 为 2 时有值"
     )
 
 
-class GetAftersaleOrderAfterSaleOrderMerchantUpdateDetail(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderMerchantUpdateDetail(BaseResponse):
     merchant_update_type: Optional[int] = Field(None, description="协商类型")
     update_reason_type: Optional[int] = Field(None, description="协商原因")
     merchant_update_desc: Optional[str] = Field(None, description="协商描述")
@@ -217,7 +217,7 @@ class GetAftersaleOrderAfterSaleOrderMerchantUpdateDetail(BaseResponse):
         None, description="协商凭证图片信息（旧字段，推荐使用 INLINECODE_25）"
     )
     media_files: Optional[
-        list[GetAftersaleOrderAfterSaleOrderMerchantUpdateDetailMediaFiles]
+        list[GetAfterSaleOrderAfterSaleOrderMerchantUpdateDetailMediaFiles]
     ] = Field(
         None,
         description="协商凭证多媒体信息列表，包含图片和视频（含 C2C 存储的多媒体），推荐使用",
@@ -230,7 +230,7 @@ class GetAftersaleOrderAfterSaleOrderMerchantUpdateDetail(BaseResponse):
     new_reason_text: Optional[str] = Field(None, description="协商后售后原因文案")
 
 
-class GetAftersaleOrderAfterSaleOrderExchangeInfoFastExchangeInfoFastExchangeAct(
+class GetAfterSaleOrderAfterSaleOrderExchangeInfoFastExchangeInfoFastExchangeAct(
     BaseResponse
 ):
     merchant_confirm: Optional[JSONNumber] = Field(None, description="1-已确认")
@@ -239,20 +239,20 @@ class GetAftersaleOrderAfterSaleOrderExchangeInfoFastExchangeInfoFastExchangeAct
     merchant_reject_time: Optional[int] = Field(None, description="拒绝时间戳")
 
 
-class GetAftersaleOrderAfterSaleOrderExchangeInfoFastExchangeInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderExchangeInfoFastExchangeInfo(BaseResponse):
     fast_exchange: Optional[bool] = Field(None, description="是否极速换货")
     fast_exchange_act: Optional[
-        GetAftersaleOrderAfterSaleOrderExchangeInfoFastExchangeInfoFastExchangeAct
+        GetAfterSaleOrderAfterSaleOrderExchangeInfoFastExchangeInfoFastExchangeAct
     ] = Field(None, description="极速换货商家操作动作")
 
 
-class GetAftersaleOrderAfterSaleOrderExchangeInfo(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrderExchangeInfo(BaseResponse):
     fast_exchange_info: Optional[
-        GetAftersaleOrderAfterSaleOrderExchangeInfoFastExchangeInfo
+        GetAfterSaleOrderAfterSaleOrderExchangeInfoFastExchangeInfo
     ] = Field(None, description="极速换货字段")
 
 
-class GetAftersaleOrderAfterSaleOrder(BaseResponse):
+class GetAfterSaleOrderAfterSaleOrder(BaseResponse):
     after_sale_order_id: Optional[str] = Field(None, description="售后单号")
     status: Optional[str] = Field(None, description="售后单当前状态")
     openid: Optional[str] = Field(
@@ -267,17 +267,17 @@ class GetAftersaleOrderAfterSaleOrder(BaseResponse):
         None,
         description="礼物订单赠送者在开放平台的唯一标识符，若当前视频号小店已绑定到微信开放平台账号下，绑定成功后产生的订单会返回，详见UnionID 机制说明",
     )
-    product_info: Optional[GetAftersaleOrderAfterSaleOrderProductInfo] = Field(
+    product_info: Optional[GetAfterSaleOrderAfterSaleOrderProductInfo] = Field(
         None, description="售后相关商品信息"
     )
-    refund_info: Optional[GetAftersaleOrderAfterSaleOrderRefundInfo] = Field(
+    refund_info: Optional[GetAfterSaleOrderAfterSaleOrderRefundInfo] = Field(
         None, description="退款详情"
     )
-    return_info: Optional[GetAftersaleOrderAfterSaleOrderReturnInfo] = Field(
+    return_info: Optional[GetAfterSaleOrderAfterSaleOrderReturnInfo] = Field(
         None, description="用户退货信息"
     )
     merchant_upload_info: Optional[
-        GetAftersaleOrderAfterSaleOrderMerchantUploadInfo
+        GetAfterSaleOrderAfterSaleOrderMerchantUploadInfo
     ] = Field(None, description="商家上传的信息")
     create_time: Optional[int] = Field(None, description="售后单创建时间戳")
     update_time: Optional[int] = Field(None, description="售后单更新时间戳")
@@ -293,7 +293,7 @@ class GetAftersaleOrderAfterSaleOrder(BaseResponse):
         None, description="纠纷id，该字段可用于获取纠纷信息"
     )
     order_id: Optional[str] = Field(None, description="订单号，该字段可用于获取订单")
-    refund_resp: Optional[GetAftersaleOrderAfterSaleOrderRefundResp] = Field(
+    refund_resp: Optional[GetAfterSaleOrderAfterSaleOrderRefundResp] = Field(
         None, description="微信支付退款的响应"
     )
     deadline: Optional[int] = Field(
@@ -301,29 +301,29 @@ class GetAftersaleOrderAfterSaleOrder(BaseResponse):
         description="仅部分待商家处理或后续仍将流转至商家处理的状态返回，表示该状态的截止时间（秒级时间戳）",
     )
     exchange_product_info: Optional[
-        GetAftersaleOrderAfterSaleOrderExchangeProductInfo
+        GetAfterSaleOrderAfterSaleOrderExchangeProductInfo
     ] = Field(None, description="换货相关商品信息")
     exchange_delivery_info: Optional[
-        GetAftersaleOrderAfterSaleOrderExchangeDeliveryInfo
+        GetAfterSaleOrderAfterSaleOrderExchangeDeliveryInfo
     ] = Field(None, description="换货相关物流信息")
-    virtual_tel_num_info: Optional[GetAftersaleOrderAfterSaleOrderVirtualTelNumInfo] = (
+    virtual_tel_num_info: Optional[GetAfterSaleOrderAfterSaleOrderVirtualTelNumInfo] = (
         Field(None, description="虚拟号码信息")
     )
     compensation_liability_amount: Optional[JSONNumber] = Field(
         None, description="商责额外赔付"
     )
-    details: Optional[GetAftersaleOrderAfterSaleOrderDetails] = Field(
+    details: Optional[GetAfterSaleOrderAfterSaleOrderDetails] = Field(
         None, description="售后详情"
     )
     sub_type: Optional[str] = Field(None, description="售后子类型")
     merchant_update_detail: Optional[
-        GetAftersaleOrderAfterSaleOrderMerchantUpdateDetail
+        GetAfterSaleOrderAfterSaleOrderMerchantUpdateDetail
     ] = Field(None, description="商家发起协商信息")
     complete_time: Optional[int] = Field(
         None, description="售后完结秒级时间戳（售后完结后有效）"
     )
     need_offline_refund: Optional[bool] = Field(None, description="是否需要线下退款")
-    exchange_info: Optional[GetAftersaleOrderAfterSaleOrderExchangeInfo] = Field(
+    exchange_info: Optional[GetAfterSaleOrderAfterSaleOrderExchangeInfo] = Field(
         None, description="换货字段"
     )
     aftersale_voucher_type: Optional[int] = Field(
@@ -331,23 +331,23 @@ class GetAftersaleOrderAfterSaleOrder(BaseResponse):
     )
 
 
-class GetAftersaleOrderResponse(BaseResponse):
-    after_sale_order: Optional[GetAftersaleOrderAfterSaleOrder] = Field(
+class GetAfterSaleOrderResponse(BaseResponse):
+    after_sale_order: Optional[GetAfterSaleOrderAfterSaleOrder] = Field(
         None, description="售后单"
     )
 
 
-class ApplyvirtualtelnumResponse(BaseResponse):
+class ApplyVirtualTelNumResponse(BaseResponse):
     virtual_tel_number: Optional[str] = Field(None, description="虚拟号号码")
     virtual_tel_expire_time: Optional[int] = Field(None, description="虚拟号有效期")
 
 
-class GenAftersaleOrderResponse(BaseResponse):
+class GenAfterSaleOrderResponse(BaseResponse):
     aftersale_id: Optional[int] = Field(None, description="售后ID")
     after_sale_order_id: Optional[str] = Field(None, description="售后单号")
 
 
-class GetAftersaleListResponse(BaseResponse):
+class GetAfterSaleListResponse(BaseResponse):
     after_sale_order_id_list: Optional[list[str]] = Field(
         None, description="售后单号列表"
     )
@@ -355,18 +355,18 @@ class GetAftersaleListResponse(BaseResponse):
     next_key: Optional[str] = Field(None, description="翻页参数")
 
 
-class GetAftersaleReasonReasonList(BaseResponse):
+class GetAfterSaleReasonReasonList(BaseResponse):
     reason: Optional[str] = Field(None, description="售后原因枚举")
     reason_text: Optional[str] = Field(None, description="售后原因说明")
 
 
-class GetAftersaleReasonResponse(BaseResponse):
-    reason_list: Optional[list[GetAftersaleReasonReasonList]] = Field(
+class GetAfterSaleReasonResponse(BaseResponse):
+    reason_list: Optional[list[GetAfterSaleReasonReasonList]] = Field(
         None, description="售后原因列表"
     )
 
 
-class GetAftersaleRejectReasonReasonList(BaseResponse):
+class GetAfterSaleRejectReasonReasonList(BaseResponse):
     reject_reason_type: Optional[int] = Field(None, description="售后拒绝原因枚举")
     reject_reason_type_text: Optional[str] = Field(None, description="售后拒绝原因说明")
     reject_reason: Optional[str] = Field(None, description="售后拒绝原因默认描述")
@@ -374,73 +374,73 @@ class GetAftersaleRejectReasonReasonList(BaseResponse):
     need_proof: Optional[JSONNumber] = Field(None, description="是否需要凭证")
 
 
-class GetAftersaleRejectReasonResponse(BaseResponse):
-    reason_list: Optional[list[GetAftersaleRejectReasonReasonList]] = Field(
+class GetAfterSaleRejectReasonResponse(BaseResponse):
+    reason_list: Optional[list[GetAfterSaleRejectReasonReasonList]] = Field(
         None, description="售后拒绝原因列表"
     )
 
 
-class RefundpricediffResponse(BaseResponse):
+class RefundPriceDiffResponse(BaseResponse):
     aftersale_id: Optional[str] = Field(None, description="售后ID")
     after_sale_order_id: Optional[str] = Field(None, description="售后单号")
 
 
-class MmecapiGetExchangeableskulistResponse(BaseResponse):
+class MmecApiGetExchangeableSkuListResponse(BaseResponse):
     sku_id_list: Optional[list[str]] = Field(None, description="可换 SKU ID 列表")
 
 
-class MmecapiGetAftersalereasonbyorderRefundNotShipReasonList(BaseResponse):
+class MmecApiGetAfterSaleReasonByOrderRefundNotShipReasonList(BaseResponse):
     reason: Optional[str] = Field(None, description="原因ID")
     reason_text: Optional[str] = Field(None, description="原因描述")
 
 
-class MmecapiGetAftersalereasonbyorderRefundNotReceiveReasonList(BaseResponse):
+class MmecApiGetAfterSaleReasonByOrderRefundNotReceiveReasonList(BaseResponse):
     reason: Optional[str] = Field(None, description="原因ID")
     reason_text: Optional[str] = Field(None, description="原因描述")
 
 
-class MmecapiGetAftersalereasonbyorderRefundReceiveReasonList(BaseResponse):
+class MmecApiGetAfterSaleReasonByOrderRefundReceiveReasonList(BaseResponse):
     reason: Optional[str] = Field(None, description="原因ID")
     reason_text: Optional[str] = Field(None, description="原因描述")
 
 
-class MmecapiGetAftersalereasonbyorderRefundReturnReasonList(BaseResponse):
+class MmecApiGetAfterSaleReasonByOrderRefundReturnReasonList(BaseResponse):
     reason: Optional[str] = Field(None, description="原因ID")
     reason_text: Optional[str] = Field(None, description="原因描述")
 
 
-class MmecapiGetAftersalereasonbyorderExchangeReasonList(BaseResponse):
+class MmecApiGetAfterSaleReasonByOrderExchangeReasonList(BaseResponse):
     reason: Optional[str] = Field(None, description="原因ID")
     reason_text: Optional[str] = Field(None, description="原因描述")
 
 
-class MmecapiGetAftersalereasonbyorderResponse(BaseResponse):
+class MmecApiGetAfterSaleReasonByOrderResponse(BaseResponse):
     refund_not_ship_reason_list: Optional[
-        list[MmecapiGetAftersalereasonbyorderRefundNotShipReasonList]
+        list[MmecApiGetAfterSaleReasonByOrderRefundNotShipReasonList]
     ] = Field(
         None,
         description="未发货-仅退款可选售后原因列表，元素为对象，含 reason(售后原因ID,string) 与 reason_text(售后原因文案,string)",
     )
     refund_not_receive_reason_list: Optional[
-        list[MmecapiGetAftersalereasonbyorderRefundNotReceiveReasonList]
+        list[MmecApiGetAfterSaleReasonByOrderRefundNotReceiveReasonList]
     ] = Field(
         None,
         description="已发货（用户未收到货）-仅退款可选售后原因列表，元素为对象，含 reason 与 reason_text",
     )
     refund_receive_reason_list: Optional[
-        list[MmecapiGetAftersalereasonbyorderRefundReceiveReasonList]
+        list[MmecApiGetAfterSaleReasonByOrderRefundReceiveReasonList]
     ] = Field(
         None,
         description="已收到货-仅退款可选售后原因列表，元素为对象，含 reason 与 reason_text",
     )
     refund_return_reason_list: Optional[
-        list[MmecapiGetAftersalereasonbyorderRefundReturnReasonList]
+        list[MmecApiGetAfterSaleReasonByOrderRefundReturnReasonList]
     ] = Field(
         None,
         description="已收到货-退货退款可选售后原因列表，元素为对象，含 reason 与 reason_text",
     )
     exchange_reason_list: Optional[
-        list[MmecapiGetAftersalereasonbyorderExchangeReasonList]
+        list[MmecApiGetAfterSaleReasonByOrderExchangeReasonList]
     ] = Field(
         None, description="换货可选售后原因列表，元素为对象，含 reason 与 reason_text"
     )
@@ -450,11 +450,11 @@ class MmecapiGetAftersalereasonbyorderResponse(BaseResponse):
     )
 
 
-class GetAftersaleOrderRequest(BaseRequest):
+class GetAfterSaleOrderRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
 
 
-class AcceptapplyRequest(BaseRequest):
+class AcceptApplyRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     address_id: Optional[str] = Field(
         None,
@@ -466,7 +466,7 @@ class AcceptapplyRequest(BaseRequest):
     )
 
 
-class AcceptexchangereshipRequest(BaseRequest):
+class AcceptExchangeReshipRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     waybill_id: str = Field(description="快递单号。")
     delivery_id: str = Field(
@@ -474,11 +474,11 @@ class AcceptexchangereshipRequest(BaseRequest):
     )
 
 
-class ApplyvirtualtelnumRequest(BaseRequest):
+class ApplyVirtualTelNumRequest(BaseRequest):
     after_sale_order_id: int = Field(description="售后单号。")
 
 
-class GenAftersaleOrderRequest(BaseRequest):
+class GenAfterSaleOrderRequest(BaseRequest):
     request_id: str = Field(
         description="请求唯一ID，失败时可用相同ID进行重试，可避免重复发起售后。"
     )
@@ -503,7 +503,7 @@ class GenAftersaleOrderRequest(BaseRequest):
     )
 
 
-class GetAftersaleListRequest(BaseRequest):
+class GetAfterSaleListRequest(BaseRequest):
     begin_create_time: Optional[int] = Field(None, description="售后单创建启始时间。")
     end_create_time: Optional[int] = Field(
         None,
@@ -531,7 +531,7 @@ class GetAftersaleListRequest(BaseRequest):
         return self
 
 
-class MerchantupdateaftersaleRequest(BaseRequest):
+class MerchantUpdateAfterSaleRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     type: int = Field(
         description="协商修改后的售后类型。1：退款；2：退货退款；3：换货；4：补寄。"
@@ -562,7 +562,7 @@ class MerchantupdateaftersaleRequest(BaseRequest):
     )
 
 
-class RejectapplyRequest(BaseRequest):
+class RejectApplyRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     reject_reason: Optional[str] = Field(
         None, description="拒绝原因具体描述，可使用默认描述，也可以自定义描述。"
@@ -573,7 +573,7 @@ class RejectapplyRequest(BaseRequest):
     )
 
 
-class RejectexchangereshipRequest(BaseRequest):
+class RejectExchangeReshipRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     reject_reason: Optional[str] = Field(
         None, description="拒绝原因具体描述，可使用默认描述，也可以自定义描述。"
@@ -588,7 +588,7 @@ class RejectexchangereshipRequest(BaseRequest):
     )
 
 
-class UploadrefundcertificateRequest(BaseRequest):
+class UploadRefundCertificateRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     refund_certificates: List[JSONValue] = Field(
         description="退款凭证，可使用图片上传接口获取media_id（数据类型填0）。"
@@ -596,7 +596,7 @@ class UploadrefundcertificateRequest(BaseRequest):
     desc: str = Field(description="描述。")
 
 
-class RefundpricediffRequest(BaseRequest):
+class RefundPriceDiffRequest(BaseRequest):
     request_id: str = Field(
         description="请求唯一ID，失败时可用相同ID进行重试，可避免重复发起售后。"
     )
@@ -608,7 +608,7 @@ class RefundpricediffRequest(BaseRequest):
     desc: Optional[str] = Field(None, description="代发起售后补充说明。")
 
 
-class HandlefastexchangereceiptRequest(BaseRequest):
+class HandleFastExchangeReceiptRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     act: int = Field(description="处理动作。1：同意；2：拒绝。")
     reject_reason: Optional[str] = Field(
@@ -627,13 +627,13 @@ class HandlefastexchangereceiptRequest(BaseRequest):
     )
 
 
-class MmecapiGetExchangeableskulistRequest(BaseRequest):
+class MmecApiGetExchangeableSkuListRequest(BaseRequest):
     order_id: str = Field(description="订单号。")
     product_id: str = Field(description="商品ID。")
     sku_id: str = Field(description="sku ID。")
 
 
-class MerchantreshipRequest(BaseRequest):
+class MerchantReshipRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     waybill_id: str = Field(description="快递单号。")
     delivery_id: str = Field(
@@ -641,7 +641,7 @@ class MerchantreshipRequest(BaseRequest):
     )
 
 
-class MerchantupdatereshipexpressRequest(BaseRequest):
+class MerchantUpdateReshipExpressRequest(BaseRequest):
     after_sale_order_id: str = Field(description="售后单号。")
     waybill_id: str = Field(description="快递单号。")
     delivery_id: str = Field(
@@ -649,6 +649,6 @@ class MerchantupdatereshipexpressRequest(BaseRequest):
     )
 
 
-class MmecapiGetAftersalereasonbyorderRequest(BaseRequest):
+class MmecApiGetAfterSaleReasonByOrderRequest(BaseRequest):
     order_id: str = Field(description="订单号。")
     sku_id: str = Field(description="商品 SKU ID，必须属于该订单。")

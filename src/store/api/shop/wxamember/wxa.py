@@ -3,20 +3,20 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.wxamember.wxa import (
     StatusResponse,
-    V3WxaAdduserinfoRequest,
-    V3WxaDeluserinfoRequest,
+    V3WxaAddUserInfoRequest,
+    V3WxaDelUserInfoRequest,
     V3WxaGetShopListResponse,
     V3WxaGetUserInfoRequest,
     V3WxaGetUserInfoResponse,
     V3WxaGetUserListRequest,
     V3WxaGetUserListResponse,
-    V3WxaUpdateuserinfoRequest,
+    V3WxaUpdateUserInfoRequest,
 )
 
 
 class WxaAPI(StoreAPI):
     @validate_request
-    def v3_wxa_adduserinfo(
+    def v3_wxa_add_user_info(
         self, *, session_id: str, wxa_openid: str, info: JSON
     ) -> StatusResponse:
         """接口英文名：v3_wxa_adduserinfo
@@ -41,14 +41,14 @@ class WxaAPI(StoreAPI):
         return self._request(
             "POST",
             "/wxa/vip/user/info/add",
-            json=V3WxaAdduserinfoRequest(
+            json=V3WxaAddUserInfoRequest(
                 session_id=session_id, wxa_openid=wxa_openid, info=info
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def v3_wxa_updateuserinfo(self, *, wxa_openid: str, info: JSON) -> StatusResponse:
+    def v3_wxa_update_user_info(self, *, wxa_openid: str, info: JSON) -> StatusResponse:
         """接口英文名：v3_wxa_updateuserinfo
 
         该接口用于更新小程序会员信息。
@@ -69,14 +69,14 @@ class WxaAPI(StoreAPI):
         return self._request(
             "POST",
             "/wxa/vip/user/info/update",
-            json=V3WxaUpdateuserinfoRequest(
+            json=V3WxaUpdateUserInfoRequest(
                 wxa_openid=wxa_openid, info=info
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def v3_wxa_getuserinfo(self, *, wxa_openid: str) -> V3WxaGetUserInfoResponse:
+    def v3_wxa_get_user_info(self, *, wxa_openid: str) -> V3WxaGetUserInfoResponse:
         """接口英文名：v3_wxa_getuserinfo
 
         该接口用于获取小程序会员信息。
@@ -96,7 +96,7 @@ class WxaAPI(StoreAPI):
         )
 
     @validate_request
-    def v3_wxa_getuserlist(
+    def v3_wxa_get_user_list(
         self, *, offset: int, limit: int
     ) -> V3WxaGetUserListResponse:
         """接口英文名：v3_wxa_getuserlist
@@ -120,7 +120,7 @@ class WxaAPI(StoreAPI):
         )
 
     @validate_request
-    def v3_wxa_deluserinfo(self, *, wxa_openid: str) -> StatusResponse:
+    def v3_wxa_del_user_info(self, *, wxa_openid: str) -> StatusResponse:
         """接口英文名：v3_wxa_deluserinfo
 
         该接口用于删除小程序会员信息。
@@ -135,12 +135,12 @@ class WxaAPI(StoreAPI):
         return self._request(
             "POST",
             "/wxa/vip/user/info/delete",
-            json=V3WxaDeluserinfoRequest(wxa_openid=wxa_openid).to_payload(),
+            json=V3WxaDelUserInfoRequest(wxa_openid=wxa_openid).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def v3_wxa_getshoplist(self) -> V3WxaGetShopListResponse:
+    def v3_wxa_get_shop_list(self) -> V3WxaGetShopListResponse:
         """接口英文名：v3_wxa_getshoplist
 
         该接口用于获取小程序已关联小店列表。

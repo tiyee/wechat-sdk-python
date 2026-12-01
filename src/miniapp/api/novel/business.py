@@ -32,7 +32,7 @@ from wechat_sdk.miniapp.models.novel.business import (
 
 class BusinessAPI(MiniAppAPI):
     @validate_request
-    def auditbook(self, book_id: str) -> StatusResponse:
+    def audit_book(self, book_id: str) -> StatusResponse:
         """接口英文名：auditBook
 
         该接口用于作品提审。
@@ -55,7 +55,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def batchcreatechapter(
+    def batch_create_chapter(
         self, book_id: str, chapter_list: List[JSON]
     ) -> BatchCreateChapterResponse:
         """接口英文名：batchCreateChapter
@@ -92,7 +92,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def createbook(
+    def create_book(
         self,
         title: str,
         intro: str,
@@ -169,7 +169,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def createchapter(self, book_id: str, chapter: JSON) -> CreateChapterResponse:
+    def create_chapter(self, book_id: str, chapter: JSON) -> CreateChapterResponse:
         """接口英文名：createChapter
 
         该接口用于上传章节。
@@ -201,7 +201,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deletebook(self, book_id: str) -> StatusResponse:
+    def delete_book(self, book_id: str) -> StatusResponse:
         """接口英文名：deleteBook
 
         该接口用于删除作品。
@@ -224,7 +224,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def deletechapter(self, book_id: str, chapter_id: str) -> StatusResponse:
+    def delete_chapter(self, book_id: str, chapter_id: str) -> StatusResponse:
         """接口英文名：deleteChapter
 
         该接口用于删除章节。
@@ -251,7 +251,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getbook(
+    def get_book(
         self,
         *,
         book_id: Optional[str] = None,
@@ -288,7 +288,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getchapter(
+    def get_chapter(
         self,
         *,
         book_id: Optional[str] = None,
@@ -325,7 +325,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def listbook(
+    def list_book(
         self,
         *,
         limit: Optional[int] = None,
@@ -366,7 +366,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def listchapter(
+    def list_chapter(
         self,
         book_id: str,
         *,
@@ -411,7 +411,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def reorderchapter(
+    def reorder_chapter(
         self, book_id: str, chapter_id: str, target_chapter_id: str, operation: int
     ) -> StatusResponse:
         """接口英文名：reorderChapter
@@ -447,7 +447,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def replacechapter(
+    def replace_chapter(
         self, book_id: str, chapter_id: str, new_chapter_title: str, new_content: str
     ) -> ReplaceChapterResponse:
         """接口英文名：replaceChapter
@@ -483,7 +483,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatebook(
+    def update_book(
         self,
         book_id: str,
         *,
@@ -582,7 +582,7 @@ class BusinessAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatechapterseq(
+    def update_chapter_seq(
         self, book_id: str, chapter_seq_list: List[JSON]
     ) -> StatusResponse:
         """接口英文名：updateChapterSeq

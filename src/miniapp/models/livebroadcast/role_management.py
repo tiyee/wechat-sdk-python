@@ -32,7 +32,7 @@ class GetRoleListResponse(BaseResponse):
     list: Optional[List[GetRoleListList]] = Field(None, description="角色列表")
 
 
-class GetRoleListdwResponse(BaseResponse):
+class GetRoleListDwResponse(BaseResponse):
     codeurl: Optional[str] = Field(
         None, description="如果主播未实名认证，需要先前往“小程序直播”小程序进行实名验证"
     )
@@ -43,6 +43,6 @@ class DeleteRoleRequest(BaseRequest):
     role: int = Field(description="删除用户的角色。")
 
 
-class GetRoleListdwRequest(BaseRequest):
+class GetRoleListDwRequest(BaseRequest):
     username: str = Field(description="用户的微信号。")
     role: int = Field(description="设置用户的角色。")

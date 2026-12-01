@@ -8,13 +8,13 @@ from wechat_sdk.store.models.shop.channels_shop_product.shop import (
     AddProductResponse,
     AddProductThirdPartySourceRequest,
     AddProductThirdPartySourceResponse,
-    BegintimingsaleRequest,
-    CancelauditproductRequest,
-    CanceltimingsaleRequest,
-    CategoryprecheckRequest,
-    CategoryprecheckResponse,
-    DeleteproductRequest,
-    DelistingproductRequest,
+    BeginTimingSaleRequest,
+    CancelAuditProductRequest,
+    CancelTimingSaleRequest,
+    CategoryPreCheckRequest,
+    CategoryPreCheckResponse,
+    DeleteProductRequest,
+    DelistingProductRequest,
     ExternalProductMapPingNewRequest,
     ExternalProductMapPingNewResponse,
     ExternalProductMapPingRequest,
@@ -22,28 +22,28 @@ from wechat_sdk.store.models.shop.channels_shop_product.shop import (
     GetProductAuditQuotaRequest,
     GetProductAuditQuotaResponse,
     GetProductAuditStrategyResponse,
-    GetProducth5UrlRequest,
-    GetProducth5UrlResponse,
+    GetProductH5UrlRequest,
+    GetProductH5UrlResponse,
     GetProductListRequest,
     GetProductListResponse,
     GetProductQrCodeRequest,
     GetProductQrCodeResponse,
     GetProductRequest,
     GetProductResponse,
-    GetProductrestrictedinfoRequest,
-    GetProductrestrictedinfoResponse,
+    GetProductRestrictedInfoRequest,
+    GetProductRestrictedInfoResponse,
     GetProductSchemeRequest,
     GetProductSchemeResponse,
     GetProductTagLinkRequest,
     GetProductTagLinkResponse,
-    ListingproductRequest,
-    ProductbrandrecommendRequest,
-    ProductbrandrecommendResponse,
+    ListingProductRequest,
+    ProductBrandRecommendRequest,
+    ProductBrandRecommendResponse,
     ProductClassifyRequest,
     ProductClassifyResponse,
-    SetproductauditstrategyRequest,
+    SetProductAuditStrategyRequest,
     StatusResponse,
-    UpdateproductauditfreeRequest,
+    UpdateProductAuditFreeRequest,
     UpdateProductRequest,
     UpdateProductResponse,
 )
@@ -51,7 +51,7 @@ from wechat_sdk.store.models.shop.channels_shop_product.shop import (
 
 class ShopAPI(StoreAPI):
     @validate_request
-    def addproduct(
+    def add_product(
         self,
         *,
         title: str,
@@ -286,7 +286,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def deleteproduct(self, *, product_id: str) -> StatusResponse:
+    def delete_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：deleteproduct
 
         该接口用于删除商品。
@@ -301,12 +301,12 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/delete",
-            json=DeleteproductRequest(product_id=product_id).to_payload(),
+            json=DeleteProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getproduct(
+    def get_product(
         self, *, product_id: str, data_type: Optional[int] = 1
     ) -> GetProductResponse:
         """接口英文名：getproduct
@@ -332,7 +332,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def getproductlist(
+    def get_product_list(
         self,
         *,
         page_size: int = 10,
@@ -370,7 +370,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def updateproduct(
+    def update_product(
         self,
         *,
         title: str,
@@ -607,7 +607,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def updateproductauditfree(
+    def update_product_audit_free(
         self,
         *,
         product_id: int,
@@ -702,7 +702,7 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/auditfree",
-            json=UpdateproductauditfreeRequest(
+            json=UpdateProductAuditFreeRequest(
                 product_id=product_id,
                 spu_code=spu_code,
                 skus=skus,
@@ -720,7 +720,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def listingproduct(self, *, product_id: str) -> StatusResponse:
+    def listing_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：listingproduct
 
         该接口用于上架商品。
@@ -735,12 +735,12 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/listing",
-            json=ListingproductRequest(product_id=product_id).to_payload(),
+            json=ListingProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def delistingproduct(self, *, product_id: str) -> StatusResponse:
+    def delisting_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：delistingproduct
 
         该接口用于下架商品。
@@ -755,12 +755,12 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/delisting",
-            json=DelistingproductRequest(product_id=product_id).to_payload(),
+            json=DelistingProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def cancelauditproduct(self, *, product_id: str) -> StatusResponse:
+    def cancel_audit_product(self, *, product_id: str) -> StatusResponse:
         """接口英文名：cancelauditproduct
 
         该接口用于撤回商品审核。
@@ -775,18 +775,18 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/audit/cancel",
-            json=CancelauditproductRequest(product_id=product_id).to_payload(),
+            json=CancelAuditProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getproducth5url(
+    def get_product_h5_url(
         self,
         *,
         product_id: str,
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
-    ) -> GetProducth5UrlResponse:
+    ) -> GetProductH5UrlResponse:
         """接口英文名：getproducth5url
 
         该接口用于获取商品H5短链。
@@ -797,24 +797,24 @@ class ShopAPI(StoreAPI):
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。
         :type wecom_user_id: Optional[str]
-        :returns: GetProducth5UrlResponse 对象中的 product_h5url 表示商品 H5 短链。
-        :rtype: GetProducth5UrlResponse
+        :returns: GetProductH5UrlResponse 对象中的 product_h5url 表示商品 H5 短链。
+        :rtype: GetProductH5UrlResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproducth5url.md
         """
         return self._request(
             "POST",
             "/channels/ec/product/h5url/get",
-            json=GetProducth5UrlRequest(
+            json=GetProductH5UrlRequest(
                 product_id=product_id,
                 wecom_corp_id=wecom_corp_id,
                 wecom_user_id=wecom_user_id,
             ).to_payload(),
-            result_processor=response_parser(GetProducth5UrlResponse),
+            result_processor=response_parser(GetProductH5UrlResponse),
         )
 
     @validate_request
-    def getproducttaglink(
+    def get_product_tag_link(
         self,
         *,
         product_id: str,
@@ -848,7 +848,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def getproductqrcode(
+    def get_product_qr_code(
         self,
         *,
         product_id: str,
@@ -886,7 +886,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def getproductscheme(
+    def get_product_scheme(
         self,
         *,
         product_id: str,
@@ -959,7 +959,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def begintimingsale(self, *, product_id: int, task_id: int) -> StatusResponse:
+    def begin_timing_sale(self, *, product_id: int, task_id: int) -> StatusResponse:
         """接口英文名：begintimingsale
 
         该接口用于使定时开售的商品立即开售。
@@ -976,14 +976,14 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/begintimingsale",
-            json=BegintimingsaleRequest(
+            json=BeginTimingSaleRequest(
                 product_id=product_id, task_id=task_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def canceltimingsale(self, *, product_id: int) -> StatusResponse:
+    def cancel_timing_sale(self, *, product_id: int) -> StatusResponse:
         """接口英文名：canceltimingsale
 
         该接口用于取消商品开售。
@@ -998,12 +998,12 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/canceltimingsale",
-            json=CanceltimingsaleRequest(product_id=product_id).to_payload(),
+            json=CancelTimingSaleRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def externalproductmapping(
+    def external_product_mapping(
         self,
         *,
         cat_id: int,
@@ -1041,29 +1041,29 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def categoryprecheck(
+    def category_pre_check(
         self, *, cat_id: Optional[int] = None
-    ) -> CategoryprecheckResponse:
+    ) -> CategoryPreCheckResponse:
         """接口英文名：categoryprecheck
 
         该接口用于在发布商品前校验类目准入条件。
 
         :param cat_id: 叶子类目 id。
         :type cat_id: Optional[int]
-        :returns: CategoryprecheckResponse 对象，包含 all_pass、fail_reasons。
-        :rtype: CategoryprecheckResponse
+        :returns: CategoryPreCheckResponse 对象，包含 all_pass、fail_reasons。
+        :rtype: CategoryPreCheckResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_categoryprecheck.md
         """
         return self._request(
             "POST",
             "/channels/ec/product/categoryprecheck",
-            json=CategoryprecheckRequest(cat_id=cat_id).to_payload(),
-            result_processor=response_parser(CategoryprecheckResponse),
+            json=CategoryPreCheckRequest(cat_id=cat_id).to_payload(),
+            result_processor=response_parser(CategoryPreCheckResponse),
         )
 
     @validate_request
-    def getproductauditstrategy(
+    def get_product_audit_strategy(
         self,
     ) -> GetProductAuditStrategyResponse:
         """接口英文名：getproductauditstrategy
@@ -1082,7 +1082,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def setproductauditstrategy(self, *, audit_strategy: JSON) -> StatusResponse:
+    def set_product_audit_strategy(self, *, audit_strategy: JSON) -> StatusResponse:
         """接口英文名：setproductauditstrategy
 
         该接口用于设置商品上架策略。
@@ -1102,14 +1102,14 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/auditstrategy/set",
-            json=SetproductauditstrategyRequest(
+            json=SetProductAuditStrategyRequest(
                 audit_strategy=audit_strategy
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getproductauditquota(
+    def get_product_audit_quota(
         self, *, cat_id: Optional[int] = None
     ) -> GetProductAuditQuotaResponse:
         """接口英文名：getproductauditquota
@@ -1131,7 +1131,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def externalproductmappingnew(
+    def external_product_mapping_new(
         self,
         *,
         cat_id: int,
@@ -1182,14 +1182,14 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def productbrandrecommend(
+    def product_brand_recommend(
         self,
         *,
         cat_id: int,
         head_imgs: List[Any],
         title: str,
         detail_imgs: Optional[List[Any]] = None,
-    ) -> ProductbrandrecommendResponse:
+    ) -> ProductBrandRecommendResponse:
         """接口英文名：productbrandrecommend
 
         该接口用于根据商品信息推荐品牌。
@@ -1202,22 +1202,22 @@ class ShopAPI(StoreAPI):
         :type title: str
         :param detail_imgs: 详情图。
         :type detail_imgs: Optional[List[Any]]
-        :returns: ProductbrandrecommendResponse 对象，包含 brand_id、brand_name_chinese、brand_name_english。
-        :rtype: ProductbrandrecommendResponse
+        :returns: ProductBrandRecommendResponse 对象，包含 brand_id、brand_name_chinese、brand_name_english。
+        :rtype: ProductBrandRecommendResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_productbrandrecommend.md
         """
         return self._request(
             "POST",
             "/channels/ec/product/productbrandrecommend",
-            json=ProductbrandrecommendRequest(
+            json=ProductBrandRecommendRequest(
                 cat_id=cat_id, head_imgs=head_imgs, detail_imgs=detail_imgs, title=title
             ).to_payload(),
-            result_processor=response_parser(ProductbrandrecommendResponse),
+            result_processor=response_parser(ProductBrandRecommendResponse),
         )
 
     @validate_request
-    def addproductthirdpartysource(
+    def add_product_third_party_source(
         self,
         *,
         scene_value: int,
@@ -1288,23 +1288,23 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def getproductrestrictedinfo(
+    def get_product_restricted_info(
         self, *, product_ids: List[int]
-    ) -> GetProductrestrictedinfoResponse:
+    ) -> GetProductRestrictedInfoResponse:
         """接口英文名：getproductrestrictedinfo
 
         该接口用于获取商品受限场景信息。
 
         :param product_ids: 商品 ID 列表。
         :type product_ids: List[int]
-        :returns: GetProductrestrictedinfoResponse 对象，业务结果位于 data，其中的字段有 restricted_info_list。
-        :rtype: GetProductrestrictedinfoResponse
+        :returns: GetProductRestrictedInfoResponse 对象，业务结果位于 data，其中的字段有 restricted_info_list。
+        :rtype: GetProductRestrictedInfoResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/shop/api_getproductrestrictedinfo.md
         """
         return self._request(
             "POST",
             "/channels/ec/product/getproductrestrictedinfo",
-            json=GetProductrestrictedinfoRequest(product_ids=product_ids).to_payload(),
-            result_processor=response_parser(GetProductrestrictedinfoResponse),
+            json=GetProductRestrictedInfoRequest(product_ids=product_ids).to_payload(),
+            result_processor=response_parser(GetProductRestrictedInfoResponse),
         )

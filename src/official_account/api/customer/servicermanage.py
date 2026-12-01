@@ -5,15 +5,15 @@ from typing import Optional
 from wechat_sdk.core.request import parse_query, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.customer.servicermanage import (
-    AddkfaccountRequest,
+    AddKfAccountRequest,
     CustomerServiceAccountParams,
     CustomerServiceListParams,
-    DelkfaccountRequest,
+    DelKfAccountRequest,
     GetKfListResponse,
-    GetOnlinekflistResponse,
-    InvitekfworkerRequest,
+    GetOnlineKfListResponse,
+    InviteKfWorkerRequest,
     StatusResponse,
-    UpdatekfaccountRequest,
+    UpdateKfAccountRequest,
 )
 
 from ....core.request import File
@@ -22,7 +22,7 @@ from ...base_api import OfficialAccountAPI
 
 class ServicerManageAPI(OfficialAccountAPI):
     @validate_request
-    def addkfaccount(
+    def add_kf_account(
         self,
         kf_account: str,
         nickname: str,
@@ -51,14 +51,14 @@ class ServicerManageAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/customservice/kfaccount/add",
-            json=AddkfaccountRequest(
+            json=AddKfAccountRequest(
                 kf_account=kf_account, nickname=nickname, business_id=business_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def delkfaccount(
+    def del_kf_account(
         self,
         kf_account: str,
         *,
@@ -84,14 +84,14 @@ class ServicerManageAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/customservice/kfaccount/del",
-            json=DelkfaccountRequest(
+            json=DelKfAccountRequest(
                 kf_account=kf_account, business_id=business_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getkflist(self, *, business_id: Optional[str] = None) -> GetKfListResponse:
+    def get_kf_list(self, *, business_id: Optional[str] = None) -> GetKfListResponse:
         """接口英文名：getkflist
 
         该接口用于列出当前账号下的所有客服账号。
@@ -115,17 +115,17 @@ class ServicerManageAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getonlinekflist(
+    def get_online_kf_list(
         self, *, business_id: Optional[str] = None
-    ) -> GetOnlinekflistResponse:
+    ) -> GetOnlineKfListResponse:
         """接口英文名：getonlinekflist
 
         该接口用于查询当前在线的客服及其接待情况。
 
         :param business_id: 客服子商户的business_id，对于普通小程序客服不需要填business_id。
         :type business_id: Optional[str]
-        :returns: GetOnlinekflistResponse 对象中的 kf_online_list 表示在线客服列表。
-        :rtype: GetOnlinekflistResponse
+        :returns: GetOnlineKfListResponse 对象中的 kf_online_list 表示在线客服列表。
+        :rtype: GetOnlineKfListResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/customer/servicermanage/api_getonlinekflist.html
@@ -137,11 +137,11 @@ class ServicerManageAPI(OfficialAccountAPI):
             "GET",
             "/cgi-bin/customservice/getonlinekflist",
             params=parse_query(CustomerServiceListParams, {"business_id": business_id}),
-            result_processor=response_parser(GetOnlinekflistResponse),
+            result_processor=response_parser(GetOnlineKfListResponse),
         )
 
     @validate_request
-    def invitekfworker(self, kf_account: str, invite_wx: str) -> StatusResponse:
+    def invite_kf_worker(self, kf_account: str, invite_wx: str) -> StatusResponse:
         """接口英文名：invitekfworker
 
         该接口用于邀请指定微信用户绑定客服账号。
@@ -162,14 +162,14 @@ class ServicerManageAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/customservice/kfaccount/inviteworker",
-            json=InvitekfworkerRequest(
+            json=InviteKfWorkerRequest(
                 kf_account=kf_account, invite_wx=invite_wx
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def updatekfaccount(self, kf_account: str, nickname: str) -> StatusResponse:
+    def update_kf_account(self, kf_account: str, nickname: str) -> StatusResponse:
         """接口英文名：updatekfaccount
 
         该接口用于修改指定客服账号的昵称。
@@ -190,14 +190,14 @@ class ServicerManageAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/customservice/kfaccount/update",
-            json=UpdatekfaccountRequest(
+            json=UpdateKfAccountRequest(
                 kf_account=kf_account, nickname=nickname
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def uploadkfheadimg(self, kf_account: str, media: File) -> StatusResponse:
+    def upload_kf_head_img(self, kf_account: str, media: File) -> StatusResponse:
         """接口英文名：uploadkfheadimg
 
         该接口用于上传图片并设置为指定客服账号的头像。

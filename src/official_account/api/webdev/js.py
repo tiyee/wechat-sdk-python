@@ -12,7 +12,7 @@ from ...base_api import OfficialAccountAPI
 
 class JSAPI(OfficialAccountAPI):
     @validate_request
-    def getticket(self, *, type: str = "jsapi") -> GetTicketResponse:
+    def get_ticket(self, *, type: str = "jsapi") -> GetTicketResponse:
         """接口英文名：getTicket
 
         该接口用于获取生成微信 JS-SDK 签名所需的临时票据。

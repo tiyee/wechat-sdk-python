@@ -426,11 +426,11 @@ class GetSubscribeProductRequest(BaseRequest):
     )
 
 
-class SubscribeproductRequest(BaseRequest):
+class SubscribeProductRequest(BaseRequest):
     product_id: int = Field(description="要订阅的商品ID。")
 
 
-class UnsubscribeproductRequest(BaseRequest):
+class UnsubscribeProductRequest(BaseRequest):
     product_id: int = Field(description="要取消订阅的商品ID。")
 
 

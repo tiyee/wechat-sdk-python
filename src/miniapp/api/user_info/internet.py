@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.user_info.internet import (
 
 class InternetAPI(MiniAppAPI):
     @validate_request
-    def getuserencryptkey(
+    def get_user_encrypt_key(
         self,
         openid: str,
         signature: Optional[str] = None,

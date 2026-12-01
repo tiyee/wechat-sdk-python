@@ -8,7 +8,7 @@ from wechat_sdk.miniapp.models.b2b.store_assistant import (
     BatchCreateRetailResponse,
     GetRetailInfoRequest,
     GetRetailInfoResponse,
-    GetRetailOpenidListRequest,
+    GetRetailOpenIdListRequest,
     GetRetailOpenIDListResponse,
     RetailBusinessApplyRequest,
     StatusResponse,
@@ -17,7 +17,7 @@ from wechat_sdk.miniapp.models.b2b.store_assistant import (
 
 class StoreAssistantAPI(MiniAppAPI):
     @validate_request
-    def batchcreateretail(
+    def batch_create_retail(
         self, retail_info_list: List[JSON]
     ) -> BatchCreateRetailResponse:
         """接口英文名：batchcreateretail
@@ -62,7 +62,7 @@ class StoreAssistantAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getretailinfo(
+    def get_retail_info(
         self,
         *,
         openid: Optional[str] = None,
@@ -94,7 +94,7 @@ class StoreAssistantAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getretailopenidlist(
+    def get_retail_openid_list(
         self, limit: int, page_context: str
     ) -> GetRetailOpenIDListResponse:
         """接口英文名：getRetailOpenidList
@@ -116,14 +116,14 @@ class StoreAssistantAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/business/getretailopenidlist",
-            json=GetRetailOpenidListRequest(
+            json=GetRetailOpenIdListRequest(
                 limit=limit, page_context=page_context
             ).to_payload(),
             result_processor=response_parser(GetRetailOpenIDListResponse),
         )
 
     @validate_request
-    def retailbusinessapply(
+    def retail_business_apply(
         self,
         goods_type_list: List[Any],
         goods_sale_list: List[Any],

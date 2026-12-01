@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetPaidUnionidParams(BaseRequest):
+class GetPaidUnionIdParams(BaseRequest):
     openid: str = Field(min_length=1, description="支付用户唯一标识")
     transaction_id: Optional[str] = Field(None, description="微信支付订单号")
     mch_id: Optional[str] = Field(
@@ -22,11 +22,11 @@ class CheckEncryptedDataResponse(BaseResponse):
     create_time: Optional[int] = Field(None, description="加密数据生成的时间戳")
 
 
-class GetPaidUnionidResponse(BaseResponse):
+class GetPaidUnionIdResponse(BaseResponse):
     unionid: Optional[str] = Field(None, description="用户唯一标识，调用成功后返回")
 
 
-class GetPluginOpenPIdResponse(BaseResponse):
+class GetPluginOpenPidResponse(BaseResponse):
     openpid: Optional[str] = Field(None, description="插件用户的唯一标识")
 
 
@@ -36,7 +36,7 @@ class CheckEncryptedDataRequest(BaseRequest):
     )
 
 
-class GetPluginOpenPIdRequest(BaseRequest):
+class GetPluginOpenPidRequest(BaseRequest):
     code: str = Field(
         description="通过 wx.pluginLogin 获得的插件用户标志凭证 code，有效时间为5分钟，一个 code 只能获取一次 openpid。"
     )

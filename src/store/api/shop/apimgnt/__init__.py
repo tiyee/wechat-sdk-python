@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from wechat_sdk.store.client import StoreClient
 
 
-class Apimgnt:
+class ApiMgnt:
     def __init__(self, client: "StoreClient") -> None:
         self.common = CommonAPI(client)
         self.resource = ResourceAPI(client)

@@ -6,16 +6,18 @@ from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.user_info.basic_info import (
     CheckEncryptedDataRequest,
     CheckEncryptedDataResponse,
-    GetPaidUnionidParams,
-    GetPaidUnionidResponse,
-    GetPluginOpenPIdRequest,
-    GetPluginOpenPIdResponse,
+    GetPaidUnionIdParams,
+    GetPaidUnionIdResponse,
+    GetPluginOpenPidRequest,
+    GetPluginOpenPidResponse,
 )
 
 
 class BasicInfoAPI(MiniAppAPI):
     @validate_request
-    def checkencrypteddata(self, encrypted_msg_hash: str) -> CheckEncryptedDataResponse:
+    def check_encrypted_data(
+        self, encrypted_msg_hash: str
+    ) -> CheckEncryptedDataResponse:
         """接口英文名：checkEncryptedData
 
         该接口用于检查加密信息。
@@ -41,13 +43,13 @@ class BasicInfoAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getpaidunionid(
+    def get_paid_union_id(
         self,
         openid: str,
         *,
         transaction_id: Optional[str] = None,
         out_trade_no: Optional[str] = None,
-    ) -> GetPaidUnionidResponse:
+    ) -> GetPaidUnionIdResponse:
         """接口英文名：getPaidUnionid
 
         该接口用于支付后获取Unionid。
@@ -58,8 +60,8 @@ class BasicInfoAPI(MiniAppAPI):
         :type transaction_id: Optional[str]
         :param out_trade_no: 微信支付商户订单号，和商户号配合使用。
         :type out_trade_no: Optional[str]
-        :returns: GetPaidUnionidResponse 对象中的 unionid 表示用户唯一标识，调用成功后返回。
-        :rtype: GetPaidUnionidResponse
+        :returns: GetPaidUnionIdResponse 对象中的 unionid 表示用户唯一标识，调用成功后返回。
+        :rtype: GetPaidUnionIdResponse
 
         适用账号：小程序（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -70,7 +72,7 @@ class BasicInfoAPI(MiniAppAPI):
             "GET",
             "/wxa/getpaidunionid",
             params=parse_query(
-                GetPaidUnionidParams,
+                GetPaidUnionIdParams,
                 {
                     "openid": openid,
                     "transaction_id": transaction_id,
@@ -80,19 +82,19 @@ class BasicInfoAPI(MiniAppAPI):
                     "out_trade_no": out_trade_no,
                 },
             ),
-            result_processor=response_parser(GetPaidUnionidResponse),
+            result_processor=response_parser(GetPaidUnionIdResponse),
         )
 
     @validate_request
-    def getpluginopenpid(self, code: str) -> GetPluginOpenPIdResponse:
+    def get_plugin_open_pid(self, code: str) -> GetPluginOpenPidResponse:
         """接口英文名：getPluginOpenPId
 
         该接口用于获取插件用户openpid。
 
         :param code: 通过 wx.pluginLogin 获得的插件用户标志凭证 code，有效时间为5分钟，一个 code 只能获取一次 openpid。
         :type code: str
-        :returns: GetPluginOpenPIdResponse 对象中的 openpid 表示插件用户的唯一标识。
-        :rtype: GetPluginOpenPIdResponse
+        :returns: GetPluginOpenPidResponse 对象中的 openpid 表示插件用户的唯一标识。
+        :rtype: GetPluginOpenPidResponse
 
         适用账号：小程序、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -103,6 +105,6 @@ class BasicInfoAPI(MiniAppAPI):
         return self._encryptable_request(
             "POST",
             "/wxa/getpluginopenpid",
-            json=GetPluginOpenPIdRequest(code=code).to_payload(),
-            result_processor=response_parser(GetPluginOpenPIdResponse),
+            json=GetPluginOpenPidRequest(code=code).to_payload(),
+            result_processor=response_parser(GetPluginOpenPidResponse),
         )

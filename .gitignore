@@ -137,3 +137,6 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+
+# 本地开发文档
+/wiki/

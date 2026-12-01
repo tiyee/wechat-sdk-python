@@ -159,8 +159,8 @@ def test_payment_resources_require_their_protocol_client(keys):
     from wechat_sdk.pay.api.transactions import TransactionsAPI
     from wechat_sdk.pay.frontend import PayFrontend
     from wechat_sdk.pay.notifications import Notifications
-    from wechat_sdk.pay.v2.api.micropay import MicropayAPI
-    from wechat_sdk.pay.v2.api.secapi import SecapiAPI
+    from wechat_sdk.pay.v2.api.micropay import MicroPayAPI
+    from wechat_sdk.pay.v2.api.secapi import SecApiAPI
     from wechat_sdk.pay.v2.frontend import PayV2Frontend
 
     merchant_key, platform_key = keys
@@ -172,9 +172,9 @@ def test_payment_resources_require_their_protocol_client(keys):
             platforms=[PlatformCredential("B1", platform_key.public_key())],
         ) as v3,
     ):
-        assert v2.micropay.client is v2
+        assert v2.micro_pay.client is v2
         assert v3.transactions.native.client is v3
-        for resource in (SecapiAPI, MicropayAPI, PayV2Frontend):
+        for resource in (SecApiAPI, MicroPayAPI, PayV2Frontend):
             with pytest.raises(TypeError, match="requires PayV2Client"):
                 resource(v3)
         for resource in (TransactionsAPI, CertificatesAPI, PayFrontend, Notifications):

@@ -11,7 +11,7 @@ from wechat_sdk.core.responses import response_parser
 
 class CancelAPI(ChannelsAPI):
     @validate_request
-    def withdrawconsume(
+    def withdraw_consume(
         self,
         *,
         revoke_request_no: str,

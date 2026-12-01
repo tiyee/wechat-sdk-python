@@ -15,7 +15,7 @@ from wechat_sdk.store.models._freight import (
 
 class FreightAPI(StoreAPI):
     @validate_request
-    def addfreighttemplate(
+    def add_freight_template(
         self, *, freight_template: JSON
     ) -> AddFreightTemplateResponse:
         """接口英文名：addfreighttemplate
@@ -55,7 +55,7 @@ class FreightAPI(StoreAPI):
         )
 
     @validate_request
-    def getfreighttemplatedetail(
+    def get_freight_template_detail(
         self, *, template_id: str
     ) -> GetFreightTemplateDetailResponse:
         """接口英文名：getfreighttemplatedetail
@@ -78,7 +78,7 @@ class FreightAPI(StoreAPI):
         )
 
     @validate_request
-    def getfreighttemplatelist(
+    def get_freight_template_list(
         self, *, offset: int, limit: int
     ) -> GetFreightTemplateListResponse:
         """接口英文名：getfreighttemplatelist
@@ -103,7 +103,7 @@ class FreightAPI(StoreAPI):
         )
 
     @validate_request
-    def updatefreighttemplate(
+    def update_freight_template(
         self, *, freight_template: JSON
     ) -> UpdateFreightTemplateResponse:
         """接口英文名：updatefreighttemplate

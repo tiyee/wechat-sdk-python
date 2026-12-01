@@ -8,12 +8,12 @@ from wechat_sdk.miniapp.models.express.express_by_provider import (
     GetContactResponse,
     PreviewTemplateRequest,
     PreviewTemplateResponse,
-    ScatterdeliverycancelRequest,
-    ScatterdeliveryrefundRequest,
+    ScatterDeliveryCancelRequest,
+    ScatterDeliveryRefundRequest,
     ScatterGetBillRequest,
-    ScatterupdatecomplainresultRequest,
-    ScatterupdateorderfeeRequest,
-    ScatterupdateorderstatusRequest,
+    ScatterUpdateComplainResultRequest,
+    ScatterUpdateOrderFeeRequest,
+    ScatterUpdateOrderStatusRequest,
     StatusResponse,
     UpdateBusinessRequest,
     UpdatePathRequest,
@@ -22,7 +22,7 @@ from wechat_sdk.miniapp.models.express.express_by_provider import (
 
 class ExpressByProviderAPI(MiniAppAPI):
     @validate_request
-    def getcontact(self, token: str, waybill_id: str) -> GetContactResponse:
+    def get_contact(self, token: str, waybill_id: str) -> GetContactResponse:
         """接口英文名：getContact
 
         该接口用于获取面单联系人信息。
@@ -47,7 +47,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         )
 
     @validate_request
-    def previewtemplate(
+    def preview_template(
         self, waybill_id: str, waybill_template: str, waybill_data: str, custom: JSON
     ) -> PreviewTemplateResponse:
         """接口英文名：previewTemplate
@@ -126,7 +126,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         )
 
     @validate_request
-    def scatterdeliverycancel(self, token: str, reason: str) -> StatusResponse:
+    def scatter_delivery_cancel(self, token: str, reason: str) -> StatusResponse:
         """接口英文名：scatterdeliverycancel
 
         该接口用于运力取消订单。
@@ -146,12 +146,12 @@ class ExpressByProviderAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/delivery/single_waybill/cancel_order",
-            json=ScatterdeliverycancelRequest(token=token, reason=reason).to_payload(),
+            json=ScatterDeliveryCancelRequest(token=token, reason=reason).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def scatterdeliveryrefund(self, token: str, fee: int) -> StatusResponse:
+    def scatter_delivery_refund(self, token: str, fee: int) -> StatusResponse:
         """接口英文名：scatterdeliveryrefund
 
         该接口用于运力公司退款。
@@ -171,12 +171,12 @@ class ExpressByProviderAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/delivery/single_waybill/refund_order",
-            json=ScatterdeliveryrefundRequest(token=token, fee=fee).to_payload(),
+            json=ScatterDeliveryRefundRequest(token=token, fee=fee).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def scatterupdatecomplainresult(
+    def scatter_update_complain_result(
         self, token: str, waybill_id: str, result: str, desc: str
     ) -> StatusResponse:
         """接口英文名：scatterupdatecomplainresult
@@ -202,14 +202,14 @@ class ExpressByProviderAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/delivery/scatter/update_complaint_result",
-            json=ScatterupdatecomplainresultRequest(
+            json=ScatterUpdateComplainResultRequest(
                 token=token, waybill_id=waybill_id, result=result, desc=desc
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def scatterupdateorderfee(
+    def scatter_update_order_fee(
         self,
         token: str,
         waybill_id: str,
@@ -258,7 +258,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/delivery/single_waybill/fee",
-            json=ScatterupdateorderfeeRequest(
+            json=ScatterUpdateOrderFeeRequest(
                 token=token,
                 waybill_id=waybill_id,
                 need_pay=need_pay,
@@ -274,7 +274,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         )
 
     @validate_request
-    def scatterupdateorderstatus(
+    def scatter_update_order_status(
         self,
         token: str,
         action_time: int,
@@ -320,7 +320,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/delivery/single_waybill/update",
-            json=ScatterupdateorderstatusRequest(
+            json=ScatterUpdateOrderStatusRequest(
                 token=token,
                 waybill_id=waybill_id,
                 action_time=action_time,
@@ -335,7 +335,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatebusiness(
+    def update_business(
         self,
         shop_app_id: str,
         biz_id: str,
@@ -376,7 +376,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         )
 
     @validate_request
-    def updatepath(
+    def update_path(
         self,
         token: str,
         waybill_id: str,

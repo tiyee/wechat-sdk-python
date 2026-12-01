@@ -14,7 +14,7 @@ from ...base_api import OfficialAccountAPI
 
 class ChangeOpenIDAPI(OfficialAccountAPI):
     @validate_request
-    def changeopenid(
+    def change_openid(
         self, from_appid: str, openid_list: Union[list[str], str]
     ) -> ChangeOpenIDResponse:
         """接口英文名：changeopenid

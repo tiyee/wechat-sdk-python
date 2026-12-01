@@ -5,13 +5,13 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI, _legacy_positionals
 from wechat_sdk.miniapp.models.b2b.bill import (
     AddProfitSharingAccountRequest,
-    CloseB2bOrderRequest,
+    CloseB2BOrderRequest,
     CreateProfitSharingOrderRequest,
     CreateWqfLinkRequest,
     CreateWqfLinkResponse,
     DelProfitSharingAccountRequest,
-    DownLoadBillRequest,
-    DownLoadBillResponse,
+    DownloadBillRequest,
+    DownloadBillResponse,
     FinishProfitSharingOrderRequest,
     GetAppKeyRequest,
     GetAppKeyResponse,
@@ -25,11 +25,11 @@ from wechat_sdk.miniapp.models.b2b.bill import (
     GetWqfChargeFeeRequest,
     GetWqfChargeFeeResponse,
     ManualWithdrawRequest,
-    QueryProfitsharingaccountRequest,
-    QueryProfitsharingaccountResponse,
+    QueryProfitSharingAccountRequest,
+    QueryProfitSharingAccountResponse,
     QueryProfitSharingOrderRequest,
     QueryProfitSharingOrderResponse,
-    QueryProfitSharingRemainamtRequest,
+    QueryProfitSharingRemainAmtRequest,
     QueryProfitSharingRemainAmtResponse,
     QueryRefundProfitSharingOrderRequest,
     QueryRefundProfitSharingOrderResponse,
@@ -45,8 +45,8 @@ from wechat_sdk.miniapp.models.b2b.bill import (
     RetailRegisterMchResponse,
     RetailUploadMchFileRequest,
     RetailUploadMchFileResponse,
-    SetautoWithdrawRequest,
-    SetMchProfitrateRequest,
+    SetAutoWithdrawRequest,
+    SetMchProfitRateRequest,
     StatusResponse,
     UpdateWqfChargeFeeRequest,
     UpdateWqfChargeFeeResponse,
@@ -62,7 +62,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("payee_id")
     @validate_request
-    def addprofitsharingaccount(
+    def add_profit_sharing_account(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -107,7 +107,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def closeb2border(
+    def close_b2b_order(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -136,7 +136,7 @@ class BillAPI(MiniAppAPI):
             type(self),
             "/retail/B2b/closeb2border",
             pay_sig=pay_sig,
-            payload=CloseB2bOrderRequest(
+            payload=CloseB2BOrderRequest(
                 mchid=self.client._require_credential("mch_id"),
                 out_trade_no=out_trade_no,
                 order_id=order_id,
@@ -146,7 +146,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("receiver_account")
     @validate_request
-    def createprofitsharingorder(
+    def create_profit_sharing_order(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -195,7 +195,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def createwqflink(self, request_no: str) -> CreateWqfLinkResponse:
+    def create_wqf_link(self, request_no: str) -> CreateWqfLinkResponse:
         """接口英文名：createWqfLink
 
         该接口用于跳转银行转账页面。
@@ -219,7 +219,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("payee_id")
     @validate_request
-    def delprofitsharingaccount(
+    def del_profit_sharing_account(
         self, pay_sig: Optional[str] = None, *, payee_type: str, payee_id: str
     ) -> StatusResponse:
         """接口英文名：delProfitSharingAccount
@@ -252,9 +252,9 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("bill_date")
     @validate_request
-    def downloadbill(
+    def download_bill(
         self, pay_sig: Optional[str] = None, *, bill_date: str
-    ) -> DownLoadBillResponse:
+    ) -> DownloadBillResponse:
         """接口英文名：downLoadBill
 
         该接口用于下载交易账单与资金账单。
@@ -263,8 +263,8 @@ class BillAPI(MiniAppAPI):
         :type pay_sig: Optional[str]
         :param bill_date: 账单日期，格式:yyyymmdd。
         :type bill_date: str
-        :returns: DownLoadBillResponse 对象，包含 success_bill_url、refund_bill_url、all_bill_url、fund_bill_url 等字段。
-        :rtype: DownLoadBillResponse
+        :returns: DownloadBillResponse 对象，包含 success_bill_url、refund_bill_url、all_bill_url、fund_bill_url 等字段。
+        :rtype: DownloadBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -275,11 +275,11 @@ class BillAPI(MiniAppAPI):
             type(self),
             "/retail/B2b/downloadbill",
             pay_sig=pay_sig,
-            payload=DownLoadBillRequest(
+            payload=DownloadBillRequest(
                 mchid=self.client.mch_id or "", bill_date=bill_date
             ).to_payload(),
             result_processor=self._with_download_urls(
-                response_parser(DownLoadBillResponse),
+                response_parser(DownloadBillResponse),
                 "success_bill_url",
                 "refund_bill_url",
                 "all_bill_url",
@@ -292,7 +292,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("out_trade_no")
     @validate_request
-    def finishprofitsharingorder(
+    def finish_profit_sharing_order(
         self, pay_sig: Optional[str] = None, *, mchid: str, out_trade_no: str
     ) -> StatusResponse:
         """接口英文名：finishProfitSharingOrder
@@ -324,7 +324,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getappkey(self) -> GetAppKeyResponse:
+    def get_app_key(self) -> GetAppKeyResponse:
         """接口英文名：getAppKey
 
         该接口用于获取密钥AppKey。
@@ -347,7 +347,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getmchbalance(self, pay_sig: Optional[str] = None) -> GetMchBalanceResponse:
+    def get_mch_balance(self, pay_sig: Optional[str] = None) -> GetMchBalanceResponse:
         """接口英文名：getMchBalance
 
         该接口用于查询账户余额。
@@ -373,7 +373,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getmchinfo(self) -> GetMchInfoResponse:
+    def get_mch_info(self) -> GetMchInfoResponse:
         """接口英文名：getMchInfo
 
         该接口用于获取小程序下所有商户的信息。
@@ -393,7 +393,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getorder(
+    def get_order(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -432,7 +432,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("out_refund_no")
     @validate_request
-    def getrefund(
+    def get_refund(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -470,7 +470,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getwqfchargefee(self, sub_mchid: str) -> GetWqfChargeFeeResponse:
+    def get_wqf_charge_fee(self, sub_mchid: str) -> GetWqfChargeFeeResponse:
         """接口英文名：getWqfChargeFee
 
         该接口用于查询银行转账的技术服务费率。
@@ -494,7 +494,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("out_withdraw_no")
     @validate_request
-    def manualwithdraw(
+    def manual_withdraw(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -532,13 +532,13 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def queryprofitsharingaccount(
+    def query_profit_sharing_account(
         self,
         pay_sig: Optional[str] = None,
         *,
         offset: Optional[int] = 0,
         limit: Optional[int] = 10,
-    ) -> QueryProfitsharingaccountResponse:
+    ) -> QueryProfitSharingAccountResponse:
         """接口英文名：queryprofitsharingaccount
 
         该接口用于查询分账方。
@@ -549,8 +549,8 @@ class BillAPI(MiniAppAPI):
         :type offset: Optional[int]
         :param limit: 返回分账方数据的最大条数，默认值为10。
         :type limit: Optional[int]
-        :returns: QueryProfitsharingaccountResponse 对象中的 account_list 表示包含多个RetailProfitSharingAccountInfo对象。
-        :rtype: QueryProfitsharingaccountResponse
+        :returns: QueryProfitSharingAccountResponse 对象中的 account_list 表示包含多个RetailProfitSharingAccountInfo对象。
+        :rtype: QueryProfitSharingAccountResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -561,15 +561,15 @@ class BillAPI(MiniAppAPI):
             type(self),
             "/retail/B2b/queryprofitsharingaccount",
             pay_sig=pay_sig,
-            payload=QueryProfitsharingaccountRequest(
+            payload=QueryProfitSharingAccountRequest(
                 offset=offset, limit=limit
             ).to_payload(),
-            result_processor=response_parser(QueryProfitsharingaccountResponse),
+            result_processor=response_parser(QueryProfitSharingAccountResponse),
         )
 
     @_legacy_positionals("receiver_account")
     @validate_request
-    def queryprofitsharingorder(
+    def query_profit_sharing_order(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -612,7 +612,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("out_trade_no")
     @validate_request
-    def queryprofitsharingremainamt(
+    def query_profit_sharing_remain_amt(
         self, pay_sig: Optional[str] = None, *, mchid: str, out_trade_no: str
     ) -> QueryProfitSharingRemainAmtResponse:
         """接口英文名：queryProfitSharingRemainamt
@@ -637,7 +637,7 @@ class BillAPI(MiniAppAPI):
             type(self),
             "/retail/B2b/queryprofitsharingremainamt",
             pay_sig=pay_sig,
-            payload=QueryProfitSharingRemainamtRequest(
+            payload=QueryProfitSharingRemainAmtRequest(
                 mchid=mchid, out_trade_no=out_trade_no
             ).to_payload(),
             result_processor=response_parser(QueryProfitSharingRemainAmtResponse),
@@ -645,7 +645,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("payee_id")
     @validate_request
-    def queryrefundprofitsharingorder(
+    def query_refund_profit_sharing_order(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -695,7 +695,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("out_withdraw_no")
     @validate_request
-    def querywithdraw(
+    def query_withdraw(
         self, pay_sig: Optional[str] = None, *, out_withdraw_no: str
     ) -> QueryWithdrawResponse:
         """接口英文名：queryWithdraw
@@ -727,7 +727,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("refund_from")
     @validate_request
-    def refundorder(
+    def refund_order(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -786,7 +786,7 @@ class BillAPI(MiniAppAPI):
 
     @_legacy_positionals("refund_amt")
     @validate_request
-    def refundprofitsharing(
+    def refund_profit_sharing(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -839,7 +839,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def registeronlywqf(self, out_registration_id: str) -> StatusResponse:
+    def register_only_wqf(self, out_registration_id: str) -> StatusResponse:
         """接口英文名：registerOnlyWqf
 
         该接口用于申请开通银行转账。
@@ -864,7 +864,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def retailgetmchorder(
+    def retail_get_mch_order(
         self,
         *,
         out_registration_id: Optional[str] = None,
@@ -901,7 +901,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def retailregistermch(
+    def retail_register_mch(
         self,
         id_doc_type_num: int,
         account_info: JSON,
@@ -1050,7 +1050,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def retailuploadmchfile(
+    def retail_upload_mch_file(
         self, file_name: str, file: str
     ) -> RetailUploadMchFileResponse:
         """接口英文名：retailUploadMchFile
@@ -1079,7 +1079,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setautowithdraw(
+    def set_auto_withdraw(
         self,
         pay_sig: Optional[str] = None,
         *,
@@ -1108,7 +1108,7 @@ class BillAPI(MiniAppAPI):
             type(self),
             "/retail/B2b/setautowithdraw",
             pay_sig=pay_sig,
-            payload=SetautoWithdrawRequest(
+            payload=SetAutoWithdrawRequest(
                 mchid=self.client._require_credential("mch_id"),
                 status=status,
                 retain_amt=retain_amt,
@@ -1117,7 +1117,7 @@ class BillAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setmchprofitrate(self, sub_mchid: str, profit_rate: int) -> StatusResponse:
+    def set_mch_profit_rate(self, sub_mchid: str, profit_rate: int) -> StatusResponse:
         """接口英文名：setMchProfitrate
 
         该接口用于报名微信支付技术服务费优惠活动。
@@ -1137,14 +1137,14 @@ class BillAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/retail/B2b/setmchprofitrate",
-            json=SetMchProfitrateRequest(
+            json=SetMchProfitRateRequest(
                 sub_mchid=sub_mchid, profit_rate=profit_rate
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def updatewqfchargefee(
+    def update_wqf_charge_fee(
         self, sub_mchid: str, certified_charge_fee_numerator: int
     ) -> UpdateWqfChargeFeeResponse:
         """接口英文名：updateWqfChargeFee

@@ -128,7 +128,7 @@ class BatchUnblacklistRequest(BaseRequest):
     openid_list: List[str] = Field(description="需要取消拉黑的openid列表。")
 
 
-class BatchUserinfoRequest(BaseRequest):
+class BatchUserInfoRequest(BaseRequest):
     user_list: List[RequestObject[UserInfoLookup]] = Field(description="用户列表。")
 
 

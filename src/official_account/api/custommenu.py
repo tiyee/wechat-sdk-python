@@ -20,7 +20,7 @@ from ..base_api import OfficialAccountAPI
 
 class CustomMenuAPI(OfficialAccountAPI):
     @validate_request
-    def addconditionalmenu(
+    def add_conditional_menu(
         self, button: list[JSON], matchrule: JSON
     ) -> AddConditionalMenuResponse:
         """接口英文名：addConditionalMenu
@@ -67,7 +67,7 @@ class CustomMenuAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def createcustommenu(self, button: list[JSON]) -> StatusResponse:
+    def create_custom_menu(self, button: list[JSON]) -> StatusResponse:
         """接口英文名：createCustomMenu
 
         该接口用于创建公众号/服务号的自定义菜单。
@@ -93,7 +93,7 @@ class CustomMenuAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def deleteconditionalmenu(self, menuid: str) -> StatusResponse:
+    def delete_conditional_menu(self, menuid: str) -> StatusResponse:
         """接口英文名：deleteConditionalMenu
 
         该接口用于根据菜单 ID 删除指定的个性化菜单。
@@ -118,7 +118,7 @@ class CustomMenuAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def deletemenu(self) -> StatusResponse:
+    def delete_menu(self) -> StatusResponse:
         """接口英文名：deleteMenu
 
         该接口用于删除账号的默认菜单和全部个性化菜单。
@@ -140,7 +140,7 @@ class CustomMenuAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getcurrentselfmenuinfo(self) -> GetCurrentSelfMenuInfoResponse:
+    def get_current_self_menu_info(self) -> GetCurrentSelfMenuInfoResponse:
         """接口英文名：getCurrentSelfmenuInfo
 
         该接口用于查询账号当前使用的菜单，包含在公众平台后台配置的菜单。
@@ -161,7 +161,7 @@ class CustomMenuAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getmenu(self) -> GetMenuResponse:
+    def get_menu(self) -> GetMenuResponse:
         """接口英文名：getMenu
 
         该接口用于查询通过接口创建的默认菜单和个性化菜单的结构。
@@ -182,7 +182,7 @@ class CustomMenuAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def trymatchmenu(self, user_id: str) -> TryMatchMenuResponse:
+    def try_match_menu(self, user_id: str) -> TryMatchMenuResponse:
         """接口英文名：tryMatchMenu
 
         该接口用于查询指定用户按当前匹配规则会看到的菜单。

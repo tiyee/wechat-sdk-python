@@ -25,7 +25,7 @@ from wechat_sdk.miniapp.models.operation import (
 
 class OperationAPI(MiniAppAPI):
     @validate_request
-    def getdomaininfo(self, *, action: Optional[str] = None) -> GetDomainInfoResponse:
+    def get_domain_info(self, *, action: Optional[str] = None) -> GetDomainInfoResponse:
         """接口英文名：getDomainInfo
 
         该接口用于查询域名配置。
@@ -49,7 +49,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getfeedback(
+    def get_feedback(
         self,
         page: int,
         num: int,
@@ -84,7 +84,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getfeedbackmedia(self, record_id: int, media_id: str) -> bytes:
+    def get_feedback_media(self, record_id: int, media_id: str) -> bytes:
         """接口英文名：getFeedbackmedia
 
         该接口用于获取mediaId图片。
@@ -112,7 +112,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getgrayreleaseplan(self) -> GetGrayReleasePlanResponse:
+    def get_gray_release_plan(self) -> GetGrayReleasePlanResponse:
         """接口英文名：getGrayReleasePlan
 
         该接口用于获取分阶段发布详情。
@@ -132,7 +132,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getjserrdetail(
+    def get_js_err_detail(
         self,
         startTime: str,
         endTime: str,
@@ -205,7 +205,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getjserrlist(
+    def get_js_err_list(
         self,
         appVersion: str,
         errType: str,
@@ -270,7 +270,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getperformance(
+    def get_performance(
         self,
         cost_time_type: int,
         default_start_time: int,
@@ -323,7 +323,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getscenelist(self) -> GetSceneListResponse:
+    def get_scene_list(self) -> GetSceneListResponse:
         """接口英文名：getSceneList
 
         该接口用于获取访问来源。
@@ -343,7 +343,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getversionlist(self) -> GetVersionListResponse:
+    def get_version_list(self) -> GetVersionListResponse:
         """接口英文名：getVersionList
 
         该接口用于获取客户端版本。
@@ -363,7 +363,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @validate_request
-    def realtimelogsearch(
+    def real_time_log_search(
         self,
         date: str,
         begintime: int,

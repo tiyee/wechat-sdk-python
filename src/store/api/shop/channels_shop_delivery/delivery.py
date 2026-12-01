@@ -7,14 +7,14 @@ from wechat_sdk.store.models.shop.channels_shop_delivery.delivery import (
     DeliveryCompensationRequest,
     GetDeliveryCompanyListNewRequest,
     GetDeliveryCompanyListNewResponse,
-    SenddeliveryRequest,
+    SendDeliveryRequest,
     StatusResponse,
 )
 
 
 class DeliveryAPI(StoreAPI):
     @validate_request
-    def senddelivery(
+    def send_delivery(
         self, *, order_id: int, delivery_list: List[JSON]
     ) -> StatusResponse:
         """接口英文名：senddelivery
@@ -42,7 +42,7 @@ class DeliveryAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/order/delivery/send",
-            json=SenddeliveryRequest(
+            json=SendDeliveryRequest(
                 order_id=order_id, delivery_list=delivery_list
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
@@ -84,7 +84,7 @@ class DeliveryAPI(StoreAPI):
         )
 
     @validate_request
-    def getdeliverycompanylistnew(
+    def get_delivery_company_list_new(
         self, *, ewaybill_only: bool
     ) -> GetDeliveryCompanyListNewResponse:
         """接口英文名：getdeliverycompanylistnew

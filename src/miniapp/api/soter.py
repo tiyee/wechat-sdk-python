@@ -9,7 +9,7 @@ from wechat_sdk.miniapp.models.soter import (
 
 class SoterAPI(MiniAppAPI):
     @validate_request
-    def verifysignature(
+    def verify_signature(
         self, openid: str, json_string: str, json_signature: str
     ) -> VerifySignatureResponse:
         """接口英文名：verifySignature

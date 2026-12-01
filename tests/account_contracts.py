@@ -16,7 +16,9 @@ from wechat_sdk.core import MemoryTokenStore
 def response_data(result):
     """Compare the wire representation of a public API model or binary download."""
     return (
-        result if isinstance(result, bytes) else result.model_dump(exclude_unset=True)
+        result
+        if isinstance(result, bytes)
+        else result.model_dump(mode="json", exclude_unset=True)
     )
 
 
@@ -65,17 +67,17 @@ def account_credentials(entry, values):
         "mch_id": "mch_id",
     }
     if entry.startswith(
-        ("qrcode.qrcodejump.", "invoice.", "plugin_management.", "order_shipping.")
+        ("qr_code.qr_code_jump.", "invoice.", "plugin_management.", "order_shipping.")
     ):
         del names["appid"]
-    if entry.startswith("cityservice."):
+    if entry.startswith("city_service."):
         del names["app_id"]
     if entry in {
-        "b2b.bill.createprofitsharingorder",
-        "b2b.bill.finishprofitsharingorder",
-        "b2b.bill.queryprofitsharingremainamt",
-        "b2b.bill.queryrefundprofitsharingorder",
-        "b2b.bill.refundprofitsharing",
+        "b2b.bill.create_profit_sharing_order",
+        "b2b.bill.finish_profit_sharing_order",
+        "b2b.bill.query_profit_sharing_remain_amt",
+        "b2b.bill.query_refund_profit_sharing_order",
+        "b2b.bill.refund_profit_sharing",
     }:
         del names["mchid"]
     return {
@@ -97,7 +99,9 @@ def parts(request):
     }
 
 
-def check_route(client_type, account, entry, verb, path, query, payload, response):
+def check_route(
+    client_type, account, entry, verb, path, query, payload, response, document
+):
     query = json.loads(query)
     body = json.loads(payload)
     calls = []
@@ -145,20 +149,20 @@ def check_route(client_type, account, entry, verb, path, query, payload, respons
         api = attrgetter(group)(client)
         assert api.client is client
         method = getattr(api, name)
-        doc_group = group.replace(".", "/").replace("fiscal_receipt", "FiscalReceipt")
-        doc_url = (
-            f"https://developers.weixin.qq.com/doc/{account}/api/{doc_group}/api_{name}"
-        )
+        doc_url = f"https://developers.weixin.qq.com/doc/{account}/api/{document}"
         doc = getdoc(method)
         header, description, details = doc.split("\n\n", 2)
         assert header.startswith("接口英文名：")
-        assert header.removeprefix("接口英文名：").lower() == name
+        assert (
+            header.removeprefix("接口英文名：").lower()
+            == document.rsplit("/api_", 1)[1]
+        )
         assert description.startswith("该接口用于") and description.endswith("。")
         assert len(description) > len("该接口用于。")
         assert doc_url + ".html" in details and doc_url + ".md" in details
 
         assert "access_token" not in signature(method).parameters
-        if entry in {"webdev.access.snsauth", "webdev.access.snsuserinfo"}:
+        if entry in {"web_dev.access.sns_auth", "web_dev.access.sns_user_info"}:
             client._store_oauth_token(kwargs["openid"], kwargs.pop("access_token"))
         else:
             kwargs.pop("access_token", None)
@@ -167,7 +171,7 @@ def check_route(client_type, account, entry, verb, path, query, payload, respons
             kwargs["media"] = BytesIO(PNG)
         if "pdf" in kwargs:
             kwargs["pdf"] = BytesIO(PDF)
-        if name == "notaxinvoicecreatecard":
+        if name == "no_tax_invoice_create_card":
             kwargs.update(kwargs.pop("invoice_info"))
         assert response_data(method(**kwargs)) == (
             response.encode() if isinstance(response, str) else response

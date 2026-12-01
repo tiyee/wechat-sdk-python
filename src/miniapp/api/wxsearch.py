@@ -3,12 +3,12 @@ from typing import List
 from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.wxsearch import StatusResponse, SubmitpagesRequest
+from wechat_sdk.miniapp.models.wxsearch import StatusResponse, SubmitPagesRequest
 
 
-class WxsearchAPI(MiniAppAPI):
+class WxSearchAPI(MiniAppAPI):
     @validate_request
-    def submitpages(self, pages: List[JSON]) -> StatusResponse:
+    def submit_pages(self, pages: List[JSON]) -> StatusResponse:
         """接口英文名：submitpages
 
         该接口用于搜一搜数据推送。
@@ -32,6 +32,6 @@ class WxsearchAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/search/wxaapi_submitpages",
-            json=SubmitpagesRequest(pages=pages).to_payload(),
+            json=SubmitPagesRequest(pages=pages).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

@@ -9,7 +9,7 @@ from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
 from wechat_sdk.pay.v2.models.payitil import ReportResponse
 
 
-class PayitilAPI(V2Resource):
+class PayItilAPI(V2Resource):
     @overload
     def report(
         self,

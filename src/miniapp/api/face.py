@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.face import (
 
 class FaceAPI(MiniAppAPI):
     @validate_request
-    def getverifyid(
+    def get_verify_id(
         self, out_seq_no: str, cert_info: JSON, openid: str
     ) -> GetVerifyIdResponse:
         """接口英文名：getVerifyId
@@ -47,7 +47,7 @@ class FaceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def queryverifyinfo(
+    def query_verify_info(
         self, verify_id: str, out_seq_no: str, cert_hash: str, openid: str
     ) -> QueryVerifyInfoResponse:
         """接口英文名：queryVerifyInfo

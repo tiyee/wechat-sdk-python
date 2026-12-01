@@ -5,7 +5,7 @@ from pydantic import Field
 from wechat_sdk.core.models import BaseRequest, BaseResponse, ISODateString
 
 
-class GetTradebillParams(BaseRequest):
+class GetTradeBillParams(BaseRequest):
     bill_date: ISODateString = Field(description="账单日期，格式为 YYYY-MM-DD")
     bill_type: Optional[Literal["ALL", "SUCCESS", "REFUND"]] = Field(
         None, description="账单类型"
@@ -13,7 +13,7 @@ class GetTradebillParams(BaseRequest):
     tar_type: Optional[Literal["GZIP"]] = Field(None, description="压缩类型")
 
 
-class GetFundflowbillParams(BaseRequest):
+class GetFundFlowBillParams(BaseRequest):
     bill_date: ISODateString = Field(description="账单日期，格式为 YYYY-MM-DD")
     account_type: Optional[Literal["BASIC", "OPERATION", "FEES"]] = Field(
         None, description="资金账户类型"

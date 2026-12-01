@@ -7,10 +7,10 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.notify.notify import (
     AddWxaNewTemplateRequest,
     AddWxaNewTemplateResponse,
-    DelwxanewtemplateRequest,
+    DelWxaNewTemplateRequest,
     GetCategoryResponse,
-    GetPubnewtemplatekeywordsResponse,
-    GetPubNewTemplatetitlesResponse,
+    GetPubNewTemplateKeywordsResponse,
+    GetPubNewTemplateTitlesResponse,
     GetWxaPubNewTemplateResponse,
     SendNewSubscribeMsgRequest,
     StatusResponse,
@@ -24,7 +24,7 @@ from ...base_api import OfficialAccountAPI
 
 class SubscribeNotifyAPI(OfficialAccountAPI):
     @validate_request
-    def addwxanewtemplate(
+    def add_wxa_new_template(
         self, tid: str, kidList: list[int], sceneDesc: str
     ) -> AddWxaNewTemplateResponse:
         """接口英文名：addwxanewtemplate
@@ -54,7 +54,7 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def delwxanewtemplate(self, priTmplId: str) -> StatusResponse:
+    def del_wxa_new_template(self, priTmplId: str) -> StatusResponse:
         """接口英文名：delwxanewtemplate
 
         该接口用于从账号的私有模板库删除指定订阅通知模板。
@@ -71,12 +71,12 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/wxaapi/newtmpl/deltemplate",
-            json=DelwxanewtemplateRequest(priTmplId=priTmplId).to_payload(),
+            json=DelWxaNewTemplateRequest(priTmplId=priTmplId).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getcategory(self) -> GetCategoryResponse:
+    def get_category(self) -> GetCategoryResponse:
         """接口英文名：getCategory
 
         该接口用于查询账号所属类目，以便查找可选用的公共订阅通知模板。
@@ -95,15 +95,17 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getpubnewtemplatekeywords(self, tid: str) -> GetPubnewtemplatekeywordsResponse:
+    def get_pub_new_template_keywords(
+        self, tid: str
+    ) -> GetPubNewTemplateKeywordsResponse:
         """接口英文名：getpubnewtemplatekeywords
 
         该接口用于查询指定公共订阅通知模板可选用的关键词。
 
         :param tid: 模板标题 id，可通过接口获取。
         :type tid: str
-        :returns: GetPubnewtemplatekeywordsResponse 对象，包含 count、data。
-        :rtype: GetPubnewtemplatekeywordsResponse
+        :returns: GetPubNewTemplateKeywordsResponse 对象，包含 count、data。
+        :rtype: GetPubNewTemplateKeywordsResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/notify/api_getpubnewtemplatekeywords.html
@@ -113,13 +115,13 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
             "GET",
             "/wxaapi/newtmpl/getpubtemplatekeywords",
             params=parse_query(TemplateKeywordsParams, {"tid": tid}),
-            result_processor=response_parser(GetPubnewtemplatekeywordsResponse),
+            result_processor=response_parser(GetPubNewTemplateKeywordsResponse),
         )
 
     @validate_request
-    def getpubnewtemplatetitles(
+    def get_pub_new_template_titles(
         self, ids: str, start: int, limit: int
-    ) -> GetPubNewTemplatetitlesResponse:
+    ) -> GetPubNewTemplateTitlesResponse:
         """接口英文名：getPubNewTemplatetitles
 
         该接口用于按账号类目查询公共订阅通知模板列表。
@@ -130,8 +132,8 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         :type start: int
         :param limit: 用于分页，表示拉取 limit 条记录。
         :type limit: int
-        :returns: GetPubNewTemplatetitlesResponse 对象，包含 count、data。
-        :rtype: GetPubNewTemplatetitlesResponse
+        :returns: GetPubNewTemplateTitlesResponse 对象，包含 count、data。
+        :rtype: GetPubNewTemplateTitlesResponse
 
         适用账号：服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/notify/notify/api_getpubnewtemplatetitles.html
@@ -143,11 +145,11 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
             params=parse_query(
                 TemplateTitlesParams, {"ids": ids, "start": start, "limit": limit}
             ),
-            result_processor=response_parser(GetPubNewTemplatetitlesResponse),
+            result_processor=response_parser(GetPubNewTemplateTitlesResponse),
         )
 
     @validate_request
-    def getwxapubnewtemplate(self) -> GetWxaPubNewTemplateResponse:
+    def get_wxa_pub_new_template(self) -> GetWxaPubNewTemplateResponse:
         """接口英文名：getwxapubnewtemplate
 
         该接口用于查询当前账号已选用的订阅通知模板。
@@ -166,7 +168,7 @@ class SubscribeNotifyAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def sendnewsubscribemsg(
+    def send_new_subscribe_msg(
         self,
         touser: str,
         template_id: str,

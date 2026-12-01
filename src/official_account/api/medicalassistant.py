@@ -5,7 +5,7 @@ from typing import Optional
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.medicalassistant import (
-    CityserviceSendchannelmsgRequest,
+    CityServiceSendChannelMsgRequest,
     StatusResponse,
 )
 
@@ -15,7 +15,7 @@ from ..base_api import OfficialAccountAPI
 
 class MedicalAssistantAPI(OfficialAccountAPI):
     @validate_request
-    def cityservice_sendchannelmsg(
+    def city_service_send_channel_msg(
         self,
         status: int,
         open_id: str,
@@ -64,7 +64,7 @@ class MedicalAssistantAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cityservice/sendchannelmsg",
-            json=CityserviceSendchannelmsgRequest(
+            json=CityServiceSendChannelMsgRequest(
                 status=status,
                 open_id=open_id,
                 order_id=order_id,

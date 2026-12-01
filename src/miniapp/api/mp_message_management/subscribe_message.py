@@ -6,10 +6,10 @@ from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.mp_message_management.subscribe_message import (
     AddWxaNewTemplateRequest,
     AddWxaNewTemplateResponse,
-    DelwxanewtemplateRequest,
+    DelWxaNewTemplateRequest,
     GetCategoryResponse,
-    GetPubnewtemplatekeywordsResponse,
-    GetPubNewTemplatetitlesResponse,
+    GetPubNewTemplateKeywordsResponse,
+    GetPubNewTemplateTitlesResponse,
     GetUserNotifyRequest,
     GetUserNotifyResponse,
     GetWxaPubNewTemplateResponse,
@@ -24,7 +24,7 @@ from wechat_sdk.miniapp.models.mp_message_management.subscribe_message import (
 
 class SubscribeMessageAPI(MiniAppAPI):
     @validate_request
-    def addwxanewtemplate(
+    def add_wxa_new_template(
         self, tid: str, kidList: List[int], sceneDesc: str
     ) -> AddWxaNewTemplateResponse:
         """接口英文名：addwxanewtemplate
@@ -55,7 +55,7 @@ class SubscribeMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def delwxanewtemplate(self, priTmplId: str) -> StatusResponse:
+    def del_wxa_new_template(self, priTmplId: str) -> StatusResponse:
         """接口英文名：delwxanewtemplate
 
         该接口用于删除模板。
@@ -73,12 +73,12 @@ class SubscribeMessageAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/newtmpl/deltemplate",
-            json=DelwxanewtemplateRequest(priTmplId=priTmplId).to_payload(),
+            json=DelWxaNewTemplateRequest(priTmplId=priTmplId).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def getcategory(self) -> GetCategoryResponse:
+    def get_category(self) -> GetCategoryResponse:
         """接口英文名：getCategory
 
         该接口用于获取类目。
@@ -98,15 +98,17 @@ class SubscribeMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getpubnewtemplatekeywords(self, tid: str) -> GetPubnewtemplatekeywordsResponse:
+    def get_pub_new_template_keywords(
+        self, tid: str
+    ) -> GetPubNewTemplateKeywordsResponse:
         """接口英文名：getpubnewtemplatekeywords
 
         该接口用于获取模板中的关键词。
 
         :param tid: 模板标题 id，可通过接口获取。
         :type tid: str
-        :returns: GetPubnewtemplatekeywordsResponse 对象，包含 count、data。
-        :rtype: GetPubnewtemplatekeywordsResponse
+        :returns: GetPubNewTemplateKeywordsResponse 对象，包含 count、data。
+        :rtype: GetPubNewTemplateKeywordsResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -117,13 +119,13 @@ class SubscribeMessageAPI(MiniAppAPI):
             "GET",
             "/wxaapi/newtmpl/getpubtemplatekeywords",
             params=parse_query(TemplateKeywordsParams, {"tid": tid}),
-            result_processor=response_parser(GetPubnewtemplatekeywordsResponse),
+            result_processor=response_parser(GetPubNewTemplateKeywordsResponse),
         )
 
     @validate_request
-    def getpubnewtemplatetitles(
+    def get_pub_new_template_titles(
         self, ids: str, start: int, limit: int
-    ) -> GetPubNewTemplatetitlesResponse:
+    ) -> GetPubNewTemplateTitlesResponse:
         """接口英文名：getPubNewTemplatetitles
 
         该接口用于获取类目下的公共模板。
@@ -134,8 +136,8 @@ class SubscribeMessageAPI(MiniAppAPI):
         :type start: int
         :param limit: 用于分页，表示拉取 limit 条记录。
         :type limit: int
-        :returns: GetPubNewTemplatetitlesResponse 对象，包含 count、data。
-        :rtype: GetPubNewTemplatetitlesResponse
+        :returns: GetPubNewTemplateTitlesResponse 对象，包含 count、data。
+        :rtype: GetPubNewTemplateTitlesResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）、小游戏。
         调用凭据：access_token 或 authorizer_access_token。
@@ -148,11 +150,11 @@ class SubscribeMessageAPI(MiniAppAPI):
             params=parse_query(
                 TemplateTitlesParams, {"ids": ids, "start": start, "limit": limit}
             ),
-            result_processor=response_parser(GetPubNewTemplatetitlesResponse),
+            result_processor=response_parser(GetPubNewTemplateTitlesResponse),
         )
 
     @validate_request
-    def getusernotify(
+    def get_user_notify(
         self, openid: str, notify_code: str, notify_type: int
     ) -> GetUserNotifyResponse:
         """接口英文名：getUserNotify
@@ -183,7 +185,7 @@ class SubscribeMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getwxapubnewtemplate(self) -> GetWxaPubNewTemplateResponse:
+    def get_wxa_pub_new_template(self) -> GetWxaPubNewTemplateResponse:
         """接口英文名：getwxapubnewtemplate
 
         该接口用于获取已有模板列表。
@@ -203,7 +205,7 @@ class SubscribeMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def sendmessage(
+    def send_message(
         self,
         template_id: str,
         touser: str,
@@ -252,7 +254,7 @@ class SubscribeMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setusernotify(
+    def set_user_notify(
         self,
         openid: str,
         notify_type: int,
@@ -297,7 +299,7 @@ class SubscribeMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setusernotifyext(
+    def set_user_notify_ext(
         self, openid: str, notify_type: int, notify_code: str, ext_json: str
     ) -> StatusResponse:
         """接口英文名：setUserNotifyExt

@@ -2,12 +2,12 @@ from typing import Optional, Union
 
 from wechat_sdk.channels.api._api import ChannelsAPI
 from wechat_sdk.channels.models.windowproduct import (
-    AddwindowproductRequest,
+    AddWindowProductRequest,
     GetWindowProductListRequest,
     GetWindowProductListResponse,
     GetWindowProductRequest,
     GetWindowProductResponse,
-    OffwindowproductRequest,
+    OffWindowProductRequest,
     StatusResponse,
 )
 from wechat_sdk.core.request import validate_request
@@ -16,7 +16,7 @@ from wechat_sdk.core.responses import response_parser
 
 class WindowProductAPI(ChannelsAPI):
     @validate_request
-    def addwindowproduct(
+    def add_window_product(
         self,
         *,
         product_id: Union[int, str],
@@ -41,7 +41,7 @@ class WindowProductAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/window/product/add",
-            json=AddwindowproductRequest(
+            json=AddWindowProductRequest(
                 product_id=product_id,
                 appid=appid,
                 is_hide_for_window=is_hide_for_window,
@@ -50,7 +50,7 @@ class WindowProductAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getwindowproduct(
+    def get_window_product(
         self, *, product_id: str, appid: str, need_cps_product: Optional[bool] = None
     ) -> GetWindowProductResponse:
         """接口英文名：getwindowproduct
@@ -78,7 +78,7 @@ class WindowProductAPI(ChannelsAPI):
         )
 
     @validate_request
-    def getwindowproductlist(
+    def get_window_product_list(
         self,
         *,
         page_size: int,
@@ -128,7 +128,7 @@ class WindowProductAPI(ChannelsAPI):
         )
 
     @validate_request
-    def offwindowproduct(self, *, product_id: str, appid: str) -> StatusResponse:
+    def off_window_product(self, *, product_id: str, appid: str) -> StatusResponse:
         """接口英文名：offwindowproduct
 
         该接口用于下架橱窗商品。
@@ -145,7 +145,7 @@ class WindowProductAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/window/product/off",
-            json=OffwindowproductRequest(
+            json=OffWindowProductRequest(
                 product_id=product_id, appid=appid
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

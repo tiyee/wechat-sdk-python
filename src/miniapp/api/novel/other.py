@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.novel.other import (
 
 class OtherAPI(MiniAppAPI):
     @validate_request
-    def novelreadersetrecmdnovel(
+    def novel_reader_set_recmd_novel(
         self, recmd_type: int, book_id_list: List[Any]
     ) -> StatusResponse:
         """接口英文名：novelReaderSetRecmdNovel

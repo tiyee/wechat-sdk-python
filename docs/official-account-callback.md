@@ -17,6 +17,8 @@
 
 省略 `callback_mode` 时，只提供 Token 会启用明文模式，同时提供 AppID 和 EncodingAESKey 会启用安全模式。已有明文服务需要切换时，可以先在新路径部署加密路由，再在后台一起提交新 URL、密钥和兼容模式。用手机发送文本验证回复后，即可用同一套密钥切换到安全模式。两种加密模式下 SDK 都验签并读取密文，业务回复也会加密。[微信消息加解密说明](https://developers.weixin.qq.com/doc/service/guide/dev/push/encryption.html)
 
+GET 接入验证和 POST 消息推送都检查签名中的 `timestamp`。默认接受服务器当前时间前后各 300 秒（含边界），可在构造 `OfficialAccountClient` 时用 `callback_max_skew_seconds` 指定允许偏差的秒数。重复投递由调用业务方按消息或事件标识去重。
+
 ## 用 Flask 挂载回调地址
 
 在仓库根目录的 Python 虚拟环境中运行 `python -m pip install -e . Flask`，把下面的代码保存为 `app.py`。Flask 是这个示例的 Web 框架。使用其他框架时，同样传入解析一次的查询参数和原始请求体，并直接将 SDK 返回的字节写入响应。[Flask 路由说明](https://flask.palletsprojects.com/en/stable/quickstart/#http-methods)

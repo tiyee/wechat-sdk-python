@@ -223,6 +223,6 @@ class UpdateCouponRequest(BaseRequest):
     ext_info: Optional[JSONObject] = Field(None, description="扩展信息。")
 
 
-class UpdatecouponstatusRequest(BaseRequest):
+class UpdateCouponStatusRequest(BaseRequest):
     coupon_id: str = Field(description="优惠券 ID。")
     status: int = Field(description="目标状态。2=生效，4=作废，5=删除。")

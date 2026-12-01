@@ -9,9 +9,9 @@ from wechat_sdk.store.models.shop.funds.qrcode import (
 )
 
 
-class QrcodeAPI(StoreAPI):
+class QrCodeAPI(StoreAPI):
     @validate_request
-    def ecgetqrcode(self, *, qrcode_ticket: str) -> EcGetQrCodeResponse:
+    def ec_get_qr_code(self, *, qrcode_ticket: str) -> EcGetQrCodeResponse:
         """接口英文名：ecgetqrcode
 
         该接口用于获取二维码。
@@ -31,7 +31,7 @@ class QrcodeAPI(StoreAPI):
         )
 
     @validate_request
-    def eccheckqrcode(self, *, qrcode_ticket: str) -> EcCheckQrCodeResponse:
+    def ec_check_qr_code(self, *, qrcode_ticket: str) -> EcCheckQrCodeResponse:
         """接口英文名：eccheckqrcode
 
         该接口用于查询扫码状态。

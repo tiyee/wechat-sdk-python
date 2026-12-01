@@ -64,7 +64,7 @@ class CategoryRuleAPI(StoreAPI):
         )
 
     @validate_request
-    def getcategoryproductrule(
+    def get_category_product_rule(
         self, *, cat_id: int, release_mode: int, brand_id: Optional[int] = None
     ) -> GetCategoryProductRuleResponse:
         """接口英文名：getcategoryproductrule

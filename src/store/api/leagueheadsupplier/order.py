@@ -13,7 +13,7 @@ from wechat_sdk.store.models.leagueheadsupplier.order import (
 
 class OrderAPI(StoreAPI):
     @validate_request
-    def getorder(self, *, order_id: int, sku_id: int) -> GetOrderResponse:
+    def get_order(self, *, order_id: int, sku_id: int) -> GetOrderResponse:
         """接口英文名：getorder
 
         该接口用于获取佣金单详情。
@@ -35,7 +35,7 @@ class OrderAPI(StoreAPI):
         )
 
     @validate_request
-    def getorderlist(
+    def get_order_list(
         self,
         *,
         page_size: int,

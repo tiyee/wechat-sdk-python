@@ -14,7 +14,7 @@ from wechat_sdk.miniapp.models.mp_message_management.updatable_message import (
 
 class UpdatableMessageAPI(MiniAppAPI):
     @validate_request
-    def createactivityid(
+    def create_activity_id(
         self,
         *,
         unionid: Optional[str] = None,
@@ -47,7 +47,7 @@ class UpdatableMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setchattoolmsg(
+    def set_chat_tool_msg(
         self,
         activity_id: str,
         target_state: int,
@@ -97,7 +97,7 @@ class UpdatableMessageAPI(MiniAppAPI):
         )
 
     @validate_request
-    def setupdatablemsg(
+    def set_updatable_msg(
         self, activity_id: str, target_state: int, template_info: JSON
     ) -> StatusResponse:
         """接口英文名：setUpdatableMsg

@@ -27,7 +27,7 @@ from wechat_sdk.miniapp.models.hardware_device import (
 
 class HardwareDeviceAPI(MiniAppAPI):
     @validate_request
-    def activelicensedevice(
+    def active_license_device(
         self, device_list: List[JSON], pkg_type: int = 0
     ) -> ActiveLicenseDeviceResponse:
         """接口英文名：activeLicenseDevice
@@ -62,7 +62,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def addiotgroupdevice(
+    def add_iot_group_device(
         self,
         group_id: str,
         device_list: List[JSON],
@@ -102,7 +102,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def createiotgroupid(
+    def create_iot_group_id(
         self, model_id: str, group_name: str
     ) -> CreateIotGroupIdResponse:
         """接口英文名：createIotGroupId
@@ -131,7 +131,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getiotgroupinfo(self, group_id: str) -> GetIotGroupInfoResponse:
+    def get_iot_group_info(self, group_id: str) -> GetIotGroupInfoResponse:
         """接口英文名：getIotGroupInfo
 
         该接口用于查询设备组信息。
@@ -154,7 +154,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getlicensedeviceinfo(
+    def get_license_device_info(
         self, device_list: List[JSON]
     ) -> GetLicenseDeviceInfoResponse:
         """接口英文名：getLicenseDeviceInfo
@@ -184,7 +184,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getlicensepkglist(self, pkg_type: int) -> GetLicensePkgListResponse:
+    def get_license_pkg_list(self, pkg_type: int) -> GetLicensePkgListResponse:
         """接口英文名：getLicensePkgList
 
         该接口用于查询license资源包列表。
@@ -207,7 +207,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getsnticket(self, sn: str, model_id: str) -> GetSnTicketResponse:
+    def get_sn_ticket(self, sn: str, model_id: str) -> GetSnTicketResponse:
         """接口英文名：getSnTicket
 
         该接口用于获取设备票据。
@@ -232,7 +232,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def removeiotgroupdevice(
+    def remove_iot_group_device(
         self, group_id: str, device_list: List[JSON]
     ) -> RemoveIotGroupDeviceResponse:
         """接口英文名：removeIotGroupDevice
@@ -266,7 +266,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         )
 
     @validate_request
-    def sendhardwaredevicemessage(
+    def send_hardware_device_message(
         self,
         template_id: str,
         sn: str,

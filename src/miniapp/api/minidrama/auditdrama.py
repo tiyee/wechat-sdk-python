@@ -19,9 +19,9 @@ from wechat_sdk.miniapp.models.minidrama.auditdrama import (
 )
 
 
-class AuditdramaAPI(MiniAppAPI):
+class AuditDramaAPI(MiniAppAPI):
     @validate_request
-    def auditdrama(
+    def audit_drama(
         self,
         description: str,
         copyright: JSON,
@@ -174,7 +174,7 @@ class AuditdramaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getdrama(self, drama_id: int) -> GetDramaResponse:
+    def get_drama(self, drama_id: int) -> GetDramaResponse:
         """接口英文名：getDrama
 
         该接口用于按剧目 ID 查询已提交短剧的基本资料、各集媒资和首次提审或重新提审的审核记录。
@@ -205,7 +205,7 @@ class AuditdramaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getdramalatestauditinfo(
+    def get_drama_latest_audit_info(
         self, drama_id: int, audit_type: int
     ) -> GetDramaLatestAuditInfoResponse:
         """接口英文名：getDramaLatestAuditInfo
@@ -237,7 +237,7 @@ class AuditdramaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def listdramas(
+    def list_dramas(
         self,
         *,
         limit: Optional[int] = None,
@@ -270,7 +270,7 @@ class AuditdramaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def replacedramamedia(
+    def replace_drama_media(
         self, drama_id: int, old_media_id: int, new_media_id: int
     ) -> StatusResponse:
         """接口英文名：replaceDramaMedia
@@ -302,7 +302,7 @@ class AuditdramaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def submitmodifydramabasicinforeq(
+    def submit_modify_drama_basic_info_req(
         self,
         drama_id: int,
         *,
@@ -395,7 +395,7 @@ class AuditdramaAPI(MiniAppAPI):
         )
 
     @validate_request
-    def submitreplacemedias(
+    def submit_replace_medias(
         self, drama_id: int, replace_media_list: List[JSON]
     ) -> StatusResponse:
         """接口英文名：submitReplaceMedias

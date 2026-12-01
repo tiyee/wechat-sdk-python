@@ -3,8 +3,8 @@ from typing import TYPE_CHECKING
 from .balance import BalanceAPI
 from .basic import BasicAPI
 from .category import CategoryAPI
-from .headsupplier import HeadsupplierAPI
-from .opentalent import Opentalent
+from .headsupplier import HeadSupplierAPI
+from .opentalent import OpenTalent
 from .order import OrderAPI
 from .sharer import Sharer
 from .shop import ShopAPI
@@ -18,8 +18,8 @@ class LeagueHeadSupplier:
         self.balance = BalanceAPI(client)
         self.basic = BasicAPI(client)
         self.category = CategoryAPI(client)
-        self.headsupplier = HeadsupplierAPI(client)
-        self.opentalent = Opentalent(client)
+        self.head_supplier = HeadSupplierAPI(client)
+        self.open_talent = OpenTalent(client)
         self.order = OrderAPI(client)
         self.sharer = Sharer(client)
         self.shop = ShopAPI(client)

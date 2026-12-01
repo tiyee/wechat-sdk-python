@@ -40,26 +40,26 @@ class UpdateGiftProductResponse(BaseResponse):
     )
 
 
-class SetProductasgiftDataSkuMappings(BaseResponse):
+class SetProductAsGiftDataSkuMappings(BaseResponse):
     src_sku_id: Optional[str] = Field(None, description="来源商品规格标识")
     gift_sku_id: Optional[str] = Field(None, description="赠品规格标识")
 
 
-class SetProductasgiftData(BaseResponse):
+class SetProductAsGiftData(BaseResponse):
     src_product_id: Optional[str] = Field(None, description="来源商品标识")
     gift_product_id: Optional[str] = Field(None, description="赠品商品标识")
-    sku_mappings: Optional[list[SetProductasgiftDataSkuMappings]] = Field(
+    sku_mappings: Optional[list[SetProductAsGiftDataSkuMappings]] = Field(
         None, description="商品规格映射"
     )
 
 
-class SetProductasgiftResponse(BaseResponse):
+class SetProductAsGiftResponse(BaseResponse):
     product_ids: Optional[list[JSONValue]] = Field(None, description="赠品 id 列表")
     next_key: Optional[str] = Field(
         None, description="本次翻页的上下文，用于请求下一页"
     )
     total_num: Optional[int] = Field(None, description="赠品总数")
-    data: Optional[SetProductasgiftData] = Field(None, description="接口返回的业务数据")
+    data: Optional[SetProductAsGiftData] = Field(None, description="接口返回的业务数据")
 
 
 class GetGiftProductProductDescInfo(BaseResponse):
@@ -203,7 +203,7 @@ class UpdateGiftProductRequest(BaseRequest):
     desc_info: Optional[JSONObject] = Field(None, description="商品详情描述。")
 
 
-class SetProductasgiftRequest(BaseRequest):
+class SetProductAsGiftRequest(BaseRequest):
     product_id: str = Field(description="设置为原始商品 ID。")
     skus: List[JSONObject] = Field(description="赠品 SKU 列表。")
 
@@ -227,7 +227,7 @@ class GetGiftProductListRequest(BaseRequest):
     )
 
 
-class UpdategiftstockRequest(BaseRequest):
+class UpdateGiftStockRequest(BaseRequest):
     product_id: str = Field(description="内部赠品ID。")
     sku_id: str = Field(description="内部 skuID。")
     diff_type: int = Field(

@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from .shopfavorite import ShopfavoriteAPI
+from .shopfavorite import ShopFavoriteAPI
 
 if TYPE_CHECKING:
     from wechat_sdk.store.client import StoreClient
@@ -8,4 +8,4 @@ if TYPE_CHECKING:
 
 class Favorite:
     def __init__(self, client: "StoreClient") -> None:
-        self.shopfavorite = ShopfavoriteAPI(client)
+        self.shop_favorite = ShopFavoriteAPI(client)

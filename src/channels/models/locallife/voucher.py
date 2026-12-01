@@ -35,7 +35,7 @@ class UploadVoucherCodeRequest(BaseRequest):
     codes: List[str] = Field(description="商户上传的券code列表。")
 
 
-class UpdatestockRequest(BaseRequest):
+class UpdateStockRequest(BaseRequest):
     product_id: str = Field(description="内部商品 ID。")
     sku_id: str = Field(description="内部 sku_id。")
     diff_type: int = Field(

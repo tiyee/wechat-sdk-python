@@ -9,7 +9,7 @@ from wechat_sdk.core.responses import response_parser
 
 class PurchasingAPI(ChannelsAPI):
     @validate_request
-    def getorder(self, *, order_id: str) -> GetOrderResponse:
+    def get_order(self, *, order_id: str) -> GetOrderResponse:
         """接口英文名：getorder
 
         该接口用于获取订单详情。

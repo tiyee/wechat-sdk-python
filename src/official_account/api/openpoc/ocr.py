@@ -7,10 +7,10 @@ from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.openpoc.ocr import (
     BankCardOcrResponse,
     BizLicenseOcrResponse,
-    CommocrResponse,
-    DrivinglicenseocrResponse,
-    DrivingocrResponse,
-    IdcardOcrParams,
+    CommOcrResponse,
+    DrivingLicenseOcrResponse,
+    DrivingOcrResponse,
+    IdCardOcrParams,
     IdCardOcrResponse,
     ImageUrlParams,
     MenuOcrResponse,
@@ -22,7 +22,7 @@ from ...base_api import OfficialAccountAPI
 
 class OCRAPI(OfficialAccountAPI):
     @validate_request
-    def bankcardocr(
+    def bank_card_ocr(
         self,
         *,
         img_url: Optional[str] = None,
@@ -54,7 +54,7 @@ class OCRAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def bizlicenseocr(
+    def biz_license_ocr(
         self,
         *,
         img_url: Optional[str] = None,
@@ -86,12 +86,12 @@ class OCRAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def commocr(
+    def comm_ocr(
         self,
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> CommocrResponse:
+    ) -> CommOcrResponse:
         """接口英文名：commocr
 
         该接口用于识别图片中的通用印刷体文字。
@@ -100,8 +100,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: CommocrResponse 对象，包含 items、img_size。
-        :rtype: CommocrResponse
+        :returns: CommOcrResponse 对象，包含 items、img_size。
+        :rtype: CommOcrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -114,16 +114,16 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/comm",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=response_parser(CommocrResponse),
+            result_processor=response_parser(CommOcrResponse),
         )
 
     @validate_request
-    def drivinglicenseocr(
+    def driving_license_ocr(
         self,
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> DrivinglicenseocrResponse:
+    ) -> DrivingLicenseOcrResponse:
         """接口英文名：drivinglicenseocr
 
         该接口用于从驾驶证图片中识别驾驶人及证件信息。
@@ -132,8 +132,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: DrivinglicenseocrResponse 对象，包含 id_num、name、sex、address 等字段。
-        :rtype: DrivinglicenseocrResponse
+        :returns: DrivingLicenseOcrResponse 对象，包含 id_num、name、sex、address 等字段。
+        :rtype: DrivingLicenseOcrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -146,16 +146,16 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/drivinglicense",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=response_parser(DrivinglicenseocrResponse),
+            result_processor=response_parser(DrivingLicenseOcrResponse),
         )
 
     @validate_request
-    def drivingocr(
+    def driving_ocr(
         self,
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> DrivingocrResponse:
+    ) -> DrivingOcrResponse:
         """接口英文名：drivingocr
 
         该接口用于从机动车行驶证图片中识别车辆及证件信息。
@@ -164,8 +164,8 @@ class OCRAPI(OfficialAccountAPI):
         :type img_url: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
-        :returns: DrivingocrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。
-        :rtype: DrivingocrResponse
+        :returns: DrivingOcrResponse 对象，包含 plate_num、vehicle_type、owner、addr 等字段。
+        :rtype: DrivingOcrResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         认证账号基础额度为每日 100 次。
@@ -178,11 +178,11 @@ class OCRAPI(OfficialAccountAPI):
             "/cv/ocr/driving",
             img,
             params=parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=response_parser(DrivingocrResponse),
+            result_processor=response_parser(DrivingOcrResponse),
         )
 
     @validate_request
-    def idcardocr(
+    def id_card_ocr(
         self,
         *,
         img_url: Optional[str] = None,
@@ -212,12 +212,12 @@ class OCRAPI(OfficialAccountAPI):
         return self._image_request(
             "/cv/ocr/idcard",
             img,
-            params=parse_query(IdcardOcrParams, {"img_url": img_url, "type": type}),
+            params=parse_query(IdCardOcrParams, {"img_url": img_url, "type": type}),
             result_processor=response_parser(IdCardOcrResponse),
         )
 
     @validate_request
-    def menuocr(
+    def menu_ocr(
         self,
         *,
         img_url: Optional[str] = None,

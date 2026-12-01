@@ -48,6 +48,12 @@ def client(*, app_id=None, **config):
     )
 
 
+@pytest.fixture(autouse=True)
+def callback_clock(monkeypatch):
+    # The independently signed encrypted fixture uses this fixed timestamp.
+    monkeypatch.setattr(time, "time", lambda: int(TS))
+
+
 @pytest.fixture(scope="module")
 def callback():
     with client() as account:
@@ -69,6 +75,35 @@ def receive(callback, kind="text", fields="<Content>你好</Content>", sender="a
         nonce=NONCE,
         signature=sign(TS, NONCE),
     )
+
+
+@pytest.mark.parametrize("offset", [-300, 300])
+def test_callback_timestamp_boundaries(callback, offset):
+    timestamp = str(int(TS) + offset)
+    query = dict(timestamp=timestamp, nonce=NONCE, signature=sign(timestamp, NONCE))
+    assert callback.verify_url(**query, echostr="ok") == b"ok"
+
+
+@pytest.mark.parametrize("timestamp", [str(int(TS) - 301), str(int(TS) + 301), "1.5"])
+def test_plain_callback_rejects_invalid_timestamp(callback, timestamp):
+    with pytest.raises(ValueError, match="timestamp"):
+        callback.receive(
+            packet("text", "<Content>hi</Content>"),
+            timestamp=timestamp,
+            nonce=NONCE,
+            signature=sign(timestamp, NONCE),
+        )
+
+
+def test_encrypted_callback_uses_configured_window(monkeypatch):
+    with client(
+        app_id="wx-demo", encoding_aes_key=AES_KEY, callback_max_skew_seconds=5
+    ) as account:
+        monkeypatch.setattr(time, "time", lambda: int(TS) + 5)
+        assert encrypted_request(account.callback).message.Content == "你好"
+        monkeypatch.setattr(time, "time", lambda: int(TS) + 6)
+        with pytest.raises(ValueError, match="timestamp"):
+            encrypted_request(account.callback)
 
 
 def test_url_echo_and_passive_text(callback):
@@ -293,6 +328,7 @@ def test_malformed_incoming(callback, body):
     [
         {"callback_mode": "plain", "encoding_aes_key": AES_KEY},
         {"callback_mode": "other"},
+        {"callback_max_skew_seconds": -1},
         {"callback_mode": "secure", "app_id": "wx-demo"},
         {"callback_mode": "compatible", "encoding_aes_key": AES_KEY},
         {"encoding_aes_key": "!", "app_id": "wx-demo"},

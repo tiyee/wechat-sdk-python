@@ -4,8 +4,8 @@ from wechat_sdk.core.request import parse_query, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI, Upload
 from wechat_sdk.store.models.shop.miniandstore.basic import (
-    GetDownLoadUrlRequest,
-    GetDownLoadUrlResponse,
+    GetDownloadUrlRequest,
+    GetDownloadUrlResponse,
     UploadEcFileParams,
     UploadEcRequest,
     UploadEcResponse,
@@ -17,7 +17,7 @@ class BasicAPI(StoreAPI):
     DOWNLOAD_HOST = "cos.tencent.com"
 
     @validate_request
-    def getdownloadurl(self, *, openid: str, order_id: str) -> GetDownLoadUrlResponse:
+    def get_download_url(self, *, openid: str, order_id: str) -> GetDownloadUrlResponse:
         """接口英文名：getdownloadurl
 
         该接口用于获取文件下载链接。
@@ -26,22 +26,22 @@ class BasicAPI(StoreAPI):
         :type openid: str
         :param order_id: 用户下单的订单号。
         :type order_id: str
-        :returns: GetDownLoadUrlResponse 对象，包含 expire_time、url。
-        :rtype: GetDownLoadUrlResponse
+        :returns: GetDownloadUrlResponse 对象，包含 expire_time、url。
+        :rtype: GetDownloadUrlResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/basic/api_getdownloadurl.md
         """
         return self._request(
             "POST",
             "/channels/ec/open/get_download_url",
-            json=GetDownLoadUrlRequest(openid=openid, order_id=order_id).to_payload(),
+            json=GetDownloadUrlRequest(openid=openid, order_id=order_id).to_payload(),
             result_processor=self._download_response_parser(
-                GetDownLoadUrlResponse, self.DOWNLOAD_HOST, "url"
+                GetDownloadUrlResponse, self.DOWNLOAD_HOST, "url"
             ),
         )
 
     @validate_request
-    def uploadec(
+    def upload_ec(
         self,
         *,
         upload_type: int,

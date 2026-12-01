@@ -11,7 +11,7 @@ class InvokeServiceResponse(BaseResponse):
     request_id: Optional[str] = Field(None, description="异步调用才会返回，唯一id")
 
 
-class ServicemarketretrieveResponse(BaseResponse):
+class ServiceMarketRetrieveResponse(BaseResponse):
     data: Optional[str] = Field(None, description="回包信息")
     request_id: Optional[str] = Field(None, description="唯一id")
 
@@ -32,5 +32,5 @@ class InvokeServiceRequest(BaseRequest):
     )
 
 
-class ServicemarketretrieveRequest(BaseRequest):
+class ServiceMarketRetrieveRequest(BaseRequest):
     request_id: str = Field(description="调用接口invokeService接口返回的request_id。")

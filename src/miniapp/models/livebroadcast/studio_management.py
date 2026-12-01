@@ -28,7 +28,7 @@ class CreateRoomResponse(BaseResponse):
     qrcode_url: Optional[str] = Field(None, description="小程序直播小程序码")
 
 
-class DownLoadGoodsVideoResponse(BaseResponse):
+class DownloadGoodsVideoResponse(BaseResponse):
     url: Optional[str] = Field(None, description="讲解链接")
 
 
@@ -146,7 +146,7 @@ class AddSubAnchorRequest(BaseRequest):
     username: str = Field(description="用户微信号。")
 
 
-class AddveAssistantRequest(BaseRequest):
+class AddVeAssistantRequest(BaseRequest):
     roomId: int = Field(description="房间ID。")
     users: List[JSONObject] = Field(description="用户数组。")
 
@@ -333,7 +333,7 @@ class SaleGoodsRequest(BaseRequest):
     onSale: int = Field(description="上下架 【0：下架，1：上架】。")
 
 
-class SetdefaultGoodskeyRequest(BaseRequest):
+class SetDefaultGoodsKeyRequest(BaseRequest):
     goodsKey: List[JSONValue] = Field(description="商品KEY。")
 
 

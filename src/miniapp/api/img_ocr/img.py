@@ -7,13 +7,13 @@ from wechat_sdk.miniapp.models.img_ocr.img import (
     ImageUrlParams,
     ImgAiCropResponse,
     ImgQrCodeResponse,
-    ImgsuperresolutionResponse,
+    ImgSuperResolutionResponse,
 )
 
 
 class ImgAPI(MiniAppAPI):
     @validate_request
-    def imgaicrop(
+    def img_ai_crop(
         self,
         *,
         img_url: Optional[str] = None,
@@ -49,7 +49,7 @@ class ImgAPI(MiniAppAPI):
         )
 
     @validate_request
-    def imgqrcode(
+    def img_qr_code(
         self,
         *,
         img_url: Optional[str] = None,
@@ -82,12 +82,12 @@ class ImgAPI(MiniAppAPI):
         )
 
     @validate_request
-    def imgsuperresolution(
+    def img_super_resolution(
         self,
         *,
         img_url: Optional[str] = None,
         img: Optional[File] = None,
-    ) -> ImgsuperresolutionResponse:
+    ) -> ImgSuperResolutionResponse:
         """接口英文名：imgsuperresolution
 
         该接口用于提高图片分辨率。
@@ -96,8 +96,8 @@ class ImgAPI(MiniAppAPI):
         :type img_url: Optional[str]
         :param img: 图片文件。
         :type img: Optional[File]
-        :returns: 包含 media_id 的 ImgsuperresolutionResponse 对象。
-        :rtype: ImgsuperresolutionResponse
+        :returns: 包含 media_id 的 ImgSuperResolutionResponse 对象。
+        :rtype: ImgSuperResolutionResponse
 
         适用账号：小程序、公众号（仅认证）、服务号（仅认证）。
         调用凭据：access_token 或 authorizer_access_token。
@@ -111,5 +111,5 @@ class ImgAPI(MiniAppAPI):
             fields(img=img),
             fields(),
             parse_query(ImageUrlParams, {"img_url": img_url}),
-            result_processor=response_parser(ImgsuperresolutionResponse),
+            result_processor=response_parser(ImgSuperResolutionResponse),
         )

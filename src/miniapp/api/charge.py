@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.charge import (
 
 class ChargeAPI(MiniAppAPI):
     @validate_request
-    def getrecentaverageusage(self, spuId: str) -> GetRecentAverageUsageResponse:
+    def get_recent_average_usage(self, spuId: str) -> GetRecentAverageUsageResponse:
         """接口英文名：getRecentAverageUsage
 
         该接口用于获取小程序某个付费能力的最近用量数据。
@@ -34,7 +34,7 @@ class ChargeAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getusagedetail(
+    def get_usage_detail(
         self, spuId: str, offset: int, limit: int
     ) -> GetUsageDetailResponse:
         """接口英文名：getUsageDetail

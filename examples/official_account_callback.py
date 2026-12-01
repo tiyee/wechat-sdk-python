@@ -3,6 +3,7 @@
 import hashlib
 import json
 import sqlite3
+import time
 from contextlib import closing
 from typing import Mapping
 
@@ -80,7 +81,7 @@ def handle_post(
 
 
 if __name__ == "__main__":
-    token, timestamp, nonce = "demo-token", "1714112445", "123"
+    token, timestamp, nonce = "demo-token", str(int(time.time())), "123"
     signature = hashlib.sha1(
         "".join(sorted((token, timestamp, nonce))).encode()
     ).hexdigest()

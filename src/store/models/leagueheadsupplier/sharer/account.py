@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetPromoterregisterandbindstatusResponse(BaseResponse):
+class GetPromoterRegisterAndBindStatusResponse(BaseResponse):
     bind_status: Optional[int] = Field(
         None, description="和机构的绑定状态，0：未绑定 1：已绑定"
     )
@@ -102,7 +102,7 @@ class GetBindTalentListResponse(BaseResponse):
     has_more: Optional[bool] = Field(None, description="是否还有下一页")
 
 
-class GetPromoterregisterandbindstatusRequest(BaseRequest):
+class GetPromoterRegisterAndBindStatusRequest(BaseRequest):
     sharer_openid: Optional[str] = Field(None, description="推客在小程序中的 openid。")
     sharer_appid: Optional[str] = Field(
         None, description="推客在微信电商平台注册的身份标识，和 sharer_openid 二选一。"
@@ -112,7 +112,7 @@ class GetPromoterregisterandbindstatusRequest(BaseRequest):
     )
 
 
-class SetsharercommissioninfoRequest(BaseRequest):
+class SetSharerCommissionInfoRequest(BaseRequest):
     sharer_appid: str = Field(description="推客在微信电商平台注册的身份标识。")
     commission_ratio: int = Field(
         ge=100000,
@@ -137,7 +137,7 @@ class GetBindSharerListRequest(BaseRequest):
     )
 
 
-class MmecpromoterHeadsupplierUnbindPromoterRequest(BaseRequest):
+class MmecPromoterHeadSupplierUnbindPromoterRequest(BaseRequest):
     sharer_appid: str = Field(description="推客的appid。")
 
 

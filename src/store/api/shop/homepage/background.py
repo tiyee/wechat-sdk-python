@@ -2,37 +2,37 @@ from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.homepage.background import (
-    CancelbackgroundapplyRequest,
+    CancelBackgroundApplyRequest,
     GetBackgroundResponse,
     StatusResponse,
-    SubmitbackgroundapplyRequest,
-    SubmitbackgroundapplyResponse,
+    SubmitBackgroundApplyRequest,
+    SubmitBackgroundApplyResponse,
 )
 
 
 class BackgroundAPI(StoreAPI):
     @validate_request
-    def submitbackgroundapply(self, *, img_url: str) -> SubmitbackgroundapplyResponse:
+    def submit_background_apply(self, *, img_url: str) -> SubmitBackgroundApplyResponse:
         """接口英文名：submitbackgroundapply
 
         该接口用于提交背景图申请。
 
         :param img_url: 图片链接。
         :type img_url: str
-        :returns: SubmitbackgroundapplyResponse 对象中的 apply_id 表示申请编号。
-        :rtype: SubmitbackgroundapplyResponse
+        :returns: SubmitBackgroundApplyResponse 对象中的 apply_id 表示申请编号。
+        :rtype: SubmitBackgroundApplyResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/homepage/background/api_submitbackgroundapply.md
         """
         return self._request(
             "POST",
             "/channels/ec/basics/homepage/background/apply/submit",
-            json=SubmitbackgroundapplyRequest(img_url=img_url).to_payload(),
-            result_processor=response_parser(SubmitbackgroundapplyResponse),
+            json=SubmitBackgroundApplyRequest(img_url=img_url).to_payload(),
+            result_processor=response_parser(SubmitBackgroundApplyResponse),
         )
 
     @validate_request
-    def getbackground(self) -> GetBackgroundResponse:
+    def get_background(self) -> GetBackgroundResponse:
         """接口英文名：getbackground
 
         该接口用于查询背景图。
@@ -49,7 +49,7 @@ class BackgroundAPI(StoreAPI):
         )
 
     @validate_request
-    def removebackground(self) -> StatusResponse:
+    def remove_background(self) -> StatusResponse:
         """接口英文名：removebackground
 
         该接口用于清空主页背景图并撤销流程中的申请。
@@ -66,7 +66,7 @@ class BackgroundAPI(StoreAPI):
         )
 
     @validate_request
-    def cancelbackgroundapply(self, *, apply_id: int) -> StatusResponse:
+    def cancel_background_apply(self, *, apply_id: int) -> StatusResponse:
         """接口英文名：cancelbackgroundapply
 
         该接口用于撤销主页背景图申请。
@@ -81,6 +81,6 @@ class BackgroundAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/basics/homepage/background/apply/cancel",
-            json=CancelbackgroundapplyRequest(apply_id=apply_id).to_payload(),
+            json=CancelBackgroundApplyRequest(apply_id=apply_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

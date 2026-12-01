@@ -11,14 +11,14 @@ from wechat_sdk.store.models.leagueheadsupplier.shop import (
     LeagueGetProductActivityInfoRequest,
     LeagueGetProductActivityInfoResponse,
     StatusResponse,
-    SubscribeproductRequest,
-    UnsubscribeproductRequest,
+    SubscribeProductRequest,
+    UnsubscribeProductRequest,
 )
 
 
 class ShopAPI(StoreAPI):
     @validate_request
-    def getproductdetail(
+    def get_product_detail(
         self, *, shop_appid: str, product_id: int
     ) -> GetProductDetailResponse:
         """接口英文名：getproductdetail
@@ -44,7 +44,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def getsubscribeproduct(
+    def get_subscribe_product(
         self,
         *,
         page_size: int,
@@ -87,7 +87,7 @@ class ShopAPI(StoreAPI):
         )
 
     @validate_request
-    def subscribeproduct(self, *, product_id: int) -> StatusResponse:
+    def subscribe_product(self, *, product_id: int) -> StatusResponse:
         """接口英文名：subscribeproduct
 
         该接口用于订阅机构合作店铺的商品。
@@ -102,12 +102,12 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/subscription/subscribe",
-            json=SubscribeproductRequest(product_id=product_id).to_payload(),
+            json=SubscribeProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def unsubscribeproduct(self, *, product_id: int) -> StatusResponse:
+    def unsubscribe_product(self, *, product_id: int) -> StatusResponse:
         """接口英文名：unsubscribeproduct
 
         该接口用于取消商品订阅。
@@ -122,7 +122,7 @@ class ShopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/subscription/unsubscribe",
-            json=UnsubscribeproductRequest(product_id=product_id).to_payload(),
+            json=UnsubscribeProductRequest(product_id=product_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 

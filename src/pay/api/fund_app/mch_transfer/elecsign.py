@@ -10,7 +10,7 @@ from wechat_sdk.pay.models.fund_app.mch_transfer.elecsign import (
 )
 
 
-class ElecsignAPI(PayResource):
+class ElecSignAPI(PayResource):
     @validate_request
     def create_receipt(
         self,

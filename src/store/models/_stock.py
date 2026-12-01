@@ -155,7 +155,7 @@ class GetStockFlowRequest(BaseRequest):
     )
 
 
-class UpdatestockRequest(BaseRequest):
+class UpdateStockRequest(BaseRequest):
     product_id: str = Field(description="内部商品 ID。")
     sku_id: str = Field(description="内部 sku_id。")
     diff_type: int = Field(

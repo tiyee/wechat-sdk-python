@@ -17,13 +17,13 @@ from wechat_sdk.store.models.shop.coupon import (
     StatusResponse,
     UpdateCouponRequest,
     UpdateCouponResponse,
-    UpdatecouponstatusRequest,
+    UpdateCouponStatusRequest,
 )
 
 
 class CouponAPI(StoreAPI):
     @validate_request
-    def createcoupon(
+    def create_coupon(
         self,
         *,
         type: int,
@@ -104,7 +104,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def getcoupon(self, *, coupon_id: str) -> GetCouponResponse:
+    def get_coupon(self, *, coupon_id: str) -> GetCouponResponse:
         """接口英文名：getcoupon
 
         该接口用于获取优惠券详情。
@@ -124,7 +124,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def getcouponlist(
+    def get_coupon_list(
         self, *, status: int, page: int, page_size: int, page_ctx: Optional[str] = None
     ) -> GetCouponListResponse:
         """接口英文名：getcouponlist
@@ -154,7 +154,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def getusercoupon(
+    def get_user_coupon(
         self, *, user_coupon_id: str, openid: str
     ) -> GetUserCouponResponse:
         """接口英文名：getusercoupon
@@ -180,7 +180,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def getusercouponlist(
+    def get_user_coupon_list(
         self,
         *,
         openid: str,
@@ -222,7 +222,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def updatecoupon(
+    def update_coupon(
         self,
         *,
         coupon_id: str,
@@ -300,7 +300,7 @@ class CouponAPI(StoreAPI):
         )
 
     @validate_request
-    def updatecouponstatus(self, *, coupon_id: str, status: int) -> StatusResponse:
+    def update_coupon_status(self, *, coupon_id: str, status: int) -> StatusResponse:
         """接口英文名：updatecouponstatus
 
         该接口用于更新优惠券状态。
@@ -317,7 +317,7 @@ class CouponAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/coupon/update_status",
-            json=UpdatecouponstatusRequest(
+            json=UpdateCouponStatusRequest(
                 coupon_id=coupon_id, status=status
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

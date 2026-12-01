@@ -4,16 +4,16 @@ from wechat_sdk.core.request import parse_query, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import PayResource
 from wechat_sdk.pay.models.bill import (
-    GetFundflowbillParams,
+    GetFundFlowBillParams,
     GetFundFlowBillResponse,
-    GetTradebillParams,
+    GetTradeBillParams,
     GetTradeBillResponse,
 )
 
 
 class BillAPI(PayResource):
     @validate_request
-    def get_tradebill(
+    def get_trade_bill(
         self,
         *,
         bill_date: str,
@@ -39,7 +39,7 @@ class BillAPI(PayResource):
             "GET",
             "/v3/bill/tradebill",
             params=parse_query(
-                GetTradebillParams,
+                GetTradeBillParams,
                 {
                     "bill_date": bill_date,
                     "bill_type": bill_type,
@@ -52,7 +52,7 @@ class BillAPI(PayResource):
         )
 
     @validate_request
-    def get_fundflowbill(
+    def get_fund_flow_bill(
         self,
         *,
         bill_date: str,
@@ -78,7 +78,7 @@ class BillAPI(PayResource):
             "GET",
             "/v3/bill/fundflowbill",
             params=parse_query(
-                GetFundflowbillParams,
+                GetFundFlowBillParams,
                 {
                     "bill_date": bill_date,
                     "account_type": account_type,

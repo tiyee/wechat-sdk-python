@@ -3,8 +3,8 @@
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.wedata.news import (
-    GetArticlereadRequest,
-    GetArticlereadResponse,
+    GetArticleReadRequest,
+    GetArticleReadResponse,
     GetArticleShareRequest,
     GetArticleShareResponse,
     GetArticleSummaryRequest,
@@ -15,10 +15,10 @@ from wechat_sdk.official_account.models.wedata.news import (
     GetArticleTotalResponse,
     GetBizSummaryRequest,
     GetBizSummaryResponse,
-    GetUserreadhourRequest,
-    GetUserreadhourResponse,
-    GetUserreadRequest,
-    GetUserreadResponse,
+    GetUserReadHourRequest,
+    GetUserReadHourResponse,
+    GetUserReadRequest,
+    GetUserReadResponse,
     GetUserShareHourRequest,
     GetUserShareHourResponse,
     GetUserShareRequest,
@@ -30,7 +30,9 @@ from ...base_api import OfficialAccountAPI
 
 class NewsAPI(OfficialAccountAPI):
     @validate_request
-    def getarticleread(self, begin_date: str, end_date: str) -> GetArticlereadResponse:
+    def get_article_read(
+        self, begin_date: str, end_date: str
+    ) -> GetArticleReadResponse:
         """接口英文名：getarticleread
 
         该接口用于获取指定日期内被阅读过的已发表内容的阅读指标。
@@ -39,8 +41,8 @@ class NewsAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期(最大值为昨日)。
         :type end_date: str
-        :returns: GetArticlereadResponse 对象，包含 list、is_delay。
-        :rtype: GetArticlereadResponse
+        :returns: GetArticleReadResponse 对象，包含 list、is_delay。
+        :rtype: GetArticleReadResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/news/api_getarticleread.html
@@ -51,14 +53,14 @@ class NewsAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/datacube/getarticleread",
-            json=GetArticlereadRequest(
+            json=GetArticleReadRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=response_parser(GetArticlereadResponse),
+            result_processor=response_parser(GetArticleReadResponse),
         )
 
     @validate_request
-    def getarticleshare(
+    def get_article_share(
         self, begin_date: str, end_date: str
     ) -> GetArticleShareResponse:
         """接口英文名：getarticleshare
@@ -88,7 +90,7 @@ class NewsAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getarticlesummary(
+    def get_article_summary(
         self, begin_date: str, end_date: str
     ) -> GetArticleSummaryResponse:
         """接口英文名：getarticlesummary
@@ -119,7 +121,7 @@ class NewsAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getarticletotal(
+    def get_article_total(
         self, begin_date: str, end_date: str
     ) -> GetArticleTotalResponse:
         """接口英文名：getarticletotal
@@ -151,7 +153,7 @@ class NewsAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getarticletotaldetail(
+    def get_article_total_detail(
         self, begin_date: str, end_date: str
     ) -> GetArticleTotalDetailResponse:
         """接口英文名：getarticletotaldetail
@@ -181,7 +183,7 @@ class NewsAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getbizsummary(self, begin_date: str, end_date: str) -> GetBizSummaryResponse:
+    def get_biz_summary(self, begin_date: str, end_date: str) -> GetBizSummaryResponse:
         """接口英文名：getbizsummary
 
         该接口用于获取指定日期范围内账号发表内容的汇总指标。
@@ -209,7 +211,7 @@ class NewsAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getuserread(self, begin_date: str, end_date: str) -> GetUserreadResponse:
+    def get_user_read(self, begin_date: str, end_date: str) -> GetUserReadResponse:
         """接口英文名：getuserread
 
         该接口用于查询图文消息的阅读人数、次数等概况数据。
@@ -218,9 +220,9 @@ class NewsAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期(最大值为昨日)。
         :type end_date: str
-        :returns: GetUserreadResponse 对象。list 属性可为 GetUserreadList 对象的列表，缺省为 None。
+        :returns: GetUserReadResponse 对象。list 属性可为 GetUserReadList 对象的列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、user_source（用户从哪里进入来阅读该图文）、int_page_read_user（图文页（点击群发图文卡片进入的页面）的阅读人数）、int_page_read_count（图文页的阅读次数）。
-        :rtype: GetUserreadResponse
+        :rtype: GetUserReadResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         已停止维护。对应指标请参考 getarticleread。
@@ -232,16 +234,16 @@ class NewsAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/datacube/getuserread",
-            json=GetUserreadRequest(
+            json=GetUserReadRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=response_parser(GetUserreadResponse),
+            result_processor=response_parser(GetUserReadResponse),
         )
 
     @validate_request
-    def getuserreadhour(
+    def get_user_read_hour(
         self, begin_date: str, end_date: str
-    ) -> GetUserreadhourResponse:
+    ) -> GetUserReadHourResponse:
         """接口英文名：getuserreadhour
 
         该接口用于按小时查询图文消息的阅读数据。
@@ -250,9 +252,9 @@ class NewsAPI(OfficialAccountAPI):
         :type begin_date: str
         :param end_date: 结束日期(最大值为昨日)。
         :type end_date: str
-        :returns: GetUserreadhourResponse 对象。list 属性可为 GetUserreadhourList 对象的列表，缺省为 None。
+        :returns: GetUserReadHourResponse 对象。list 属性可为 GetUserReadHourList 对象的列表，缺省为 None。
             每项可读取 ref_date（数据的日期，需在begin_date和end_date之间）、ref_hour（数据小时）、user_source（用户从哪里进入来阅读该图文）、int_page_read_user（图文页（点击群发图文卡片进入的页面）的阅读人数）。
-        :rtype: GetUserreadhourResponse
+        :rtype: GetUserReadHourResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
         已停止维护。对应指标请参考 getarticleread（新接口按日统计）。
@@ -264,14 +266,14 @@ class NewsAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/datacube/getuserreadhour",
-            json=GetUserreadhourRequest(
+            json=GetUserReadHourRequest(
                 begin_date=begin_date, end_date=end_date
             ).to_payload(),
-            result_processor=response_parser(GetUserreadhourResponse),
+            result_processor=response_parser(GetUserReadHourResponse),
         )
 
     @validate_request
-    def getusershare(self, begin_date: str, end_date: str) -> GetUserShareResponse:
+    def get_user_share(self, begin_date: str, end_date: str) -> GetUserShareResponse:
         """接口英文名：getusershare
 
         该接口用于查询图文消息的分享人数、次数等概况数据。
@@ -301,7 +303,7 @@ class NewsAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def getusersharehour(
+    def get_user_share_hour(
         self, begin_date: str, end_date: str
     ) -> GetUserShareHourResponse:
         """接口英文名：getusersharehour

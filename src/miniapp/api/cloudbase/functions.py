@@ -11,7 +11,7 @@ from wechat_sdk.miniapp.models.cloudbase.functions import (
 
 class FunctionsAPI(MiniAppAPI):
     @validate_request
-    def adddelayedfunctiontask(
+    def add_delayed_function_task(
         self, env: str, function_name: str, data: str, delay_time: int
     ) -> StatusResponse:
         """接口英文名：addDelayedFunctionTask
@@ -44,7 +44,7 @@ class FunctionsAPI(MiniAppAPI):
         )
 
     @validate_request
-    def invokecloudfunction(
+    def invoke_cloud_function(
         self, env: str, name: str, req_data: str
     ) -> InvokeCloudFunctionResponse:
         """接口英文名：invokeCloudFunction

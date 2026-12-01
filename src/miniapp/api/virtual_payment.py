@@ -16,12 +16,12 @@ from wechat_sdk.miniapp.models.virtual_payment import (
     CreateWithdrawOrderResponse,
     CurrencyPayRequest,
     CurrencyPayResponse,
-    DownLoadAdverfundsOrderRequest,
-    DownLoadAdverfundsOrderResponse,
-    DownLoadBillRequest,
-    DownLoadBillResponse,
-    DownLoadIosSetTlementBillRequest,
-    DownLoadIosSetTlementBillResponse,
+    DownloadAdverFundsOrderRequest,
+    DownloadAdverFundsOrderResponse,
+    DownloadBillRequest,
+    DownloadBillResponse,
+    DownloadIosSettlementBillRequest,
+    DownloadIosSettlementBillResponse,
     GetComplaintDetailRequest,
     GetComplaintDetailResponse,
     GetComplaintListRequest,
@@ -38,8 +38,8 @@ from wechat_sdk.miniapp.models.virtual_payment import (
     QueryAdverFundsResponse,
     QueryBizBalanceRequest,
     QueryBizBalanceResponse,
-    QueryDownLoadOrderRequest,
-    QueryDownLoadOrderResponse,
+    QueryDownloadOrderRequest,
+    QueryDownloadOrderResponse,
     QueryFundsBillRequest,
     QueryFundsBillResponse,
     QueryOrderIdByIosOrderRequest,
@@ -65,8 +65,8 @@ from wechat_sdk.miniapp.models.virtual_payment import (
     RefundOrderResponse,
     ResponseComplaintRequest,
     SendSubscribePrePaymentRequest,
-    StartDownLoadOrderRequest,
-    StartDownLoadOrderResponse,
+    StartDownloadOrderRequest,
+    StartDownloadOrderResponse,
     StartPublishGoodsRequest,
     StartUploadGoodsRequest,
     StatusResponse,
@@ -429,9 +429,9 @@ class VirtualPaymentAPI(MiniAppAPI):
         )
 
     @validate_request
-    def download_adverfunds_order(
+    def download_adver_funds_order(
         self, fund_id: str, env: int
-    ) -> DownLoadAdverfundsOrderResponse:
+    ) -> DownloadAdverFundsOrderResponse:
         """接口英文名：download_adverfunds_order
 
         该接口用于下载广告金对应的商户订单信息。
@@ -440,8 +440,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type fund_id: str
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: int
-        :returns: DownLoadAdverfundsOrderResponse 对象中的 url 表示订单下载链接。
-        :rtype: DownLoadAdverfundsOrderResponse
+        :returns: DownloadAdverFundsOrderResponse 对象中的 url 表示订单下载链接。
+        :rtype: DownloadAdverFundsOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -451,9 +451,9 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/xpay/download_adverfunds_order",
-            json=DownLoadAdverfundsOrderRequest(fund_id=fund_id, env=env).to_payload(),
+            json=DownloadAdverFundsOrderRequest(fund_id=fund_id, env=env).to_payload(),
             result_processor=self._with_download_urls(
-                response_parser(DownLoadAdverfundsOrderResponse), "url"
+                response_parser(DownloadAdverFundsOrderResponse), "url"
             ),
         )
 
@@ -464,7 +464,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         end_ds: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> DownLoadBillResponse:
+    ) -> DownloadBillResponse:
         """接口英文名：download_bill
 
         该接口用于下载小程序账单。
@@ -475,8 +475,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type end_ds: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: DownLoadBillResponse 对象中的 url 表示下载地址（有效时间为半小时，失效后需重新获取）。
-        :rtype: DownLoadBillResponse
+        :returns: DownloadBillResponse 对象中的 url 表示下载地址（有效时间为半小时，失效后需重新获取）。
+        :rtype: DownloadBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -485,10 +485,10 @@ class VirtualPaymentAPI(MiniAppAPI):
         """
         return self._xpay(
             "/xpay/download_bill",
-            DownLoadBillRequest(begin_ds=begin_ds, end_ds=end_ds).to_payload(),
+            DownloadBillRequest(begin_ds=begin_ds, end_ds=end_ds).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=self._with_download_urls(
-                response_parser(DownLoadBillResponse), "url"
+                response_parser(DownloadBillResponse), "url"
             ),
         )
 
@@ -499,7 +499,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         end_month: str,
         *,
         pay_sig: Optional[str] = None,
-    ) -> DownLoadIosSetTlementBillResponse:
+    ) -> DownloadIosSettlementBillResponse:
         """接口英文名：download_ios_settlement_bill
 
         该接口用于下载虚拟支付ios月结账单。
@@ -510,8 +510,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type end_month: str
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: DownLoadIosSetTlementBillResponse 对象中的 bill_list 表示结算单列表。
-        :rtype: DownLoadIosSetTlementBillResponse
+        :returns: DownloadIosSettlementBillResponse 对象中的 bill_list 表示结算单列表。
+        :rtype: DownloadIosSettlementBillResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -520,12 +520,12 @@ class VirtualPaymentAPI(MiniAppAPI):
         """
         return self._xpay(
             "/xpay/download_ios_settlement_bill",
-            DownLoadIosSetTlementBillRequest(
+            DownloadIosSettlementBillRequest(
                 start_month=start_month, end_month=end_month
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=self._with_download_urls(
-                response_parser(DownLoadIosSetTlementBillResponse),
+                response_parser(DownloadIosSettlementBillResponse),
                 "bill_list.bill_url",
             ),
         )
@@ -854,7 +854,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         env: int,
         *,
         pay_sig: Optional[str] = None,
-    ) -> QueryDownLoadOrderResponse:
+    ) -> QueryDownloadOrderResponse:
         """接口英文名：query_download_order
 
         该接口用于查询下载订单任务。
@@ -865,8 +865,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type env: int
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :returns: QueryDownLoadOrderResponse 对象，包含 task_id、status、download_url、expire_at。
-        :rtype: QueryDownLoadOrderResponse
+        :returns: QueryDownloadOrderResponse 对象，包含 task_id、status、download_url、expire_at。
+        :rtype: QueryDownloadOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -875,10 +875,10 @@ class VirtualPaymentAPI(MiniAppAPI):
         """
         return self._xpay(
             "/xpay/query_download_order",
-            QueryDownLoadOrderRequest(task_id=task_id, env=env).to_payload(),
+            QueryDownloadOrderRequest(task_id=task_id, env=env).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=self._with_download_urls(
-                response_parser(QueryDownLoadOrderResponse), "download_url"
+                response_parser(QueryDownloadOrderResponse), "download_url"
             ),
         )
 
@@ -1430,7 +1430,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         order_info: Optional[str] = None,
         is_provided: Optional[bool] = None,
         refund_status: Optional[int] = None,
-    ) -> StartDownLoadOrderResponse:
+    ) -> StartDownloadOrderResponse:
         """接口英文名：start_download_order
 
         该接口用于下载支付订单。
@@ -1453,8 +1453,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type is_provided: Optional[bool]
         :param refund_status: 退款状态筛选，仅 order_type=4(退款订单) 时有效；0=全部 /2=已退款 /4=退款中 /5=退款失败；不传默认 0（全部）。
         :type refund_status: Optional[int]
-        :returns: StartDownLoadOrderResponse 对象中的 task_id 表示下载任务 ID，用于后续查询下载结果。
-        :rtype: StartDownLoadOrderResponse
+        :returns: StartDownloadOrderResponse 对象中的 task_id 表示下载任务 ID，用于后续查询下载结果。
+        :rtype: StartDownloadOrderResponse
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -1463,7 +1463,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         """
         return self._xpay(
             "/xpay/start_download_order",
-            StartDownLoadOrderRequest(
+            StartDownloadOrderRequest(
                 begin_ds=begin_ds,
                 end_ds=end_ds,
                 order_type=order_type,
@@ -1474,7 +1474,7 @@ class VirtualPaymentAPI(MiniAppAPI):
                 pay_channel=pay_channel,
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
-            result_processor=response_parser(StartDownLoadOrderResponse),
+            result_processor=response_parser(StartDownloadOrderResponse),
         )
 
     @validate_request

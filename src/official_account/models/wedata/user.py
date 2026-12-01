@@ -12,13 +12,13 @@ from wechat_sdk.core.models import (
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetUsercumulateList(BaseResponse):
+class GetUserCumulateList(BaseResponse):
     ref_date: Optional[str] = Field(None, description="数据的日期")
     cumulate_user: Optional[JSONNumber] = Field(None, description="总用户量")
 
 
-class GetUsercumulateResponse(BaseResponse):
-    list: Optional[Union[GetUsercumulateList, List[GetUsercumulateList]]] = Field(
+class GetUserCumulateResponse(BaseResponse):
+    list: Optional[Union[GetUserCumulateList, List[GetUserCumulateList]]] = Field(
         None, description="数据列表"
     )
 
@@ -36,7 +36,7 @@ class GetUserSummaryResponse(BaseResponse):
     list: Optional[List[GetUserSummaryList]] = Field(None, description="数据列表")
 
 
-class GetUsercumulateRequest(BaseRequest):
+class GetUserCumulateRequest(BaseRequest):
     begin_date: ISODateString = Field(description="起始日期(格式yyyy-MM-dd)。")
     end_date: Annotated[ISODateString, date_span(range(8))] = Field(
         description="结束日期(最大跨度7天)。"

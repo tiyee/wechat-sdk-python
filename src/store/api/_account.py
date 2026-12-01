@@ -24,7 +24,7 @@ from wechat_sdk.store.models._account import (
 
 class AccountAPI(StoreAPI):
     @validate_request
-    def getaccesstoken(self) -> AccessTokenResponse:
+    def get_access_token(self) -> AccessTokenResponse:
         """接口英文名：getAccessToken
 
         该接口用于获取当前账号的接口调用凭据。
@@ -54,7 +54,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def getapiquota(self, *, cgi_path: str) -> ApiQuotaResponse:
+    def get_api_quota(self, *, cgi_path: str) -> ApiQuotaResponse:
         """接口英文名：getApiQuota
 
         该接口用于查询API调用额度。
@@ -77,7 +77,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def clearquota(self) -> StatusResponse:
+    def clear_quota(self) -> StatusResponse:
         """接口英文名：clearQuota
 
         该接口用于重置API调用次数。
@@ -100,7 +100,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def clearapiquota(self, *, cgi_path: str) -> StatusResponse:
+    def clear_api_quota(self, *, cgi_path: str) -> StatusResponse:
         """接口英文名：clearApiQuota
 
         该接口用于重置指定API调用次数。
@@ -123,7 +123,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def clearquotabyappsecret(self) -> StatusResponse:
+    def clear_quota_by_app_secret(self) -> StatusResponse:
         """接口英文名：clearQuotaByAppSecret
 
         该接口用于使用AppSecret重置API调用次数。
@@ -148,7 +148,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def callbackcheck(
+    def callback_check(
         self, *, action: str, check_operator: str
     ) -> CallbackCheckResponse:
         """接口英文名：callbackCheck
@@ -177,7 +177,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def getapidomainip(self) -> ServerIPResponse:
+    def get_api_domain_ip(self) -> ServerIPResponse:
         """接口英文名：getApiDomainIp
 
         该接口用于获取微信API服务器IP。
@@ -197,7 +197,7 @@ class AccountAPI(StoreAPI):
         )
 
     @validate_request
-    def getcallbackip(self) -> ServerIPResponse:
+    def get_callback_ip(self) -> ServerIPResponse:
         """接口英文名：getCallbackIp
 
         该接口用于获取微信推送服务器IP。
@@ -219,7 +219,7 @@ class AccountAPI(StoreAPI):
 
 class StableAccountAPI(AccountAPI):
     @validate_request
-    def getstableaccesstoken(
+    def get_stable_access_token(
         self, *, force_refresh: Optional[bool] = False
     ) -> AccessTokenResponse:
         """接口英文名：getStableAccessToken

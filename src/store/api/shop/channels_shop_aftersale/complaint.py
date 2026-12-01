@@ -4,18 +4,18 @@ from wechat_sdk.core.request import JSON, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_aftersale.complaint import (
-    AddcomplaintmaterialRequest,
-    AddcomplaintproofRequest,
+    AddComplaintMaterialRequest,
+    AddComplaintProofRequest,
     GetComplaintOrderRequest,
     GetComplaintOrderResponse,
-    MmecapiSyncworkorderRequest,
+    MmecApiSyncWorkOrderRequest,
     StatusResponse,
 )
 
 
 class ComplaintAPI(StoreAPI):
     @validate_request
-    def addcomplaintmaterial(
+    def add_complaint_material(
         self,
         *,
         complaint_id: str,
@@ -50,7 +50,7 @@ class ComplaintAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/addcomplaintmaterial",
-            json=AddcomplaintmaterialRequest(
+            json=AddComplaintMaterialRequest(
                 complaint_id=complaint_id,
                 content=content,
                 media_id_list=media_id_list,
@@ -60,7 +60,7 @@ class ComplaintAPI(StoreAPI):
         )
 
     @validate_request
-    def addcomplaintproof(
+    def add_complaint_proof(
         self,
         *,
         complaint_id: str,
@@ -95,7 +95,7 @@ class ComplaintAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/addcomplaintproof",
-            json=AddcomplaintproofRequest(
+            json=AddComplaintProofRequest(
                 complaint_id=complaint_id,
                 content=content,
                 media_id_list=media_id_list,
@@ -105,7 +105,7 @@ class ComplaintAPI(StoreAPI):
         )
 
     @validate_request
-    def getcomplaintorder(self, *, complaint_id: str) -> GetComplaintOrderResponse:
+    def get_complaint_order(self, *, complaint_id: str) -> GetComplaintOrderResponse:
         """接口英文名：getcomplaintorder
 
         该接口用于获取纠纷单。
@@ -125,7 +125,7 @@ class ComplaintAPI(StoreAPI):
         )
 
     @validate_request
-    def mmecapi_syncworkorder(
+    def mmec_api_sync_work_order(
         self, *, complaint_id: str, work_order_info: JSON
     ) -> StatusResponse:
         """接口英文名：mmecapi_syncworkorder
@@ -149,7 +149,7 @@ class ComplaintAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/aftersale/syncworkorder",
-            json=MmecapiSyncworkorderRequest(
+            json=MmecApiSyncWorkOrderRequest(
                 complaint_id=complaint_id, work_order_info=work_order_info
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

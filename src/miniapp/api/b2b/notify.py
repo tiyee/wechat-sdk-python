@@ -13,7 +13,7 @@ from wechat_sdk.miniapp.models.b2b.notify import (
 
 class NotifyAPI(MiniAppAPI):
     @validate_request
-    def getretailmessagelist(
+    def get_retail_message_list(
         self,
         begin_date: str,
         end_date: str,
@@ -51,7 +51,7 @@ class NotifyAPI(MiniAppAPI):
         )
 
     @validate_request
-    def retailnotifybusiness(
+    def retail_notify_business(
         self,
         type: int,
         to_user_list: List[Any],

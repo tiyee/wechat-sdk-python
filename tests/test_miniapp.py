@@ -38,11 +38,11 @@ EVENTS = read_cases("miniapp_events.jsonl")
 @pytest.mark.parametrize(
     "method, args, field",
     [
-        ("getrecentaverageusage", {"spuId": ""}, "spuId"),
-        ("getrecentaverageusage", {"spuId": "   "}, "spuId"),
-        ("getusagedetail", {"spuId": "spu", "offset": -1, "limit": 1}, "offset"),
-        ("getusagedetail", {"spuId": "spu", "offset": 0, "limit": 21}, "limit"),
-        ("getusagedetail", {"spuId": "spu", "offset": 0, "limit": "20"}, "limit"),
+        ("get_recent_average_usage", {"spuId": ""}, "spuId"),
+        ("get_recent_average_usage", {"spuId": "   "}, "spuId"),
+        ("get_usage_detail", {"spuId": "spu", "offset": -1, "limit": 1}, "offset"),
+        ("get_usage_detail", {"spuId": "spu", "offset": 0, "limit": 21}, "limit"),
+        ("get_usage_detail", {"spuId": "spu", "offset": 0, "limit": "20"}, "limit"),
     ],
 )
 def test_charge_rejects_invalid_query_before_http(method, args, field):
@@ -76,7 +76,7 @@ def test_session_key_query_validates_the_signature_method_before_http():
         MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
     ) as client:
         with pytest.raises(ValidationError, match="sig_method"):
-            client.user_info.internet.getuserencryptkey(
+            client.user_info.internet.get_user_encrypt_key(
                 "user", "signature", sig_method="md5"
             )
 
@@ -86,7 +86,7 @@ def test_callback_check_rejects_unknown_operator_before_http():
         MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
     ) as client:
         with pytest.raises(ValidationError, match="check_operator"):
-            client.open_api_mgnt.callbackcheck("ping", "unknown")
+            client.open_api_mgnt.callback_check("ping", "unknown")
 
 
 def test_json_body_is_validated_before_virtual_payment_signing(monkeypatch):
@@ -109,12 +109,12 @@ def test_service_market_body_preserves_wire_alias_and_nested_json():
 
     with mock_account(MiniAppClient, handle) as client:
         data = {"count": 0, "items": [], "cursor": None}
-        client.wx_service_market.invokeservice(
+        client.wx_service_market.invoke_service(
             "service", "api", data, "id", async_=False
         )
-        client.wx_service_market.invokeservice("service", "api", data, "id")
+        client.wx_service_market.invoke_service("service", "api", data, "id")
         with pytest.raises(ValidationError):
-            client.wx_service_market.invokeservice(
+            client.wx_service_market.invoke_service(
                 "service", "api", {"x": float("nan")}, "id"
             )
 
@@ -204,7 +204,7 @@ def test_login(response):
 
     with mock_account(MiniAppClient, handler) as client:
         assert (
-            client.user_login.code2session("once").model_dump(exclude_unset=True)
+            client.user_login.code2_session("once").model_dump(exclude_unset=True)
             == response
         )
 
@@ -229,7 +229,7 @@ def test_login_failures(failure):
         with pytest.raises(
             WeChatAPIError if failure == "invalid-code" else WeChatTransportError
         ) as caught:
-            client.user_login.code2session("once")
+            client.user_login.code2_session("once")
     assert len(calls) == 1
     assert "private-secret" not in str(caught.value)
     if failure == "invalid-code":
@@ -253,7 +253,7 @@ def test_stable_token_used_for_phone():
 
     with mock_account(MiniAppClient, handler, stored_token=None) as client:
         assert (
-            client.user_info.phone_number.getphonenumber(
+            client.user_info.phone_number.get_phone_number(
                 "phone-code"
             ).phone_info.phoneNumber
             == "test"
@@ -326,16 +326,16 @@ def test_download_json_error():
         ),
     ) as client:
         with pytest.raises(WeChatAPIError) as caught:
-            client.qrcode_link.qr_code.getunlimitedqrcode("scene")
+            client.qr_code_link.qr_code.get_unlimited_qr_code("scene")
         assert caught.value.code == 40001
 
 
 @pytest.mark.parametrize(
     "entry",
     [
-        "express.express_by_business.addorder",
-        "open_api_mgnt.clearquota",
-        "kf_mgnt.kf_message.cancelkfadmin",
+        "express.express_by_business.add_order",
+        "open_api_mgnt.clear_quota",
+        "kf_mgnt.kf_message.cancel_kf_admin",
         "virtual_payment.refund_order",
         "virtual_payment.create_withdraw_order",
     ],
@@ -371,7 +371,7 @@ def test_subscribe_message_api_error():
 
     with mock_account(MiniAppClient, response) as client:
         with pytest.raises(WeChatAPIError) as error:
-            client.mp_message_management.subscribe_message.sendmessage(
+            client.mp_message_management.subscribe_message.send_message(
                 "template", "user", {"thing1": {"value": "包裹已发货"}}
             )
     assert error.value.code == 43101
@@ -393,7 +393,7 @@ def test_b2b_and_delivery_client_signatures_and_legacy_arguments():
         delivery_secrets={"test_shop_id": "test_app_secrect"},
     ) as client:
         bills = client.b2b.bill
-        bills.getorder(out_trade_no="订单1234")
+        bills.get_order(out_trade_no="订单1234")
         sent = requests[-1]
         assert (
             sent.url.params["pay_sig"]
@@ -402,18 +402,20 @@ def test_b2b_and_delivery_client_signatures_and_legacy_arguments():
             ).hex()
         )
         assert json.loads(sent.content)["out_trade_no"] == "订单1234"
-        bills.delprofitsharingaccount("old", "MERCHANT_ID", "123")
+        bills.del_profit_sharing_account("old", "MERCHANT_ID", "123")
         assert requests[-1].url.params["pay_sig"] == "old"
         delivery = client.immediate_delivery.deliver_by_business
-        delivery.abnormalconfirm("test_shop_id", "test_shop_order_id", "w", shop_no="s")
+        delivery.abnormal_confirm(
+            "test_shop_id", "test_shop_order_id", "w", shop_no="s"
+        )
         assert (
             json.loads(requests[-1].content)["delivery_sign"]
             == "a93d8d6bae9a9483c1b1d4e8670e7f6226ec94cb"
         )
-        delivery.abnormalconfirm("test_shop_id", "order", "w", "old", "s")
+        delivery.abnormal_confirm("test_shop_id", "order", "w", "old", "s")
         assert json.loads(requests[-1].content)["delivery_sign"] == "old"
         with pytest.raises(ValueError, match="delivery secret"):
-            delivery.getlocalorder("unknown", "order")
+            delivery.get_local_order("unknown", "order")
     assert len(requests) == 4
 
 
@@ -431,9 +433,9 @@ def test_b2b_official_signature_vector():
 @pytest.mark.parametrize(
     "entry",
     [
-        "user_login.checksessionkey",
-        "user_login.resetusersessionkey",
-        "user_info.internet.getuserencryptkey",
+        "user_login.check_session_key",
+        "user_login.reset_user_session_key",
+        "user_info.internet.get_user_encrypt_key",
     ],
 )
 def test_user_signature_uses_key_for_current_session(entry):
@@ -463,7 +465,7 @@ def test_query_identifiers_and_plugin_action_before_http():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(MiniAppClient, handler) as client:
-        query = client.kf_mgnt.kf_management.getbusiness
+        query = client.kf_mgnt.kf_management.get_business
         for kwargs in (
             {},
             {"business_id": "id", "account_name": "name"},
@@ -472,7 +474,7 @@ def test_query_identifiers_and_plugin_action_before_http():
             with pytest.raises(ValidationError):
                 query(**kwargs)
         query(account_name="name")
-        plugin = client.plugin_management.manageplugin
+        plugin = client.plugin_management.manage_plugin
         plugin("list")
         for action in ("apply", "update", "unbind"):
             with pytest.raises(ValidationError, match="plugin_appid"):
@@ -487,7 +489,7 @@ def test_media_details_reject_non_json_success():
         MiniAppClient, lambda _: httpx.Response(200, content=b"binary")
     ) as client:
         with pytest.raises(WeChatTransportError):
-            client.minidrama.vod_media.getmedia(12)
+            client.mini_drama.vod_media.get_media(12)
 
 
 @pytest.mark.parametrize(
@@ -509,7 +511,7 @@ def test_cloud_download_validates_every_returned_file(url):
         MiniAppClient, lambda _: httpx.Response(200, json={"file_list": links})
     ) as client:
         with pytest.raises(WeChatTransportError, match="download URL"):
-            client.cloudbase.storage.getdownloadtcbfilelink(
+            client.cloud_base.storage.get_download_tcb_file_link(
                 env="env", file_list=[{"fileid": "f"}]
             )
 
@@ -570,4 +572,4 @@ def test_media_details_require_media_info_in_business_response():
         MiniAppClient, lambda _: httpx.Response(200, json={"unrelated": 1})
     ) as client:
         with pytest.raises(ValidationError, match="media_info"):
-            client.minidrama.vod_media.getmedia(12)
+            client.mini_drama.vod_media.get_media(12)

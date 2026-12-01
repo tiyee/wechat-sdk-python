@@ -42,9 +42,11 @@ def test_public_index():
 
 
 @pytest.mark.parametrize(
-    "entry,verb,path,query,payload,response", ROUTES, ids=[row[0] for row in ROUTES]
+    "entry,verb,path,query,payload,response,document",
+    ROUTES,
+    ids=[row[0] for row in ROUTES],
 )
-def test_documented_route(entry, verb, path, query, payload, response):
+def test_documented_route(entry, verb, path, query, payload, response, document):
     check_route(
         OfficialAccountClient,
         "service",
@@ -54,6 +56,7 @@ def test_documented_route(entry, verb, path, query, payload, response):
         query,
         payload,
         json.loads(response),
+        document,
     )
 
 
@@ -77,7 +80,7 @@ def test_stable_token_and_template_message():
         return httpx.Response(200, json={"errcode": 0, "msgid": 12345})
 
     with mock_client(handler, stored_token=None) as client:
-        result = client.notify.template.sendtemplatemessage("user", "template", data)
+        result = client.notify.template.send_template_message("user", "template", data)
         assert result.msgid == 12345
     assert calls == [
         (
@@ -107,7 +110,7 @@ def test_template_error():
         )
     ) as client:
         with pytest.raises(WeChatAPIError) as error:
-            client.notify.template.sendtemplatemessage("user", "template", {})
+            client.notify.template.send_template_message("user", "template", {})
     assert error.value.code == 40037
 
 
@@ -115,11 +118,11 @@ def test_template_error():
     "entry,body",
     [
         (
-            "notify.template.sendtemplatemessage",
+            "notify.template.send_template_message",
             {"touser": "user", "template_id": "template", "data": {}},
         ),
         (
-            "notify.message.masssend",
+            "notify.message.mass_send",
             {
                 "touser": ["user1", "user2"],
                 "msgtype": "text",
@@ -127,10 +130,10 @@ def test_template_error():
             },
         ),
         (
-            "nontaxpay.nontaxrefund",
+            "non_tax_pay.non_tax_refund",
             {"order_id": "order", "reason": "重复缴费"},
         ),
-        ("custommenu.deletemenu", {}),
+        ("custom_menu.delete_menu", {}),
     ],
 )
 def test_mutations_submit_once(entry, body):
@@ -138,7 +141,7 @@ def test_mutations_submit_once(entry, body):
 
     def handler(request):
         requests.append(request)
-        if entry == "custommenu.deletemenu":
+        if entry == "custom_menu.delete_menu":
             raise httpx.ReadTimeout("response lost", request=request)
         return httpx.Response(503)
 
@@ -173,11 +176,11 @@ def test_oauth_flow_with_global_token():
         return httpx.Response(200, json=responses[request.url.path])
 
     with mock_client(handler) as client:
-        oauth = client.webdev.access
-        token = oauth.snsaccesstoken("code")
-        oauth.snsrefreshtoken(token.refresh_token)
-        oauth.snsauth(token.openid)
-        assert oauth.snsuserinfo(token.openid).nickname == "测试"
+        oauth = client.web_dev.access
+        token = oauth.sns_access_token("code")
+        oauth.sns_refresh_token(token.refresh_token)
+        oauth.sns_auth(token.openid)
+        assert oauth.sns_user_info(token.openid).nickname == "测试"
     assert queries == [
         {
             "appid": "app",
@@ -207,7 +210,7 @@ def test_oauth_exchange_timeout_is_redacted_and_never_retried():
 
     with mock_client(handler, max_retries=2, secret_id=credentials["secret"]) as client:
         with pytest.raises(WeChatTransportError) as error:
-            client.webdev.access.snsaccesstoken(credentials["code"])
+            client.web_dev.access.sns_access_token(credentials["code"])
     trace = "".join(
         traceback.format_exception(
             type(error.value), error.value, error.value.__traceback__
@@ -227,7 +230,7 @@ def test_bill_preserves_bytes_and_reports_json_errors(mime):
         return httpx.Response(200, content=next(bodies), headers={"Content-Type": mime})
 
     with mock_client(handler, mch_id="merchant") as client:
-        download = client.nontaxpay.nontaxdownloadbill
+        download = client.non_tax_pay.non_tax_download_bill
         assert download("20261120") == bill
         with pytest.raises(WeChatAPIError) as error:
             download("20261120")
@@ -250,11 +253,11 @@ def test_onecode_download_after_finished():
         return httpx.Response(200, json=results[len(calls) - 1])
 
     with mock_client(handler) as client:
-        api = client.onecode
-        application = api.intp_marketcode_applycode(10000, "batch").application_id
-        status = api.intp_marketcode_applycodequery(application_id=application)
+        api = client.one_code
+        application = api.intp_market_code_apply_code(10000, "batch").application_id
+        status = api.intp_market_code_apply_code_query(application_id=application)
         assert status.status == "FINISH"
-        result = api.intp_marketcode_applycodedownload(
+        result = api.intp_market_code_apply_code_download(
             application, **status.code_generate_list[0].model_dump(exclude_unset=True)
         )
         assert result.buffer == "b2ZmbGluZQ=="
@@ -276,10 +279,10 @@ def test_mass_send_and_check_status():
         )
 
     with mock_client(handler) as client:
-        msg = client.notify.message.masssend(
+        msg = client.notify.message.mass_send(
             ["u1", "u2"], "text", text={"content": "公告"}
         )
-        status = client.notify.message.massmsgget(str(msg.msg_id))
+        status = client.notify.message.mass_msg_get(str(msg.msg_id))
         assert status.msg_status == "SEND_SUCCESS"
     assert calls == [
         (
@@ -305,7 +308,7 @@ def test_permanent_qr_omits_expiry():
 
     with mock_client(handler) as client:
         assert (
-            client.qrcode.qrcodes.createqrcode(
+            client.qr_code.qr_codes.create_qr_code(
                 "QR_LIMIT_STR_SCENE", {"scene": {"scene_str": "store"}}
             ).ticket
             == "permanent"
@@ -323,8 +326,8 @@ def test_followers_next_openid():
         )
 
     with mock_client(handler) as client:
-        first = client.usermanage.userinfo.getfans()
-        last = client.usermanage.userinfo.getfans(next_openid=first.next_openid)
+        first = client.user_manage.user_info.get_fans()
+        last = client.user_manage.user_info.get_fans(next_openid=first.next_openid)
     assert first.data.openid + last.data.openid == ["u1", "u2"]
     assert last.next_openid == ""
     assert queries == [
@@ -359,17 +362,17 @@ def test_oauth_user_token_is_scoped_to_app_and_openid():
         for app in ("a", "b"):
             oauth = OfficialAccountClient(
                 app_id=app, secret_id="s", http_client=http, token_store=store
-            ).webdev.access
+            ).web_dev.access
             with pytest.raises(ValueError, match="OpenID"):
-                oauth.snsuserinfo("first")
+                oauth.sns_user_info("first")
             for user in ("first", "second"):
-                oauth.snsaccesstoken(user)
+                oauth.sns_access_token(user)
         for app in ("a", "b"):
             oauth = OfficialAccountClient(
                 app_id=app, http_client=http, token_store=store
-            ).webdev.access
+            ).web_dev.access
             for user in ("first", "second"):
-                oauth.snsuserinfo(user)
+                oauth.sns_user_info(user)
     assert seen == [
         ("first", "a-first"),
         ("second", "a-second"),

@@ -4,19 +4,19 @@ from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models._address import (
     AddAddressRequest,
     AddAddressResponse,
-    DeleteaddressRequest,
+    DeleteAddressRequest,
     GetAddressListRequest,
     GetAddressListResponse,
     GetAddressRequest,
     GetAddressResponse,
     StatusResponse,
-    UpdateaddressRequest,
+    UpdateAddressRequest,
 )
 
 
 class DeliveryAddressAPI(StoreAPI):
     @validate_request
-    def addaddress(self, *, address_detail: JSON) -> AddAddressResponse:
+    def add_address(self, *, address_detail: JSON) -> AddAddressResponse:
         """接口英文名：addaddress
 
         该接口用于添加地址。
@@ -50,7 +50,7 @@ class DeliveryAddressAPI(StoreAPI):
         )
 
     @validate_request
-    def getaddresslist(self, *, offset: int, limit: int) -> GetAddressListResponse:
+    def get_address_list(self, *, offset: int, limit: int) -> GetAddressListResponse:
         """接口英文名：getaddresslist
 
         该接口用于获取地址列表。
@@ -73,7 +73,7 @@ class DeliveryAddressAPI(StoreAPI):
         )
 
     @validate_request
-    def getaddress(self, *, address_id: str) -> GetAddressResponse:
+    def get_address(self, *, address_id: str) -> GetAddressResponse:
         """接口英文名：getaddress
 
         该接口用于获取地址详情。
@@ -94,7 +94,7 @@ class DeliveryAddressAPI(StoreAPI):
         )
 
     @validate_request
-    def updateaddress(self, *, address_detail: JSON) -> StatusResponse:
+    def update_address(self, *, address_detail: JSON) -> StatusResponse:
         """接口英文名：updateaddress
 
         该接口用于更新地址。
@@ -123,12 +123,12 @@ class DeliveryAddressAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/merchant/address/update",
-            json=UpdateaddressRequest(address_detail=address_detail).to_payload(),
+            json=UpdateAddressRequest(address_detail=address_detail).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def deleteaddress(self, *, address_id: str) -> StatusResponse:
+    def delete_address(self, *, address_id: str) -> StatusResponse:
         """接口英文名：deleteaddress
 
         该接口用于删除地址。
@@ -144,6 +144,6 @@ class DeliveryAddressAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/merchant/address/delete",
-            json=DeleteaddressRequest(address_id=address_id).to_payload(),
+            json=DeleteAddressRequest(address_id=address_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

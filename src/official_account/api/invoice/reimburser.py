@@ -3,12 +3,12 @@
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.reimburser import (
-    InvoicebxgetinvoiceRequest,
-    InvoicebxgetinvoiceResponse,
-    InvoicebxupdatainvoicestatusRequest,
+    InvoiceBxGetInvoiceRequest,
+    InvoiceBxGetInvoiceResponse,
+    InvoiceBxUpdataInvoiceStatusRequest,
     InvoiceReimburseGetInvoiceBatchRequest,
     InvoiceReimburseGetInvoiceBatchResponse,
-    InvoicereimburseupdatestatusbatchRequest,
+    InvoiceReimburseUpdateStatusBatchRequest,
     StatusResponse,
 )
 
@@ -18,9 +18,9 @@ from ...base_api import OfficialAccountAPI
 
 class ReimburserAPI(OfficialAccountAPI):
     @validate_request
-    def invoicebxgetinvoice(
+    def invoice_bx_get_invoice(
         self, card_id: str, encrypt_code: str
-    ) -> InvoicebxgetinvoiceResponse:
+    ) -> InvoiceBxGetInvoiceResponse:
         """接口英文名：invoicebxgetinvoice
 
         该接口用于查询用户提交报销的单张电子发票详情及 PDF 信息。
@@ -29,8 +29,8 @@ class ReimburserAPI(OfficialAccountAPI):
         :type card_id: str
         :param encrypt_code: 加密的卡券码。
         :type encrypt_code: str
-        :returns: InvoicebxgetinvoiceResponse 对象，包含 card_id、begin_time、end_time、openid 等字段。
-        :rtype: InvoicebxgetinvoiceResponse
+        :returns: InvoiceBxGetInvoiceResponse 对象，包含 card_id、begin_time、end_time、openid 等字段。
+        :rtype: InvoiceBxGetInvoiceResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicebxgetinvoice.html
@@ -41,14 +41,14 @@ class ReimburserAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/card/invoice/reimburse/getinvoiceinfo",
-            json=InvoicebxgetinvoiceRequest(
+            json=InvoiceBxGetInvoiceRequest(
                 card_id=card_id, encrypt_code=encrypt_code
             ).to_payload(),
-            result_processor=response_parser(InvoicebxgetinvoiceResponse),
+            result_processor=response_parser(InvoiceBxGetInvoiceResponse),
         )
 
     @validate_request
-    def invoicebxupdatainvoicestatus(
+    def invoice_bx_updata_invoice_status(
         self, card_id: str, encrypt_code: str, reimburse_status: str
     ) -> StatusResponse:
         """接口英文名：invoicebxupdatainvoicestatus
@@ -73,7 +73,7 @@ class ReimburserAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/card/invoice/reimburse/updateinvoicestatus",
-            json=InvoicebxupdatainvoicestatusRequest(
+            json=InvoiceBxUpdataInvoiceStatusRequest(
                 card_id=card_id,
                 encrypt_code=encrypt_code,
                 reimburse_status=reimburse_status,
@@ -82,7 +82,7 @@ class ReimburserAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def invoicereimbursegetinvoicebatch(
+    def invoice_reimburse_get_invoice_batch(
         self, item_list: list[JSON]
     ) -> InvoiceReimburseGetInvoiceBatchResponse:
         """接口英文名：invoicereimbursegetinvoicebatch
@@ -110,7 +110,7 @@ class ReimburserAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def invoicereimburseupdatestatusbatch(
+    def invoice_reimburse_update_status_batch(
         self, openid: str, reimburse_status: str, invoice_list: list[JSON]
     ) -> StatusResponse:
         """接口英文名：invoicereimburseupdatestatusbatch
@@ -140,7 +140,7 @@ class ReimburserAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/card/invoice/reimburse/updatestatusbatch",
-            json=InvoicereimburseupdatestatusbatchRequest(
+            json=InvoiceReimburseUpdateStatusBatchRequest(
                 openid=openid,
                 reimburse_status=reimburse_status,
                 invoice_list=invoice_list,

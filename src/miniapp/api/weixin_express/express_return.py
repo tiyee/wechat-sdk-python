@@ -15,7 +15,7 @@ from wechat_sdk.miniapp.models.weixin_express.express_return import (
 
 class ExpressReturnAPI(MiniAppAPI):
     @validate_request
-    def addreturnid(
+    def add_return_id(
         self,
         shop_order_id: str,
         biz_addr: JSON,
@@ -101,7 +101,7 @@ class ExpressReturnAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getreturnid(self, return_id: str) -> GetReturnIdResponse:
+    def get_return_id(self, return_id: str) -> GetReturnIdResponse:
         """接口英文名：getReturnId
 
         该接口用于查询退货ID状态。
@@ -124,7 +124,7 @@ class ExpressReturnAPI(MiniAppAPI):
         )
 
     @validate_request
-    def unbindreturnid(self, return_id: str) -> StatusResponse:
+    def unbind_return_id(self, return_id: str) -> StatusResponse:
         """接口英文名：unbindReturnId
 
         该接口用于解绑退货ID。

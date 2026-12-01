@@ -6,16 +6,16 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONVa
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetPromotecooperativecouponlistCoupons(BaseResponse):
+class GetPromoteCooperativeCouponListCoupons(BaseResponse):
     coupon_id: Optional[str] = Field(None, description="券的 id")
     from_head_supplier_appid: Optional[str] = Field(None, description="券的来源机构")
 
 
-class GetPromotecooperativecouponlistResponse(BaseResponse):
+class GetPromoteCooperativeCouponListResponse(BaseResponse):
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面请求返回上一次请求返回的 next_key"
     )
-    coupons: Optional[list[GetPromotecooperativecouponlistCoupons]] = Field(
+    coupons: Optional[list[GetPromoteCooperativeCouponListCoupons]] = Field(
         None, description="券信息，推客的绑定参数列表"
     )
     has_more: Optional[bool] = Field(
@@ -166,7 +166,7 @@ class GetCouponToHeadSupplierResponse(BaseResponse):
     total_count: Optional[int] = Field(None, description="总数")
 
 
-class GetPromotecooperativecouponlistRequest(BaseRequest):
+class GetPromoteCooperativeCouponListRequest(BaseRequest):
     shop_appid: Optional[str] = Field(
         None, description="店铺id，填了只返回属于该店铺的券。"
     )
@@ -233,7 +233,7 @@ class GetPromotePublishCouponListRequest(BaseRequest):
     page_size: int = Field(le=200, description="券数量，不能超过 200。")
 
 
-class SetCouponToHeadsupplierRequest(BaseRequest):
+class SetCouponToHeadSupplierRequest(BaseRequest):
     to_head_supplier_appid: str = Field(description="优惠券的接收机构appid。")
     coupon_id: str = Field(
         description="优惠券id，注意只能是商家给予的定向券，获取方式：获取定向券ID列表。"

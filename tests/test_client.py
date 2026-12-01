@@ -148,7 +148,7 @@ def test_appsecret_quota_reset_uses_json_and_submits_once_on_failure():
             secret_id=payload["appsecret"],
         )
         with pytest.raises(WeChatTransportError):
-            client.apimanage.clearquotabyappsecret()
+            client.api_manage.clear_quota_by_app_secret()
     assert calls == [("POST", "/cgi-bin/clear_quota/v2")]
 
 
@@ -166,7 +166,7 @@ def test_delete_menu_submits_only_once(failure):
         client = OfficialAccountClient(http_client=http, max_retries=2)
         client.token_store.set("access_token", "example")
         with pytest.raises(WeChatTransportError):
-            client.custommenu.deletemenu()
+            client.custom_menu.delete_menu()
     assert calls == [("GET", "/cgi-bin/menu/delete")]
 
 
@@ -190,14 +190,14 @@ def test_account_credentials_stay_with_each_client_on_a_shared_transport():
         second = OfficialAccountClient(
             http_client=http, app_id="second", secret_id="two"
         )
-        first.base.getaccesstoken()
-        second.base.getaccesstoken()
+        first.base.get_access_token()
+        second.base.get_access_token()
         with pytest.raises(ValidationError):
-            first.base.getaccesstoken(appid="second", secret="two")
+            first.base.get_access_token(appid="second", secret="two")
         with pytest.raises(ValueError, match="secret_id"):
             OfficialAccountClient(
                 http_client=http, app_id="first"
-            ).base.getaccesstoken()
+            ).base.get_access_token()
         assert seen == [
             ("api.weixin.qq.com", "first", "one"),
             ("api.weixin.qq.com", "second", "two"),
@@ -220,7 +220,7 @@ def test_api_class_selects_the_domain_and_rejects_url_overrides():
         client = OfficialAccountClient(http_client=http)
         client.token_store.set("access_token", "stored")
         api = CustomAPI(client)
-        api.getcallbackip()
+        api.get_callback_ip()
         for path in ("https://other.test/resource", "//other.test/resource"):
             with pytest.raises(ValueError):
                 api._request("GET", path)

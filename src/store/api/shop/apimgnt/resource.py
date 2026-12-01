@@ -14,16 +14,16 @@ from wechat_sdk.store.models.shop.apimgnt.resource import (
     ImgUploadParams,
     ImgUploadResponse,
     ImgUploadV2Params,
-    ImgUploadv2Response,
+    ImgUploadV2Response,
     MediaIdParams,
     QualificationUploadResponse,
     StatusResponse,
     UploadImageRequest,
-    VideoFinishuploadRequest,
+    VideoFinishUploadRequest,
     VideoGetPlayInfoParams,
-    VideoGetPlayinfoResponse,
-    VideoInituploadRequest,
-    VideoInituploadResponse,
+    VideoGetPlayInfoResponse,
+    VideoInitUploadRequest,
+    VideoInitUploadResponse,
     VideoUploadPartParams,
     VideoUploadPartResponse,
 )
@@ -82,7 +82,7 @@ class ResourceAPI(StoreAPI):
         )
 
     @validate_request
-    def getdatabymediaid(self, *, media_id: str) -> bytes:
+    def get_data_by_media_id(self, *, media_id: str) -> bytes:
         """接口英文名：getdatabymediaid
 
         该接口用于根据 media_id 获取素材文件内容。
@@ -103,7 +103,7 @@ class ResourceAPI(StoreAPI):
         )
 
     @validate_request
-    def qualificationupload(self, *, media: Upload) -> QualificationUploadResponse:
+    def qualification_upload(self, *, media: Upload) -> QualificationUploadResponse:
         """接口英文名：qualificationupload
 
         该接口用于上传资质图片。
@@ -123,14 +123,14 @@ class ResourceAPI(StoreAPI):
         )
 
     @validate_request
-    def img_uploadv2(
+    def img_upload_v2(
         self,
         *,
         scene_type: int,
         upload_type: int,
         img_url: Optional[str] = None,
         media: Optional[Upload] = None,
-    ) -> ImgUploadv2Response:
+    ) -> ImgUploadV2Response:
         """接口英文名：img_uploadv2
 
         该接口用于按使用场景上传小店图片。
@@ -143,8 +143,8 @@ class ResourceAPI(StoreAPI):
         :type img_url: Optional[str]
         :param media: upload_type=0时必填，图片文件buffer。
         :type media: Optional[Upload]
-        :returns: 包含 img_info 的 ImgUploadv2Response 对象。
-        :rtype: ImgUploadv2Response
+        :returns: 包含 img_info 的 ImgUploadV2Response 对象。
+        :rtype: ImgUploadV2Response
 
         https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_img_uploadv2.md
         """
@@ -155,13 +155,13 @@ class ResourceAPI(StoreAPI):
             upload_type=upload_type,
             media=media,
             img_url=img_url,
-            result_processor=response_parser(ImgUploadv2Response),
+            result_processor=response_parser(ImgUploadV2Response),
         )
 
     @validate_request
-    def video_initupload(
+    def video_init_upload(
         self, *, scene_type: int, file_type: str, file_size: int
-    ) -> VideoInituploadResponse:
+    ) -> VideoInitUploadResponse:
         """接口英文名：video_initupload
 
         该接口用于申请上传视频。
@@ -172,22 +172,22 @@ class ResourceAPI(StoreAPI):
         :type file_type: str
         :param file_size: 文件大小，单位：字节。
         :type file_size: int
-        :returns: VideoInituploadResponse 对象，业务结果位于 data，其中的字段有 video_upload_key。
-        :rtype: VideoInituploadResponse
+        :returns: VideoInitUploadResponse 对象，业务结果位于 data，其中的字段有 video_upload_key。
+        :rtype: VideoInitUploadResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_initupload.md
         """
         return self._request(
             "POST",
             "/shop/ec/basics/video/initupload",
-            json=VideoInituploadRequest(
+            json=VideoInitUploadRequest(
                 scene_type=scene_type, file_type=file_type, file_size=file_size
             ).to_payload(),
-            result_processor=response_parser(VideoInituploadResponse),
+            result_processor=response_parser(VideoInitUploadResponse),
         )
 
     @validate_request
-    def video_uploadpart(
+    def video_upload_part(
         self, *, video_upload_key: str, partnum: int, media: Upload
     ) -> VideoUploadPartResponse:
         """接口英文名：video_uploadpart
@@ -217,7 +217,7 @@ class ResourceAPI(StoreAPI):
         )
 
     @validate_request
-    def video_finishupload(
+    def video_finish_upload(
         self, *, video_upload_key: str, finish_parts: List[JSON]
     ) -> StatusResponse:
         """接口英文名：video_finishupload
@@ -241,22 +241,22 @@ class ResourceAPI(StoreAPI):
         return self._request(
             "POST",
             "/shop/ec/basics/video/finishupload",
-            json=VideoFinishuploadRequest(
+            json=VideoFinishUploadRequest(
                 video_upload_key=video_upload_key, finish_parts=finish_parts
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
     @validate_request
-    def video_getplayinfo(self, *, video_upload_key: str) -> VideoGetPlayinfoResponse:
+    def video_get_play_info(self, *, video_upload_key: str) -> VideoGetPlayInfoResponse:
         """接口英文名：video_getplayinfo
 
         该接口用于获取上传后的视频临时URL。
 
         :param video_upload_key: 通过video_initupload接口获取。
         :type video_upload_key: str
-        :returns: VideoGetPlayinfoResponse 对象，业务结果位于 data，其中的字段有 url。
-        :rtype: VideoGetPlayinfoResponse
+        :returns: VideoGetPlayInfoResponse 对象，业务结果位于 data，其中的字段有 url。
+        :rtype: VideoGetPlayInfoResponse
 
         https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_getplayinfo.md
         """
@@ -267,7 +267,7 @@ class ResourceAPI(StoreAPI):
                 VideoGetPlayInfoParams, {"video_upload_key": video_upload_key}
             ),
             result_processor=self._download_response_parser(
-                VideoGetPlayinfoResponse,
+                VideoGetPlayInfoResponse,
                 self.VIDEO_HOST,
                 "data",
                 "url",

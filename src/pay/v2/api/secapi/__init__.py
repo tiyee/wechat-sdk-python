@@ -12,7 +12,7 @@ from wechat_sdk.pay.v2.models.secapi import ReverseResponse
 from .refund import RefundAPI
 
 
-class SecapiAPI(V2Resource):
+class SecApiAPI(V2Resource):
     def _init_children(self) -> None:
         self.refund = RefundAPI(self.client)
 

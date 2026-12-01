@@ -12,7 +12,7 @@ from wechat_sdk.core.models import (
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetCooperativeitemlistList(BaseResponse):
+class GetCooperativeItemListList(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品id")
     cooperative_item_id: Optional[int] = Field(None, description="机构合作计划id")
     head_supplier_item_link: Optional[str] = Field(
@@ -21,22 +21,22 @@ class GetCooperativeitemlistList(BaseResponse):
     id: Optional[int] = Field(None, description="记录标识")
 
 
-class GetCooperativeitemlistResponse(BaseResponse):
-    list: Optional[List[GetCooperativeitemlistList]] = Field(
+class GetCooperativeItemListResponse(BaseResponse):
+    list: Optional[List[GetCooperativeItemListList]] = Field(
         None, description="商品详情"
     )
     next_key: Optional[str] = Field(None, description="分页参数")
 
 
-class ListSelectionproductsProductList(BaseResponse):
+class ListSelectionProductsProductList(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品 id")
     shop_appid: Optional[str] = Field(None, description="商品所属店铺 appid")
     head_supplier_item_link: Optional[str] = Field(None, description="机构商品链接")
 
 
-class ListSelectionproductsResponse(BaseResponse):
+class ListSelectionProductsResponse(BaseResponse):
     product_list: Optional[
-        Union[list[ListSelectionproductsProductList], ListSelectionproductsProductList]
+        Union[list[ListSelectionProductsProductList], ListSelectionProductsProductList]
     ] = Field(None, description="商品列表")
     next_key: Optional[str] = Field(None, description="分页参数")
 
@@ -133,7 +133,7 @@ class GetSubItemListResponse(BaseResponse):
     next_key: Optional[str] = Field(None, description="下一页查询游标")
 
 
-class AddCooperativeitemResponse(BaseResponse):
+class AddCooperativeItemResponse(BaseResponse):
     cooperative_item_id: Optional[int] = Field(None, description="机构合作计划id")
 
 
@@ -153,7 +153,7 @@ class GetSecondHeadSupplierItemListResponse(BaseResponse):
     total_num: Optional[int] = Field(None, description="总数")
 
 
-class GetCooperativeitemlistRequest(BaseRequest):
+class GetCooperativeItemListRequest(BaseRequest):
     commission_type: int = Field(
         description="佣金分配类型 0：商家指定达人佣金, 1：机构指定达人佣金。"
     )
@@ -166,7 +166,7 @@ class GetCooperativeitemlistRequest(BaseRequest):
     )
 
 
-class ListSelectionproductsRequest(BaseRequest):
+class ListSelectionProductsRequest(BaseRequest):
     plan_type: Optional[int] = Field(
         None, description="商品的计划类型 1：定向计划 2：公开计划。"
     )
@@ -219,12 +219,12 @@ class GetSubItemListRequest(BaseRequest):
     )
 
 
-class AddCooperativeitemRequest(BaseRequest):
+class AddCooperativeItemRequest(BaseRequest):
     head_supplier_item_link: str = Field(description="机构推广商品链接。")
     hidden_flag: Optional[int] = Field(None, description="是否在机构主页隐藏。")
 
 
-class AddSecondheadsupplierItemRequest(BaseRequest):
+class AddSecondHeadSupplierItemRequest(BaseRequest):
     cooperative_item_id: int = Field(
         description="cooperative_item_id和head_supplier_item_link必填其一。"
     )
@@ -263,7 +263,7 @@ class GetSecondHeadSupplierItemListRequest(BaseRequest):
     offset: int = Field(description="翻页参数，页起始位置。")
 
 
-class UpdateSecondheadsupplierItemRequest(BaseRequest):
+class UpdateSecondHeadSupplierItemRequest(BaseRequest):
     plan_type: int = Field(description="要拉取的计划类型。1：定向计划 2：公开计划。")
     update_type: int = Field(description="1：更新佣金率 2：结束推广。")
     cooperative_item_id: int = Field(

@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class SubmitbackgroundapplyResponse(BaseResponse):
+class SubmitBackgroundApplyResponse(BaseResponse):
     apply_id: Optional[int] = Field(None, description="申请编号")
 
 
@@ -24,9 +24,9 @@ class GetBackgroundResponse(BaseResponse):
     )
 
 
-class SubmitbackgroundapplyRequest(BaseRequest):
+class SubmitBackgroundApplyRequest(BaseRequest):
     img_url: str = Field(description="图片链接。")
 
 
-class CancelbackgroundapplyRequest(BaseRequest):
+class CancelBackgroundApplyRequest(BaseRequest):
     apply_id: int = Field(description="申请编号。")

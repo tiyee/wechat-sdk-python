@@ -235,7 +235,7 @@ class GetCategoryDetailAttrSaleAttrList(BaseResponse):
     type_v2: Optional[str] = Field(None, description="属性类型v2，共7种类型")
 
 
-class GetCategoryDetailAttrTransactionfeeInfo(BaseResponse):
+class GetCategoryDetailAttrTransactionFeeInfo(BaseResponse):
     basis_point: Optional[JSONNumber] = Field(
         None, description="类目实收的交易佣金比例，单位万分比"
     )
@@ -273,7 +273,7 @@ class GetCategoryDetailAttr(BaseResponse):
     sale_attr_list: Optional[list[GetCategoryDetailAttrSaleAttrList]] = Field(
         None, description="销售属性，建议使用最新接口获取类目下商品发布规则"
     )
-    transactionfee_info: Optional[GetCategoryDetailAttrTransactionfeeInfo] = Field(
+    transactionfee_info: Optional[GetCategoryDetailAttrTransactionFeeInfo] = Field(
         None, description="交易费信息"
     )
     coupon_rule: Optional[GetCategoryDetailAttrCouponRule] = Field(
@@ -487,5 +487,5 @@ class GetCategoryRelationDetailRequest(BaseRequest):
     category_id: int = Field(description="类目 ID。")
 
 
-class CancelauditcategoryRequest(BaseRequest):
+class CancelAuditCategoryRequest(BaseRequest):
     audit_id: str = Field(description="提交审核时返回的id，申请类目接口获得。")

@@ -45,25 +45,25 @@ class CurrencyPayResponse(BaseResponse):
     )
 
 
-class DownLoadAdverfundsOrderResponse(BaseResponse):
+class DownloadAdverFundsOrderResponse(BaseResponse):
     url: Optional[str] = Field(None, description="订单下载链接")
 
 
-class DownLoadBillResponse(BaseResponse):
+class DownloadBillResponse(BaseResponse):
     url: Optional[str] = Field(
         None, description="下载地址（有效时间为半小时，失效后需重新获取）"
     )
 
 
-class DownLoadIosSetTlementBillBillList(BaseResponse):
+class DownloadIosSettlementBillBillList(BaseResponse):
     month: Optional[str] = Field(None, description="月份，格式 YYYYMM")
     bill_url: Optional[str] = Field(
         None, description="账单下载链接，及时使用，一定时间后失效"
     )
 
 
-class DownLoadIosSetTlementBillResponse(BaseResponse):
-    bill_list: Optional[list[DownLoadIosSetTlementBillBillList]] = Field(
+class DownloadIosSettlementBillResponse(BaseResponse):
+    bill_list: Optional[list[DownloadIosSettlementBillBillList]] = Field(
         None, description="结算单列表"
     )
 
@@ -283,7 +283,7 @@ class QueryBizBalanceResponse(BaseResponse):
     )
 
 
-class QueryDownLoadOrderResponse(BaseResponse):
+class QueryDownloadOrderResponse(BaseResponse):
     task_id: Optional[str] = Field(None, description="下载任务 ID，与请求参数对应")
     status: Optional[int] = Field(
         None, description="任务状态：0=初始化 /1=运行中 /2=成功 /3=失败"
@@ -575,7 +575,7 @@ class RefundOrderResponse(BaseResponse):
     )
 
 
-class StartDownLoadOrderResponse(BaseResponse):
+class StartDownloadOrderResponse(BaseResponse):
     task_id: Optional[str] = Field(
         None, description="下载任务 ID，用于后续查询下载结果"
     )
@@ -668,19 +668,19 @@ class CurrencyPayRequest(BaseRequest):
     remark: Optional[str] = Field(None, description="备注。")
 
 
-class DownLoadAdverfundsOrderRequest(BaseRequest):
+class DownloadAdverFundsOrderRequest(BaseRequest):
     fund_id: str = Field(description="广告金发放ID。")
     env: int = Field(
         description="0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。"
     )
 
 
-class DownLoadBillRequest(BaseRequest):
+class DownloadBillRequest(BaseRequest):
     begin_ds: int = Field(description="起始时间（如20230801）。")
     end_ds: int = Field(description="截止时间（如20230810）。")
 
 
-class DownLoadIosSetTlementBillRequest(BaseRequest):
+class DownloadIosSettlementBillRequest(BaseRequest):
     start_month: str = Field(description="开始月份，格式 YYYYMM。")
     end_month: str = Field(description="结束月份，格式 YYYYMM。")
 
@@ -755,7 +755,7 @@ class QueryBizBalanceRequest(BaseRequest):
     )
 
 
-class QueryDownLoadOrderRequest(BaseRequest):
+class QueryDownloadOrderRequest(BaseRequest):
     task_id: str = Field(description="下载任务 ID，由 StartDownloadOrder 接口返回。")
     env: int = Field(description="环境标识：0=现网 /1=沙箱（用于基类签名校验）。")
 
@@ -879,7 +879,7 @@ class SendSubscribePrePaymentRequest(BaseRequest):
     out_contract_code: str = Field(description="签约时传入的协议号。")
 
 
-class StartDownLoadOrderRequest(BaseRequest):
+class StartDownloadOrderRequest(BaseRequest):
     begin_ds: int = Field(description="开始日期，格式 YYYYMMDD。")
     end_ds: int = Field(
         description="结束日期，格式 YYYYMMDD，与 begin_ds 间隔不超过 31 天。"

@@ -5,8 +5,8 @@ from typing import Optional
 from wechat_sdk.core.request import validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.name import (
-    InvoicebizgetselecttitleurlRequest,
-    InvoicebizgetselecttitleurlResponse,
+    InvoiceBizGetSelectTitleUrlRequest,
+    InvoiceBizGetSelectTitleUrlResponse,
     InvoiceBizGetUserTitleUrlRequest,
     InvoiceBizGetUserTitleUrlResponse,
     InvoiceScanTitleRequest,
@@ -18,12 +18,12 @@ from ...base_api import OfficialAccountAPI
 
 class NameAPI(OfficialAccountAPI):
     @validate_request
-    def invoicebizgetselecttitleurl(
+    def invoice_biz_get_select_title_url(
         self,
         *,
         attach: Optional[str] = None,
         biz_name: Optional[str] = None,
-    ) -> InvoicebizgetselecttitleurlResponse:
+    ) -> InvoiceBizGetSelectTitleUrlResponse:
         """接口英文名：invoicebizgetselecttitleurl
 
         该接口用于获取商户专属链接，供用户扫码选择发票抬头。
@@ -32,8 +32,8 @@ class NameAPI(OfficialAccountAPI):
         :type attach: Optional[str]
         :param biz_name: 将商户名称显示给用户看。
         :type biz_name: Optional[str]
-        :returns: InvoicebizgetselecttitleurlResponse 对象中的 url 表示专属抬头链接。
-        :rtype: InvoicebizgetselecttitleurlResponse
+        :returns: InvoiceBizGetSelectTitleUrlResponse 对象中的 url 表示专属抬头链接。
+        :rtype: InvoiceBizGetSelectTitleUrlResponse
 
         适用账号：服务号（可调用）。
         官方页面：https://developers.weixin.qq.com/doc/service/api/invoice/name/api_invoicebizgetselecttitleurl.html
@@ -42,14 +42,14 @@ class NameAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/card/invoice/biz/getselecttitleurl",
-            json=InvoicebizgetselecttitleurlRequest(
+            json=InvoiceBizGetSelectTitleUrlRequest(
                 attach=attach, biz_name=biz_name
             ).to_payload(),
-            result_processor=response_parser(InvoicebizgetselecttitleurlResponse),
+            result_processor=response_parser(InvoiceBizGetSelectTitleUrlResponse),
         )
 
     @validate_request
-    def invoicebizgetusertitleurl(
+    def invoice_biz_get_user_title_url(
         self,
         *,
         title: Optional[str] = None,
@@ -105,7 +105,7 @@ class NameAPI(OfficialAccountAPI):
         )
 
     @validate_request
-    def invoicescantitle(self, scan_text: str) -> InvoiceScanTitleResponse:
+    def invoice_scan_title(self, scan_text: str) -> InvoiceScanTitleResponse:
         """接口英文名：invoicescantitle
 
         该接口用于解析用户出示的发票抬头二维码，获取对应的抬头信息。

@@ -9,7 +9,7 @@ from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
 from wechat_sdk.pay.v2.models.refundquery import GetRefundResponse
 
 
-class RefundqueryAPI(V2Resource):
+class RefundQueryAPI(V2Resource):
     @overload
     def get_refund(
         self,

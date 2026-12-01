@@ -12,20 +12,20 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.getshop import (
     GetPromoteProductDetailResponse,
     GetPromoteProductListRequest,
     GetPromoteProductListResponse,
-    GetPromoterproductsharestatsRequest,
-    GetPromoterproductsharestatsResponse,
+    GetPromoterProductShareStatsRequest,
+    GetPromoterProductShareStatsResponse,
     GetPromoterSingleProductPromotionInfoRequest,
     GetPromoterSingleProductPromotionInfoResponse,
-    GetSharerproductcommissioninfoRequest,
-    GetSharerproductcommissioninfoResponse,
-    SetsharerproductcommissioninfoRequest,
+    GetSharerProductCommissionInfoRequest,
+    GetSharerProductCommissionInfoResponse,
+    SetSharerProductCommissionInfoRequest,
     StatusResponse,
 )
 
 
-class GetshopAPI(StoreAPI):
+class GetShopAPI(StoreAPI):
     @validate_request
-    def getproductpromotionlinkinfo(
+    def get_product_promotion_link_info(
         self,
         *,
         sharer_appid: Optional[str] = None,
@@ -71,7 +71,7 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def getproductpromotionqrcodeinfo(
+    def get_product_promotion_qr_code_info(
         self,
         *,
         sharer_appid: Optional[str] = None,
@@ -117,7 +117,7 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromoteproductdetail(
+    def get_promote_product_detail(
         self,
         *,
         shop_appid: str,
@@ -163,7 +163,7 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromoteproductlist(
+    def get_promote_product_list(
         self,
         *,
         shop_appid: Optional[str] = None,
@@ -234,7 +234,7 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromotersingleproductpromotioninfo(
+    def get_promoter_single_product_promotion_info(
         self,
         *,
         sharer_appid: Optional[str] = None,
@@ -286,9 +286,9 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def getsharerproductcommissioninfo(
+    def get_sharer_product_commission_info(
         self, *, sharer_appid: str, product_id: int
-    ) -> GetSharerproductcommissioninfoResponse:
+    ) -> GetSharerProductCommissionInfoResponse:
         """接口英文名：getsharerproductcommissioninfo
 
         该接口用于获取推客的某个商品的推广分佣比例。
@@ -297,22 +297,22 @@ class GetshopAPI(StoreAPI):
         :type sharer_appid: str
         :param product_id: 要设置的商品 id。
         :type product_id: int
-        :returns: GetSharerproductcommissioninfoResponse 对象，包含 commission_ratio、is_set。
-        :rtype: GetSharerproductcommissioninfoResponse
+        :returns: GetSharerProductCommissionInfoResponse 对象，包含 commission_ratio、is_set。
+        :rtype: GetSharerProductCommissionInfoResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getsharerproductcommissioninfo.md
         """
         return self._request(
             "POST",
             "/channels/ec/promoter/get_sharer_product_commission_info",
-            json=GetSharerproductcommissioninfoRequest(
+            json=GetSharerProductCommissionInfoRequest(
                 sharer_appid=sharer_appid, product_id=product_id
             ).to_payload(),
-            result_processor=response_parser(GetSharerproductcommissioninfoResponse),
+            result_processor=response_parser(GetSharerProductCommissionInfoResponse),
         )
 
     @validate_request
-    def setsharerproductcommissioninfo(
+    def set_sharer_product_commission_info(
         self, *, sharer_appid: str, commission_ratio: str, product_id: int
     ) -> StatusResponse:
         """接口英文名：setsharerproductcommissioninfo
@@ -333,7 +333,7 @@ class GetshopAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/promoter/set_sharer_product_commission_info",
-            json=SetsharerproductcommissioninfoRequest(
+            json=SetSharerProductCommissionInfoRequest(
                 sharer_appid=sharer_appid,
                 commission_ratio=commission_ratio,
                 product_id=product_id,
@@ -342,9 +342,9 @@ class GetshopAPI(StoreAPI):
         )
 
     @validate_request
-    def getpromoterproductsharestats(
+    def get_promoter_product_share_stats(
         self, *, sharer_appid: str, product_id: int, start_time: int, end_time: int
-    ) -> GetPromoterproductsharestatsResponse:
+    ) -> GetPromoterProductShareStatsResponse:
         """接口英文名：getpromoterproductsharestats
 
         该接口用于获取商品推广统计数据。
@@ -357,19 +357,19 @@ class GetshopAPI(StoreAPI):
         :type start_time: int
         :param end_time: 结束时间戳(秒)。
         :type end_time: int
-        :returns: GetPromoterproductsharestatsResponse 对象，包含 share_count、share_user_count、click_count、click_user_count。
-        :rtype: GetPromoterproductsharestatsResponse
+        :returns: GetPromoterProductShareStatsResponse 对象，包含 share_count、share_user_count、click_count、click_user_count。
+        :rtype: GetPromoterProductShareStatsResponse
 
         https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/getshop/api_getpromoterproductsharestats.md
         """
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/promoteraction/getproductsharestats",
-            json=GetPromoterproductsharestatsRequest(
+            json=GetPromoterProductShareStatsRequest(
                 sharer_appid=sharer_appid,
                 product_id=product_id,
                 start_time=start_time,
                 end_time=end_time,
             ).to_payload(),
-            result_processor=response_parser(GetPromoterproductsharestatsResponse),
+            result_processor=response_parser(GetPromoterProductShareStatsResponse),
         )

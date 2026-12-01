@@ -171,7 +171,7 @@ class GetWindowProductListResponse(BaseResponse):
     total_num: Optional[int] = Field(None, description="商品总数")
 
 
-class AddwindowproductRequest(BaseRequest):
+class AddWindowProductRequest(BaseRequest):
     product_id: Union[int, str] = Field(description="橱窗商品ID。")
     appid: str = Field(description="商品来源店铺的appid。")
     is_hide_for_window: Optional[bool] = Field(
@@ -208,6 +208,6 @@ class GetWindowProductListRequest(BaseRequest):
     )
 
 
-class OffwindowproductRequest(BaseRequest):
+class OffWindowProductRequest(BaseRequest):
     product_id: str = Field(description="橱窗商品ID。")
     appid: str = Field(description="商品来源店铺的appid。")

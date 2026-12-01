@@ -15,7 +15,7 @@ from wechat_sdk.miniapp.models.qrcode_link.url_scheme import (
 
 class UrlSchemeAPI(MiniAppAPI):
     @validate_request
-    def generatenfcscheme(
+    def generate_nfc_scheme(
         self,
         model_id: str,
         *,
@@ -55,7 +55,7 @@ class UrlSchemeAPI(MiniAppAPI):
         )
 
     @validate_request
-    def generatescheme(
+    def generate_scheme(
         self,
         *,
         jump_wxa: Optional[JSON] = None,
@@ -105,7 +105,7 @@ class UrlSchemeAPI(MiniAppAPI):
         )
 
     @validate_request
-    def queryscheme(
+    def query_scheme(
         self,
         *,
         scheme: Optional[str] = None,

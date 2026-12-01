@@ -16,7 +16,7 @@ from wechat_sdk.miniapp.models.user_login import (
 
 class UserLoginAPI(MiniAppAPI):
     @validate_request
-    def checksessionkey(
+    def check_session_key(
         self,
         openid: str,
         signature: Optional[str] = None,
@@ -59,7 +59,7 @@ class UserLoginAPI(MiniAppAPI):
         )
 
     @validate_request
-    def code2session(
+    def code2_session(
         self, js_code: Annotated[str, Field(min_length=1)]
     ) -> Code2SessionResponse:
         """接口英文名：code2Session
@@ -93,7 +93,7 @@ class UserLoginAPI(MiniAppAPI):
         )
 
     @validate_request
-    def resetusersessionkey(
+    def reset_user_session_key(
         self,
         openid: str,
         signature: Optional[str] = None,

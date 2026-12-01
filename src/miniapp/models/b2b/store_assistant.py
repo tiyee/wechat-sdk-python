@@ -93,7 +93,7 @@ class GetRetailInfoRequest(BaseRequest):
     mobile_phone: Optional[str] = Field(None, description="手机号。")
 
 
-class GetRetailOpenidListRequest(BaseRequest):
+class GetRetailOpenIdListRequest(BaseRequest):
     limit: int = Field(description="分页拉取最大返回结果数。")
     page_context: str = Field(description="分页上下文。")
 

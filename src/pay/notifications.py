@@ -28,6 +28,9 @@ _SCENARIOS = {
     "payment": _Scenario(
         ("TRANSACTION.SUCCESS",), ("transaction",), "mchid", "out_trade_no"
     ),
+    "partner_payment": _Scenario(
+        ("TRANSACTION.SUCCESS",), ("transaction",), "sp_mchid", "out_trade_no"
+    ),
     "combine": _Scenario(
         ("TRANSACTION.SUCCESS",),
         ("transaction",),
@@ -145,7 +148,9 @@ class Notifications(PayResource):
                     or receiver.get("account") != self.client.merchant.mchid
                 ):
                     raise PayCryptoError("Unexpected profitsharing receiver")
-            if scenario == "payment" and (
+            if scenario == "partner_payment" and not data.get("sub_mchid"):
+                raise PayCryptoError("Missing notification sub-merchant")
+            if scenario in {"payment", "partner_payment"} and (
                 data.get("trade_state") != "SUCCESS"
                 or type(data["amount"]["total"]) is not int
             ):

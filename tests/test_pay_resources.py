@@ -21,6 +21,7 @@ from wechat_sdk.core import WeChatTransportError
 from wechat_sdk.pay import PayAPIError, PayClient
 from wechat_sdk.pay.api.refund import RefundAPI
 from wechat_sdk.pay.exceptions import PayNetworkError, PaySystemError
+from wechat_sdk.pay.models.certificates import GetCertificatesData
 from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
 
 ROUTES = [
@@ -176,7 +177,7 @@ def test_resource_contract(case, credentials):
         else:
             actual_query = dict(request.url.params)
             for k, v in query.items():
-                if name == "smartguide.guides.get_guides" and k == "mobile":
+                if name == "smart_guide.guides.get_guides" and k == "mobile":
                     actual_query[k] = decrypt_field(actual_query[k], platform)
                 if isinstance(v, (dict, list)):
                     actual_query[k] = json.loads(actual_query[k])
@@ -212,7 +213,7 @@ def test_resource_contract(case, credentials):
             assert parts["file"].get_payload(decode=True) == binary
         elif payload:
             data = json.loads(request.content)
-            if name == "offlineface.contracts.presign":
+            if name == "offline_face.contracts.presign":
                 user = data["facepay_user"]
                 user["identification_name"] = decrypt_field(
                     user["identification_name"], platform
@@ -223,10 +224,10 @@ def test_resource_contract(case, credentials):
                 )
             sensitive = {
                 "med_ins.orders.create_order": ("payer.name", "payer.id_digest"),
-                "smartguide.guides.create_guide": ("name", "mobile"),
-                "offlinefacemch.organizations.update_user": ("user_name",),
-                "smartguide.guides.update_guide": ("name", "mobile"),
-                "profitsharing.orders.create_order": ("receivers.name",),
+                "smart_guide.guides.create_guide": ("name", "mobile"),
+                "offline_face_mch.organizations.update_user": ("user_name",),
+                "smart_guide.guides.update_guide": ("name", "mobile"),
+                "profit_sharing.orders.create_order": ("receivers.name",),
             }
             for field in sensitive.get(name, ()):
                 assert request.headers["Wechatpay-Serial"] == "B1"
@@ -255,7 +256,27 @@ def test_resource_contract(case, credentials):
         )
         assert case["method"] + " " + case["path"] in doc
         assert case["doc"] in doc
-        assert response_data(method(**args)) == expected
+        result = method(**args)
+        if name == "certificates.get_certificates":
+            for certificate, raw in zip(result.data, expected["data"]):
+                assert certificate.effective_time.isoformat() == raw["effective_time"]
+                assert certificate.expire_time.isoformat() == raw["expire_time"]
+        assert response_data(result) == expected
+
+
+@pytest.mark.parametrize("times", [{}, {"effective_time": None, "expire_time": None}])
+def test_certificate_times_can_be_absent_or_null(times):
+    certificate = GetCertificatesData(
+        serial_no="B1",
+        encrypt_certificate={
+            "algorithm": "AEAD_AES_256_GCM",
+            "nonce": "n",
+            "ciphertext": "c",
+        },
+        **times,
+    )
+    assert certificate.effective_time is None
+    assert certificate.expire_time is None
 
 
 @pytest.mark.parametrize(
@@ -263,24 +284,24 @@ def test_resource_contract(case, credentials):
     [
         ("transactions.get_order", "transaction_id", "out_trade_no"),
         ("med_ins.orders.get_order", "out_trade_no", "mix_trade_no"),
-        ("payscore.serviceorder.get_order", "out_order_no", "query_id"),
+        ("pay_score.service_order.get_order", "out_order_no", "query_id"),
         (
             "fund_app.mch_transfer.transfer_bills.get_transfer",
             "out_bill_no",
             "transfer_bill_no",
         ),
         (
-            "fund_app.mch_transfer.elecsign.create_receipt",
+            "fund_app.mch_transfer.elec_sign.create_receipt",
             "out_bill_no",
             "transfer_bill_no",
         ),
         (
-            "fund_app.mch_transfer.elecsign.get_receipt",
+            "fund_app.mch_transfer.elec_sign.get_receipt",
             "out_bill_no",
             "transfer_bill_no",
         ),
         (
-            "offlinefacemch.organizations.get_organizations",
+            "offline_face_mch.organizations.get_organizations",
             "organization_name",
             "organization_id",
         ),
@@ -384,7 +405,7 @@ def test_signed_error_missing_signature_download_hash_and_host(credentials):
                     download_url=url, hash_type="SHA1", hash_value="00"
                 )
         with pytest.raises(PayCryptoError, match="hash mismatch"):
-            client.fund_app.mch_transfer.elecsign.download(
+            client.fund_app.mch_transfer.elec_sign.download(
                 download_url="https://api.mch.weixin.qq.com/receipt?token=x",
                 hash_type="SHA256",
                 hash_value="00",
@@ -399,6 +420,18 @@ NOTIFICATIONS = [
         "transaction",
         {
             "mchid": "123",
+            "out_trade_no": "order1",
+            "amount": {"total": 125},
+            "trade_state": "SUCCESS",
+        },
+    ),
+    (
+        "partner_payment",
+        "TRANSACTION.SUCCESS",
+        "transaction",
+        {
+            "sp_mchid": "123",
+            "sub_mchid": "456",
             "out_trade_no": "order1",
             "amount": {"total": 125},
             "trade_state": "SUCCESS",
@@ -751,12 +784,12 @@ def test_gzip_bill_and_receipt_lifecycle(credentials):
         transport=httpx.MockTransport(respond), params={"default": "unused"}
     ) as http:
         client = make_client(credentials, http)
-        info = client.bill.get_tradebill(bill_date="2026-11-20", tar_type="GZIP")
+        info = client.bill.get_trade_bill(bill_date="2026-11-20", tar_type="GZIP")
         assert (
             gzip.decompress(client.bill.download(**info.model_dump(exclude_unset=True)))
             == bill
         )
-        api = client.fund_app.mch_transfer.elecsign
+        api = client.fund_app.mch_transfer.elec_sign
         api.create_receipt(out_bill_no="bill01")
         assert (
             api.get_receipt(out_bill_no="bill01").model_dump(exclude_unset=True)
@@ -796,7 +829,7 @@ def test_selected_encryption_key_matches_serial_without_mutating_input(credentia
                 next(
                     case["response"]
                     for case in ROUTES
-                    if case["entry"] == "profitsharing.orders.create_order"
+                    if case["entry"] == "profit_sharing.orders.create_order"
                 )
             ).encode(),
             key,
@@ -812,7 +845,7 @@ def test_selected_encryption_key_matches_serial_without_mutating_input(credentia
             ],
             http_client=http,
         )
-        client.profitsharing.orders.create_order(
+        client.profit_sharing.orders.create_order(
             transaction_id="wx1",
             out_order_no="p1",
             receivers=receivers,
@@ -897,7 +930,7 @@ def test_organization_query_rejects_invalid_identifiers_before_signing(
     ) as http:
         client = make_client(credentials, http)
         with pytest.raises(ValidationError, match="exactly one nonempty identifier"):
-            client.offlinefacemch.organizations.get_organizations(**identifiers)
+            client.offline_face_mch.organizations.get_organizations(**identifiers)
 
 
 @pytest.mark.parametrize(
@@ -967,7 +1000,7 @@ def test_favor_flow_rejects_untrusted_signed_download_url(credentials, entry):
 @pytest.mark.parametrize("method", ["get_order", "update_amount", "sync"])
 def test_payscore_single_post_payment_becomes_list(credentials, method):
     case = next(
-        row for row in ROUTES if row["entry"] == "payscore.serviceorder." + method
+        row for row in ROUTES if row["entry"] == "pay_score.service_order." + method
     )
     args = {**case.get("ids", {}), **case.get("query", {}), **case.get("body", {})}
     app_id = args.pop("appid")
@@ -979,7 +1012,56 @@ def test_payscore_single_post_payment_becomes_list(credentials, method):
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         call = getattr(
-            make_client(credentials, http, app_id=app_id).payscore.serviceorder, method
+            make_client(credentials, http, app_id=app_id).pay_score.service_order,
+            method,
         )
         result = call(**args)
         assert [response_data(payment) for payment in result.post_payments] == [item]
+
+
+@pytest.mark.parametrize(
+    "payer,sub_appid",
+    [
+        ({}, None),
+        ({"openid": "direct"}, None),
+        ({"sp_openid": "s", "sub_openid": "u"}, "wx-sub"),
+        ({"sub_openid": "u"}, None),
+    ],
+)
+def test_partner_jsapi_payer_validation(credentials, payer, sub_appid):
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda req: pytest.fail("sent invalid payer"))
+    ) as http:
+        api = make_client(credentials, http).partner_transactions
+        with pytest.raises(ValueError):
+            api.jsapi.prepay(
+                sub_mchid="456",
+                sub_appid=sub_appid,
+                payer=payer,
+                description="goods",
+                out_trade_no="order1",
+                notify_url="https://example.com/notify",
+                amount={"total": 125},
+            )
+
+
+@pytest.mark.parametrize("sp_mchid,sub_mchid", [("other", "456"), ("123", None)])
+def test_partner_notification_merchant_validation(credentials, sp_mchid, sub_mchid):
+    with httpx.Client() as http:
+        client = make_client(credentials, http)
+        message = notification(
+            credentials[1],
+            "TRANSACTION.SUCCESS",
+            "transaction",
+            {
+                "sp_mchid": sp_mchid,
+                "sub_mchid": sub_mchid,
+                "out_trade_no": "order1",
+                "amount": {"total": 125},
+                "trade_state": "SUCCESS",
+            },
+        )
+        with pytest.raises(PayCryptoError):
+            client.notifications.parse(
+                message.headers, message.content, scenario="partner_payment"
+            )

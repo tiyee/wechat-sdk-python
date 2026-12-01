@@ -10,7 +10,7 @@ class IntpMarketCodeApplyCodeResponse(BaseResponse):
     application_id: Optional[int] = Field(None, description="申请单号")
 
 
-class IntpMarketCodeApplyCodeDownLoadResponse(BaseResponse):
+class IntpMarketCodeApplyCodeDownloadResponse(BaseResponse):
     buffer: Optional[JSONValue] = Field(
         None, description="文件buffer，需要先base64 decode，再做解密操作（解密参见3.1）"
     )
@@ -54,7 +54,7 @@ class IntpMarketCodeCodeActiveQueryResponse(BaseResponse):
     )
 
 
-class IntpMarketCodeTickettocodeResponse(BaseResponse):
+class IntpMarketCodeTicketToCodeResponse(BaseResponse):
     code: Optional[str] = Field(
         None, description="原始码,返回原始码数据，并返回对应的激活信息"
     )
@@ -85,7 +85,7 @@ class IntpMarketCodeApplyCodeRequest(BaseRequest):
     )
 
 
-class IntpMarketCodeApplyCodeDownLoadRequest(BaseRequest):
+class IntpMarketCodeApplyCodeDownloadRequest(BaseRequest):
     application_id: int = Field(description="申请单号。")
     code_start: int = Field(description="开始位置，来自查询二维码申请接口。")
     code_end: int = Field(description="结束位置，来自查询二维码申请接口。")
@@ -98,7 +98,7 @@ class IntpMarketCodeApplyCodeQueryRequest(BaseRequest):
     )
 
 
-class IntpMarketcodeCodeactiveRequest(BaseRequest):
+class IntpMarketCodeCodeActiveRequest(BaseRequest):
     application_id: int = Field(description="申请单号。")
     activity_name: str = Field(
         description="活动名称,数据分析活动区分依据，请规范命名。"
@@ -138,6 +138,6 @@ class IntpMarketCodeCodeActiveQueryRequest(BaseRequest):
     )
 
 
-class IntpMarketCodeTickettocodeRequest(BaseRequest):
+class IntpMarketCodeTicketToCodeRequest(BaseRequest):
     openid: str = Field(description="用户的openid。")
     code_ticket: str = Field(description="跳转时带上的code_ticket参数。")

@@ -58,25 +58,25 @@ class GetComplaintsDataServiceOrderInfo(BaseResponse):
     state: Optional[str] = Field(None, description="支付分服务单状态")
 
 
-class GetComplaintsDataAddItionalInfoSharePowerInfoReturnAddressInfo(BaseResponse):
+class GetComplaintsDataAdditionalInfoSharePowerInfoReturnAddressInfo(BaseResponse):
     return_address: Optional[str] = Field(None, max_length=256, description="归还地点")
     longitude: Optional[str] = Field(None, max_length=32, description="归还地点经度")
     latitude: Optional[str] = Field(None, max_length=32, description="归还地点纬度")
 
 
-class GetComplaintsDataAddItionalInfoSharePowerInfo(BaseResponse):
+class GetComplaintsDataAdditionalInfoSharePowerInfo(BaseResponse):
     return_time: Optional[str] = Field(None, description="归还时间")
     return_address_info: Optional[
-        GetComplaintsDataAddItionalInfoSharePowerInfoReturnAddressInfo
+        GetComplaintsDataAdditionalInfoSharePowerInfoReturnAddressInfo
     ] = Field(None, description="归还地点信息")
     is_returned_to_same_machine: Optional[bool] = Field(
         None, description="是否归还同一柜机"
     )
 
 
-class GetComplaintsDataAddItionalInfo(BaseResponse):
+class GetComplaintsDataAdditionalInfo(BaseResponse):
     type: Optional[str] = Field(None, description="补充信息类型")
-    share_power_info: Optional[GetComplaintsDataAddItionalInfoSharePowerInfo] = Field(
+    share_power_info: Optional[GetComplaintsDataAdditionalInfoSharePowerInfo] = Field(
         None, description="充电宝投诉相关信息"
     )
 
@@ -107,7 +107,7 @@ class GetComplaintsData(BaseResponse):
     service_order_info: Optional[list[GetComplaintsDataServiceOrderInfo]] = Field(
         None, description="投诉单关联服务单信息"
     )
-    additional_info: Optional[GetComplaintsDataAddItionalInfo] = Field(
+    additional_info: Optional[GetComplaintsDataAdditionalInfo] = Field(
         None, description="补充信息"
     )
     in_platform_service: Optional[bool] = Field(None, description="是否在平台协助中")
@@ -155,7 +155,7 @@ class GetComplaintResponse(BaseResponse):
     service_order_info: Optional[list[GetComplaintsDataServiceOrderInfo]] = Field(
         None, description="投诉单关联服务单信息"
     )
-    additional_info: Optional[GetComplaintsDataAddItionalInfo] = Field(
+    additional_info: Optional[GetComplaintsDataAdditionalInfo] = Field(
         None, description="补充信息"
     )
     in_platform_service: Optional[bool] = Field(None, description="是否在平台协助中")
@@ -200,7 +200,7 @@ class GetNegotiationHistoryDataNormalMessageBlocksLinkAction(BaseResponse):
     action_id: Optional[str] = Field(None, description="动作id")
 
 
-class GetNegotiationHistoryDataNormalMessageBlocksLinkInvalidInfo(BaseResponse):
+class GetNegotiationHistoryDataNormalMessageBlocksLinkInValidInfo(BaseResponse):
     expired_time: Optional[str] = Field(None, description="过期时间")
     multi_clickable: Optional[bool] = Field(None, description="是否可以多次点击")
 
@@ -211,7 +211,7 @@ class GetNegotiationHistoryDataNormalMessageBlocksLink(BaseResponse):
         None, description="动作"
     )
     invalid_info: Optional[
-        GetNegotiationHistoryDataNormalMessageBlocksLinkInvalidInfo
+        GetNegotiationHistoryDataNormalMessageBlocksLinkInValidInfo
     ] = Field(None, description="失效配置")
 
 
@@ -235,7 +235,7 @@ class GetNegotiationHistoryDataNormalMessageBlocksButton(BaseResponse):
         None, description="动作"
     )
     invalid_info: Optional[
-        GetNegotiationHistoryDataNormalMessageBlocksLinkInvalidInfo
+        GetNegotiationHistoryDataNormalMessageBlocksLinkInValidInfo
     ] = Field(None, description="失效配置")
 
 
@@ -252,7 +252,7 @@ class GetNegotiationHistoryDataNormalMessageBlocksButtonGroup(BaseResponse):
     ] = Field(None, description="按钮组")
     button_layout: Optional[str] = Field(None, description="按钮布局方式")
     invalid_info: Optional[
-        GetNegotiationHistoryDataNormalMessageBlocksLinkInvalidInfo
+        GetNegotiationHistoryDataNormalMessageBlocksLinkInValidInfo
     ] = Field(None, description="失效配置")
 
 

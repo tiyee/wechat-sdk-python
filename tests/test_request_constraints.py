@@ -26,7 +26,7 @@ def test_copyright_pagination_defaults_and_limits_before_http():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(MiniAppClient, record) as client:
-        query = client.minidrama.authorizecopyright.getcopyrightauthorizationlist
+        query = client.mini_drama.authorize_copyright.get_copyright_authorization_list
         query()
         query(authorization_type=1, limit=1000)
         query(limit=None)
@@ -93,7 +93,7 @@ def test_voice_upload_accepts_one_mib_and_rejects_one_byte_over():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(OfficialAccountClient, record) as client:
-        upload = client.openpoc.ai.addvoicetorecofortext
+        upload = client.open_poc.ai.add_voice_to_reco_for_text
         upload("mp3", "id", BytesIO(b"a" * (1024 * 1024)))
         stream = BytesIO(b"a" * (1024 * 1024 + 1))
         with pytest.raises(ValueError, match="1048576"):

@@ -11,13 +11,13 @@ from wechat_sdk.store.models._stock import (
     GetStockRequest,
     GetStockResponse,
     StatusResponse,
-    UpdatestockRequest,
+    UpdateStockRequest,
 )
 
 
 class ProductStockAPI(StoreAPI):
     @validate_request
-    def getstock(self, *, product_id: str, sku_id: str) -> GetStockResponse:
+    def get_stock(self, *, product_id: str, sku_id: str) -> GetStockResponse:
         """接口英文名：getstock
 
         该接口用于按商品 ID 和 SKU ID 查询该规格的库存。
@@ -40,7 +40,7 @@ class ProductStockAPI(StoreAPI):
         )
 
     @validate_request
-    def batchgetstock(
+    def batch_get_stock(
         self,
         *,
         product_id: List[Any],
@@ -79,7 +79,7 @@ class ProductStockAPI(StoreAPI):
         )
 
     @validate_request
-    def getstockflow(
+    def get_stock_flow(
         self,
         *,
         product_id: int,
@@ -142,7 +142,7 @@ class ProductStockAPI(StoreAPI):
         )
 
     @validate_request
-    def updatestock(
+    def update_stock(
         self, *, product_id: str, sku_id: str, diff_type: int, num: int
     ) -> StatusResponse:
         """接口英文名：updatestock
@@ -166,7 +166,7 @@ class ProductStockAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/product/stock/update",
-            json=UpdatestockRequest(
+            json=UpdateStockRequest(
                 product_id=product_id, sku_id=sku_id, diff_type=diff_type, num=num
             ).to_payload(),
             result_processor=response_parser(StatusResponse),

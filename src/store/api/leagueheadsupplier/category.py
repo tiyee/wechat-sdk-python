@@ -8,7 +8,7 @@ from wechat_sdk.store.models.leagueheadsupplier.category import (
 
 class CategoryAPI(StoreAPI):
     @validate_request
-    def getallcategoryfromleague(
+    def get_all_category_from_league(
         self,
     ) -> GetAllCategoryFromLeagueResponse:
         """接口英文名：getallcategoryfromleague

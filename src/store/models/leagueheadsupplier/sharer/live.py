@@ -6,11 +6,11 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
-class GetLiveprotectionqrcodeResponse(BaseResponse):
+class GetLiveProtectionQrCodeResponse(BaseResponse):
     qrcode_url: Optional[str] = Field(None, description="二维码的 url")
 
 
-class GetLivecommissionproductlistProductList(BaseResponse):
+class GetLiveCommissionProductListProductList(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品 id")
     product_name: Optional[str] = Field(None, description="商品名称")
     product_img_url: Optional[str] = Field(None, description="商品的图片 url")
@@ -20,10 +20,10 @@ class GetLivecommissionproductlistProductList(BaseResponse):
     )
 
 
-class GetLivecommissionproductlistResponse(BaseResponse):
+class GetLiveCommissionProductListResponse(BaseResponse):
     next_key: Optional[str] = Field(None, description="下一页的 key")
     has_more: Optional[bool] = Field(None, description="是否还有下一页")
-    product_list: Optional[list[GetLivecommissionproductlistProductList]] = Field(
+    product_list: Optional[list[GetLiveCommissionProductListProductList]] = Field(
         None, description="商品列表"
     )
 
@@ -44,7 +44,7 @@ class GetLiveNoticeRecordQrCodeResponse(BaseResponse):
     qrcode_url: Optional[str] = Field(None, description="二维码的 url")
 
 
-class GetLivenoticereservationinfoResponse(BaseResponse):
+class GetLiveNoticeReservationInfoResponse(BaseResponse):
     count: Optional[int] = Field(None, description="预约人数")
 
 
@@ -66,7 +66,7 @@ class GetLiveRecordQrCodeResponse(BaseResponse):
     qrcode_url: Optional[str] = Field(None, description="二维码的 url")
 
 
-class GetShoplivecommissionproductlistProductList(BaseResponse):
+class GetShopLiveCommissionProductListProductList(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品 id")
     product_name: Optional[str] = Field(None, description="商品名称")
     product_img_url: Optional[str] = Field(None, description="商品的图片 url")
@@ -77,9 +77,9 @@ class GetShoplivecommissionproductlistProductList(BaseResponse):
     commission_rate: Optional[JSONNumber] = Field(None, description="商品的佣金比例")
 
 
-class GetShoplivecommissionproductlistResponse(BaseResponse):
+class GetShopLiveCommissionProductListResponse(BaseResponse):
     next_key: Optional[str] = Field(None, description="下一页的 key")
-    product_list: Optional[list[GetShoplivecommissionproductlistProductList]] = Field(
+    product_list: Optional[list[GetShopLiveCommissionProductListProductList]] = Field(
         None, description="商品列表"
     )
     has_more: Optional[bool] = Field(None, description="是否还有下一页")
@@ -113,7 +113,7 @@ class GetLiveNoticePromoterShareLinkResponse(BaseResponse):
     promoter_share_link: Optional[str] = Field(None, description="推广参数")
 
 
-class GetLivenoticestatsResponse(BaseResponse):
+class GetLiveNoticeStatsResponse(BaseResponse):
     notice_count: Optional[int] = Field(None, description="预约人次")
     notice_user_count: Optional[int] = Field(
         None, description="预约人数（同一用户算一次）"
@@ -124,7 +124,7 @@ class GetLivenoticestatsResponse(BaseResponse):
     )
 
 
-class GetPromoterlivestatsResponse(BaseResponse):
+class GetPromoterLiveStatsResponse(BaseResponse):
     share_count: Optional[int] = Field(None, description="转发人次")
     share_user_count: Optional[int] = Field(
         None, description="转发人数（同一用户算一次）"
@@ -135,7 +135,7 @@ class GetPromoterlivestatsResponse(BaseResponse):
     )
 
 
-class GetLivecommissionproductlistRequest(BaseRequest):
+class GetLiveCommissionProductListRequest(BaseRequest):
     talent_appid: str = Field(description="带货者的 appid。")
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
@@ -153,7 +153,7 @@ class GetLiveNoticeRecordQrCodeRequest(BaseRequest):
     sharer_appid: str = Field(description="推客的 appid。")
 
 
-class GetLivenoticereservationinfoRequest(BaseRequest):
+class GetLiveNoticeReservationInfoRequest(BaseRequest):
     live_notice_id: str = Field(description="直播预约id。")
     sharer_appid: str = Field(description="推客 appid。")
 
@@ -174,7 +174,7 @@ class GetLiveRecordQrCodeRequest(BaseRequest):
     sharer_appid: str = Field(description="推客的 appid。")
 
 
-class GetShoplivecommissionproductlistRequest(BaseRequest):
+class GetShopLiveCommissionProductListRequest(BaseRequest):
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
@@ -247,14 +247,14 @@ class GetLiveNoticePromoterShareLinkRequest(BaseRequest):
     sharer_appid: str = Field(description="推客appid。")
 
 
-class GetLivenoticestatsRequest(BaseRequest):
+class GetLiveNoticeStatsRequest(BaseRequest):
     sharer_appid: str = Field(description="推客appid。")
     live_notice_id: str = Field(description="直播预告ID。")
     start_time: int = Field(description="开始时间戳(秒)。")
     end_time: int = Field(description="结束时间戳(秒)。")
 
 
-class GetPromoterlivestatsRequest(BaseRequest):
+class GetPromoterLiveStatsRequest(BaseRequest):
     sharer_appid: str = Field(description="推客appid。")
     live_id: str = Field(description="直播ID。")
     start_time: int = Field(description="查询范围的开始时间戳(秒)。")

@@ -13,7 +13,7 @@ from wechat_sdk.miniapp.models.sec_center.sec_check import (
 
 class SecCheckAPI(MiniAppAPI):
     @validate_request
-    def mediacheckasync(
+    def media_check_async(
         self, media_url: str, media_type: int, version: int, scene: int, openid: str
     ) -> MediaCheckAsyncResponse:
         """接口英文名：mediaCheckAsync
@@ -53,7 +53,7 @@ class SecCheckAPI(MiniAppAPI):
         )
 
     @validate_request
-    def msgseccheck(
+    def msg_sec_check(
         self,
         content: str,
         version: int,

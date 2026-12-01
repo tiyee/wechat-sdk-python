@@ -50,7 +50,14 @@ class ClientSession(BaseWeChatClient):
         try:
             data = self._parse_response(res, path, **kwargs)
             if isinstance(data, bytes):
-                self.result_processor.check_file_error(data, res.status_code)
+                token_options = (
+                    {"managed_token": kwargs["managed_token"]}
+                    if kwargs.get("managed_token") is not None
+                    else {}
+                )
+                self.result_processor.check_file_error(
+                    data, res.status_code, **token_options
+                )
             processor = (
                 self.result_processor.identity
                 if result_processor is None

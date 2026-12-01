@@ -15,7 +15,7 @@ from ...base_api import OfficialAccountAPI
 
 class SubscribeAPI(OfficialAccountAPI):
     @validate_request
-    def templatesubscribe(
+    def template_subscribe(
         self,
         touser: str,
         template_id: str,

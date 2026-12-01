@@ -18,7 +18,7 @@ from wechat_sdk.miniapp.models.open_api_mgnt import (
 
 class OpenApiMgntAPI(MiniAppAPI):
     @validate_request
-    def callbackcheck(self, action: str, check_operator: str) -> CallbackCheckResponse:
+    def callback_check(self, action: str, check_operator: str) -> CallbackCheckResponse:
         """接口英文名：callbackCheck
 
         该接口用于检测微信与开发者回调服务器的网络连通性。
@@ -45,7 +45,7 @@ class OpenApiMgntAPI(MiniAppAPI):
         )
 
     @validate_request
-    def clearapiquota(self, cgi_path: str) -> StatusResponse:
+    def clear_api_quota(self, cgi_path: str) -> StatusResponse:
         """接口英文名：clearApiQuota
 
         该接口用于重置指定API调用次数。
@@ -68,7 +68,7 @@ class OpenApiMgntAPI(MiniAppAPI):
         )
 
     @validate_request
-    def clearquota(self) -> StatusResponse:
+    def clear_quota(self) -> StatusResponse:
         """接口英文名：clearQuota
 
         该接口用于重置API调用次数。
@@ -92,7 +92,7 @@ class OpenApiMgntAPI(MiniAppAPI):
         )
 
     @validate_request
-    def clearquotabyappsecret(
+    def clear_quota_by_app_secret(
         self,
     ) -> StatusResponse:
         """接口英文名：clearQuotaByAppSecret
@@ -121,7 +121,7 @@ class OpenApiMgntAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getapidomainip(self) -> ServerIPResponse:
+    def get_api_domain_ip(self) -> ServerIPResponse:
         """接口英文名：getApiDomainIp
 
         该接口用于获取微信API服务器IP。
@@ -141,7 +141,7 @@ class OpenApiMgntAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getapiquota(self, cgi_path: str) -> ApiQuotaResponse:
+    def get_api_quota(self, cgi_path: str) -> ApiQuotaResponse:
         """接口英文名：getApiQuota
 
         该接口用于查询API调用额度。
@@ -165,7 +165,7 @@ class OpenApiMgntAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getcallbackip(self) -> ServerIPResponse:
+    def get_callback_ip(self) -> ServerIPResponse:
         """接口英文名：getCallbackIp
 
         该接口用于获取微信推送服务器IP。
@@ -185,7 +185,7 @@ class OpenApiMgntAPI(MiniAppAPI):
         )
 
     @validate_request
-    def getridinfo(self, rid: str) -> RidInfoResponse:
+    def get_rid_info(self, rid: str) -> RidInfoResponse:
         """接口英文名：getRidInfo
 
         该接口用于查询rid信息。

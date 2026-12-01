@@ -2,25 +2,23 @@
 
 import hashlib
 import hmac
-from functools import partial
-from threading import Lock
-from typing import Any, Callable, Mapping, Optional, overload
+from typing import Callable, Mapping, Optional
 
 import httpx
 
 from wechat_sdk.core.responses import ResultT
 
-from .._transport import ClientSession, raise_http_error, send_with_retries
+from .._account_client import AccountTokenSession
 from ..core import MemoryTokenStore, TokenStore
+from ..core._callback import DEFAULT_CALLBACK_MAX_SKEW_SECONDS
 from ..core.crypto import APIEncryption, EncryptionConfig, _APIEncryptionMixin
 from ..core.request import JSON, RequestParser, parse_body
-from ..core.response_decoder import decode_body
-from ..core.session import _cached_access_token, add_access_token
+from ..core.session import _cached_access_token
 from .api.ad import AdAPI
-from .api.b2b import B2bAPI
+from .api.b2b import B2BAPI
 from .api.charge import ChargeAPI
-from .api.cityservice import CityserviceAPI
-from .api.cloudbase import CloudbaseAPI
+from .api.cityservice import CityServiceAPI
+from .api.cloudbase import CloudBaseAPI
 from .api.data_analysis import DataAnalysisAPI
 from .api.drama_others_api import DramaOthersApiAPI
 from .api.express import ExpressAPI
@@ -30,9 +28,9 @@ from .api.img_ocr import ImgOcrAPI
 from .api.immediate_delivery import ImmediateDeliveryAPI
 from .api.kf_mgnt import KfMgntAPI
 from .api.kf_work import KfWorkAPI
-from .api.laboruse import LaboruseAPI
-from .api.livebroadcast import LivebroadcastAPI
-from .api.minidrama import MinidramaAPI
+from .api.laboruse import LaborUseAPI
+from .api.livebroadcast import LiveBroadcastAPI
+from .api.minidrama import MiniDramaAPI
 from .api.mp_access_token import MpAccessTokenAPI
 from .api.mp_message_management import MpMessageManagementAPI
 from .api.nearby_poi import NearbyPoiAPI
@@ -41,7 +39,7 @@ from .api.open_api_mgnt import OpenApiMgntAPI
 from .api.operation import OperationAPI
 from .api.order_shipping import OrderShippingAPI
 from .api.plugin_management import PluginManagementAPI
-from .api.qrcode_link import QrcodeLinkAPI
+from .api.qrcode_link import QrCodeLinkAPI
 from .api.red_packet_cover import RedPacketCoverAPI
 from .api.sec_center import SecCenterAPI
 from .api.soter import SoterAPI
@@ -52,7 +50,7 @@ from .api.user_login import UserLoginAPI
 from .api.virtual_payment import VirtualPaymentAPI
 from .api.weixin_express import WeixinExpressAPI
 from .api.wx_service_market import WxServiceMarketAPI
-from .api.wxsearch import WxsearchAPI
+from .api.wxsearch import WxSearchAPI
 from .base_api import MiniAppAPI
 from .events import Callback
 from .exceptions import MiniAppAPIError, MiniAppNetworkError, MiniAppSystemError
@@ -62,7 +60,7 @@ from .result_processor import ResultProcessor
 from .security import _json
 
 
-class MiniAppClient(_APIEncryptionMixin, ClientSession):
+class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
     """按官方目录组织的小程序接口，共用连接池和账号凭据。"""
 
     response_decoder: ResponseDecoder
@@ -86,6 +84,7 @@ class MiniAppClient(_APIEncryptionMixin, ClientSession):
         b2b_app_key: Optional[str] = None,
         delivery_secrets: Optional[Mapping[str, str]] = None,
         callback_token: Optional[str] = None,
+        callback_max_skew_seconds: int = DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
         encoding_aes_key: Optional[str] = None,
         encryption: Optional[EncryptionConfig] = None,
     ):
@@ -97,6 +96,7 @@ class MiniAppClient(_APIEncryptionMixin, ClientSession):
                 appid=app_id
                 or (encryption.appid if isinstance(encryption, APIEncryption) else ""),
                 encoding_aes_key=encoding_aes_key,
+                callback_max_skew_seconds=callback_max_skew_seconds,
             )
             if callback_token is not None
             else None
@@ -104,7 +104,6 @@ class MiniAppClient(_APIEncryptionMixin, ClientSession):
         self.app_key = app_key
         self._b2b_app_key = b2b_app_key
         self._delivery_secrets = dict(delivery_secrets or {})
-        self._token_lock = Lock()
         self.app_id = self._configure_encryption(app_id, encryption)
         self.secret_id = secret_id
         self.mch_id = mch_id
@@ -117,10 +116,10 @@ class MiniAppClient(_APIEncryptionMixin, ClientSession):
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
         self.ad = AdAPI(self)
-        self.b2b = B2bAPI(self)
+        self.b2b = B2BAPI(self)
         self.charge = ChargeAPI(self)
-        self.cityservice = CityserviceAPI(self)
-        self.cloudbase = CloudbaseAPI(self)
+        self.city_service = CityServiceAPI(self)
+        self.cloud_base = CloudBaseAPI(self)
         self.data_analysis = DataAnalysisAPI(self)
         self.drama_others_api = DramaOthersApiAPI(self)
         self.express = ExpressAPI(self)
@@ -130,9 +129,9 @@ class MiniAppClient(_APIEncryptionMixin, ClientSession):
         self.immediate_delivery = ImmediateDeliveryAPI(self)
         self.kf_mgnt = KfMgntAPI(self)
         self.kf_work = KfWorkAPI(self)
-        self.laboruse = LaboruseAPI(self)
-        self.livebroadcast = LivebroadcastAPI(self)
-        self.minidrama = MinidramaAPI(self)
+        self.labor_use = LaborUseAPI(self)
+        self.live_broadcast = LiveBroadcastAPI(self)
+        self.mini_drama = MiniDramaAPI(self)
         self.mp_access_token = MpAccessTokenAPI(self)
         self.mp_message_management = MpMessageManagementAPI(self)
         self.nearby_poi = NearbyPoiAPI(self)
@@ -141,7 +140,7 @@ class MiniAppClient(_APIEncryptionMixin, ClientSession):
         self.operation = OperationAPI(self)
         self.order_shipping = OrderShippingAPI(self)
         self.plugin_management = PluginManagementAPI(self)
-        self.qrcode_link = QrcodeLinkAPI(self)
+        self.qr_code_link = QrCodeLinkAPI(self)
         self.red_packet_cover = RedPacketCoverAPI(self)
         self.sec_center = SecCenterAPI(self)
         self.soter = SoterAPI(self)
@@ -152,7 +151,7 @@ class MiniAppClient(_APIEncryptionMixin, ClientSession):
         self.virtual_payment = VirtualPaymentAPI(self)
         self.weixin_express = WeixinExpressAPI(self)
         self.wx_service_market = WxServiceMarketAPI(self)
-        self.wxsearch = WxsearchAPI(self)
+        self.wx_search = WxSearchAPI(self)
 
     @staticmethod
     def _session_signature(session_key: Optional[str], signature: Optional[str]) -> str:
@@ -250,71 +249,7 @@ class MiniAppClient(_APIEncryptionMixin, ClientSession):
         with self._token_lock:
             return _cached_access_token(
                 self,
-                lambda: self.mp_access_token.getstableaccesstoken(force_refresh=False),
+                lambda: self.mp_access_token.get_stable_access_token(
+                    force_refresh=False
+                ),
             )
-
-    @overload
-    def request(
-        self,
-        method: str,
-        path: str,
-        *,
-        result_processor: Callable[[Any], ResultT],
-        **options: Any,
-    ) -> ResultT: ...
-    @overload
-    def request(
-        self, method: str, path: str, *, result_processor: None = None, **options: Any
-    ) -> Any: ...
-
-    def request(
-        self,
-        method: str,
-        path: str,
-        *,
-        api=None,
-        inject_access_token=True,
-        allow_retry=True,
-        allow_binary=False,
-        allow_csv=False,
-        response_decoder=None,
-        result_processor=None,
-        **options,
-    ):
-        url = (api or self.api_class)._url(path)
-        if options.pop("follow_redirects", False):
-            raise ValueError("WeChat API requests cannot follow redirects")
-        if inject_access_token:
-            add_access_token(self, url, options, self.get_access_token)
-        handle_response = partial(
-            self._handle_result,
-            method=method,
-            url=url,
-            result_processor=result_processor,
-            allow_binary=allow_binary,
-            allow_csv=allow_csv,
-            response_decoder=response_decoder,
-        )
-        return send_with_retries(
-            self, method, url, handle_response, allow_retry=allow_retry, **options
-        )
-
-    def _parse_response(self, response, path, **options):
-        status = response.status_code
-        data = decode_body(self, response, **options)
-        if isinstance(data, dict):
-            self.result_processor.check_error(path, data, status)
-        if not response.is_success:
-            raise_http_error(self, status)
-        if isinstance(data, dict) or (
-            isinstance(data, bytes)
-            and (
-                options.get("allow_binary")
-                or options.get("allow_csv")
-                or options.get("response_decoder") is not None
-            )
-        ):
-            return data
-        raise self.system_error(
-            "WeChat response must be a JSON object", status_code=response.status_code
-        )

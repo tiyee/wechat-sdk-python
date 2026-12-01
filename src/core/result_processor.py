@@ -3,6 +3,7 @@
 import json
 
 from .._transport import raise_api_error
+from .exceptions import WeChatBusinessError
 
 
 class ResultProcessor:
@@ -27,7 +28,7 @@ class ResultProcessor:
             raise self.client.system_error("Expected a WeChat file download")
         return data
 
-    def check_file_error(self, content: bytes, status: int) -> None:
+    def check_file_error(self, content: bytes, status: int, **options) -> None:
         """下载接口有时会用文件的 Content-Type 返回 JSON 错误。"""
         if not content.removeprefix(b"\xef\xbb\xbf").lstrip().startswith(b"{"):
             return
@@ -35,13 +36,21 @@ class ResultProcessor:
             data = json.loads(content)
         except ValueError:
             return
-        self.check_errcode(data, status)
+        self.check_errcode(data, status, **options)
 
 
 class AccountResultProcessor(ResultProcessor):
-    def check_error(self, path, data, status):
+    def check_errcode(self, data, status, *, managed_token=None):
+        try:
+            super().check_errcode(data, status)
+        except WeChatBusinessError as exc:
+            if managed_token is not None and exc.code in (40001, 40014, 42001):
+                self.client._invalidate_cached_token(managed_token)
+            raise
+
+    def check_error(self, path, data, status, *, managed_token=None):
         """检查微信 JSON 响应的 errcode 和 errmsg。"""
-        self.check_errcode(data, status)
+        self.check_errcode(data, status, managed_token=managed_token)
 
 
 def check_error_code(client, code, message, status: int) -> None:

@@ -13,7 +13,7 @@ class FaceAPI(V2Resource):
     BASE_URL = "https://payapp.weixin.qq.com/"
 
     @overload
-    def get_wxpayface_authinfo(
+    def get_wx_pay_face_auth_info(
         self,
         *,
         store_id: str,
@@ -25,7 +25,7 @@ class FaceAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def get_wxpayface_authinfo(
+    def get_wx_pay_face_auth_info(
         self,
         *,
         store_id: str,
@@ -37,7 +37,7 @@ class FaceAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def get_wxpayface_authinfo(
+    def get_wx_pay_face_auth_info(
         self,
         *,
         store_id: str,
@@ -49,7 +49,7 @@ class FaceAPI(V2Resource):
         **options: Any,
     ) -> DecodedT: ...
     @overload
-    def get_wxpayface_authinfo(
+    def get_wx_pay_face_auth_info(
         self,
         *,
         store_id: str,
@@ -62,7 +62,7 @@ class FaceAPI(V2Resource):
     ) -> GetWxPayFaceAuthInfoResponse: ...
 
     @validate_request
-    def get_wxpayface_authinfo(
+    def get_wx_pay_face_auth_info(
         self,
         *,
         store_id: str,

@@ -22,11 +22,11 @@ ROUTES = [
 
 
 def test_inventory():
-    plan = (TESTS.parent / "docs/channels-development-plan.md").read_text()
+    inventory = (TESTS.parent / "docs/channels-api-inventory.md").read_text()
     contracts = {}
-    for line in plan.splitlines():
+    for line in inventory.splitlines():
         if line.startswith("### `"):
-            group = line.split("`")[1].removesuffix(".py").replace("/", ".")
+            group = line.split("`")[1]
         elif row := re.fullmatch(
             r"\| `(\w+)` \| `(\w+)` \| `(GET|POST) (/[^`]+)` \| \[.*?\]\(([^)]+)\) \|",
             line,
@@ -41,8 +41,8 @@ def test_inventory():
             if isinstance(resource, BaseWeChatAPI)
         }
         groups.update(
-            (f"locallife.{name}", resource)
-            for name, resource in vars(client.locallife).items()
+            (f"local_life.{name}", resource)
+            for name, resource in vars(client.local_life).items()
         )
         methods = {
             f"{group}.{name}": inspect.getdoc(method)
@@ -69,10 +69,10 @@ def test_request_and_business_error(route):
     query = route.get("query", {})
     success = (
         {"access_token": "new-token", "expires_in": 7200}
-        if method in {"basic.getaccesstoken", "basic.getstableaccesstoken"}
+        if method in {"basic.get_access_token", "basic.get_stable_access_token"}
         else {"errcode": 0, "errmsg": "ok"}
     )
-    if method in {"basic.getapidomainip", "basic.getcallbackip"}:
+    if method in {"basic.get_api_domain_ip", "basic.get_callback_ip"}:
         success["ip_list"] = ["127.0.0.1"]
     responses = iter([success, {"errcode": 40013, "errmsg": "invalid appid"}])
     attempts = []
@@ -106,7 +106,7 @@ def test_request_and_business_error(route):
         with pytest.raises(WeChatAPIError) as exc:
             call(**args)
         assert exc.value.code == 40013
-        if route["verb"] == "POST" or method == "basic.getaccesstoken":
+        if route["verb"] == "POST" or method == "basic.get_access_token":
             with pytest.raises(WeChatTransportError):
                 call(**args)
             assert len(attempts) == 3
@@ -152,13 +152,13 @@ def test_live_dashboard_and_leads_pagination():
         (details, session, {"last_buffer": "cursor+/="}),
         (details, {**session, "last_buffer": "cursor+/="}, {"user_data": []}),
     ) as client:
-        live = client.livedashboard.getlivelist(ds=20240520).live_items[0]
-        assert client.livedashboard.getlivedata(export_id=live.export_id).model_dump(
+        live = client.live_dashboard.get_live_list(ds=20240520).live_items[0]
+        assert client.live_dashboard.get_live_data(export_id=live.export_id).model_dump(
             exclude_unset=True
         ) == {"live_dashboard_data": {}}
-        records = client.leads.getleadsrequestid(leads_component_id="C")
+        records = client.leads.get_leads_request_id(leads_component_id="C")
         request_id = records.item[0].request_id
-        get = client.leads.getleadsinfobyrequestid
+        get = client.leads.get_leads_info_by_request_id
         first = get(request_id=request_id, version=1)
         assert (
             get(
@@ -202,25 +202,26 @@ def test_product_lifecycle():
         ("/channels/ec/product/delisting", pid, {}),
         (get, {**pid, "data_type": 1}, {"online_data": {"online_status": 11}}),
     ) as client:
-        shop = client.locallife.shop
-        voucher = client.locallife.voucher
-        item = shop.addlocalproduct(**product).data
+        shop = client.local_life.shop
+        voucher = client.local_life.voucher
+        item = shop.add_local_product(**product).data
         product_id = item.product_id
         sku_id = item.sku_ids[0]
-        draft = shop.getlocalproduct(product_id=product_id, data_type=2).draft_data
+        draft = shop.get_local_product(product_id=product_id, data_type=2).draft_data
         assert draft.audit_result.audit_status == 3
-        voucher.uploadvouchercode(
+        voucher.upload_voucher_code(
             product_id=product_id, sku_id=sku_id, codes=["a", "b"]
         )
-        voucher.updatestock(product_id=product_id, sku_id=sku_id, diff_type=1, num=2)
-        voucher.updatestock(product_id=product_id, sku_id=sku_id, diff_type=2, num=1)
-        shop.listingproduct(product_id=product_id)
+        voucher.update_stock(product_id=product_id, sku_id=sku_id, diff_type=1, num=2)
+        voucher.update_stock(product_id=product_id, sku_id=sku_id, diff_type=2, num=1)
+        shop.listing_product(product_id=product_id)
         assert (
-            shop.getlocalproduct(product_id=product_id).online_data.online_status == 5
+            shop.get_local_product(product_id=product_id).online_data.online_status == 5
         )
-        shop.delistingproduct(product_id=product_id)
+        shop.delisting_product(product_id=product_id)
         assert (
-            shop.getlocalproduct(product_id=product_id).online_data.online_status == 11
+            shop.get_local_product(product_id=product_id).online_data.online_status
+            == 11
         )
 
 
@@ -245,12 +246,12 @@ def test_voucher_status_before_retry_and_reversal():
         (consume, redemption, {"errcode": 0}),
         ("/channels/ec/voucher/revoke", reversal, {"errcode": 0}),
     ) as client:
-        api = client.locallife.useing
+        api = client.local_life.useing
         with pytest.raises(WeChatTransportError):
-            api.consumevoucher(**redemption)
-        assert api.getvoucher(encrypted_code="qr").voucher.status == 1
-        api.consumevoucher(**redemption)
-        client.locallife.cancel.withdrawconsume(**reversal)
+            api.consume_voucher(**redemption)
+        assert api.get_voucher(encrypted_code="qr").voucher.status == 1
+        api.consume_voucher(**redemption)
+        client.local_life.cancel.withdraw_consume(**reversal)
 
 
 def test_bill_and_funds_cursors():
@@ -263,19 +264,21 @@ def test_bill_and_funds_cursors():
         (flows, {"page_size": 1}, {"next_key": "f2"}),
         (flows, {"page_size": 1, "next_key": "f2"}, {"flow_ids": []}),
     ) as client:
-        api = client.locallife.funds
-        page = api.getvoucherbilllist(**bill, page_ctx="")
-        assert api.getvoucherbilllist(**bill, page_ctx=page.page_ctx).bill_list == []
-        page = api.getfundsflowlist(page_size=1)
-        assert api.getfundsflowlist(page_size=1, next_key=page.next_key).flow_ids == []
+        api = client.local_life.funds
+        page = api.get_voucher_bill_list(**bill, page_ctx="")
+        assert api.get_voucher_bill_list(**bill, page_ctx=page.page_ctx).bill_list == []
+        page = api.get_funds_flow_list(page_size=1)
+        assert (
+            api.get_funds_flow_list(page_size=1, next_key=page.next_key).flow_ids == []
+        )
 
 
 @pytest.mark.parametrize(
     "method, args",
     [
-        ("getapiquota", {"cgi_path": "/cgi-bin/token"}),
-        ("clearquota", {}),
-        ("getridinfo", {"rid": "R"}),
+        ("get_api_quota", {"cgi_path": "/cgi-bin/token"}),
+        ("clear_quota", {}),
+        ("get_rid_info", {"rid": "R"}),
     ],
 )
 def test_encrypted_basic_request_requires_signed_response(method, args):
