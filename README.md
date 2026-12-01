@@ -76,17 +76,17 @@ with MiniAppClient(
 
 `openid` 标识该用户在当前小程序下的身份，`session_key` 供服务端校验用户会话。登录凭证只能使用一次。如果请求超时，请让前端重新调用 `wx.login()` 获取凭证。
 
-### 支付、配送和回调
+### 虚拟支付与账务签名
 
-虚拟支付使用客户端的 `app_key`，B2B 账务使用 `b2b_app_key`，即时配送使用 `delivery_secrets={shopid: 配送密钥}`。接口需要用户态签名时，传入该用户的 `session_key`。
+虚拟支付使用客户端的 `app_key`，B2B 账务使用 `b2b_app_key`。接口需要用户态签名时，传入该用户的 `session_key`。
 
-接收小程序事件时，在客户端配置消息推送的 `callback_token`。将原始请求体以及 URL 中的时间戳、随机串和签名交给 `client.callback.receive`，处理后用 `client.callback.reply` 应答。安全模式还需配置 `encoding_aes_key`。[小程序调用与回调示例](examples/miniapp.py)
+### 即时配送
+
+调用即时配送接口时，在客户端用 `delivery_secrets` 按 `shopid` 配置对应的配送密钥。
 
 ## 公众号
 
 订阅号和服务号均使用 `OfficialAccountClient`。可通过方法文档查看适用的账号类型和认证条件，例如 `help(client.custommenu.createcustommenu)`。
-
-接收用户消息和事件并在同一次请求中回复，请参阅[公众号消息回调接入与联调](docs/official-account-callback.md)。
 
 ### 发送模板消息
 
@@ -168,7 +168,13 @@ with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as cli
 
 用 `code_url` 生成二维码，供用户扫码支付。用原商户订单号调用 `client.transactions.get_order(out_trade_no=...)` 可查询支付状态。下单请求超时后也应先用原单号查单。
 
-商户可同时配置多个可信的平台公钥或证书，客户端按响应头选择公钥验签。接口接收明文敏感字段，默认使用列表中的首个凭据加密，也可用 `wechatpay_serial` 指定加密凭据。[合单、退款、账单下载和支付回调示例](examples/pay.md)
+商户可同时配置多个可信的平台公钥或证书，客户端按响应头选择公钥验签。接口接收明文敏感字段，默认使用列表中的首个凭据加密，也可用 `wechatpay_serial` 指定加密凭据。[合单、退款和账单下载示例](examples/pay.md)
+
+## 回调
+
+- 小程序接收事件推送后，可用 `client.callback.reply` 生成应答。[回调配置](docs/usage.md#小程序事件回调) · [推送事件清单](docs/miniapp-api.md#推送事件)
+- 公众号可在收到用户消息的同一次 HTTP 请求中被动回复。[消息回调接入与联调](docs/official-account-callback.md)
+- 微信支付回调需要验证通知签名并解密通知资源。[支付通知处理示例](examples/pay.md#接收入站通知)
 
 ## 返回值与异常
 

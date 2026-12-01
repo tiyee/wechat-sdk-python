@@ -1,5 +1,19 @@
 # SDK 使用指南
 
+## 小程序
+
+### 虚拟支付与账务签名
+
+虚拟支付使用客户端的 `app_key`，B2B 账务使用 `b2b_app_key`。接口需要用户态签名时，传入该用户的 `session_key`。
+
+### 即时配送
+
+调用即时配送接口时，在客户端用 `delivery_secrets` 按 `shopid` 配置对应的配送密钥。
+
+### 小程序事件回调
+
+接收小程序事件时，在客户端配置消息推送的 `callback_token`。将原始请求体以及 URL 中的时间戳、随机串和签名交给 `client.callback.receive`，处理后用 `client.callback.reply` 应答。安全模式还需配置 `encoding_aes_key`。[小程序调用与回调示例](../examples/miniapp.py)
+
 ## 公众号
 
 ### 接收用户消息与被动回复
