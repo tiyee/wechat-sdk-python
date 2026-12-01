@@ -7,9 +7,15 @@ on:
       - 'v[0-9]+.[0-9]+.[1-9][0-9]+'
 
 jobs:
-  build:
+  test:
     if: github.event.deleted == false
-    runs-on: ubuntu-24.04  # setup-python provides Python 3.9 x64 on this image.
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -18,7 +24,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version-file: .python-version
+          python-version: '3.x'
       - name: Build wheel and source distribution
         run: |
           python -m pip install build
