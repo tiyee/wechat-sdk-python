@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "A Python SDK foundation for WeChat APIs"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "TiyeeJiang" }]
 keywords = ["wechat", "weixin", "sdk", "api"]
 classifiers = [
@@ -16,11 +17,19 @@ classifiers = [
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
     "httpx>=0.27,<1",
-    "cryptography>=41,<46",
+    # cryptography 44+ excludes CPython 3.9.0 and 3.9.1.
+    "cryptography>=41,<44; python_full_version < '3.9.2'",
+    "cryptography>=41; python_full_version >= '3.9.2'",
     "typing-extensions>=4.6",
     "pydantic>=2.11,<3",
 ]
@@ -31,7 +40,7 @@ Repository = "https://github.com/tiyee/wechat-sdk-python"
 Issues = "https://github.com/tiyee/wechat-sdk-python/issues"
 
 [dependency-groups]
-dev = ["pytest>=8,<9", "ruff>=0.11,<1"]
+dev = ["pytest>=8", "ruff>=0.11,<1"]
 
 [tool.setuptools.package-dir]
 wechat_sdk = "src"
