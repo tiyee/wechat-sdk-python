@@ -19,7 +19,9 @@ class CityServiceGetMedRealNameResponse(BaseResponse):
     )
     app_id: Optional[str] = Field(None, description="业务方appid")
     open_id: Optional[str] = Field(None, description="微信用户openid")
-    openid_id: Optional[str] = Field(None, description="用户在当前应用的标识")
+    open_id_id: Optional[str] = Field(
+        None, alias="openid_id", description="用户在当前应用的标识"
+    )
 
 
 class CityServiceGetMsgRelationResponse(BaseResponse):
@@ -32,15 +34,17 @@ class IntpElderMedGetHospNoticeListNoticeList(BaseResponse):
     notice_id: Optional[int] = Field(None, description="公告ID")
     content: Optional[str] = Field(None, description="公告内容")
     status: Optional[str] = Field(None, description="公告状态")
-    preview_openid: Optional[list[str]] = Field(None, description="预览用户的 OpenID")
+    preview_open_id: Optional[list[str]] = Field(
+        None, alias="preview_openid", description="预览用户的 OpenID"
+    )
 
 
 class IntpElderMedGetHospNoticeListResponse(BaseResponse):
     notice_list: Optional[list[IntpElderMedGetHospNoticeListNoticeList]] = Field(
         None, description="公告列表"
     )
-    preview_openid: Optional[list[JSONValue]] = Field(
-        None, description="可以预览草稿的用户 openid"
+    preview_open_id: Optional[list[JSONValue]] = Field(
+        None, alias="preview_openid", description="可以预览草稿的用户 openid"
     )
 
 

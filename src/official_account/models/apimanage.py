@@ -13,12 +13,12 @@ class ClearApiQuotaRequest(BaseRequest):
 
 
 class ClearQuotaRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
 
 
 class ClearQuotaByAppSecretRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
-    appsecret: str = Field(description="调用账号的 AppSecret")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
+    app_secret: str = Field(alias="appsecret", description="调用账号的 AppSecret")
 
 
 class GetApiQuotaRequest(BaseRequest):

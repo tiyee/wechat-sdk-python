@@ -1,6 +1,7 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
+from typing_extensions import TypedDict
 
 from wechat_sdk.core.models import JSONObject
 from wechat_sdk.core.models import StatusResponse as StatusResponse
@@ -30,6 +31,19 @@ class GetOrderListResponse(StatusResponse):
     )
     has_more: Optional[int] = Field(None, description="是否还有更多数据")
     pay_order_list: Optional[list[JSONObject]] = Field(None, description="订单列表")
+
+
+class OpenOrderBody(TypedDict, total=False):
+    """收款订单的顶层业务参数，商品明细沿用对应产品的协议字段。"""
+
+    business_type: int
+    custom_corp_id: Annotated[str, Field(alias="custom_corpid")]
+    pay_type: int
+    bank_receipt_media_id: str
+    creator: str
+    product_list: JSONObject
+    nonce_str: str
+    ts: int
 
 
 class OpenOrderResponse(StatusResponse):

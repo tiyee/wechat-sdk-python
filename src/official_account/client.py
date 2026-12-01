@@ -124,16 +124,16 @@ class OfficialAccountClient(_APIEncryptionMixin, AccountTokenSession):
                 self, lambda: self.base.get_stable_access_token(force_refresh=False)
             )
 
-    def _oauth_token_key(self, openid: str) -> str:
+    def _oauth_token_key(self, open_id: str) -> str:
         app_id = self._require_credential("app_id")
-        return f"oauth_access_token:{app_id}:{openid}"
+        return f"oauth_access_token:{app_id}:{open_id}"
 
-    def _store_oauth_token(self, openid: str, token: str) -> None:
-        if openid and token:
-            self.token_store.set(self._oauth_token_key(openid), token)
+    def _store_oauth_token(self, open_id: str, token: str) -> None:
+        if open_id and token:
+            self.token_store.set(self._oauth_token_key(open_id), token)
 
-    def _oauth_token(self, openid: str) -> str:
-        token = self.token_store.get(self._oauth_token_key(openid))
+    def _oauth_token(self, open_id: str) -> str:
+        token = self.token_store.get(self._oauth_token_key(open_id))
         if not token:
             raise ValueError("Obtain a web OAuth access token for this OpenID first")
         return token

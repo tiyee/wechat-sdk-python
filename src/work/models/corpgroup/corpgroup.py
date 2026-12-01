@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -7,7 +9,7 @@ from wechat_sdk.core.models import JSONValue, StatusResponse
 class GetCorpSharedChainListBody(TypedDict, total=False):
     """获取下级企业加入的上下游的 JSON 业务字段。"""
 
-    corpid: JSONValue
+    corp_id: Annotated[JSONValue, Field(alias="corpid")]
 
 
 class GetCorpSharedChainListResponse(StatusResponse):
@@ -36,30 +38,34 @@ class ImportChainContactBody(TypedDict, total=False):
 class ImportChainContactResponse(StatusResponse):
     """批量导入上下游联系人的返回字段。"""
 
-    jobid: JSONValue = Field(None, description="异步任务id，最大长度为64字节")
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="异步任务id，最大长度为64字节"
+    )
 
 
 class UnionidToExternalUseridBody(TypedDict, total=False):
     """将 unionid 转换为上下游已添加客户的 external_userid的 JSON 业务字段。"""
 
-    unionid: Required[JSONValue]
-    openid: Required[JSONValue]
-    corpid: JSONValue
+    union_id: Required[Annotated[JSONValue, Field(alias="unionid")]]
+    open_id: Required[Annotated[JSONValue, Field(alias="openid")]]
+    corp_id: Annotated[JSONValue, Field(alias="corpid")]
     mass_call_ticket: JSONValue
 
 
 class UnionidToExternalUseridResponse(StatusResponse):
     """将 unionid 转换为上下游已添加客户的 external_userid的返回字段。"""
 
-    corpid: JSONValue = Field(None, description="corpid")
-    external_userid: JSONValue = Field(None, description="external_userid")
+    corp_id: JSONValue = Field(None, alias="corpid", description="corpid")
+    external_user_id: JSONValue = Field(
+        None, alias="external_userid", description="external_userid"
+    )
 
 
 class UnionidToPendingIdBody(TypedDict, total=False):
     """unionid查询pending_id的 JSON 业务字段。"""
 
-    unionid: Required[JSONValue]
-    openid: Required[JSONValue]
+    union_id: Required[Annotated[JSONValue, Field(alias="unionid")]]
+    open_id: Required[Annotated[JSONValue, Field(alias="openid")]]
 
 
 class UnionidToPendingIdResponse(StatusResponse):

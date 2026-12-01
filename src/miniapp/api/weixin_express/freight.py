@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.freight import (
@@ -50,16 +50,17 @@ class FreightAPI(MiniAppAPI):
             result_processor=response_parser(InsuranceFreightApplyPayResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def insurance_freight_claim(
-        self, openid: str, order_no: str, refund_delivery_no: str, refund_company: str
+        self, open_id: str, order_no: str, refund_delivery_no: str, refund_company: str
     ) -> InsuranceFreightClaimResponse:
         """接口英文名：insurance_freight_claim
 
         该接口用于无忧退理赔。
 
-        :param openid: 买家openid，与投保保持一致。
-        :type openid: str
+        :param open_id: 买家openid，与投保保持一致。
+        :type open_id: str
         :param order_no: 微信支付单号，与投保保持一致。
         :type order_no: str
         :param refund_delivery_no: 退款运单号，理赔退款运单号唯一。
@@ -78,7 +79,7 @@ class FreightAPI(MiniAppAPI):
             "POST",
             "/wxa/business/insurance_freight/claim",
             json=InsuranceFreightClaimRequest(
-                openid=openid,
+                openid=open_id,
                 order_no=order_no,
                 refund_delivery_no=refund_delivery_no,
                 refund_company=refund_company,
@@ -111,10 +112,11 @@ class FreightAPI(MiniAppAPI):
             result_processor=response_parser(InsuranceFreightCreateChargeIdResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def insurance_freight_create_order(
         self,
-        openid: str,
+        open_id: str,
         order_no: str,
         pay_time: int,
         pay_amount: int,
@@ -127,8 +129,8 @@ class FreightAPI(MiniAppAPI):
 
         该接口用于发货时投保。
 
-        :param openid: 买家openid，必须和理赔openid一致。
-        :type openid: str
+        :param open_id: 买家openid，必须和理赔openid一致。
+        :type open_id: str
         :param order_no: 微信支付单号，一个微信支付单号只能投保一次。
         :type order_no: str
         :param pay_time: 微信支付时间，秒级时间戳，时间误差3天内。
@@ -165,7 +167,7 @@ class FreightAPI(MiniAppAPI):
             "POST",
             "/wxa/business/insurance_freight/createorder",
             json=InsuranceFreightCreateOrderRequest(
-                openid=openid,
+                openid=open_id,
                 order_no=order_no,
                 pay_time=pay_time,
                 pay_amount=pay_amount,
@@ -177,11 +179,12 @@ class FreightAPI(MiniAppAPI):
             result_processor=response_parser(InsuranceFreightCreateOrderResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def insurance_freight_get_order_list(
         self,
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         order_no: Optional[str] = None,
         policy_no: Optional[str] = None,
         report_no: Optional[str] = None,
@@ -198,8 +201,8 @@ class FreightAPI(MiniAppAPI):
 
         该接口用于拉取保单信息。
 
-        :param openid: 买家openid，与投保理赔保持一致。
-        :type openid: Optional[str]
+        :param open_id: 买家openid，与投保理赔保持一致。
+        :type open_id: Optional[str]
         :param order_no: 微信支付单号，与投保理赔保持一致。
         :type order_no: Optional[str]
         :param policy_no: 保单号。
@@ -234,7 +237,7 @@ class FreightAPI(MiniAppAPI):
             "POST",
             "/wxa/business/insurance_freight/getorderlist",
             json=InsuranceFreightGetOrderListRequest(
-                openid=openid,
+                openid=open_id,
                 order_no=order_no,
                 policy_no=policy_no,
                 report_no=report_no,

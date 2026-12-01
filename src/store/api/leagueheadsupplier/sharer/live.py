@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.live import (
@@ -58,16 +58,17 @@ class LiveAPI(StoreAPI):
             result_processor=response_parser(GetLiveProtectionQrCodeResponse),
         )
 
+    @renamed_keywords(talent_appid="talent_app_id")
     @validate_request
     def get_live_commission_product_list(
-        self, *, talent_appid: str, page_size: int, next_key: Optional[str] = None
+        self, *, talent_app_id: str, page_size: int, next_key: Optional[str] = None
     ) -> GetLiveCommissionProductListResponse:
         """接口英文名：getlivecommissionproductlist
 
         该接口用于获取某个带货者当前直播的带货商品列表。
 
-        :param talent_appid: 带货者的 appid。
-        :type talent_appid: str
+        :param talent_app_id: 带货者的 appid。
+        :type talent_app_id: str
         :param page_size: 一页获取多少个商品，最大 10。
         :type page_size: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
@@ -81,21 +82,22 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_live_commission_product_list",
             json=GetLiveCommissionProductListRequest(
-                talent_appid=talent_appid, next_key=next_key, page_size=page_size
+                talent_appid=talent_app_id, next_key=next_key, page_size=page_size
             ).to_payload(),
             result_processor=response_parser(GetLiveCommissionProductListResponse),
         )
 
+    @renamed_keywords(talent_appid="talent_app_id")
     @validate_request
     def get_live_notice_record_list(
-        self, *, talent_appid: str
+        self, *, talent_app_id: str
     ) -> GetLiveNoticeRecordListResponse:
         """接口英文名：getlivenoticerecordlist
 
         该接口用于获取带货者的直播预约列表。
 
-        :param talent_appid: 带货者的 appid。
-        :type talent_appid: str
+        :param talent_app_id: 带货者的 appid。
+        :type talent_app_id: str
         :returns: GetLiveNoticeRecordListResponse 对象中的 live_notice_record_list 表示直播预约数据。
         :rtype: GetLiveNoticeRecordListResponse
 
@@ -104,24 +106,27 @@ class LiveAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/promoter/get_live_notice_record_list",
-            json=GetLiveNoticeRecordListRequest(talent_appid=talent_appid).to_payload(),
+            json=GetLiveNoticeRecordListRequest(
+                talent_appid=talent_app_id
+            ).to_payload(),
             result_processor=response_parser(GetLiveNoticeRecordListResponse),
         )
 
+    @renamed_keywords(talent_appid="talent_app_id", sharer_appid="sharer_app_id")
     @validate_request
     def get_live_notice_record_qr_code(
-        self, *, talent_appid: str, notice_id: str, sharer_appid: str
+        self, *, talent_app_id: str, notice_id: str, sharer_app_id: str
     ) -> GetLiveNoticeRecordQrCodeResponse:
         """接口英文名：getlivenoticerecordqrcode
 
         该接口用于为某个推客生成单个直播预约的推广二维码。
 
-        :param talent_appid: 带货者的 appid。
-        :type talent_appid: str
+        :param talent_app_id: 带货者的 appid。
+        :type talent_app_id: str
         :param notice_id: 直播预约 id。
         :type notice_id: str
-        :param sharer_appid: 推客的 appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客的 appid。
+        :type sharer_app_id: str
         :returns: GetLiveNoticeRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
         :rtype: GetLiveNoticeRecordQrCodeResponse
 
@@ -131,16 +136,17 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_live_notice_record_qr_code",
             json=GetLiveNoticeRecordQrCodeRequest(
-                talent_appid=talent_appid,
+                talent_appid=talent_app_id,
                 notice_id=notice_id,
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
             ).to_payload(),
             result_processor=response_parser(GetLiveNoticeRecordQrCodeResponse),
         )
 
+    @renamed_keywords(sharer_appid="sharer_app_id")
     @validate_request
     def get_live_notice_reservation_info(
-        self, *, live_notice_id: str, sharer_appid: str
+        self, *, live_notice_id: str, sharer_app_id: str
     ) -> GetLiveNoticeReservationInfoResponse:
         """接口英文名：getlivenoticereservationinfo
 
@@ -148,8 +154,8 @@ class LiveAPI(StoreAPI):
 
         :param live_notice_id: 直播预约id。
         :type live_notice_id: str
-        :param sharer_appid: 推客 appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客 appid。
+        :type sharer_app_id: str
         :returns: GetLiveNoticeReservationInfoResponse 对象中的 count 表示预约人数。
         :rtype: GetLiveNoticeReservationInfoResponse
 
@@ -159,29 +165,34 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_live_notice_reservation_info",
             json=GetLiveNoticeReservationInfoRequest(
-                live_notice_id=live_notice_id, sharer_appid=sharer_appid
+                live_notice_id=live_notice_id, sharer_appid=sharer_app_id
             ).to_payload(),
             result_processor=response_parser(GetLiveNoticeReservationInfoResponse),
         )
 
+    @renamed_keywords(
+        talent_appid="talent_app_id",
+        mini_program_appid="mini_program_app_id",
+        sharer_appid="sharer_app_id",
+    )
     @validate_request
     def get_live_record_list(
         self,
         *,
-        talent_appid: str,
-        mini_program_appid: str,
-        sharer_appid: Optional[str] = None,
+        talent_app_id: str,
+        mini_program_app_id: str,
+        sharer_app_id: Optional[str] = None,
     ) -> GetLiveRecordListResponse:
         """接口英文名：getliverecordlist
 
         该接口用于获取带货者的直播列表。
 
-        :param talent_appid: 带货者的 appid。
-        :type talent_appid: str
-        :param mini_program_appid: 需要挂载的小程序appid【要和机构绑定】。
-        :type mini_program_appid: str
-        :param sharer_appid: 推客appid【为了生成某个推客推广的 link】。
-        :type sharer_appid: Optional[str]
+        :param talent_app_id: 带货者的 appid。
+        :type talent_app_id: str
+        :param mini_program_app_id: 需要挂载的小程序appid【要和机构绑定】。
+        :type mini_program_app_id: str
+        :param sharer_app_id: 推客appid【为了生成某个推客推广的 link】。
+        :type sharer_app_id: Optional[str]
         :returns: GetLiveRecordListResponse 对象中的 live_record_list 表示当前直播的直播数据。
         :rtype: GetLiveRecordListResponse
 
@@ -191,27 +202,28 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_live_record_list",
             json=GetLiveRecordListRequest(
-                talent_appid=talent_appid,
-                mini_program_appid=mini_program_appid,
-                sharer_appid=sharer_appid,
+                talent_appid=talent_app_id,
+                mini_program_appid=mini_program_app_id,
+                sharer_appid=sharer_app_id,
             ).to_payload(),
             result_processor=response_parser(GetLiveRecordListResponse),
         )
 
+    @renamed_keywords(talent_appid="talent_app_id", sharer_appid="sharer_app_id")
     @validate_request
     def get_live_record_qr_code(
-        self, *, talent_appid: str, export_id: str, sharer_appid: str
+        self, *, talent_app_id: str, export_id: str, sharer_app_id: str
     ) -> GetLiveRecordQrCodeResponse:
         """接口英文名：getliverecordqrcode
 
         该接口用于为某个推客生成单个直播的推广二维码。
 
-        :param talent_appid: 带货者的 appid。
-        :type talent_appid: str
+        :param talent_app_id: 带货者的 appid。
+        :type talent_app_id: str
         :param export_id: 直播 id。
         :type export_id: str
-        :param sharer_appid: 推客的 appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客的 appid。
+        :type sharer_app_id: str
         :returns: GetLiveRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
         :rtype: GetLiveRecordQrCodeResponse
 
@@ -221,19 +233,20 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_live_record_qr_code",
             json=GetLiveRecordQrCodeRequest(
-                talent_appid=talent_appid,
+                talent_appid=talent_app_id,
                 export_id=export_id,
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
             ).to_payload(),
             result_processor=response_parser(GetLiveRecordQrCodeResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
     def get_shop_live_commission_product_list(
         self,
         *,
         page_size: int,
-        shop_appid: str,
+        shop_app_id: str,
         promoter_id: str,
         promoter_type: int,
         next_key: Optional[str] = None,
@@ -244,8 +257,8 @@ class LiveAPI(StoreAPI):
 
         :param page_size: 一页获取多少个商品，最大 10。
         :type page_size: int
-        :param shop_appid: 小店的 appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店的 appid。
+        :type shop_app_id: str
         :param promoter_id: 关联账号的id，可从获取合作小店的关联账号列表中获取。
         :type promoter_id: str
         :param promoter_type: 关联账号类型【需要是视频号】。
@@ -263,23 +276,24 @@ class LiveAPI(StoreAPI):
             json=GetShopLiveCommissionProductListRequest(
                 next_key=next_key,
                 page_size=page_size,
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 promoter_id=promoter_id,
                 promoter_type=promoter_type,
             ).to_payload(),
             result_processor=response_parser(GetShopLiveCommissionProductListResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
     def get_shop_live_notice_record_list(
-        self, *, shop_appid: str, promoter_id: str, promoter_type: int
+        self, *, shop_app_id: str, promoter_id: str, promoter_type: int
     ) -> GetShopLiveNoticeRecordListResponse:
         """接口英文名：getshoplivenoticerecordlist
 
         该接口用于获取小店关联账号的预约直播列表。
 
-        :param shop_appid: 小店的 appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店的 appid。
+        :type shop_app_id: str
         :param promoter_id: 关联账号的id，可从获取合作小店的关联账号列表中获取。
         :type promoter_id: str
         :param promoter_type: 关联账号类型【需要是视频号】。
@@ -293,35 +307,36 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_shop_live_notice_record_list",
             json=GetShopLiveNoticeRecordListRequest(
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 promoter_id=promoter_id,
                 promoter_type=promoter_type,
             ).to_payload(),
             result_processor=response_parser(GetShopLiveNoticeRecordListResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id", sharer_appid="sharer_app_id")
     @validate_request
     def get_shop_live_notice_record_qr_code(
         self,
         *,
-        shop_appid: str,
+        shop_app_id: str,
         promoter_id: str,
         notice_id: str,
-        sharer_appid: str,
+        sharer_app_id: str,
         promoter_type: int,
     ) -> GetShopLiveNoticeRecordQrCodeResponse:
         """接口英文名：getshoplivenoticerecordqrcode
 
         该接口用于为推客生成小店关联账号直播预约的推广二维码。
 
-        :param shop_appid: 小店的 appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店的 appid。
+        :type shop_app_id: str
         :param promoter_id: 关联账号的id，可从获取合作小店的关联账号列表中获取。
         :type promoter_id: str
         :param notice_id: 直播预约 id。
         :type notice_id: str
-        :param sharer_appid: 推客的 appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客的 appid。
+        :type sharer_app_id: str
         :param promoter_type: 关联账号类型【需要是视频号】。
         :type promoter_type: int
         :returns: GetShopLiveNoticeRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
@@ -333,39 +348,44 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_shop_live_notice_record_qr_code",
             json=GetShopLiveNoticeRecordQrCodeRequest(
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 promoter_id=promoter_id,
                 notice_id=notice_id,
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
                 promoter_type=promoter_type,
             ).to_payload(),
             result_processor=response_parser(GetShopLiveNoticeRecordQrCodeResponse),
         )
 
+    @renamed_keywords(
+        shop_appid="shop_app_id",
+        mini_program_appid="mini_program_app_id",
+        sharer_appid="sharer_app_id",
+    )
     @validate_request
     def get_shop_live_record_list(
         self,
         *,
-        shop_appid: str,
+        shop_app_id: str,
         promoter_id: str,
-        mini_program_appid: str,
+        mini_program_app_id: str,
         promoter_type: int,
-        sharer_appid: Optional[str] = None,
+        sharer_app_id: Optional[str] = None,
     ) -> GetShopLiveRecordListResponse:
         """接口英文名：getshopliverecordlist
 
         该接口用于获取小店关联账号的直播列表。
 
-        :param shop_appid: 小店的 appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店的 appid。
+        :type shop_app_id: str
         :param promoter_id: 关联账号的id，可从获取合作小店的关联账号列表中获取。
         :type promoter_id: str
-        :param mini_program_appid: 需要挂载的小程序appid【要和机构绑定】。
-        :type mini_program_appid: str
+        :param mini_program_app_id: 需要挂载的小程序appid【要和机构绑定】。
+        :type mini_program_app_id: str
         :param promoter_type: 关联账号类型【需要是视频号】。
         :type promoter_type: int
-        :param sharer_appid: 推客appid【为了生成某个推客推广的 link】。
-        :type sharer_appid: Optional[str]
+        :param sharer_app_id: 推客appid【为了生成某个推客推广的 link】。
+        :type sharer_app_id: Optional[str]
         :returns: GetShopLiveRecordListResponse 对象中的 live_record_list 表示前直播的直播数据。
         :rtype: GetShopLiveRecordListResponse
 
@@ -375,37 +395,38 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_shop_live_record_list",
             json=GetShopLiveRecordListRequest(
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 promoter_id=promoter_id,
-                mini_program_appid=mini_program_appid,
-                sharer_appid=sharer_appid,
+                mini_program_appid=mini_program_app_id,
+                sharer_appid=sharer_app_id,
                 promoter_type=promoter_type,
             ).to_payload(),
             result_processor=response_parser(GetShopLiveRecordListResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id", sharer_appid="sharer_app_id")
     @validate_request
     def get_shop_live_record_qr_code(
         self,
         *,
-        shop_appid: str,
+        shop_app_id: str,
         promoter_id: str,
         export_id: str,
-        sharer_appid: str,
+        sharer_app_id: str,
         promoter_type: int,
     ) -> GetShopLiveRecordQrCodeResponse:
         """接口英文名：getshopliverecordqrcode
 
         该接口用于为推客生成小店关联账号直播的推广二维码。
 
-        :param shop_appid: 小店的 appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店的 appid。
+        :type shop_app_id: str
         :param promoter_id: 关联账号的id，可从获取合作小店的关联账号列表中获取。
         :type promoter_id: str
         :param export_id: 直播 id。
         :type export_id: str
-        :param sharer_appid: 推客的 appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客的 appid。
+        :type sharer_app_id: str
         :param promoter_type: 关联账号类型【需要是视频号】。
         :type promoter_type: int
         :returns: GetShopLiveRecordQrCodeResponse 对象中的 qrcode_url 表示二维码的 url。
@@ -417,39 +438,40 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_shop_live_record_qr_code",
             json=GetShopLiveRecordQrCodeRequest(
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 promoter_id=promoter_id,
                 export_id=export_id,
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
                 promoter_type=promoter_type,
             ).to_payload(),
             result_processor=response_parser(GetShopLiveRecordQrCodeResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id", sharer_appid="sharer_app_id")
     @validate_request
     def get_shop_live_notice_promoter_share_link(
         self,
         *,
-        shop_appid: str,
+        shop_app_id: str,
         promoter_id: str,
         promoter_type: int,
         notice_id: str,
-        sharer_appid: str,
+        sharer_app_id: str,
     ) -> GetShopLiveNoticePromoterShareLinkResponse:
         """接口英文名：getshoplivenoticepromotersharelink
 
         该接口用于为推客获取小店关联账号直播预约的推广参数。
 
-        :param shop_appid: 小店的 appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店的 appid。
+        :type shop_app_id: str
         :param promoter_id: 关联账号的id，可从获取合作小店的关联账号列表中获取。
         :type promoter_id: str
         :param promoter_type: 关联账号类型【需要是视频号】。
         :type promoter_type: int
         :param notice_id: 直播预约 id。
         :type notice_id: str
-        :param sharer_appid: 推客的 appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客的 appid。
+        :type sharer_app_id: str
         :returns: GetShopLiveNoticePromoterShareLinkResponse 对象中的 promoter_share_link 表示推广参数。
         :rtype: GetShopLiveNoticePromoterShareLinkResponse
 
@@ -459,38 +481,43 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_shop_live_notice_promoter_share_link",
             json=GetShopLiveNoticePromoterShareLinkRequest(
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 promoter_id=promoter_id,
                 promoter_type=promoter_type,
                 notice_id=notice_id,
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
             ).to_payload(),
             result_processor=response_parser(
                 GetShopLiveNoticePromoterShareLinkResponse
             ),
         )
 
+    @renamed_keywords(
+        mini_program_appid="mini_program_app_id",
+        talent_appid="talent_app_id",
+        sharer_appid="sharer_app_id",
+    )
     @validate_request
     def get_live_notice_promoter_share_link(
         self,
         *,
-        mini_program_appid: str,
+        mini_program_app_id: str,
         notice_id: str,
-        talent_appid: str,
-        sharer_appid: str,
+        talent_app_id: str,
+        sharer_app_id: str,
     ) -> GetLiveNoticePromoterShareLinkResponse:
         """接口英文名：getlivenoticepromotersharelink
 
         该接口用于生成某个带货者的用于直播预约的推广参数。
 
-        :param mini_program_appid: 需要挂在的小程序 appid【需要和机构绑定】。
-        :type mini_program_appid: str
+        :param mini_program_app_id: 需要挂在的小程序 appid【需要和机构绑定】。
+        :type mini_program_app_id: str
         :param notice_id: 直播预约id。
         :type notice_id: str
-        :param talent_appid: 带货者的 appid。
-        :type talent_appid: str
-        :param sharer_appid: 推客appid。
-        :type sharer_appid: str
+        :param talent_app_id: 带货者的 appid。
+        :type talent_app_id: str
+        :param sharer_app_id: 推客appid。
+        :type sharer_app_id: str
         :returns: GetLiveNoticePromoterShareLinkResponse 对象中的 promoter_share_link 表示推广参数。
         :rtype: GetLiveNoticePromoterShareLinkResponse
 
@@ -500,24 +527,25 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_live_notice_promoter_share_link",
             json=GetLiveNoticePromoterShareLinkRequest(
-                mini_program_appid=mini_program_appid,
+                mini_program_appid=mini_program_app_id,
                 notice_id=notice_id,
-                talent_appid=talent_appid,
-                sharer_appid=sharer_appid,
+                talent_appid=talent_app_id,
+                sharer_appid=sharer_app_id,
             ).to_payload(),
             result_processor=response_parser(GetLiveNoticePromoterShareLinkResponse),
         )
 
+    @renamed_keywords(sharer_appid="sharer_app_id")
     @validate_request
     def get_live_notice_stats(
-        self, *, sharer_appid: str, live_notice_id: str, start_time: int, end_time: int
+        self, *, sharer_app_id: str, live_notice_id: str, start_time: int, end_time: int
     ) -> GetLiveNoticeStatsResponse:
         """接口英文名：getlivenoticestats
 
         该接口用于获取直播预告推广统计数据。
 
-        :param sharer_appid: 推客appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客appid。
+        :type sharer_app_id: str
         :param live_notice_id: 直播预告ID。
         :type live_notice_id: str
         :param start_time: 开始时间戳(秒)。
@@ -533,7 +561,7 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/promoteraction/getlivenoticestats",
             json=GetLiveNoticeStatsRequest(
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
                 live_notice_id=live_notice_id,
                 start_time=start_time,
                 end_time=end_time,
@@ -541,16 +569,17 @@ class LiveAPI(StoreAPI):
             result_processor=response_parser(GetLiveNoticeStatsResponse),
         )
 
+    @renamed_keywords(sharer_appid="sharer_app_id")
     @validate_request
     def get_promoter_live_stats(
-        self, *, sharer_appid: str, live_id: str, start_time: int, end_time: int
+        self, *, sharer_app_id: str, live_id: str, start_time: int, end_time: int
     ) -> GetPromoterLiveStatsResponse:
         """接口英文名：getpromoterlivestats
 
         该接口用于获取直播推广统计数据。
 
-        :param sharer_appid: 推客appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客appid。
+        :type sharer_app_id: str
         :param live_id: 直播ID。
         :type live_id: str
         :param start_time: 查询范围的开始时间戳(秒)。
@@ -566,7 +595,7 @@ class LiveAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/promoteraction/getlivestats",
             json=GetPromoterLiveStatsRequest(
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
                 live_id=live_id,
                 start_time=start_time,
                 end_time=end_time,

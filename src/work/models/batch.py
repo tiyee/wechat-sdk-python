@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -31,24 +33,30 @@ class InviteBody(TypedDict, total=False):
 class InviteResponse(StatusResponse):
     """邀请成员的返回字段。"""
 
-    invaliduser: JSONValue = Field(None, description="非法成员列表")
-    invalidparty: JSONValue = Field(None, description="非法部门列表")
-    invalidtag: JSONValue = Field(None, description="非法标签列表")
+    invalid_user: JSONValue = Field(
+        None, alias="invaliduser", description="非法成员列表"
+    )
+    invalid_party: JSONValue = Field(
+        None, alias="invalidparty", description="非法部门列表"
+    )
+    invalid_tag: JSONValue = Field(None, alias="invalidtag", description="非法标签列表")
 
 
 class OpenuseridToUseridBody(TypedDict, total=False):
     """将服务商或机器人的密文成员 ID 转为企业 userid的 JSON 业务字段。"""
 
-    open_userid_list: Required[list[JSONValue]]
-    source_agentid: JSONValue
+    open_user_id_list: Required[
+        Annotated[list[JSONValue], Field(alias="open_userid_list")]
+    ]
+    source_agent_id: Annotated[JSONValue, Field(alias="source_agentid")]
 
 
 class OpenuseridToUseridResponse(StatusResponse):
     """将服务商或机器人的密文成员 ID 转为企业 userid的返回字段。"""
 
-    userid_list: JSONValue = Field(None, description="明文userid")
-    invalid_open_userid_list: JSONValue = Field(
-        None, description="不合法的open_userid列表"
+    user_id_list: JSONValue = Field(None, alias="userid_list", description="明文userid")
+    invalid_open_user_id_list: JSONValue = Field(
+        None, alias="invalid_open_userid_list", description="不合法的open_userid列表"
     )
 
 
@@ -62,7 +70,9 @@ class ReplacepartyBody(TypedDict, total=False):
 class ReplacepartyResponse(StatusResponse):
     """全量覆盖部门的返回字段。"""
 
-    jobid: JSONValue = Field(None, description="异步任务id，最大长度为64字节")
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="异步任务id，最大长度为64字节"
+    )
 
 
 class ReplaceuserBody(TypedDict, total=False):
@@ -76,7 +86,9 @@ class ReplaceuserBody(TypedDict, total=False):
 class ReplaceuserResponse(StatusResponse):
     """全量覆盖成员的返回字段。"""
 
-    jobid: JSONValue = Field(None, description="异步任务id，最大长度为64字节")
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="异步任务id，最大长度为64字节"
+    )
 
 
 class SyncuserBody(TypedDict, total=False):
@@ -90,19 +102,23 @@ class SyncuserBody(TypedDict, total=False):
 class SyncuserResponse(StatusResponse):
     """增量更新成员的返回字段。"""
 
-    jobid: JSONValue = Field(None, description="异步任务id，最大长度为64字节")
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="异步任务id，最大长度为64字节"
+    )
 
 
 class UseridToOpenuseridBody(TypedDict, total=False):
     """将企业 userid 转为服务商的 open_userid的 JSON 业务字段。"""
 
-    userid_list: Required[list[JSONValue]]
+    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
 
 
 class UseridToOpenuseridResponse(StatusResponse):
     """将企业 userid 转为服务商的 open_userid的返回字段。"""
 
-    open_userid_list: JSONValue = Field(
-        None, description="该服务商第三方应用下的成员ID"
+    open_user_id_list: JSONValue = Field(
+        None, alias="open_userid_list", description="该服务商第三方应用下的成员ID"
     )
-    invalid_userid_list: JSONValue = Field(None, description="转换失败的userid列表")
+    invalid_user_id_list: JSONValue = Field(
+        None, alias="invalid_userid_list", description="转换失败的userid列表"
+    )

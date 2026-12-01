@@ -1,7 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
+from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.api.kf.account import AccountAPI
 from wechat_sdk.work.api.kf.customer import CustomerAPI
@@ -18,6 +19,7 @@ from wechat_sdk.work.models.kf.kf import (
     GetStatisticBody,
     GetStatisticResponse,
     RecallMsgBody,
+    SendMsgBody,
     SendMsgOnEventBody,
     SendMsgOnEventResponse,
     SendMsgResponse,
@@ -42,7 +44,7 @@ class KfAPI(WorkAPI):
 
         该接口用于获取客服账号链接。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddContactWayBody]
         :returns: AddContactWayResponse 对象，保留微信返回的业务字段。
         :rtype: AddContactWayResponse
@@ -63,7 +65,7 @@ class KfAPI(WorkAPI):
 
         该接口用于获取「客户数据统计」企业汇总数据。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetCorpStatisticBody]
         :returns: GetCorpStatisticResponse 对象，保留微信返回的业务字段。
         :rtype: GetCorpStatisticResponse
@@ -84,7 +86,7 @@ class KfAPI(WorkAPI):
 
         该接口用于获取「客户数据统计」接待人员明细数据。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetServicerStatisticBody]
         :returns: GetServicerStatisticResponse 对象，保留微信返回的业务字段。
         :rtype: GetServicerStatisticResponse
@@ -103,7 +105,7 @@ class KfAPI(WorkAPI):
 
         该接口用于获取客服数据统计。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetStatisticBody]
         :returns: GetStatisticResponse 对象，保留微信返回的业务字段。
         :rtype: GetStatisticResponse
@@ -122,7 +124,7 @@ class KfAPI(WorkAPI):
 
         该接口用于撤回消息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RecallMsgBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -136,13 +138,13 @@ class KfAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def send_msg(self, **fields: JSONValue) -> SendMsgResponse:
+    def send_msg(self, **fields: Unpack[SendMsgBody]) -> SendMsgResponse:
         """接口英文名：send_msg
 
         该接口用于发送消息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
+        :type fields: Unpack[SendMsgBody]
         :returns: SendMsgResponse 对象，保留微信返回的业务字段。
         :rtype: SendMsgResponse
 
@@ -151,7 +153,7 @@ class KfAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/kf/send_msg",
-            json=fields,
+            json=self._checked_body(SendMsgBody, fields),
             result_processor=response_parser(SendMsgResponse),
         )
 
@@ -162,22 +164,22 @@ class KfAPI(WorkAPI):
 
         该接口用于发送欢迎语等事件响应消息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SendMsgOnEventBody]
         :returns: SendMsgOnEventResponse 对象，保留微信返回的业务字段。
         :rtype: SendMsgOnEventResponse
 
         https://developer.work.weixin.qq.com/document/path/95122
         """
+        msg_type = fields.get("msg_type", fields.get("msgtype"))
+        content_field = "msg_menu" if msg_type == "msgmenu" else msg_type
         return self._request(
             "POST",
             "/cgi-bin/kf/send_msg_on_event",
             json=self._checked_body(
                 SendMsgOnEventBody,
                 fields,
-                required=(fields["msgtype"],)
-                if fields.get("msgtype") in ("text", "msgmenu")
-                else (),
+                required=(content_field,) if msg_type in ("text", "msgmenu") else (),
             ),
             result_processor=response_parser(SendMsgOnEventResponse),
         )
@@ -187,7 +189,7 @@ class KfAPI(WorkAPI):
 
         该接口用于接收消息和事件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SyncMsgBody]
         :returns: SyncMsgResponse 对象，保留微信返回的业务字段。
         :rtype: SyncMsgResponse
@@ -197,6 +199,6 @@ class KfAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/kf/sync_msg",
-            json=fields,
+            json=wire_body(SyncMsgBody, fields),
             result_processor=response_parser(SyncMsgResponse),
         )

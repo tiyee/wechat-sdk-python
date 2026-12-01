@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import PayResource, segment
 from wechat_sdk.pay.models.businesscircle.users.points import (
@@ -10,20 +10,21 @@ from wechat_sdk.pay.models.businesscircle.users.points import (
 
 
 class PointsAPI(PayResource):
+    @renamed_keywords(openid="open_id", sub_mchid="sub_mch_id", brandid="brand_id")
     @validate_request
     def get_commit_status(
-        self, *, openid: str, sub_mchid: Optional[str] = None, brandid: int
+        self, *, open_id: str, sub_mch_id: Optional[str] = None, brand_id: int
     ) -> GetCommitStatusResponse:
         """接口英文名：GET /v3/businesscircle/users/{openid}/points/commit_status
 
         该接口用于商圈会员待积分状态查询。
 
-        :param openid: 用户标识。
-        :type openid: str
-        :param sub_mchid: 子商户号。
-        :type sub_mchid: Optional[str]
-        :param brandid: 品牌ID。
-        :type brandid: int
+        :param open_id: 用户标识。
+        :type open_id: str
+        :param sub_mch_id: 子商户号。
+        :type sub_mch_id: Optional[str]
+        :param brand_id: 品牌ID。
+        :type brand_id: int
         :returns: GetCommitStatusResponse 对象中的 points_commit_status 表示商圈会员待积分状态。
         :rtype: GetCommitStatusResponse
 
@@ -31,12 +32,12 @@ class PointsAPI(PayResource):
         """
         return self._request(
             "GET",
-            f"/v3/businesscircle/users/{segment(openid)}/points/commit_status",
+            f"/v3/businesscircle/users/{segment(open_id)}/points/commit_status",
             params=parse_query(
                 GetCommitStatusParams,
                 {
-                    "sub_mchid": sub_mchid,
-                    "brandid": brandid,
+                    "sub_mchid": sub_mch_id,
+                    "brandid": brand_id,
                     "appid": self.client._require_credential("app_id"),
                 },
             ),

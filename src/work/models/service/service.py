@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -38,7 +40,7 @@ class BatchAuthResponse(StatusResponse):
 class CorpidToOpencorpidBody(TypedDict, total=False):
     """corpid转换的 JSON 业务字段。"""
 
-    corpid: Required[JSONValue]
+    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
 
 
 class DelDeviceBody(TypedDict, total=False):
@@ -57,9 +59,9 @@ class FetchDeviceLogBody(TypedDict, total=False):
 class FinishOpenidMigrationBody(TypedDict, total=False):
     """代开发应用设置迁移完成的 JSON 业务字段。"""
 
-    corpid: Required[JSONValue]
-    agentid: JSONValue
-    openid_type: Required[list[JSONValue]]
+    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
+    open_id_type: Required[Annotated[list[JSONValue], Field(alias="openid_type")]]
 
 
 class GetAccountBalanceResponse(StatusResponse):
@@ -71,8 +73,8 @@ class GetAccountBalanceResponse(StatusResponse):
 class GetAdminListBody(TypedDict, total=False):
     """获取应用的管理员列表的 JSON 业务字段。"""
 
-    auth_corpid: Required[JSONValue]
-    agentid: Required[JSONValue]
+    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
 
 
 class GetAdminListResponse(StatusResponse):
@@ -87,7 +89,7 @@ class GetAdminListResponse(StatusResponse):
 class GetAppQrcodeBody(TypedDict, total=False):
     """获取应用二维码的 JSON 业务字段。"""
 
-    appid: JSONValue
+    app_id: Annotated[JSONValue, Field(alias="appid")]
     state: JSONValue
     style: JSONValue
     result_type: JSONValue
@@ -105,14 +107,18 @@ class GetCustomizedAuthUrlBody(TypedDict, total=False):
     """获取带参授权链接的 JSON 业务字段。"""
 
     state: Required[JSONValue]
-    templateid_list: Required[list[JSONValue]]
+    template_id_list: Required[
+        Annotated[list[JSONValue], Field(alias="templateid_list")]
+    ]
 
 
 class GetCustomizedAuthUrlResponse(StatusResponse):
     """获取带参授权链接的返回字段。"""
 
-    qrcode_url: JSONValue = Field(
-        None, description="可用来生成二维码的授权url，需要开发者自行生成为二维码"
+    qr_code_url: JSONValue = Field(
+        None,
+        alias="qrcode_url",
+        description="可用来生成二维码的授权url，需要开发者自行生成为二维码",
     )
     expires_in: JSONValue = Field(None, description="有效期（秒）")
 
@@ -139,8 +145,9 @@ class GetLoginInfoBody(TypedDict, total=False):
 class GetLoginInfoResponse(StatusResponse):
     """获取登录服务商网站的用户信息的返回字段。"""
 
-    usertype: JSONValue = Field(
+    user_type: JSONValue = Field(
         None,
+        alias="usertype",
         description="登录用户的类型：1.创建者 2.内部系统管理员 3.外部系统管理员 4.分级管理员 5.成员",
     )
     user_info: JSONValue = Field(None, description="登录用户的信息")
@@ -157,7 +164,7 @@ class GetLoginInfoResponse(StatusResponse):
 class GetOrderBody(TypedDict, total=False):
     """获取订单详情的 JSON 业务字段。"""
 
-    orderid: Required[JSONValue]
+    order_id: Required[Annotated[JSONValue, Field(alias="orderid")]]
 
 
 class GetOrderListBody(TypedDict, total=False):
@@ -177,13 +184,17 @@ class GetOrderListResponse(StatusResponse):
 class GetOrderResponse(StatusResponse):
     """获取订单详情的返回字段。"""
 
-    orderid: JSONValue = Field(None, description="订单号")
+    order_id: JSONValue = Field(None, alias="orderid", description="订单号")
     order_status: JSONValue = Field(None, description="订单状态")
     order_type: JSONValue = Field(None, description="订单类型")
-    paid_corpid: JSONValue = Field(None, description="客户企业的corpid")
+    paid_corp_id: JSONValue = Field(
+        None, alias="paid_corpid", description="客户企业的corpid"
+    )
     operator_id: JSONValue = Field(None, description="下单操作人员userid")
-    suiteid: JSONValue = Field(None, description="应用id")
-    appid: JSONValue = Field(None, description="套件应用id（仅旧套件有该字段）")
+    suite_id: JSONValue = Field(None, alias="suiteid", description="应用id")
+    app_id: JSONValue = Field(
+        None, alias="appid", description="套件应用id（仅旧套件有该字段）"
+    )
     edition_id: JSONValue = Field(None, description="购买版本ID")
     edition_name: JSONValue = Field(None, description="购买版本名字")
     price: JSONValue = Field(None, description="应付价格，单位分")
@@ -196,7 +207,9 @@ class GetOrderResponse(StatusResponse):
     )
     end_time: JSONValue = Field(None, description="购买生效期的结束时间（UNIX时间戳）")
     order_from: JSONValue = Field(None, description="下单来源")
-    operator_corpid: JSONValue = Field(None, description="下单方corpid")
+    operator_corp_id: JSONValue = Field(
+        None, alias="operator_corpid", description="下单方corpid"
+    )
     service_share_amount: JSONValue = Field(None, description="服务商分成金额，单位分")
     platform_share_amount: JSONValue = Field(None, description="平台分成金额，单位分")
     dealer_share_amount: JSONValue = Field(None, description="代理商分成金额，单位分")
@@ -265,7 +278,7 @@ class GetRegisterInfoBody(TypedDict, total=False):
 class GetRegisterInfoResponse(StatusResponse):
     """查询注册状态的返回字段。"""
 
-    corpid: JSONValue = Field(None, description="企业的corpid")
+    corp_id: JSONValue = Field(None, alias="corpid", description="企业的corpid")
     contact_sync: JSONValue = Field(None, description="通讯录迁移的凭证信息")
     auth_user_info: JSONValue = Field(None, description="授权管理员的信息")
     state: JSONValue = Field(
@@ -277,10 +290,11 @@ class GetRegisterInfoResponse(StatusResponse):
 class Getuserinfo3rdResponse(StatusResponse):
     """获取访问用户身份的返回字段。"""
 
-    CorpId: JSONValue = Field(None, description="用户所属企业的corpid")
-    UserId: JSONValue = Field(None, description="用户在企业内的UserID")
-    DeviceId: JSONValue = Field(
+    corp_id: JSONValue = Field(None, alias="CorpId", description="用户所属企业的corpid")
+    user_id: JSONValue = Field(None, alias="UserId", description="用户在企业内的UserID")
+    device_id: JSONValue = Field(
         None,
+        alias="DeviceId",
         description="手机设备号(由企业微信在安装时随机生成，删除重装会改变，升级不受影响)",
     )
 
@@ -301,9 +315,9 @@ class ListDeviceResponse(StatusResponse):
 class ProlongTryBody(TypedDict, total=False):
     """延长试用期的 JSON 业务字段。"""
 
-    buyer_corpid: Required[JSONValue]
+    buyer_corp_id: Required[Annotated[JSONValue, Field(alias="buyer_corpid")]]
     prolong_days: Required[JSONValue]
-    appid: JSONValue
+    app_id: Annotated[JSONValue, Field(alias="appid")]
 
 
 class ProlongTryResponse(StatusResponse):

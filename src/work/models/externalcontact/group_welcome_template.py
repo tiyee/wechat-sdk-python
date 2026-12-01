@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -11,10 +13,10 @@ class AddBody(TypedDict, total=False):
     text: JSONObject
     image: JSONObject
     link: JSONObject
-    miniprogram: JSONObject
+    mini_program: Annotated[JSONObject, Field(alias="miniprogram")]
     file: JSONObject
     video: JSONObject
-    agentid: JSONValue
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
     notify: JSONValue
 
 
@@ -28,7 +30,7 @@ class DelBody(TypedDict, total=False):
     """删除入群欢迎语素材的 JSON 业务字段。"""
 
     template_id: Required[JSONValue]
-    agentid: JSONValue
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
 
 
 class EditBody(TypedDict, total=False):
@@ -38,10 +40,10 @@ class EditBody(TypedDict, total=False):
     text: JSONObject
     image: JSONObject
     link: JSONObject
-    miniprogram: JSONObject
+    mini_program: Annotated[JSONObject, Field(alias="miniprogram")]
     file: JSONObject
     video: JSONObject
-    agentid: JSONValue
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
 
 
 class GetBody(TypedDict, total=False):
@@ -56,6 +58,8 @@ class GetResponse(StatusResponse):
     text: JSONValue = Field(None, description="text")
     image: JSONValue = Field(None, description="image")
     link: JSONValue = Field(None, description="link")
-    miniprogram: JSONValue = Field(None, description="miniprogram")
+    mini_program: JSONValue = Field(
+        None, alias="miniprogram", description="miniprogram"
+    )
     file: JSONValue = Field(None, description="file")
     video: JSONValue = Field(None, description="video")

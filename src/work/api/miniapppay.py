@@ -37,7 +37,7 @@ class MiniapppayAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ApplyMchBody]
         :returns: ApplyMchResponse 对象，保留微信返回的业务字段。
         :rtype: ApplyMchResponse
@@ -57,7 +57,7 @@ class MiniapppayAPI(WorkAPI):
 
         该接口用于关闭订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CloseOrderBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -76,7 +76,7 @@ class MiniapppayAPI(WorkAPI):
 
         该接口用于小程序下单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateOrderBody]
         :returns: CreateOrderResponse 对象，保留微信返回的业务字段。
         :rtype: CreateOrderResponse
@@ -99,7 +99,7 @@ class MiniapppayAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetApplymentStatusBody]
         :returns: GetApplymentStatusResponse 对象，保留微信返回的业务字段。
         :rtype: GetApplymentStatusResponse
@@ -119,7 +119,7 @@ class MiniapppayAPI(WorkAPI):
 
         该接口用于交易账单申请。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetBillBody]
         :returns: GetBillResponse 对象，保留微信返回的业务字段。
         :rtype: GetBillResponse
@@ -140,7 +140,7 @@ class MiniapppayAPI(WorkAPI):
 
         该接口用于查询订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetOrderBody]
         :returns: GetOrderResponse 对象，保留微信返回的业务字段。
         :rtype: GetOrderResponse
@@ -161,7 +161,7 @@ class MiniapppayAPI(WorkAPI):
 
         该接口用于查询退款。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRefundDetailBody]
         :returns: GetRefundDetailResponse 对象，保留微信返回的业务字段。
         :rtype: GetRefundDetailResponse
@@ -180,7 +180,7 @@ class MiniapppayAPI(WorkAPI):
 
         该接口用于获取支付签名。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetSignBody]
         :returns: GetSignResponse 对象，保留微信返回的业务字段。
         :rtype: GetSignResponse
@@ -199,7 +199,7 @@ class MiniapppayAPI(WorkAPI):
 
         该接口用于申请退款。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RefundBody]
         :returns: RefundResponse 对象，保留微信返回的业务字段。
         :rtype: RefundResponse

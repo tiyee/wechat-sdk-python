@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class BookBody(TypedDict, total=False):
     """预定Rooms会议室的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     meeting_room_id_list: Required[list[str]]
     subject_visible: bool
 
@@ -26,7 +26,7 @@ class BookResponse(StatusResponse):
 class CallBody(TypedDict, total=False):
     """呼叫Rooms会议室的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     meeting_room_id: str
     mra_address: JSONObject
 
@@ -40,7 +40,7 @@ class CallResponse(StatusResponse):
 class CancelCallBody(TypedDict, total=False):
     """取消呼叫Rooms会议室的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     invite_id: Required[str]
     meeting_room_id: str
     mra_address: JSONObject
@@ -103,7 +103,7 @@ class GetInventoryResponse(StatusResponse):
 class GetResponseStatusBody(TypedDict, total=False):
     """获取Rooms会议室应答状态的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     meeting_room_id: str
     mra_address: JSONObject
 
@@ -205,5 +205,5 @@ class ListResponse(StatusResponse):
 class ReleaseBody(TypedDict, total=False):
     """释放Rooms会议室的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     meeting_room_id_list: Required[list[str]]

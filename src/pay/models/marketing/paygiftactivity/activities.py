@@ -49,8 +49,8 @@ class GetActivitiesDataActivityBaseInfo(BaseResponse):
     )
     out_request_no: str = Field(max_length=128, description="商户请求单号")
     delivery_purpose: str = Field(description="投放目的")
-    mini_programs_appid: Optional[str] = Field(
-        None, max_length=32, description="商家小程序appid"
+    mini_programs_app_id: Optional[str] = Field(
+        None, alias="mini_programs_appid", max_length=32, description="商家小程序appid"
     )
     mini_programs_path: Optional[str] = Field(
         None, max_length=128, description="商家小程序path"
@@ -93,8 +93,8 @@ class GetActivitiesDataAdvancedSettingPaymentMethodInformation(BaseResponse):
 
 class GetActivitiesDataAdvancedSetting(BaseResponse):
     delivery_user_category: Optional[str] = Field(None, description="投放用户类别")
-    merchant_member_appid: Optional[str] = Field(
-        None, max_length=32, description="商家会员appid"
+    merchant_member_app_id: Optional[str] = Field(
+        None, alias="merchant_member_appid", max_length=32, description="商家会员appid"
     )
     payment_mode: Optional[GetActivitiesDataAdvancedSettingPaymentMode] = Field(
         None, description="支付模式"
@@ -157,7 +157,7 @@ class GetActivityResponse(BaseResponse):
 
 
 class GetMerchantsData(BaseResponse):
-    mchid: str = Field(max_length=15, description="商户Id")
+    mch_id: str = Field(alias="mchid", max_length=15, description="商户Id")
     merchant_name: Optional[str] = Field(None, description="商户名称")
     create_time: Optional[str] = Field(None, max_length=32, description="创建时间")
     update_time: Optional[str] = Field(None, max_length=32, description="更新时间")
@@ -191,7 +191,9 @@ class TerminateResponse(BaseResponse):
 
 
 class AddMerchantsInValidMerchantIdList(BaseResponse):
-    mchid: Optional[str] = Field(None, max_length=15, description="商户Id")
+    mch_id: Optional[str] = Field(
+        None, alias="mchid", max_length=15, description="商户Id"
+    )
     invalid_reason: Optional[str] = Field(None, description="无效原因")
 
 

@@ -16,7 +16,7 @@ class ProductQualification(RequestFields, total=False):
 
 
 class AccessTokenParams(BaseRequest):
-    appid: str = Field(min_length=1, description="当前调用账号的 AppID")
+    app_id: str = Field(alias="appid", min_length=1, description="当前调用账号的 AppID")
     secret: str = Field(min_length=1, description="当前调用账号的 AppSecret")
     grant_type: Literal["client_credential"] = Field(
         description="填写 client_credential"
@@ -59,7 +59,7 @@ class TemplateTitlesParams(BaseRequest):
 
 
 class SessionSignatureParams(BaseRequest):
-    openid: str = Field(min_length=1, description="用户唯一标识符")
+    open_id: str = Field(alias="openid", min_length=1, description="用户唯一标识符")
     signature: str = Field(
         min_length=1, description="用sessionkey作为密钥对空字符串签名得到的结果"
     )
@@ -149,12 +149,18 @@ class ClearApiQuotaRequest(BaseRequest):
 
 
 class ClearQuotaRequest(BaseRequest):
-    appid: str = Field(min_length=1, description="需要重置调用额度的账号 AppID")
+    app_id: str = Field(
+        alias="appid", min_length=1, description="需要重置调用额度的账号 AppID"
+    )
 
 
 class ClearQuotaByAppSecretRequest(BaseRequest):
-    appid: str = Field(min_length=1, description="需要重置调用额度的账号 AppID")
-    appsecret: str = Field(min_length=1, description="该账号的 AppSecret")
+    app_id: str = Field(
+        alias="appid", min_length=1, description="需要重置调用额度的账号 AppID"
+    )
+    app_secret: str = Field(
+        alias="appsecret", min_length=1, description="该账号的 AppSecret"
+    )
 
 
 class GetRidInfoRequest(BaseRequest):

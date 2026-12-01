@@ -7,8 +7,10 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class CheckRealNameInfoResponse(BaseResponse):
-    verify_openid: Optional[str] = Field(
-        None, description="openid 验证结果，有多个结果时用分号;连接"
+    verify_open_id: Optional[str] = Field(
+        None,
+        alias="verify_openid",
+        description="openid 验证结果，有多个结果时用分号;连接",
     )
     verify_real_name: Optional[str] = Field(
         None, description="real_name 校验结果，当verify_openid 为V_OP_NM_MA 时返回"
@@ -43,8 +45,9 @@ class TransportCodeGetBusinessViewResponse(BaseResponse):
 
 
 class CheckRealNameInfoRequest(BaseRequest):
-    openid: str = Field(
-        description="用户在业务方下的openid，与申请权限时提供的业务方的小程序appid保持一致。"
+    open_id: str = Field(
+        alias="openid",
+        description="用户在业务方下的openid，与申请权限时提供的业务方的小程序appid保持一致。",
     )
     real_name: str = Field(description="需要校验的姓名。")
     cred_id: str = Field(description="需要校验的证件号。")
@@ -53,7 +56,7 @@ class CheckRealNameInfoRequest(BaseRequest):
 
 
 class CityServiceSendMsgDataRequest(BaseRequest):
-    openid: str = Field(description="用户唯一标识。")
+    open_id: str = Field(alias="openid", description="用户唯一标识。")
     biz_template_id: str = Field(description="城市服务分配给公众号的模板id。")
     result_page_style_id: Optional[str] = Field(
         None, description="结果页样式id，含结果页必填。"

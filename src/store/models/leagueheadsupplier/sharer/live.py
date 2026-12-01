@@ -136,7 +136,7 @@ class GetPromoterLiveStatsResponse(BaseResponse):
 
 
 class GetLiveCommissionProductListRequest(BaseRequest):
-    talent_appid: str = Field(description="带货者的 appid。")
+    talent_app_id: str = Field(alias="talent_appid", description="带货者的 appid。")
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
@@ -144,34 +144,37 @@ class GetLiveCommissionProductListRequest(BaseRequest):
 
 
 class GetLiveNoticeRecordListRequest(BaseRequest):
-    talent_appid: str = Field(description="带货者的 appid。")
+    talent_app_id: str = Field(alias="talent_appid", description="带货者的 appid。")
 
 
 class GetLiveNoticeRecordQrCodeRequest(BaseRequest):
-    talent_appid: str = Field(description="带货者的 appid。")
+    talent_app_id: str = Field(alias="talent_appid", description="带货者的 appid。")
     notice_id: str = Field(description="直播预约 id。")
-    sharer_appid: str = Field(description="推客的 appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客的 appid。")
 
 
 class GetLiveNoticeReservationInfoRequest(BaseRequest):
     live_notice_id: str = Field(description="直播预约id。")
-    sharer_appid: str = Field(description="推客 appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客 appid。")
 
 
 class GetLiveRecordListRequest(BaseRequest):
-    talent_appid: str = Field(description="带货者的 appid。")
-    mini_program_appid: str = Field(
-        description="需要挂载的小程序appid【要和机构绑定】。"
+    talent_app_id: str = Field(alias="talent_appid", description="带货者的 appid。")
+    mini_program_app_id: str = Field(
+        alias="mini_program_appid",
+        description="需要挂载的小程序appid【要和机构绑定】。",
     )
-    sharer_appid: Optional[str] = Field(
-        None, description="推客appid【为了生成某个推客推广的 link】。"
+    sharer_app_id: Optional[str] = Field(
+        None,
+        alias="sharer_appid",
+        description="推客appid【为了生成某个推客推广的 link】。",
     )
 
 
 class GetLiveRecordQrCodeRequest(BaseRequest):
-    talent_appid: str = Field(description="带货者的 appid。")
+    talent_app_id: str = Field(alias="talent_appid", description="带货者的 appid。")
     export_id: str = Field(description="直播 id。")
-    sharer_appid: str = Field(description="推客的 appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客的 appid。")
 
 
 class GetShopLiveCommissionProductListRequest(BaseRequest):
@@ -179,7 +182,7 @@ class GetShopLiveCommissionProductListRequest(BaseRequest):
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
     page_size: int = Field(le=10, description="一页获取多少个商品，最大 10。")
-    shop_appid: str = Field(description="小店的 appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店的 appid。")
     promoter_id: str = Field(
         description="关联账号的id，可从获取合作小店的关联账号列表中获取。"
     )
@@ -187,7 +190,7 @@ class GetShopLiveCommissionProductListRequest(BaseRequest):
 
 
 class GetShopLiveNoticeRecordListRequest(BaseRequest):
-    shop_appid: str = Field(description="小店的 appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店的 appid。")
     promoter_id: str = Field(
         description="关联账号的id，可从获取合作小店的关联账号列表中获取。"
     )
@@ -195,67 +198,71 @@ class GetShopLiveNoticeRecordListRequest(BaseRequest):
 
 
 class GetShopLiveNoticeRecordQrCodeRequest(BaseRequest):
-    shop_appid: str = Field(description="小店的 appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店的 appid。")
     promoter_id: str = Field(
         description="关联账号的id，可从获取合作小店的关联账号列表中获取。"
     )
     notice_id: str = Field(description="直播预约 id。")
-    sharer_appid: str = Field(description="推客的 appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客的 appid。")
     promoter_type: int = Field(description="关联账号类型【需要是视频号】。")
 
 
 class GetShopLiveRecordListRequest(BaseRequest):
-    shop_appid: str = Field(description="小店的 appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店的 appid。")
     promoter_id: str = Field(
         description="关联账号的id，可从获取合作小店的关联账号列表中获取。"
     )
-    mini_program_appid: str = Field(
-        description="需要挂载的小程序appid【要和机构绑定】。"
+    mini_program_app_id: str = Field(
+        alias="mini_program_appid",
+        description="需要挂载的小程序appid【要和机构绑定】。",
     )
-    sharer_appid: Optional[str] = Field(
-        None, description="推客appid【为了生成某个推客推广的 link】。"
+    sharer_app_id: Optional[str] = Field(
+        None,
+        alias="sharer_appid",
+        description="推客appid【为了生成某个推客推广的 link】。",
     )
     promoter_type: int = Field(description="关联账号类型【需要是视频号】。")
 
 
 class GetShopLiveRecordQrCodeRequest(BaseRequest):
-    shop_appid: str = Field(description="小店的 appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店的 appid。")
     promoter_id: str = Field(
         description="关联账号的id，可从获取合作小店的关联账号列表中获取。"
     )
     export_id: str = Field(description="直播 id。")
-    sharer_appid: str = Field(description="推客的 appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客的 appid。")
     promoter_type: int = Field(description="关联账号类型【需要是视频号】。")
 
 
 class GetShopLiveNoticePromoterShareLinkRequest(BaseRequest):
-    shop_appid: str = Field(description="小店的 appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店的 appid。")
     promoter_id: str = Field(
         description="关联账号的id，可从获取合作小店的关联账号列表中获取。"
     )
     promoter_type: int = Field(description="关联账号类型【需要是视频号】。")
     notice_id: str = Field(description="直播预约 id。")
-    sharer_appid: str = Field(description="推客的 appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客的 appid。")
 
 
 class GetLiveNoticePromoterShareLinkRequest(BaseRequest):
-    mini_program_appid: str = Field(
-        description="需要挂在的小程序 appid【需要和机构绑定】。"
+    mini_program_app_id: str = Field(
+        alias="mini_program_appid",
+        description="需要挂在的小程序 appid【需要和机构绑定】。",
     )
     notice_id: str = Field(description="直播预约id。")
-    talent_appid: str = Field(description="带货者的 appid。")
-    sharer_appid: str = Field(description="推客appid。")
+    talent_app_id: str = Field(alias="talent_appid", description="带货者的 appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客appid。")
 
 
 class GetLiveNoticeStatsRequest(BaseRequest):
-    sharer_appid: str = Field(description="推客appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客appid。")
     live_notice_id: str = Field(description="直播预告ID。")
     start_time: int = Field(description="开始时间戳(秒)。")
     end_time: int = Field(description="结束时间戳(秒)。")
 
 
 class GetPromoterLiveStatsRequest(BaseRequest):
-    sharer_appid: str = Field(description="推客appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客appid。")
     live_id: str = Field(description="直播ID。")
     start_time: int = Field(description="查询范围的开始时间戳(秒)。")
     end_time: int = Field(description="查询范围的结束时间戳(秒)。")

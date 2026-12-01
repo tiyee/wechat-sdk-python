@@ -25,13 +25,17 @@ class GetPromoterRegisterAndBindStatusResponse(BaseResponse):
     bind_query_string: Optional[str] = Field(
         None, description="绑定时需要的queryString参数"
     )
-    sharer_appid: Optional[str] = Field(
-        None, description="如果推客和机构已经绑定，就返回对应推客的 appid"
+    sharer_app_id: Optional[str] = Field(
+        None,
+        alias="sharer_appid",
+        description="如果推客和机构已经绑定，就返回对应推客的 appid",
     )
 
 
 class GetBindSharerListSharerInfoList(BaseResponse):
-    sharer_appid: Optional[str] = Field(None, description="推客的 appid")
+    sharer_app_id: Optional[str] = Field(
+        None, alias="sharer_appid", description="推客的 appid"
+    )
     bind_time: Optional[int] = Field(None, description="绑定时间戳")
     commission_ratio: Optional[JSONNumber] = Field(None, description="分佣比例")
     commission_type: Optional[int] = Field(
@@ -49,7 +53,9 @@ class GetBindSharerListResponse(BaseResponse):
 
 
 class GetBindShopListShopList(BaseResponse):
-    shop_appid: Optional[str] = Field(None, description="小店的 appid")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="小店的 appid"
+    )
     bind_time: Optional[int] = Field(None, description="绑定时间")
     shop_nickname: Optional[str] = Field(None, description="小店的名称")
     shop_head_img: Optional[str] = Field(None, description="小店的头像")
@@ -82,15 +88,17 @@ class GetBindShopPromoterListResponse(BaseResponse):
 
 
 class GetBindTalentListTalentList(BaseResponse):
-    talent_appid: Optional[str] = Field(None, description="带货者的id")
+    talent_app_id: Optional[str] = Field(
+        None, alias="talent_appid", description="带货者的id"
+    )
     bind_time: Optional[int] = Field(None, description="绑定时间")
     talent_nickname: Optional[str] = Field(None, description="带货者的昵称")
     talent_head_img: Optional[str] = Field(None, description="带货者的头像")
     related_finder_exportname_list: Optional[list[str]] = Field(
         None, description="关联的视频号username"
     )
-    related_mp_biz_appid_list: Optional[list[str]] = Field(
-        None, description="关联的公众号appid"
+    related_mp_biz_app_id_list: Optional[list[str]] = Field(
+        None, alias="related_mp_biz_appid_list", description="关联的公众号appid"
     )
 
 
@@ -103,9 +111,13 @@ class GetBindTalentListResponse(BaseResponse):
 
 
 class GetPromoterRegisterAndBindStatusRequest(BaseRequest):
-    sharer_openid: Optional[str] = Field(None, description="推客在小程序中的 openid。")
-    sharer_appid: Optional[str] = Field(
-        None, description="推客在微信电商平台注册的身份标识，和 sharer_openid 二选一。"
+    sharer_open_id: Optional[str] = Field(
+        None, alias="sharer_openid", description="推客在小程序中的 openid。"
+    )
+    sharer_app_id: Optional[str] = Field(
+        None,
+        alias="sharer_appid",
+        description="推客在微信电商平台注册的身份标识，和 sharer_openid 二选一。",
     )
     is_simple_register: bool = Field(
         description="是否简易注册。简易注册允许推客使用机构自行分佣；使用平台分佣时，推客须开通商户号作为收款账户。"
@@ -113,7 +125,9 @@ class GetPromoterRegisterAndBindStatusRequest(BaseRequest):
 
 
 class SetSharerCommissionInfoRequest(BaseRequest):
-    sharer_appid: str = Field(description="推客在微信电商平台注册的身份标识。")
+    sharer_app_id: str = Field(
+        alias="sharer_appid", description="推客在微信电商平台注册的身份标识。"
+    )
     commission_ratio: int = Field(
         ge=100000,
         le=1000000,
@@ -129,16 +143,18 @@ class GetBindSharerListRequest(BaseRequest):
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
     page_size: int = Field(le=20, description="一页获取多少个推客，最大 20。")
-    sharer_appid: Optional[str] = Field(
-        None, description="查询某个推客，传入推客的appid。"
+    sharer_app_id: Optional[str] = Field(
+        None, alias="sharer_appid", description="查询某个推客，传入推客的appid。"
     )
-    sharer_openid: Optional[str] = Field(
-        None, description="查询某个推客，传入推客的小程序openid。"
+    sharer_open_id: Optional[str] = Field(
+        None,
+        alias="sharer_openid",
+        description="查询某个推客，传入推客的小程序openid。",
     )
 
 
 class MmecPromoterHeadSupplierUnbindPromoterRequest(BaseRequest):
-    sharer_appid: str = Field(description="推客的appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客的appid。")
 
 
 class GetBindShopListRequest(BaseRequest):
@@ -153,7 +169,7 @@ class GetBindShopPromoterListRequest(BaseRequest):
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
     page_size: int = Field(le=10, description="一页获取多少个关联账号，最大 10。")
-    shop_appid: str = Field(description="小店appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店appid。")
 
 
 class GetBindTalentListRequest(BaseRequest):
@@ -161,6 +177,6 @@ class GetBindTalentListRequest(BaseRequest):
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
     page_size: int = Field(le=10, description="一页获取多少个合作带货者，最大 10。")
-    talent_appid: Optional[str] = Field(
-        None, description="查询某个合作的带货者 appid。"
+    talent_app_id: Optional[str] = Field(
+        None, alias="talent_appid", description="查询某个合作的带货者 appid。"
     )

@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.auth import (
     GetTicketParams,
@@ -47,9 +47,10 @@ class InvoiceAuthAPI(OfficialAccountAPI):
             result_processor=response_parser(GetTicketResponse),
         )
 
+    @renamed_keywords(s_pappid="sp_app_id")
     @validate_request
     def invoice_biz_get_auth_data(
-        self, order_id: str, s_pappid: str
+        self, order_id: str, sp_app_id: str
     ) -> InvoiceBizGetAuthDataResponse:
         """接口英文名：invoiceBizGetAuthData
 
@@ -57,8 +58,8 @@ class InvoiceAuthAPI(OfficialAccountAPI):
 
         :param order_id: 订单order_id。
         :type order_id: str
-        :param s_pappid: 财政局id。
-        :type s_pappid: str
+        :param sp_app_id: 财政局id。
+        :type sp_app_id: str
         :returns: InvoiceBizGetAuthDataResponse 对象，包含 invoice_status、auth_time。
         :rtype: InvoiceBizGetAuthDataResponse
 
@@ -72,15 +73,16 @@ class InvoiceAuthAPI(OfficialAccountAPI):
             "POST",
             "/card/invoice/getauthdata",
             json=InvoiceBizGetAuthDataRequest(
-                order_id=order_id, s_pappid=s_pappid
+                order_id=order_id, s_pappid=sp_app_id
             ).to_payload(),
             result_processor=response_parser(InvoiceBizGetAuthDataResponse),
         )
 
+    @renamed_keywords(s_pappid="sp_app_id")
     @validate_request
     def invoice_biz_reject_insert(
         self,
-        s_pappid: str,
+        sp_app_id: str,
         order_id: str,
         reason: str,
         *,
@@ -90,8 +92,8 @@ class InvoiceAuthAPI(OfficialAccountAPI):
 
         该接口用于拒绝指定订单的开票请求并告知用户原因。
 
-        :param s_pappid: 开票平台在微信上的标识，由开票平台告知商户。
-        :type s_pappid: str
+        :param sp_app_id: 开票平台在微信上的标识，由开票平台告知商户。
+        :type sp_app_id: str
         :param order_id: 订单 id。
         :type order_id: str
         :param reason: 商家解释拒绝开票的原因，如重复开票，抬头无效、已退货无法开票等。
@@ -111,17 +113,18 @@ class InvoiceAuthAPI(OfficialAccountAPI):
             "POST",
             "/card/invoice/rejectinsert",
             json=InvoiceBizRejectInsertRequest(
-                s_pappid=s_pappid, order_id=order_id, reason=reason, url=url
+                s_pappid=sp_app_id, order_id=order_id, reason=reason, url=url
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
 
 class AuthAPI(InvoiceAuthAPI):
+    @renamed_keywords(s_pappid="sp_app_id")
     @validate_request
     def invoice_biz_get_auth_url(
         self,
-        s_pappid: str,
+        sp_app_id: str,
         order_id: str,
         money: int,
         timestamp: int,
@@ -135,8 +138,8 @@ class AuthAPI(InvoiceAuthAPI):
 
         该接口用于根据订单和开票平台信息获取用户开票授权页链接。
 
-        :param s_pappid: 开票平台在微信的标识号，商户需要找开票平台提供。
-        :type s_pappid: str
+        :param sp_app_id: 开票平台在微信的标识号，商户需要找开票平台提供。
+        :type sp_app_id: str
         :param order_id: 订单id，在商户内单笔开票请求的唯一识别号。
         :type order_id: str
         :param money: 订单金额，以分为单位。
@@ -162,7 +165,7 @@ class AuthAPI(InvoiceAuthAPI):
             "POST",
             "/card/invoice/getauthurl",
             json=InvoiceBizGetAuthUrlRequest(
-                s_pappid=s_pappid,
+                s_pappid=sp_app_id,
                 order_id=order_id,
                 money=money,
                 timestamp=timestamp,

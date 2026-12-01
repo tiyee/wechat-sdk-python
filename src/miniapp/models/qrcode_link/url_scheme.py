@@ -26,7 +26,7 @@ class GenerateSchemeResponse(BaseResponse):
 
 
 class QuerySchemeSchemeInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="小程序 appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序 appid")
     path: Optional[str] = Field(None, description="小程序页面路径")
     query: Optional[str] = Field(None, description="小程序页面query")
     create_time: Optional[int] = Field(None, description="创建时间，为 Unix 时间戳")

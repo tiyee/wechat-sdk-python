@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -7,7 +9,7 @@ from wechat_sdk.core.models import JSONObject, JSONValue, StatusResponse
 class BatchUpdateBody(TypedDict, total=False):
     """编辑表格内容的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     requests: Required[list[JSONObject]]
 
 
@@ -20,7 +22,7 @@ class BatchUpdateResponse(StatusResponse):
 class GetSheetPropertiesBody(TypedDict, total=False):
     """获取表格行列信息的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
 
 
 class GetSheetPropertiesResponse(StatusResponse):
@@ -32,7 +34,7 @@ class GetSheetPropertiesResponse(StatusResponse):
 class GetSheetRangeDataBody(TypedDict, total=False):
     """获取表格数据的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     range: Required[str]
 

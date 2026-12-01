@@ -144,9 +144,11 @@ class GetUserCouponUserCoupon(BaseResponse):
 
 
 class GetUserCouponResponse(BaseResponse):
-    openid: Optional[str] = Field(None, description="用户 openid")
-    unionid: Optional[str] = Field(
-        None, description="用户 unionid，小店接入 open 平台后生成的用户券会返回"
+    open_id: Optional[str] = Field(None, alias="openid", description="用户 openid")
+    union_id: Optional[str] = Field(
+        None,
+        alias="unionid",
+        description="用户 unionid，小店接入 open 平台后生成的用户券会返回",
     )
     user_coupon: Optional[GetUserCouponUserCoupon] = Field(
         None, description="用户优惠券详情"
@@ -197,11 +199,11 @@ class GetCouponListRequest(BaseRequest):
 
 class GetUserCouponRequest(BaseRequest):
     user_coupon_id: str = Field(description="用户优惠券 ID。")
-    openid: str = Field(description="用户 openid。")
+    open_id: str = Field(alias="openid", description="用户 openid。")
 
 
 class GetUserCouponListRequest(BaseRequest):
-    openid: str = Field(description="用户 openid。")
+    open_id: str = Field(alias="openid", description="用户 openid。")
     status: Optional[int] = Field(None, description="优惠券状态，不填时获取所有状态。")
     page: int = Field(description="页码。")
     page_size: int = Field(description="每页数量。")

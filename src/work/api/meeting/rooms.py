@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import JSONValue, StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.meeting.rooms import (
     BookBody,
@@ -36,7 +37,7 @@ class RoomsAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BookBody]
         :returns: BookResponse 对象，保留微信返回的业务字段。
         :rtype: BookResponse
@@ -58,7 +59,7 @@ class RoomsAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CallBody]
         :returns: CallResponse 对象，保留微信返回的业务字段。
         :rtype: CallResponse
@@ -78,7 +79,7 @@ class RoomsAPI(WorkAPI):
 
         该接口用于取消呼叫Rooms会议室。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelCallBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -97,7 +98,7 @@ class RoomsAPI(WorkAPI):
 
         该接口用于获取Rooms会议室配置项。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetConfigBody]
         :returns: GetConfigResponse 对象，保留微信返回的业务字段。
         :rtype: GetConfigResponse
@@ -118,7 +119,7 @@ class RoomsAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetInfoBody]
         :returns: GetInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetInfoResponse
@@ -159,7 +160,7 @@ class RoomsAPI(WorkAPI):
 
         该接口用于获取Rooms会议室应答状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetResponseStatusBody]
         :returns: GetResponseStatusResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponseStatusResponse
@@ -180,7 +181,7 @@ class RoomsAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListBody]
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
@@ -190,7 +191,7 @@ class RoomsAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/meeting/rooms/list",
-            json=fields,
+            json=wire_body(ListBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(ListResponse),
         )
@@ -204,7 +205,7 @@ class RoomsAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListControllersBody]
         :returns: ListControllersResponse 对象，保留微信返回的业务字段。
         :rtype: ListControllersResponse
@@ -214,7 +215,7 @@ class RoomsAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/meeting/rooms/list_controllers",
-            json=fields,
+            json=wire_body(ListControllersBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(ListControllersResponse),
         )
@@ -226,7 +227,7 @@ class RoomsAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListDevicesBody]
         :returns: ListDevicesResponse 对象，保留微信返回的业务字段。
         :rtype: ListDevicesResponse
@@ -236,7 +237,7 @@ class RoomsAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/meeting/rooms/list_devices",
-            json=fields,
+            json=wire_body(ListDevicesBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(ListDevicesResponse),
         )
@@ -248,7 +249,7 @@ class RoomsAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListMeetingsBody]
         :returns: ListMeetingsResponse 对象，保留微信返回的业务字段。
         :rtype: ListMeetingsResponse
@@ -258,7 +259,7 @@ class RoomsAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/meeting/rooms/list_meetings",
-            json=fields,
+            json=wire_body(ListMeetingsBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(ListMeetingsResponse),
         )
@@ -270,7 +271,7 @@ class RoomsAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ReleaseBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

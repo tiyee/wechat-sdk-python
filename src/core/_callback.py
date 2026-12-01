@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-from .request import JSON
+from .request import JSON, renamed_keywords
 
 DEFAULT_CALLBACK_MAX_SKEW_SECONDS = 300
 
@@ -70,11 +70,12 @@ def encode_xml(data: JSON) -> bytes:
 class CallbackProtocol:
     """Account-bound verification and encryption for WeChat push messages."""
 
+    @renamed_keywords(appid="app_id")
     def __init__(
         self,
         token: str,
         *,
-        appid: str = "",
+        app_id: str = "",
         encoding_aes_key: Optional[str] = None,
         callback_max_skew_seconds: int = DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
     ):
@@ -84,11 +85,11 @@ class CallbackProtocol:
             raise ValueError("callback_max_skew_seconds must be a non-negative integer")
         self._max_skew_seconds = callback_max_skew_seconds
         self._token = token
-        self._appid = appid.encode()
+        self._app_id = app_id.encode()
         self._key = None
         if encoding_aes_key is not None:
             self._key = base64.b64decode(encoding_aes_key + "=", validate=True)
-            if len(self._key) != 32 or not appid:
+            if len(self._key) != 32 or not app_id:
                 raise ValueError("Secure callbacks require AppID and a 32-byte key")
 
     @property
@@ -135,14 +136,14 @@ class CallbackProtocol:
         unpadder = padding.PKCS7(256).unpadder()
         plain = unpadder.update(padded) + unpadder.finalize()
         end = 20 + int.from_bytes(plain[16:20], "big")
-        if len(plain) < 20 or plain[end:] != self._appid:
+        if len(plain) < 20 or plain[end:] != self._app_id:
             raise ValueError("Invalid encrypted callback recipient")
         return plain[20:end]
 
     def seal(self, body: bytes, nonce: str) -> JSON:
         if self._key is None:
             raise ValueError("Configure a callback encryption key")
-        plain = os.urandom(16) + len(body).to_bytes(4, "big") + body + self._appid
+        plain = os.urandom(16) + len(body).to_bytes(4, "big") + body + self._app_id
         padder = padding.PKCS7(256).padder()
         padded = padder.update(plain) + padder.finalize()
         encryptor = Cipher(

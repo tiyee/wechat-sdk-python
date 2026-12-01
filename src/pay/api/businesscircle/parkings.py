@@ -1,19 +1,20 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import PayResource
 from wechat_sdk.pay.models.businesscircle.parkings import EmptyResponse, SyncRequest
 
 
 class ParkingsAPI(PayResource):
+    @renamed_keywords(sub_mchid="sub_mch_id", brandid="brand_id", openid="open_id")
     @validate_request
     def sync(
         self,
         *,
-        sub_mchid: Optional[str] = None,
-        brandid: int,
-        openid: str,
+        sub_mch_id: Optional[str] = None,
+        brand_id: int,
+        open_id: str,
         plate_number: str,
         state: str,
         time: str,
@@ -22,12 +23,12 @@ class ParkingsAPI(PayResource):
 
         该接口用于商圈会员停车状态同步。
 
-        :param sub_mchid: 子商户号。
-        :type sub_mchid: Optional[str]
-        :param brandid: 品牌ID。
-        :type brandid: int
-        :param openid: 用户标识。
-        :type openid: str
+        :param sub_mch_id: 子商户号。
+        :type sub_mch_id: Optional[str]
+        :param brand_id: 品牌ID。
+        :type brand_id: int
+        :param open_id: 用户标识。
+        :type open_id: str
         :param plate_number: 车牌号。
         :type plate_number: str
         :param state: 状态。
@@ -43,10 +44,10 @@ class ParkingsAPI(PayResource):
             "POST",
             "/v3/businesscircle/parkings",
             json=SyncRequest(
-                sub_mchid=sub_mchid,
-                brandid=brandid,
+                sub_mchid=sub_mch_id,
+                brandid=brand_id,
                 appid=self.client._require_credential("app_id"),
-                openid=openid,
+                openid=open_id,
                 plate_number=plate_number,
                 state=state,
                 time=time,

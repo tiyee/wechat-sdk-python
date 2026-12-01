@@ -38,8 +38,8 @@ class QrCodeJumpGetResponse(BaseResponse):
 
 class QrCodeJumpAddRequest(BaseRequest):
     prefix: str = Field(description="二维码规则。")
-    appid: Optional[str] = Field(
-        None, description="扫了服务号二维码之后要跳转的小程序的appid。"
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="扫了服务号二维码之后要跳转的小程序的appid。"
     )
     path: str = Field(description="小程序功能页面。")
     is_edit: int = Field(
@@ -62,11 +62,11 @@ class QrCodeJumpAddRequest(BaseRequest):
 
 class QrCodeJumpDeleteRequest(BaseRequest):
     prefix: str = Field(description="二维码规则。")
-    appid: Optional[str] = Field(None, description="小程序appid。")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序appid。")
 
 
 class QrCodeJumpGetRequest(BaseRequest):
-    appid: Optional[str] = Field(None, description="小程序的appid。")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序的appid。")
     get_type: Optional[int] = Field(
         0,
         description="默认值为0。 0：查询最近新增 10000 条（数量大建议用1或者2）；1：prefix查询；2：分页查询，按新增顺序返回。获取“扫服务号二维码打开小程序”已设置的二维码规则才需要传这个参数。",

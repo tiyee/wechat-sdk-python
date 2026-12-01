@@ -10,8 +10,10 @@ class EcsGetProductCardInfoResponse(BaseResponse):
     product_key: Optional[str] = Field(
         None, description="商品 key，部分文章类型插入商品卡片需要该 key"
     )
-    DOM: Optional[str] = Field(
-        None, description="商品卡DOM结构，多数文章类型插入商品卡片需要DOM结构"
+    dom: Optional[str] = Field(
+        None,
+        alias="DOM",
+        description="商品卡DOM结构，多数文章类型插入商品卡片需要DOM结构",
     )
 
 

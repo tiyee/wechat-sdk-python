@@ -6,14 +6,18 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject, JSONVa
 
 
 class GetOrderParams(BaseRequest):
-    sp_mchid: str = Field(min_length=1, description="服务商商户号")
-    sub_mchid: str = Field(min_length=1, description="子商户商户号")
+    sp_mch_id: str = Field(alias="sp_mchid", min_length=1, description="服务商商户号")
+    sub_mch_id: str = Field(alias="sub_mchid", min_length=1, description="子商户商户号")
     business_product_id: int = Field(description="平台产品ID")
 
 
 class PayPayer(BaseResponse):
-    sp_openid: Optional[str] = Field(None, description="公众下的openid")
-    sub_openid: Optional[str] = Field(None, description="子公众下的openid")
+    sp_open_id: Optional[str] = Field(
+        None, alias="sp_openid", description="公众下的openid"
+    )
+    sub_open_id: Optional[str] = Field(
+        None, alias="sub_openid", description="子公众下的openid"
+    )
 
 
 class PayAmount(BaseResponse):
@@ -24,10 +28,12 @@ class PayAmount(BaseResponse):
 
 
 class PayResponse(BaseResponse):
-    sp_appid: str = Field(description="服务商公众号appid")
-    sp_mchid: str = Field(description="服务商商户号")
-    sub_appid: Optional[str] = Field(None, description="子商户公众号appid")
-    sub_mchid: str = Field(description="子商户商户号")
+    sp_app_id: str = Field(alias="sp_appid", description="服务商公众号appid")
+    sp_mch_id: str = Field(alias="sp_mchid", description="服务商商户号")
+    sub_app_id: Optional[str] = Field(
+        None, alias="sub_appid", description="子商户公众号appid"
+    )
+    sub_mch_id: str = Field(alias="sub_mchid", description="子商户商户号")
     payer: Optional[PayPayer] = Field(None, description="支付用户信息")
     amount: Optional[PayAmount] = Field(None, description="金额信息")
     promotion_detail: Optional[list[JSONValue]] = Field(None, description="优惠信息")
@@ -47,10 +53,12 @@ class PayResponse(BaseResponse):
 
 
 class GetOrderResponse(BaseResponse):
-    sp_appid: str = Field(description="服务商公众号appid")
-    sp_mchid: str = Field(description="服务商商户号")
-    sub_appid: Optional[str] = Field(None, description="子商户公众号appid")
-    sub_mchid: str = Field(description="子商户商户号")
+    sp_app_id: str = Field(alias="sp_appid", description="服务商公众号appid")
+    sp_mch_id: str = Field(alias="sp_mchid", description="服务商商户号")
+    sub_app_id: Optional[str] = Field(
+        None, alias="sub_appid", description="子商户公众号appid"
+    )
+    sub_mch_id: str = Field(alias="sub_mchid", description="子商户商户号")
     payer: Optional[PayPayer] = Field(None, description="支付用户信息")
     amount: Optional[PayAmount] = Field(None, description="金额信息")
     promotion_detail: Optional[list[JSONValue]] = Field(None, description="优惠信息")
@@ -71,9 +79,9 @@ class GetOrderResponse(BaseResponse):
 
 class PayRequest(BaseRequest):
     auth_code: str = Field(description="微信刷脸 SDK 返回的扣款凭证。")
-    sp_appid: str = Field(description="sp_appid")
-    sp_mchid: str = Field(description="sp_mchid")
-    sub_mchid: str = Field(description="子商户商户号。")
+    sp_app_id: str = Field(alias="sp_appid", description="sp_appid")
+    sp_mch_id: str = Field(alias="sp_mchid", description="sp_mchid")
+    sub_mch_id: str = Field(alias="sub_mchid", description="子商户商户号。")
     amount: JSONObject = Field(
         description='订单金额对象，total（int）为总金额，单位分；currency（str）填写 "CNY"。'
     )
@@ -86,7 +94,9 @@ class PayRequest(BaseRequest):
     business: JSONObject = Field(
         description="business_product_id（int）为项目类型，2 表示 K12，11 表示企业团餐。"
     )
-    sub_appid: Optional[str] = Field(None, description="子商户公众号appid。")
+    sub_app_id: Optional[str] = Field(
+        None, alias="sub_appid", description="子商户公众号appid。"
+    )
     goods_tag: Optional[str] = Field(None, description="优惠标记。")
     settle_info: Optional[JSONObject] = Field(
         None, description="结算配置对象，可用 profit_sharing（bool）指定是否分账。"

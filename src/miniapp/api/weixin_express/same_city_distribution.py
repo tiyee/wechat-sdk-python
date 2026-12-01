@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.same_city_distribution import (
@@ -35,12 +35,13 @@ from wechat_sdk.miniapp.models.weixin_express.same_city_distribution import (
 
 
 class SameCityDistributionAPI(MiniAppAPI):
+    @renamed_keywords(user_openid="user_open_id")
     @validate_request
     def intracity_add_order(
         self,
         wx_store_id: str,
         store_order_id: str,
-        user_openid: str,
+        user_open_id: str,
         user_lng: int,
         user_lat: int,
         user_address: str,
@@ -62,8 +63,8 @@ class SameCityDistributionAPI(MiniAppAPI):
         :type wx_store_id: str
         :param store_order_id: 门店订单编号。
         :type store_order_id: str
-        :param user_openid: 收货用户openid。
-        :type user_openid: str
+        :param user_open_id: 收货用户openid。
+        :type user_open_id: str
         :param user_lng: 收货用户地址经度。
         :type user_lng: int
         :param user_lat: 收货用户地址维度。
@@ -108,7 +109,7 @@ class SameCityDistributionAPI(MiniAppAPI):
             json=IntracityAddOrderRequest(
                 wx_store_id=wx_store_id,
                 store_order_id=store_order_id,
-                user_openid=user_openid,
+                user_openid=user_open_id,
                 user_lng=user_lng,
                 user_lat=user_lat,
                 user_address=user_address,

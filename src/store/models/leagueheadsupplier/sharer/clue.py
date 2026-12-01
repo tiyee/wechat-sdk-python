@@ -7,7 +7,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class GetClueCommssionClueClueDetailShopInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="所属小店appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="所属小店appid")
 
 
 class GetClueCommssionClueClueDetailProductInfo(BaseResponse):
@@ -24,9 +24,13 @@ class GetClueCommssionClueClueDetailOrderInfo(BaseResponse):
 
 
 class GetClueCommssionClueClueDetailSharerInfo(BaseResponse):
-    sharer_appid: Optional[str] = Field(None, description="推客appid")
+    sharer_app_id: Optional[str] = Field(
+        None, alias="sharer_appid", description="推客appid"
+    )
     nickname: Optional[str] = Field(None, description="推客昵称")
-    opensharerid: Optional[str] = Field(None, description="分享者和机构的关系信息")
+    open_sharer_id: Optional[str] = Field(
+        None, alias="opensharerid", description="分享者和机构的关系信息"
+    )
 
 
 class GetClueCommssionClueClueDetailBuyerInfo(BaseResponse):
@@ -102,9 +106,13 @@ class GetClueRequest(BaseRequest):
 
 
 class GetClueListRequest(BaseRequest):
-    appid: Optional[str] = Field(None, description="线索订单所属小店appid。")
-    sharer_appid: Optional[str] = Field(
-        None, description="用于查询推客，或者达人平台产生的订单数据。"
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="线索订单所属小店appid。"
+    )
+    sharer_app_id: Optional[str] = Field(
+        None,
+        alias="sharer_appid",
+        description="用于查询推客，或者达人平台产生的订单数据。",
     )
     create_time_range: JSONObject = Field(description="佣金单创建时间范围。")
     page_size: int = Field(le=100, description="单页数量（不超过100）。")

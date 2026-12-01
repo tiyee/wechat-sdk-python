@@ -9,7 +9,7 @@ from wechat_sdk.channels.models.locallife.useing import (
     GetVoucherRequest,
     GetVoucherResponse,
 )
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 
 
@@ -46,11 +46,12 @@ class UseingAPI(ChannelsAPI):
             result_processor=response_parser(GetVoucherResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def find_voucher(
         self,
         *,
-        openid: str,
+        open_id: str,
         page_size: int,
         page_ctx: str,
         status: Optional[int] = None,
@@ -59,8 +60,8 @@ class UseingAPI(ChannelsAPI):
 
         该接口用于查询用户的团购优惠列表。
 
-        :param openid: 用户openid。
-        :type openid: str
+        :param open_id: 用户openid。
+        :type open_id: str
         :param page_size: 页大小值限制: 1 ≤ value ≤ 50。
         :type page_size: int
         :param page_ctx: 翻页上下文，第一次请求填空，后续请求值为上次请求的返回。
@@ -76,7 +77,7 @@ class UseingAPI(ChannelsAPI):
             "POST",
             "/channels/ec/voucher/get_list",
             json=FindVoucherRequest(
-                openid=openid, status=status, page_size=page_size, page_ctx=page_ctx
+                openid=open_id, status=status, page_size=page_size, page_ctx=page_ctx
             ).to_payload(),
             result_processor=response_parser(FindVoucherResponse),
         )

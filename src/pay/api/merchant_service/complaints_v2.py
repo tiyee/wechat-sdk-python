@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import JSON, PayResource, segment
 from wechat_sdk.pay.models.merchant_service.complaints_v2 import (
@@ -19,6 +19,7 @@ from wechat_sdk.pay.models.merchant_service.complaints_v2 import (
 
 
 class ComplaintsV2API(PayResource):
+    @renamed_keywords(complainted_mchid="complainted_mch_id")
     @validate_request
     def get_complaints(
         self,
@@ -27,7 +28,7 @@ class ComplaintsV2API(PayResource):
         offset: Optional[int] = None,
         begin_date: str,
         end_date: str,
-        complainted_mchid: Optional[str] = None,
+        complainted_mch_id: Optional[str] = None,
     ) -> GetComplaintsResponse:
         """接口英文名：GET /v3/merchant-service/complaints-v2
 
@@ -41,8 +42,8 @@ class ComplaintsV2API(PayResource):
         :type begin_date: str
         :param end_date: 结束日期。
         :type end_date: str
-        :param complainted_mchid: 被诉商户号。
-        :type complainted_mchid: Optional[str]
+        :param complainted_mch_id: 被诉商户号。
+        :type complainted_mch_id: Optional[str]
         :returns: GetComplaintsResponse 对象，包含 data、limit、offset、total_count。
         :rtype: GetComplaintsResponse
 
@@ -58,7 +59,7 @@ class ComplaintsV2API(PayResource):
                     "offset": offset,
                     "begin_date": begin_date,
                     "end_date": end_date,
-                    "complainted_mchid": complainted_mchid,
+                    "complainted_mchid": complainted_mch_id,
                 },
             ),
             result_processor=response_parser(GetComplaintsResponse),
@@ -115,12 +116,13 @@ class ComplaintsV2API(PayResource):
             result_processor=response_parser(GetNegotiationHistoryResponse),
         )
 
+    @renamed_keywords(complainted_mchid="complainted_mch_id")
     @validate_request
     def respond(
         self,
         *,
         complaint_id: str,
-        complainted_mchid: str,
+        complainted_mch_id: str,
         response_content: str,
         response_images: Optional[list] = None,
         jump_url: Optional[str] = None,
@@ -133,8 +135,8 @@ class ComplaintsV2API(PayResource):
 
         :param complaint_id: 投诉单号。
         :type complaint_id: str
-        :param complainted_mchid: 被诉商户号。
-        :type complainted_mchid: str
+        :param complainted_mch_id: 被诉商户号。
+        :type complainted_mch_id: str
         :param response_content: 回复内容。
         :type response_content: str
         :param response_images: 回复图片。
@@ -159,7 +161,7 @@ class ComplaintsV2API(PayResource):
             "POST",
             f"/v3/merchant-service/complaints-v2/{segment(complaint_id)}/response",
             json=RespondRequest(
-                complainted_mchid=complainted_mchid,
+                complainted_mchid=complainted_mch_id,
                 response_content=response_content,
                 response_images=response_images,
                 jump_url=jump_url,
@@ -169,16 +171,17 @@ class ComplaintsV2API(PayResource):
             result_processor=response_parser(EmptyResponse),
         )
 
+    @renamed_keywords(complainted_mchid="complainted_mch_id")
     @validate_request
-    def complete(self, *, complaint_id: str, complainted_mchid: str) -> EmptyResponse:
+    def complete(self, *, complaint_id: str, complainted_mch_id: str) -> EmptyResponse:
         """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/complete
 
         该接口用于反馈处理完成。
 
         :param complaint_id: 投诉单号。
         :type complaint_id: str
-        :param complainted_mchid: 被诉商户号。
-        :type complainted_mchid: str
+        :param complainted_mch_id: 被诉商户号。
+        :type complainted_mch_id: str
         :returns: EmptyResponse 对象。微信支付成功响应没有包体。
         :rtype: EmptyResponse
 
@@ -187,7 +190,7 @@ class ComplaintsV2API(PayResource):
         return self._request(
             "POST",
             f"/v3/merchant-service/complaints-v2/{segment(complaint_id)}/complete",
-            json=CompleteRequest(complainted_mchid=complainted_mchid).to_payload(),
+            json=CompleteRequest(complainted_mchid=complainted_mch_id).to_payload(),
             result_processor=response_parser(EmptyResponse),
         )
 
@@ -236,12 +239,13 @@ class ComplaintsV2API(PayResource):
             result_processor=response_parser(EmptyResponse),
         )
 
+    @renamed_keywords(complainted_mchid="complainted_mch_id")
     @validate_request
     def respond_immediate_service(
         self,
         *,
         complaint_id: str,
-        complainted_mchid: str,
+        complainted_mch_id: str,
         message: JSON,
         idempotent_id: str,
     ) -> RespondImmediateServiceResponse:
@@ -251,8 +255,8 @@ class ComplaintsV2API(PayResource):
 
         :param complaint_id: 投诉单号。
         :type complaint_id: str
-        :param complainted_mchid: 被诉商户号。
-        :type complainted_mchid: str
+        :param complainted_mch_id: 被诉商户号。
+        :type complainted_mch_id: str
         :param message: 消息内容。
 
             - blocks（对象列表，消息内容）
@@ -271,7 +275,7 @@ class ComplaintsV2API(PayResource):
             "POST",
             f"/v3/merchant-service/complaints-v2/{segment(complaint_id)}/response-immediate-service",
             json=RespondImmediateServiceRequest(
-                complainted_mchid=complainted_mchid,
+                complainted_mchid=complainted_mch_id,
                 message=message,
                 idempotent_id=idempotent_id,
             ).to_payload(),

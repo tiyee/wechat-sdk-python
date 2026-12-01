@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.transaction_guarantee.complaint import (
@@ -15,24 +15,27 @@ from wechat_sdk.miniapp.models.transaction_guarantee.complaint import (
 
 
 class ComplaintAPI(MiniAppAPI):
+    @renamed_keywords(
+        complaintOrderId="complaint_order_id", mediaIdList="media_id_list"
+    )
     @validate_request
     def busi_appeal(
         self,
-        complaintOrderId: int,
+        complaint_order_id: int,
         *,
         content: Optional[str] = None,
-        mediaIdList: Optional[List[Any]] = None,
+        media_id_list: Optional[List[Any]] = None,
     ) -> StatusResponse:
         """接口英文名：busiAppeal
 
         该接口用于商家申诉。
 
-        :param complaintOrderId: 单号。
-        :type complaintOrderId: int
+        :param complaint_order_id: 单号。
+        :type complaint_order_id: int
         :param content: 回应的内容（图片数组mediaIdList跟内容content二选一）。
         :type content: Optional[str]
-        :param mediaIdList: 图片 id 列表，可参考这 新增素材（图片数组mediaIdList跟内容content二选一）。
-        :type mediaIdList: Optional[List[Any]]
+        :param media_id_list: 图片 id 列表，可参考这 新增素材（图片数组mediaIdList跟内容content二选一）。
+        :type media_id_list: Optional[List[Any]]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -46,20 +49,21 @@ class ComplaintAPI(MiniAppAPI):
             "/wxaapi/minishop/busiAppeal",
             json=BusiAppealRequest(
                 content=content,
-                complaintOrderId=complaintOrderId,
-                mediaIdList=mediaIdList,
+                complaintOrderId=complaint_order_id,
+                mediaIdList=media_id_list,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(complaintOrderId="complaint_order_id")
     @validate_request
-    def get_order_detail(self, complaintOrderId: str) -> GetOrderDetailResponse:
+    def get_order_detail(self, complaint_order_id: str) -> GetOrderDetailResponse:
         """接口英文名：getOrderDetail
 
         该接口用于查询投诉单详情。
 
-        :param complaintOrderId: 订单id。
-        :type complaintOrderId: str
+        :param complaint_order_id: 订单id。
+        :type complaint_order_id: str
         :returns: GetOrderDetailResponse 对象，包含 complaintOrder、item、returnBill。
         :rtype: GetOrderDetailResponse
 
@@ -72,32 +76,37 @@ class ComplaintAPI(MiniAppAPI):
             "GET",
             "/wxaapi/minishop/complaintOrderDetail",
             params=parse_query(
-                GetOrderDetailParams, {"complaintOrderId": complaintOrderId}
+                GetOrderDetailParams, {"complaintOrderId": complaint_order_id}
             ),
             result_processor=response_parser(GetOrderDetailResponse),
         )
 
+    @renamed_keywords(
+        complaintOrderId="complaint_order_id",
+        bussiHandle="bussi_handle",
+        mediaIdList="media_id_list",
+    )
     @validate_request
     def respond_complaint(
         self,
-        complaintOrderId: int,
-        bussiHandle: int,
+        complaint_order_id: int,
+        bussi_handle: int,
         *,
         content: Optional[str] = None,
-        mediaIdList: Optional[List[Any]] = None,
+        media_id_list: Optional[List[Any]] = None,
     ) -> StatusResponse:
         """接口英文名：respondComplaint
 
         该接口用于商家回应投诉。
 
-        :param complaintOrderId: 单号。
-        :type complaintOrderId: int
-        :param bussiHandle: 操作：1是同意和解，2是拒绝和解。
-        :type bussiHandle: int
+        :param complaint_order_id: 单号。
+        :type complaint_order_id: int
+        :param bussi_handle: 操作：1是同意和解，2是拒绝和解。
+        :type bussi_handle: int
         :param content: 回应的内容（图片数组mediaIdList跟内容content二选一）。
         :type content: Optional[str]
-        :param mediaIdList: 图片 id 列表，可参考新增素材（图片数组mediaIdList跟内容content二选一）。
-        :type mediaIdList: Optional[List[Any]]
+        :param media_id_list: 图片 id 列表，可参考新增素材（图片数组mediaIdList跟内容content二选一）。
+        :type media_id_list: Optional[List[Any]]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -111,37 +120,43 @@ class ComplaintAPI(MiniAppAPI):
             "/wxaapi/minishop/bussiRespondComplaint",
             json=RespondComplaintRequest(
                 content=content,
-                complaintOrderId=complaintOrderId,
-                mediaIdList=mediaIdList,
-                bussiHandle=bussiHandle,
+                complaintOrderId=complaint_order_id,
+                mediaIdList=media_id_list,
+                bussiHandle=bussi_handle,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(
+        complaintOrderId="complaint_order_id",
+        acceptReturn="accept_return",
+        returnId="return_id",
+        mediaIdList="media_id_list",
+    )
     @validate_request
     def submit_refund(
         self,
-        complaintOrderId: int,
-        acceptReturn: int,
-        returnId: int,
+        complaint_order_id: int,
+        accept_return: int,
+        return_id: int,
         *,
         content: Optional[str] = None,
-        mediaIdList: Optional[List[Any]] = None,
+        media_id_list: Optional[List[Any]] = None,
     ) -> StatusResponse:
         """接口英文名：submitRefund
 
         该接口用于商家提交退款凭证。
 
-        :param complaintOrderId: 单号。
-        :type complaintOrderId: int
-        :param acceptReturn: 确认是否收货（退货状态下必填）。
-        :type acceptReturn: int
-        :param returnId: 退货单号，需要通过查询投诉单详情接口获取（退货状态下必填）。
-        :type returnId: int
+        :param complaint_order_id: 单号。
+        :type complaint_order_id: int
+        :param accept_return: 确认是否收货（退货状态下必填）。
+        :type accept_return: int
+        :param return_id: 退货单号，需要通过查询投诉单详情接口获取（退货状态下必填）。
+        :type return_id: int
         :param content: 回应的内容（图片数组mediaIdList跟内容content二选一）。
         :type content: Optional[str]
-        :param mediaIdList: 图片的id list 图片 id 列表，可参考新增素材（图片数组mediaIdList跟内容content二选一）。
-        :type mediaIdList: Optional[List[Any]]
+        :param media_id_list: 图片的id list 图片 id 列表，可参考新增素材（图片数组mediaIdList跟内容content二选一）。
+        :type media_id_list: Optional[List[Any]]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -155,32 +170,35 @@ class ComplaintAPI(MiniAppAPI):
             "/wxaapi/minishop/bussiSupplyRefund",
             json=SubmitRefundRequest(
                 content=content,
-                complaintOrderId=complaintOrderId,
-                mediaIdList=mediaIdList,
-                acceptReturn=acceptReturn,
-                returnId=returnId,
+                complaintOrderId=complaint_order_id,
+                mediaIdList=media_id_list,
+                acceptReturn=accept_return,
+                returnId=return_id,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(
+        complaintOrderId="complaint_order_id", mediaIdList="media_id_list"
+    )
     @validate_request
     def supply_proof(
         self,
-        complaintOrderId: int,
+        complaint_order_id: int,
         *,
         content: Optional[str] = None,
-        mediaIdList: Optional[List[Any]] = None,
+        media_id_list: Optional[List[Any]] = None,
     ) -> StatusResponse:
         """接口英文名：supplyProof
 
         该接口用于商家补充凭证。
 
-        :param complaintOrderId: 单号。
-        :type complaintOrderId: int
+        :param complaint_order_id: 单号。
+        :type complaint_order_id: int
         :param content: 回应的内容（图片数组mediaIdList跟内容content二选一）。
         :type content: Optional[str]
-        :param mediaIdList: 图片 id 列表，可参考这 新增素材（图片数组mediaIdList跟内容content二选一）。
-        :type mediaIdList: Optional[List[Any]]
+        :param media_id_list: 图片 id 列表，可参考这 新增素材（图片数组mediaIdList跟内容content二选一）。
+        :type media_id_list: Optional[List[Any]]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -194,8 +212,8 @@ class ComplaintAPI(MiniAppAPI):
             "/wxaapi/minishop/bussiSupplyProof",
             json=SupplyProofRequest(
                 content=content,
-                complaintOrderId=complaintOrderId,
-                mediaIdList=mediaIdList,
+                complaintOrderId=complaint_order_id,
+                mediaIdList=media_id_list,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

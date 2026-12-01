@@ -861,7 +861,7 @@ class GetProductQrCodeRequest(BaseRequest):
 
 class GetProductSchemeRequest(BaseRequest):
     product_id: str = Field(description="商品 ID。")
-    from_appid: str = Field(description="来源 appid。")
+    from_app_id: str = Field(alias="from_appid", description="来源 appid。")
     expire: int = Field(description="过期时间，单位秒。")
     ext_info: Optional[str] = Field(None, description="附加信息。")
 

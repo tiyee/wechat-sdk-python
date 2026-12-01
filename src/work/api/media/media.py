@@ -89,7 +89,7 @@ class MediaAPI(WorkAPI):
 
         该接口用于查询异步任务结果。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUploadByUrlResultBody]
         :returns: GetUploadByUrlResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetUploadByUrlResultResponse
@@ -149,7 +149,7 @@ class MediaAPI(WorkAPI):
 
         该接口用于生成异步上传任务。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UploadByUrlBody]
         :returns: UploadByUrlResponse 对象，保留微信返回的业务字段。
         :rtype: UploadByUrlResponse
@@ -163,7 +163,7 @@ class MediaAPI(WorkAPI):
             result_processor=response_parser(UploadByUrlResponse),
         )
 
-    def uploadimg(self, *, media: Upload) -> UploadimgResponse:
+    def upload_img(self, *, media: Upload) -> UploadimgResponse:
         """接口英文名：uploadimg
 
         该接口用于上传图片。
@@ -179,3 +179,5 @@ class MediaAPI(WorkAPI):
             media=media,
             result_processor=response_parser(UploadimgResponse),
         )
+
+    uploadimg = upload_img

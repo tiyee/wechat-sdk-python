@@ -14,8 +14,8 @@ class MediaCheckAsyncResponse(BaseResponse):
 
 class MsgSecCheckDetail(BaseResponse):
     strategy: Optional[str] = Field(None, description="策略类型")
-    errcode: Optional[Union[int, str]] = Field(
-        None, description="错误码，仅当该值为0时，该项结果有效"
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="错误码，仅当该值为0时，该项结果有效"
     )
     suggest: Optional[str] = Field(
         None, description="建议，有risky、pass、review三种值"
@@ -47,7 +47,9 @@ class MediaCheckAsyncRequest(BaseRequest):
     media_type: int = Field(description="1:音频;2:图片。")
     version: int = Field(description="接口版本号，2.0版本为固定值2。")
     scene: int = Field(description="内容发布场景：1 资料，2 评论，3 论坛，4 社交日志。")
-    openid: str = Field(description="用户的openid（用户需在近两小时访问过小程序）。")
+    open_id: str = Field(
+        alias="openid", description="用户的openid（用户需在近两小时访问过小程序）。"
+    )
 
 
 class MsgSecCheckRequest(BaseRequest):
@@ -57,7 +59,9 @@ class MsgSecCheckRequest(BaseRequest):
     )
     version: int = Field(description="接口版本号，2.0版本为固定值2。")
     scene: int = Field(description="内容发布场景：1 资料，2 评论，3 论坛，4 社交日志。")
-    openid: str = Field(description="用户的openid（用户需在近两小时访问过小程序）。")
+    open_id: str = Field(
+        alias="openid", description="用户的openid（用户需在近两小时访问过小程序）。"
+    )
     title: Optional[str] = Field(None, description="文本标题，需使用UTF-8编码。")
     nickname: Optional[str] = Field(None, description="用户昵称，需使用UTF-8编码。")
     signature: Optional[str] = Field(

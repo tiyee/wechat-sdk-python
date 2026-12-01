@@ -6,4 +6,6 @@ from wechat_sdk.core.models import BaseResponse
 
 
 class GetTagFansData(BaseResponse):
-    openid: Optional[list[str]] = Field(None, description="粉丝 openid 列表")
+    open_id: Optional[list[str]] = Field(
+        None, alias="openid", description="粉丝 openid 列表"
+    )

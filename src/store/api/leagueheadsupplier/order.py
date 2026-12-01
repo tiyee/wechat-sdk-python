@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.order import (
@@ -34,19 +34,22 @@ class OrderAPI(StoreAPI):
             result_processor=response_parser(GetOrderResponse),
         )
 
+    @renamed_keywords(
+        appid="app_id", openfinderid="open_finder_id", sharer_appid="sharer_app_id"
+    )
     @validate_request
     def get_order_list(
         self,
         *,
         page_size: int,
-        appid: Optional[str] = None,
+        app_id: Optional[str] = None,
         finder_id: Optional[str] = None,
         next_key: Optional[str] = None,
         create_time_range: Optional[JSON] = None,
         update_time_range: Optional[JSON] = None,
         order_id: Optional[str] = None,
-        openfinderid: Optional[str] = None,
-        sharer_appid: Optional[str] = None,
+        open_finder_id: Optional[str] = None,
+        sharer_app_id: Optional[str] = None,
     ) -> GetOrderListResponse:
         """接口英文名：getorderlist
 
@@ -54,8 +57,8 @@ class OrderAPI(StoreAPI):
 
         :param page_size: 单页佣金单数（不超过30）。
         :type page_size: int
-        :param appid: 佣金单所属小店appid。
-        :type appid: Optional[str]
+        :param app_id: 佣金单所属小店appid。
+        :type app_id: Optional[str]
         :param finder_id: 视频号finder_id。
         :type finder_id: Optional[str]
         :param next_key: 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。
@@ -74,10 +77,10 @@ class OrderAPI(StoreAPI):
         :type update_time_range: Optional[JSON]
         :param order_id: 订单ID，填此参数后其他过滤参数无。
         :type order_id: Optional[str]
-        :param openfinderid: 视频号openfinderid。
-        :type openfinderid: Optional[str]
-        :param sharer_appid: 用于查询推客，或者达人平台产生的订单数据。
-        :type sharer_appid: Optional[str]
+        :param open_finder_id: 视频号openfinderid。
+        :type open_finder_id: Optional[str]
+        :param sharer_app_id: 用于查询推客，或者达人平台产生的订单数据。
+        :type sharer_app_id: Optional[str]
         :returns: GetOrderListResponse 对象，包含 list、next_key、has_more。
         :rtype: GetOrderListResponse
 
@@ -87,15 +90,15 @@ class OrderAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/order/list/get",
             json=GetOrderListRequest(
-                appid=appid,
+                appid=app_id,
                 finder_id=finder_id,
                 page_size=page_size,
                 next_key=next_key,
                 create_time_range=create_time_range,
                 update_time_range=update_time_range,
                 order_id=order_id,
-                openfinderid=openfinderid,
-                sharer_appid=sharer_appid,
+                openfinderid=open_finder_id,
+                sharer_appid=sharer_app_id,
             ).to_payload(),
             result_processor=response_parser(GetOrderListResponse),
         )

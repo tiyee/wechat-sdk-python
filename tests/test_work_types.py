@@ -13,8 +13,8 @@ from wechat_sdk.work import WorkClient
     ("method", "fields"),
     [
         ("message.update_template_card", {"template_card", "enable_id_trans"}),
-        ("kf.send_msg_on_event", {"text", "msgmenu"}),
-        ("kf.customer.upgrade_service", {"groupchat"}),
+        ("kf.send_msg_on_event", {"text", "msg_menu"}),
+        ("kf.customer.upgrade_service", {"group_chat"}),
         ("exmail.app.compose_send", {"content_type"}),
         ("wedoc.get_form_statistic", {"start_time", "end_time", "limit", "cursor"}),
         ("wedoc.smartsheet.get_fields", {"view_id", "field_ids", "field_titles"}),
@@ -60,7 +60,8 @@ def test_success_variants_are_declared_in_the_public_response_model(method, resp
     with WorkClient() as client:
         model = get_type_hints(attrgetter(method)(client))["return"]
         parsed = model.model_validate(response)
-        assert response.keys() <= model.model_fields.keys()
+        wire_names = {field.alias or name for name, field in model.model_fields.items()}
+        assert response.keys() <= wire_names
         assert parsed.model_dump(exclude_unset=True) == response
 
 
@@ -111,3 +112,64 @@ def test_legacy_keywords_only_send_the_canonical_wire_field(
             call(**required, **{old: value, new: other})
 
     assert requests == [dict(required, **{new: value})] * 3
+
+
+def test_message_keywords_and_response_attributes_use_python_names():
+    requests = []
+    payload = {"msgid": "42", "invaliduser": "unknown", "extension": 1}
+
+    def respond(request):
+        requests.append(json.loads(request.content))
+        return httpx.Response(200, json=payload)
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        app = WorkClient(http_client=http)
+        app.token_store.set("access_token", "test")
+        content = {"content": "hello", "to_user": "nested key"}
+        result = app.message.send(
+            to_user="member", to_party="1", msg_type="text", agent_id=7, text=content
+        )
+        assert result.msg_id == result.msgid == "42"
+        assert result.invalid_user == "unknown"
+        assert result.model_dump(exclude_unset=True) == payload
+        app.message.recall(msg_id=result.msg_id)
+        app.external_contact.message.send(to_party=[1], msg_type="text", text=content)
+        with pytest.raises(ValueError, match="touser"):
+            app.message.send(to_user="member", touser="other")
+
+    assert requests == [
+        {
+            "touser": "member",
+            "toparty": "1",
+            "msgtype": "text",
+            "agentid": 7,
+            "text": content,
+        },
+        {"msgid": "42"},
+        {"to_party": [1], "msgtype": "text", "text": content},
+    ]
+
+
+def test_user_info_method_and_user_id_keyword_keep_the_official_routes():
+    requests = []
+
+    def respond(request):
+        requests.append((request.url.path, dict(request.url.params)))
+        return httpx.Response(200, json={"userid": "member"})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        app = WorkClient(http_client=http)
+        app.token_store.set("access_token", "token")
+        assert app.auth.get_user_info(code="code").user_id == "member"
+        assert app.auth.getuserinfo == app.auth.get_user_info
+        assert "user_id" in signature(app.user.get).parameters
+        app.user.get(user_id="member")
+        app.user.get(userid="member")
+        with pytest.raises(TypeError):
+            app.user.get(user_id="member", userid="other")
+
+    assert requests == [
+        ("/cgi-bin/auth/getuserinfo", {"code": "code", "access_token": "token"}),
+        ("/cgi-bin/user/get", {"userid": "member", "access_token": "token"}),
+        ("/cgi-bin/user/get", {"userid": "member", "access_token": "token"}),
+    ]

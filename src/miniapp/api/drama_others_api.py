@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.drama_others_api import (
@@ -196,12 +196,13 @@ class DramaOthersApiAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(src_appid="src_app_id")
     @validate_request
     def developer_set_recmd_drama(
         self,
         entry_type: int,
         *,
-        src_appid: Optional[str] = None,
+        src_app_id: Optional[str] = None,
         drama_id: Optional[str] = None,
         list: Optional[List[JSON]] = None,
     ) -> StatusResponse:
@@ -211,8 +212,8 @@ class DramaOthersApiAPI(MiniAppAPI):
 
         :param entry_type: 1-剧结束 2-选集最右侧推荐 3-剧集profile页相关推荐。
         :type entry_type: int
-        :param src_appid: 提审方小程序的appid。
-        :type src_appid: Optional[str]
+        :param src_app_id: 提审方小程序的appid。
+        :type src_app_id: Optional[str]
         :param drama_id: 提审的剧目id。
         :type drama_id: Optional[str]
         :param list: 本次查询或设置的剧目信息列表。
@@ -234,7 +235,10 @@ class DramaOthersApiAPI(MiniAppAPI):
             "POST",
             "/wxadrama/developersetrecmddrama",
             json=DeveloperSetRecmdDramaRequest(
-                entry_type=entry_type, src_appid=src_appid, drama_id=drama_id, list=list
+                entry_type=entry_type,
+                src_appid=src_app_id,
+                drama_id=drama_id,
+                list=list,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

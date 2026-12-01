@@ -1,6 +1,7 @@
 from typing_extensions import Unpack
 
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.api.msgaudit.groupchat import GroupchatAPI
 from wechat_sdk.work.models.msgaudit.msgaudit import (
@@ -17,7 +18,7 @@ from wechat_sdk.work.models.msgaudit.msgaudit import (
 class MsgauditAPI(WorkAPI):
     def __init__(self, client):
         super().__init__(client)
-        self.groupchat = GroupchatAPI(client)
+        self.group_chat = self.groupchat = GroupchatAPI(client)
 
     def check_room_agree(
         self, **fields: Unpack[CheckRoomAgreeBody]
@@ -26,7 +27,7 @@ class MsgauditAPI(WorkAPI):
 
         该接口用于查询群聊中外部成员的会话存档同意情况。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CheckRoomAgreeBody]
         :returns: CheckRoomAgreeResponse 对象，保留微信返回的业务字段。
         :rtype: CheckRoomAgreeResponse
@@ -47,7 +48,7 @@ class MsgauditAPI(WorkAPI):
 
         该接口用于查询单聊中外部成员的会话存档同意情况。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CheckSingleAgreeBody]
         :returns: CheckSingleAgreeResponse 对象，保留微信返回的业务字段。
         :rtype: CheckSingleAgreeResponse
@@ -68,7 +69,7 @@ class MsgauditAPI(WorkAPI):
 
         该接口用于获取会话内容存档开启成员列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetPermitUserListBody]
         :returns: GetPermitUserListResponse 对象，保留微信返回的业务字段。
         :rtype: GetPermitUserListResponse
@@ -78,7 +79,7 @@ class MsgauditAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/msgaudit/get_permit_user_list",
-            json=fields,
+            json=wire_body(GetPermitUserListBody, fields),
             result_processor=response_parser(GetPermitUserListResponse),
         )
 

@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -9,7 +9,7 @@ from wechat_sdk.core.models import JSONObject, JSONValue, StatusResponse
 class GetCurrentUserListBody(TypedDict, total=False):
     """获取实时等候室成员列表的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     limit: int
     cursor: str
 
@@ -29,7 +29,7 @@ class GetCurrentUserListResponse(StatusResponse):
 class GetUserListBody(TypedDict, total=False):
     """获取等候室成员记录的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     limit: int
     cursor: str
 

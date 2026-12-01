@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class AddBlocksBody(TypedDict, total=False):
     """添加内容块的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     page_id: Required[str]
     blocks: Required[list[JSONValue]]
 
@@ -26,7 +26,7 @@ class AddBlocksResponse(StatusResponse):
 class AddPageBody(TypedDict, total=False):
     """添加页面的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     info: Required[JSONObject]
 
 
@@ -41,7 +41,7 @@ class AddPageResponse(StatusResponse):
 class AddSmartsheetBody(TypedDict, total=False):
     """添加数据表的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     info: Required[JSONObject]
 
 
@@ -54,13 +54,13 @@ class AddSmartsheetResponse(StatusResponse):
 class CancelPublishBody(TypedDict, total=False):
     """取消发布智能文档的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
 
 
 class DeleteBlocksBody(TypedDict, total=False):
     """删除内容块的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     page_id: Required[str]
     ids: Required[list[str]]
 
@@ -68,21 +68,21 @@ class DeleteBlocksBody(TypedDict, total=False):
 class DeletePageBody(TypedDict, total=False):
     """删除页面的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     page_id: Required[str]
 
 
 class DeleteSmartsheetBody(TypedDict, total=False):
     """删除数据表的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     block_id: Required[str]
 
 
 class ExportTaskBody(TypedDict, total=False):
     """提交导出任务的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     content_type: Required[int]
     url: JSONValue
     page_id: str
@@ -99,7 +99,7 @@ class ExportTaskResponse(StatusResponse):
 class GetBlockListBody(TypedDict, total=False):
     """获取内容块列表的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     page_id: Required[str]
     ids: list[str]
     start: int
@@ -132,7 +132,7 @@ class GetExportResultResponse(StatusResponse):
 class GetPageHierarchyBody(TypedDict, total=False):
     """获取页面结构的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
 
 
 class GetPageHierarchyResponse(StatusResponse):
@@ -144,19 +144,21 @@ class GetPageHierarchyResponse(StatusResponse):
 class GetSmartsheetInfoBody(TypedDict, total=False):
     """获取数据源的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
 
 
 class GetSmartsheetInfoResponse(StatusResponse):
     """获取数据源的返回字段。"""
 
-    ss_docid: Optional[str] = Field(None, description="绑定的数据表docid")
+    ss_doc_id: Optional[str] = Field(
+        None, alias="ss_docid", description="绑定的数据表docid"
+    )
 
 
 class PublishBody(TypedDict, total=False):
     """发布智能文档的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     publish_range: int
     auth_list: list[JSONObject]
 
@@ -174,7 +176,7 @@ class PublishResponse(StatusResponse):
 class PublishSettingBody(TypedDict, total=False):
     """修改发布页可查看范围的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     publish_range: int
     auth_list: list[JSONObject]
 
@@ -182,7 +184,7 @@ class PublishSettingBody(TypedDict, total=False):
 class UpdateBlocksBody(TypedDict, total=False):
     """更新内容块的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     page_id: Required[str]
     blocks: Required[list[JSONValue]]
 
@@ -196,7 +198,7 @@ class UpdateBlocksResponse(StatusResponse):
 class UpdatePageBody(TypedDict, total=False):
     """更新页面的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     info: Required[JSONObject]
 
 
@@ -209,7 +211,7 @@ class UpdatePageResponse(StatusResponse):
 class UpdateSmartsheetBody(TypedDict, total=False):
     """更新数据表的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     info: Required[JSONObject]
 
 

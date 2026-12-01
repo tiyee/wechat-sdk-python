@@ -93,7 +93,7 @@ class GetOrderOrder(BaseResponse):
     paid_amount: Optional[int] = Field(
         None, description="支付单实际支付金额，整型，单位：分钱"
     )
-    openid: Optional[str] = Field(None, description="支付者openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="支付者openid")
     trade_create_time: Optional[int] = Field(
         None, description="交易创建时间，时间戳形式"
     )
@@ -128,7 +128,7 @@ class GetOrderListOrderList(BaseResponse):
     paid_amount: Optional[int] = Field(
         None, description="支付单实际支付金额，整型，单位：分钱"
     )
-    openid: Optional[str] = Field(None, description="支付者openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="支付者openid")
     trade_create_time: Optional[int] = Field(
         None, description="交易创建时间，时间戳形式"
     )
@@ -159,7 +159,7 @@ class IsTradeManagementConfirmationCompletedResponse(BaseResponse):
 
 
 class FamousBrandApplyRequest(BaseRequest):
-    Application: JSONObject = Field(description="申请品牌信息。")
+    application: JSONObject = Field(alias="Application", description="申请品牌信息。")
 
 
 class GetOrderRequest(BaseRequest):
@@ -179,7 +179,7 @@ class GetOrderRequest(BaseRequest):
 class GetOrderListRequest(BaseRequest):
     pay_time_range: Optional[JSONObject] = Field(None, description="支付时间所属范围。")
     order_state: Optional[int] = Field(None, description="订单状态枚举：(1) 待发货。")
-    openid: Optional[str] = Field(None, description="支付者openid。")
+    open_id: Optional[str] = Field(None, alias="openid", description="支付者openid。")
     last_index: Optional[str] = Field(
         None,
         description="翻页时使用，获取第一页时不用传入，如果查询结果中 has_more 字段为 true，则传入该次查询结果中返回的 last_index 字段可获取下一页。",
@@ -190,14 +190,16 @@ class GetOrderListRequest(BaseRequest):
 
 
 class IsTradeManagedRequest(BaseRequest):
-    appid: str = Field(
-        description="待查询小程序的 appid，非服务商调用时仅能查询本账号。"
+    app_id: str = Field(
+        alias="appid",
+        description="待查询小程序的 appid，非服务商调用时仅能查询本账号。",
     )
 
 
 class IsTradeManagementConfirmationCompletedRequest(BaseRequest):
-    appid: str = Field(
-        description="待查询小程序的 appid，非服务商调用时仅能查询本账号。"
+    app_id: str = Field(
+        alias="appid",
+        description="待查询小程序的 appid，非服务商调用时仅能查询本账号。",
     )
 
 

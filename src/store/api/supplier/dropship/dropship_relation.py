@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.dropship.dropship_relation import (
@@ -48,11 +48,12 @@ class DropshipRelationAPI(StoreAPI):
             result_processor=response_parser(GetEcListResponse),
         )
 
+    @renamed_keywords(ec_appid="ec_app_id")
     @validate_request
     def accept_invitation(
         self,
         *,
-        ec_appid: str,
+        ec_app_id: str,
         service_id: Optional[int] = None,
         remark: Optional[str] = None,
     ) -> StatusResponse:
@@ -60,8 +61,8 @@ class DropshipRelationAPI(StoreAPI):
 
         该接口用于同意商家关联申请。
 
-        :param ec_appid: 发起关联申请的小店商家appid。
-        :type ec_appid: str
+        :param ec_app_id: 发起关联申请的小店商家appid。
+        :type ec_app_id: str
         :param service_id: 第三方服务商ServiceID。
         :type service_id: Optional[int]
         :param remark: 第三方服务商备注信息，应清晰说明具体的调用场景。
@@ -75,16 +76,17 @@ class DropshipRelationAPI(StoreAPI):
             "POST",
             "/channels/ec/supplier/relation/accept_invitation",
             json=AcceptInvitationRequest(
-                ec_appid=ec_appid, service_id=service_id, remark=remark
+                ec_appid=ec_app_id, service_id=service_id, remark=remark
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(ec_appid="ec_app_id")
     @validate_request
     def reject_invitation(
         self,
         *,
-        ec_appid: str,
+        ec_app_id: str,
         service_id: Optional[int] = None,
         remark: Optional[str] = None,
     ) -> StatusResponse:
@@ -92,8 +94,8 @@ class DropshipRelationAPI(StoreAPI):
 
         该接口用于拒绝商家关联申请。
 
-        :param ec_appid: 发起邀请的小店商家appid。
-        :type ec_appid: str
+        :param ec_app_id: 发起邀请的小店商家appid。
+        :type ec_app_id: str
         :param service_id: 第三方服务商ServiceID。
         :type service_id: Optional[int]
         :param remark: 第三方服务商备注信息，应清晰说明具体的调用场景。
@@ -107,7 +109,7 @@ class DropshipRelationAPI(StoreAPI):
             "POST",
             "/channels/ec/supplier/relation/reject_invitation",
             json=RejectInvitationRequest(
-                ec_appid=ec_appid, service_id=service_id, remark=remark
+                ec_appid=ec_app_id, service_id=service_id, remark=remark
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

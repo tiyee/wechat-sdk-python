@@ -10,7 +10,7 @@ class CustomDeclareRedeclareResponse(BaseResponse):
     return_msg: Optional[str] = Field(None, description="返回信息")
     sign_type: str = Field(description="签名类型")
     sign: str = Field(description="签名")
-    appid: str = Field(description="公众账号ID")
+    app_id: str = Field(alias="appid", description="公众账号ID")
     mch_id: str = Field(description="商户号")
     result_code: str = Field(description="业务结果")
     err_code: Optional[str] = Field(None, description="错误代码")

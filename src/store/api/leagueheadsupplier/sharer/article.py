@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.article import (
@@ -12,15 +12,16 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.article import (
 
 
 class ArticleAPI(StoreAPI):
+    @renamed_keywords(shop_appid="shop_app_id", sharer_appid="sharer_app_id")
     @validate_request
     def get_shop_mp_article_list(
         self,
         *,
         page_size: int,
-        shop_appid: str,
+        shop_app_id: str,
         promoter_id: str,
         promoter_type: int,
-        sharer_appid: str,
+        sharer_app_id: str,
         next_key: Optional[str] = None,
     ) -> GetShopMpArticleListResponse:
         """接口英文名：getshopmparticlelist
@@ -29,14 +30,14 @@ class ArticleAPI(StoreAPI):
 
         :param page_size: 一页获取多少个数据，最大 10。
         :type page_size: int
-        :param shop_appid: 小店的 appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店的 appid。
+        :type shop_app_id: str
         :param promoter_id: 关联账号的id，可从获取合作小店的关联账号列表中获取。
         :type promoter_id: str
         :param promoter_type: 关联账号类型【需要是公众号或服务号】。
         :type promoter_type: int
-        :param sharer_appid: 推客appid【为了生成某个推客推广的 link】。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客appid【为了生成某个推客推广的 link】。
+        :type sharer_app_id: str
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
         :returns: GetShopMpArticleListResponse 对象，包含 next_key、has_more、article_list。
@@ -50,38 +51,43 @@ class ArticleAPI(StoreAPI):
             json=GetShopMpArticleListRequest(
                 next_key=next_key,
                 page_size=page_size,
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 promoter_id=promoter_id,
                 promoter_type=promoter_type,
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
             ).to_payload(),
             result_processor=response_parser(GetShopMpArticleListResponse),
         )
 
+    @renamed_keywords(
+        talent_appid="talent_app_id",
+        sharer_appid="sharer_app_id",
+        biz_appid="biz_app_id",
+    )
     @validate_request
     def get_talent_biz_article_list(
         self,
         *,
-        talent_appid: str,
+        talent_app_id: str,
         page_size: int,
         next_key: Optional[str] = None,
-        sharer_appid: Optional[str] = None,
-        biz_appid: Optional[str] = None,
+        sharer_app_id: Optional[str] = None,
+        biz_app_id: Optional[str] = None,
     ) -> GetTalentBizArticleListResponse:
         """接口英文名：gettalentbizarticlelist
 
         该接口用于获取某个带货者可推广文章列表。
 
-        :param talent_appid: 带货者 appid。
-        :type talent_appid: str
+        :param talent_app_id: 带货者 appid。
+        :type talent_app_id: str
         :param page_size: 一页获取多少个数据，最大 10。
         :type page_size: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :param sharer_appid: 推客appid【为了生成某个推客推广的 link】。
-        :type sharer_appid: Optional[str]
-        :param biz_appid: 公众号 appid。
-        :type biz_appid: Optional[str]
+        :param sharer_app_id: 推客appid【为了生成某个推客推广的 link】。
+        :type sharer_app_id: Optional[str]
+        :param biz_app_id: 公众号 appid。
+        :type biz_app_id: Optional[str]
         :returns: GetTalentBizArticleListResponse 对象，包含 next_key、has_more、article_list。
         :rtype: GetTalentBizArticleListResponse
 
@@ -91,11 +97,11 @@ class ArticleAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_talent_biz_article_list",
             json=GetTalentBizArticleListRequest(
-                talent_appid=talent_appid,
+                talent_appid=talent_app_id,
                 next_key=next_key,
                 page_size=page_size,
-                sharer_appid=sharer_appid,
-                biz_appid=biz_appid,
+                sharer_appid=sharer_app_id,
+                biz_appid=biz_app_id,
             ).to_payload(),
             result_processor=response_parser(GetTalentBizArticleListResponse),
         )

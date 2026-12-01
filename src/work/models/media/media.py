@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Optional
+from typing import Annotated, Optional
 
 import httpx
 from pydantic import Field
@@ -22,7 +22,7 @@ class MediaDownload:
 class GetUploadByUrlResultBody(TypedDict, total=False):
     """查询异步任务结果的 JSON 业务字段。"""
 
-    jobid: Required[str]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
 
 
 class GetUploadByUrlResultResponse(StatusResponse):
@@ -37,7 +37,7 @@ class UploadByUrlBody(TypedDict, total=False):
 
     scene: Required[int]
     type: Required[str]
-    filename: Required[str]
+    file_name: Required[Annotated[str, Field(alias="filename")]]
     url: Required[str]
     md5: Required[str]
 
@@ -45,7 +45,7 @@ class UploadByUrlBody(TypedDict, total=False):
 class UploadByUrlResponse(StatusResponse):
     """生成异步上传任务的返回字段。"""
 
-    jobid: JSONValue = Field(None, description="任务id")
+    job_id: JSONValue = Field(None, alias="jobid", description="任务id")
 
 
 class UploadimgResponse(StatusResponse):

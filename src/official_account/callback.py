@@ -70,7 +70,7 @@ class Callback:
             )
         self._protocol = CallbackProtocol(
             token,
-            appid=app_id or "",
+            app_id=app_id or "",
             encoding_aes_key=encoding_aes_key,
             callback_max_skew_seconds=callback_max_skew_seconds,
         )

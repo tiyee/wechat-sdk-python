@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cityservice.elder_medical import (
@@ -20,9 +20,10 @@ from wechat_sdk.miniapp.models.cityservice.elder_medical import (
 
 
 class ElderMedicalAPI(MiniAppAPI):
+    @renamed_keywords(wxmed_authcode="wxmed_auth_code")
     @validate_request
     def city_service_get_med_real_name(
-        self, app_id: str, open_id: str, wxmed_authcode: str
+        self, app_id: str, open_id: str, wxmed_auth_code: str
     ) -> CityServiceGetMedRealNameResponse:
         """接口英文名：cityservice_getmedrealname
 
@@ -32,8 +33,8 @@ class ElderMedicalAPI(MiniAppAPI):
         :type app_id: str
         :param open_id: 微信用户openid。
         :type open_id: str
-        :param wxmed_authcode: 实名信息code，对应url中的wxmed_authcode，有效期10分钟。
-        :type wxmed_authcode: str
+        :param wxmed_auth_code: 实名信息code，对应url中的wxmed_authcode，有效期10分钟。
+        :type wxmed_auth_code: str
         :returns: CityServiceGetMedRealNameResponse 对象，包含 cipher_real_name、cipher_algorithm、key_version、app_id 等字段。
         :rtype: CityServiceGetMedRealNameResponse
 
@@ -46,7 +47,7 @@ class ElderMedicalAPI(MiniAppAPI):
             "POST",
             "/cityservice/getmedrealname",
             json=CityServiceGetMedRealNameRequest(
-                app_id=app_id, open_id=open_id, wxmed_authcode=wxmed_authcode
+                app_id=app_id, open_id=open_id, wxmed_authcode=wxmed_auth_code
             ).to_payload(),
             result_processor=response_parser(CityServiceGetMedRealNameResponse),
         )

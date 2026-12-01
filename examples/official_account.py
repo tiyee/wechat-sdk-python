@@ -46,10 +46,10 @@ def followers(client: OfficialAccountClient) -> Iterator[str]:
     """按微信返回的游标读取下一页，包括空列表的情况。"""
     cursor: Optional[str] = None
     while True:
-        page = client.user_manage.user_info.get_fans(next_openid=cursor)
-        if page.data and page.data.openid:
-            yield from page.data.openid
-        cursor = page.next_openid
+        page = client.user_manage.user_info.get_fans(next_open_id=cursor)
+        if page.data and page.data.open_id:
+            yield from page.data.open_id
+        cursor = page.next_open_id
         if not cursor:
             return
 
@@ -64,15 +64,15 @@ def daily_reads(token: str, day: str) -> GetArticleReadResponse:
 
 def send_template(
     client: OfficialAccountClient,
-    openid: str,
+    open_id: str,
     template_id: str,
     data: Dict[str, Any],
 ) -> int:
     """返回微信受理消息时分配的 msgid。"""
-    message = client.notify.template.send_template_message(openid, template_id, data)
-    if not isinstance(message.msgid, int):
+    message = client.notify.template.send_template_message(open_id, template_id, data)
+    if not isinstance(message.msg_id, int):
         raise ValueError("模板消息响应缺少整数 msgid")
-    return message.msgid
+    return message.msg_id
 
 
 def offline_example() -> int:

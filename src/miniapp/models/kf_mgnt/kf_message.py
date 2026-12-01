@@ -12,7 +12,7 @@ from wechat_sdk.core.models.account import MediaTypeParams as MediaTypeParams
 
 
 class CustomerServiceAdminParams(BaseRequest):
-    kf_openid: str = Field(min_length=1, description="账号openid")
+    kf_open_id: str = Field(alias="kf_openid", min_length=1, description="账号openid")
     business_id: Optional[str] = Field(
         None, description="客服子商户的business_id，对于普通账号客服不需要填business_id"
     )
@@ -24,7 +24,9 @@ class GetKfListKfList(BaseResponse):
     )
     kf_nick: Optional[str] = Field(None, description="客服昵称")
     kf_id: Optional[str] = Field(None, description="客服编号")
-    kf_headimgurl: Optional[str] = Field(None, description="客服头像")
+    kf_head_img_url: Optional[str] = Field(
+        None, alias="kf_headimgurl", description="客服头像"
+    )
     kf_wx: Optional[str] = Field(
         None, description="如果客服账号已绑定了客服人员微信号， 则此处显示微信号"
     )
@@ -40,16 +42,20 @@ class GetKfListKfList(BaseResponse):
         None,
         description="邀请的状态，有等待确认“waiting”，被拒绝“rejected”， 过期“expired”",
     )
-    kf_openid: Optional[str] = Field(None, description="客服openid")
+    kf_open_id: Optional[str] = Field(None, alias="kf_openid", description="客服openid")
 
 
 class GetKfListKfOnlineList(BaseResponse):
     kf_account: Optional[str] = Field(None, description="客服账号")
-    kf_headimgurl: Optional[str] = Field(None, description="客服头像链接")
+    kf_head_img_url: Optional[str] = Field(
+        None, alias="kf_headimgurl", description="客服头像链接"
+    )
     kf_id: Optional[str] = Field(None, description="客服编号")
     kf_nick: Optional[str] = Field(None, description="客服昵称")
     kf_wx: Optional[str] = Field(None, description="客服绑定的微信号")
-    kf_openid: Optional[str] = Field(None, description="客服的 OpenID")
+    kf_open_id: Optional[str] = Field(
+        None, alias="kf_openid", description="客服的 OpenID"
+    )
     status: Optional[int] = Field(None, description="客服在线状态")
     accepted_case: Optional[int] = Field(None, ge=0, description="已接入的会话数")
 
@@ -76,7 +82,7 @@ class GetOnlineKfListKfOnlineList(BaseResponse):
     accepted_case: Optional[JSONNumber] = Field(
         None, description="客服当前正在接待的会话数"
     )
-    kf_openid: Optional[str] = Field(None, description="客服openid")
+    kf_open_id: Optional[str] = Field(None, alias="kf_openid", description="客服openid")
 
 
 class GetOnlineKfListResponse(BaseResponse):
@@ -112,8 +118,8 @@ class DelKfAccountRequest(BaseRequest):
 
 
 class SendCustomMessageRequest(BaseRequest):
-    touser: str = Field(description="用户的 OpenID。")
-    msgtype: str = Field(description="消息类型。")
+    to_user: str = Field(alias="touser", description="用户的 OpenID。")
+    msg_type: str = Field(alias="msgtype", description="消息类型。")
     text: Optional[JSONObject] = Field(
         None, description='文本消息，msgtype="text" 时必填。'
     )
@@ -132,31 +138,41 @@ class SendCustomMessageRequest(BaseRequest):
     news: Optional[JSONObject] = Field(
         None, description='图文消息（点击跳转到外链），msgtype="news" 时必填。'
     )
-    mpnews: Optional[JSONObject] = Field(
+    mp_news: Optional[JSONObject] = Field(
         None,
+        alias="mpnews",
         description='图文消息（点击跳转到图文消息页面），msgtype="mpnews" 时必填，图文消息条数限制在1条以内，注意，如果图文数超过1，则将会返回错误码45008。',
     )
-    mpnewsarticle: Optional[JSONObject] = Field(
+    mp_news_article: Optional[JSONObject] = Field(
         None,
+        alias="mpnewsarticle",
         description='图文消息（点击跳转到图文消息页面），msgtype="mpnewsarticle" 时必填，使用通过 “发布” 系列接口得到的 article_id。',
     )
-    msgmenu: Optional[JSONObject] = Field(
-        None, description='菜单消息，msgtype="msgmenu" 时必填。'
+    msg_menu: Optional[JSONObject] = Field(
+        None, alias="msgmenu", description='菜单消息，msgtype="msgmenu" 时必填。'
     )
-    wxcard: Optional[JSONObject] = Field(
-        None, description='卡券信息，msgtype="wxcard"时必填。'
+    wx_card: Optional[JSONObject] = Field(
+        None, alias="wxcard", description='卡券信息，msgtype="wxcard"时必填。'
     )
-    miniprogrampage: Optional[JSONObject] = Field(
-        None, description='小程序消息，msgtype="miniprogrampage"时必填。'
+    mini_program_page: Optional[JSONObject] = Field(
+        None,
+        alias="miniprogrampage",
+        description='小程序消息，msgtype="miniprogrampage"时必填。',
     )
-    customservice: Optional[JSONObject] = Field(
-        None, description="以某个客服账号来发消息。"
+    custom_service: Optional[JSONObject] = Field(
+        None, alias="customservice", description="以某个客服账号来发消息。"
     )
-    aimsgcontext: Optional[JSONObject] = Field(None, description="ai 消息上下文。")
-    businessid: Optional[str] = Field(None, description="子商户ID，普通账号无需传。")
+    ai_msg_context: Optional[JSONObject] = Field(
+        None, alias="aimsgcontext", description="ai 消息上下文。"
+    )
+    business_id: Optional[str] = Field(
+        None, alias="businessid", description="子商户ID，普通账号无需传。"
+    )
 
 
 class TypingRequest(BaseRequest):
-    touser: str = Field(description="用户的 OpenID。")
+    to_user: str = Field(alias="touser", description="用户的 OpenID。")
     command: str = Field(description="命令。")
-    businessid: Optional[str] = Field(None, description="子商户 ID，普通账号无需填写。")
+    business_id: Optional[str] = Field(
+        None, alias="businessid", description="子商户 ID，普通账号无需填写。"
+    )

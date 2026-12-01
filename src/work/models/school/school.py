@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -57,12 +57,17 @@ class GetTradeResponse(StatusResponse):
 class GetuserinfoResponse(StatusResponse):
     """获取家校访问用户身份的返回字段。"""
 
-    DeviceId: JSONValue = Field(
+    device_id: JSONValue = Field(
         None,
+        alias="DeviceId",
         description="手机设备号(由企业微信在安装时随机生成，删除重装会改变，升级不受影响)",
     )
-    parent_userid: JSONValue = Field(None, description="家校通讯录里家长的userid")
-    student_userid: Optional[str] = Field(None, description="家校通讯录里的学生账号")
+    parent_user_id: JSONValue = Field(
+        None, alias="parent_userid", description="家校通讯录里家长的userid"
+    )
+    student_user_id: Optional[str] = Field(
+        None, alias="student_userid", description="家校通讯录里的学生账号"
+    )
 
 
 class SetArchSyncModeBody(TypedDict, total=False):
@@ -80,15 +85,16 @@ class SetChatCreateModeBody(TypedDict, total=False):
 class SetParentVisibleAgentBody(TypedDict, total=False):
     """设置家长可使用的应用的 JSON 业务字段。"""
 
-    agentids: Required[list[JSONValue]]
+    agent_ids: Required[Annotated[list[JSONValue], Field(alias="agentids")]]
     parent_visible: Required[JSONValue]
 
 
 class SetParentVisibleAgentResponse(StatusResponse):
     """设置家长可使用的应用的返回字段。"""
 
-    invalid_agentids: JSONValue = Field(
+    invalid_agent_ids: JSONValue = Field(
         None,
+        alias="invalid_agentids",
         description="不合法的agentid列表，包含不存在的agentid、不符合设置规则的agentid以及无权限设置的agentid",
     )
 

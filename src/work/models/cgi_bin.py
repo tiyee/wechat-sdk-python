@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -23,7 +25,7 @@ class GetJsapiTicketResponse(StatusResponse):
 class GetLaunchCodeBody(TypedDict, total=False):
     """打开个人聊天窗口schema的 JSON 业务字段。"""
 
-    operator_userid: Required[JSONValue]
+    operator_user_id: Required[Annotated[JSONValue, Field(alias="operator_userid")]]
     single_chat: Required[JSONObject]
 
 

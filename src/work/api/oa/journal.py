@@ -15,7 +15,7 @@ from wechat_sdk.work.models.oa.journal import (
 
 
 class JournalAPI(WorkAPI):
-    def download_wedrive_file(
+    def download_we_drive_file(
         self, **fields: Unpack[DownloadWedriveFileBody]
     ) -> DownloadWedriveFileResponse:
         """接口英文名：download_wedrive_file
@@ -24,7 +24,7 @@ class JournalAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DownloadWedriveFileBody]
         :returns: DownloadWedriveFileResponse 对象，保留微信返回的业务字段。
         :rtype: DownloadWedriveFileResponse
@@ -50,7 +50,7 @@ class JournalAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRecordDetailBody]
         :returns: GetRecordDetailResponse 对象，保留微信返回的业务字段。
         :rtype: GetRecordDetailResponse
@@ -74,7 +74,7 @@ class JournalAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRecordListBody]
         :returns: GetRecordListResponse 对象，保留微信返回的业务字段。
         :rtype: GetRecordListResponse
@@ -96,7 +96,7 @@ class JournalAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetStatListBody]
         :returns: GetStatListResponse 对象，保留微信返回的业务字段。
         :rtype: GetStatListResponse
@@ -110,3 +110,5 @@ class JournalAPI(WorkAPI):
             unsupported=("customized", "third-party"),
             result_processor=response_parser(GetStatListResponse),
         )
+
+    download_wedrive_file = download_we_drive_file

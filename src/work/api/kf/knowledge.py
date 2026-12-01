@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.kf.knowledge import (
     AddGroupBody,
@@ -24,7 +25,7 @@ class KnowledgeAPI(WorkAPI):
 
         该接口用于添加分组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddGroupBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -43,7 +44,7 @@ class KnowledgeAPI(WorkAPI):
 
         该接口用于添加问答。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddIntentBody]
         :returns: AddIntentResponse 对象，保留微信返回的业务字段。
         :rtype: AddIntentResponse
@@ -62,7 +63,7 @@ class KnowledgeAPI(WorkAPI):
 
         该接口用于删除分组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelGroupBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -81,7 +82,7 @@ class KnowledgeAPI(WorkAPI):
 
         该接口用于删除问答。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelIntentBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -100,7 +101,7 @@ class KnowledgeAPI(WorkAPI):
 
         该接口用于获取分组列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListGroupBody]
         :returns: ListGroupResponse 对象，保留微信返回的业务字段。
         :rtype: ListGroupResponse
@@ -110,7 +111,7 @@ class KnowledgeAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/kf/knowledge/list_group",
-            json=fields,
+            json=wire_body(ListGroupBody, fields),
             result_processor=response_parser(ListGroupResponse),
         )
 
@@ -119,7 +120,7 @@ class KnowledgeAPI(WorkAPI):
 
         该接口用于获取问答列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListIntentBody]
         :returns: ListIntentResponse 对象，保留微信返回的业务字段。
         :rtype: ListIntentResponse
@@ -129,7 +130,7 @@ class KnowledgeAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/kf/knowledge/list_intent",
-            json=fields,
+            json=wire_body(ListIntentBody, fields),
             result_processor=response_parser(ListIntentResponse),
         )
 
@@ -138,7 +139,7 @@ class KnowledgeAPI(WorkAPI):
 
         该接口用于修改分组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModGroupBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -157,7 +158,7 @@ class KnowledgeAPI(WorkAPI):
 
         该接口用于修改问答。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModIntentBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

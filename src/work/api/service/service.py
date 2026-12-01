@@ -4,6 +4,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import AccessTokenResponse, JSONValue, StatusResponse
 from wechat_sdk.core.responses import media_response_parser, response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.api.service.auth import AuthAPI
 from wechat_sdk.work.api.service.batch import BatchAPI
@@ -67,9 +68,9 @@ class ServiceAPI(WorkAPI):
         self.batch = BatchAPI(client)
         self.contact = ContactAPI(client)
         self.customer_acquisition = CustomerAcquisitionAPI(client)
-        self.externalcontact = ExternalcontactAPI(client)
+        self.external_contact = self.externalcontact = ExternalcontactAPI(client)
         self.media = MediaAPI(client)
-        self.miniprogram = MiniprogramAPI(client)
+        self.mini_program = self.miniprogram = MiniprogramAPI(client)
         self.school = SchoolAPI(client)
         self.v2 = V2API(client)
 
@@ -78,7 +79,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于添加设备实例。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddDeviceBody]
         :returns: AddDeviceResponse 对象，保留微信返回的业务字段。
         :rtype: AddDeviceResponse
@@ -98,7 +99,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于安装第三方应用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchAuthBody]
         :returns: BatchAuthResponse 对象，保留微信返回的业务字段。
         :rtype: BatchAuthResponse
@@ -112,14 +113,14 @@ class ServiceAPI(WorkAPI):
             result_processor=response_parser(BatchAuthResponse),
         )
 
-    def corpid_to_opencorpid(
+    def corp_id_to_open_corp_id(
         self, **fields: Unpack[CorpidToOpencorpidBody]
     ) -> StatusResponse:
         """接口英文名：corpid_to_opencorpid
 
         该接口用于corpid转换。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CorpidToOpencorpidBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -156,7 +157,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于删除设备实例。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelDeviceBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -176,7 +177,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于上传设备日志。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FetchDeviceLogBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -191,14 +192,14 @@ class ServiceAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def finish_openid_migration(
+    def finish_open_id_migration(
         self, **fields: Unpack[FinishOpenidMigrationBody]
     ) -> StatusResponse:
         """接口英文名：finish_openid_migration
 
         该接口用于代开发应用设置迁移完成。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FinishOpenidMigrationBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -237,7 +238,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取应用的管理员列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAdminListBody]
         :returns: GetAdminListResponse 对象，保留微信返回的业务字段。
         :rtype: GetAdminListResponse
@@ -252,14 +253,14 @@ class ServiceAPI(WorkAPI):
             result_processor=response_parser(GetAdminListResponse),
         )
 
-    def get_app_qrcode(
+    def get_app_qr_code(
         self, **fields: Unpack[GetAppQrcodeBody]
     ) -> Union[bytes, StatusResponse]:
         """接口英文名：get_app_qrcode
 
         该接口用于获取应用二维码。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAppQrcodeBody]
         :returns: 返回二维码图片字节或含图片地址的 StatusResponse。
         :rtype: Union[bytes, StatusResponse]
@@ -272,7 +273,10 @@ class ServiceAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/service/get_app_qrcode",
-            json={"suite_id": self.client.suite_id, **fields},
+            json={
+                "suite_id": self.client.suite_id,
+                **wire_body(GetAppQrcodeBody, fields),
+            },
             credential="suite",
             allow_binary=True,
             response_decoder=self.client.response_decoder.download,
@@ -326,7 +330,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取带参授权链接。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetCustomizedAuthUrlBody]
         :returns: GetCustomizedAuthUrlResponse 对象，保留微信返回的业务字段。
         :rtype: GetCustomizedAuthUrlResponse
@@ -348,7 +352,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于查询设备绑定信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetDeviceAuthInfoBody]
         :returns: GetDeviceAuthInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetDeviceAuthInfoResponse
@@ -370,7 +374,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取登录服务商网站的用户信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetLoginInfoBody]
         :returns: GetLoginInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetLoginInfoResponse
@@ -391,7 +395,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取订单详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetOrderBody]
         :returns: GetOrderResponse 对象，保留微信返回的业务字段。
         :rtype: GetOrderResponse
@@ -413,7 +417,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取订单列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetOrderListBody]
         :returns: GetOrderListResponse 对象，保留微信返回的业务字段。
         :rtype: GetOrderListResponse
@@ -484,7 +488,7 @@ class ServiceAPI(WorkAPI):
             "POST",
             "/cgi-bin/service/get_provider_token",
             json={
-                "corpid": self.client._require_credential("corpid"),
+                "corpid": self.client._require_credential("corp_id"),
                 "provider_secret": self.client._require_credential("provider_secret"),
             },
             credential=None,
@@ -498,7 +502,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取注册码。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRegisterCodeBody]
         :returns: GetRegisterCodeResponse 对象，保留微信返回的业务字段。
         :rtype: GetRegisterCodeResponse
@@ -520,7 +524,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于查询注册状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRegisterInfoBody]
         :returns: GetRegisterInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetRegisterInfoResponse
@@ -554,7 +558,7 @@ class ServiceAPI(WorkAPI):
             result_processor=response_parser(SuiteTokenResponse),
         )
 
-    def getuserinfo3rd(self, *, code: str) -> Getuserinfo3rdResponse:
+    def get_user_info_3rd(self, *, code: str) -> Getuserinfo3rdResponse:
         """接口英文名：getuserinfo3rd
 
         该接口用于获取访问用户身份。
@@ -579,7 +583,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取设备列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListDeviceBody]
         :returns: ListDeviceResponse 对象，保留微信返回的业务字段。
         :rtype: ListDeviceResponse
@@ -589,7 +593,7 @@ class ServiceAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/service/list_device",
-            json=fields,
+            json=wire_body(ListDeviceBody, fields),
             credential="provider",
             result_processor=response_parser(ListDeviceResponse),
         )
@@ -599,7 +603,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于延长试用期。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ProlongTryBody]
         :returns: ProlongTryResponse 对象，保留微信返回的业务字段。
         :rtype: ProlongTryResponse
@@ -619,7 +623,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于重置设备SecretNo。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ResetSecretNoBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -641,7 +645,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于设置打印机支持状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetPrinterSupportStateBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -663,7 +667,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于设置企业相关配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetSchoolConfigBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -673,7 +677,7 @@ class ServiceAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/service/set_school_config",
-            json=fields,
+            json=wire_body(SetSchoolConfigBody, fields),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -682,7 +686,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于设置授权配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetSessionInfoBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -696,3 +700,8 @@ class ServiceAPI(WorkAPI):
             credential="suite",
             result_processor=response_parser(StatusResponse),
         )
+
+    corpid_to_opencorpid = corp_id_to_open_corp_id
+    finish_openid_migration = finish_open_id_migration
+    get_app_qrcode = get_app_qr_code
+    getuserinfo3rd = get_user_info_3rd

@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -12,7 +12,7 @@ class ListBody(TypedDict, total=False):
     start_time: Required[int]
     end_time: Required[int]
     oper_type: int
-    userid: str
+    user_id: Annotated[str, Field(alias="userid")]
     cursor: str
     limit: int
 

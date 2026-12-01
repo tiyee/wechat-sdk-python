@@ -29,7 +29,7 @@ class CgiBinAPI(WorkAPI):
             result_processor=response_parser(GetApiDomainIpResponse),
         )
 
-    def get_jsapi_ticket(self) -> GetJsapiTicketResponse:
+    def get_js_api_ticket(self) -> GetJsapiTicketResponse:
         """接口英文名：get_jsapi_ticket
 
         该接口用于获取企业的 JS-SDK 签名票据。
@@ -52,7 +52,7 @@ class CgiBinAPI(WorkAPI):
 
         该接口用于打开个人聊天窗口schema。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetLaunchCodeBody]
         :returns: GetLaunchCodeResponse 对象，保留微信返回的业务字段。
         :rtype: GetLaunchCodeResponse
@@ -66,7 +66,7 @@ class CgiBinAPI(WorkAPI):
             result_processor=response_parser(GetLaunchCodeResponse),
         )
 
-    def getcallbackip(self) -> GetcallbackipResponse:
+    def get_callback_ip(self) -> GetcallbackipResponse:
         """接口英文名：getcallbackip
 
         该接口用于获取企业微信回调服务器的 IP 段。
@@ -82,7 +82,7 @@ class CgiBinAPI(WorkAPI):
             result_processor=response_parser(GetcallbackipResponse),
         )
 
-    def gettoken(self) -> AccessTokenResponse:
+    def get_token(self) -> AccessTokenResponse:
         """接口英文名：gettoken
 
         该接口用于获取当前企业应用的接口调用凭据。
@@ -104,3 +104,7 @@ class CgiBinAPI(WorkAPI):
             allow_retry=False,
             result_processor=response_parser(AccessTokenResponse),
         )
+
+    get_jsapi_ticket = get_js_api_ticket
+    getcallbackip = get_callback_ip
+    gettoken = get_token

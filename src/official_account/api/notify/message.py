@@ -3,7 +3,7 @@
 from typing import Optional
 
 from wechat_sdk.core.models import EmptyRequest
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.notify.message import (
     DeleteMassMsgRequest,
@@ -70,7 +70,7 @@ class MessageAPI(OfficialAccountAPI):
 
         该接口用于查询账号当前的消息群发速度。
 
-        :returns: GetSpeedResponse 对象，包含 speed、realspeed。
+        :returns: GetSpeedResponse 对象，包含 speed、real_speed。
         :rtype: GetSpeedResponse
 
         适用账号：公众号（仅认证）、服务号（仅认证）。
@@ -110,36 +110,44 @@ class MessageAPI(OfficialAccountAPI):
             result_processor=response_parser(MassMsgGetResponse),
         )
 
+    @renamed_keywords(
+        msgtype="msg_type",
+        touser="to_user",
+        towxname="to_wx_name",
+        mpnews="mp_news",
+        mpvideo="mp_video",
+        wxcard="wx_card",
+    )
     @validate_request
     def preview(
         self,
-        msgtype: str,
+        msg_type: str,
         *,
-        touser: Optional[str] = None,
-        towxname: Optional[str] = None,
-        mpnews: Optional[JSON] = None,
+        to_user: Optional[str] = None,
+        to_wx_name: Optional[str] = None,
+        mp_news: Optional[JSON] = None,
         text: Optional[JSON] = None,
         voice: Optional[JSON] = None,
         music: Optional[JSON] = None,
         image: Optional[JSON] = None,
-        mpvideo: Optional[JSON] = None,
-        wxcard: Optional[JSON] = None,
+        mp_video: Optional[JSON] = None,
+        wx_card: Optional[JSON] = None,
     ) -> StatusResponse:
         """接口英文名：preview
 
         该接口用于将待群发的消息发给指定用户，以便在手机上预览。
 
-        :param msgtype: 群发的消息类型，文章为mpnews，文本消息为text，语音为voice，音乐为music，贴图为image，视频为mpvideo，卡券为wxcard。
-        :type msgtype: str
-        :param touser: 接收消息用户对应该公众号的openid（touser、towxname二选一）。
-        :type touser: Optional[str]
-        :param towxname: 接收消息用户微信号，实现对微信号的预览（touser、towxname二选一）。
-        :type towxname: Optional[str]
-        :param mpnews: 文章。
+        :param msg_type: 群发的消息类型，文章为mpnews，文本消息为text，语音为voice，音乐为music，贴图为image，视频为mpvideo，卡券为wxcard。
+        :type msg_type: str
+        :param to_user: 接收消息用户对应该公众号的openid（to_user、to_wx_name二选一）。
+        :type to_user: Optional[str]
+        :param to_wx_name: 接收消息用户微信号，实现对微信号的预览（to_user、to_wx_name二选一）。
+        :type to_wx_name: Optional[str]
+        :param mp_news: 文章。
 
             - media_id（用于群发的消息的media_id）
 
-        :type mpnews: Optional[JSON]
+        :type mp_news: Optional[JSON]
         :param text: 文本消息。
 
             - content（发送文本消息时文本的内容）
@@ -160,17 +168,17 @@ class MessageAPI(OfficialAccountAPI):
             - media_id（用于群发的消息的media_id）
 
         :type image: Optional[JSON]
-        :param mpvideo: 视频消息。
+        :param mp_video: 视频消息。
 
             - media_id（用于群发的消息的media_id）
 
-        :type mpvideo: Optional[JSON]
-        :param wxcard: 卡券消息。
+        :type mp_video: Optional[JSON]
+        :param wx_card: 卡券消息。
 
             - card_id（str，卡券ID）
             - card_ext（对象，卡券属性）
 
-        :type wxcard: Optional[JSON]
+        :type wx_card: Optional[JSON]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -185,33 +193,40 @@ class MessageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/message/mass/preview",
             json=PreviewRequest(
-                touser=touser,
-                towxname=towxname,
-                msgtype=msgtype,
-                mpnews=mpnews,
+                to_user=to_user,
+                to_wx_name=to_wx_name,
+                msg_type=msg_type,
+                mp_news=mp_news,
                 text=text,
                 voice=voice,
                 music=music,
                 image=image,
-                mpvideo=mpvideo,
-                wxcard=wxcard,
+                mp_video=mp_video,
+                wx_card=wx_card,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(
+        msgtype="msg_type",
+        mpnews="mp_news",
+        mpvideo="mp_video",
+        wxcard="wx_card",
+        clientmsgid="client_msg_id",
+    )
     @validate_request
     def send_all(
         self,
         filter: JSON,
-        msgtype: str,
+        msg_type: str,
         *,
-        mpnews: Optional[JSON] = None,
+        mp_news: Optional[JSON] = None,
         text: Optional[JSON] = None,
         voice: Optional[JSON] = None,
         images: Optional[JSON] = None,
-        mpvideo: Optional[JSON] = None,
-        wxcard: Optional[JSON] = None,
-        clientmsgid: Optional[str] = None,
+        mp_video: Optional[JSON] = None,
+        wx_card: Optional[JSON] = None,
+        client_msg_id: Optional[str] = None,
         send_ignore_reprint: Optional[int] = None,
     ) -> SendAllResponse:
         """接口英文名：sendAll
@@ -224,13 +239,13 @@ class MessageAPI(OfficialAccountAPI):
             - tag_id（str）
 
         :type filter: JSON
-        :param msgtype: 群发的消息类型，图文消息为mpnews，文本消息为text，语音为voice，音乐为music，图片为image，视频为mpvideo，卡券为wxcard。
-        :type msgtype: str
-        :param mpnews: 图文消息。
+        :param msg_type: 群发的消息类型，图文消息为mpnews，文本消息为text，语音为voice，音乐为music，图片为image，视频为mpvideo，卡券为wxcard。
+        :type msg_type: str
+        :param mp_news: 图文消息。
 
             - media_id（str，用于群发的图文消息的media_id）
 
-        :type mpnews: Optional[JSON]
+        :type mp_news: Optional[JSON]
         :param text: 文本消息。
 
             - content（str，文本内容）
@@ -250,18 +265,18 @@ class MessageAPI(OfficialAccountAPI):
             - only_fans_can_comment（数值，只有粉丝能评论（1-开启，0-关闭））
 
         :type images: Optional[JSON]
-        :param mpvideo: 视频消息。
+        :param mp_video: 视频消息。
 
             - media_id（str，用于群发的图文消息的media_id）
 
-        :type mpvideo: Optional[JSON]
-        :param wxcard: 卡券消息。
+        :type mp_video: Optional[JSON]
+        :param wx_card: 卡券消息。
 
             - card_id（str，卡券 ID）
 
-        :type wxcard: Optional[JSON]
-        :param clientmsgid: 开发者侧群发msgid，长度限制32字节，如不填，则后台默认以群发范围和群发内容的摘要值做为 clientmsgid。
-        :type clientmsgid: Optional[str]
+        :type wx_card: Optional[JSON]
+        :param client_msg_id: 开发者侧群发msgid，长度限制32字节，如不填，则后台默认以群发范围和群发内容的摘要值做为 clientmsgid。
+        :type client_msg_id: Optional[str]
         :param send_ignore_reprint: 是否继续发送被判定为转载的内容。
         :type send_ignore_reprint: Optional[int]
         :returns: SendAllResponse 对象，包含 type、msg_id、msg_data_id。
@@ -278,14 +293,14 @@ class MessageAPI(OfficialAccountAPI):
             "/cgi-bin/message/mass/sendall",
             json=SendAllRequest(
                 filter=filter,
-                msgtype=msgtype,
-                mpnews=mpnews,
+                msg_type=msg_type,
+                mp_news=mp_news,
                 text=text,
                 voice=voice,
                 images=images,
-                mpvideo=mpvideo,
-                wxcard=wxcard,
-                clientmsgid=clientmsgid,
+                mp_video=mp_video,
+                wx_card=wx_card,
+                client_msg_id=client_msg_id,
                 send_ignore_reprint=send_ignore_reprint,
             ).to_payload(),
             result_processor=response_parser(SendAllResponse),
@@ -374,36 +389,44 @@ class MessageAPI(OfficialAccountAPI):
             result_processor=response_parser(UploadNewsMsgResponse),
         )
 
+    @renamed_keywords(
+        touser="to_user",
+        msgtype="msg_type",
+        mpnews="mp_news",
+        mpvideo="mp_video",
+        wxcard="wx_card",
+        clientmsgid="client_msg_id",
+    )
     @validate_request
     def mass_send(
         self,
-        touser: list[str],
-        msgtype: str,
+        to_user: list[str],
+        msg_type: str,
         *,
         send_ignore_reprint: Optional[int] = 0,
-        mpnews: Optional[JSON] = None,
+        mp_news: Optional[JSON] = None,
         text: Optional[JSON] = None,
         voice: Optional[JSON] = None,
         images: Optional[JSON] = None,
-        mpvideo: Optional[JSON] = None,
-        wxcard: Optional[JSON] = None,
-        clientmsgid: Optional[str] = None,
+        mp_video: Optional[JSON] = None,
+        wx_card: Optional[JSON] = None,
+        client_msg_id: Optional[str] = None,
     ) -> MassSendResponse:
         """接口英文名：massSend
 
         该接口用于向 OpenID 列表中的用户群发消息。
 
-        :param touser: 填写图文消息的接收者，一串OpenID列表，OpenID最少2个，最多10000个。
-        :type touser: list[str]
-        :param msgtype: 群发的消息类型，图文消息为mpnews，文本消息为text，语音为voice，音乐为music，图片为image，视频为video，卡券为wxcard。
-        :type msgtype: str
+        :param to_user: 填写图文消息的接收者，一串OpenID列表，OpenID最少2个，最多10000个。
+        :type to_user: list[str]
+        :param msg_type: 群发的消息类型，图文消息为mpnews，文本消息为text，语音为voice，音乐为music，图片为image，视频为video，卡券为wxcard。
+        :type msg_type: str
         :param send_ignore_reprint: 图文消息被判定为转载时，是否继续群发。 1为继续群发（转载），0为停止群发。 该参数默认为0。
         :type send_ignore_reprint: Optional[int]
-        :param mpnews: 图文消息。
+        :param mp_news: 图文消息。
 
             - media_id（str，用于群发的图文消息的media_id）
 
-        :type mpnews: Optional[JSON]
+        :type mp_news: Optional[JSON]
         :param text: 文本消息。
 
             - content（str，文本内容）
@@ -423,20 +446,20 @@ class MessageAPI(OfficialAccountAPI):
             - only_fans_can_comment（数值，只有粉丝能评论（1-开启，0-关闭））
 
         :type images: Optional[JSON]
-        :param mpvideo: 视频消息。
+        :param mp_video: 视频消息。
 
             - media_id（str，用于群发的图文消息的media_id）
             - title（str，标题）
             - description（str，描述）
 
-        :type mpvideo: Optional[JSON]
-        :param wxcard: 卡券消息。
+        :type mp_video: Optional[JSON]
+        :param wx_card: 卡券消息。
 
             - card_id（str，卡券 ID）
 
-        :type wxcard: Optional[JSON]
-        :param clientmsgid: 开发者侧群发msgid，长度限制32字节，如不填，则后台默认以群发范围和群发内容的摘要值做为 clientmsgid。
-        :type clientmsgid: Optional[str]
+        :type wx_card: Optional[JSON]
+        :param client_msg_id: 开发者侧群发msgid，长度限制32字节，如不填，则后台默认以群发范围和群发内容的摘要值做为 clientmsgid。
+        :type client_msg_id: Optional[str]
         :returns: MassSendResponse 对象，包含 type、msg_id、msg_data_id。
         :rtype: MassSendResponse
 
@@ -448,16 +471,16 @@ class MessageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/message/mass/send",
             json=MassSendRequest(
-                touser=touser,
-                msgtype=msgtype,
+                to_user=to_user,
+                msg_type=msg_type,
                 send_ignore_reprint=send_ignore_reprint,
-                mpnews=mpnews,
+                mp_news=mp_news,
                 text=text,
                 voice=voice,
                 images=images,
-                mpvideo=mpvideo,
-                wxcard=wxcard,
-                clientmsgid=clientmsgid,
+                mp_video=mp_video,
+                wx_card=wx_card,
+                client_msg_id=client_msg_id,
             ).to_payload(),
             result_processor=response_parser(MassSendResponse),
         )

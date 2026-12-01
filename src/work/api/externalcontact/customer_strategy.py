@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.externalcontact.customer_strategy import (
     CreateBody,
@@ -23,7 +24,7 @@ class CustomerStrategyAPI(WorkAPI):
 
         该接口用于创建新的规则组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -42,7 +43,7 @@ class CustomerStrategyAPI(WorkAPI):
 
         该接口用于删除规则组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -61,7 +62,7 @@ class CustomerStrategyAPI(WorkAPI):
 
         该接口用于编辑规则组及其管理范围。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[EditBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -80,7 +81,7 @@ class CustomerStrategyAPI(WorkAPI):
 
         该接口用于获取规则组详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetBody]
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -99,7 +100,7 @@ class CustomerStrategyAPI(WorkAPI):
 
         该接口用于获取规则组管理范围。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRangeBody]
         :returns: GetRangeResponse 对象，保留微信返回的业务字段。
         :rtype: GetRangeResponse
@@ -118,7 +119,7 @@ class CustomerStrategyAPI(WorkAPI):
 
         该接口用于获取规则组列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListBody]
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
@@ -128,6 +129,6 @@ class CustomerStrategyAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/customer_strategy/list",
-            json=fields,
+            json=wire_body(ListBody, fields),
             result_processor=response_parser(ListResponse),
         )

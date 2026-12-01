@@ -1,5 +1,6 @@
 from typing import Optional, Union
 
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay.v2._resource import V2Resource, xml_positive_int
 from wechat_sdk.pay.v2.models.mmpaymkttransfers.promotion import (
@@ -9,15 +10,16 @@ from wechat_sdk.pay.v2.models.mmpaymkttransfers.promotion import (
 
 
 class PromotionAPI(V2Resource):
-    def paywwsptrans2pocket(
+    @renamed_keywords(openid="open_id", spbill_create_ip="sp_bill_create_ip")
+    def pay_ww_sp_trans_to_pocket(
         self,
         *,
         partner_trade_no: str,
-        openid: str,
+        open_id: str,
         amount: Union[int, str],
         desc: str,
         check_name: str,
-        spbill_create_ip: str,
+        sp_bill_create_ip: str,
         ww_msg_type: str,
         act_name: str,
         re_user_name: Optional[str] = None,
@@ -30,11 +32,11 @@ class PromotionAPI(V2Resource):
         该接口用于向员工微信零钱付款。
 
         :type partner_trade_no: str
-        :type openid: str
+        :type open_id: str
         :type amount: Union[int, str]
         :type desc: str
         :type check_name: str
-        :type spbill_create_ip: str
+        :type sp_bill_create_ip: str
         :type ww_msg_type: str
         :type act_name: str
         :param re_user_name: 收款人真实姓名，FORCE_CHECK 时必填。
@@ -70,11 +72,11 @@ class PromotionAPI(V2Resource):
             "/mmpaymkttransfers/promotion/paywwsptrans2pocket",
             dict(
                 partner_trade_no=partner_trade_no,
-                openid=openid,
+                openid=open_id,
                 amount=amount,
                 desc=desc,
                 check_name=check_name,
-                spbill_create_ip=spbill_create_ip,
+                spbill_create_ip=sp_bill_create_ip,
                 ww_msg_type=ww_msg_type,
                 act_name=act_name,
                 re_user_name=re_user_name,
@@ -85,7 +87,7 @@ class PromotionAPI(V2Resource):
             default_processor=response_parser(EmployeePaymentResponse),
         )
 
-    def querywwsptrans2pocket(
+    def query_ww_sp_trans_to_pocket(
         self, *, partner_trade_no: str
     ) -> EmployeePaymentQueryResponse:
         """接口英文名：querywwsptrans2pocket
@@ -103,3 +105,6 @@ class PromotionAPI(V2Resource):
             {"partner_trade_no": partner_trade_no},
             default_processor=response_parser(EmployeePaymentQueryResponse),
         )
+
+    paywwsptrans2pocket = pay_ww_sp_trans_to_pocket
+    querywwsptrans2pocket = query_ww_sp_trans_to_pocket

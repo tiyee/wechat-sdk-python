@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import JSON, PayResource, one_id, segment
 from wechat_sdk.pay.models.med_ins.orders import (
@@ -11,13 +11,14 @@ from wechat_sdk.pay.models.med_ins.orders import (
 
 
 class OrdersAPI(PayResource):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def create_order(
         self,
         *,
         mix_pay_type: str,
         order_type: str,
-        openid: str,
+        open_id: str,
         payer: JSON,
         pay_for_relatives: Optional[bool] = None,
         relative: Optional[JSON] = None,
@@ -54,8 +55,8 @@ class OrdersAPI(PayResource):
         :type mix_pay_type: str
         :param order_type: 订单类型。
         :type order_type: str
-        :param openid: 用户在appid下的唯一标识。
-        :type openid: str
+        :param open_id: 用户在appid下的唯一标识。
+        :type open_id: str
         :param payer: 支付人身份信息。
 
             - name（str，真实姓名）
@@ -146,7 +147,7 @@ class OrdersAPI(PayResource):
                 mix_pay_type=mix_pay_type,
                 order_type=order_type,
                 appid=self.client._require_credential("app_id"),
-                openid=openid,
+                openid=open_id,
                 payer=payer,
                 pay_for_relatives=pay_for_relatives,
                 relative=relative,

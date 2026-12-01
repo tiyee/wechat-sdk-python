@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -8,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class GetBody(TypedDict, total=False):
     """获取群聊会话的 JSON 业务字段。"""
 
-    docid: Required[JSONValue]
+    doc_id: Required[Annotated[JSONValue, Field(alias="docid")]]
     chat_id: Required[JSONValue]
 
 
@@ -23,7 +25,7 @@ class GetResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取群聊列表的 JSON 业务字段。"""
 
-    docid: Required[JSONValue]
+    doc_id: Required[Annotated[JSONValue, Field(alias="docid")]]
     cursor: JSONValue
     limit: JSONValue
 
@@ -39,7 +41,7 @@ class ListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """修改群聊会话的 JSON 业务字段。"""
 
-    docid: Required[JSONValue]
+    doc_id: Required[Annotated[JSONValue, Field(alias="docid")]]
     chat_id: Required[JSONValue]
     owner: JSONValue
     add_user_list: list[JSONValue]

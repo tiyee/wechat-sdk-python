@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -21,13 +23,15 @@ class AddBody(TypedDict, total=False):
 class AddResponse(StatusResponse):
     """添加会议室的返回字段。"""
 
-    meetingroom_id: JSONValue = Field(None, description="会议室的id")
+    meeting_room_id: JSONValue = Field(
+        None, alias="meetingroom_id", description="会议室的id"
+    )
 
 
 class BookBody(TypedDict, total=False):
     """预定会议室的 JSON 业务字段。"""
 
-    meetingroom_id: Required[JSONValue]
+    meeting_room_id: Required[Annotated[JSONValue, Field(alias="meetingroom_id")]]
     subject: JSONValue
     start_time: Required[JSONValue]
     end_time: Required[JSONValue]
@@ -38,8 +42,8 @@ class BookBody(TypedDict, total=False):
 class BookByMeetingBody(TypedDict, total=False):
     """通过会议预定会议室的 JSON 业务字段。"""
 
-    meetingroom_id: Required[JSONValue]
-    meetingid: Required[JSONValue]
+    meeting_room_id: Required[Annotated[JSONValue, Field(alias="meetingroom_id")]]
+    meeting_id: Required[Annotated[JSONValue, Field(alias="meetingid")]]
     booker: Required[JSONValue]
 
 
@@ -55,7 +59,7 @@ class BookByMeetingResponse(StatusResponse):
 class BookByScheduleBody(TypedDict, total=False):
     """通过日程预定会议室的 JSON 业务字段。"""
 
-    meetingroom_id: Required[JSONValue]
+    meeting_room_id: Required[Annotated[JSONValue, Field(alias="meetingroom_id")]]
     schedule_id: Required[JSONValue]
     booker: Required[JSONValue]
 
@@ -87,13 +91,13 @@ class CancelBookBody(TypedDict, total=False):
 class DelBody(TypedDict, total=False):
     """删除会议室的 JSON 业务字段。"""
 
-    meetingroom_id: Required[JSONValue]
+    meeting_room_id: Required[Annotated[JSONValue, Field(alias="meetingroom_id")]]
 
 
 class EditBody(TypedDict, total=False):
     """编辑会议室的 JSON 业务字段。"""
 
-    meetingroom_id: Required[JSONValue]
+    meeting_room_id: Required[Annotated[JSONValue, Field(alias="meetingroom_id")]]
     name: JSONValue
     capacity: JSONValue
     city: JSONValue
@@ -107,7 +111,7 @@ class EditBody(TypedDict, total=False):
 class GetBookingInfoBody(TypedDict, total=False):
     """查询会议室的预定信息的 JSON 业务字段。"""
 
-    meetingroom_id: JSONValue
+    meeting_room_id: Annotated[JSONValue, Field(alias="meetingroom_id")]
     start_time: JSONValue
     end_time: JSONValue
     city: JSONValue
@@ -133,4 +137,6 @@ class ListBody(TypedDict, total=False):
 class ListResponse(StatusResponse):
     """查询会议室的返回字段。"""
 
-    meetingroom_list: JSONValue = Field(None, description="满足条件的会议室列表")
+    meeting_room_list: JSONValue = Field(
+        None, alias="meetingroom_list", description="满足条件的会议室列表"
+    )

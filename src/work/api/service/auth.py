@@ -10,14 +10,14 @@ from wechat_sdk.work.models.service.auth import (
 
 
 class AuthAPI(WorkAPI):
-    def getuserdetail3rd(
+    def get_user_detail_3rd(
         self, **fields: Unpack[Getuserdetail3rdBody]
     ) -> Getuserdetail3rdResponse:
         """接口英文名：getuserdetail3rd
 
         该接口用于获取访问用户敏感信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[Getuserdetail3rdBody]
         :returns: Getuserdetail3rdResponse 对象，保留微信返回的业务字段。
         :rtype: Getuserdetail3rdResponse
@@ -32,7 +32,7 @@ class AuthAPI(WorkAPI):
             result_processor=response_parser(Getuserdetail3rdResponse),
         )
 
-    def getuserinfo3rd(self, *, code: str) -> Getuserinfo3rdResponse:
+    def get_user_info_3rd(self, *, code: str) -> Getuserinfo3rdResponse:
         """接口英文名：getuserinfo3rd
 
         该接口用于获取访问用户身份。
@@ -51,3 +51,6 @@ class AuthAPI(WorkAPI):
             allow_retry=False,
             result_processor=response_parser(Getuserinfo3rdResponse),
         )
+
+    getuserdetail3rd = get_user_detail_3rd
+    getuserinfo3rd = get_user_info_3rd

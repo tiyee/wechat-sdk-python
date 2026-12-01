@@ -447,7 +447,7 @@
 
 | SDK 方法 | 请求路径 | 官方接口 |
 | --- | --- | --- |
-| `shop_get_wecom_openid` | `/channels/ec/wecom/get_wecom_id` | [获取关联账号企微id](https://developers.weixin.qq.com/doc/store/shop/API/wecom/api_shop_get_wecom_openid.md) |
+| `shop_get_wecom_open_id` | `/channels/ec/wecom/get_wecom_id` | [获取关联账号企微id](https://developers.weixin.qq.com/doc/store/shop/API/wecom/api_shop_get_wecom_openid.md) |
 
 ### `shop.mini_and_store.basic`（`shop/miniandstore/basic.py`）
 

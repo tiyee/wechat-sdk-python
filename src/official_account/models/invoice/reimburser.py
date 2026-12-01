@@ -53,7 +53,7 @@ class InvoiceBxGetInvoiceResponse(BaseResponse):
     card_id: Optional[str] = Field(None, description="发票id")
     begin_time: Optional[int] = Field(None, description="发票的有效期起始时间")
     end_time: Optional[int] = Field(None, description="发票的有效期截止时间")
-    openid: Optional[str] = Field(None, description="用户标识")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户标识")
     type: Optional[str] = Field(None, description="发票的类型，如广东增值税普通发票")
     payee: Optional[str] = Field(None, description="发票的收款方")
     detail: Optional[str] = Field(None, description="发票详情")
@@ -66,7 +66,7 @@ class InvoiceReimburseGetInvoiceBatchItemList(BaseResponse):
     card_id: Optional[str] = Field(None, description="发票id")
     begin_time: Optional[int] = Field(None, description="发票的有效期起始时间")
     end_time: Optional[int] = Field(None, description="发票的有效期截止时间")
-    openid: Optional[str] = Field(None, description="用户标识")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户标识")
     type: Optional[str] = Field(None, description="发票的类型，如广东增值税普通发票")
     payee: Optional[str] = Field(None, description="发票的收款方")
     detail: Optional[str] = Field(None, description="发票详情")
@@ -99,6 +99,6 @@ class InvoiceReimburseGetInvoiceBatchRequest(BaseRequest):
 
 
 class InvoiceReimburseUpdateStatusBatchRequest(BaseRequest):
-    openid: str = Field(description="用户openid。")
+    open_id: str = Field(alias="openid", description="用户openid。")
     reimburse_status: str = Field(description="发票报销状态。")
     invoice_list: List[JSONObject] = Field(description="发票列表。")

@@ -1,6 +1,11 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, parse_query, validate_request
+from wechat_sdk.core.request import (
+    JSON,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.mp_message_management.updatable_message import (
@@ -13,21 +18,22 @@ from wechat_sdk.miniapp.models.mp_message_management.updatable_message import (
 
 
 class UpdatableMessageAPI(MiniAppAPI):
+    @renamed_keywords(unionid="union_id", openid="open_id")
     @validate_request
     def create_activity_id(
         self,
         *,
-        unionid: Optional[str] = None,
-        openid: Optional[str] = None,
+        union_id: Optional[str] = None,
+        open_id: Optional[str] = None,
     ) -> CreateActivityIdResponse:
         """接口英文名：createActivityId
 
         该接口用于创建activity_id。
 
-        :param unionid: 为私密消息创建activity_id时，指定分享者为unionid用户。
-        :type unionid: Optional[str]
-        :param openid: 为私密消息创建activity_id时，指定分享者为openid用户。
-        :type openid: Optional[str]
+        :param union_id: 为私密消息创建activity_id时，指定分享者为unionid用户。
+        :type union_id: Optional[str]
+        :param open_id: 为私密消息创建activity_id时，指定分享者为openid用户。
+        :type open_id: Optional[str]
         :returns: CreateActivityIdResponse 对象，包含 activity_id、expiration_time。
         :rtype: CreateActivityIdResponse
 
@@ -40,7 +46,7 @@ class UpdatableMessageAPI(MiniAppAPI):
             "GET",
             "/cgi-bin/message/wxopen/activityid/create",
             params=parse_query(
-                CreateActivityIdParams, {"unionid": unionid, "openid": openid}
+                CreateActivityIdParams, {"unionid": union_id, "openid": open_id}
             ),
             allow_retry=False,
             result_processor=response_parser(CreateActivityIdResponse),

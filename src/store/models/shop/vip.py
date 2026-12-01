@@ -20,8 +20,8 @@ class GetUserInfoInfoUserGradeInfo(BaseResponse):
 
 
 class GetUserInfoInfo(BaseResponse):
-    openid: Optional[str] = Field(None, description="用户 openid")
-    unionid: Optional[str] = Field(None, description="用户 unionid")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户 openid")
+    union_id: Optional[str] = Field(None, alias="unionid", description="用户 unionid")
     user_grade_info: Optional[GetUserInfoInfoUserGradeInfo] = Field(
         None, description="用户等级信息"
     )
@@ -32,8 +32,8 @@ class GetUserInfoResponse(BaseResponse):
 
 
 class GetUserListList(BaseResponse):
-    openid: Optional[str] = Field(None, description="用户 openid")
-    unionid: Optional[str] = Field(None, description="用户 unionid")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户 openid")
+    union_id: Optional[str] = Field(None, alias="unionid", description="用户 unionid")
     user_grade_info: Optional[GetUserInfoInfoUserGradeInfo] = Field(
         None, description="用户等级信息"
     )
@@ -60,11 +60,11 @@ class GetUserScoreFlowRecordResponse(BaseResponse):
 
 
 class GetVipUserScoreRequest(BaseRequest):
-    openid: str = Field(description="用户 openid。")
+    open_id: str = Field(alias="openid", description="用户 openid。")
 
 
 class GetUserInfoRequest(BaseRequest):
-    openid: str = Field(description="用户 openid。")
+    open_id: str = Field(alias="openid", description="用户 openid。")
 
 
 class GetUserListRequest(BaseRequest):
@@ -73,6 +73,6 @@ class GetUserListRequest(BaseRequest):
 
 
 class GetUserScoreFlowRecordRequest(BaseRequest):
-    openid: str = Field(description="用户 openid。")
+    open_id: str = Field(alias="openid", description="用户 openid。")
     page_num: int = Field(ge=1, description="当前页，从 1 开始。")
     page_size: int = Field(description="每页数量。")

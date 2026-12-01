@@ -13,14 +13,14 @@ from wechat_sdk.work.models.meeting.mra import (
 
 
 class MraAPI(WorkAPI):
-    def hangup(self, **fields: Unpack[HangupBody]) -> StatusResponse:
+    def hang_up(self, **fields: Unpack[HangupBody]) -> StatusResponse:
         """接口英文名：hangup
 
         该接口用于挂断 MRA 呼叫。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[HangupBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -42,7 +42,7 @@ class MraAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[QueryStatusBody]
         :returns: QueryStatusResponse 对象，保留微信返回的业务字段。
         :rtype: QueryStatusResponse
@@ -66,7 +66,7 @@ class MraAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetDefaultLayoutBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -88,7 +88,7 @@ class MraAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetRaiseHandBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -102,3 +102,5 @@ class MraAPI(WorkAPI):
             unsupported=("customized", "third-party"),
             result_processor=response_parser(StatusResponse),
         )
+
+    hangup = hang_up

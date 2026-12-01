@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.externalcontact.groupchat import (
     AddJoinWayBody,
@@ -35,7 +36,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于配置客户群进群方式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddJoinWayBody]
         :returns: AddJoinWayResponse 对象，保留微信返回的业务字段。
         :rtype: AddJoinWayResponse
@@ -54,7 +55,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于删除客户群进群方式配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelJoinWayBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -73,7 +74,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于获取客户群详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetBody]
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -92,7 +93,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于获取客户群进群方式配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetJoinWayBody]
         :returns: GetJoinWayResponse 对象，保留微信返回的业务字段。
         :rtype: GetJoinWayResponse
@@ -106,14 +107,14 @@ class GroupchatAPI(WorkAPI):
             result_processor=response_parser(GetJoinWayResponse),
         )
 
-    def get_new_external_userid(
+    def get_new_external_user_id(
         self, **fields: Unpack[GetNewExternalUseridBody]
     ) -> GetNewExternalUseridResponse:
         """接口英文名：get_new_external_userid
 
         该接口用于转换客户群成员external_userid。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetNewExternalUseridBody]
         自建应用暂不支持此接口。
 
@@ -137,7 +138,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于获取群模板列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRoomTemplateListBody]
         :returns: GetRoomTemplateListResponse 对象，保留微信返回的业务字段。
         :rtype: GetRoomTemplateListResponse
@@ -147,7 +148,7 @@ class GroupchatAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/groupchat/get_room_template_list",
-            json=fields,
+            json=wire_body(GetRoomTemplateListBody, fields),
             result_processor=response_parser(GetRoomTemplateListResponse),
         )
 
@@ -156,7 +157,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于获取客户群列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListBody]
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
@@ -170,14 +171,14 @@ class GroupchatAPI(WorkAPI):
             result_processor=response_parser(ListResponse),
         )
 
-    def onjob_transfer(
+    def on_job_transfer(
         self, **fields: Unpack[OnjobTransferBody]
     ) -> OnjobTransferResponse:
         """接口英文名：onjob_transfer
 
         该接口用于分配在职成员的客户群。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[OnjobTransferBody]
         :returns: OnjobTransferResponse 对象，保留微信返回的业务字段。
         :rtype: OnjobTransferResponse
@@ -196,7 +197,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于按群主聚合的方式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[StatisticBody]
         :returns: StatisticResponse 对象，保留微信返回的业务字段。
         :rtype: StatisticResponse
@@ -217,7 +218,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于按自然日聚合的方式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[StatisticGroupByDayBody]
         :returns: StatisticGroupByDayResponse 对象，保留微信返回的业务字段。
         :rtype: StatisticGroupByDayResponse
@@ -236,7 +237,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于分配离职成员的客户群。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[TransferBody]
         :returns: TransferResponse 对象，保留微信返回的业务字段。
         :rtype: TransferResponse
@@ -255,7 +256,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于更新客户群进群方式配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateJoinWayBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -268,3 +269,6 @@ class GroupchatAPI(WorkAPI):
             json=self._checked_body(UpdateJoinWayBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    get_new_external_userid = get_new_external_user_id
+    onjob_transfer = on_job_transfer

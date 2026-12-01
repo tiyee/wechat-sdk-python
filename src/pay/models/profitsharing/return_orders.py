@@ -14,7 +14,9 @@ class CreateReturnOrderResponse(BaseResponse):
     out_order_no: str = Field(max_length=64, description="商户分账单号")
     out_return_no: str = Field(max_length=64, description="商户回退单号")
     return_id: str = Field(max_length=64, description="微信回退单号")
-    return_mchid: str = Field(max_length=32, description="回退商户号")
+    return_mch_id: str = Field(
+        alias="return_mchid", max_length=32, description="回退商户号"
+    )
     amount: int = Field(description="回退金额，单位为分")
     description: str = Field(max_length=80, description="回退描述")
     result: str = Field(description="回退结果")
@@ -28,7 +30,9 @@ class GetReturnOrderResponse(BaseResponse):
     out_order_no: str = Field(max_length=64, description="商户分账单号")
     out_return_no: str = Field(max_length=64, description="商户回退单号")
     return_id: str = Field(max_length=64, description="微信回退单号")
-    return_mchid: str = Field(max_length=32, description="回退商户号")
+    return_mch_id: str = Field(
+        alias="return_mchid", max_length=32, description="回退商户号"
+    )
     amount: int = Field(description="回退金额，单位为分")
     description: str = Field(max_length=80, description="回退描述")
     result: str = Field(description="回退结果")
@@ -45,6 +49,6 @@ class CreateReturnOrderRequest(BaseRequest):
         None, description="商户分账单号，与 order_id 二选一。"
     )
     out_return_no: str = Field(description="商户回退单号。")
-    return_mchid: str = Field(description="回退商户号。")
+    return_mch_id: str = Field(alias="return_mchid", description="回退商户号。")
     amount: int = Field(description="回退金额，单位为分。")
     description: str = Field(description="回退描述。")

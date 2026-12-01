@@ -51,7 +51,7 @@ def test_inventory_matches_public_methods_and_contracts():
     def walk(prefix, group):
         if isinstance(group, BaseWeChatAPI):
             for name, method in inspect.getmembers(group, inspect.ismethod):
-                if not name.startswith("_"):
+                if not name.startswith("_") and name == method.__name__:
                     yield f"{prefix}.{name}", inspect.getdoc(method)
         else:
             for name, child in vars(group).items():

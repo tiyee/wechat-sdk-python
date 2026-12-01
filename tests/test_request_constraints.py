@@ -1,5 +1,7 @@
 import json
+from inspect import signature
 from io import BytesIO
+from operator import attrgetter
 
 import httpx
 import pytest
@@ -16,6 +18,31 @@ from wechat_sdk.store.models.shop.channels_shop_order import (
     PullShopUserBookingListRequest,
 )
 from wechat_sdk.store.models.shop.platformkf import GetMchTicketListRequest
+
+
+@pytest.mark.parametrize(
+    "client_type,resource",
+    [
+        (MiniAppClient, "kf_mgnt.kf_message"),
+        (OfficialAccountClient, "customer.message"),
+    ],
+)
+def test_custom_message_keywords_use_original_wire_fields(client_type, resource):
+    def handle(request):
+        assert json.loads(request.content) == {
+            "touser": "recipient",
+            "msgtype": "wxcard",
+            "wxcard": {"card_id": "card"},
+        }
+        return httpx.Response(200, json={"errcode": 0})
+
+    with mock_account(client_type, handle) as client:
+        send = attrgetter(resource)(client).send_custom_message
+        assert {"to_user", "msg_type", "wx_card"} <= signature(send).parameters.keys()
+        send(to_user="recipient", msg_type="wxcard", wx_card={"card_id": "card"})
+        send(touser="recipient", msgtype="wxcard", wxcard={"card_id": "card"})
+        with pytest.raises(TypeError, match="to_user"):
+            send(to_user="recipient", touser="other", msg_type="text")
 
 
 def test_copyright_pagination_defaults_and_limits_before_http():
@@ -100,3 +127,23 @@ def test_voice_upload_accepts_one_mib_and_rejects_one_byte_over():
             upload("mp3", "id", stream)
         assert not stream.closed
     assert sent == ["/cgi-bin/media/voice/addvoicetorecofortext"]
+
+
+def test_miniapp_comment_uses_snake_case_for_query_and_nested_response():
+    query_ids = []
+    payload = {"processInfo": {"commentId": "c", "actionList": [{"updateTime": 7}]}}
+
+    def respond(request):
+        query_ids.append(request.url.params["commentId"])
+        assert "comment_id" not in request.url.params
+        return httpx.Response(200, json=payload)
+
+    with mock_account(MiniAppClient, respond) as client:
+        get = client.transaction_guarantee.comment.get_comment_info
+        for params in ({"comment_id": "c"}, {"commentId": "c"}):
+            result = get(**params)
+            assert result.process_info.action_list[0].update_time == 7
+            assert result.processInfo.commentId == result.process_info.comment_id == "c"
+            assert result.model_dump(exclude_unset=True) == payload
+
+    assert query_ids == ["c", "c"]

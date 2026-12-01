@@ -255,16 +255,22 @@ class GetAfterSaleOrderAfterSaleOrderExchangeInfo(BaseResponse):
 class GetAfterSaleOrderAfterSaleOrder(BaseResponse):
     after_sale_order_id: Optional[str] = Field(None, description="售后单号")
     status: Optional[str] = Field(None, description="售后单当前状态")
-    openid: Optional[str] = Field(
+    open_id: Optional[str] = Field(
         None,
+        alias="openid",
         description="订单归属人身份标识，在自购场景为支付者（买家），在礼物场景为收礼者",
     )
-    unionid: Optional[str] = Field(None, description="订单归属人在开放平台的唯一标识符")
-    present_giver_openid: Optional[str] = Field(
-        None, description="礼物订单赠送者 openid，仅送礼订单返回该字段"
+    union_id: Optional[str] = Field(
+        None, alias="unionid", description="订单归属人在开放平台的唯一标识符"
     )
-    present_giver_unionid: Optional[str] = Field(
+    present_giver_open_id: Optional[str] = Field(
         None,
+        alias="present_giver_openid",
+        description="礼物订单赠送者 openid，仅送礼订单返回该字段",
+    )
+    present_giver_union_id: Optional[str] = Field(
+        None,
+        alias="present_giver_unionid",
         description="礼物订单赠送者在开放平台的唯一标识符，若当前视频号小店已绑定到微信开放平台账号下，绑定成功后产生的订单会返回，详见UnionID 机制说明",
     )
     product_info: Optional[GetAfterSaleOrderAfterSaleOrderProductInfo] = Field(

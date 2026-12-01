@@ -1,6 +1,7 @@
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.living import (
@@ -29,7 +30,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于取消预约直播。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -48,7 +49,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于创建预约直播。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -69,7 +70,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于删除直播回放。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteReplayDataBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -90,7 +91,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于获取在微信中观看直播及回放的凭证。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetLivingCodeBody]
         :returns: GetLivingCodeResponse 对象，保留微信返回的业务字段。
         :rtype: GetLivingCodeResponse
@@ -104,12 +105,13 @@ class LivingAPI(WorkAPI):
             result_processor=response_parser(GetLivingCodeResponse),
         )
 
-    def get_living_info(self, *, livingid: str) -> GetLivingInfoResponse:
+    @renamed_keywords(livingid="living_id")
+    def get_living_info(self, *, living_id: str) -> GetLivingInfoResponse:
         """接口英文名：get_living_info
 
         该接口用于获取直播详情。
 
-        :type livingid: str
+        :type living_id: str
         :returns: GetLivingInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetLivingInfoResponse
 
@@ -118,7 +120,7 @@ class LivingAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/living/get_living_info",
-            params={"livingid": livingid},
+            params={"livingid": living_id},
             result_processor=response_parser(GetLivingInfoResponse),
         )
 
@@ -129,7 +131,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于获取跳转小程序商城的直播观众信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetLivingShareInfoBody]
         :returns: GetLivingShareInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetLivingShareInfoResponse
@@ -143,14 +145,14 @@ class LivingAPI(WorkAPI):
             result_processor=response_parser(GetLivingShareInfoResponse),
         )
 
-    def get_user_all_livingid(
+    def get_user_all_living_id(
         self, **fields: Unpack[GetUserAllLivingidBody]
     ) -> GetUserAllLivingidResponse:
         """接口英文名：get_user_all_livingid
 
         该接口用于获取老师直播ID列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUserAllLivingidBody]
         :returns: GetUserAllLivingidResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserAllLivingidResponse
@@ -164,14 +166,14 @@ class LivingAPI(WorkAPI):
             result_processor=response_parser(GetUserAllLivingidResponse),
         )
 
-    def get_user_livingid(
+    def get_user_living_id(
         self, **fields: Unpack[GetUserLivingidBody]
     ) -> GetUserLivingidResponse:
         """接口英文名：get_user_livingid
 
         该接口用于获取成员直播ID列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUserLivingidBody]
         :returns: GetUserLivingidResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserLivingidResponse
@@ -192,7 +194,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于获取直播观看明细。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetWatchStatBody]
         :returns: GetWatchStatResponse 对象，保留微信返回的业务字段。
         :rtype: GetWatchStatResponse
@@ -211,7 +213,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于修改预约直播。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModifyBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -224,3 +226,6 @@ class LivingAPI(WorkAPI):
             json=self._checked_body(ModifyBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    get_user_all_livingid = get_user_all_living_id
+    get_user_livingid = get_user_living_id

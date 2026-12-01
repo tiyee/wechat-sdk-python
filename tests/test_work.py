@@ -105,26 +105,26 @@ def route_arguments(entry, method):
         args["media"] = ("proof.png", b"\x89PNG\r\n\x1a\nexample", "image/png")
     branches = {
         "agent.replace_group": {"reset": True},
-        "exmail.account.act_email": {"userid": "member"},
+        "exmail.account.act_email": {"user_id": "member"},
         "hr.get_staff_info": {"get_all": True},
         "hr.update_staff_info": {"remove_items": [{"group_type": 1, "sub_idx": 0}]},
-        "meeting.get_info": {"meetingid": "meeting"},
+        "meeting.get_info": {"meeting_id": "meeting"},
         "meeting.webinar.get": {"meeting_code": "123"},
         "meeting.webinar.list_guest": {"meeting_code": "123"},
-        "externalcontact.del_corp_tag": {"tag_id": ["tag"]},
-        "externalcontact.del_strategy_tag": {"tag_id": ["tag"]},
-        "externalcontact.add_moment_task": {"text": {"content": "moment"}},
-        "externalcontact.add_msg_template": {"text": {"content": "message"}},
-        "openhw.device.report_printer_job_status": {"status": 2},
+        "external_contact.del_corp_tag": {"tag_id": ["tag"]},
+        "external_contact.del_strategy_tag": {"tag_id": ["tag"]},
+        "external_contact.add_moment_task": {"text": {"content": "moment"}},
+        "external_contact.add_msg_template": {"text": {"content": "message"}},
+        "open_hw.device.report_printer_job_status": {"status": 2},
         "message.update_template_card": {"button": {"replace_name": "Updated"}},
-        "kf.send_msg_on_event": {"msgtype": "text", "text": {"content": "Hello"}},
-        "oa.applyevent": {"use_template_approver": 1},
-        "paytool.mark_invoice_status": {"invoice_status": 1, "invoice_note": "posted"},
-        "wedoc.rename_doc": {"docid": "doc"},
-        "wedoc.del_doc": {"docid": "doc"},
-        "wedoc.doc_share": {"docid": "doc"},
-        "wedrive.file_download": {"fileid": "file"},
-        "wedrive.file_upload": {"selected_ticket": "ticket"},
+        "kf.send_msg_on_event": {"msg_type": "text", "text": {"content": "Hello"}},
+        "oa.apply_event": {"use_template_approver": 1},
+        "pay_tool.mark_invoice_status": {"invoice_status": 1, "invoice_note": "posted"},
+        "we_doc.rename_doc": {"doc_id": "doc"},
+        "we_doc.del_doc": {"doc_id": "doc"},
+        "we_doc.doc_share": {"doc_id": "doc"},
+        "we_drive.file_download": {"file_id": "file"},
+        "we_drive.file_upload": {"selected_ticket": "ticket"},
     }
     args.update(branches.get(entry, {}))
     return args
@@ -469,11 +469,11 @@ def test_missing_or_null_required_body_fields_fail_before_credentials():
     with httpx.Client(transport=httpx.MockTransport(unexpected)) as http:
         client = WorkClient(app_id="corp", secret_id="secret", http_client=http)
         for payload, key, kind in [
-            ({"meetingid": "private"}, "meeting_room_id_list", "missing"),
-            ({"meeting_room_id_list": ["room"]}, "meetingid", "missing"),
+            ({"meeting_id": "private"}, "meeting_room_id_list", "missing"),
+            ({"meeting_room_id_list": ["room"]}, "meeting_id", "missing"),
             (
-                {"meetingid": None, "meeting_room_id_list": ["room"]},
-                "meetingid",
+                {"meeting_id": None, "meeting_room_id_list": ["room"]},
+                "meeting_id",
                 "null_field",
             ),
         ]:

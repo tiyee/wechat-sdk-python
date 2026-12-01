@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.authorizecopyright import (
@@ -16,12 +16,13 @@ from wechat_sdk.miniapp.models.minidrama.authorizecopyright import (
 
 
 class AuthorizeCopyrightAPI(MiniAppAPI):
+    @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     def authorize_copyright(
         self,
         authorization_type: int,
         *,
-        authorized_appid: Optional[str] = None,
+        authorized_app_id: Optional[str] = None,
         authorized_subject_cert_no: Optional[str] = None,
         drama_ids: Optional[List[int]] = None,
         expire_time: Optional[int] = 0,
@@ -32,8 +33,8 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
 
         :param authorization_type: 授权类型：1. 授权给主体；2. 授权给小程序。
         :type authorization_type: int
-        :param authorized_appid: 被授权方小程序id，INLINECODE_2 为 2 时必填。
-        :type authorized_appid: Optional[str]
+        :param authorized_app_id: 被授权方小程序id，INLINECODE_2 为 2 时必填。
+        :type authorized_app_id: Optional[str]
         :param authorized_subject_cert_no: 被授权方主体证件号，必须为统一社会信用代码，INLINECODE_3 为 1 时必填。
         :type authorized_subject_cert_no: Optional[str]
         :param drama_ids: 要授权的受版权保护的剧目 id，最多 100 个。
@@ -53,7 +54,7 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
             "/wxa/sec/vod/authorizecopyright",
             json=AuthorizeCopyrightRequest(
                 authorization_type=authorization_type,
-                authorized_appid=authorized_appid,
+                authorized_appid=authorized_app_id,
                 authorized_subject_cert_no=authorized_subject_cert_no,
                 drama_ids=drama_ids,
                 expire_time=expire_time,
@@ -61,12 +62,13 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
             result_processor=response_parser(AuthorizeCopyrightResponse),
         )
 
+    @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     def deauthorize_copyright(
         self,
         authorization_type: int,
         *,
-        authorized_appid: Optional[str] = None,
+        authorized_app_id: Optional[str] = None,
         authorized_subject_cert_no: Optional[str] = None,
         drama_ids: Optional[List[int]] = None,
     ) -> DeauthorizeCopyrightResponse:
@@ -76,8 +78,8 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
 
         :param authorization_type: 被授权方授权类型：1. 主体；2. 小程序。
         :type authorization_type: int
-        :param authorized_appid: 被授权方小程序id，INLINECODE_2 为 2 时必填。
-        :type authorized_appid: Optional[str]
+        :param authorized_app_id: 被授权方小程序id，INLINECODE_2 为 2 时必填。
+        :type authorized_app_id: Optional[str]
         :param authorized_subject_cert_no: 被授权方主体证件号，必须为统一社会信用代码，INLINECODE_3 为 1 时必填。
         :type authorized_subject_cert_no: Optional[str]
         :param drama_ids: 要解除授权的受版权保护的剧目 id，最多 100 个。
@@ -95,19 +97,20 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
             "/wxa/sec/vod/deauthorizecopyright",
             json=DeauthorizeCopyrightRequest(
                 authorization_type=authorization_type,
-                authorized_appid=authorized_appid,
+                authorized_appid=authorized_app_id,
                 authorized_subject_cert_no=authorized_subject_cert_no,
                 drama_ids=drama_ids,
             ).to_payload(),
             result_processor=response_parser(DeauthorizeCopyrightResponse),
         )
 
+    @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     def get_copyright_authorization_list(
         self,
         *,
         authorization_type: Optional[int] = 0,
-        authorized_appid: Optional[str] = None,
+        authorized_app_id: Optional[str] = None,
         authorized_subject_cert_no: Optional[str] = None,
         drama_id: Optional[int] = None,
         offset: Optional[int] = None,
@@ -119,8 +122,8 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
 
         :param authorization_type: 授权类型：1. 授权给主体；2. 授权给小程序。不填默认值为 0，表示查询全部。
         :type authorization_type: Optional[int]
-        :param authorized_appid: 被授权方小程序id，authorization_type 为 2 时必填。
-        :type authorized_appid: Optional[str]
+        :param authorized_app_id: 被授权方小程序id，authorization_type 为 2 时必填。
+        :type authorized_app_id: Optional[str]
         :param authorized_subject_cert_no: 被授权方主体证件号，必须为统一社会信用代码，authorization_type 为 1 时必填。
         :type authorized_subject_cert_no: Optional[str]
         :param drama_id: 授权剧目 id。
@@ -142,7 +145,7 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
             "/wxa/sec/vod/getcopyrightauthorizationlist",
             json=GetCopyrightAuthorizationListRequest(
                 authorization_type=authorization_type,
-                authorized_appid=authorized_appid,
+                authorized_appid=authorized_app_id,
                 authorized_subject_cert_no=authorized_subject_cert_no,
                 drama_id=drama_id,
                 offset=offset,
@@ -151,11 +154,12 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
             result_processor=response_parser(GetCopyrightAuthorizationListResponse),
         )
 
+    @renamed_keywords(authorizer_appid="authorizer_app_id")
     @validate_request
     def get_copyright_authorized_list(
         self,
         *,
-        authorizer_appid: Optional[str] = None,
+        authorizer_app_id: Optional[str] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
     ) -> GetCopyrightAuthorizedListResponse:
@@ -163,8 +167,8 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
 
         该接口用于查询被版权授权信息。
 
-        :param authorizer_appid: 授权方小程序id，不填表示查全部。
-        :type authorizer_appid: Optional[str]
+        :param authorizer_app_id: 授权方小程序id，不填表示查全部。
+        :type authorizer_app_id: Optional[str]
         :param offset: 偏移值，分页请求用。
         :type offset: Optional[int]
         :param limit: 分页大小，默认 100，最大值为 1000。
@@ -181,7 +185,7 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/vod/getcopyrightauthorizedlist",
             json=GetCopyrightAuthorizedListRequest(
-                authorizer_appid=authorizer_appid, offset=offset, limit=limit
+                authorizer_appid=authorizer_app_id, offset=offset, limit=limit
             ).to_payload(),
             result_processor=response_parser(GetCopyrightAuthorizedListResponse),
         )

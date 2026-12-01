@@ -10,7 +10,7 @@ from wechat_sdk.work.models.miniprogram import (
 
 
 class MiniprogramAPI(WorkAPI):
-    def jscode2session(self, *, js_code: str) -> Jscode2sessionResponse:
+    def js_code_to_session(self, *, js_code: str) -> Jscode2sessionResponse:
         """接口英文名：code2Session
 
         该接口用于用小程序临时登录码换取用户身份和会话密钥。
@@ -35,9 +35,9 @@ class MiniprogramAPI(WorkAPI):
 
         该接口用于将上游小程序会话转换为下级或下游企业的小程序会话。
 
-        通过上游 Client 的 for_downstream(corpid=..., agentid=...) 绑定目标应用后调用。
+        通过上游 Client 的 for_downstream(corp_id=..., agent_id=...) 绑定目标应用后调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[TransferSessionBody]
         :returns: TransferSessionResponse 对象，保留微信返回的业务字段。
         :rtype: TransferSessionResponse
@@ -53,3 +53,5 @@ class MiniprogramAPI(WorkAPI):
             json=self._checked_body(TransferSessionBody, fields),
             result_processor=response_parser(TransferSessionResponse),
         )
+
+    jscode2session = js_code_to_session

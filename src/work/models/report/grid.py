@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -32,7 +34,9 @@ class AddResponse(StatusResponse):
     """添加网格的返回字段。"""
 
     grid_id: JSONValue = Field(None, description="网格id")
-    invalid_userids: JSONValue = Field(None, description="不合法的userid")
+    invalid_user_ids: JSONValue = Field(
+        None, alias="invalid_userids", description="不合法的userid"
+    )
 
 
 class DeleteBody(TypedDict, total=False):
@@ -50,7 +54,7 @@ class DeleteCataBody(TypedDict, total=False):
 class GetUserGridInfoBody(TypedDict, total=False):
     """获取用户负责及参与的网格列表的 JSON 业务字段。"""
 
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
 
 
 class GetUserGridInfoResponse(StatusResponse):
@@ -100,4 +104,6 @@ class UpdateCataBody(TypedDict, total=False):
 class UpdateResponse(StatusResponse):
     """编辑网格的返回字段。"""
 
-    invalid_userids: JSONValue = Field(None, description="不合法的userid")
+    invalid_user_ids: JSONValue = Field(
+        None, alias="invalid_userids", description="不合法的userid"
+    )

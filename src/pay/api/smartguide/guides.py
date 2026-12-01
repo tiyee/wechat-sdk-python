@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import PayResource, segment
 from wechat_sdk.pay.models.smartguide.guides import (
@@ -15,12 +15,13 @@ from wechat_sdk.pay.models.smartguide.guides import (
 
 
 class GuidesAPI(PayResource):
+    @renamed_keywords(userid="user_id")
     @validate_request
     def get_guides(
         self,
         *,
         store_id: int,
-        userid: Optional[str] = None,
+        user_id: Optional[str] = None,
         mobile: Optional[str] = None,
         work_id: Optional[str] = None,
         limit: Optional[int] = None,
@@ -32,8 +33,8 @@ class GuidesAPI(PayResource):
 
         :param store_id: 门店ID。
         :type store_id: int
-        :param userid: 企业微信的员工ID。
-        :type userid: Optional[str]
+        :param user_id: 企业微信的员工ID。
+        :type user_id: Optional[str]
         :param mobile: 手机号码。
         :type mobile: Optional[str]
         :param work_id: 工号。
@@ -54,7 +55,7 @@ class GuidesAPI(PayResource):
                 GetGuidesParams,
                 {
                     "store_id": store_id,
-                    "userid": userid,
+                    "userid": user_id,
                     "mobile": mobile,
                     "work_id": work_id,
                     "limit": limit,
@@ -65,29 +66,30 @@ class GuidesAPI(PayResource):
             result_processor=response_parser(GetGuidesResponse),
         )
 
+    @renamed_keywords(corpid="corp_id", userid="user_id", group_qrcode="group_qr_code")
     @validate_request
     def create_guide(
         self,
         *,
-        corpid: str,
+        corp_id: str,
         store_id: int,
-        userid: str,
+        user_id: str,
         name: str,
         mobile: str,
         qr_code: str,
         avatar: str,
-        group_qrcode: Optional[str] = None,
+        group_qr_code: Optional[str] = None,
     ) -> CreateGuideResponse:
         """接口英文名：POST /v3/smartguide/guides
 
         该接口用于服务人员注册。
 
-        :param corpid: 企业ID。
-        :type corpid: str
+        :param corp_id: 企业ID。
+        :type corp_id: str
         :param store_id: 门店ID。
         :type store_id: int
-        :param userid: 企业微信的员工ID。
-        :type userid: str
+        :param user_id: 企业微信的员工ID。
+        :type user_id: str
         :param name: 企业微信的员工姓名。
         :type name: str
         :param mobile: 手机号码。
@@ -96,8 +98,8 @@ class GuidesAPI(PayResource):
         :type qr_code: str
         :param avatar: 头像URL。
         :type avatar: str
-        :param group_qrcode: 群二维码URL。
-        :type group_qrcode: Optional[str]
+        :param group_qr_code: 群二维码URL。
+        :type group_qr_code: Optional[str]
         :returns: CreateGuideResponse 对象中的 guide_id 表示服务人员ID。
         :rtype: CreateGuideResponse
 
@@ -107,19 +109,20 @@ class GuidesAPI(PayResource):
             "POST",
             self._url("/v3/smartguide/guides"),
             CreateGuideRequest(
-                corpid=corpid,
+                corpid=corp_id,
                 store_id=store_id,
-                userid=userid,
+                userid=user_id,
                 name=name,
                 mobile=mobile,
                 qr_code=qr_code,
                 avatar=avatar,
-                group_qrcode=group_qrcode,
+                group_qrcode=group_qr_code,
             ).to_payload(),
             ("name", "mobile"),
             result_processor=response_parser(CreateGuideResponse),
         )
 
+    @renamed_keywords(group_qrcode="group_qr_code")
     @validate_request
     def update_guide(
         self,
@@ -129,7 +132,7 @@ class GuidesAPI(PayResource):
         mobile: Optional[str] = None,
         qr_code: Optional[str] = None,
         avatar: Optional[str] = None,
-        group_qrcode: Optional[str] = None,
+        group_qr_code: Optional[str] = None,
     ) -> EmptyResponse:
         """接口英文名：PATCH /v3/smartguide/guides/{guide_id}
 
@@ -145,8 +148,8 @@ class GuidesAPI(PayResource):
         :type qr_code: Optional[str]
         :param avatar: 服务人员头像URL。
         :type avatar: Optional[str]
-        :param group_qrcode: 群二维码URL。
-        :type group_qrcode: Optional[str]
+        :param group_qr_code: 群二维码URL。
+        :type group_qr_code: Optional[str]
         :returns: EmptyResponse 对象。微信支付成功响应没有包体。
         :rtype: EmptyResponse
 
@@ -160,7 +163,7 @@ class GuidesAPI(PayResource):
                 mobile=mobile,
                 qr_code=qr_code,
                 avatar=avatar,
-                group_qrcode=group_qrcode,
+                group_qrcode=group_qr_code,
             ).to_payload(),
             ("name", "mobile"),
             result_processor=response_parser(EmptyResponse),

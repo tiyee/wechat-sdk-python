@@ -1,12 +1,14 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
+from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.appchat import (
     CreateBody,
     CreateResponse,
     GetResponse,
+    SendBody,
     UpdateBody,
 )
 
@@ -17,7 +19,7 @@ class AppchatAPI(WorkAPI):
 
         该接口用于创建群聊会话。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -31,12 +33,13 @@ class AppchatAPI(WorkAPI):
             result_processor=response_parser(CreateResponse),
         )
 
-    def get(self, *, chatid: str) -> GetResponse:
+    @renamed_keywords(chatid="chat_id")
+    def get(self, *, chat_id: str) -> GetResponse:
         """接口英文名：get
 
         该接口用于获取群聊会话。
 
-        :type chatid: str
+        :type chat_id: str
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
 
@@ -45,17 +48,17 @@ class AppchatAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/appchat/get",
-            params={"chatid": chatid},
+            params={"chatid": chat_id},
             result_processor=response_parser(GetResponse),
         )
 
-    def send(self, **fields: JSONValue) -> StatusResponse:
+    def send(self, **fields: Unpack[SendBody]) -> StatusResponse:
         """接口英文名：send
 
         该接口用于应用推送消息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
+        :type fields: Unpack[SendBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -64,7 +67,7 @@ class AppchatAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/appchat/send",
-            json=fields,
+            json=self._checked_body(SendBody, fields),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -73,7 +76,7 @@ class AppchatAPI(WorkAPI):
 
         该接口用于修改群聊会话。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

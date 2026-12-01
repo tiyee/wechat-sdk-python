@@ -8,7 +8,7 @@ from wechat_sdk.core.models import BaseResponse
 class PayResponse(BaseResponse):
     return_code: str = Field(description="返回状态码")
     return_msg: str = Field(description="返回信息")
-    appid: str = Field(description="公众账号ID")
+    app_id: str = Field(alias="appid", description="公众账号ID")
     mch_id: str = Field(description="商户号")
     device_info: Optional[str] = Field(None, description="设备号")
     nonce_str: str = Field(description="随机字符串")
@@ -16,7 +16,7 @@ class PayResponse(BaseResponse):
     result_code: str = Field(description="业务结果")
     err_code: Optional[str] = Field(None, description="错误代码")
     err_code_des: Optional[str] = Field(None, description="错误代码描述")
-    openid: str = Field(description="用户标识")
+    open_id: str = Field(alias="openid", description="用户标识")
     is_subscribe: str = Field(description="该字段已废弃")
     trade_type: str = Field(description="交易类型")
     bank_type: str = Field(description="付款银行")

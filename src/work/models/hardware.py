@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -22,12 +24,14 @@ class GetHardwareCheckinDataBody(TypedDict, total=False):
     """获取设备打卡数据的 JSON 业务字段。"""
 
     filter_type: JSONValue
-    starttime: Required[JSONValue]
-    endtime: Required[JSONValue]
-    useridlist: Required[list[JSONValue]]
+    start_time: Required[Annotated[JSONValue, Field(alias="starttime")]]
+    end_time: Required[Annotated[JSONValue, Field(alias="endtime")]]
+    user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
 
 
 class GetHardwareCheckinDataResponse(StatusResponse):
     """获取设备打卡数据的返回字段。"""
 
-    checkindata: JSONValue = Field(None, description="checkindata")
+    check_in_data: JSONValue = Field(
+        None, alias="checkindata", description="checkindata"
+    )

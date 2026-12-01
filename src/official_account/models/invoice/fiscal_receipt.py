@@ -34,8 +34,8 @@ class NoTaxInvoiceGetAuthUrlResponse(BaseResponse):
 
 class NoTaxInvoiceInsertResponse(BaseResponse):
     code: Optional[str] = Field(None, description="财政电子票据code")
-    openid: Optional[str] = Field(
-        None, description="用户标识，即领取到财政电子票据的openid"
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户标识，即领取到财政电子票据的openid"
     )
 
 
@@ -51,7 +51,7 @@ class NoTaxInvoiceCreateCardRequest(BaseRequest):
 
 
 class NoTaxInvoiceGetAuthUrlRequest(BaseRequest):
-    s_pappid: str = Field(description="财政局id，需要找财政局提供。")
+    sp_app_id: str = Field(alias="s_pappid", description="财政局id，需要找财政局提供。")
     order_id: str = Field(description="订单id。")
     money: int = Field(description="订单金额，以分为单位。")
     timestamp: int = Field(description="时间戳。")
@@ -63,5 +63,7 @@ class NoTaxInvoiceGetAuthUrlRequest(BaseRequest):
 class NoTaxInvoiceInsertRequest(BaseRequest):
     order_id: str = Field(description="财政电子票据order_id。")
     card_id: str = Field(description="财政电子票据card_id。")
-    appid: str = Field(description="该订单号授权时使用的appid，一般为执收单位appid。")
+    app_id: str = Field(
+        alias="appid", description="该订单号授权时使用的appid，一般为执收单位appid。"
+    )
     card_ext: JSONObject = Field(description="财政电子票据具体内容。")

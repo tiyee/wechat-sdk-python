@@ -7,11 +7,15 @@ from wechat_sdk.core.models import EmptyResponse as EmptyResponse
 
 
 class GetOrderParams(BaseRequest):
-    mchid: str = Field(max_length=32, min_length=1, description="商户号")
+    mch_id: str = Field(
+        alias="mchid", max_length=32, min_length=1, description="商户号"
+    )
 
 
 class GetOrderPayer(BaseResponse):
-    openid: Optional[str] = Field(None, max_length=128, description="用户标识")
+    open_id: Optional[str] = Field(
+        None, alias="openid", max_length=128, description="用户标识"
+    )
 
 
 class GetOrderAmount(BaseResponse):
@@ -52,8 +56,8 @@ class GetOrderPromotionDetail(BaseResponse):
 
 
 class GetOrderResponse(BaseResponse):
-    appid: str = Field(max_length=32, description="公众账号ID")
-    mchid: str = Field(max_length=32, description="商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="公众账号ID")
+    mch_id: str = Field(alias="mchid", max_length=32, description="商户号")
     out_trade_no: str = Field(max_length=32, description="商户订单号")
     transaction_id: Optional[str] = Field(
         None, max_length=32, description="微信支付订单号"
@@ -73,4 +77,4 @@ class GetOrderResponse(BaseResponse):
 
 
 class CloseOrderRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")

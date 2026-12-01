@@ -1,7 +1,7 @@
 """微信公众号 invoice/platform 接口。"""
 
 from wechat_sdk.core.models import EmptyRequest
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.platform import (
     InsertInvoiceRequest,
@@ -133,9 +133,10 @@ class InvoicePlatformAPI(OfficialAccountAPI):
 
 
 class PlatformAPI(InvoicePlatformAPI):
+    @renamed_keywords(appid="app_id")
     @validate_request
     def insert_invoice(
-        self, order_id: str, card_id: str, appid: str, card_ext: JSON
+        self, order_id: str, card_id: str, app_id: str, card_ext: JSON
     ) -> InsertInvoiceResponse:
         """接口英文名：insertinvoice
 
@@ -145,8 +146,8 @@ class PlatformAPI(InvoicePlatformAPI):
         :type order_id: str
         :param card_id: 发票card_id。
         :type card_id: str
-        :param appid: 该订单号授权时使用的appid，一般为商户appid。
-        :type appid: str
+        :param app_id: 该订单号授权时使用的appid，一般为商户appid。
+        :type app_id: str
         :param card_ext: 发票具体内容。
 
             - nonce_str（str，随机字符串，防止重复）
@@ -164,7 +165,7 @@ class PlatformAPI(InvoicePlatformAPI):
             "POST",
             "/card/invoice/insert",
             json=InsertInvoiceRequest(
-                order_id=order_id, card_id=card_id, appid=appid, card_ext=card_ext
+                order_id=order_id, card_id=card_id, appid=app_id, card_ext=card_ext
             ).to_payload(),
             result_processor=response_parser(InsertInvoiceResponse),
         )

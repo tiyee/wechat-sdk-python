@@ -30,7 +30,9 @@ class GetCooperativeItemListResponse(BaseResponse):
 
 class ListSelectionProductsProductList(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品 id")
-    shop_appid: Optional[str] = Field(None, description="商品所属店铺 appid")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="商品所属店铺 appid"
+    )
     head_supplier_item_link: Optional[str] = Field(None, description="机构商品链接")
 
 
@@ -70,7 +72,7 @@ class GetItemPromotionDetailItemCommissionInfo(BaseResponse):
 class GetItemPromotionDetailItemHeadSupplierInfo(BaseResponse):
     name: Optional[str] = Field(None, description="供货机构昵称")
     head_img: Optional[str] = Field(None, description="机构头像")
-    appid: Optional[str] = Field(None, description="机构appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="机构appid")
 
 
 class GetItemPromotionDetailItemCooperativeInfo(BaseResponse):
@@ -86,7 +88,9 @@ class GetItemPromotionDetailItemCooperativeInfo(BaseResponse):
 
 class GetItemPromotionDetailItem(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品id")
-    shop_appid: Optional[str] = Field(None, description="商品所属店铺 appid")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="商品所属店铺 appid"
+    )
     spu_source: Optional[JSONNumber] = Field(None, description="1-商家供货；2-机构供货")
     commission_info: Optional[GetItemPromotionDetailItemCommissionInfo] = Field(
         None, description="商品佣金信息"
@@ -187,8 +191,8 @@ class ListSelectionProductsRequest(BaseRequest):
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
-    from_head_supplier_appid: Optional[str] = Field(
-        None, description="来源带货机构的 AppID。"
+    from_head_supplier_app_id: Optional[str] = Field(
+        None, alias="from_head_supplier_appid", description="来源带货机构的 AppID。"
     )
 
 
@@ -237,7 +241,9 @@ class AddSecondHeadSupplierItemRequest(BaseRequest):
     service_ratio: int = Field(
         description="商品帮卖服务费率，百万分之N，例如10000表示1%，数值需要能被1000整除。"
     )
-    to_head_supplier_appid: Optional[str] = Field(None, description="定向给该机构。")
+    to_head_supplier_app_id: Optional[str] = Field(
+        None, alias="to_head_supplier_appid", description="定向给该机构。"
+    )
     start_time: Optional[int] = Field(
         None, description="开始时间戳（秒），如果plan_type是定向计划，则可填。"
     )
@@ -248,8 +254,10 @@ class AddSecondHeadSupplierItemRequest(BaseRequest):
 
 class GetSecondHeadSupplierItemListRequest(BaseRequest):
     plan_type: int = Field(description="要拉取的计划类型。1：定向计划 2：公开计划。")
-    to_head_supplier_appid: Optional[str] = Field(
-        None, description="如果是定向计划，需要填定向的机构appid。"
+    to_head_supplier_app_id: Optional[str] = Field(
+        None,
+        alias="to_head_supplier_appid",
+        description="如果是定向计划，需要填定向的机构appid。",
     )
     title: Optional[str] = Field(
         None, description="商品标题筛选，不填则不筛选（注：定向计划还不支持标题筛选）。"
@@ -275,6 +283,8 @@ class UpdateSecondHeadSupplierItemRequest(BaseRequest):
     service_ratio: Optional[int] = Field(
         None, description="更新的情况必填，单位是百万分之N，如10000是1%。"
     )
-    to_head_supplier_appid: Optional[str] = Field(
-        None, description="定向计划的情况必填，定向到的机构appid。"
+    to_head_supplier_app_id: Optional[str] = Field(
+        None,
+        alias="to_head_supplier_appid",
+        description="定向计划的情况必填，定向到的机构appid。",
     )

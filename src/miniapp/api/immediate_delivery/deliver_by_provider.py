@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_provider import (
@@ -10,6 +10,7 @@ from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_provider import (
 
 
 class DeliverByProviderAPI(MiniAppAPI):
+    @renamed_keywords(shopid="shop_id")
     @validate_request
     def update_order(
         self,
@@ -17,7 +18,7 @@ class DeliverByProviderAPI(MiniAppAPI):
         order_status: int,
         waybill_id: str,
         action_time: int,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         wxa_path: str,
         *,
@@ -38,8 +39,8 @@ class DeliverByProviderAPI(MiniAppAPI):
         :type waybill_id: str
         :param action_time: 状态变更时间点，Unix秒级时间戳。
         :type action_time: int
-        :param shopid: 商家id， 由配送公司分配，可以是dev_id或者appkey。
-        :type shopid: str
+        :param shop_id: 商家id， 由配送公司分配，可以是dev_id或者appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
         :param wxa_path: 配送公司小程序跳转路径，用于用户收到消息会间接跳转到这个页面。
@@ -75,7 +76,7 @@ class DeliverByProviderAPI(MiniAppAPI):
                 action_msg=action_msg,
                 action_time=action_time,
                 agent=agent,
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 shop_no=shop_no,
                 wxa_path=wxa_path,

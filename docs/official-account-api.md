@@ -107,7 +107,7 @@
 | `stores.miniapp.new_get_poi_list` | `POST /wxa/get_store_list` | [newgetpoilist](https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_newgetpoilist.md) |
 | `stores.miniapp.new_update_poi` | `POST /wxa/update_store` | [newupdatepoi](https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_newupdatepoi.md) |
 | `stores.miniapp.poi_list_search` | `POST /wxa/search_map_poi` | [poilistsearch](https://developers.weixin.qq.com/doc/subscription/api/stores/miniapp/api_poilistsearch.md) |
-| `user_manage.change_openid.change_openid` | `POST /cgi-bin/changeopenid` | [changeopenid](https://developers.weixin.qq.com/doc/subscription/api/usermanage/changeopenid/api_changeopenid.md) |
+| `user_manage.change_open_id.change_open_id` | `POST /cgi-bin/changeopenid` | [changeopenid](https://developers.weixin.qq.com/doc/subscription/api/usermanage/changeopenid/api_changeopenid.md) |
 | `user_manage.tag.batch_tagging` | `POST /cgi-bin/tags/members/batchtagging` | [batchTagging](https://developers.weixin.qq.com/doc/subscription/api/usermanage/tag/api_batchtagging.md) |
 | `user_manage.tag.batch_untagging` | `POST /cgi-bin/tags/members/batchuntagging` | [batchUntagging](https://developers.weixin.qq.com/doc/subscription/api/usermanage/tag/api_batchuntagging.md) |
 | `user_manage.tag.create_tag` | `POST /cgi-bin/tags/create` | [createTag](https://developers.weixin.qq.com/doc/subscription/api/usermanage/tag/api_createtag.md) |
@@ -317,7 +317,7 @@
 | `stores.miniapp.new_get_poi_list` | `POST /wxa/get_store_list` | [newgetpoilist](https://developers.weixin.qq.com/doc/service/api/stores/miniapp/api_newgetpoilist.md) |
 | `stores.miniapp.new_update_poi` | `POST /wxa/update_store` | [newupdatepoi](https://developers.weixin.qq.com/doc/service/api/stores/miniapp/api_newupdatepoi.md) |
 | `stores.miniapp.poi_list_search` | `POST /wxa/search_map_poi` | [poilistsearch](https://developers.weixin.qq.com/doc/service/api/stores/miniapp/api_poilistsearch.md) |
-| `user_manage.change_openid.change_openid` | `POST /cgi-bin/changeopenid` | [changeopenid](https://developers.weixin.qq.com/doc/service/api/usermanage/changeopenid/api_changeopenid.md) |
+| `user_manage.change_open_id.change_open_id` | `POST /cgi-bin/changeopenid` | [changeopenid](https://developers.weixin.qq.com/doc/service/api/usermanage/changeopenid/api_changeopenid.md) |
 | `user_manage.tag.batch_tagging` | `POST /cgi-bin/tags/members/batchtagging` | [batchTagging](https://developers.weixin.qq.com/doc/service/api/usermanage/tag/api_batchtagging.md) |
 | `user_manage.tag.batch_untagging` | `POST /cgi-bin/tags/members/batchuntagging` | [batchUntagging](https://developers.weixin.qq.com/doc/service/api/usermanage/tag/api_batchuntagging.md) |
 | `user_manage.tag.create_tag` | `POST /cgi-bin/tags/create` | [createTag](https://developers.weixin.qq.com/doc/service/api/usermanage/tag/api_createtag.md) |

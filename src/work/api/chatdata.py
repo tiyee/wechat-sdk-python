@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import JSONValue, StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import Upload, WorkAPI
 from wechat_sdk.work.models.chatdata import (
     AsyncProgramResultBody,
@@ -37,7 +38,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于获取专区程序任务结果。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AsyncProgramResultBody]
         :returns: AsyncProgramResultResponse 对象，保留微信返回的业务字段。
         :rtype: AsyncProgramResultResponse
@@ -58,7 +59,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于创建专区程序调用任务。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AsyncProgramTaskBody]
         :returns: AsyncProgramTaskResponse 对象，保留微信返回的业务字段。
         :rtype: AsyncProgramTaskResponse
@@ -79,7 +80,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于获取专区调试模式状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CheckDebugModeBody]
         :returns: CheckDebugModeResponse 对象，保留微信返回的业务字段。
         :rtype: CheckDebugModeResponse
@@ -98,7 +99,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于关闭专区调试模式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CloseDebugModeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -119,7 +120,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于获取会话存档授权成员列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAuthUserListBody]
         :returns: GetAuthUserListResponse 对象，保留微信返回的业务字段。
         :rtype: GetAuthUserListResponse
@@ -129,7 +130,7 @@ class ChatdataAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/chatdata/get_auth_user_list",
-            json=fields,
+            json=wire_body(GetAuthUserListBody, fields),
             result_processor=response_parser(GetAuthUserListResponse),
         )
 
@@ -155,14 +156,14 @@ class ChatdataAPI(WorkAPI):
             result_processor=response_parser(GetCorpAuthInfoResponse),
         )
 
-    def get_hide_sensitiveinfo_config(
+    def get_hide_sensitive_info_config(
         self, **fields: Unpack[GetHideSensitiveinfoConfigBody]
     ) -> GetHideSensitiveinfoConfigResponse:
         """接口英文名：get_hide_sensitiveinfo_config
 
         该接口用于获取成员会话组件敏感信息隐藏配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetHideSensitiveinfoConfigBody]
         :returns: GetHideSensitiveinfoConfigResponse 对象，保留微信返回的业务字段。
         :rtype: GetHideSensitiveinfoConfigResponse
@@ -181,7 +182,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于获取当前日志打印级别。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetLogLevelBody]
         :returns: GetLogLevelResponse 对象，保留微信返回的业务字段。
         :rtype: GetLogLevelResponse
@@ -200,7 +201,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于开启专区调试模式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[OpenDebugModeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -214,14 +215,14 @@ class ChatdataAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def set_hide_sensitiveinfo_config(
+    def set_hide_sensitive_info_config(
         self, **fields: Unpack[SetHideSensitiveinfoConfigBody]
     ) -> StatusResponse:
         """接口英文名：set_hide_sensitiveinfo_config
 
         该接口用于设置成员会话组件敏感信息隐藏配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetHideSensitiveinfoConfigBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -240,7 +241,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于设置日志打印级别。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetLogLevelBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -259,7 +260,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于设置公钥。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetPublicKeyBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -280,7 +281,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于设置专区接收回调事件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetReceiveCallbackBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -301,7 +302,7 @@ class ChatdataAPI(WorkAPI):
 
         该接口用于应用同步调用专区程序。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SyncCallProgramBody]
         :returns: SyncCallProgramResponse 对象，保留微信返回的业务字段。
         :rtype: SyncCallProgramResponse
@@ -333,3 +334,6 @@ class ChatdataAPI(WorkAPI):
             media=media,
             result_processor=response_parser(MediaUploadResponse),
         )
+
+    get_hide_sensitiveinfo_config = get_hide_sensitive_info_config
+    set_hide_sensitiveinfo_config = set_hide_sensitive_info_config

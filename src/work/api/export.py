@@ -1,5 +1,6 @@
 from typing_extensions import Unpack
 
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.export import (
@@ -21,7 +22,7 @@ class ExportAPI(WorkAPI):
 
         该接口用于导出部门。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DepartmentBody]
         :returns: DepartmentResponse 对象，保留微信返回的业务字段。
         :rtype: DepartmentResponse
@@ -35,12 +36,13 @@ class ExportAPI(WorkAPI):
             result_processor=response_parser(DepartmentResponse),
         )
 
-    def get_result(self, *, jobid: str) -> GetResultResponse:
+    @renamed_keywords(jobid="job_id")
+    def get_result(self, *, job_id: str) -> GetResultResponse:
         """接口英文名：get_result
 
         该接口用于获取导出结果。
 
-        :type jobid: str
+        :type job_id: str
         :returns: GetResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetResultResponse
 
@@ -49,7 +51,7 @@ class ExportAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/export/get_result",
-            params={"jobid": jobid},
+            params={"jobid": job_id},
             result_processor=self._downloads(response_parser(GetResultResponse), "url"),
         )
 
@@ -58,7 +60,7 @@ class ExportAPI(WorkAPI):
 
         该接口用于导出成员。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SimpleUserBody]
         :returns: SimpleUserResponse 对象，保留微信返回的业务字段。
         :rtype: SimpleUserResponse
@@ -72,12 +74,12 @@ class ExportAPI(WorkAPI):
             result_processor=response_parser(SimpleUserResponse),
         )
 
-    def taguser(self, **fields: Unpack[TaguserBody]) -> TaguserResponse:
+    def tag_user(self, **fields: Unpack[TaguserBody]) -> TaguserResponse:
         """接口英文名：taguser
 
         该接口用于导出标签成员。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[TaguserBody]
         :returns: TaguserResponse 对象，保留微信返回的业务字段。
         :rtype: TaguserResponse
@@ -96,7 +98,7 @@ class ExportAPI(WorkAPI):
 
         该接口用于导出成员详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UserBody]
         :returns: UserResponse 对象，保留微信返回的业务字段。
         :rtype: UserResponse
@@ -109,3 +111,5 @@ class ExportAPI(WorkAPI):
             json=self._checked_body(UserBody, fields),
             result_processor=response_parser(UserResponse),
         )
+
+    taguser = tag_user

@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -17,7 +17,9 @@ class GenIdDynamicQrcodeBody(TypedDict, total=False):
 class GenIdDynamicQrcodeResponse(StatusResponse):
     """获取设备身份识别二维码的返回字段。"""
 
-    qrcode_content: Optional[str] = Field(None, description="设备动态身份识别二维码url")
+    qr_code_content: Optional[str] = Field(
+        None, alias="qrcode_content", description="设备动态身份识别二维码url"
+    )
     expires_in: Optional[int] = Field(
         None, description="二维码有效时间，这里固定5min 300s ，5min后动态二维码过期"
     )
@@ -33,7 +35,9 @@ class GenLoginQrcodeBody(TypedDict, total=False):
 class GenLoginQrcodeResponse(StatusResponse):
     """获取设备管理二维码的返回字段。"""
 
-    qrcode_content: Optional[str] = Field(None, description="静态设备管理二维码url")
+    qr_code_content: Optional[str] = Field(
+        None, alias="qrcode_content", description="静态设备管理二维码url"
+    )
     expires_in: Optional[int] = Field(
         None, description="动态设备管理二维码的有效期，单位为秒"
     )
@@ -54,26 +58,28 @@ class GetDeviceDetailResponse(StatusResponse):
 class GetPrinterJobDownloadUrlBody(TypedDict, total=False):
     """获取打印文件的 JSON 业务字段。"""
 
-    jobid: Required[str]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
 
 
 class GetPrinterJobDownloadUrlResponse(StatusResponse):
     """获取打印文件的返回字段。"""
 
     download_url: JSONValue = Field(None, description="下载链接")
-    encoding_aeskey: JSONValue = Field(None, description="Base64编码后的加密密钥")
+    encoding_aes_key: JSONValue = Field(
+        None, alias="encoding_aeskey", description="Base64编码后的加密密钥"
+    )
 
 
 class GetPrinterJobListBody(TypedDict, total=False):
     """获取打印任务列表的 JSON 业务字段。"""
 
-    open_userid: Required[JSONValue]
+    open_user_id: Required[Annotated[JSONValue, Field(alias="open_userid")]]
     status: int
     cursor: JSONValue
     limit: int
     begin_time: int
     end_time: int
-    jobid_list: list[JSONValue]
+    job_id_list: Annotated[list[JSONValue], Field(alias="jobid_list")]
 
 
 class GetPrinterJobListResponse(StatusResponse):
@@ -94,7 +100,7 @@ class GetUserinfoByIdsBody(TypedDict, total=False):
 class GetUserinfoByIdsResponse(StatusResponse):
     """获取设备中指定成员的信息的返回字段。"""
 
-    userinfo: JSONValue = Field(None, description="userinfo")
+    user_info: JSONValue = Field(None, alias="userinfo", description="userinfo")
 
 
 class GetUserinfoByPageBody(TypedDict, total=False):
@@ -113,14 +119,14 @@ class GetUserinfoByPageResponse(StatusResponse):
         description="当前数据最后一个key值，如果下次调用带上该值则从该key值往后拉，用于实现分页拉取，返回空字符串代表已经是最后一页",
     )
     perm_version: JSONValue = Field(None, description="当前云端通讯录版本号")
-    userinfo: JSONValue = Field(None, description="userinfo")
+    user_info: JSONValue = Field(None, alias="userinfo", description="userinfo")
 
 
 class PushScanFileBody(TypedDict, total=False):
     """上传扫描文件的 JSON 业务字段。"""
 
-    open_userid: Required[str]
-    filename: Required[str]
+    open_user_id: Required[Annotated[str, Field(alias="open_userid")]]
+    file_name: Required[Annotated[str, Field(alias="filename")]]
     media_id: str
     download_url: str
     auth_code: Required[str]
@@ -142,17 +148,17 @@ class ReportBioInfoResultBody(TypedDict, total=False):
     """上报成员识别信息变化结果的 JSON 业务字段。"""
 
     oper_id: str
-    open_userid: str
+    open_user_id: Annotated[str, Field(alias="open_userid")]
     user_type: int
     bio_info_type: int
-    errmsg: str
-    errcode: Required[int]
+    err_msg: Annotated[str, Field(alias="errmsg")]
+    err_code: Required[Annotated[int, Field(alias="errcode")]]
 
 
 class ReportCheckinDataBody(TypedDict, total=False):
     """上报考勤打卡记录的 JSON 业务字段。"""
 
-    checkin_data: Required[list[JSONValue]]
+    check_in_data: Required[Annotated[list[JSONValue], Field(alias="checkin_data")]]
 
 
 class ReportCheckinDataResponse(StatusResponse):
@@ -175,17 +181,17 @@ class ReportFirmwareUpgradeResultBody(TypedDict, total=False):
 
     oper_id: Required[str]
     cur_version: Required[str]
-    errmsg: str
-    errcode: Required[int]
+    err_msg: Annotated[str, Field(alias="errmsg")]
+    err_code: Required[Annotated[int, Field(alias="errcode")]]
 
 
 class ReportPrinterJobStatusBody(TypedDict, total=False):
     """上报打印任务状态的 JSON 业务字段。"""
 
-    jobid: Required[str]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
     status: Required[int]
-    errcode: int
-    errmsg: str
+    err_code: Annotated[int, Field(alias="errcode")]
+    err_msg: Annotated[str, Field(alias="errmsg")]
 
 
 class ReportPrinterStatusBody(TypedDict, total=False):
@@ -200,8 +206,8 @@ class ReportRemoteOpenResultBody(TypedDict, total=False):
 
     oper_id: Required[str]
     type: Required[str]
-    errmsg: str
-    errcode: Required[int]
+    err_msg: Annotated[str, Field(alias="errmsg")]
+    err_code: Required[Annotated[int, Field(alias="errcode")]]
 
 
 class ReportTemperatureDataBody(TypedDict, total=False):
@@ -219,12 +225,12 @@ class ReportTemperatureDataResponse(StatusResponse):
 class SetPrinterJobTransResultBody(TypedDict, total=False):
     """返回转码后的打印文件的 JSON 业务字段。"""
 
-    jobid: Required[str]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
     setting_version: Required[int]
     type: int
     page: int
     page_size: Required[int]
     media_id: str
     download_url: str
-    errcode: int
-    errmsg: str
+    err_code: Annotated[int, Field(alias="errcode")]
+    err_msg: Annotated[str, Field(alias="errmsg")]

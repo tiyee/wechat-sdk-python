@@ -18,8 +18,10 @@ class ListCommentComment(BaseResponse):
     comment_type: Optional[int] = Field(
         None, description="是否精选评论，0为即非精选，1为true，即精选"
     )
-    openid: Optional[str] = Field(
-        None, description="openid，用户如果用非微信身份评论，不返回openid"
+    open_id: Optional[str] = Field(
+        None,
+        alias="openid",
+        description="openid，用户如果用非微信身份评论，不返回openid",
     )
     reply: Optional[ListCommentCommentReply] = Field(None, description="回复信息")
 

@@ -20,13 +20,17 @@ class UserInfoLookup(RequestFields, total=False):
 
 
 class GetFansParams(BaseRequest):
-    next_openid: Optional[str] = Field(
-        None, description="上一批列表的最后一个OPENID，不填默认从头开始拉取"
+    next_open_id: Optional[str] = Field(
+        None,
+        alias="next_openid",
+        description="上一批列表的最后一个OPENID，不填默认从头开始拉取",
     )
 
 
 class UserInfoParams(BaseRequest):
-    openid: str = Field(min_length=1, description="普通用户的标识，对当前公众号唯一")
+    open_id: str = Field(
+        alias="openid", min_length=1, description="普通用户的标识，对当前公众号唯一"
+    )
     lang: Optional[str] = Field(None, description="返回国家地区语言版本")
 
 
@@ -35,7 +39,9 @@ class BatchUserInfoUserInfoList(BaseResponse):
         None,
         description="用户是否订阅该公众号标识，值为0时，代表此用户没有关注该公众号，拉取不到其余信息",
     )
-    openid: Optional[str] = Field(None, description="用户的标识，对当前公众号唯一")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户的标识，对当前公众号唯一"
+    )
     nickname: Optional[str] = Field(None, description="注意：该字段不再提供")
     sex: Optional[JSONNumber] = Field(None, description="注意：该字段不再提供")
     language: Optional[str] = Field(None, description="注意：该字段不再提供")
@@ -44,17 +50,21 @@ class BatchUserInfoUserInfoList(BaseResponse):
     country: Optional[str] = Field(None, description="注意：该字段不再提供")
     headimgurl: Optional[str] = Field(None, description="注意：该字段不再提供")
     subscribe_time: Optional[int] = Field(None, description="用户关注时间，为时间戳")
-    unionid: Optional[str] = Field(
-        None, description="只有在用户将公众号绑定到微信开放平台帐号后，才会出现该字段"
+    union_id: Optional[str] = Field(
+        None,
+        alias="unionid",
+        description="只有在用户将公众号绑定到微信开放平台帐号后，才会出现该字段",
     )
     remark: Optional[str] = Field(
         None,
         description="公众号运营者对粉丝的备注，公众号运营者可在微信公众平台用户管理界面对粉丝添加备注",
     )
-    groupid: Optional[JSONNumber] = Field(
-        None, description="用户所在的分组ID（暂时兼容用户分组旧接口）"
+    group_id: Optional[JSONNumber] = Field(
+        None, alias="groupid", description="用户所在的分组ID（暂时兼容用户分组旧接口）"
     )
-    tagid_list: Optional[JSONValue] = Field(None, description="用户被打上的标签ID列表")
+    tag_id_list: Optional[JSONValue] = Field(
+        None, alias="tagid_list", description="用户被打上的标签ID列表"
+    )
     subscribe_scene: Optional[Union[JSONNumber, str]] = Field(
         None, description="返回用户关注的渠道来源"
     )
@@ -76,11 +86,13 @@ class GetBlacklistResponse(BaseResponse):
     total: Optional[int] = Field(None, description="用户总数")
     count: Optional[int] = Field(None, description="本次返回的用户数")
     data: Optional[GetTagFansData] = Field(None, description="用户数据")
-    next_openid: Optional[str] = Field(None, description="本次列表后一位openid")
+    next_open_id: Optional[str] = Field(
+        None, alias="next_openid", description="本次列表后一位openid"
+    )
 
 
 class GetFansData(BaseResponse):
-    openid: Optional[list[str]] = Field(None, description="用户唯一ID")
+    open_id: Optional[list[str]] = Field(None, alias="openid", description="用户唯一ID")
 
 
 class GetFansResponse(BaseResponse):
@@ -89,7 +101,9 @@ class GetFansResponse(BaseResponse):
         None, ge=0, le=10000, description="拉取的OPENID个数，最大值为10000"
     )
     data: Optional[GetFansData] = Field(None, description="列表数据，OPENID的列表")
-    next_openid: Optional[str] = Field(None, description="拉取列表后一个用户的OPENID")
+    next_open_id: Optional[str] = Field(
+        None, alias="next_openid", description="拉取列表后一个用户的OPENID"
+    )
 
 
 class UserInfoResponse(BaseResponse):
@@ -97,20 +111,26 @@ class UserInfoResponse(BaseResponse):
         None,
         description="用户是否订阅该公众号标识，值为0时，代表此用户没有关注该公众号，拉取不到其余信息",
     )
-    openid: Optional[str] = Field(None, description="用户的标识，对当前公众号唯一")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户的标识，对当前公众号唯一"
+    )
     language: Optional[str] = Field(None, description="注意：该字段不再提供")
     subscribe_time: Optional[int] = Field(None, description="用户关注时间，为时间戳")
-    unionid: Optional[str] = Field(
-        None, description="只有在用户将公众号绑定到微信开放平台账号后，才会出现该字段"
+    union_id: Optional[str] = Field(
+        None,
+        alias="unionid",
+        description="只有在用户将公众号绑定到微信开放平台账号后，才会出现该字段",
     )
     remark: Optional[str] = Field(
         None,
         description="公众号运营者对粉丝的备注，公众号运营者可在微信公众平台用户管理界面对粉丝添加备注",
     )
-    groupid: Optional[JSONNumber] = Field(
-        None, description="用户所在的分组ID（兼容旧的用户分组接口）"
+    group_id: Optional[JSONNumber] = Field(
+        None, alias="groupid", description="用户所在的分组ID（兼容旧的用户分组接口）"
     )
-    tagid_list: Optional[list[int]] = Field(None, description="用户被打上的标签ID列表")
+    tag_id_list: Optional[list[int]] = Field(
+        None, alias="tagid_list", description="用户被打上的标签ID列表"
+    )
     subscribe_scene: Optional[str] = Field(None, description="返回用户关注的渠道来源")
     qr_scene: Optional[JSONNumber] = Field(
         None, description="二维码扫码场景（开发者自定义）"
@@ -121,11 +141,15 @@ class UserInfoResponse(BaseResponse):
 
 
 class BatchBlacklistRequest(BaseRequest):
-    openid_list: List[str] = Field(description="需要拉黑的openid列表。")
+    open_id_list: List[str] = Field(
+        alias="openid_list", description="需要拉黑的openid列表。"
+    )
 
 
 class BatchUnblacklistRequest(BaseRequest):
-    openid_list: List[str] = Field(description="需要取消拉黑的openid列表。")
+    open_id_list: List[str] = Field(
+        alias="openid_list", description="需要取消拉黑的openid列表。"
+    )
 
 
 class BatchUserInfoRequest(BaseRequest):
@@ -133,13 +157,13 @@ class BatchUserInfoRequest(BaseRequest):
 
 
 class GetBlacklistRequest(BaseRequest):
-    begin_openid: Optional[str] = Field(
-        None, description="起始OpenID，为空时从开头拉取。"
+    begin_open_id: Optional[str] = Field(
+        None, alias="begin_openid", description="起始OpenID，为空时从开头拉取。"
     )
 
 
 class UpdateRemarkRequest(BaseRequest):
-    openid: str = Field(description="用户标识。")
+    open_id: str = Field(alias="openid", description="用户标识。")
     remark: Annotated[str, max_utf8_bytes(29)] = Field(
         description="新的备注名，长度必须小于30字节。"
     )

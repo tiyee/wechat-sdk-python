@@ -19,18 +19,18 @@
 
 通过 `token_store.set("access_token", token)` 注入外部凭据时，每个账号应使用独立的存储命名空间。仅依赖外部供证的应用需要在失效后写入新 token。跨进程共享自定义存储时，可实现 `discard_if_equal(key, value)` 原子比较并删除旧值，避免延迟到达的错误响应清除新凭据。仅实现 `get` 和 `set` 的存储也可使用，SDK 会比对当前值并写入空字符串表示失效。
 
-从旧版升级时，请将调用处的连写方法名和资源属性改为蛇形命名，例如将 `client.notify.template.sendtemplatemessage` 改为 `client.notify.template.send_template_message`。直接导入模型类的代码也需要使用新的大驼峰类名。接口文档首行保留微信官方英文名，业务参数沿用微信协议字段名。
+从旧版升级时，请将调用处的连写方法名和资源属性改为蛇形命名，例如将 `client.notify.template.sendtemplatemessage` 改为 `client.notify.template.send_template_message`。直接导入模型类的代码也需要使用新的大驼峰类名。接口文档首行保留微信官方英文名。企业微信应用消息使用 `to_user`、`msg_type` 等 Python 关键字，SDK 将它们序列化为 `touser`、`msgtype`。旧版关键字仍可使用。直接调用 `client.request()` 或传入嵌套字典时，使用微信协议字段名。
 
 ## 企业微信
 
-先按凭据来源选择 Client，再调用与请求地址对应的方法。比如 `/cgi-bin/user/get` 对应 `client.user.get(userid=...)`，`/cgi-bin/kf/account/list` 对应 `client.kf.account.list(...)`。路径直接位于 `/cgi-bin/` 下时使用 `client.cgi_bin`。路径末段是 Python 关键字时追加下划线，如 `client.kf.account.del_()`。同一段同时代表接口和子路径时保留两种调用方式，例如 `client.media.get(media_id=...)` 和 `client.media.get.jssdk(media_id=...)`。[接口和权限清单](work-api.md)
+先按凭据来源选择 Client，再调用与请求地址对应的方法。比如 `/cgi-bin/user/get` 对应 `client.user.get(user_id=...)`，`/cgi-bin/kf/account/list` 对应 `client.kf.account.list(...)`。路径直接位于 `/cgi-bin/` 下时使用 `client.cgi_bin`。路径末段是 Python 关键字时追加下划线，如 `client.kf.account.del_()`。同一段同时代表接口和子路径时保留两种调用方式，例如 `client.media.get(media_id=...)` 和 `client.media.get.js_sdk(media_id=...)`。[接口和权限清单](work-api.md)
 
 | 调用身份 | Client | 配置 |
 | --- | --- | --- |
 | 企业自建应用 | `WorkClient` | `app_id` 填企业 corpid，`secret_id` 填应用 secret |
 | 服务商代开发的自建应用 | `WorkCustomizedClient` | `app_id` 填授权企业 corpid，`secret_id` 填模板授权取得的 permanent_code |
-| 第三方应用或代开发模板 | `WorkThirdPartyClient` | `suite_id`、`suite_secret`、`suite_ticket`。第三方应用代企业调用时另传 `auth_corpid` 和 `permanent_code` |
-| 服务商 | `WorkProviderClient` | 服务商 `corpid` 和 `provider_secret`。调用收银台订单接口时另配 `pay_key` |
+| 第三方应用或代开发模板 | `WorkThirdPartyClient` | `suite_id`、`suite_secret`、`suite_ticket`。第三方应用代企业调用时另传 `auth_corp_id` 和 `permanent_code` |
+| 服务商 | `WorkProviderClient` | 服务商 `corp_id` 和 `provider_secret`。调用收银台订单接口时另配 `pay_key` |
 | 智能机器人 | `WorkBotClient` | `bot_id` 和 `secret_id` |
 | 智能硬件 | `WorkHardwareClient` | `model_id`、`model_secret`、`model_ticket`。调用设备接口时另传 `device_sn` 和 `device_secret` |
 
@@ -40,20 +40,20 @@ from os import environ
 from wechat_sdk.work import WorkClient, WorkProviderClient, WorkThirdPartyClient
 
 with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as app:
-    member = app.user.get(userid="zhangsan")
+    member = app.user.get(user_id="zhangsan")
     groups = app.hr.get_fields().group_list
 
 with WorkThirdPartyClient(
     suite_id=environ["SUITE_ID"],
     suite_secret=environ["SUITE_SECRET"],
     suite_ticket=lambda: environ["SUITE_TICKET"],
-    auth_corpid=environ["AUTH_CORPID"],
+    auth_corp_id=environ["AUTH_CORPID"],
     permanent_code=environ["PERMANENT_CODE"],
 ) as suite:
-    member = suite.user.get(userid="zhangsan")
+    member = suite.user.get(user_id="zhangsan")
 
 with WorkProviderClient(
-    corpid=environ["PROVIDER_CORPID"], provider_secret=environ["PROVIDER_SECRET"]
+    corp_id=environ["PROVIDER_CORPID"], provider_secret=environ["PROVIDER_SECRET"]
 ) as provider:
     order = provider.license.get_order(order_id=environ["ORDER_ID"])
 ```
@@ -64,12 +64,12 @@ with WorkProviderClient(
 
 ### 使用下游企业凭据
 
-上游企业调用共享应用时，先用目标企业的 `corpid` 和应用 `agentid` 取得绑定该应用的 Client。`business_type=1` 表示上下游企业，默认值 0 表示企业互联或局校互联。派生 Client 按需获取并续取独立的下游凭据，可在上游 Client 的连接关闭前复用。
+上游企业调用共享应用时，先用目标企业的 `corp_id` 和应用 `agent_id` 取得绑定该应用的 Client。`business_type=1` 表示上下游企业，默认值 0 表示企业互联或局校互联。派生 Client 按需获取并续取独立的下游凭据，可在上游 Client 的连接关闭前复用。
 
 ```python
-with WorkClient(app_id=upstream_corpid, secret_id=app_secret) as upstream:
-    downstream = upstream.for_downstream(corpid=target_corpid, agentid=target_agentid, business_type=1)
-    session = downstream.miniprogram.transfer_session(userid=userid, session_key=upstream_session_key)
+with WorkClient(app_id=upstream_corp_id, secret_id=app_secret) as upstream:
+    downstream = upstream.for_downstream(corp_id=target_corp_id, agent_id=target_agent_id, business_type=1)
+    session = downstream.mini_program.transfer_session(user_id=user_id, session_key=upstream_session_key)
 ```
 
 已有下游凭据的应用也可创建独立的 `WorkClient(token_store=...)`，在该存储的 `access_token` 键注入并维护下游 token。服务商查询发票或标记开票状态时只需服务商凭据。调用收银台订单接口时，通过 `WorkProviderClient(..., pay_key=...)` 配置订单签名密钥。
@@ -94,30 +94,32 @@ SDK 尚未提供某个接口方法时，可以直接调用对应业务客户端�
 ```python
 from os import environ
 
+from pydantic import Field
+
 from wechat_sdk.core.models import BaseRequest, BaseResponse
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account import OfficialAccountClient
 
 
 class UserTagsRequest(BaseRequest):
-    openid: str
+    open_id: str = Field(alias="openid")
 
 
 class UserTagsResponse(BaseResponse):
-    tagid_list: list[int]
+    tag_id_list: list[int] = Field(alias="tagid_list")
 
 
 with OfficialAccountClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
 ) as client:
-    request = UserTagsRequest(openid=environ["WECHAT_OPENID"])
+    request = UserTagsRequest(open_id=environ["WECHAT_OPENID"])
     result = client.request(
         "POST",
         "/cgi-bin/tags/getidlist",
         json=request.to_payload(),
         result_processor=response_parser(UserTagsResponse),
     )
-    print(result.tagid_list)
+    print(result.tag_id_list)
 ```
 
 ## 小程序
@@ -134,8 +136,8 @@ from wechat_sdk.miniapp import MiniAppClient
 with MiniAppClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
 ) as client:
-    session = client.user_login.code2_session(environ["WECHAT_LOGIN_CODE"])
-    openid = session.openid
+    session = client.user_login.code_to_session(environ["WECHAT_LOGIN_CODE"])
+    open_id = session.open_id
     session_key = session.session_key
 ```
 
@@ -248,18 +250,18 @@ with OfficialAccountClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
 ) as client:
     result = client.notify.template.send_template_message(
-        touser=environ["WECHAT_OPENID"],
+        to_user=environ["WECHAT_OPENID"],
         template_id=environ["WECHAT_TEMPLATE_ID"],
         data={"thing1": {"value": "取件通知"}},
     )
-    print(result.msgid)
+    print(result.msg_id)
 ```
 
 ### 素材与网页授权
 
 使用 `client.notify.message.upload_image(media)` 上传图文正文图片，可传入图片的文件路径或二进制流，图片须为小于 1 MiB 的 JPEG 或 PNG。从成功上传的响应中读取 `url`，即可在正文中引用图片。
 
-通过 `client.web_dev.access` 换取或刷新网页授权凭据后，客户端按 AppID 和 OpenID 保存用户凭据。调用 `client.web_dev.access.sns_user_info(openid)` 可读取该用户的资料。[草稿发布、用户分页和数据查询示例](../examples/official_account.py)
+通过 `client.web_dev.access` 换取或刷新网页授权凭据后，客户端按 AppID 和 OpenID 保存用户凭据。调用 `client.web_dev.access.sns_user_info(open_id)` 可读取该用户的资料。[草稿发布、用户分页和数据查询示例](../examples/official_account.py)
 
 ## 微信小店接口
 

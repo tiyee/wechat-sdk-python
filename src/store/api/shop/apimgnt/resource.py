@@ -3,6 +3,7 @@ from typing import Callable, List, Optional
 from wechat_sdk.core.request import (
     JSON,
     parse_query,
+    renamed_keywords,
     validate_request,
 )
 from wechat_sdk.core.responses import (
@@ -186,9 +187,10 @@ class ResourceAPI(StoreAPI):
             result_processor=response_parser(VideoInitUploadResponse),
         )
 
+    @renamed_keywords(partnum="part_num")
     @validate_request
     def video_upload_part(
-        self, *, video_upload_key: str, partnum: int, media: Upload
+        self, *, video_upload_key: str, part_num: int, media: Upload
     ) -> VideoUploadPartResponse:
         """接口英文名：video_uploadpart
 
@@ -196,8 +198,8 @@ class ResourceAPI(StoreAPI):
 
         :param video_upload_key: 通过video_initupload接口获取。
         :type video_upload_key: str
-        :param partnum: 块编号最大10000，从1开始。
-        :type partnum: int
+        :param part_num: 块编号最大10000，从1开始。
+        :type part_num: int
         :param media: 视频文件分块buffer。
         :type media: Upload
         :returns: VideoUploadPartResponse 对象，业务结果位于 data，其中的字段有 part_sha。
@@ -211,7 +213,7 @@ class ResourceAPI(StoreAPI):
             media,
             params=parse_query(
                 VideoUploadPartParams,
-                {"video_upload_key": video_upload_key, "partnum": partnum},
+                {"video_upload_key": video_upload_key, "partnum": part_num},
             ),
             result_processor=response_parser(VideoUploadPartResponse),
         )

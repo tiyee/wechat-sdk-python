@@ -1,6 +1,7 @@
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.tag import (
@@ -16,12 +17,12 @@ from wechat_sdk.work.models.tag import (
 
 
 class TagAPI(WorkAPI):
-    def addtagusers(self, **fields: Unpack[AddtagusersBody]) -> TagUsersResponse:
+    def add_tag_users(self, **fields: Unpack[AddtagusersBody]) -> TagUsersResponse:
         """接口英文名：addtagusers
 
         该接口用于增加标签成员。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddtagusersBody]
         :returns: TagUsersResponse 对象，保留微信返回的业务字段。
         :rtype: TagUsersResponse
@@ -40,7 +41,7 @@ class TagAPI(WorkAPI):
 
         该接口用于创建标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -54,12 +55,13 @@ class TagAPI(WorkAPI):
             result_processor=response_parser(CreateResponse),
         )
 
-    def delete(self, *, tagid: int) -> StatusResponse:
+    @renamed_keywords(tagid="tag_id")
+    def delete(self, *, tag_id: int) -> StatusResponse:
         """接口英文名：delete
 
         该接口用于删除标签。
 
-        :type tagid: int
+        :type tag_id: int
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -68,17 +70,17 @@ class TagAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/tag/delete",
-            params={"tagid": tagid},
+            params={"tagid": tag_id},
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
 
-    def deltagusers(self, **fields: Unpack[DeltagusersBody]) -> TagUsersResponse:
+    def del_tag_users(self, **fields: Unpack[DeltagusersBody]) -> TagUsersResponse:
         """接口英文名：deltagusers
 
         该接口用于删除标签成员。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeltagusersBody]
         :returns: TagUsersResponse 对象，保留微信返回的业务字段。
         :rtype: TagUsersResponse
@@ -92,12 +94,13 @@ class TagAPI(WorkAPI):
             result_processor=response_parser(TagUsersResponse),
         )
 
-    def get(self, *, tagid: int) -> GetResponse:
+    @renamed_keywords(tagid="tag_id")
+    def get(self, *, tag_id: int) -> GetResponse:
         """接口英文名：get
 
         该接口用于获取标签成员。
 
-        :type tagid: int
+        :type tag_id: int
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
 
@@ -106,7 +109,7 @@ class TagAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/tag/get",
-            params={"tagid": tagid},
+            params={"tagid": tag_id},
             result_processor=response_parser(GetResponse),
         )
 
@@ -129,7 +132,7 @@ class TagAPI(WorkAPI):
 
         该接口用于更新标签名字。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -142,3 +145,6 @@ class TagAPI(WorkAPI):
             json=self._checked_body(UpdateBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    addtagusers = add_tag_users
+    deltagusers = del_tag_users

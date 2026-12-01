@@ -1,18 +1,21 @@
-from wechat_sdk.core.models import JSONValue, StatusResponse
+from typing_extensions import Unpack
+
+from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import Upload, WorkAPI
 from wechat_sdk.work.models.multipart import MediaUploadResponse
+from wechat_sdk.work.models.webhook import SendBody
 
 
 class WebhookAPI(WorkAPI):
-    def send(self, *, key: str, **fields: JSONValue) -> StatusResponse:
+    def send(self, *, key: str, **fields: Unpack[SendBody]) -> StatusResponse:
         """接口英文名：send
 
         该接口用于通过群机器人 Webhook 发送消息。
 
         :type key: str
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
+        :type fields: Unpack[SendBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -22,7 +25,7 @@ class WebhookAPI(WorkAPI):
             "POST",
             "/cgi-bin/webhook/send",
             params={"key": key},
-            json=fields,
+            json=self._checked_body(SendBody, fields),
             credential=None,
             result_processor=response_parser(StatusResponse),
         )

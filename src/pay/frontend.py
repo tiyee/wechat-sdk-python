@@ -4,6 +4,7 @@ import secrets
 import time
 from typing import Literal, Optional, overload
 
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.pay.launch_types import (
     AppPayment,
     AppPaymentBase,
@@ -28,7 +29,7 @@ class PayFrontend(PayResource):
         *,
         channel: Literal["miniapp", "jsapi"],
         prepay_id: str,
-        sub_appid: Optional[str] = None,
+        sub_app_id: Optional[str] = None,
     ) -> WebPayment: ...
     @overload
     def payment(
@@ -36,8 +37,8 @@ class PayFrontend(PayResource):
         *,
         channel: Literal["app"],
         prepay_id: str,
-        sub_appid: Optional[str] = None,
-        sub_mchid: Optional[str] = None,
+        sub_app_id: Optional[str] = None,
+        sub_mch_id: Optional[str] = None,
     ) -> AppPayment: ...
     @overload
     def payment(
@@ -45,8 +46,8 @@ class PayFrontend(PayResource):
         *,
         channel: Literal["ios"],
         prepay_id: str,
-        sub_appid: Optional[str] = None,
-        sub_mchid: Optional[str] = None,
+        sub_app_id: Optional[str] = None,
+        sub_mch_id: Optional[str] = None,
     ) -> IOSPayment: ...
     @overload
     def payment(
@@ -54,17 +55,18 @@ class PayFrontend(PayResource):
         *,
         channel: str,
         prepay_id: str,
-        sub_appid: Optional[str] = None,
-        sub_mchid: Optional[str] = None,
+        sub_app_id: Optional[str] = None,
+        sub_mch_id: Optional[str] = None,
     ) -> PaymentParams: ...
 
+    @renamed_keywords(sub_appid="sub_app_id", sub_mchid="sub_mch_id")
     def payment(
         self,
         *,
         channel: str,
         prepay_id: str,
-        sub_appid: Optional[str] = None,
-        sub_mchid: Optional[str] = None,
+        sub_app_id: Optional[str] = None,
+        sub_mch_id: Optional[str] = None,
     ) -> PaymentParams:
         """接口英文名：wx.requestPayment
 
@@ -74,10 +76,10 @@ class PayFrontend(PayResource):
         :type channel: str
         :param prepay_id: 下单接口返回的预支付交易会话标识。
         :type prepay_id: str
-        :param sub_appid: 由子商户应用调起支付时，传入原订单的 sub_appid。
-        :type sub_appid: Optional[str]
-        :param sub_mchid: 由子商户 App 调起时，传入与 sub_appid 绑定的子商户号。
-        :type sub_mchid: Optional[str]
+        :param sub_app_id: 由子商户应用调起支付时，传入原订单的 sub_appid。
+        :type sub_app_id: Optional[str]
+        :param sub_mch_id: 由子商户 App 调起时，传入与 sub_appid 绑定的子商户号。
+        :type sub_mch_id: Optional[str]
         :returns: PaymentParams 字典。按 channel 返回签名参数。小程序和 JSAPI 使用 paySign，App 使用 sign。
         :rtype: PaymentParams
 
@@ -89,17 +91,17 @@ class PayFrontend(PayResource):
         app = channel in {"app", "ios"}
         if not app and channel not in {"miniapp", "jsapi"}:
             raise ValueError("Unknown signed payment channel")
-        if app and (sub_appid is None) != (sub_mchid is None):
-            raise ValueError("App payment requires both sub_appid and sub_mchid")
-        if sub_mchid is not None and (not app or not sub_mchid.strip()):
-            raise ValueError("sub_mchid is only used for a sub-merchant App payment")
+        if app and (sub_app_id is None) != (sub_mch_id is None):
+            raise ValueError("App payment requires both sub_app_id and sub_mch_id")
+        if sub_mch_id is not None and (not app or not sub_mch_id.strip()):
+            raise ValueError("sub_mch_id is only used for a sub-merchant App payment")
         app_id = (
             self.client._require_credential("app_id")
-            if sub_appid is None
-            else sub_appid
+            if sub_app_id is None
+            else sub_app_id
         )
         if not all(value and "\n" not in value for value in (app_id, prepay_id)):
-            raise ValueError("Invalid appid or prepay_id")
+            raise ValueError("Invalid app_id or prepay_id")
         timestamp, nonce = str(int(time.time())), secrets.token_hex(16)
         package = prepay_id if app else "prepay_id=" + prepay_id
         signature = self.client.sign(
@@ -110,7 +112,9 @@ class PayFrontend(PayResource):
                 "timeStamp": timestamp,
                 "nonceStr": nonce,
                 "appId": app_id,
-                "partnerId": sub_mchid if sub_mchid is not None else self.client.mch_id,
+                "partnerId": sub_mch_id
+                if sub_mch_id is not None
+                else self.client.mch_id,
                 "prepayId": prepay_id,
                 "sign": signature,
             }
@@ -200,8 +204,9 @@ class PayFrontend(PayResource):
             channel, "wxpayScoreUse", "pages/use/use", {"package": package}
         )
 
+    @renamed_keywords(openid="open_id")
     def parking(
-        self, *, channel: str, openid: str, plate_number: str, plate_color: str
+        self, *, channel: str, open_id: str, plate_number: str, plate_color: str
     ) -> MiniProgramParams:
         """接口英文名：wx.navigateToMiniProgram
 
@@ -209,8 +214,8 @@ class PayFrontend(PayResource):
 
         :param channel: 调起支付页面的客户端渠道。
         :type channel: str
-        :param openid: 当前用户的 OpenID。
-        :type openid: str
+        :param open_id: 当前用户的 OpenID。
+        :type open_id: str
         :param plate_number: 车牌号。
         :type plate_number: str
         :param plate_color: 车牌颜色。
@@ -222,7 +227,7 @@ class PayFrontend(PayResource):
         """
         values = {
             "mchid": self.client.mch_id,
-            "openid": openid,
+            "openid": open_id,
             "plate_number": plate_number,
             "plate_color": plate_color,
             "trade_scene": "PARKING",
@@ -235,15 +240,16 @@ class PayFrontend(PayResource):
             values,
         )
 
-    def parking_repayment(self, *, channel: str, openid: str) -> MiniProgramParams:
+    @renamed_keywords(openid="open_id")
+    def parking_repayment(self, *, channel: str, open_id: str) -> MiniProgramParams:
         """接口英文名：wx.navigateToMiniProgram
 
         该接口用于生成停车垫资还款小程序的跳转参数。
 
         :param channel: 调起支付页面的客户端渠道。
         :type channel: str
-        :param openid: 此参数必传，用户在商户AppID下的唯一标识。
-        :type openid: str
+        :param open_id: 此参数必传，用户在商户AppID下的唯一标识。
+        :type open_id: str
         :returns: MiniProgramParams 字典。停车还款页的跳转路径，以及当前渠道所需的小程序标识和业务参数。
         :rtype: MiniProgramParams
 
@@ -252,7 +258,7 @@ class PayFrontend(PayResource):
         values = {
             "mchid": self.client.mch_id,
             "appid": self.client._require_credential("app_id"),
-            "openid": openid,
+            "openid": open_id,
             "nonce_str": secrets.token_hex(16),
         }
         return _mini_program(

@@ -16,11 +16,13 @@ class QueryUrlLinkUrlLinkInfoCloudBase(BaseResponse):
     doamin: Optional[str] = Field(None, description="云开发域名")
     path: Optional[str] = Field(None, description="页面路径")
     query: Optional[str] = Field(None, description="查询参数")
-    resource_appid: Optional[str] = Field(None, description="资源所属应用的 AppID")
+    resource_app_id: Optional[str] = Field(
+        None, alias="resource_appid", description="资源所属应用的 AppID"
+    )
 
 
 class QueryUrlLinkUrlLinkInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="小程序 appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序 appid")
     path: Optional[str] = Field(None, description="小程序页面路径")
     query: Optional[str] = Field(None, description="小程序页面query")
     create_time: Optional[int] = Field(None, description="创建时间，为 Unix 时间戳")

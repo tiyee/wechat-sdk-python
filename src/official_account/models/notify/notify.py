@@ -11,8 +11,10 @@ from wechat_sdk.core.models.account import TemplateTitlesParams as TemplateTitle
 
 
 class AddWxaNewTemplateResponse(BaseResponse):
-    priTmplId: Optional[str] = Field(
-        None, description="添加至帐号下的模板id，发送小程序订阅消息时所需"
+    pri_tmpl_id: Optional[str] = Field(
+        None,
+        alias="priTmplId",
+        description="添加至帐号下的模板id，发送小程序订阅消息时所需",
     )
 
 
@@ -45,8 +47,8 @@ class GetPubNewTemplateTitlesData(BaseResponse):
     type: Optional[int] = Field(
         None, description="模版类型，2 为一次性订阅，3 为长期订阅"
     )
-    categoryId: Optional[Union[JSONNumber, str]] = Field(
-        None, description="模版所属类目 id"
+    category_id: Optional[Union[JSONNumber, str]] = Field(
+        None, alias="categoryId", description="模版所属类目 id"
     )
 
 
@@ -58,13 +60,19 @@ class GetPubNewTemplateTitlesResponse(BaseResponse):
 
 
 class GetWxaPubNewTemplateDataKeywordEnumValueList(BaseResponse):
-    keywordCode: Optional[str] = Field(None, description="枚举参数的 key")
-    enumValueList: Optional[list[str]] = Field(None, description="枚举参数值范围列表")
+    keyword_code: Optional[str] = Field(
+        None, alias="keywordCode", description="枚举参数的 key"
+    )
+    enum_value_list: Optional[list[str]] = Field(
+        None, alias="enumValueList", description="枚举参数值范围列表"
+    )
 
 
 class GetWxaPubNewTemplateData(BaseResponse):
-    priTmplId: Optional[str] = Field(
-        None, description="添加至帐号下的模板 id，发送小程序订阅消息时所需"
+    pri_tmpl_id: Optional[str] = Field(
+        None,
+        alias="priTmplId",
+        description="添加至帐号下的模板 id，发送小程序订阅消息时所需",
     )
     title: Optional[str] = Field(None, description="模版标题")
     content: Optional[str] = Field(None, description="模版内容")
@@ -72,9 +80,9 @@ class GetWxaPubNewTemplateData(BaseResponse):
     type: Optional[int] = Field(
         None, description="模版类型，2 为一次性订阅，3 为长期订阅"
     )
-    keywordEnumValueList: Optional[
+    keyword_enum_value_list: Optional[
         list[GetWxaPubNewTemplateDataKeywordEnumValueList]
-    ] = Field(None, description="枚举参数值范围")
+    ] = Field(None, alias="keywordEnumValueList", description="枚举参数值范围")
 
 
 class GetWxaPubNewTemplateResponse(BaseResponse):
@@ -85,20 +93,23 @@ class AddWxaNewTemplateRequest(BaseRequest):
     tid: str = Field(
         description="模板标题 id，可通过接口获取，也可登录小程序后台查看获取。"
     )
-    kidList: List[int] = Field(
+    kid_list: List[int] = Field(
+        alias="kidList",
         min_length=2,
         max_length=5,
         description="开发者自行组合好的模板关键词列表，关键词顺序可以自由搭配（例如 [3,5,4] 或 [4,5,3]），最多支持5个，最少2个关键词组合。",
     )
-    sceneDesc: str = Field(max_length=15, description="服务场景描述，15个字以内。")
+    scene_desc: str = Field(
+        alias="sceneDesc", max_length=15, description="服务场景描述，15个字以内。"
+    )
 
 
 class DelWxaNewTemplateRequest(BaseRequest):
-    priTmplId: str = Field(description="要删除的模板id。")
+    pri_tmpl_id: str = Field(alias="priTmplId", description="要删除的模板id。")
 
 
 class SendNewSubscribeMsgRequest(BaseRequest):
-    touser: str = Field(description="接收者（用户）的 openid。")
+    to_user: str = Field(alias="touser", description="接收者（用户）的 openid。")
     template_id: str = Field(description="所需下发的订阅模板id。")
     data: JSONObject = Field(
         description='按所选模板的关键词名传入对象，每个关键词包含 value 字段。例如 ``{"phrase3": {"value": "审核通过"}}``。'
@@ -106,14 +117,16 @@ class SendNewSubscribeMsgRequest(BaseRequest):
     page: Optional[str] = Field(
         None, description="点击模板卡片后的跳转页面，仅限本小程序内的页面。"
     )
-    miniprogram_state: Optional[str] = Field(
-        None, description="跳转小程序类型：developer为开发版。"
+    mini_program_state: Optional[str] = Field(
+        None,
+        alias="miniprogram_state",
+        description="跳转小程序类型：developer为开发版。",
     )
     lang: Optional[str] = Field(
         "zh_CN",
         description="进入小程序查看”的语言类型，支持zh_CN(简体中文)、en_US(英文)、zh_HK(繁体中文)、zh_TW(繁体中文)，默认为zh_CN。",
     )
-    miniprogram: Optional[JSONObject] = Field(
-        None, description="消息关联的小程序信息。"
+    mini_program: Optional[JSONObject] = Field(
+        None, alias="miniprogram", description="消息关联的小程序信息。"
     )
     client_msg_id: Optional[str] = Field(None, description="调用方生成的消息标识。")

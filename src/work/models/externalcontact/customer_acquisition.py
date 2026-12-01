@@ -74,8 +74,10 @@ class GetChatInfoBody(TypedDict, total=False):
 class GetChatInfoResponse(StatusResponse):
     """获取成员多次收消息详情的返回字段。"""
 
-    userid: JSONValue = Field(None, description="成员的userid")
-    external_userid: JSONValue = Field(None, description="客户id")
+    user_id: JSONValue = Field(None, alias="userid", description="成员的userid")
+    external_user_id: JSONValue = Field(
+        None, alias="external_userid", description="客户id"
+    )
     chat_info: JSONValue = Field(None, description="chat_info")
 
 

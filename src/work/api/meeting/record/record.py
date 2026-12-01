@@ -31,7 +31,7 @@ class RecordAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -53,7 +53,7 @@ class RecordAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteFileBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -75,7 +75,7 @@ class RecordAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFileBody]
         :returns: GetFileResponse 对象，保留微信返回的业务字段。
         :rtype: GetFileResponse
@@ -99,7 +99,7 @@ class RecordAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFileListBody]
         :returns: GetFileListResponse 对象，保留微信返回的业务字段。
         :rtype: GetFileListResponse
@@ -127,7 +127,7 @@ class RecordAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetStatisticsBody]
         :returns: GetStatisticsResponse 对象，保留微信返回的业务字段。
         :rtype: GetStatisticsResponse
@@ -149,7 +149,7 @@ class RecordAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListBody]
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
@@ -173,7 +173,7 @@ class RecordAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateSharingConfigBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

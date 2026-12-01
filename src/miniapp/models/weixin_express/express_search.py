@@ -30,11 +30,11 @@ class TraceWaybillResponse(BaseResponse):
 
 class QueryTraceRequest(BaseRequest):
     waybill_token: str = Field(description="查询id。")
-    openid: Optional[str] = Field(None, description="用户openid。")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户openid。")
 
 
 class TraceWaybillRequest(BaseRequest):
-    openid: str = Field(description="用户openid。")
+    open_id: str = Field(alias="openid", description="用户openid。")
     sender_phone: Optional[str] = Field(None, description="寄件人手机号。")
     receiver_phone: str = Field(
         description="收件人手机号，部分运力需要用户手机号作为查单依据。"
@@ -57,4 +57,6 @@ class TraceWaybillRequest(BaseRequest):
 class UpdateWaybillGoodsRequest(BaseRequest):
     waybill_token: str = Field(description="查询id。")
     goods_info: JSONObject = Field(description="商品信息。")
-    openid: Optional[str] = Field(None, description="当前用户的 OpenID。")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="当前用户的 OpenID。"
+    )

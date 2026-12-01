@@ -47,8 +47,10 @@ class AddOrderResponse(BaseResponse):
 
 
 class BatchGetOrderOrderList(BaseResponse):
-    errcode: Optional[Union[int, str]] = Field(None, description="错误码")
-    errmsg: Optional[str] = Field(None, description="错误信息")
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="错误码"
+    )
+    err_msg: Optional[str] = Field(None, alias="errmsg", description="错误信息")
     print_html: Optional[str] = Field(None, description="运单 html 的 BASE64 结果")
     waybill_data: Optional[list[AddOrderWaybillData]] = Field(
         None, description="运单信息"
@@ -144,7 +146,7 @@ class GetPathPathItemList(BaseResponse):
 
 
 class GetPathResponse(BaseResponse):
-    openid: Optional[str] = Field(None, description="用户openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户openid")
     delivery_id: Optional[str] = Field(None, description="快递公司 ID")
     waybill_id: Optional[str] = Field(None, description="运单 ID")
     path_item_num: Optional[int] = Field(None, description="轨迹节点数量")
@@ -155,8 +157,12 @@ class GetPathResponse(BaseResponse):
 
 class GetPrinterResponse(BaseResponse):
     count: Optional[int] = Field(None, description="打印员数量")
-    openid: Optional[list[str]] = Field(None, description="打印员openid")
-    tagid_list: Optional[list[str]] = Field(None, description="tagid列表")
+    open_id: Optional[list[str]] = Field(
+        None, alias="openid", description="打印员openid"
+    )
+    tag_id_list: Optional[list[str]] = Field(
+        None, alias="tagid_list", description="tagid列表"
+    )
 
 
 class GetQuotaResponse(BaseResponse):
@@ -167,23 +173,26 @@ class AddOrderRequest(BaseRequest):
     order_id: Annotated[str, max_utf8_bytes(512)] = Field(
         description="订单ID，须保证全局唯一，不超过512字节。"
     )
-    openid: str = Field(
-        description="用户openid，当add_source=2时无需填写（不发送物流服务通知）。"
+    open_id: str = Field(
+        alias="openid",
+        description="用户openid，当add_source=2时无需填写（不发送物流服务通知）。",
     )
     delivery_id: str = Field(description="快递公司ID，参见getAllDelivery。")
     biz_id: str = Field(description="快递客户编码或者现付编码。")
     custom_remark: Optional[Annotated[str, max_utf8_bytes(1024)]] = Field(
         None, description='快递备注信息，比如"易碎物品"，不超过1024字节。'
     )
-    tagid: Optional[int] = Field(
+    tag_id: Optional[int] = Field(
         None,
+        alias="tagid",
         description="订单标签id，用于平台型小程序区分平台上的入驻方，tagid须与入驻方账号一一对应，非平台型小程序无需填写该字段。",
     )
     add_source: int = Field(
         description="订单来源，0为小程序订单，2为App或H5订单，填2则不发送物流服务通知。"
     )
-    wx_appid: Optional[str] = Field(
+    wx_app_id: Optional[str] = Field(
         None,
+        alias="wx_appid",
         description="App或H5的appid，add_source=2时必填，需和开通了物流助手的小程序绑定同一open帐号。",
     )
     sender: RequestObject[WaybillAddress] = Field(description="发件人信息。")
@@ -221,8 +230,10 @@ class BindAccountRequest(BaseRequest):
 
 
 class CancelOrderRequest(BaseRequest):
-    openid: Optional[str] = Field(
-        None, description="用户openid，当add_source=2时无需填写（不发送物流服务通知）。"
+    open_id: Optional[str] = Field(
+        None,
+        alias="openid",
+        description="用户openid，当add_source=2时无需填写（不发送物流服务通知）。",
     )
     delivery_id: str = Field(description="快递公司ID，参见getAllDelivery。")
     waybill_id: str = Field(description="运单ID。")
@@ -231,8 +242,10 @@ class CancelOrderRequest(BaseRequest):
 
 class GetOrderRequest(BaseRequest):
     order_id: str = Field(description="订单 ID，需保证全局唯一。")
-    openid: Optional[str] = Field(
-        None, description="该参数仅在getOrder接口生效，batchGetOrder接口不生效。"
+    open_id: Optional[str] = Field(
+        None,
+        alias="openid",
+        description="该参数仅在getOrder接口生效，batchGetOrder接口不生效。",
     )
     delivery_id: str = Field(
         description="快递公司ID，参见getAllDelivery, 必须和waybill_id对应。"
@@ -244,8 +257,10 @@ class GetOrderRequest(BaseRequest):
 
 
 class GetPathRequest(BaseRequest):
-    openid: Optional[str] = Field(
-        None, description="用户openid，当add_source=2时无需填写（不发送物流服务通知）。"
+    open_id: Optional[str] = Field(
+        None,
+        alias="openid",
+        description="用户openid，当add_source=2时无需填写（不发送物流服务通知）。",
     )
     delivery_id: str = Field(description="快递公司ID，参见getAllDelivery。")
     waybill_id: str = Field(description="运单ID。")
@@ -268,8 +283,10 @@ class TestUpdateOrderRequest(BaseRequest):
 
 
 class UpdatePrinterRequest(BaseRequest):
-    openid: str = Field(description="打印员 openid。")
+    open_id: str = Field(alias="openid", description="打印员 openid。")
     update_type: str = Field(description="更新类型。")
-    tagid_list: Optional[str] = Field(
-        None, description="用于平台型小程序设置入驻方的打印员面单打印权限。"
+    tag_id_list: Optional[str] = Field(
+        None,
+        alias="tagid_list",
+        description="用于平台型小程序设置入驻方的打印员面单打印权限。",
     )

@@ -28,7 +28,7 @@ class AddReturnIdRequest(BaseRequest):
     user_addr: Optional[RequestObject[WaybillAddress]] = Field(
         None, description="用户购物时的收货地址。"
     )
-    openid: str = Field(description="退货用户的openid。")
+    open_id: str = Field(alias="openid", description="退货用户的openid。")
     order_path: str = Field(description="退货订单在商家小程序的path。")
     goods_list: List[JSONObject] = Field(
         description="退货商品list，一个元素为对象的数组,结构如下↓ 如投保时已传入订单商品信息，则以投保时传入的为准。"

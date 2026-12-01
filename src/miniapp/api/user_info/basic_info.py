@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.user_info.basic_info import (
@@ -42,10 +42,11 @@ class BasicInfoAPI(MiniAppAPI):
             result_processor=response_parser(CheckEncryptedDataResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_paid_union_id(
         self,
-        openid: str,
+        open_id: str,
         *,
         transaction_id: Optional[str] = None,
         out_trade_no: Optional[str] = None,
@@ -54,8 +55,8 @@ class BasicInfoAPI(MiniAppAPI):
 
         该接口用于支付后获取Unionid。
 
-        :param openid: 支付用户唯一标识。
-        :type openid: str
+        :param open_id: 支付用户唯一标识。
+        :type open_id: str
         :param transaction_id: 微信支付订单号。
         :type transaction_id: Optional[str]
         :param out_trade_no: 微信支付商户订单号，和商户号配合使用。
@@ -74,7 +75,7 @@ class BasicInfoAPI(MiniAppAPI):
             params=parse_query(
                 GetPaidUnionIdParams,
                 {
-                    "openid": openid,
+                    "openid": open_id,
                     "transaction_id": transaction_id,
                     "mch_id": self.client._require_credential("mch_id")
                     if out_trade_no is not None

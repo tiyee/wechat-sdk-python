@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.notify.template import (
     AddTemplateRequest,
@@ -125,7 +125,7 @@ class TemplateAPI(OfficialAccountAPI):
         :type largest_id: int
         :param limit: 单页查询的大小，最大100。
         :type limit: int
-        :returns: QueryBlockTmplMsgResponse 对象中的 msginfo 表示消息信息。
+        :returns: QueryBlockTmplMsgResponse 对象中的 msg_info 表示消息信息。
         :rtype: QueryBlockTmplMsgResponse
 
         适用账号：服务号（仅认证）。
@@ -141,38 +141,39 @@ class TemplateAPI(OfficialAccountAPI):
             result_processor=response_parser(QueryBlockTmplMsgResponse),
         )
 
+    @renamed_keywords(touser="to_user", miniprogram="mini_program")
     @validate_request
     def send_template_message(
         self,
-        touser: str,
+        to_user: str,
         template_id: str,
         data: JSON,
         *,
         url: Optional[str] = None,
-        miniprogram: Optional[JSON] = None,
+        mini_program: Optional[JSON] = None,
         client_msg_id: Optional[str] = None,
     ) -> SendTemplateMessageResponse:
         """接口英文名：sendTemplateMessage
 
         该接口用于按指定模板和字段值向用户发送服务号模板消息。
 
-        :param touser: 接收者（用户）的 openid。
-        :type touser: str
+        :param to_user: 接收者（用户）的 openid。
+        :type to_user: str
         :param template_id: 所需下发的订阅模板id。
         :type template_id: str
         :param data: 模板内容。
         :type data: JSON
         :param url: 模板跳转链接（海外账号没有跳转能力,url 和 miniprogram 同时不填，无跳转，url 和 miniprogram 同时填写，优先跳转小程序）。
         :type url: Optional[str]
-        :param miniprogram: 跳转小程序时填写（url 和 miniprogram 同时不填，无跳转，page 和 miniprogram 同时填写，优先跳转小程序）。
+        :param mini_program: 跳转小程序时填写（url 和 miniprogram 同时不填，无跳转，page 和 miniprogram 同时填写，优先跳转小程序）。
 
             - appid（str，小程序appid）
             - pagepath（str，小程序跳转路径）
 
-        :type miniprogram: Optional[JSON]
+        :type mini_program: Optional[JSON]
         :param client_msg_id: 防重入id。
         :type client_msg_id: Optional[str]
-        :returns: SendTemplateMessageResponse 对象中的 msgid 表示消息id。
+        :returns: SendTemplateMessageResponse 对象中的 msg_id 表示消息id。
         :rtype: SendTemplateMessageResponse
 
         适用账号：服务号（仅认证）。
@@ -184,10 +185,10 @@ class TemplateAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/message/template/send",
             json=SendTemplateMessageRequest(
-                touser=touser,
+                to_user=to_user,
                 template_id=template_id,
                 url=url,
-                miniprogram=miniprogram,
+                mini_program=mini_program,
                 data=data,
                 client_msg_id=client_msg_id,
             ).to_payload(),

@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.supplier.relation import (
@@ -36,11 +36,12 @@ class RelationAPI(StoreAPI):
             result_processor=response_parser(GetSupplierListResponse),
         )
 
+    @renamed_keywords(supplier_appid="supplier_app_id")
     @validate_request
     def invite_supplier(
         self,
         *,
-        supplier_appid: str,
+        supplier_app_id: str,
         service_id: Optional[int] = None,
         remark: Optional[str] = None,
     ) -> StatusResponse:
@@ -48,8 +49,8 @@ class RelationAPI(StoreAPI):
 
         该接口用于申请关联供货商。
 
-        :param supplier_appid: 申请关联的供货商的appid。
-        :type supplier_appid: str
+        :param supplier_app_id: 申请关联的供货商的appid。
+        :type supplier_app_id: str
         :param service_id: 第三方服务商ServiceID。
         :type service_id: Optional[int]
         :param remark: 第三方服务商备注信息，应清晰说明具体的调用场景。
@@ -63,7 +64,7 @@ class RelationAPI(StoreAPI):
             "POST",
             "/channels/ec/supplier/relation/invite_supplier",
             json=InviteSupplierRequest(
-                supplier_appid=supplier_appid, service_id=service_id, remark=remark
+                supplier_appid=supplier_app_id, service_id=service_id, remark=remark
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

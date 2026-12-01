@@ -13,7 +13,9 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class BatchProcessDramaPromotionList(BaseResponse):
-    src_appid: Optional[str] = Field(None, description="提审方小程序的appid")
+    src_app_id: Optional[str] = Field(
+        None, alias="src_appid", description="提审方小程序的appid"
+    )
     drama_id: Optional[str] = Field(None, description="提审的剧目id")
     status: Optional[int] = Field(
         None,
@@ -28,7 +30,9 @@ class BatchProcessDramaPromotionResponse(BaseResponse):
 
 
 class DeveloperGetIaaDramaList(BaseResponse):
-    src_appid: Optional[str] = Field(None, description="提审方小程序的appid")
+    src_app_id: Optional[str] = Field(
+        None, alias="src_appid", description="提审方小程序的appid"
+    )
     drama_id: Optional[str] = Field(None, description="提审的剧目id")
     iaa_type: Optional[int] = Field(
         None, description="短剧变现类型。 1-纯IAA；2-纯IAP；3-IAAP混合变现"
@@ -43,7 +47,9 @@ class DeveloperGetIaaDramaResponse(BaseResponse):
 
 
 class DeveloperGetPublishedDramaList(BaseResponse):
-    src_appid: Optional[str] = Field(None, description="提审方小程序的appid")
+    src_app_id: Optional[str] = Field(
+        None, alias="src_appid", description="提审方小程序的appid"
+    )
     drama_id: Optional[str] = Field(None, description="提审的剧目id")
     publish_time: Optional[int] = Field(None, description="上架时间戳（秒级别）")
 
@@ -58,7 +64,9 @@ class GetFinderEventFinderEventList(BaseResponse):
     encrypted_event_id: Optional[str] = Field(None, description="活动id")
     event_name: Optional[str] = Field(None, description="活动名")
     event_url: Optional[str] = Field(None, description="活动链接")
-    src_appid: Optional[str] = Field(None, description="提审小程序id")
+    src_app_id: Optional[str] = Field(
+        None, alias="src_appid", description="提审小程序id"
+    )
     drama_id: Optional[str] = Field(None, description="提审剧目id")
 
 
@@ -95,7 +103,9 @@ class DeveloperSetRecmdDramaRequest(BaseRequest):
     entry_type: int = Field(
         description="1-剧结束 2-选集最右侧推荐 3-剧集profile页相关推荐。"
     )
-    src_appid: Optional[str] = Field(None, description="提审方小程序的appid。")
+    src_app_id: Optional[str] = Field(
+        None, alias="src_appid", description="提审方小程序的appid。"
+    )
     drama_id: Optional[str] = Field(None, description="提审的剧目id。")
     list: Optional[List[JSONObject]] = Field(
         None, description="本次查询或设置的剧目信息列表。"

@@ -18,8 +18,8 @@ class GetComplaintsParams(BaseRequest):
     offset: Optional[int] = Field(None, ge=0, description="分页开始位置")
     begin_date: ISODateString = Field(description="开始日期，格式为 YYYY-MM-DD")
     end_date: ISODateString = Field(description="结束日期，格式为 YYYY-MM-DD")
-    complainted_mchid: Optional[str] = Field(
-        None, max_length=64, description="被诉商户号"
+    complainted_mch_id: Optional[str] = Field(
+        None, alias="complainted_mchid", max_length=64, description="被诉商户号"
     )
 
     @model_validator(mode="after")
@@ -134,8 +134,8 @@ class GetComplaintResponse(BaseResponse):
     payer_phone: Optional[str] = Field(
         None, max_length=512, description="投诉人联系方式"
     )
-    payer_openid: Optional[str] = Field(
-        None, max_length=128, description="投诉人OpenID"
+    payer_open_id: Optional[str] = Field(
+        None, alias="payer_openid", max_length=128, description="投诉人OpenID"
     )
     complaint_order_info: Optional[list[GetComplaintsDataComplaintOrderInfo]] = Field(
         None, description="投诉单关联订单信息"
@@ -179,7 +179,7 @@ class GetNegotiationHistoryDataNormalMessageBlocksImage(BaseResponse):
 class GetNegotiationHistoryDataNormalMessageBlocksLinkActionMiniProgramJumpInfo(
     BaseResponse
 ):
-    appid: Optional[str] = Field(None, description="小程序appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序appid")
     path: Optional[str] = Field(None, description="小程序path")
 
 
@@ -338,7 +338,9 @@ class RespondImmediateServiceResponse(BaseResponse):
 
 
 class RespondRequest(BaseRequest):
-    complainted_mchid: str = Field(description="被诉商户号。")
+    complainted_mch_id: str = Field(
+        alias="complainted_mchid", description="被诉商户号。"
+    )
     response_content: str = Field(description="回复内容。")
     response_images: Optional[List[JSONValue]] = Field(None, description="回复图片。")
     jump_url: Optional[str] = Field(None, description="跳转链接。")
@@ -349,7 +351,9 @@ class RespondRequest(BaseRequest):
 
 
 class CompleteRequest(BaseRequest):
-    complainted_mchid: str = Field(description="被诉商户号。")
+    complainted_mch_id: str = Field(
+        alias="complainted_mchid", description="被诉商户号。"
+    )
 
 
 class UpdateRefundProgressRequest(BaseRequest):
@@ -363,6 +367,8 @@ class UpdateRefundProgressRequest(BaseRequest):
 
 
 class RespondImmediateServiceRequest(BaseRequest):
-    complainted_mchid: str = Field(description="被诉商户号。")
+    complainted_mch_id: str = Field(
+        alias="complainted_mchid", description="被诉商户号。"
+    )
     message: JSONObject = Field(description="消息内容。")
     idempotent_id: str = Field(description="幂等ID。")

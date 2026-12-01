@@ -34,14 +34,24 @@ from wechat_sdk.pay.models.transactions.requests import (
 
 
 class PartnerMerchants(BaseRequest):
-    sp_mchid: str = Field(min_length=1, max_length=32, description="服务商商户号")
-    sub_mchid: str = Field(min_length=1, max_length=32, description="子商户号")
+    sp_mch_id: str = Field(
+        alias="sp_mchid", min_length=1, max_length=32, description="服务商商户号"
+    )
+    sub_mch_id: str = Field(
+        alias="sub_mchid", min_length=1, max_length=32, description="子商户号"
+    )
 
 
 class PartnerPrepayRequest(PartnerMerchants):
-    sp_appid: str = Field(min_length=1, max_length=32, description="服务商应用 ID")
-    sub_appid: Optional[str] = Field(
-        None, min_length=1, max_length=32, description="子商户应用 ID"
+    sp_app_id: str = Field(
+        alias="sp_appid", min_length=1, max_length=32, description="服务商应用 ID"
+    )
+    sub_app_id: Optional[str] = Field(
+        None,
+        alias="sub_appid",
+        min_length=1,
+        max_length=32,
+        description="子商户应用 ID",
     )
     description: str = Field(description="商品描述。")
     out_trade_no: str = Field(description="商户订单号。")
@@ -85,15 +95,21 @@ class PartnerJSAPIPrepayRequest(PartnerPrepayRequest):
 
 
 class PartnerOrderPayer(BaseResponse):
-    sp_openid: Optional[str] = Field(None, description="用户在服务商应用中的 OpenID")
-    sub_openid: Optional[str] = Field(None, description="用户在子商户应用中的 OpenID")
+    sp_open_id: Optional[str] = Field(
+        None, alias="sp_openid", description="用户在服务商应用中的 OpenID"
+    )
+    sub_open_id: Optional[str] = Field(
+        None, alias="sub_openid", description="用户在子商户应用中的 OpenID"
+    )
 
 
 class PartnerOrderResponse(BaseResponse):
-    sp_mchid: str = Field(description="服务商商户号")
-    sp_appid: str = Field(description="服务商应用 ID")
-    sub_mchid: str = Field(description="子商户号")
-    sub_appid: Optional[str] = Field(None, description="子商户应用 ID")
+    sp_mch_id: str = Field(alias="sp_mchid", description="服务商商户号")
+    sp_app_id: str = Field(alias="sp_appid", description="服务商应用 ID")
+    sub_mch_id: str = Field(alias="sub_mchid", description="子商户号")
+    sub_app_id: Optional[str] = Field(
+        None, alias="sub_appid", description="子商户应用 ID"
+    )
     out_trade_no: str = Field(max_length=32, description="商户订单号")
     transaction_id: Optional[str] = Field(
         None, max_length=32, description="微信支付订单号"

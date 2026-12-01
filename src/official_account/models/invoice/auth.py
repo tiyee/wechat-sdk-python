@@ -30,7 +30,7 @@ class InvoiceBizGetAuthDataResponse(BaseResponse):
 
 class InvoiceBizGetAuthUrlResponse(BaseResponse):
     auth_url: Optional[str] = Field(None, description="授权链接")
-    appid: Optional[str] = Field(None, description="source为wxa时才有")
+    app_id: Optional[str] = Field(None, alias="appid", description="source为wxa时才有")
 
 
 class InvoiceBizSetAttrAuthFieldUserFieldCustomField(BaseResponse):
@@ -109,9 +109,11 @@ class InvoiceBizSetAttrAuthField(BaseResponse):
 
 
 class InvoiceBizSetAttrPayMchInfo(BaseResponse):
-    mchid: Optional[str] = Field(None, description="微信支付商户号")
-    s_pappid: Optional[str] = Field(
-        None, description="为该商户提供开票服务的开票平台 id ，由开票平台提供给商户"
+    mch_id: Optional[str] = Field(None, alias="mchid", description="微信支付商户号")
+    sp_app_id: Optional[str] = Field(
+        None,
+        alias="s_pappid",
+        description="为该商户提供开票服务的开票平台 id ，由开票平台提供给商户",
     )
 
 
@@ -134,11 +136,13 @@ class InvoiceBizSetAttrResponse(BaseResponse):
 
 class InvoiceBizGetAuthDataRequest(BaseRequest):
     order_id: str = Field(description="订单order_id。")
-    s_pappid: str = Field(description="财政局id。")
+    sp_app_id: str = Field(alias="s_pappid", description="财政局id。")
 
 
 class InvoiceBizRejectInsertRequest(BaseRequest):
-    s_pappid: str = Field(description="开票平台在微信上的标识，由开票平台告知商户。")
+    sp_app_id: str = Field(
+        alias="s_pappid", description="开票平台在微信上的标识，由开票平台告知商户。"
+    )
     order_id: str = Field(description="订单 id。")
     reason: str = Field(
         description="商家解释拒绝开票的原因，如重复开票，抬头无效、已退货无法开票等。"
@@ -150,8 +154,8 @@ class InvoiceBizRejectInsertRequest(BaseRequest):
 
 
 class InvoiceBizGetAuthUrlRequest(BaseRequest):
-    s_pappid: str = Field(
-        description="开票平台在微信的标识号，商户需要找开票平台提供。"
+    sp_app_id: str = Field(
+        alias="s_pappid", description="开票平台在微信的标识号，商户需要找开票平台提供。"
     )
     order_id: str = Field(description="订单id，在商户内单笔开票请求的唯一识别号。")
     money: int = Field(description="订单金额，以分为单位。")

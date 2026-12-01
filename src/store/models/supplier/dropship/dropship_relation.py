@@ -7,7 +7,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class GetEcListList(BaseResponse):
-    appid: Optional[str] = Field(None, description="小店商家appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小店商家appid")
     name: Optional[str] = Field(None, description="商家店铺名称")
     status: Optional[int] = Field(None, description="关联状态")
     bind_audit_status: Optional[int] = Field(None, description="关联状态详情")
@@ -33,7 +33,9 @@ class GetEcListRequest(BaseRequest):
 
 
 class AcceptInvitationRequest(BaseRequest):
-    ec_appid: str = Field(description="发起关联申请的小店商家appid。")
+    ec_app_id: str = Field(
+        alias="ec_appid", description="发起关联申请的小店商家appid。"
+    )
     service_id: Optional[int] = Field(None, description="第三方服务商ServiceID。")
     remark: Optional[str] = Field(
         None, description="第三方服务商备注信息，应清晰说明具体的调用场景。"
@@ -41,7 +43,7 @@ class AcceptInvitationRequest(BaseRequest):
 
 
 class RejectInvitationRequest(BaseRequest):
-    ec_appid: str = Field(description="发起邀请的小店商家appid。")
+    ec_app_id: str = Field(alias="ec_appid", description="发起邀请的小店商家appid。")
     service_id: Optional[int] = Field(None, description="第三方服务商ServiceID。")
     remark: Optional[str] = Field(
         None, description="第三方服务商备注信息，应清晰说明具体的调用场景。"

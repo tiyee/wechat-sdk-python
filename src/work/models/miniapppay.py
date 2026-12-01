@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -24,7 +24,7 @@ class ApplyMchBody(TypedDict, total=False):
     business_id: Required[JSONValue]
     qualifications: JSONObject
     business_addition_pics: JSONObject
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
 
 
 class ApplyMchResponse(StatusResponse):
@@ -36,18 +36,18 @@ class ApplyMchResponse(StatusResponse):
 class CloseOrderBody(TypedDict, total=False):
     """关闭订单的 JSON 业务字段。"""
 
-    mchid: Required[JSONValue]
+    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
     out_trade_no: Required[JSONValue]
 
 
 class CreateOrderBody(TypedDict, total=False):
     """小程序下单的 JSON 业务字段。"""
 
-    appid: Required[JSONValue]
-    mchid: Required[JSONValue]
+    app_id: Required[Annotated[JSONValue, Field(alias="appid")]]
+    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
     out_trade_no: Required[JSONValue]
     description: Required[JSONValue]
-    scenekey: JSONValue
+    scene_key: Annotated[JSONValue, Field(alias="scenekey")]
     amount: Required[JSONObject]
     payer: Required[JSONObject]
     time_expire: JSONValue
@@ -88,7 +88,7 @@ class GetBillBody(TypedDict, total=False):
     """交易账单申请的 JSON 业务字段。"""
 
     bill_date: Required[JSONValue]
-    mchid: Required[JSONValue]
+    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
     bill_type: JSONValue
     tar_type: JSONValue
 
@@ -111,14 +111,16 @@ class GetBillResponse(StatusResponse):
 class GetOrderBody(TypedDict, total=False):
     """查询订单的 JSON 业务字段。"""
 
-    mchid: Required[JSONValue]
+    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
     out_trade_no: Required[JSONValue]
 
 
 class GetOrderResponse(StatusResponse):
     """查询订单的返回字段。"""
 
-    mchid: JSONValue = Field(None, description="二级商户号，由企业微信生成并下发")
+    mch_id: JSONValue = Field(
+        None, alias="mchid", description="二级商户号，由企业微信生成并下发"
+    )
     out_trade_no: JSONValue = Field(
         None,
         description="商户系统内部订单号，只能是数字、大小 写字母_-*且在同一个商户号下唯一",
@@ -134,7 +136,7 @@ class GetOrderResponse(StatusResponse):
 class GetRefundDetailBody(TypedDict, total=False):
     """查询退款的 JSON 业务字段。"""
 
-    mchid: Required[JSONValue]
+    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
     out_refund_no: Required[JSONValue]
 
 
@@ -164,7 +166,7 @@ class GetRefundDetailResponse(StatusResponse):
 class GetSignBody(TypedDict, total=False):
     """获取支付签名的 JSON 业务字段。"""
 
-    appid: Required[JSONValue]
+    app_id: Required[Annotated[JSONValue, Field(alias="appid")]]
     prepay_id: Required[JSONValue]
     sign_type: JSONValue
     nonce: Required[JSONValue]
@@ -183,8 +185,8 @@ class GetSignResponse(StatusResponse):
 class RefundBody(TypedDict, total=False):
     """申请退款的 JSON 业务字段。"""
 
-    mchid: Required[JSONValue]
-    appid: Required[JSONValue]
+    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
+    app_id: Required[Annotated[JSONValue, Field(alias="appid")]]
     out_trade_no: Required[JSONValue]
     out_refund_no: Required[JSONValue]
     reason: JSONValue

@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ class GetDetailBody(TypedDict, total=False):
     """获取录制转写详情的 JSON 业务字段。"""
 
     record_file_id: Required[str]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     pid: str
     limit: int
 
@@ -30,7 +30,7 @@ class GetParagraphListBody(TypedDict, total=False):
     """获取录制转写段落信息的 JSON 业务字段。"""
 
     record_file_id: Required[str]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class GetParagraphListResponse(StatusResponse):
@@ -46,7 +46,7 @@ class SearchBody(TypedDict, total=False):
     """获取录制转写搜索结果的 JSON 业务字段。"""
 
     record_file_id: Required[str]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     text: Required[str]
 
 

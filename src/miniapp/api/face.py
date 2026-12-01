@@ -1,4 +1,4 @@
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.face import (
@@ -10,9 +10,10 @@ from wechat_sdk.miniapp.models.face import (
 
 
 class FaceAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_verify_id(
-        self, out_seq_no: str, cert_info: JSON, openid: str
+        self, out_seq_no: str, cert_info: JSON, open_id: str
     ) -> GetVerifyIdResponse:
         """接口英文名：getVerifyId
 
@@ -27,8 +28,8 @@ class FaceAPI(MiniAppAPI):
             - cert_no（str，证件号码）
 
         :type cert_info: JSON
-        :param openid: 用户身份标识。
-        :type openid: str
+        :param open_id: 用户身份标识。
+        :type open_id: str
         :returns: GetVerifyIdResponse 对象，包含 verify_id、expires_in。
         :rtype: GetVerifyIdResponse
 
@@ -41,14 +42,15 @@ class FaceAPI(MiniAppAPI):
             "POST",
             "/cityservice/face/identify/getverifyid",
             json=GetVerifyIdRequest(
-                out_seq_no=out_seq_no, cert_info=cert_info, openid=openid
+                out_seq_no=out_seq_no, cert_info=cert_info, openid=open_id
             ).to_payload(),
             result_processor=response_parser(GetVerifyIdResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def query_verify_info(
-        self, verify_id: str, out_seq_no: str, cert_hash: str, openid: str
+        self, verify_id: str, out_seq_no: str, cert_hash: str, open_id: str
     ) -> QueryVerifyInfoResponse:
         """接口英文名：queryVerifyInfo
 
@@ -60,8 +62,8 @@ class FaceAPI(MiniAppAPI):
         :type out_seq_no: str
         :param cert_hash: 根据 getVerifyId 中传入的证件信息生成的信息摘要，计算方式见注意事项。
         :type cert_hash: str
-        :param openid: 用户身份标识，必须和 getVerifyId 接口传入的一致。
-        :type openid: str
+        :param open_id: 用户身份标识，必须和 getVerifyId 接口传入的一致。
+        :type open_id: str
         :returns: QueryVerifyInfoResponse 对象中的 verify_ret 表示人脸核身验证结果。
         :rtype: QueryVerifyInfoResponse
 
@@ -77,7 +79,7 @@ class FaceAPI(MiniAppAPI):
                 verify_id=verify_id,
                 out_seq_no=out_seq_no,
                 cert_hash=cert_hash,
-                openid=openid,
+                openid=open_id,
             ).to_payload(),
             result_processor=response_parser(QueryVerifyInfoResponse),
         )

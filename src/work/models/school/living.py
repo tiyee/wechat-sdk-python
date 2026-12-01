@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -13,7 +15,7 @@ class GetLivingInfoResponse(StatusResponse):
 class GetUnwatchStatBody(TypedDict, total=False):
     """获取未观看直播统计的 JSON 业务字段。"""
 
-    livingid: Required[JSONValue]
+    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
     next_key: JSONValue
 
 
@@ -31,7 +33,7 @@ class GetUnwatchStatResponse(StatusResponse):
 class GetUnwatchStatV2Body(TypedDict, total=False):
     """获取未观看直播统计V2的 JSON 业务字段。"""
 
-    livingid: Required[JSONValue]
+    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
     next_cursor: JSONValue
 
 
@@ -49,7 +51,7 @@ class GetUnwatchStatV2Response(StatusResponse):
 class GetWatchStatBody(TypedDict, total=False):
     """获取观看直播统计的 JSON 业务字段。"""
 
-    livingid: Required[JSONValue]
+    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
     next_key: JSONValue
 
 
@@ -67,7 +69,7 @@ class GetWatchStatResponse(StatusResponse):
 class GetWatchStatV2Body(TypedDict, total=False):
     """获取观看直播统计V2的 JSON 业务字段。"""
 
-    livingid: Required[JSONValue]
+    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
     next_cursor: JSONValue
 
 

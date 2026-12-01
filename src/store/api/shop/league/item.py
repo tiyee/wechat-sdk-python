@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.league.item import (
@@ -22,6 +22,7 @@ from wechat_sdk.store.models.shop.league.item import (
 
 
 class ItemAPI(StoreAPI):
+    @renamed_keywords(talent_appids="talent_app_ids")
     @validate_request
     def batch_add_item(
         self,
@@ -31,7 +32,7 @@ class ItemAPI(StoreAPI):
         begin_time: Optional[int] = None,
         end_time: Optional[int] = None,
         is_forerver: Optional[bool] = None,
-        talent_appids: Optional[List[Any]] = None,
+        talent_app_ids: Optional[List[Any]] = None,
         promoter_ids: Optional[List[Any]] = None,
     ) -> BatchAddItemResponse:
         """接口英文名：batchadditem
@@ -53,8 +54,8 @@ class ItemAPI(StoreAPI):
         :type end_time: Optional[int]
         :param is_forerver: 是否永久推广。
         :type is_forerver: Optional[bool]
-        :param talent_appids: 带货者appid列表。
-        :type talent_appids: Optional[List[Any]]
+        :param talent_app_ids: 带货者appid列表。
+        :type talent_app_ids: Optional[List[Any]]
         :param promoter_ids: 推广者标识列表。
         :type promoter_ids: Optional[List[Any]]
         :returns: BatchAddItemResponse 对象。result_info_list 是各商品的添加结果，每项含 product_id、errcode 和 errmsg，可据此判断对应商品是否添加成功。
@@ -71,7 +72,7 @@ class ItemAPI(StoreAPI):
                 begin_time=begin_time,
                 end_time=end_time,
                 is_forerver=is_forerver,
-                talent_appids=talent_appids,
+                talent_appids=talent_app_ids,
                 promoter_ids=promoter_ids,
             ).to_payload(),
             result_processor=response_parser(BatchAddItemResponse),
@@ -105,11 +106,12 @@ class ItemAPI(StoreAPI):
             result_processor=response_parser(GetItemResponse),
         )
 
+    @renamed_keywords(headsupplier_appid="head_supplier_app_id")
     @validate_request
     def batch_add_head_supplier_item(
         self,
         *,
-        headsupplier_appid: str,
+        head_supplier_app_id: str,
         list: List[JSON],
         begin_time: Optional[int] = None,
         end_time: Optional[int] = None,
@@ -119,8 +121,8 @@ class ItemAPI(StoreAPI):
 
         该接口用于批量新增联盟机构推广。
 
-        :param headsupplier_appid: 机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。
-        :type headsupplier_appid: str
+        :param head_supplier_app_id: 机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。
+        :type head_supplier_app_id: str
         :param list: 商品列表。
             每个元素使用以下字段。
 
@@ -145,7 +147,7 @@ class ItemAPI(StoreAPI):
             "POST",
             "/channels/ec/league/item/headsupplier/batchadd",
             json=BatchAddHeadSupplierItemRequest(
-                headsupplier_appid=headsupplier_appid,
+                headsupplier_appid=head_supplier_app_id,
                 list=list,
                 begin_time=begin_time,
                 end_time=end_time,
@@ -287,6 +289,7 @@ class ItemAPI(StoreAPI):
             result_processor=response_parser(ListSpuPromotionPlansResponse),
         )
 
+    @renamed_keywords(talent_appid="talent_app_id")
     @validate_request
     def list_spu_promotion_talents(
         self,
@@ -295,7 +298,7 @@ class ItemAPI(StoreAPI):
         page_index: int = 1,
         page_size: int,
         promotion_plan_id: int,
-        talent_appid: Optional[str] = None,
+        talent_app_id: Optional[str] = None,
     ) -> ListSpuPromotionTalentsResponse:
         """接口英文名：listspupromotiontalents
 
@@ -309,8 +312,8 @@ class ItemAPI(StoreAPI):
         :type page_size: int
         :param promotion_plan_id: 推广计划id。
         :type promotion_plan_id: int
-        :param talent_appid: 带货者appid。
-        :type talent_appid: Optional[str]
+        :param talent_app_id: 带货者appid。
+        :type talent_app_id: Optional[str]
         :returns: ListSpuPromotionTalentsResponse 对象，包含 total_num、continue_flag、list。
         :rtype: ListSpuPromotionTalentsResponse
 
@@ -324,7 +327,7 @@ class ItemAPI(StoreAPI):
                 page_index=page_index,
                 page_size=page_size,
                 promotion_plan_id=promotion_plan_id,
-                talent_appid=talent_appid,
+                talent_appid=talent_app_id,
             ).to_payload(),
             result_processor=response_parser(ListSpuPromotionTalentsResponse),
         )

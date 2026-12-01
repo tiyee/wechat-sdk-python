@@ -1,19 +1,20 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import PayResource
 from wechat_sdk.pay.models.businesscircle.points import EmptyResponse, NotifyRequest
 
 
 class PointsAPI(PayResource):
+    @renamed_keywords(sub_mchid="sub_mch_id", openid="open_id")
     @validate_request
     def notify(
         self,
         *,
-        sub_mchid: Optional[str] = None,
+        sub_mch_id: Optional[str] = None,
         transaction_id: str,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         earn_points: bool,
         increased_points: int,
         points_update_time: str,
@@ -27,12 +28,12 @@ class PointsAPI(PayResource):
 
         该接口用于商圈会员积分同步。
 
-        :param sub_mchid: 商圈商户ID。
-        :type sub_mchid: Optional[str]
+        :param sub_mch_id: 商圈商户ID。
+        :type sub_mch_id: Optional[str]
         :param transaction_id: 微信订单号。
         :type transaction_id: str
-        :param openid: 顾客OpenID。
-        :type openid: Optional[str]
+        :param open_id: 顾客OpenID。
+        :type open_id: Optional[str]
         :param earn_points: 是否获得积分。
         :type earn_points: bool
         :param increased_points: 订单新增积分值。
@@ -58,10 +59,10 @@ class PointsAPI(PayResource):
             "POST",
             "/v3/businesscircle/points/notify",
             json=NotifyRequest(
-                sub_mchid=sub_mchid,
+                sub_mchid=sub_mch_id,
                 transaction_id=transaction_id,
                 appid=self.client.app_id,
-                openid=openid,
+                openid=open_id,
                 earn_points=earn_points,
                 increased_points=increased_points,
                 points_update_time=points_update_time,

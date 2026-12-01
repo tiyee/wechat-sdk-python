@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import JSON, PayResource, segment
 from wechat_sdk.pay.models.fund_app.mch_transfer.user_confirm_authorization import (
@@ -13,12 +13,13 @@ from wechat_sdk.pay.models.fund_app.mch_transfer.user_confirm_authorization impo
 
 
 class UserConfirmAuthorizationAPI(PayResource):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def create_authorization(
         self,
         *,
         out_authorization_no: str,
-        openid: str,
+        open_id: str,
         transfer_scene_id: str,
         user_display_name: str,
         user_recv_perception: Optional[str] = None,
@@ -31,8 +32,8 @@ class UserConfirmAuthorizationAPI(PayResource):
 
         :param out_authorization_no: 商户侧授权单号。
         :type out_authorization_no: str
-        :param openid: 收款用户OpenID。
-        :type openid: str
+        :param open_id: 收款用户OpenID。
+        :type open_id: str
         :param transfer_scene_id: 转账场景ID。
         :type transfer_scene_id: str
         :param user_display_name: 用户展示名称。
@@ -59,7 +60,7 @@ class UserConfirmAuthorizationAPI(PayResource):
             json=CreateAuthorizationRequest(
                 out_authorization_no=out_authorization_no,
                 appid=self.client._require_credential("app_id"),
-                openid=openid,
+                openid=open_id,
                 transfer_scene_id=transfer_scene_id,
                 user_display_name=user_display_name,
                 user_recv_perception=user_recv_perception,

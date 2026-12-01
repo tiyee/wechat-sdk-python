@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import JSON, PayResource, segment
 from wechat_sdk.pay.models.offlineface.contracts import (
@@ -12,12 +12,13 @@ from wechat_sdk.pay.models.offlineface.contracts import (
 
 
 class ContractsAPI(PayResource):
+    @renamed_keywords(facepay_user="face_pay_user")
     @validate_request
     def presign(
         self,
         *,
         business_name: str,
-        facepay_user: JSON,
+        face_pay_user: JSON,
         limit_bank_card: Optional[JSON] = None,
         contract_mode: Optional[str] = None,
     ) -> PresignResponse:
@@ -27,8 +28,8 @@ class ContractsAPI(PayResource):
 
         :param business_name: 业务类型。
         :type business_name: str
-        :param facepay_user: 刷脸用户信息。
-        :type facepay_user: JSON
+        :param face_pay_user: 刷脸用户信息。
+        :type face_pay_user: JSON
         :param limit_bank_card: 签约指定银行卡。
         :type limit_bank_card: Optional[JSON]
         :param contract_mode: 签约模式。
@@ -43,7 +44,7 @@ class ContractsAPI(PayResource):
             self._url("/v3/offlineface/contracts/presign"),
             PresignRequest(
                 business_name=business_name,
-                facepay_user=facepay_user,
+                facepay_user=face_pay_user,
                 limit_bank_card=limit_bank_card,
                 contract_mode=contract_mode,
             ).to_payload(),

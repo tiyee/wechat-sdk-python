@@ -11,7 +11,7 @@ from wechat_sdk.store.models.shop.wecom import (
 
 class WeComAPI(StoreAPI):
     @validate_request
-    def shop_get_wecom_openid(
+    def shop_get_wecom_open_id(
         self, *, corp_id: str, user_id: Optional[str] = None
     ) -> ShopGetWeComOpenIDResponse:
         """接口英文名：shop_get_wecom_openid
@@ -35,3 +35,5 @@ class WeComAPI(StoreAPI):
             ).to_payload(),
             result_processor=response_parser(ShopGetWeComOpenIDResponse),
         )
+
+    shop_get_wecom_openid = shop_get_wecom_open_id

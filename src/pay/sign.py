@@ -12,6 +12,8 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+from wechat_sdk.core.request import renamed_keywords
+
 from .exceptions import PayCryptoError as PayCryptoError
 
 PathLike = Union[str, Path]
@@ -36,31 +38,42 @@ def _oaep() -> padding.OAEP:
     )
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class MerchantCredential:
     """Merchant ID, certificate serial, and matching RSA private key."""
 
-    mchid: str
+    mch_id: str
     serial: str
     private_key: rsa.RSAPrivateKey
 
-    def __post_init__(self) -> None:
-        if not self.mchid.isascii() or not self.mchid.isdigit():
+    @renamed_keywords(mchid="mch_id")
+    def __init__(
+        self, mch_id: str, serial: str, private_key: rsa.RSAPrivateKey
+    ) -> None:
+        if not mch_id.isascii() or not mch_id.isdigit():
             raise PayCryptoError("Merchant ID must contain ASCII digits")
-        if not self.serial or any(c not in "0123456789ABCDEF" for c in self.serial):
+        if not serial or any(c not in "0123456789ABCDEF" for c in serial):
             raise PayCryptoError(
                 "Merchant certificate serial must be uppercase hexadecimal"
             )
         if (
-            not isinstance(self.private_key, rsa.RSAPrivateKey)
-            or self.private_key.key_size < 2048
+            not isinstance(private_key, rsa.RSAPrivateKey)
+            or private_key.key_size < 2048
         ):
             raise PayCryptoError("An RSA private key of at least 2048 bits is required")
+        object.__setattr__(self, "mch_id", mch_id)
+        object.__setattr__(self, "serial", serial)
+        object.__setattr__(self, "private_key", private_key)
+
+    @property
+    def mchid(self) -> str:
+        return self.mch_id
 
     @classmethod
+    @renamed_keywords(mchid="mch_id")
     def from_pem_files(
         cls,
-        mchid: str,
+        mch_id: str,
         certificate_path: PathLike,
         private_key_path: PathLike,
         password: Optional[bytes] = None,
@@ -78,7 +91,7 @@ class MerchantCredential:
             != key.public_key().public_numbers()
         ):
             raise PayCryptoError("Merchant certificate and private key do not match")
-        return cls(mchid, format(cert.serial_number, "X"), key)
+        return cls(mch_id, format(cert.serial_number, "X"), key)
 
     def sign(self, message: bytes) -> str:
         signature = self.private_key.sign(message, padding.PKCS1v15(), hashes.SHA256())

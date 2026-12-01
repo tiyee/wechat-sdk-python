@@ -7,7 +7,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class ManagePluginPluginList(BaseResponse):
-    appid: Optional[str] = Field(None, description="插件 appId")
+    app_id: Optional[str] = Field(None, alias="appid", description="插件 appId")
     status: Optional[int] = Field(
         None,
         description="插件状态。1表示申请中；2表示申请通过；3表示被拒绝；4表示申请已超时",
@@ -28,7 +28,7 @@ class ManagePluginApplicationApplyListCategories(BaseResponse):
 
 
 class ManagePluginApplicationApplyList(BaseResponse):
-    appid: Optional[str] = Field(None, description="使用者的appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="使用者的appid")
     status: Optional[int] = Field(None, description="插件状态")
     nickname: Optional[str] = Field(None, description="使用者的昵称")
     headimgurl: Optional[str] = Field(None, description="使用者的头像")
@@ -50,7 +50,9 @@ class ManagePluginRequest(BaseRequest):
     action: Literal["list", "apply", "unbind", "update"] = Field(
         description='action可取值为"list"、"apply"、 "unbind"、"update"。'
     )
-    plugin_appid: Optional[str] = Field(None, description="插件的 appid。")
+    plugin_app_id: Optional[str] = Field(
+        None, alias="plugin_appid", description="插件的 appid。"
+    )
     reason: Optional[str] = Field(
         None, description='当action是"apply"时必填，申请原因。'
     )
@@ -58,7 +60,7 @@ class ManagePluginRequest(BaseRequest):
 
     @model_validator(mode="after")
     def validate_action_fields(self):
-        if self.action != "list" and not self.plugin_appid:
+        if self.action != "list" and not self.plugin_app_id:
             raise ValueError("plugin_appid is required for this action")
         if self.action == "apply" and not self.reason:
             raise ValueError("reason is required for apply")
@@ -67,8 +69,10 @@ class ManagePluginRequest(BaseRequest):
 
 class ManagePluginApplicationRequest(BaseRequest):
     action: str = Field(description="插件申请管理操作。")
-    appid: Optional[str] = Field(
-        None, description='action为"dev_agree"时填写，使用者的 appid，同意申请时填写。'
+    app_id: Optional[str] = Field(
+        None,
+        alias="appid",
+        description='action为"dev_agree"时填写，使用者的 appid，同意申请时填写。',
     )
     page: Optional[int] = Field(
         None, description='action为"dev_apply_list"时填写，要拉取第几页的数据。'

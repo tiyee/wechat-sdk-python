@@ -15,6 +15,6 @@ class ExmailAPI(WorkAPI):
         self.app = AppAPI(client)
         self.group = GroupAPI(client)
         self.mail = MailAPI(client)
-        self.publicmail = PublicmailAPI(client)
-        self.useroption = UseroptionAPI(client)
+        self.public_mail = self.publicmail = PublicmailAPI(client)
+        self.user_option = self.useroption = UseroptionAPI(client)
         self.vip = VipAPI(client)

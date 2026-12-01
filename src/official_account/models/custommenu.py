@@ -31,7 +31,7 @@ class MenuButton(RequestFields, total=False):
 
 
 class AddConditionalMenuResponse(BaseResponse):
-    menuid: Optional[str] = Field(None, description="菜单ID")
+    menu_id: Optional[str] = Field(None, alias="menuid", description="菜单ID")
 
 
 class GetCurrentSelfMenuInfoSelfMenuInfoButtonNewsInfoList(BaseResponse):
@@ -135,8 +135,10 @@ class GetMenuMenuButtonSubButton(BaseResponse):
     media_id: Optional[str] = Field(
         None, description="调用新增永久素材接口返回的合法media_id"
     )
-    appid: Optional[str] = Field(
-        None, description="小程序的appid（仅认证公众号可配置），miniprogram类型必须"
+    app_id: Optional[str] = Field(
+        None,
+        alias="appid",
+        description="小程序的appid（仅认证公众号可配置），miniprogram类型必须",
     )
     pagepath: Optional[str] = Field(
         None, description="小程序的页面路径，miniprogram类型必须"
@@ -163,8 +165,10 @@ class GetMenuMenuButton(BaseResponse):
     media_id: Optional[str] = Field(
         None, description="调用新增永久素材接口返回的合法media_id"
     )
-    appid: Optional[str] = Field(
-        None, description="小程序的appid（仅认证公众号可配置），miniprogram类型必须"
+    app_id: Optional[str] = Field(
+        None,
+        alias="appid",
+        description="小程序的appid（仅认证公众号可配置），miniprogram类型必须",
     )
     pagepath: Optional[str] = Field(
         None, description="小程序的页面路径，miniprogram类型必须"
@@ -182,7 +186,7 @@ class GetMenuMenu(BaseResponse):
     button: Optional[list[GetMenuMenuButton]] = Field(
         None, description="一级菜单数组(1-3个)"
     )
-    menuid: Optional[int] = Field(None, description="菜单标识")
+    menu_id: Optional[int] = Field(None, alias="menuid", description="菜单标识")
 
 
 class GetMenuConditionalMenuMatchRule(BaseResponse):
@@ -204,7 +208,7 @@ class GetMenuConditionalMenu(BaseResponse):
     matchrule: Optional[GetMenuConditionalMenuMatchRule] = Field(
         None, description="菜单匹配规则(至少一个非空字段)"
     )
-    menuid: Optional[int] = Field(None, description="菜单标识")
+    menu_id: Optional[int] = Field(None, alias="menuid", description="菜单标识")
 
 
 class GetMenuResponse(BaseResponse):
@@ -236,7 +240,7 @@ class CreateCustomMenuRequest(BaseRequest):
 
 
 class DeleteConditionalMenuRequest(BaseRequest):
-    menuid: str = Field(description="菜单ID。")
+    menu_id: str = Field(alias="menuid", description="菜单ID。")
 
 
 class TryMatchMenuRequest(BaseRequest):

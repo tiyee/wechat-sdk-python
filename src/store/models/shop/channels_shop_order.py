@@ -498,8 +498,8 @@ class GetOrderOrderOrderDetailDeliveryInfoRechargeInfo(BaseResponse):
         None,
         description="账号充值类型，可选项: weixin(微信号),qq(qq),phone_number(电话号码),mail(邮箱)",
     )
-    wx_openid: Optional[str] = Field(
-        None, description='当account_type="weixin"的时候返回'
+    wx_open_id: Optional[str] = Field(
+        None, alias="wx_openid", description='当account_type="weixin"的时候返回'
     )
 
 
@@ -597,14 +597,20 @@ class GetOrderOrderOrderDetailCommissionInfos(BaseResponse):
     status: Optional[int] = Field(None, description="分账状态， 1：未结算，2：已结算")
     amount: Optional[JSONNumber] = Field(None, description="分账金额")
     finder_id: Optional[str] = Field(None, description="达人视频号id")
-    openfinderid: Optional[str] = Field(None, description="达人openfinderid")
+    open_finder_id: Optional[str] = Field(
+        None, alias="openfinderid", description="达人openfinderid"
+    )
     talent_id: Optional[str] = Field(None, description="新带货达人 id")
     agency_id: Optional[str] = Field(None, description="带货机构 id")
 
 
 class GetOrderOrderOrderDetailSharerInfo(BaseResponse):
-    sharer_openid: Optional[str] = Field(None, description="分享员openid")
-    sharer_unionid: Optional[str] = Field(None, description="分享员unionid")
+    sharer_open_id: Optional[str] = Field(
+        None, alias="sharer_openid", description="分享员openid"
+    )
+    sharer_union_id: Optional[str] = Field(
+        None, alias="sharer_unionid", description="分享员unionid"
+    )
     sharer_type: Optional[int] = Field(
         None, description="分享员类型，0：普通分享员，1：店铺分享员"
     )
@@ -631,8 +637,12 @@ class GetOrderOrderOrderDetailSettleInfo(BaseResponse):
 
 
 class GetOrderOrderOrderDetailSkuSharerInfos(BaseResponse):
-    sharer_openid: Optional[str] = Field(None, description="分享员openid")
-    sharer_unionid: Optional[str] = Field(None, description="分享员unionid")
+    sharer_open_id: Optional[str] = Field(
+        None, alias="sharer_openid", description="分享员openid"
+    )
+    sharer_union_id: Optional[str] = Field(
+        None, alias="sharer_unionid", description="分享员unionid"
+    )
     sharer_type: Optional[int] = Field(
         None, description="分享员类型，0：普通分享员，1：店铺分享员"
     )
@@ -766,11 +776,14 @@ class GetOrderOrderAfterSaleDetail(BaseResponse):
 
 class GetOrderOrderOrderPresentInfo(BaseResponse):
     present_note: Optional[str] = Field(None, description="礼物订单留言")
-    present_giver_openid: Optional[str] = Field(
-        None, description="礼物订单赠送者openid,仅送礼订单返回该字段"
-    )
-    present_giver_unionid: Optional[str] = Field(
+    present_giver_open_id: Optional[str] = Field(
         None,
+        alias="present_giver_openid",
+        description="礼物订单赠送者openid,仅送礼订单返回该字段",
+    )
+    present_giver_union_id: Optional[str] = Field(
+        None,
+        alias="present_giver_unionid",
         description="礼物订单赠送者在开放平台的唯一标识符，若当前微信小店已绑定到微信开放平台账号下，绑定成功后产生的订单会返回，详见UnionID 机制说明",
     )
     present_order_id_str: Optional[int] = Field(None, description="礼物订单ID")
@@ -815,19 +828,25 @@ class GetOrderOrder(BaseResponse):
     aftersale_detail: Optional[GetOrderOrderAfterSaleDetail] = Field(
         None, description="售后信息"
     )
-    openid: Optional[str] = Field(
+    open_id: Optional[str] = Field(
         None,
+        alias="openid",
         description="订单归属人身份标识，在自购场景为支付者（买家），在礼物场景为收礼者",
     )
-    unionid: Optional[str] = Field(None, description="订单归属人在开放平台的唯一标识符")
+    union_id: Optional[str] = Field(
+        None, alias="unionid", description="订单归属人在开放平台的唯一标识符"
+    )
     is_present: Optional[bool] = Field(None, description="是否礼物订单")
     present_order_id: Optional[int] = Field(None, description="礼物id【废弃】")
     present_note: Optional[str] = Field(None, description="礼物订单留言")
-    present_giver_openid: Optional[str] = Field(
-        None, description="礼物订单赠送者openid,仅送礼订单返回该字段"
-    )
-    present_giver_unionid: Optional[str] = Field(
+    present_giver_open_id: Optional[str] = Field(
         None,
+        alias="present_giver_openid",
+        description="礼物订单赠送者openid,仅送礼订单返回该字段",
+    )
+    present_giver_union_id: Optional[str] = Field(
+        None,
+        alias="present_giver_unionid",
         description="礼物订单赠送者在开放平台的唯一标识符，若当前微信小店已绑定到微信开放平台账号下，绑定成功后产生的订单会返回，详见UnionID 机制说明",
     )
     present_order_id_str: Optional[int] = Field(None, description="礼物订单ID")
@@ -981,8 +1000,10 @@ class SetBlindBoxItemFailItemList(BaseResponse):
     product_id: Optional[str] = Field(None, description="商品id")
     sku_id: Optional[str] = Field(None, description="商品skuid")
     item_unique_id: Optional[str] = Field(None, description="某件商品的常量编号")
-    errcode: Optional[Union[int, str]] = Field(None, description="错误码")
-    errmsg: Optional[str] = Field(None, description="错误信息")
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="错误码"
+    )
+    err_msg: Optional[str] = Field(None, alias="errmsg", description="错误信息")
 
 
 class SetBlindBoxItemResponse(BaseResponse):
@@ -999,8 +1020,9 @@ class GetOrderListRequest(BaseRequest):
         None, description="订单更新时间范围，时间范围至少填一个。"
     )
     status: Optional[int] = Field(None, description="订单状态，具体枚举值请参考下文。")
-    openid: Optional[str] = Field(
+    open_id: Optional[str] = Field(
         None,
+        alias="openid",
         description="买家身份标识，可通过 订单下单通知、订单通知：合作帐号小程序 获取。",
     )
     page_size: Optional[int] = Field(None, le=100, description="每页数量(不超过100)。")

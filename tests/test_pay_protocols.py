@@ -117,7 +117,7 @@ V2_CASES = [
         },
     ),
     (
-        "tools.auth_code_to_openid.get_openid",
+        "tools.auth_code_to_open_id.get_open_id",
         "/tools/authcodetoopenid",
         False,
         {"auth_code": "101234"},
@@ -446,6 +446,18 @@ def private_key():
     return rsa.generate_private_key(public_exponent=65537, key_size=2048)
 
 
+def test_pay_credentials_accept_canonical_and_legacy_names(private_key):
+    merchant = MerchantCredential(mch_id="123", serial="A1", private_key=private_key)
+    assert merchant.mch_id == merchant.mchid == "123"
+    assert merchant == MerchantCredential(
+        mchid="123", serial="A1", private_key=private_key
+    )
+    for ids in ({"app_id": "wx", "mch_id": "123"}, {"appid": "wx", "mchid": "123"}):
+        with PayV2Client(**ids, api_key=V2_KEY) as client:
+            assert client.app_id == client.appid == "wx"
+            assert client.mch_id == client.mchid == "123"
+
+
 @pytest.fixture
 def make_frontend(private_key):
     clients = []
@@ -471,9 +483,9 @@ def test_frontend_payment_signature(make_frontend, private_key, appid, channel):
     frontend = make_frontend("wx-sp" if appid == "wx-sub" else appid)
     options = {}
     if appid == "wx-sub":
-        options["sub_appid"] = appid
+        options["sub_app_id" if channel in {"app", "miniapp"} else "sub_appid"] = appid
         if app:
-            options["sub_mchid"] = "456"
+            options["sub_mch_id" if channel == "app" else "sub_mchid"] = "456"
     params = frontend.payment(channel=channel, prepay_id="wx-prepay", **options)
     if app:
         assert params["partnerId"] == ("456" if appid == "wx-sub" else "123")
@@ -512,7 +524,7 @@ def test_frontend_business_views(make_frontend):
         )["extraData"]["trade_scene"]
         == "PARKING"
     )
-    assert frontend.parking_repayment(channel="app", openid="u")["path"].startswith(
+    assert frontend.parking_repayment(channel="app", open_id="u")["path"].startswith(
         "pages/invest_list/invest_list?"
     )
 
@@ -543,18 +555,19 @@ def test_v2_frontend_signatures():
 
 
 @pytest.mark.parametrize(
-    "method,values,response,signed_fields",
+    "method,wire_method,values,response,signed_fields",
     [
         (
+            "send_work_wx_red_pack",
             "sendworkwxredpack",
             dict(
-                mch_billno="order",
-                re_openid="member",
+                mch_bill_no="order",
+                re_open_id="member",
                 total_amount=100,
                 wishing="祝福",
                 act_name="活动",
                 remark="备注",
-                agentid=1,
+                agent_id=1,
             ),
             dict(
                 mch_billno="order",
@@ -573,20 +586,22 @@ def test_v2_frontend_signatures():
             ),
         ),
         (
+            "query_work_wx_red_pack",
             "queryworkwxredpack",
-            dict(mch_billno="order"),
+            dict(mch_bill_no="order"),
             dict(mch_billno="order", detail_id="红包", status="RECEIVED"),
             (),
         ),
         (
+            "promotion.pay_ww_sp_trans_to_pocket",
             "promotion.paywwsptrans2pocket",
             dict(
                 partner_trade_no="order",
-                openid="member",
+                open_id="member",
                 amount=125,
                 desc="报销",
                 check_name="NO_CHECK",
-                spbill_create_ip="127.0.0.1",
+                sp_bill_create_ip="127.0.0.1",
                 ww_msg_type="NORMAL_MSG",
                 act_name="报销",
             ),
@@ -605,6 +620,7 @@ def test_v2_frontend_signatures():
             ),
         ),
         (
+            "promotion.query_ww_sp_trans_to_pocket",
             "promotion.querywwsptrans2pocket",
             dict(partner_trade_no="order"),
             dict(partner_trade_no="order", detail_id="单号", status="SUCCESS"),
@@ -613,15 +629,17 @@ def test_v2_frontend_signatures():
     ],
 )
 def test_wecom_pay_uses_certificate_and_both_signatures(
-    method, values, response, signed_fields
+    method, wire_method, values, response, signed_fields
 ):
     def handle(request):
-        assert request.url.path == "/mmpaymkttransfers/" + method.replace(".", "/")
+        assert request.url.path == "/mmpaymkttransfers/" + wire_method.replace(".", "/")
         assert request.url.host == "api.mch.weixin.qq.com"
         body = read_xml(request.content)
         assert body["sign"] == signature(body)
         assert body["mch_id"] == "merchant"
-        assert body["wxappid" if method == "sendworkwxredpack" else "appid"] == "corp"
+        assert (
+            body["wxappid" if wire_method == "sendworkwxredpack" else "appid"] == "corp"
+        )
         if signed_fields:
             canonical = "&".join(
                 [
@@ -638,7 +656,7 @@ def test_wecom_pay_uses_certificate_and_both_signatures(
         data = dict(
             mch_id="merchant", return_code="SUCCESS", result_code="SUCCESS", **response
         )
-        if "redpack" in method:
+        if "redpack" in wire_method:
             data["sign"] = signature(data)
         return httpx.Response(200, content=xml(data))
 
@@ -650,12 +668,15 @@ def test_wecom_pay_uses_certificate_and_both_signatures(
             secret_id="work-secret",
             cert_http_client=cert_http,
         ) as client:
-            resource = attrgetter("mmpaymkttransfers." + method)(client)
+            resource = attrgetter(method)(client.mm_pay_mkt_transfers)
+            assert resource == attrgetter(wire_method)(client.mmpaymkttransfers)
             result = resource(**values)
             assert result.result_code == "SUCCESS"
+            if "mch_billno" in response:
+                assert result.mch_bill_no == result.mch_billno == response["mch_billno"]
     with PayV2Client(appid="corp", mchid="merchant", api_key=V2_KEY) as client:
         with pytest.raises(ValueError, match="certificate"):
-            attrgetter("mmpaymkttransfers." + method)(client)(**values)
+            attrgetter(method)(client.mm_pay_mkt_transfers)(**values)
 
 
 WORK_REDPACK = dict(

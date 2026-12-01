@@ -47,8 +47,8 @@ class WedocAPI(WorkAPI):
     def __init__(self, client):
         super().__init__(client)
         self.document = DocumentAPI(client)
-        self.smartdoc = SmartdocAPI(client)
-        self.smartsheet = SmartsheetAPI(client)
+        self.smart_doc = self.smartdoc = SmartdocAPI(client)
+        self.smart_sheet = self.smartsheet = SmartsheetAPI(client)
         self.spreadsheet = SpreadsheetAPI(client)
         self.vip = VipAPI(client)
 
@@ -57,7 +57,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于新建文档。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateDocBody]
         :returns: CreateDocResponse 对象，保留微信返回的业务字段。
         :rtype: CreateDocResponse
@@ -76,7 +76,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于创建收集表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateFormBody]
         :returns: CreateFormResponse 对象，保留微信返回的业务字段。
         :rtype: CreateFormResponse
@@ -95,7 +95,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于删除文档。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelDocBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -105,7 +105,7 @@ class WedocAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/wedoc/del_doc",
-            json=self._checked_body(DelDocBody, fields, any_of=("docid", "formid")),
+            json=self._checked_body(DelDocBody, fields, any_of=("doc_id", "form_id")),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -114,7 +114,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于获取文档权限信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DocGetAuthBody]
         :returns: DocGetAuthResponse 对象，保留微信返回的业务字段。
         :rtype: DocGetAuthResponse
@@ -133,7 +133,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于分享文档。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DocShareBody]
         :returns: DocShareResponse 对象，保留微信返回的业务字段。
         :rtype: DocShareResponse
@@ -143,7 +143,7 @@ class WedocAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/wedoc/doc_share",
-            json=self._checked_body(DocShareBody, fields, any_of=("docid", "formid")),
+            json=self._checked_body(DocShareBody, fields, any_of=("doc_id", "form_id")),
             result_processor=response_parser(DocShareResponse),
         )
 
@@ -152,7 +152,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于上传文档文件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileUploadBody]
         :returns: FileUploadResponse 对象，保留微信返回的业务字段。
         :rtype: FileUploadResponse
@@ -173,7 +173,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于分块上传完成。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileUploadFinishBody]
         :returns: FileUploadFinishResponse 对象，保留微信返回的业务字段。
         :rtype: FileUploadFinishResponse
@@ -194,7 +194,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于分块上传初始化。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileUploadInitBody]
         :returns: FileUploadInitResponse 对象，保留微信返回的业务字段。
         :rtype: FileUploadInitResponse
@@ -213,7 +213,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于分块上传文件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileUploadPartBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -234,7 +234,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于获取文档基础信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetDocBaseInfoBody]
         :returns: GetDocBaseInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetDocBaseInfoResponse
@@ -255,7 +255,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于读取收集表答案。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFormAnswerBody]
         :returns: GetFormAnswerResponse 对象，保留微信返回的业务字段。
         :rtype: GetFormAnswerResponse
@@ -274,7 +274,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于获取收集表信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFormInfoBody]
         :returns: GetFormInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetFormInfoResponse
@@ -295,7 +295,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于收集表的统计信息查询。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFormStatisticBody]
         :returns: GetFormStatisticResponse 对象，保留微信返回的业务字段。
         :rtype: GetFormStatisticResponse
@@ -320,7 +320,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于上传文档图片。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ImageUploadBody]
         :returns: ImageUploadResponse 对象，保留微信返回的业务字段。
         :rtype: ImageUploadResponse
@@ -339,7 +339,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于修改文档加入规则。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModDocJoinRuleBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -358,7 +358,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于修改文档成员与权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModDocMemberBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -379,7 +379,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于修改文档安全设置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModDocSaftySettingBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -398,7 +398,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于编辑收集表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModifyFormBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -417,7 +417,7 @@ class WedocAPI(WorkAPI):
 
         该接口用于重命名文档。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RenameDocBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -427,6 +427,8 @@ class WedocAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/wedoc/rename_doc",
-            json=self._checked_body(RenameDocBody, fields, any_of=("docid", "formid")),
+            json=self._checked_body(
+                RenameDocBody, fields, any_of=("doc_id", "form_id")
+            ),
             result_processor=response_parser(StatusResponse),
         )

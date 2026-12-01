@@ -1,7 +1,12 @@
 from typing import Any, List, Optional
 
 from wechat_sdk.core.models import EmptyRequest
-from wechat_sdk.core.request import JSON, parse_query, validate_request
+from wechat_sdk.core.request import (
+    JSON,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.virtual_payment import (
@@ -121,10 +126,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def cancel_currency_pay(
         self,
-        openid: str,
+        open_id: str,
         env: int,
         user_ip: str,
         pay_order_id: str,
@@ -139,8 +145,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于代币支付退款。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param env: 0-正式环境 1-沙箱环境。
         :type env: int
         :param user_ip: 用户ip，例如1.1.1.1。
@@ -168,7 +174,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/cancel_currency_pay",
             CancelCurrencyPayRequest(
-                openid=openid,
+                openid=open_id,
                 env=env,
                 user_ip=user_ip,
                 pay_order_id=pay_order_id,
@@ -183,10 +189,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(CancelCurrencyPayResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def cancel_subscribe_contract(
         self,
-        openid: str,
+        open_id: str,
         termination_reason: str,
         product_id: str,
         out_contract_code: str,
@@ -197,8 +204,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于商家解约。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param termination_reason: 解约原因。
         :type termination_reason: str
         :param product_id: 道具 id，需为订阅制道具。
@@ -218,7 +225,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/cancel_subscribe_contract",
             CancelSubscribeContractRequest(
-                openid=openid,
+                openid=open_id,
                 termination_reason=termination_reason,
                 product_id=product_id,
                 out_contract_code=out_contract_code,
@@ -362,18 +369,19 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(CreateWithdrawOrderResponse),
         )
 
+    @renamed_keywords(openid="open_id", payitem="pay_item")
     @validate_request
     def currency_pay(
         self,
         *,
         signature: Optional[str] = None,
         pay_sig: Optional[str] = None,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         env: Optional[int] = None,
         user_ip: Optional[str] = None,
         amount: Optional[int] = None,
         order_id: Optional[str] = None,
-        payitem: Optional[str] = None,
+        pay_item: Optional[str] = None,
         remark: Optional[str] = None,
         session_key: Optional[str] = None,
     ) -> CurrencyPayResponse:
@@ -385,8 +393,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type signature: Optional[str]
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
-        :param openid: 用户的openid。
-        :type openid: Optional[str]
+        :param open_id: 用户的openid。
+        :type open_id: Optional[str]
         :param env: 0-正式环境 1-沙箱环境。
         :type env: Optional[int]
         :param user_ip: 用户ip，例如:1.1.1.1。
@@ -395,8 +403,8 @@ class VirtualPaymentAPI(MiniAppAPI):
         :type amount: Optional[int]
         :param order_id: 订单号。
         :type order_id: Optional[str]
-        :param payitem: 物品信息。
-        :type payitem: Optional[str]
+        :param pay_item: 物品信息。
+        :type pay_item: Optional[str]
         :param remark: 备注。
         :type remark: Optional[str]
         :param session_key: 当前用户会话密钥。
@@ -412,12 +420,12 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/currency_pay",
             CurrencyPayRequest(
-                openid=openid,
+                openid=open_id,
                 env=env,
                 user_ip=user_ip,
                 amount=amount,
                 order_id=order_id,
-                payitem=payitem,
+                payitem=pay_item,
                 remark=remark,
             ).to_payload(),
             parse_query(
@@ -652,11 +660,12 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(GetNegotiationHistoryResponse),
         )
 
+    @renamed_keywords(wxpay_url="wx_pay_url")
     @validate_request
     def get_upload_file_sign(
         self,
         env: int,
-        wxpay_url: str,
+        wx_pay_url: str,
         convert_cos: bool,
         complaint_id: str,
         *,
@@ -668,8 +677,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: int
-        :param wxpay_url: 微信支付的图片地址格式为"。
-        :type wxpay_url: str
+        :param wx_pay_url: 微信支付的图片地址格式为"。
+        :type wx_pay_url: str
         :param convert_cos: 是否转存到cos，转存后可以获得图片的临时下载地址，30分钟有效。
         :type convert_cos: bool
         :param complaint_id: 对应的反馈投诉id。
@@ -688,7 +697,7 @@ class VirtualPaymentAPI(MiniAppAPI):
             "/xpay/get_upload_file_sign",
             GetUploadFileSignRequest(
                 env=env,
-                wxpay_url=wxpay_url,
+                wxpay_url=wx_pay_url,
                 convert_cos=convert_cos,
                 complaint_id=complaint_id,
             ).to_payload(),
@@ -733,10 +742,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def present_currency(
         self,
-        openid: str,
+        open_id: str,
         env: int,
         order_id: str,
         amount: int,
@@ -747,8 +757,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于代币赠送。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param env: 0-正式环境 1-沙箱环境。
         :type env: int
         :param order_id: 赠送单号。
@@ -768,7 +778,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/present_currency",
             PresentCurrencyRequest(
-                openid=openid, env=env, order_id=order_id, amount=amount
+                openid=open_id, env=env, order_id=order_id, amount=amount
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=response_parser(PresentCurrencyResponse),
@@ -921,10 +931,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(QueryFundsBillResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def query_order(
         self,
-        openid: str,
+        open_id: str,
         env: int,
         *,
         pay_sig: Optional[str] = None,
@@ -935,8 +946,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于查询创建的订单。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param env: 0-正式环境 1-沙箱环境。
         :type env: int
         :param pay_sig: 支付签名。
@@ -956,7 +967,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/query_order",
             QueryOrderRequest(
-                openid=openid, env=env, order_id=order_id, wx_order_id=wx_order_id
+                openid=open_id, env=env, order_id=order_id, wx_order_id=wx_order_id
             ).to_payload(),
             parse_query(PaymentSignatureParams, {"pay_sig": pay_sig}),
             result_processor=response_parser(QueryOrderResponse),
@@ -1087,10 +1098,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(QueryRecoverBillResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def query_subscribe_contract(
         self,
-        openid: str,
+        open_id: str,
         product_id: str,
         out_contract_code: str,
         *,
@@ -1100,8 +1112,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于查询签约关系。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param product_id: 道具 id，需为订阅制道具。
         :type product_id: str
         :param out_contract_code: 签约时传入的协议号。
@@ -1119,7 +1131,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/query_subscribe_contract",
             QuerySubscribeContractRequest(
-                openid=openid,
+                openid=open_id,
                 product_id=product_id,
                 out_contract_code=out_contract_code,
             ).to_payload(),
@@ -1180,10 +1192,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(QueryUploadGoodsResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def query_user_balance(
         self,
-        openid: str,
+        open_id: str,
         env: int,
         user_ip: str,
         *,
@@ -1195,8 +1208,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于查询代币余额。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param env: 0-正式环境 1-沙箱环境。
         :type env: int
         :param user_ip: 用户ip，例如:1.1.1.1。
@@ -1218,7 +1231,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/query_user_balance",
             QueryUserBalanceRequest(
-                openid=openid, env=env, user_ip=user_ip
+                openid=open_id, env=env, user_ip=user_ip
             ).to_payload(),
             parse_query(
                 UserPaymentSignatureParams, {"signature": signature, "pay_sig": pay_sig}
@@ -1261,10 +1274,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(QueryWithdrawOrderResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def refund_order(
         self,
-        openid: str,
+        open_id: str,
         refund_order_id: str,
         left_fee: int,
         refund_fee: int,
@@ -1281,8 +1295,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于启动订单退款任务。
 
-        :param openid: 下单时的用户openid。
-        :type openid: str
+        :param open_id: 下单时的用户openid。
+        :type open_id: str
         :param refund_order_id: 本次退款时需要传的单号，长度为[8,32]，字符只允许使用字母、数字、'_'、'-'。
         :type refund_order_id: str
         :param left_fee: 当前单剩余可退金额，单位分，可以通过调用query_order接口查到。
@@ -1314,7 +1328,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/refund_order",
             RefundOrderRequest(
-                openid=openid,
+                openid=open_id,
                 order_id=order_id,
                 wx_order_id=wx_order_id,
                 refund_order_id=refund_order_id,
@@ -1373,10 +1387,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def send_subscribe_pre_payment(
         self,
-        openid: str,
+        open_id: str,
         deduct_price: int,
         product_id: str,
         out_contract_code: str,
@@ -1387,8 +1402,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于预通知扣款。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param deduct_price: 金额/分，属于 [100，道具价格]。
         :type deduct_price: int
         :param product_id: 道具 id，需为订阅制道具。
@@ -1408,7 +1423,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/send_subscribe_pre_payment",
             SendSubscribePrePaymentRequest(
-                openid=openid,
+                openid=open_id,
                 deduct_price=deduct_price,
                 product_id=product_id,
                 out_contract_code=out_contract_code,
@@ -1555,10 +1570,11 @@ class VirtualPaymentAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def submit_subscribe_pay_order(
         self,
-        openid: str,
+        open_id: str,
         offer_id: str,
         buy_quantity: int,
         currency_type: str,
@@ -1574,8 +1590,8 @@ class VirtualPaymentAPI(MiniAppAPI):
 
         该接口用于发起订阅扣款。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param offer_id: 在米大师侧申请的应用 id, mp-支付基础配置中的offerid。
         :type offer_id: str
         :param buy_quantity: 购买数量，填：1。
@@ -1605,7 +1621,7 @@ class VirtualPaymentAPI(MiniAppAPI):
         return self._xpay(
             "/xpay/submit_subscribe_pay_order",
             SubmitSubscribePayOrderRequest(
-                openid=openid,
+                openid=open_id,
                 offer_id=offer_id,
                 buy_quantity=buy_quantity,
                 env=env,

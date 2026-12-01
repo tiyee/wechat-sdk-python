@@ -4,6 +4,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import JSONValue
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.corp import (
     ApplyMassCallTicketResponse,
@@ -36,7 +37,7 @@ class CorpAPI(WorkAPI):
             result_processor=response_parser(ApplyMassCallTicketResponse),
         )
 
-    def get_join_qrcode(
+    def get_join_qr_code(
         self, *, size_type: Optional[int] = None
     ) -> GetJoinQrcodeResponse:
         """接口英文名：get_join_qrcode
@@ -56,7 +57,7 @@ class CorpAPI(WorkAPI):
             result_processor=response_parser(GetJoinQrcodeResponse),
         )
 
-    def get_openid_migration(self, **fields: JSONValue) -> GetOpenidMigrationResponse:
+    def get_open_id_migration(self, **fields: JSONValue) -> GetOpenidMigrationResponse:
         """接口英文名：get_openid_migration
 
         该接口用于代开发应用查询迁移状态。
@@ -78,14 +79,14 @@ class CorpAPI(WorkAPI):
             result_processor=response_parser(GetOpenidMigrationResponse),
         )
 
-    def getapprovaldata(
+    def get_approval_data(
         self, **fields: Unpack[GetapprovaldataBody]
     ) -> GetapprovaldataResponse:
         """接口英文名：getapprovaldata
 
         该接口用于获取审批数据（旧）。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetapprovaldataBody]
         :returns: GetapprovaldataResponse 对象，保留微信返回的业务字段。
         :rtype: GetapprovaldataResponse
@@ -99,14 +100,14 @@ class CorpAPI(WorkAPI):
             result_processor=response_parser(GetapprovaldataResponse),
         )
 
-    def getopenapprovaldata(
+    def get_open_approval_data(
         self, **fields: Unpack[GetopenapprovaldataBody]
     ) -> GetopenapprovaldataResponse:
         """接口英文名：getopenapprovaldata
 
         该接口用于查询应用审批单的当前状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetopenapprovaldataBody]
         :returns: GetopenapprovaldataResponse 对象，保留微信返回的业务字段。
         :rtype: GetopenapprovaldataResponse
@@ -120,7 +121,7 @@ class CorpAPI(WorkAPI):
             result_processor=response_parser(GetopenapprovaldataResponse),
         )
 
-    def opencorpid_to_corpid(
+    def open_corp_id_to_corp_id(
         self, **fields: Unpack[OpencorpidToCorpidBody]
     ) -> OpencorpidToCorpidResponse:
         """接口英文名：opencorpid_to_corpid
@@ -129,7 +130,7 @@ class CorpAPI(WorkAPI):
 
         此方法为兼容入口，当前公开文档正文未列出此路由。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[OpencorpidToCorpidBody]
         代开发应用、第三方应用暂不支持此接口。
 
@@ -141,7 +142,13 @@ class CorpAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/corp/opencorpid_to_corpid",
-            json=fields,
+            json=wire_body(OpencorpidToCorpidBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(OpencorpidToCorpidResponse),
         )
+
+    get_join_qrcode = get_join_qr_code
+    get_openid_migration = get_open_id_migration
+    getapprovaldata = get_approval_data
+    getopenapprovaldata = get_open_approval_data
+    opencorpid_to_corpid = open_corp_id_to_corp_id

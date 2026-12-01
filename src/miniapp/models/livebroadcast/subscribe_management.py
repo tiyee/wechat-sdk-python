@@ -8,7 +8,9 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 class GetFollowersResponse(BaseResponse):
     followers: Optional[list[JSONValue]] = Field(None, description="长期订阅用户列表")
-    openid: Optional[list[JSONValue]] = Field(None, description="长期订阅用户OpenId")
+    open_id: Optional[list[JSONValue]] = Field(
+        None, alias="openid", description="长期订阅用户OpenId"
+    )
     subscribe_time: Optional[int] = Field(None, description="长期订阅用户订阅时间")
     room_id: Optional[int] = Field(None, description="用户订阅时所处房间")
     room_status: Optional[int] = Field(None, description="用户订阅时房间状态")
@@ -36,6 +38,6 @@ class GetFollowersRequest(BaseRequest):
 
 class PushMessageRequest(BaseRequest):
     room_id: int = Field(description="直播开始事件的房间ID。")
-    user_openid: List[JSONValue] = Field(
-        description="接收该群发开播事件的订阅用户OpenId列表。"
+    user_open_id: List[JSONValue] = Field(
+        alias="user_openid", description="接收该群发开播事件的订阅用户OpenId列表。"
     )

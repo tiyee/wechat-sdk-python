@@ -4,7 +4,7 @@ from wechat_sdk.work.models.service.miniprogram import Jscode2sessionResponse
 
 
 class MiniprogramAPI(WorkAPI):
-    def jscode2session(self, *, js_code: str) -> Jscode2sessionResponse:
+    def js_code_to_session(self, *, js_code: str) -> Jscode2sessionResponse:
         """接口英文名：code2Session
 
         该接口用于用小程序临时登录码换取用户身份和会话密钥。
@@ -22,3 +22,5 @@ class MiniprogramAPI(WorkAPI):
             credential="suite",
             result_processor=response_parser(Jscode2sessionResponse),
         )
+
+    jscode2session = js_code_to_session

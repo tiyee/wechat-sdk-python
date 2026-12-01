@@ -271,10 +271,11 @@ class AddEntityShopRequest(BaseRequest):
 
 
 class ApplyWxaStoreRequest(BaseRequest):
-    first_catid: int = Field(description="一级类目id。")
-    second_catid: int = Field(description="二级类目id。")
-    headimg_mediaid: str = Field(
-        description="头像临时素材mediaid( 支持jpg和png格式的图片)。"
+    first_cat_id: int = Field(alias="first_catid", description="一级类目id。")
+    second_cat_id: int = Field(alias="second_catid", description="二级类目id。")
+    headimg_media_id: str = Field(
+        alias="headimg_mediaid",
+        description="头像临时素材mediaid( 支持jpg和png格式的图片)。",
     )
     nickname: Annotated[str, text_width(4, 30)] = Field(
         description="门店小程序的昵称 名称长度为4-30个字符（中文算两个字符）。"
@@ -302,7 +303,9 @@ class CreateNewPoiIdRequest(BaseRequest):
     photo: str = Field(description="门店图片url。")
     license: str = Field(description="营业执照url。")
     introduct: str = Field(description="介绍。")
-    districtid: str = Field(description="腾讯地图拉取省市区信息接口返回的id。")
+    district_id: str = Field(
+        alias="districtid", description="腾讯地图拉取省市区信息接口返回的id。"
+    )
     poi_id: str = Field(description="如果是迁移门店， 必须填 poi_id字段。")
 
 
@@ -311,8 +314,8 @@ class GetWxaStoreAuditInfoRequest(BaseRequest):
 
 
 class ModifyWxaStoreRequest(BaseRequest):
-    headimg_mediaid: str = Field(
-        description="门店头像的临时素材mediaid，不改可传空值。"
+    headimg_media_id: str = Field(
+        alias="headimg_mediaid", description="门店头像的临时素材mediaid，不改可传空值。"
     )
     intro: str = Field(description="门店小程序的介绍，不改可传空值。")
 
@@ -345,5 +348,7 @@ class NewUpdatePoiRequest(BaseRequest):
 
 
 class PoiListSearchRequest(BaseRequest):
-    districtid: int = Field(description="对应 拉取省市区信息接口 中的id字段。")
+    district_id: int = Field(
+        alias="districtid", description="对应 拉取省市区信息接口 中的id字段。"
+    )
     keyword: str = Field(description="搜索的关键词。")

@@ -8,6 +8,7 @@ from pydantic_core import PydanticCustomError
 from wechat_sdk.core.api import BaseWeChatAPI, trusted_download_url
 from wechat_sdk.core.responses import ResultT
 
+from .._field_names import wire_body, wire_key
 from .._media import Upload as Upload
 from .._media import multipart_media
 
@@ -32,11 +33,13 @@ class WorkAPI(BaseWeChatAPI):
     @staticmethod
     def _checked_body(schema, fields, *, required=(), any_of=()):
         """按请求模型及当前协议分支检查必填字段，完整保留业务请求体。"""
+        payload = wire_body(schema, fields)
         errors = []
         for key in sorted(schema.__required_keys__.union(required)):
-            if key not in fields:
+            wire_name = wire_key(schema, key)
+            if wire_name not in payload:
                 errors.append({"type": "missing", "loc": (key,), "input": None})
-            elif fields[key] is None:
+            elif payload[wire_name] is None:
                 errors.append(
                     {
                         "type": PydanticCustomError(
@@ -46,7 +49,7 @@ class WorkAPI(BaseWeChatAPI):
                         "input": None,
                     }
                 )
-        if any_of and all(fields.get(key) is None for key in any_of):
+        if any_of and all(payload.get(wire_key(schema, key)) is None for key in any_of):
             errors.append(
                 {
                     "type": PydanticCustomError(
@@ -62,7 +65,7 @@ class WorkAPI(BaseWeChatAPI):
             raise ValidationError.from_exception_data(
                 schema.__name__, errors, hide_input=True
             )
-        return fields
+        return payload
 
     def _upload(
         self,

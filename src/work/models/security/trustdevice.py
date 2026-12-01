@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -30,7 +30,7 @@ class DeleteBody(TypedDict, total=False):
 class GetByUserBody(TypedDict, total=False):
     """获取成员使用设备的 JSON 业务字段。"""
 
-    last_login_userid: Required[str]
+    last_login_user_id: Required[Annotated[str, Field(alias="last_login_userid")]]
     type: Required[int]
 
 

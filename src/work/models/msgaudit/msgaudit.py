@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -7,13 +9,13 @@ from wechat_sdk.core.models import JSONValue, StatusResponse
 class CheckRoomAgreeBody(TypedDict, total=False):
     """查询群聊中外部成员的会话存档同意情况的 JSON 业务字段。"""
 
-    roomid: Required[JSONValue]
+    room_id: Required[Annotated[JSONValue, Field(alias="roomid")]]
 
 
 class CheckRoomAgreeResponse(StatusResponse):
     """查询群聊中外部成员的会话存档同意情况的返回字段。"""
 
-    agreeinfo: JSONValue = Field(None, description="同意情况")
+    agree_info: JSONValue = Field(None, alias="agreeinfo", description="同意情况")
 
 
 class CheckSingleAgreeBody(TypedDict, total=False):
@@ -25,7 +27,7 @@ class CheckSingleAgreeBody(TypedDict, total=False):
 class CheckSingleAgreeResponse(StatusResponse):
     """查询单聊中外部成员的会话存档同意情况的返回字段。"""
 
-    agreeinfo: JSONValue = Field(None, description="同意情况")
+    agree_info: JSONValue = Field(None, alias="agreeinfo", description="同意情况")
 
 
 class GetPermitUserListBody(TypedDict, total=False):

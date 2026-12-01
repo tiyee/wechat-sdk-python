@@ -10,7 +10,7 @@ from wechat_sdk.core.models.account import (
 
 
 class GetKfSessionParams(BaseRequest):
-    openid: str = Field(min_length=1, description="粉丝的openid")
+    open_id: str = Field(alias="openid", min_length=1, description="粉丝的openid")
 
 
 class GetKfSessionResponse(BaseResponse):
@@ -20,7 +20,7 @@ class GetKfSessionResponse(BaseResponse):
 
 class GetKfSessionListSessionList(BaseResponse):
     createtime: Optional[int] = Field(None, description="会话接入时间")
-    openid: Optional[str] = Field(None, description="用户openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户openid")
 
 
 class GetKfSessionListResponse(BaseResponse):
@@ -31,7 +31,7 @@ class GetKfSessionListResponse(BaseResponse):
 
 class GetWaitCaseWaitCaseList(BaseResponse):
     latest_time: Optional[int] = Field(None, description="用户的最后一条消息的时间")
-    openid: Optional[str] = Field(None, description="用户openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户openid")
 
 
 class GetWaitCaseResponse(BaseResponse):
@@ -45,9 +45,9 @@ class GetWaitCaseResponse(BaseResponse):
 
 class CloseSessionRequest(BaseRequest):
     kf_account: str = Field(description="完整客服账号，格式为：账号前缀@公众号微信号。")
-    openid: str = Field(description="粉丝的openid。")
+    open_id: str = Field(alias="openid", description="粉丝的openid。")
 
 
 class CreateKfSessionRequest(BaseRequest):
     kf_account: str = Field(description="完整客服账号，格式为：账号前缀@公众号微信号。")
-    openid: str = Field(description="粉丝的openid。")
+    open_id: str = Field(alias="openid", description="粉丝的openid。")

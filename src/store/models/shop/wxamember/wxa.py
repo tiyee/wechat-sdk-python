@@ -8,9 +8,11 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 class V3WxaGetUserInfoInfo(BaseResponse):
     identity: Optional[str] = Field(None, description="小程序定义的用户会员身份")
-    outer_userid: Optional[str] = Field(None, description="小程序定义的用户会员 id")
-    related_shop_appid: Optional[list[str]] = Field(
-        None, description="用户当前已关联的小店列表"
+    outer_user_id: Optional[str] = Field(
+        None, alias="outer_userid", description="小程序定义的用户会员 id"
+    )
+    related_shop_app_id: Optional[list[str]] = Field(
+        None, alias="related_shop_appid", description="用户当前已关联的小店列表"
     )
 
 
@@ -20,12 +22,18 @@ class V3WxaGetUserInfoResponse(BaseResponse):
 
 class V3WxaGetUserListList(BaseResponse):
     identity: Optional[str] = Field(None, description="小程序定义的用户会员身份")
-    outer_userid: Optional[str] = Field(None, description="小程序定义的用户会员 id")
-    wxa_openid: Optional[str] = Field(None, description="小程序用户 openid")
-    related_shop_appid: Optional[list[str]] = Field(
-        None, description="用户已绑定的小店 appid 列表"
+    outer_user_id: Optional[str] = Field(
+        None, alias="outer_userid", description="小程序定义的用户会员 id"
     )
-    out_userid: Optional[str] = Field(None, description="商户侧用户标识")
+    wxa_open_id: Optional[str] = Field(
+        None, alias="wxa_openid", description="小程序用户 openid"
+    )
+    related_shop_app_id: Optional[list[str]] = Field(
+        None, alias="related_shop_appid", description="用户已绑定的小店 appid 列表"
+    )
+    out_user_id: Optional[str] = Field(
+        None, alias="out_userid", description="商户侧用户标识"
+    )
 
 
 class V3WxaGetUserListResponse(BaseResponse):
@@ -35,7 +43,9 @@ class V3WxaGetUserListResponse(BaseResponse):
 
 
 class V3WxaGetShopListList(BaseResponse):
-    shop_appid: Optional[str] = Field(None, description="小店 appid")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="小店 appid"
+    )
 
 
 class V3WxaGetShopListResponse(BaseResponse):
@@ -48,17 +58,17 @@ class V3WxaAddUserInfoRequest(BaseRequest):
     session_id: str = Field(
         description="用户操作的会话 id，由小店传递给小程序，有效期 10 分钟。"
     )
-    wxa_openid: str = Field(description="小程序用户 openid。")
+    wxa_open_id: str = Field(alias="wxa_openid", description="小程序用户 openid。")
     info: JSONObject = Field(description="小程序会员信息。")
 
 
 class V3WxaUpdateUserInfoRequest(BaseRequest):
-    wxa_openid: str = Field(description="小程序用户 openid。")
+    wxa_open_id: str = Field(alias="wxa_openid", description="小程序用户 openid。")
     info: JSONObject = Field(description="小程序会员信息。")
 
 
 class V3WxaGetUserInfoRequest(BaseRequest):
-    wxa_openid: str = Field(description="小程序用户 openid。")
+    wxa_open_id: str = Field(alias="wxa_openid", description="小程序用户 openid。")
 
 
 class V3WxaGetUserListRequest(BaseRequest):
@@ -67,4 +77,4 @@ class V3WxaGetUserListRequest(BaseRequest):
 
 
 class V3WxaDelUserInfoRequest(BaseRequest):
-    wxa_openid: str = Field(description="小程序用户 openid。")
+    wxa_open_id: str = Field(alias="wxa_openid", description="小程序用户 openid。")

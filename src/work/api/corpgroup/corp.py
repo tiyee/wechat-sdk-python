@@ -1,7 +1,7 @@
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import AccessTokenResponse, JSONValue, StatusResponse
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.corpgroup.corp import (
@@ -21,14 +21,14 @@ from wechat_sdk.work.models.corpgroup.corp import (
 
 
 class CorpAPI(WorkAPI):
-    def get_chain_corpinfo(
+    def get_chain_corp_info(
         self, **fields: Unpack[GetChainCorpinfoBody]
     ) -> GetChainCorpinfoResponse:
         """接口英文名：get_chain_corpinfo
 
         该接口用于获取企业上下游通讯录下的企业信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetChainCorpinfoBody]
         :returns: GetChainCorpinfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetChainCorpinfoResponse
@@ -42,14 +42,14 @@ class CorpAPI(WorkAPI):
             result_processor=response_parser(GetChainCorpinfoResponse),
         )
 
-    def get_chain_corpinfo_list(
+    def get_chain_corp_info_list(
         self, **fields: Unpack[GetChainCorpinfoListBody]
     ) -> GetChainCorpinfoListResponse:
         """接口英文名：get_chain_corpinfo_list
 
         该接口用于获取企业上下游通讯录分组下的企业详情列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetChainCorpinfoListBody]
         :returns: GetChainCorpinfoListResponse 对象，保留微信返回的业务字段。
         :rtype: GetChainCorpinfoListResponse
@@ -70,7 +70,7 @@ class CorpAPI(WorkAPI):
 
         该接口用于获取上下游通讯录分组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetChainGroupBody]
         :returns: GetChainGroupResponse 对象，保留微信返回的业务字段。
         :rtype: GetChainGroupResponse
@@ -107,7 +107,7 @@ class CorpAPI(WorkAPI):
 
         该接口用于查询成员自定义id。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetChainUserCustomIdBody]
         :returns: GetChainUserCustomIdResponse 对象，保留微信返回的业务字段。
         :rtype: GetChainUserCustomIdResponse
@@ -121,18 +121,24 @@ class CorpAPI(WorkAPI):
             result_processor=response_parser(GetChainUserCustomIdResponse),
         )
 
+    @renamed_keywords(corpid="corp_id", agentid="agent_id")
     @validate_request
-    def gettoken(
-        self, *, corpid: str, agentid: int, business_type: int = 0, **fields: JSONValue
+    def get_token(
+        self,
+        *,
+        corp_id: str,
+        agent_id: int,
+        business_type: int = 0,
+        **fields: JSONValue,
     ) -> AccessTokenResponse:
         """接口英文名：gettoken
 
         该接口用于获取下级或下游企业中已授权应用的调用凭据。
 
-        :param corpid: 已授权的下级或下游企业 ID。
-        :type corpid: str
-        :param agentid: 目标企业应用 ID。
-        :type agentid: int
+        :param corp_id: 已授权的下级或下游企业 ID。
+        :type corp_id: str
+        :param agent_id: 目标企业应用 ID。
+        :type agent_id: int
         :param business_type: 0 表示企业互联或局校互联，1 表示上下游企业。
         :type business_type: int
         :type fields: JSONValue
@@ -145,8 +151,8 @@ class CorpAPI(WorkAPI):
             "POST",
             "/cgi-bin/corpgroup/corp/gettoken",
             json={
-                "corpid": corpid,
-                "agentid": agentid,
+                "corpid": corp_id,
+                "agentid": agent_id,
                 "business_type": business_type,
                 **fields,
             },
@@ -161,7 +167,7 @@ class CorpAPI(WorkAPI):
 
         该接口用于获取应用共享信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListAppShareInfoBody]
         :returns: ListAppShareInfoResponse 对象，保留微信返回的业务字段。
         :rtype: ListAppShareInfoResponse
@@ -180,7 +186,7 @@ class CorpAPI(WorkAPI):
 
         该接口用于移除企业。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RemoveCorpBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -193,3 +199,7 @@ class CorpAPI(WorkAPI):
             json=self._checked_body(RemoveCorpBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    get_chain_corpinfo = get_chain_corp_info
+    get_chain_corpinfo_list = get_chain_corp_info_list
+    gettoken = get_token

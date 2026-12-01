@@ -19,7 +19,9 @@ class ExtensionFile(RequestFields, total=False):
 
 
 class GetOpenDataParams(BaseRequest):
-    openid: Optional[str] = Field(None, description="用户openid（敏感信息需要传入）")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户openid（敏感信息需要传入）"
+    )
 
 
 class CreateSendSmsTaskResponse(BaseResponse):
@@ -27,39 +29,56 @@ class CreateSendSmsTaskResponse(BaseResponse):
 
 
 class DescribeExtensionUploadInfoFilesData(BaseResponse):
-    CodeUri: Optional[str] = Field(None, description="模板里使用的地址")
-    UploadUrl: Optional[str] = Field(None, description="上传文件的临时地址，含签名")
-    CustomKey: Optional[str] = Field(None, description="自定义密钥")
-    MaxSize: Optional[JSONNumber] = Field(
+    code_uri: Optional[str] = Field(
+        None, alias="CodeUri", description="模板里使用的地址"
+    )
+    upload_url: Optional[str] = Field(
+        None, alias="UploadUrl", description="上传文件的临时地址，含签名"
+    )
+    custom_key: Optional[str] = Field(None, alias="CustomKey", description="自定义密钥")
+    max_size: Optional[JSONNumber] = Field(
         None,
+        alias="MaxSize",
         description="文件大小限制，单位M，客户端上传前需要主动检查文件大小，超过限制的文件会被删除",
     )
 
 
 class DescribeExtensionUploadInfoResponse(BaseResponse):
-    FilesData: Optional[list[DescribeExtensionUploadInfoFilesData]] = Field(
-        None, description="待上传文件的信息数组"
+    files_data: Optional[list[DescribeExtensionUploadInfoFilesData]] = Field(
+        None, alias="FilesData", description="待上传文件的信息数组"
     )
-    RequestId: Optional[str] = Field(None, description="唯一请求 ID，每次请求都会返回")
+    request_id: Optional[str] = Field(
+        None, alias="RequestId", description="唯一请求 ID，每次请求都会返回"
+    )
 
 
 class DescribeSmsRecordsSmsRecords(BaseResponse):
-    Mobile: Optional[str] = Field(None, description="手机号码")
-    Content: Optional[str] = Field(None, description="短信内容")
-    ContentSize: Optional[JSONNumber] = Field(None, description="短信内容长度")
-    Fee: Optional[JSONNumber] = Field(None, description="计费条数")
-    CreateTime: Optional[str] = Field(None, description="发送时间")
-    ReceivedTime: Optional[str] = Field(None, description="用户接收时间")
-    Status: Optional[str] = Field(None, description="sent(成功), error(失败)")
-    Remarks: Optional[str] = Field(None, description="备注")
+    mobile: Optional[str] = Field(None, alias="Mobile", description="手机号码")
+    content: Optional[str] = Field(None, alias="Content", description="短信内容")
+    content_size: Optional[JSONNumber] = Field(
+        None, alias="ContentSize", description="短信内容长度"
+    )
+    fee: Optional[JSONNumber] = Field(None, alias="Fee", description="计费条数")
+    create_time: Optional[str] = Field(None, alias="CreateTime", description="发送时间")
+    received_time: Optional[str] = Field(
+        None, alias="ReceivedTime", description="用户接收时间"
+    )
+    status: Optional[str] = Field(
+        None, alias="Status", description="sent(成功), error(失败)"
+    )
+    remarks: Optional[str] = Field(None, alias="Remarks", description="备注")
 
 
 class DescribeSmsRecordsResponse(BaseResponse):
-    SmsRecords: Optional[list[DescribeSmsRecordsSmsRecords]] = Field(
-        None, description="发送记录列表"
+    sms_records: Optional[list[DescribeSmsRecordsSmsRecords]] = Field(
+        None, alias="SmsRecords", description="发送记录列表"
     )
-    TotalCount: Optional[int] = Field(None, ge=0, description="记录总数")
-    RequestId: Optional[str] = Field(None, description="唯一请求 ID，每次请求都会返回")
+    total_count: Optional[int] = Field(
+        None, alias="TotalCount", ge=0, description="记录总数"
+    )
+    request_id: Optional[str] = Field(
+        None, alias="RequestId", description="唯一请求 ID，每次请求都会返回"
+    )
 
 
 class GetCloudBaseStatisticsDataColumn(BaseResponse):
@@ -87,7 +106,9 @@ class GetCloudBaseVoIPSignResponse(BaseResponse):
 
 
 class GetCloudTokenResponse(BaseResponse):
-    secretid: Optional[str] = Field(None, description="云服务临时密钥标识")
+    secret_id: Optional[str] = Field(
+        None, alias="secretid", description="云服务临时密钥标识"
+    )
     secretkey: Optional[str] = Field(None, description="云服务临时密钥")
     token: Optional[str] = Field(None, description="临时访问令牌")
     expired_time: Optional[int] = Field(None, description="过期时间戳")
@@ -99,13 +120,15 @@ class GetOpenDataDataListJsonDataStepInfoList(BaseResponse):
 
 
 class GetOpenDataDataListJsonData(BaseResponse):
-    stepInfoList: Optional[list[GetOpenDataDataListJsonDataStepInfoList]] = Field(
-        None, description="按时间记录的步数列表"
+    step_info_list: Optional[list[GetOpenDataDataListJsonDataStepInfoList]] = Field(
+        None, alias="stepInfoList", description="按时间记录的步数列表"
     )
 
 
 class GetOpenDataDataListJson(BaseResponse):
-    cloudID: Optional[str] = Field(None, description="开放数据的云标识")
+    cloud_id: Optional[str] = Field(
+        None, alias="cloudID", description="开放数据的云标识"
+    )
     data: Optional[GetOpenDataDataListJsonData] = Field(
         None, description="云开放数据的业务内容"
     )
@@ -154,29 +177,31 @@ class CreateSendSmsTaskRequest(BaseRequest):
 
 
 class DescribeExtensionUploadInfoPostDataRequest(BaseRequest):
-    ExtensionFiles: List[RequestObject[ExtensionFile]] = Field(
-        description="待上传的文件列表。"
+    extension_files: List[RequestObject[ExtensionFile]] = Field(
+        alias="ExtensionFiles", description="待上传的文件列表。"
     )
 
 
 class DescribeExtensionUploadInfoRequest(BaseRequest):
-    PostData: DescribeExtensionUploadInfoPostDataRequest = Field(
-        description="云开发请求数据"
+    post_data: DescribeExtensionUploadInfoPostDataRequest = Field(
+        alias="PostData", description="云开发请求数据"
     )
 
 
 class DescribeSmsRecordsPostDataRequest(BaseRequest):
-    EnvId: str = Field(description="环境 ID。")
-    StartDate: str = Field(description="开始日期, 如:2021-01-01。")
-    EndDate: str = Field(description="结束日期, 如2021-01-07。")
-    Mobile: Optional[str] = Field(None, description="电话号码。")
-    QueryId: Optional[str] = Field(None, description="查询ID。")
-    PageNumber: int = Field(ge=1, description="页码(1开始)。")
-    PageSize: int = Field(description="每页条目数。")
+    env_id: str = Field(alias="EnvId", description="环境 ID。")
+    start_date: str = Field(alias="StartDate", description="开始日期, 如:2021-01-01。")
+    end_date: str = Field(alias="EndDate", description="结束日期, 如2021-01-07。")
+    mobile: Optional[str] = Field(None, alias="Mobile", description="电话号码。")
+    query_id: Optional[str] = Field(None, alias="QueryId", description="查询ID。")
+    page_number: int = Field(alias="PageNumber", ge=1, description="页码(1开始)。")
+    page_size: int = Field(alias="PageSize", description="每页条目数。")
 
 
 class DescribeSmsRecordsRequest(BaseRequest):
-    PostData: DescribeSmsRecordsPostDataRequest = Field(description="云开发请求数据")
+    post_data: DescribeSmsRecordsPostDataRequest = Field(
+        alias="PostData", description="云开发请求数据"
+    )
 
 
 class GetCloudBaseStatisticsRequest(BaseRequest):
@@ -207,4 +232,6 @@ class GetCloudTokenRequest(BaseRequest):
 
 
 class GetOpenDataRequest(BaseRequest):
-    cloudid_list: List[JSONValue] = Field(description="CloudID 列表。")
+    cloud_id_list: List[JSONValue] = Field(
+        alias="cloudid_list", description="CloudID 列表。"
+    )

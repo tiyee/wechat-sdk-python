@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.supply.supply_product import (
@@ -56,6 +56,7 @@ class SupplyProductAPI(StoreAPI):
             result_processor=response_parser(GetCategoryProductRuleResponse),
         )
 
+    @renamed_keywords(aftersale_desc="after_sale_desc")
     @validate_request
     def add_supply_product(
         self,
@@ -66,7 +67,7 @@ class SupplyProductAPI(StoreAPI):
         skus: List[JSON],
         short_title: Optional[str] = None,
         out_product_id: Optional[str] = None,
-        aftersale_desc: Optional[str] = None,
+        after_sale_desc: Optional[str] = None,
         head_videos: Optional[List[JSON]] = None,
         desc_info: Optional[JSON] = None,
         attrs: Optional[List[JSON]] = None,
@@ -110,8 +111,8 @@ class SupplyProductAPI(StoreAPI):
         :type short_title: Optional[str]
         :param out_product_id: 商家自定义货品ID。
         :type out_product_id: Optional[str]
-        :param aftersale_desc: 售后描述。
-        :type aftersale_desc: Optional[str]
+        :param after_sale_desc: 售后描述。
+        :type after_sale_desc: Optional[str]
         :param head_videos: 视频头图，目前仅支持一个。
             每个元素使用以下字段。
 
@@ -180,7 +181,7 @@ class SupplyProductAPI(StoreAPI):
                 title=title,
                 short_title=short_title,
                 out_product_id=out_product_id,
-                aftersale_desc=aftersale_desc,
+                aftersale_desc=after_sale_desc,
                 head_imgs=head_imgs,
                 head_videos=head_videos,
                 desc_info=desc_info,
@@ -200,6 +201,7 @@ class SupplyProductAPI(StoreAPI):
             result_processor=response_parser(AddSupplyProductResponse),
         )
 
+    @renamed_keywords(aftersale_desc="after_sale_desc")
     @validate_request
     def update_supply_product(
         self,
@@ -210,7 +212,7 @@ class SupplyProductAPI(StoreAPI):
         cats: List[JSON],
         skus: List[JSON],
         short_title: Optional[str] = None,
-        aftersale_desc: Optional[str] = None,
+        after_sale_desc: Optional[str] = None,
         head_videos: Optional[List[JSON]] = None,
         desc_info: Optional[JSON] = None,
         attrs: Optional[List[JSON]] = None,
@@ -255,8 +257,8 @@ class SupplyProductAPI(StoreAPI):
         :type skus: List[JSON]
         :param short_title: 货品短标题。
         :type short_title: Optional[str]
-        :param aftersale_desc: 售后描述。
-        :type aftersale_desc: Optional[str]
+        :param after_sale_desc: 售后描述。
+        :type after_sale_desc: Optional[str]
         :param head_videos: 视频头图，目前仅支持一个。
             每个元素使用以下字段。
 
@@ -325,7 +327,7 @@ class SupplyProductAPI(StoreAPI):
                 product_id=product_id,
                 title=title,
                 short_title=short_title,
-                aftersale_desc=aftersale_desc,
+                aftersale_desc=after_sale_desc,
                 head_imgs=head_imgs,
                 head_videos=head_videos,
                 desc_info=desc_info,

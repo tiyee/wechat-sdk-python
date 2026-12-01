@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,9 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class GetJoinQrcodeResponse(StatusResponse):
     """获取加入企业二维码的返回字段。"""
 
-    join_qrcode: JSONValue = Field(None, description="二维码链接，有效期7天")
+    join_qr_code: JSONValue = Field(
+        None, alias="join_qrcode", description="二维码链接，有效期7天"
+    )
 
 
 class GetOpenidMigrationResponse(StatusResponse):
@@ -22,9 +24,9 @@ class GetOpenidMigrationResponse(StatusResponse):
 class GetapprovaldataBody(TypedDict, total=False):
     """获取审批数据（旧）的 JSON 业务字段。"""
 
-    starttime: Required[JSONValue]
-    endtime: Required[JSONValue]
-    next_spnum: JSONValue
+    start_time: Required[Annotated[JSONValue, Field(alias="starttime")]]
+    end_time: Required[Annotated[JSONValue, Field(alias="endtime")]]
+    next_sp_num: Annotated[JSONValue, Field(alias="next_spnum")]
 
 
 class GetapprovaldataResponse(StatusResponse):
@@ -35,14 +37,16 @@ class GetapprovaldataResponse(StatusResponse):
         description="拉取的审批单个数，最大值为100，当total参数大于100时，可运用next_spnum参数进行多次拉取",
     )
     total: JSONValue = Field(None, description="时间段内的总审批单个数")
-    next_spnum: JSONValue = Field(None, description="拉取列表的最后一个审批单号")
+    next_sp_num: JSONValue = Field(
+        None, alias="next_spnum", description="拉取列表的最后一个审批单号"
+    )
     data: JSONValue = Field(None, description="data")
 
 
 class GetopenapprovaldataBody(TypedDict, total=False):
     """查询应用审批单的当前状态的 JSON 业务字段。"""
 
-    thirdNo: Required[JSONValue]
+    third_no: Required[Annotated[JSONValue, Field(alias="thirdNo")]]
 
 
 class GetopenapprovaldataResponse(StatusResponse):
@@ -54,14 +58,14 @@ class GetopenapprovaldataResponse(StatusResponse):
 class OpencorpidToCorpidBody(TypedDict, total=False):
     """将服务商的加密企业 ID 转换为企业 ID的 JSON 业务字段。"""
 
-    open_corpid: JSONValue
-    source_agentid: JSONValue
+    open_corp_id: Annotated[JSONValue, Field(alias="open_corpid")]
+    source_agent_id: Annotated[JSONValue, Field(alias="source_agentid")]
 
 
 class OpencorpidToCorpidResponse(StatusResponse):
     """将服务商的加密企业 ID 转换为企业 ID的返回字段。"""
 
-    corpid: JSONValue = Field(None, description="明文corpid")
+    corp_id: JSONValue = Field(None, alias="corpid", description="明文corpid")
 
 
 class ApplyMassCallTicketResponse(StatusResponse):

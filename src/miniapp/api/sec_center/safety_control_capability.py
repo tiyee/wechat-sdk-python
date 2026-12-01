@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.sec_center.safety_control_capability import (
@@ -10,10 +10,11 @@ from wechat_sdk.miniapp.models.sec_center.safety_control_capability import (
 
 
 class SafetyControlCapabilityAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_user_risk_rank(
         self,
-        openid: str,
+        open_id: str,
         scene: int,
         client_ip: str,
         *,
@@ -28,8 +29,8 @@ class SafetyControlCapabilityAPI(MiniAppAPI):
 
         该接口用于获取用户安全等级。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param scene: 场景值，0:注册，1:营销作弊, 2:UGC。
         :type scene: int
         :param client_ip: 用户访问源ip。
@@ -60,7 +61,7 @@ class SafetyControlCapabilityAPI(MiniAppAPI):
             "/wxa/getuserriskrank",
             json=GetUserRiskRankRequest(
                 appid=self.client._require_credential("app_id"),
-                openid=openid,
+                openid=open_id,
                 scene=scene,
                 mobile_no=mobile_no,
                 client_ip=client_ip,

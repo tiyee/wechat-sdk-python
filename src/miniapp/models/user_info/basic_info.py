@@ -7,7 +7,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class GetPaidUnionIdParams(BaseRequest):
-    openid: str = Field(min_length=1, description="支付用户唯一标识")
+    open_id: str = Field(alias="openid", min_length=1, description="支付用户唯一标识")
     transaction_id: Optional[str] = Field(None, description="微信支付订单号")
     mch_id: Optional[str] = Field(
         None, description="微信支付分配的商户号，和商户订单号配合使用"
@@ -23,11 +23,15 @@ class CheckEncryptedDataResponse(BaseResponse):
 
 
 class GetPaidUnionIdResponse(BaseResponse):
-    unionid: Optional[str] = Field(None, description="用户唯一标识，调用成功后返回")
+    union_id: Optional[str] = Field(
+        None, alias="unionid", description="用户唯一标识，调用成功后返回"
+    )
 
 
 class GetPluginOpenPidResponse(BaseResponse):
-    openpid: Optional[str] = Field(None, description="插件用户的唯一标识")
+    open_pid: Optional[str] = Field(
+        None, alias="openpid", description="插件用户的唯一标识"
+    )
 
 
 class CheckEncryptedDataRequest(BaseRequest):

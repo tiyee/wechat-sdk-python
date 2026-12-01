@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.novel.auth import (
@@ -76,16 +76,17 @@ class AuthAPI(MiniAppAPI):
             result_processor=response_parser(AddBookAuthByAppIdResponse),
         )
 
+    @renamed_keywords(grantee_appid="grantee_app_id")
     @validate_request
-    def del_book_auth(self, book_id: str, grantee_appid: str) -> StatusResponse:
+    def del_book_auth(self, book_id: str, grantee_app_id: str) -> StatusResponse:
         """接口英文名：delBookAuth
 
         该接口用于删除指定的授权关系。
 
         :param book_id: 作品id。
         :type book_id: str
-        :param grantee_appid: 被授权账号appid。
-        :type grantee_appid: str
+        :param grantee_app_id: 被授权账号appid。
+        :type grantee_app_id: str
         :returns: StatusResponse 对象，errcode 表示删除授权关系的结果。
         :rtype: StatusResponse
 
@@ -98,19 +99,20 @@ class AuthAPI(MiniAppAPI):
             "POST",
             "/wxa/book/delbookauth",
             json=DelBookAuthRequest(
-                book_id=book_id, grantee_appid=grantee_appid
+                book_id=book_id, grantee_appid=grantee_app_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(grantee_appid="grantee_app_id")
     @validate_request
-    def del_book_auth_by_app_id(self, grantee_appid: str) -> StatusResponse:
+    def del_book_auth_by_app_id(self, grantee_app_id: str) -> StatusResponse:
         """接口英文名：delbookauthbyappid
 
         该接口用于删除指定的账号授权关系。
 
-        :param grantee_appid: 被授权账号appid。
-        :type grantee_appid: str
+        :param grantee_app_id: 被授权账号appid。
+        :type grantee_app_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -122,7 +124,7 @@ class AuthAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/book/delbookauthbyappid",
-            json=DelBookAuthByAppIdRequest(grantee_appid=grantee_appid).to_payload(),
+            json=DelBookAuthByAppIdRequest(grantee_appid=grantee_app_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -167,6 +169,7 @@ class AuthAPI(MiniAppAPI):
             result_processor=response_parser(QueryBookAuthResponse),
         )
 
+    @renamed_keywords(grantor_appid="grantor_app_id")
     @validate_request
     def query_book_auth_v2(
         self,
@@ -174,7 +177,7 @@ class AuthAPI(MiniAppAPI):
         *,
         type: Optional[int] = None,
         cursor: Optional[str] = None,
-        grantor_appid: Optional[str] = None,
+        grantor_app_id: Optional[str] = None,
         book_ids: Optional[List[Any]] = None,
     ) -> QueryBookAuthV2Response:
         """接口英文名：querybookauthv2
@@ -187,8 +190,8 @@ class AuthAPI(MiniAppAPI):
         :type type: Optional[int]
         :param cursor: 分页游标。
         :type cursor: Optional[str]
-        :param grantor_appid: 用于查询指定授权方授权给当前账户的小说列表，当查询指定授权方所授权的小说列表时需要传。
-        :type grantor_appid: Optional[str]
+        :param grantor_app_id: 用于查询指定授权方授权给当前账户的小说列表，当查询指定授权方所授权的小说列表时需要传。
+        :type grantor_app_id: Optional[str]
         :param book_ids: 用于查询指定小说的授权信息，上限一次 30 条。
         :type book_ids: Optional[List[Any]]
         :returns: QueryBookAuthV2Response 对象，包含 appid_results、next_cursor。
@@ -206,7 +209,7 @@ class AuthAPI(MiniAppAPI):
                 type=type,
                 count=count,
                 cursor=cursor,
-                grantor_appid=grantor_appid,
+                grantor_appid=grantor_app_id,
                 book_ids=book_ids,
             ).to_payload(),
             result_processor=response_parser(QueryBookAuthV2Response),

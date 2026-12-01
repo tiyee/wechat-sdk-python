@@ -8,10 +8,12 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 class UploadVoucherCodeFailCodes(BaseResponse):
     code: Optional[str] = Field(None, description="商家自定义券code，代表唯一一张券")
-    errcode: Optional[Union[int, str]] = Field(
-        None, description="对应券code上传失败的错误码"
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="对应券code上传失败的错误码"
     )
-    errmsg: Optional[str] = Field(None, description="上传失败的错误信息描述")
+    err_msg: Optional[str] = Field(
+        None, alias="errmsg", description="上传失败的错误信息描述"
+    )
 
 
 class UploadVoucherCodeResponse(BaseResponse):

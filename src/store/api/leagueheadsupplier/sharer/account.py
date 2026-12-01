@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.account import (
@@ -21,13 +21,14 @@ from wechat_sdk.store.models.leagueheadsupplier.sharer.account import (
 
 
 class AccountAPI(StoreAPI):
+    @renamed_keywords(sharer_openid="sharer_open_id", sharer_appid="sharer_app_id")
     @validate_request
     def get_promoter_register_and_bind_status(
         self,
         *,
         is_simple_register: bool,
-        sharer_openid: Optional[str] = None,
-        sharer_appid: Optional[str] = None,
+        sharer_open_id: Optional[str] = None,
+        sharer_app_id: Optional[str] = None,
     ) -> GetPromoterRegisterAndBindStatusResponse:
         """接口英文名：getpromoterregisterandbindstatus
 
@@ -35,10 +36,10 @@ class AccountAPI(StoreAPI):
 
         :param is_simple_register: 是否简易注册。简易注册允许推客使用机构自行分佣；使用平台分佣时，推客须开通商户号作为收款账户。
         :type is_simple_register: bool
-        :param sharer_openid: 推客在小程序中的 openid。
-        :type sharer_openid: Optional[str]
-        :param sharer_appid: 推客在微信电商平台注册的身份标识，和 sharer_openid 二选一。
-        :type sharer_appid: Optional[str]
+        :param sharer_open_id: 推客在小程序中的 openid。
+        :type sharer_open_id: Optional[str]
+        :param sharer_app_id: 推客在微信电商平台注册的身份标识，和 sharer_openid 二选一。
+        :type sharer_app_id: Optional[str]
         :returns: GetPromoterRegisterAndBindStatusResponse 对象，包含 bind_status、register_status、register_business_type、register_query_string 等字段。
         :rtype: GetPromoterRegisterAndBindStatusResponse
 
@@ -48,23 +49,24 @@ class AccountAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_promoter_register_and_bind_status",
             json=GetPromoterRegisterAndBindStatusRequest(
-                sharer_openid=sharer_openid,
-                sharer_appid=sharer_appid,
+                sharer_openid=sharer_open_id,
+                sharer_appid=sharer_app_id,
                 is_simple_register=is_simple_register,
             ).to_payload(),
             result_processor=response_parser(GetPromoterRegisterAndBindStatusResponse),
         )
 
+    @renamed_keywords(sharer_appid="sharer_app_id")
     @validate_request
     def set_sharer_commission_info(
-        self, *, sharer_appid: str, commission_ratio: int, commission_type: int
+        self, *, sharer_app_id: str, commission_ratio: int, commission_type: int
     ) -> StatusResponse:
         """接口英文名：setsharercommissioninfo
 
         该接口用于设置推客的分佣类型和比例。
 
-        :param sharer_appid: 推客在微信电商平台注册的身份标识。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客在微信电商平台注册的身份标识。
+        :type sharer_app_id: str
         :param commission_ratio: 平台分佣时的分佣比例，范围为【100000 - 1000000】，代表【10%-100%】。
         :type commission_ratio: int
         :param commission_type: 分佣类型【 0：平台分佣， 1:机构自己分佣】。
@@ -78,21 +80,22 @@ class AccountAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/set_sharer_commission_info",
             json=SetSharerCommissionInfoRequest(
-                sharer_appid=sharer_appid,
+                sharer_appid=sharer_app_id,
                 commission_ratio=commission_ratio,
                 commission_type=commission_type,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(sharer_appid="sharer_app_id", sharer_openid="sharer_open_id")
     @validate_request
     def get_bind_sharer_list(
         self,
         *,
         page_size: int,
         next_key: Optional[str] = None,
-        sharer_appid: Optional[str] = None,
-        sharer_openid: Optional[str] = None,
+        sharer_app_id: Optional[str] = None,
+        sharer_open_id: Optional[str] = None,
     ) -> GetBindSharerListResponse:
         """接口英文名：getbindsharerlist
 
@@ -102,10 +105,10 @@ class AccountAPI(StoreAPI):
         :type page_size: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :param sharer_appid: 查询某个推客，传入推客的appid。
-        :type sharer_appid: Optional[str]
-        :param sharer_openid: 查询某个推客，传入推客的小程序openid。
-        :type sharer_openid: Optional[str]
+        :param sharer_app_id: 查询某个推客，传入推客的appid。
+        :type sharer_app_id: Optional[str]
+        :param sharer_open_id: 查询某个推客，传入推客的小程序openid。
+        :type sharer_open_id: Optional[str]
         :returns: GetBindSharerListResponse 对象，包含 sharer_info_list、next_key。
         :rtype: GetBindSharerListResponse
 
@@ -117,22 +120,23 @@ class AccountAPI(StoreAPI):
             json=GetBindSharerListRequest(
                 next_key=next_key,
                 page_size=page_size,
-                sharer_appid=sharer_appid,
-                sharer_openid=sharer_openid,
+                sharer_appid=sharer_app_id,
+                sharer_openid=sharer_open_id,
             ).to_payload(),
             result_processor=response_parser(GetBindSharerListResponse),
         )
 
+    @renamed_keywords(sharer_appid="sharer_app_id")
     @validate_request
     def mmec_promoter_head_supplier_unbind_promoter(
-        self, *, sharer_appid: str
+        self, *, sharer_app_id: str
     ) -> StatusResponse:
         """接口英文名：mmecpromoter_headsupplier_unbind_promoter
 
         该接口用于机构解绑推客。
 
-        :param sharer_appid: 推客的appid。
-        :type sharer_appid: str
+        :param sharer_app_id: 推客的appid。
+        :type sharer_app_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -142,7 +146,7 @@ class AccountAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/headsupplier_unbind_promoter",
             json=MmecPromoterHeadSupplierUnbindPromoterRequest(
-                sharer_appid=sharer_appid
+                sharer_appid=sharer_app_id
             ).to_payload(),
             inject_access_token=False,
             result_processor=response_parser(StatusResponse),
@@ -174,9 +178,10 @@ class AccountAPI(StoreAPI):
             result_processor=response_parser(GetBindShopListResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
     def get_bind_shop_promoter_list(
-        self, *, page_size: int, shop_appid: str, next_key: Optional[str] = None
+        self, *, page_size: int, shop_app_id: str, next_key: Optional[str] = None
     ) -> GetBindShopPromoterListResponse:
         """接口英文名：getbindshoppromoterlist
 
@@ -184,8 +189,8 @@ class AccountAPI(StoreAPI):
 
         :param page_size: 一页获取多少个关联账号，最大 10。
         :type page_size: int
-        :param shop_appid: 小店appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店appid。
+        :type shop_app_id: str
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
         :returns: GetBindShopPromoterListResponse 对象，包含 next_key、promoter_list、has_more。
@@ -197,18 +202,19 @@ class AccountAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_bind_shop_promoter_list",
             json=GetBindShopPromoterListRequest(
-                next_key=next_key, page_size=page_size, shop_appid=shop_appid
+                next_key=next_key, page_size=page_size, shop_appid=shop_app_id
             ).to_payload(),
             result_processor=response_parser(GetBindShopPromoterListResponse),
         )
 
+    @renamed_keywords(talent_appid="talent_app_id")
     @validate_request
     def get_bind_talent_list(
         self,
         *,
         page_size: int,
         next_key: Optional[str] = None,
-        talent_appid: Optional[str] = None,
+        talent_app_id: Optional[str] = None,
     ) -> GetBindTalentListResponse:
         """接口英文名：getbindtalentlist
 
@@ -218,8 +224,8 @@ class AccountAPI(StoreAPI):
         :type page_size: int
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :param talent_appid: 查询某个合作的带货者 appid。
-        :type talent_appid: Optional[str]
+        :param talent_app_id: 查询某个合作的带货者 appid。
+        :type talent_app_id: Optional[str]
         :returns: GetBindTalentListResponse 对象，包含 next_key、talent_list、has_more。
         :rtype: GetBindTalentListResponse
 
@@ -229,7 +235,7 @@ class AccountAPI(StoreAPI):
             "POST",
             "/channels/ec/promoter/get_bind_talent_list",
             json=GetBindTalentListRequest(
-                next_key=next_key, page_size=page_size, talent_appid=talent_appid
+                next_key=next_key, page_size=page_size, talent_appid=talent_app_id
             ).to_payload(),
             result_processor=response_parser(GetBindTalentListResponse),
         )

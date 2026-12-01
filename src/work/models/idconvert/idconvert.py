@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -34,48 +34,60 @@ class ConvertTmpExternalUseridBody(TypedDict, total=False):
 
     business_type: Required[int]
     user_type: Required[int]
-    tmp_external_userid_list: Required[list[str]]
+    tmp_external_user_id_list: Required[
+        Annotated[list[str], Field(alias="tmp_external_userid_list")]
+    ]
 
 
 class ConvertTmpExternalUseridResponse(StatusResponse):
     """tmp_external_userid的转换的返回字段。"""
 
     results: Optional[list[JSONObject]] = Field(None, description="转换成功的结果列表")
-    invalid_tmp_external_userid_list: Optional[list[str]] = Field(
-        None, description="无法转换的tmp_external_userid"
+    invalid_tmp_external_user_id_list: Optional[list[str]] = Field(
+        None,
+        alias="invalid_tmp_external_userid_list",
+        description="无法转换的tmp_external_userid",
     )
 
 
 class ExternalTagidBody(TypedDict, total=False):
     """客户标签ID的转换的 JSON 业务字段。"""
 
-    external_tagid_list: Required[list[JSONValue]]
+    external_tag_id_list: Required[
+        Annotated[list[JSONValue], Field(alias="external_tagid_list")]
+    ]
 
 
 class ExternalTagidResponse(StatusResponse):
     """客户标签ID的转换的返回字段。"""
 
-    external_tagid: JSONValue = Field(None, description="external_tagid")
-    open_external_tagid: JSONValue = Field(None, description="open_external_tagid")
+    external_tag_id: JSONValue = Field(
+        None, alias="external_tagid", description="external_tagid"
+    )
+    open_external_tag_id: JSONValue = Field(
+        None, alias="open_external_tagid", description="open_external_tagid"
+    )
 
 
 class OpenKfidBody(TypedDict, total=False):
     """微信客服ID的转换的 JSON 业务字段。"""
 
-    open_kfid_list: Required[list[JSONValue]]
+    open_kf_id_list: Required[Annotated[list[JSONValue], Field(alias="open_kfid_list")]]
 
 
 class OpenKfidResponse(StatusResponse):
     """微信客服ID的转换的返回字段。"""
 
-    open_kfid: JSONValue = Field(None, description="open_kfid")
-    new_open_kfid: JSONValue = Field(None, description="new_open_kfid")
+    open_kf_id: JSONValue = Field(None, alias="open_kfid", description="open_kfid")
+    new_open_kf_id: JSONValue = Field(
+        None, alias="new_open_kfid", description="new_open_kfid"
+    )
 
 
 class UnionidToExternalUseridBody(TypedDict, total=False):
     """unionid转换为第三方external_userid的 JSON 业务字段。"""
 
-    unionid: Required[JSONValue]
-    openid: Required[JSONValue]
+    union_id: Required[Annotated[JSONValue, Field(alias="unionid")]]
+    open_id: Required[Annotated[JSONValue, Field(alias="openid")]]
     subject_type: JSONValue
     mass_call_ticket: JSONValue

@@ -1,4 +1,4 @@
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.kf_work import (
@@ -10,14 +10,15 @@ from wechat_sdk.miniapp.models.kf_work import (
 
 
 class KfWorkAPI(MiniAppAPI):
+    @renamed_keywords(corpid="corp_id")
     @validate_request
-    def bind_kf_work(self, corpid: str) -> StatusResponse:
+    def bind_kf_work(self, corp_id: str) -> StatusResponse:
         """接口英文名：bindKfWork
 
         该接口用于绑定微信客服。
 
-        :param corpid: 企业ID，获取方式参考：术语说明-corpid。
-        :type corpid: str
+        :param corp_id: 企业ID，获取方式参考：术语说明-corpid。
+        :type corp_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -29,7 +30,7 @@ class KfWorkAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/customservice/work/bind",
-            json=BindKfWorkRequest(corpid=corpid).to_payload(),
+            json=BindKfWorkRequest(corpid=corp_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -53,14 +54,15 @@ class KfWorkAPI(MiniAppAPI):
             result_processor=response_parser(GetKfWorkBoundResponse),
         )
 
+    @renamed_keywords(corpid="corp_id")
     @validate_request
-    def unbind_kf_work(self, corpid: str) -> StatusResponse:
+    def unbind_kf_work(self, corp_id: str) -> StatusResponse:
         """接口英文名：unbindKfWork
 
         该接口用于解除绑定微信客服。
 
-        :param corpid: 企业ID，获取方式参考：术语说明-corpid。
-        :type corpid: str
+        :param corp_id: 企业ID，获取方式参考：术语说明-corpid。
+        :type corp_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -72,6 +74,6 @@ class KfWorkAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/customservice/work/unbind",
-            json=UnbindKfWorkRequest(corpid=corpid).to_payload(),
+            json=UnbindKfWorkRequest(corpid=corp_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

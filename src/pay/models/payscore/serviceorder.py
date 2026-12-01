@@ -10,7 +10,9 @@ class GetOrderParams(BaseRequest):
         None, max_length=32, description="商户服务订单号"
     )
     service_id: str = Field(max_length=32, min_length=1, description="服务ID")
-    appid: str = Field(max_length=32, min_length=1, description="公众账号id")
+    app_id: str = Field(
+        alias="appid", max_length=32, min_length=1, description="公众账号id"
+    )
     query_id: Optional[str] = Field(None, max_length=512, description="查单ID")
 
 
@@ -53,8 +55,8 @@ class CreateOrderLocation(BaseResponse):
 
 
 class CreateOrderResponse(BaseResponse):
-    appid: str = Field(max_length=32, description="公众账号ID")
-    mchid: str = Field(max_length=32, description="商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="公众账号ID")
+    mch_id: str = Field(alias="mchid", max_length=32, description="商户号")
     out_order_no: str = Field(max_length=32, description="商户服务订单号")
     service_id: str = Field(max_length=32, description="服务ID")
     service_introduction: str = Field(max_length=20, description="服务信息")
@@ -133,8 +135,8 @@ class _OrderWithPostPayments(BaseResponse):
 class GetOrderResponse(_OrderWithPostPayments):
     out_order_no: str = Field(max_length=32, description="商户服务订单号")
     service_id: str = Field(max_length=32, description="服务ID")
-    appid: str = Field(max_length=32, description="公众账号ID")
-    mchid: str = Field(max_length=32, description="商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="公众账号ID")
+    mch_id: str = Field(alias="mchid", max_length=32, description="商户号")
     service_introduction: str = Field(max_length=20, description="服务信息")
     state: str = Field(max_length=32, description="服务订单状态")
     state_description: Optional[str] = Field(
@@ -154,8 +156,8 @@ class GetOrderResponse(_OrderWithPostPayments):
     location: Optional[CreateOrderLocation] = Field(None, description="服务位置")
     attach: Optional[str] = Field(None, max_length=256, description="附加数据")
     notify_url: str = Field(max_length=256, description="商户回调地址")
-    openid: Optional[str] = Field(
-        None, max_length=128, description="服务商公众号下的用户标识"
+    open_id: Optional[str] = Field(
+        None, alias="openid", max_length=128, description="服务商公众号下的用户标识"
     )
     order_id: Optional[str] = Field(
         None, max_length=64, description="微信支付服务订单号"
@@ -163,8 +165,8 @@ class GetOrderResponse(_OrderWithPostPayments):
 
 
 class CancelResponse(BaseResponse):
-    appid: str = Field(max_length=32, description="公众账号ID")
-    mchid: str = Field(max_length=32, description="商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="公众账号ID")
+    mch_id: str = Field(alias="mchid", max_length=32, description="商户号")
     out_order_no: str = Field(max_length=32, description="商户订单号")
     service_id: str = Field(max_length=32, description="服务ID")
     order_id: str = Field(max_length=128, description="微信支付服务订单号")
@@ -175,8 +177,8 @@ class CompleteLocation(BaseResponse):
 
 
 class CompleteResponse(BaseResponse):
-    appid: str = Field(max_length=32, description="公众账号ID")
-    mchid: str = Field(max_length=32, description="商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="公众账号ID")
+    mch_id: str = Field(alias="mchid", max_length=32, description="商户号")
     out_order_no: str = Field(max_length=32, description="商户服务订单号")
     service_id: str = Field(max_length=32, description="服务ID")
     service_introduction: str = Field(max_length=20, description="服务信息")
@@ -251,8 +253,8 @@ class UpdateAmountCollection(BaseResponse):
 class UpdateAmountResponse(_OrderWithPostPayments):
     out_order_no: str = Field(max_length=32, description="商户服务订单号")
     service_id: str = Field(max_length=32, description="服务ID")
-    appid: str = Field(max_length=32, description="公众账号ID")
-    mchid: str = Field(max_length=32, description="商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="公众账号ID")
+    mch_id: str = Field(alias="mchid", max_length=32, description="商户号")
     service_introduction: str = Field(max_length=20, description="服务信息")
     state: str = Field(max_length=32, description="服务订单状态")
     state_description: Optional[str] = Field(
@@ -300,8 +302,8 @@ class SyncCollection(BaseResponse):
 class SyncResponse(_OrderWithPostPayments):
     out_order_no: str = Field(max_length=32, description="商户服务订单号")
     service_id: str = Field(max_length=32, description="服务ID")
-    appid: str = Field(max_length=32, description="服务商公众号ID")
-    mchid: str = Field(max_length=32, description="服务商商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="服务商公众号ID")
+    mch_id: str = Field(alias="mchid", max_length=32, description="服务商商户号")
     service_introduction: str = Field(max_length=20, description="服务信息")
     state: str = Field(max_length=32, description="服务订单状态")
     state_description: Optional[str] = Field(
@@ -321,13 +323,15 @@ class SyncResponse(_OrderWithPostPayments):
     location: Optional[CreateOrderLocation] = Field(None, description="服务位置")
     attach: Optional[str] = Field(None, max_length=256, description="附加数据")
     notify_url: Optional[str] = Field(None, max_length=256, description="商户回调地址")
-    openid: str = Field(max_length=128, description="服务商公众号下的用户标识")
+    open_id: str = Field(
+        alias="openid", max_length=128, description="服务商公众号下的用户标识"
+    )
     order_id: str = Field(max_length=64, description="微信支付服务订单号")
 
 
 class CreateOrderRequest(BaseRequest):
     out_order_no: str = Field(description="商户服务订单号。")
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: str = Field(description="服务ID。")
     service_introduction: str = Field(description="服务信息。")
     post_payments: Optional[List[JSONValue]] = Field(None, description="后付费项目。")
@@ -342,13 +346,13 @@ class CreateOrderRequest(BaseRequest):
 
 
 class CancelRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: Optional[str] = Field(None, description="服务ID。")
     reason: str = Field(description="撤销原因。")
 
 
 class CompleteRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: str = Field(description="服务ID。")
     post_payments: List[JSONValue] = Field(description="后付费项目。")
     post_discounts: Optional[List[JSONValue]] = Field(None, description="商户优惠。")
@@ -361,7 +365,7 @@ class CompleteRequest(BaseRequest):
 
 
 class UpdateAmountRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: str = Field(description="服务ID。")
     post_payments: List[JSONValue] = Field(description="后付费项目。")
     post_discounts: Optional[List[JSONValue]] = Field(
@@ -373,7 +377,7 @@ class UpdateAmountRequest(BaseRequest):
 
 
 class SyncRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: str = Field(description="服务ID。")
     type: str = Field(description="场景类型。")
     detail: JSONObject = Field(description="内容信息详情。")

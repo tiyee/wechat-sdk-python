@@ -2,11 +2,12 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
+from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.message import (
     RecallBody,
+    SendBody,
     SendResponse,
     UpdateTemplateCardBody,
     UpdateTemplateCardResponse,
@@ -19,7 +20,7 @@ class MessageAPI(WorkAPI):
 
         该接口用于撤回应用消息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RecallBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -33,14 +34,16 @@ class MessageAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def send(self, *, debug: Optional[int] = None, **fields: JSONValue) -> SendResponse:
+    def send(
+        self, *, debug: Optional[int] = None, **fields: Unpack[SendBody]
+    ) -> SendResponse:
         """接口英文名：send
 
         该接口用于向指定成员、部门或标签发送应用消息。
 
         :type debug: Optional[int]
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
+        :type fields: Unpack[SendBody]
         :returns: SendResponse 对象，保留微信返回的业务字段。
         :rtype: SendResponse
 
@@ -50,7 +53,7 @@ class MessageAPI(WorkAPI):
             "POST",
             "/cgi-bin/message/send",
             params={"debug": debug},
-            json=fields,
+            json=self._checked_body(SendBody, fields),
             result_processor=response_parser(SendResponse),
         )
 
@@ -61,7 +64,7 @@ class MessageAPI(WorkAPI):
 
         该接口用于更新模版卡片消息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateTemplateCardBody]
         :returns: UpdateTemplateCardResponse 对象，保留微信返回的业务字段。
         :rtype: UpdateTemplateCardResponse

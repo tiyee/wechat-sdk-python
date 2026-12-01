@@ -19,7 +19,9 @@ class GetPartnershipsParams(BaseRequest):
 
 class BuildPartner(BaseResponse):
     type: str = Field(description="合作方类别")
-    appid: Optional[str] = Field(None, max_length=32, description="合作方Appid")
+    app_id: Optional[str] = Field(
+        None, alias="appid", max_length=32, description="合作方Appid"
+    )
     merchant_id: Optional[str] = Field(None, max_length=15, description="合作方商户ID")
 
 

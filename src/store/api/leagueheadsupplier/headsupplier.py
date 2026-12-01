@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.headsupplier import (
@@ -16,14 +16,15 @@ from wechat_sdk.store.models.leagueheadsupplier.headsupplier import (
 
 
 class HeadSupplierAPI(StoreAPI):
+    @renamed_keywords(appid="app_id")
     @validate_request
-    def get_shop(self, *, appid: str) -> GetShopResponse:
+    def get_shop(self, *, app_id: str) -> GetShopResponse:
         """接口英文名：getshop
 
         该接口用于获取合作小店详情。
 
-        :param appid: 小店的appid。
-        :type appid: str
+        :param app_id: 小店的appid。
+        :type app_id: str
         :returns: GetShopResponse 对象中的 shop_detail 表示小店详情。
         :rtype: GetShopResponse
 
@@ -32,7 +33,7 @@ class HeadSupplierAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/shop/get",
-            json=GetShopRequest(appid=appid).to_payload(),
+            json=GetShopRequest(appid=app_id).to_payload(),
             result_processor=response_parser(GetShopResponse),
         )
 
@@ -62,14 +63,15 @@ class HeadSupplierAPI(StoreAPI):
             result_processor=response_parser(GetShopListResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
-    def get_shop_lock_time(self, *, shop_appid: str) -> GetShopLockTimeResponse:
+    def get_shop_lock_time(self, *, shop_app_id: str) -> GetShopLockTimeResponse:
         """接口英文名：getshoplocktime
 
         该接口用于获取店铺自定义的推广锁客时效。
 
-        :param shop_appid: 指定查询的店铺。
-        :type shop_appid: str
+        :param shop_app_id: 指定查询的店铺。
+        :type shop_app_id: str
         :returns: GetShopLockTimeResponse 对象，包含 shopsetting_product_click_lock_day、shopsetting_product_order_lock_day、shopsetting_content_click_lock_day、shopsetting_content_order_lock_day 等字段。
         :rtype: GetShopLockTimeResponse
 
@@ -78,17 +80,20 @@ class HeadSupplierAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/league/headsupplier/lockcustomertime/getlocktime",
-            json=GetShopLockTimeRequest(shop_appid=shop_appid).to_payload(),
+            json=GetShopLockTimeRequest(shop_appid=shop_app_id).to_payload(),
             result_processor=response_parser(GetShopLockTimeResponse),
         )
 
+    @renamed_keywords(
+        to_shop_appid="to_shop_app_id", to_head_supplier_appid="to_head_supplier_app_id"
+    )
     @validate_request
     def update_hs_relation(
         self,
         *,
         object_type: int,
-        to_shop_appid: Optional[str] = None,
-        to_head_supplier_appid: Optional[str] = None,
+        to_shop_app_id: Optional[str] = None,
+        to_head_supplier_app_id: Optional[str] = None,
         hs_update_type: Optional[int] = None,
         shop_update_type: Optional[int] = None,
     ) -> StatusResponse:
@@ -98,10 +103,10 @@ class HeadSupplierAPI(StoreAPI):
 
         :param object_type: 对象类型 1: 机构 2: 店铺。
         :type object_type: int
-        :param to_shop_appid: 对象类型为店铺时，必填。
-        :type to_shop_appid: Optional[str]
-        :param to_head_supplier_appid: 对象类型为机构时，必填。
-        :type to_head_supplier_appid: Optional[str]
+        :param to_shop_app_id: 对象类型为店铺时，必填。
+        :type to_shop_app_id: Optional[str]
+        :param to_head_supplier_app_id: 对象类型为机构时，必填。
+        :type to_head_supplier_app_id: Optional[str]
         :param hs_update_type: 对象类型为机构时，必填 1: 邀请 2: 通过 3: 不通过 4: 取消邀请 5: 取消合作。
         :type hs_update_type: Optional[int]
         :param shop_update_type: 对象类型为店铺时，必填 1: 结束合作 2: 拒绝 3: 通过。
@@ -116,8 +121,8 @@ class HeadSupplierAPI(StoreAPI):
             "/channels/ec/league/headsupplier/headsupplierrelation/update",
             json=UpdateHsRelationRequest(
                 object_type=object_type,
-                to_shop_appid=to_shop_appid,
-                to_head_supplier_appid=to_head_supplier_appid,
+                to_shop_appid=to_shop_app_id,
+                to_head_supplier_appid=to_head_supplier_app_id,
                 hs_update_type=hs_update_type,
                 shop_update_type=shop_update_type,
             ).to_payload(),

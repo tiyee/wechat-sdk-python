@@ -26,7 +26,7 @@ class PublicmailAPI(WorkAPI):
 
         该接口用于创建公共邮箱。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -45,7 +45,7 @@ class PublicmailAPI(WorkAPI):
 
         该接口用于删除公共邮箱。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -64,7 +64,7 @@ class PublicmailAPI(WorkAPI):
 
         该接口用于删除客户端专用密码。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteAuthCodeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -83,7 +83,7 @@ class PublicmailAPI(WorkAPI):
 
         该接口用于获取公共邮箱详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetBody]
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -104,7 +104,7 @@ class PublicmailAPI(WorkAPI):
 
         该接口用于获取客户端专用密码列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAuthCodeListBody]
         :returns: GetAuthCodeListResponse 对象，保留微信返回的业务字段。
         :rtype: GetAuthCodeListResponse
@@ -142,7 +142,7 @@ class PublicmailAPI(WorkAPI):
 
         该接口用于更新公共邮箱。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
         :returns: UpdateResponse 对象，保留微信返回的业务字段。
         :rtype: UpdateResponse

@@ -61,7 +61,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于新增指定人。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileAclAddBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -80,7 +80,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于删除指定人。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileAclDelBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -99,7 +99,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于新建文件/微文档。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileCreateBody]
         :returns: FileCreateResponse 对象，保留微信返回的业务字段。
         :rtype: FileCreateResponse
@@ -118,7 +118,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于删除文件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileDeleteBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -137,7 +137,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于下载文件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileDownloadBody]
         :returns: FileDownloadResponse 对象，保留微信返回的业务字段。
         :rtype: FileDownloadResponse
@@ -148,7 +148,7 @@ class WedriveAPI(WorkAPI):
             "POST",
             "/cgi-bin/wedrive/file_download",
             json=self._checked_body(
-                FileDownloadBody, fields, any_of=("fileid", "selected_ticket")
+                FileDownloadBody, fields, any_of=("file_id", "selected_ticket")
             ),
             result_processor=self._downloads(
                 response_parser(FileDownloadResponse), "download_url"
@@ -160,7 +160,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于获取微盘文件信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileInfoBody]
         :returns: FileInfoResponse 对象，保留微信返回的业务字段。
         :rtype: FileInfoResponse
@@ -179,7 +179,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于获取文件列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileListBody]
         :returns: FileListResponse 对象，保留微信返回的业务字段。
         :rtype: FileListResponse
@@ -198,7 +198,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于移动文件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileMoveBody]
         :returns: FileMoveResponse 对象，保留微信返回的业务字段。
         :rtype: FileMoveResponse
@@ -217,7 +217,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于重命名文件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileRenameBody]
         :returns: FileRenameResponse 对象，保留微信返回的业务字段。
         :rtype: FileRenameResponse
@@ -238,7 +238,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于修改文件安全设置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileSecureSettingBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -257,7 +257,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于设置微盘文件的分享权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileSettingBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -276,7 +276,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于获取分享链接。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileShareBody]
         :returns: FileShareResponse 对象，保留微信返回的业务字段。
         :rtype: FileShareResponse
@@ -295,7 +295,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于上传文件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileUploadBody]
         :returns: FileUploadResponse 对象，保留微信返回的业务字段。
         :rtype: FileUploadResponse
@@ -308,7 +308,7 @@ class WedriveAPI(WorkAPI):
             json=self._checked_body(
                 FileUploadBody,
                 fields,
-                required=("spaceid", "fatherid")
+                required=("space_id", "father_id")
                 if fields.get("selected_ticket") is None
                 else (),
             ),
@@ -322,7 +322,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于分块上传完成。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileUploadFinishBody]
         :returns: FileUploadFinishResponse 对象，保留微信返回的业务字段。
         :rtype: FileUploadFinishResponse
@@ -343,7 +343,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于分块上传初始化。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileUploadInitBody]
         :returns: FileUploadInitResponse 对象，保留微信返回的业务字段。
         :rtype: FileUploadInitResponse
@@ -362,7 +362,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于分块上传文件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FileUploadPartBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -383,7 +383,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于获取文件权限信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFilePermissionBody]
         :returns: GetFilePermissionResponse 对象，保留微信返回的业务字段。
         :rtype: GetFilePermissionResponse
@@ -442,7 +442,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于获取空间信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[NewSpaceInfoBody]
         :returns: NewSpaceInfoResponse 对象，保留微信返回的业务字段。
         :rtype: NewSpaceInfoResponse
@@ -461,7 +461,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于添加成员/部门。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SpaceAclAddBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -480,7 +480,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于移除成员/部门。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SpaceAclDelBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -499,7 +499,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于新建空间。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SpaceCreateBody]
         :returns: SpaceCreateResponse 对象，保留微信返回的业务字段。
         :rtype: SpaceCreateResponse
@@ -518,7 +518,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于解散空间。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SpaceDismissBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -537,7 +537,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于获取空间信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SpaceInfoBody]
         :returns: SpaceInfoResponse 对象，保留微信返回的业务字段。
         :rtype: SpaceInfoResponse
@@ -556,7 +556,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于重命名空间。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SpaceRenameBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -575,7 +575,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于修改微盘空间权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SpaceSettingBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -594,7 +594,7 @@ class WedriveAPI(WorkAPI):
 
         该接口用于获取邀请链接。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SpaceShareBody]
         :returns: SpaceShareResponse 对象，保留微信返回的业务字段。
         :rtype: SpaceShareResponse

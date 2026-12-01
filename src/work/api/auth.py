@@ -19,7 +19,7 @@ class AuthAPI(WorkAPI):
 
         仅通讯录同步或自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetTfaInfoBody]
         :returns: GetTfaInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetTfaInfoResponse
@@ -34,14 +34,14 @@ class AuthAPI(WorkAPI):
             result_processor=response_parser(GetTfaInfoResponse),
         )
 
-    def getuserdetail(
+    def get_user_detail(
         self, **fields: Unpack[GetuserdetailBody]
     ) -> GetuserdetailResponse:
         """接口英文名：getuserdetail
 
         该接口用于获取访问用户敏感信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetuserdetailBody]
         :returns: GetuserdetailResponse 对象，保留微信返回的业务字段。
         :rtype: GetuserdetailResponse
@@ -55,7 +55,7 @@ class AuthAPI(WorkAPI):
             result_processor=response_parser(GetuserdetailResponse),
         )
 
-    def getuserinfo(self, *, code: str) -> GetuserinfoResponse:
+    def get_user_info(self, *, code: str) -> GetuserinfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于获取访问用户身份。
@@ -73,3 +73,6 @@ class AuthAPI(WorkAPI):
             allow_retry=False,
             result_processor=response_parser(GetuserinfoResponse),
         )
+
+    getuserdetail = get_user_detail
+    getuserinfo = get_user_info

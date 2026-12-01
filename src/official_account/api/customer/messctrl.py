@@ -1,6 +1,6 @@
 """微信公众号 customer/messctrl 接口。"""
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.customer.messctrl import (
     CloseSessionRequest,
@@ -17,16 +17,17 @@ from ...base_api import OfficialAccountAPI
 
 
 class MessCtrlAPI(OfficialAccountAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
-    def close_session(self, kf_account: str, openid: str) -> StatusResponse:
+    def close_session(self, kf_account: str, open_id: str) -> StatusResponse:
         """接口英文名：closeSession
 
         该接口用于关闭客服与指定用户的会话。
 
         :param kf_account: 完整客服账号，格式为：账号前缀@公众号微信号。
         :type kf_account: str
-        :param openid: 粉丝的openid。
-        :type openid: str
+        :param open_id: 粉丝的openid。
+        :type open_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -39,20 +40,23 @@ class MessCtrlAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/customservice/kfsession/close",
-            json=CloseSessionRequest(kf_account=kf_account, openid=openid).to_payload(),
+            json=CloseSessionRequest(
+                kf_account=kf_account, openid=open_id
+            ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
-    def create_kf_session(self, kf_account: str, openid: str) -> StatusResponse:
+    def create_kf_session(self, kf_account: str, open_id: str) -> StatusResponse:
         """接口英文名：createkfsession
 
         该接口用于为指定用户和客服账号建立会话。
 
         :param kf_account: 完整客服账号，格式为：账号前缀@公众号微信号。
         :type kf_account: str
-        :param openid: 粉丝的openid。
-        :type openid: str
+        :param open_id: 粉丝的openid。
+        :type open_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -66,19 +70,20 @@ class MessCtrlAPI(OfficialAccountAPI):
             "POST",
             "/customservice/kfsession/create",
             json=CreateKfSessionRequest(
-                kf_account=kf_account, openid=openid
+                kf_account=kf_account, openid=open_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
-    def get_kf_session(self, openid: str) -> GetKfSessionResponse:
+    def get_kf_session(self, open_id: str) -> GetKfSessionResponse:
         """接口英文名：getkfsession
 
         该接口用于查询指定用户当前的客服会话状态。
 
-        :param openid: 粉丝的openid。
-        :type openid: str
+        :param open_id: 粉丝的openid。
+        :type open_id: str
         :returns: GetKfSessionResponse 对象，包含 createtime、kf_account。
         :rtype: GetKfSessionResponse
 
@@ -91,7 +96,7 @@ class MessCtrlAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/customservice/kfsession/getsession",
-            params=parse_query(GetKfSessionParams, {"openid": openid}),
+            params=parse_query(GetKfSessionParams, {"openid": open_id}),
             result_processor=response_parser(GetKfSessionResponse),
         )
 

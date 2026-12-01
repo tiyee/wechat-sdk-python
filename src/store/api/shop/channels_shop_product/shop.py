@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_product.shop import (
@@ -50,6 +50,9 @@ from wechat_sdk.store.models.shop.channels_shop_product.shop import (
 
 
 class ShopAPI(StoreAPI):
+    @renamed_keywords(
+        aftersale_desc="after_sale_desc", timing_onsale_info="timing_on_sale_info"
+    )
     @validate_request
     def add_product(
         self,
@@ -71,7 +74,7 @@ class ShopAPI(StoreAPI):
         qualifications: Optional[List[Any]] = None,
         product_qua_infos: Optional[List[JSON]] = None,
         express_info: Optional[JSON] = None,
-        aftersale_desc: Optional[str] = None,
+        after_sale_desc: Optional[str] = None,
         limited_info: Optional[JSON] = None,
         extra_service: Optional[JSON] = None,
         listing: Optional[int] = 0,
@@ -79,7 +82,7 @@ class ShopAPI(StoreAPI):
         size_chart: Optional[JSON] = None,
         hide_in_window: Optional[int] = None,
         release_mode: Optional[int] = None,
-        timing_onsale_info: Optional[JSON] = None,
+        timing_on_sale_info: Optional[JSON] = None,
         head_videos: Optional[JSON] = None,
         spu_deliver_info: Optional[JSON] = None,
         supply_source: Optional[JSON] = None,
@@ -164,8 +167,8 @@ class ShopAPI(StoreAPI):
             - express_type（数值，是否开启“偏远地区中转集运”）
 
         :type express_info: Optional[JSON]
-        :param aftersale_desc: 售后说明。
-        :type aftersale_desc: Optional[str]
+        :param after_sale_desc: 售后说明。
+        :type after_sale_desc: Optional[str]
         :param limited_info: 限购信息。
 
             - period_type（数值）
@@ -199,13 +202,13 @@ class ShopAPI(StoreAPI):
         :type hide_in_window: Optional[int]
         :param release_mode: 发布模式。 0=普通模式，1=极简模式。
         :type release_mode: Optional[int]
-        :param timing_onsale_info: 商品待开售信息。
+        :param timing_on_sale_info: 商品待开售信息。
 
             - status（数值，状态枚举）
             - onsale_time（时间戳，开售时间，秒级时间戳， 0 为未配置时间）
             - is_hide_price（数值，是否隐藏价格）
 
-        :type timing_onsale_info: Optional[JSON]
+        :type timing_on_sale_info: Optional[JSON]
         :param head_videos: 商品头图视频，最多上传 1 个。
 
             - video_url（str，视频链接 url ，请先通过上传接口上传视频获取 url）
@@ -264,7 +267,7 @@ class ShopAPI(StoreAPI):
                 qualifications=qualifications,
                 product_qua_infos=product_qua_infos,
                 express_info=express_info,
-                aftersale_desc=aftersale_desc,
+                aftersale_desc=after_sale_desc,
                 limited_info=limited_info,
                 extra_service=extra_service,
                 skus=skus,
@@ -273,7 +276,7 @@ class ShopAPI(StoreAPI):
                 size_chart=size_chart,
                 hide_in_window=hide_in_window,
                 release_mode=release_mode,
-                timing_onsale_info=timing_onsale_info,
+                timing_onsale_info=timing_on_sale_info,
                 head_videos=head_videos,
                 spu_deliver_info=spu_deliver_info,
                 supply_source=supply_source,
@@ -369,6 +372,9 @@ class ShopAPI(StoreAPI):
             result_processor=response_parser(GetProductListResponse),
         )
 
+    @renamed_keywords(
+        aftersale_desc="after_sale_desc", timing_onsale_info="timing_on_sale_info"
+    )
     @validate_request
     def update_product(
         self,
@@ -390,14 +396,14 @@ class ShopAPI(StoreAPI):
         qualifications: Optional[List[Any]] = None,
         product_qua_infos: Optional[List[JSON]] = None,
         express_info: Optional[JSON] = None,
-        aftersale_desc: Optional[str] = None,
+        after_sale_desc: Optional[str] = None,
         limited_info: Optional[JSON] = None,
         extra_service: Optional[JSON] = None,
         listing: Optional[int] = 0,
         after_sale_info: Optional[JSON] = None,
         size_chart: Optional[JSON] = None,
         hide_in_window: Optional[int] = None,
-        timing_onsale_info: Optional[JSON] = None,
+        timing_on_sale_info: Optional[JSON] = None,
         release_mode: Optional[int] = None,
         head_videos: Optional[JSON] = None,
         spu_deliver_info: Optional[JSON] = None,
@@ -485,8 +491,8 @@ class ShopAPI(StoreAPI):
             - express_type（数值，是否开启“偏远地区中转集运”）
 
         :type express_info: Optional[JSON]
-        :param aftersale_desc: 售后说明。
-        :type aftersale_desc: Optional[str]
+        :param after_sale_desc: 售后说明。
+        :type after_sale_desc: Optional[str]
         :param limited_info: 限购信息。
 
             - period_type（数值）
@@ -518,13 +524,13 @@ class ShopAPI(StoreAPI):
         :type size_chart: Optional[JSON]
         :param hide_in_window: 是否在店铺首页隐藏。 0=不隐藏，1=隐藏。
         :type hide_in_window: Optional[int]
-        :param timing_onsale_info: 商品待开售信息。
+        :param timing_on_sale_info: 商品待开售信息。
 
             - status（数值，状态枚举）
             - onsale_time（时间戳，开售时间，秒级时间戳， 0 为未配置时间）
             - is_hide_price（数值，是否隐藏价格）
 
-        :type timing_onsale_info: Optional[JSON]
+        :type timing_on_sale_info: Optional[JSON]
         :param release_mode: 发布模式。 0=普通模式，1=极简模式。
         :type release_mode: Optional[int]
         :param head_videos: 商品头图视频，最多上传 1 个。
@@ -585,7 +591,7 @@ class ShopAPI(StoreAPI):
                 qualifications=qualifications,
                 product_qua_infos=product_qua_infos,
                 express_info=express_info,
-                aftersale_desc=aftersale_desc,
+                aftersale_desc=after_sale_desc,
                 limited_info=limited_info,
                 extra_service=extra_service,
                 skus=skus,
@@ -593,7 +599,7 @@ class ShopAPI(StoreAPI):
                 after_sale_info=after_sale_info,
                 size_chart=size_chart,
                 hide_in_window=hide_in_window,
-                timing_onsale_info=timing_onsale_info,
+                timing_onsale_info=timing_on_sale_info,
                 release_mode=release_mode,
                 head_videos=head_videos,
                 spu_deliver_info=spu_deliver_info,
@@ -606,6 +612,7 @@ class ShopAPI(StoreAPI):
             result_processor=response_parser(UpdateProductResponse),
         )
 
+    @renamed_keywords(timing_onsale_info="timing_on_sale_info")
     @validate_request
     def update_product_audit_free(
         self,
@@ -618,7 +625,7 @@ class ShopAPI(StoreAPI):
         extra_service: Optional[JSON] = None,
         deliver_method: Optional[int] = 0,
         hide_in_window: Optional[int] = None,
-        timing_onsale_info: Optional[JSON] = None,
+        timing_on_sale_info: Optional[JSON] = None,
         spu_deliver_info: Optional[JSON] = None,
         after_sale_info: Optional[JSON] = None,
         face_activation: Optional[JSON] = None,
@@ -670,13 +677,13 @@ class ShopAPI(StoreAPI):
         :type deliver_method: Optional[int]
         :param hide_in_window: 是否在店铺首页隐藏。 0=不隐藏，1=隐藏。
         :type hide_in_window: Optional[int]
-        :param timing_onsale_info: 商品待开售信息。
+        :param timing_on_sale_info: 商品待开售信息。
 
             - status（数值，状态枚举）
             - onsale_time（时间戳，开售时间，秒级时间戳， 0 为未配置时间）
             - is_hide_price（数值，是否隐藏价格）
 
-        :type timing_onsale_info: Optional[JSON]
+        :type timing_on_sale_info: Optional[JSON]
         :param spu_deliver_info: spu 维度配置全部 sku 预售规则。
 
             - sku_deliver_info（对象，sku 的预售配置）
@@ -711,7 +718,7 @@ class ShopAPI(StoreAPI):
                 extra_service=extra_service,
                 deliver_method=deliver_method,
                 hide_in_window=hide_in_window,
-                timing_onsale_info=timing_onsale_info,
+                timing_onsale_info=timing_on_sale_info,
                 spu_deliver_info=spu_deliver_info,
                 after_sale_info=after_sale_info,
                 face_activation=face_activation,
@@ -847,12 +854,13 @@ class ShopAPI(StoreAPI):
             result_processor=response_parser(GetProductTagLinkResponse),
         )
 
+    @renamed_keywords(qrcode_type="qr_code_type")
     @validate_request
     def get_product_qr_code(
         self,
         *,
         product_id: str,
-        qrcode_type: Optional[int] = 1,
+        qr_code_type: Optional[int] = 1,
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
     ) -> GetProductQrCodeResponse:
@@ -862,8 +870,8 @@ class ShopAPI(StoreAPI):
 
         :param product_id: 商品 ID。
         :type product_id: str
-        :param qrcode_type: 二维码类型，缺省值为 1。1=二维码，2=标准物料，3=送礼物物料。
-        :type qrcode_type: Optional[int]
+        :param qr_code_type: 二维码类型，缺省值为 1。1=二维码，2=标准物料，3=送礼物物料。
+        :type qr_code_type: Optional[int]
         :param wecom_corp_id: 小店通过关联账号绑定的企业微信 id ，获取方式见获取关联账号企微 id。
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员 id ，获取方式见获取关联账号企微 id。
@@ -878,19 +886,20 @@ class ShopAPI(StoreAPI):
             "/channels/ec/product/qrcode/get",
             json=GetProductQrCodeRequest(
                 product_id=product_id,
-                qrcode_type=qrcode_type,
+                qrcode_type=qr_code_type,
                 wecom_corp_id=wecom_corp_id,
                 wecom_user_id=wecom_user_id,
             ).to_payload(),
             result_processor=response_parser(GetProductQrCodeResponse),
         )
 
+    @renamed_keywords(from_appid="from_app_id")
     @validate_request
     def get_product_scheme(
         self,
         *,
         product_id: str,
-        from_appid: str,
+        from_app_id: str,
         expire: int,
         ext_info: Optional[str] = None,
     ) -> GetProductSchemeResponse:
@@ -900,8 +909,8 @@ class ShopAPI(StoreAPI):
 
         :param product_id: 商品 ID。
         :type product_id: str
-        :param from_appid: 来源 appid。
-        :type from_appid: str
+        :param from_app_id: 来源 appid。
+        :type from_app_id: str
         :param expire: 过期时间，单位秒。
         :type expire: int
         :param ext_info: 附加信息。
@@ -916,7 +925,7 @@ class ShopAPI(StoreAPI):
             "/channels/ec/product/scheme/get",
             json=GetProductSchemeRequest(
                 product_id=product_id,
-                from_appid=from_appid,
+                from_appid=from_app_id,
                 expire=expire,
                 ext_info=ext_info,
             ).to_payload(),

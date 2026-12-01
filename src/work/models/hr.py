@@ -12,8 +12,10 @@ class StaffFieldOption(BaseResponse):
 
 class StaffField(BaseResponse):
     # The response example uses fieldid; the field table also lists field_id.
-    fieldid: int = Field(
-        validation_alias=AliasChoices("fieldid", "field_id"), description="员工字段 ID"
+    field_id: int = Field(
+        alias="fieldid",
+        validation_alias=AliasChoices("fieldid", "field_id"),
+        description="员工字段 ID",
     )
     field_name: str = Field(description="字段名称")
     field_type: int = Field(description="字段类型")

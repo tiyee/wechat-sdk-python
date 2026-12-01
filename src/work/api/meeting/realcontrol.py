@@ -26,7 +26,7 @@ class RealcontrolAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CloseScreenShareBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -48,7 +48,7 @@ class RealcontrolAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DismissBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -63,14 +63,14 @@ class RealcontrolAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def kickout_users(self, **fields: Unpack[KickoutUsersBody]) -> StatusResponse:
+    def kick_out_users(self, **fields: Unpack[KickoutUsersBody]) -> StatusResponse:
         """接口英文名：kickout_users
 
         该接口用于移出成员。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[KickoutUsersBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -94,7 +94,7 @@ class RealcontrolAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ManageWaitingRoomUsersBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -116,7 +116,7 @@ class RealcontrolAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[MuteUserBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -138,7 +138,7 @@ class RealcontrolAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -153,14 +153,14 @@ class RealcontrolAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def set_cohost(self, **fields: Unpack[SetCohostBody]) -> StatusResponse:
+    def set_co_host(self, **fields: Unpack[SetCohostBody]) -> StatusResponse:
         """接口英文名：set_cohost
 
         该接口用于管理联席主持人。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetCohostBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -182,7 +182,7 @@ class RealcontrolAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetNicknamesBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -206,7 +206,7 @@ class RealcontrolAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SwitchUserVideoBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -220,3 +220,6 @@ class RealcontrolAPI(WorkAPI):
             unsupported=("customized", "third-party"),
             result_processor=response_parser(StatusResponse),
         )
+
+    kickout_users = kick_out_users
+    set_cohost = set_co_host

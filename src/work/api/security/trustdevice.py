@@ -24,7 +24,7 @@ class TrustdeviceAPI(WorkAPI):
 
         该接口用于确认为可信设备。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ApproveBody]
         :returns: ApproveResponse 对象，保留微信返回的业务字段。
         :rtype: ApproveResponse
@@ -43,7 +43,7 @@ class TrustdeviceAPI(WorkAPI):
 
         该接口用于删除设备信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -62,7 +62,7 @@ class TrustdeviceAPI(WorkAPI):
 
         该接口用于获取成员使用设备。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetByUserBody]
         :returns: GetByUserResponse 对象，保留微信返回的业务字段。
         :rtype: GetByUserResponse
@@ -81,7 +81,7 @@ class TrustdeviceAPI(WorkAPI):
 
         该接口用于导入可信企业设备。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ImportBody]
         :returns: ImportResponse 对象，保留微信返回的业务字段。
         :rtype: ImportResponse
@@ -100,7 +100,7 @@ class TrustdeviceAPI(WorkAPI):
 
         该接口用于获取设备信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListBody]
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
@@ -119,7 +119,7 @@ class TrustdeviceAPI(WorkAPI):
 
         该接口用于驳回可信设备申请。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RejectBody]
         :returns: RejectResponse 对象，保留微信返回的业务字段。
         :rtype: RejectResponse

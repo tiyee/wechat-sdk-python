@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,13 +10,13 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class CancelBody(TypedDict, total=False):
     """取消网络研讨会的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class CreateBody(TypedDict, total=False):
     """创建网络研讨会的 JSON 业务字段。"""
 
-    admin_userid: Required[str]
+    admin_user_id: Required[Annotated[str, Field(alias="admin_userid")]]
     title: Required[str]
     sponsor: str
     start_time: Required[str]
@@ -41,7 +41,9 @@ class CreateResponse(StatusResponse):
     """创建网络研讨会的返回字段。"""
 
     title: Optional[str] = Field(None, description="网络研讨会主题")
-    meetingid: Optional[str] = Field(None, description="网络研讨会ID")
+    meeting_id: Optional[str] = Field(
+        None, alias="meetingid", description="网络研讨会ID"
+    )
     meeting_code: Optional[str] = Field(None, description="网络研讨会的会议号")
     start_time: Optional[str] = Field(None, description="会议开始时间戳（单位秒）")
     end_time: Optional[str] = Field(None, description="会议结束时间戳（单位秒）")
@@ -56,14 +58,16 @@ class CreateResponse(StatusResponse):
 class GetBody(TypedDict, total=False):
     """获取网络研讨会详情的 JSON 业务字段。"""
 
-    meetingid: str
+    meeting_id: Annotated[str, Field(alias="meetingid")]
     meeting_code: str
 
 
 class GetResponse(StatusResponse):
     """获取网络研讨会详情的返回字段。"""
 
-    meetingid: Optional[str] = Field(None, description="网络研讨会ID")
+    meeting_id: Optional[str] = Field(
+        None, alias="meetingid", description="网络研讨会ID"
+    )
     title: JSONValue = Field(None, description="title")
     sponsor: Optional[str] = Field(None, description="主办方名称")
     start_time: Optional[str] = Field(None, description="会议开始时间戳（单位秒）")
@@ -106,7 +110,7 @@ class GetResponse(StatusResponse):
 class ListGuestBody(TypedDict, total=False):
     """获取网络研讨会嘉宾列表的 JSON 业务字段。"""
 
-    meetingid: str
+    meeting_id: Annotated[str, Field(alias="meetingid")]
     meeting_code: str
 
 
@@ -119,7 +123,7 @@ class ListGuestResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """修改网络研讨会的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     title: Required[str]
     sponsor: str
     start_time: Required[str]
@@ -143,14 +147,14 @@ class UpdateBody(TypedDict, total=False):
 class UpdateGuestListBody(TypedDict, total=False):
     """更新网络研讨会嘉宾列表的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     guests: Required[list[JSONObject]]
 
 
 class UpdateWarmUpBody(TypedDict, total=False):
     """管理网络研讨会暖场配置的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     warm_up_picture: str
     warm_up_video: str
     allow_attendees_invite_others: bool

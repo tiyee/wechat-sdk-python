@@ -1,3 +1,6 @@
+from typing import Annotated
+
+from pydantic import Field
 from typing_extensions import Required, TypedDict
 
 from wechat_sdk.core.models import JSONObject, JSONValue
@@ -7,14 +10,14 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class CloseScreenShareBody(TypedDict, total=False):
     """关闭成员屏幕共享的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     operated_user: Required[JSONObject]
 
 
 class DismissBody(TypedDict, total=False):
     """结束会议的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     force_dismiss: int
     retrieve_code: int
 
@@ -22,7 +25,7 @@ class DismissBody(TypedDict, total=False):
 class KickoutUsersBody(TypedDict, total=False):
     """移出成员的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     allow_rejoin: Required[bool]
     operated_users: Required[list[JSONObject]]
 
@@ -30,7 +33,7 @@ class KickoutUsersBody(TypedDict, total=False):
 class ManageWaitingRoomUsersBody(TypedDict, total=False):
     """管理等候室成员的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     operate_type: Required[int]
     allow_rejoin: bool
     operated_users: Required[list[JSONObject]]
@@ -39,7 +42,7 @@ class ManageWaitingRoomUsersBody(TypedDict, total=False):
 class MuteUserBody(TypedDict, total=False):
     """静音成员的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     option: Required[JSONValue]
     operated_user: Required[JSONObject]
 
@@ -47,7 +50,7 @@ class MuteUserBody(TypedDict, total=False):
 class SetBody(TypedDict, total=False):
     """管理会中设置的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     mute_all: bool
     allow_unmute_self: bool
     enable_enter_mute: int
@@ -63,7 +66,7 @@ class SetBody(TypedDict, total=False):
 class SetCohostBody(TypedDict, total=False):
     """管理联席主持人的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     action: Required[bool]
     operated_user: JSONObject
 
@@ -71,13 +74,13 @@ class SetCohostBody(TypedDict, total=False):
 class SetNicknamesBody(TypedDict, total=False):
     """修改成员在会中显示的昵称的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     operated_users: list[JSONValue]
 
 
 class SwitchUserVideoBody(TypedDict, total=False):
     """关闭或开启成员视频的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     video: bool
     operated_user: Required[JSONObject]

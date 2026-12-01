@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -19,7 +21,7 @@ class AddContactWayBody(TypedDict, total=False):
     is_temp: JSONValue
     expires_in: JSONValue
     chat_expires_in: JSONValue
-    unionid: JSONValue
+    union_id: Annotated[JSONValue, Field(alias="unionid")]
     is_exclusive: JSONValue
     mark_source: JSONValue
     conclusions: JSONObject
@@ -39,7 +41,7 @@ class AddCorpTagBody(TypedDict, total=False):
     group_name: JSONValue
     order: JSONValue
     tag: list[JSONValue]
-    agentid: JSONValue
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
 
 
 class AddCorpTagResponse(StatusResponse):
@@ -88,8 +90,8 @@ class AddMomentTaskBody(TypedDict, total=False):
 class AddMomentTaskResponse(StatusResponse):
     """创建发表任务的返回字段。"""
 
-    jobid: JSONValue = Field(
-        None, description="异步任务id，最大长度为64字节，24小时有效"
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="异步任务id，最大长度为64字节，24小时有效"
     )
 
 
@@ -97,7 +99,7 @@ class AddMsgTemplateBody(TypedDict, total=False):
     """创建企业群发的 JSON 业务字段。"""
 
     chat_type: JSONValue
-    external_userid: list[JSONValue]
+    external_user_id: Annotated[list[JSONValue], Field(alias="external_userid")]
     chat_id_list: list[JSONValue]
     tag_filter: JSONObject
     sender: JSONValue
@@ -112,8 +114,8 @@ class AddMsgTemplateResponse(StatusResponse):
     fail_list: JSONValue = Field(
         None, description="无效或无法发送的external_userid或chatid列表"
     )
-    msgid: JSONValue = Field(
-        None, description="企业群发消息的id，可用于获取群发消息发送结果"
+    msg_id: JSONValue = Field(
+        None, alias="msgid", description="企业群发消息的id，可用于获取群发消息发送结果"
     )
 
 
@@ -178,7 +180,7 @@ class BatchToExternalUseridResponse(StatusResponse):
 class CancelGroupmsgSendBody(TypedDict, total=False):
     """停止企业群发的 JSON 业务字段。"""
 
-    msgid: Required[JSONValue]
+    msg_id: Required[Annotated[JSONValue, Field(alias="msgid")]]
 
 
 class CancelMomentTaskBody(TypedDict, total=False):
@@ -190,8 +192,8 @@ class CancelMomentTaskBody(TypedDict, total=False):
 class CheckFollowUserBody(TypedDict, total=False):
     """检查用户是否配置了客户联系功能使用权限的 JSON 业务字段。"""
 
-    userid: list[JSONValue]
-    partyid: list[JSONValue]
+    user_id: Annotated[list[JSONValue], Field(alias="userid")]
+    party_id: Annotated[list[JSONValue], Field(alias="partyid")]
 
 
 class CheckFollowUserResponse(StatusResponse):
@@ -204,8 +206,8 @@ class CheckFollowUserResponse(StatusResponse):
 class CloseTempChatBody(TypedDict, total=False):
     """结束临时会话的 JSON 业务字段。"""
 
-    userid: Required[JSONValue]
-    external_userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
 
 
 class ContactListBody(TypedDict, total=False):
@@ -228,7 +230,7 @@ class ContactListResponse(StatusResponse):
 class ConvertToOpenidBody(TypedDict, total=False):
     """外部联系人openid转换的 JSON 业务字段。"""
 
-    external_userid: Required[JSONValue]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
 
 
 class CustomerAcquisitionQuotaResponse(StatusResponse):
@@ -250,7 +252,7 @@ class DelCorpTagBody(TypedDict, total=False):
 
     tag_id: list[JSONValue]
     group_id: list[JSONValue]
-    agentid: JSONValue
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
 
 
 class DelFollowRuleBody(TypedDict, total=False):
@@ -284,7 +286,7 @@ class EditCorpTagBody(TypedDict, total=False):
     id: Required[JSONValue]
     name: JSONValue
     order: JSONValue
-    agentid: JSONValue
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
 
 
 class EditFollowRuleBody(TypedDict, total=False):
@@ -306,7 +308,7 @@ class EditStrategyTagBody(TypedDict, total=False):
 class EditSubscriberBody(TypedDict, total=False):
     """编辑已关注「学校通知」的家长的 JSON 业务字段。"""
 
-    external_userid: Required[JSONValue]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
     tag_id: list[JSONValue]
     remark: JSONValue
     remark_mobiles: list[JSONValue]
@@ -315,14 +317,16 @@ class EditSubscriberBody(TypedDict, total=False):
 class FromServiceExternalUseridBody(TypedDict, total=False):
     """external_userid转换的 JSON 业务字段。"""
 
-    external_userid: Required[JSONValue]
-    source_agentid: Required[JSONValue]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
+    source_agent_id: Required[Annotated[JSONValue, Field(alias="source_agentid")]]
 
 
 class FromServiceExternalUseridResponse(StatusResponse):
     """external_userid转换的返回字段。"""
 
-    external_userid: JSONValue = Field(None, description="企业主体的external_userid")
+    external_user_id: JSONValue = Field(
+        None, alias="external_userid", description="企业主体的external_userid"
+    )
 
 
 class GetContactWayBody(TypedDict, total=False):
@@ -383,8 +387,8 @@ class GetGroupmsgListV2Response(StatusResponse):
 class GetGroupmsgSendResultBody(TypedDict, total=False):
     """获取企业群发成员执行结果的 JSON 业务字段。"""
 
-    msgid: Required[JSONValue]
-    userid: Required[JSONValue]
+    msg_id: Required[Annotated[JSONValue, Field(alias="msgid")]]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
     limit: JSONValue
     cursor: JSONValue
 
@@ -402,7 +406,7 @@ class GetGroupmsgSendResultResponse(StatusResponse):
 class GetGroupmsgTaskBody(TypedDict, total=False):
     """获取群发成员发送任务列表的 JSON 业务字段。"""
 
-    msgid: Required[JSONValue]
+    msg_id: Required[Annotated[JSONValue, Field(alias="msgid")]]
     limit: JSONValue
     cursor: JSONValue
 
@@ -439,7 +443,7 @@ class GetMomentCommentsBody(TypedDict, total=False):
     """获取客户朋友圈的互动数据的 JSON 业务字段。"""
 
     moment_id: Required[JSONValue]
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
 
 
 class GetMomentCommentsResponse(StatusResponse):
@@ -453,7 +457,7 @@ class GetMomentCustomerListBody(TypedDict, total=False):
     """获取客户朋友圈发表时选择的可见范围的 JSON 业务字段。"""
 
     moment_id: Required[JSONValue]
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
     cursor: JSONValue
     limit: JSONValue
 
@@ -493,7 +497,7 @@ class GetMomentSendResultBody(TypedDict, total=False):
     """获取客户朋友圈发表后的可见客户列表的 JSON 业务字段。"""
 
     moment_id: Required[JSONValue]
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
     cursor: JSONValue
     limit: JSONValue
 
@@ -542,14 +546,20 @@ class GetMomentTaskResultResponse(StatusResponse):
 class GetNewExternalUseridBody(TypedDict, total=False):
     """转换external_userid的 JSON 业务字段。"""
 
-    external_userid_list: Required[list[JSONValue]]
+    external_user_id_list: Required[
+        Annotated[list[JSONValue], Field(alias="external_userid_list")]
+    ]
 
 
 class GetNewExternalUseridResponse(StatusResponse):
     """转换external_userid的返回字段。"""
 
-    external_userid: JSONValue = Field(None, description="external_userid")
-    new_external_userid: JSONValue = Field(None, description="新外部联系人id")
+    external_user_id: JSONValue = Field(
+        None, alias="external_userid", description="external_userid"
+    )
+    new_external_user_id: JSONValue = Field(
+        None, alias="new_external_userid", description="新外部联系人id"
+    )
 
 
 class GetPendingSubsciberBody(TypedDict, total=False):
@@ -627,9 +637,15 @@ class GetSubscribeModeResponse(StatusResponse):
 class GetSubscribeQrCodeResponse(StatusResponse):
     """获取「学校通知」二维码的返回字段。"""
 
-    qrcode_big: JSONValue = Field(None, description="1200px的大尺寸二维码")
-    qrcode_middle: JSONValue = Field(None, description="430px的中尺寸二维码")
-    qrcode_thumb: JSONValue = Field(None, description="258px的小尺寸二维码")
+    qr_code_big: JSONValue = Field(
+        None, alias="qrcode_big", description="1200px的大尺寸二维码"
+    )
+    qr_code_middle: JSONValue = Field(
+        None, alias="qrcode_middle", description="430px的中尺寸二维码"
+    )
+    qr_code_thumb: JSONValue = Field(
+        None, alias="qrcode_thumb", description="258px的小尺寸二维码"
+    )
 
 
 class GetUnassignedListBody(TypedDict, total=False):
@@ -654,8 +670,8 @@ class GetUnassignedListResponse(StatusResponse):
 class GetUserBehaviorDataBody(TypedDict, total=False):
     """获取「联系客户统计」数据的 JSON 业务字段。"""
 
-    userid: list[JSONValue]
-    partyid: list[JSONValue]
+    user_id: Annotated[list[JSONValue], Field(alias="userid")]
+    party_id: Annotated[list[JSONValue], Field(alias="partyid")]
     start_time: Required[JSONValue]
     end_time: Required[JSONValue]
 
@@ -712,7 +728,9 @@ class ListPendingSubsciberResponse(StatusResponse):
 class ListResponse(StatusResponse):
     """获取客户列表的返回字段。"""
 
-    external_userid: JSONValue = Field(None, description="外部联系人的userid列表")
+    external_user_id: JSONValue = Field(
+        None, alias="external_userid", description="外部联系人的userid列表"
+    )
 
 
 class ListSubscriberBody(TypedDict, total=False):
@@ -734,8 +752,8 @@ class ListSubscriberResponse(StatusResponse):
 class MarkTagBody(TypedDict, total=False):
     """编辑客户企业标签的 JSON 业务字段。"""
 
-    userid: Required[JSONValue]
-    external_userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
     add_tag: list[JSONValue]
     remove_tag: list[JSONValue]
 
@@ -743,31 +761,33 @@ class MarkTagBody(TypedDict, total=False):
 class OpengidToChatidBody(TypedDict, total=False):
     """客户群opengid转换的 JSON 业务字段。"""
 
-    opengid: Required[JSONValue]
+    open_gid: Required[Annotated[JSONValue, Field(alias="opengid")]]
 
 
 class RemarkBody(TypedDict, total=False):
     """修改客户备注信息的 JSON 业务字段。"""
 
-    userid: Required[JSONValue]
-    external_userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
     remark: JSONValue
     description: JSONValue
     remark_company: JSONValue
     remark_mobiles: list[JSONValue]
-    remark_pic_mediaid: JSONValue
+    remark_pic_media_id: Annotated[JSONValue, Field(alias="remark_pic_mediaid")]
 
 
 class RemindGroupmsgSendBody(TypedDict, total=False):
     """提醒成员群发的 JSON 业务字段。"""
 
-    msgid: Required[JSONValue]
+    msg_id: Required[Annotated[JSONValue, Field(alias="msgid")]]
 
 
 class RemoveSubscriberBody(TypedDict, total=False):
     """移除已关注「学校通知」的家长的 JSON 业务字段。"""
 
-    external_userid: Required[list[JSONValue]]
+    external_user_id: Required[
+        Annotated[list[JSONValue], Field(alias="external_userid")]
+    ]
 
 
 class SendWelcomeMsgBody(TypedDict, total=False):
@@ -787,23 +807,25 @@ class SetSubscribeModeBody(TypedDict, total=False):
 class ToServiceExternalUseridBody(TypedDict, total=False):
     """代开发应用external_userid转换的 JSON 业务字段。"""
 
-    external_userid: Required[JSONValue]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
 
 
 class TransferBody(TypedDict, total=False):
     """离职成员的外部联系人再分配的 JSON 业务字段。"""
 
-    external_userid: Required[JSONValue]
-    handover_userid: Required[JSONValue]
-    takeover_userid: Required[JSONValue]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
+    handover_user_id: Required[Annotated[JSONValue, Field(alias="handover_userid")]]
+    takeover_user_id: Required[Annotated[JSONValue, Field(alias="takeover_userid")]]
 
 
 class TransferCustomerBody(TypedDict, total=False):
     """分配在职成员的客户的 JSON 业务字段。"""
 
-    handover_userid: Required[JSONValue]
-    takeover_userid: Required[JSONValue]
-    external_userid: Required[list[JSONValue]]
+    handover_user_id: Required[Annotated[JSONValue, Field(alias="handover_userid")]]
+    takeover_user_id: Required[Annotated[JSONValue, Field(alias="takeover_userid")]]
+    external_user_id: Required[
+        Annotated[list[JSONValue], Field(alias="external_userid")]
+    ]
     transfer_success_msg: JSONValue
 
 
@@ -816,8 +838,8 @@ class TransferCustomerResponse(StatusResponse):
 class TransferResultBody(TypedDict, total=False):
     """查询客户接替状态的 JSON 业务字段。"""
 
-    handover_userid: Required[JSONValue]
-    takeover_userid: Required[JSONValue]
+    handover_user_id: Required[Annotated[JSONValue, Field(alias="handover_userid")]]
+    takeover_user_id: Required[Annotated[JSONValue, Field(alias="takeover_userid")]]
     cursor: JSONValue
 
 
@@ -840,7 +862,7 @@ class UpdateContactWayBody(TypedDict, total=False):
     party: list[JSONValue]
     expires_in: JSONValue
     chat_expires_in: JSONValue
-    unionid: JSONValue
+    union_id: Annotated[JSONValue, Field(alias="unionid")]
     mark_source: JSONValue
     conclusions: JSONObject
 

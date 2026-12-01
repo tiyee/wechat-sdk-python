@@ -3,7 +3,9 @@ from typing import List
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import JSONValue, StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.user import (
     CheckMemberAuthBody,
@@ -32,12 +34,13 @@ from wechat_sdk.work.models.user import (
 
 
 class UserAPI(WorkAPI):
-    def authsucc(self, *, userid: str) -> StatusResponse:
+    @renamed_keywords(userid="user_id")
+    def auth_succ(self, *, user_id: str) -> StatusResponse:
         """接口英文名：authsucc
 
         该接口用于登录二次验证。
 
-        :type userid: str
+        :type user_id: str
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -46,19 +49,20 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/authsucc",
-            params={"userid": userid},
+            params={"userid": user_id},
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
 
-    def batchdelete(
-        self, *, useridlist: List[str], **fields: JSONValue
+    @renamed_keywords(useridlist="user_id_list")
+    def batch_delete(
+        self, *, user_id_list: List[str], **fields: JSONValue
     ) -> StatusResponse:
         """接口英文名：batchdelete
 
         该接口用于批量删除成员。
 
-        :type useridlist: List[str]
+        :type user_id_list: List[str]
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
         :returns: StatusResponse 对象，保留微信返回的业务字段。
@@ -69,7 +73,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/batchdelete",
-            json={"useridlist": useridlist, **fields},
+            json={"useridlist": user_id_list, **fields},
             result_processor=response_parser(StatusResponse),
         )
 
@@ -80,7 +84,7 @@ class UserAPI(WorkAPI):
 
         该接口用于查询成员用户是否已授权。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CheckMemberAuthBody]
         :returns: CheckMemberAuthResponse 对象，保留微信返回的业务字段。
         :rtype: CheckMemberAuthResponse
@@ -90,18 +94,19 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/check_member_auth",
-            json=fields,
+            json=wire_body(CheckMemberAuthBody, fields),
             result_processor=response_parser(CheckMemberAuthResponse),
         )
 
-    def convert_to_openid(
-        self, *, userid: str, **fields: JSONValue
+    @renamed_keywords(userid="user_id")
+    def convert_to_open_id(
+        self, *, user_id: str, **fields: JSONValue
     ) -> ConvertToOpenidResponse:
         """接口英文名：convert_to_openid
 
         该接口用于userid转openid。
 
-        :type userid: str
+        :type user_id: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
         :returns: ConvertToOpenidResponse 对象，保留微信返回的业务字段。
@@ -112,18 +117,19 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/convert_to_openid",
-            json={"userid": userid, **fields},
+            json={"userid": user_id, **fields},
             result_processor=response_parser(ConvertToOpenidResponse),
         )
 
-    def convert_to_userid(
-        self, *, openid: str, **fields: JSONValue
+    @renamed_keywords(openid="open_id")
+    def convert_to_user_id(
+        self, *, open_id: str, **fields: JSONValue
     ) -> ConvertToUseridResponse:
         """接口英文名：convert_to_userid
 
         该接口用于openid转userid。
 
-        :type openid: str
+        :type open_id: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
         :returns: ConvertToUseridResponse 对象，保留微信返回的业务字段。
@@ -134,20 +140,21 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/convert_to_userid",
-            json={"openid": openid, **fields},
+            json={"openid": open_id, **fields},
             result_processor=response_parser(ConvertToUseridResponse),
         )
 
+    @renamed_keywords(userid="user_id")
     def create(
-        self, *, userid: str, name: str, **fields: Unpack[CreateBody]
+        self, *, user_id: str, name: str, **fields: Unpack[CreateBody]
     ) -> CreateResponse:
         """接口英文名：create
 
         该接口用于创建成员。
 
-        :type userid: str
+        :type user_id: str
         :type name: str
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -157,16 +164,17 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/create",
-            json={"userid": userid, "name": name, **fields},
+            json={"userid": user_id, "name": name, **wire_body(CreateBody, fields)},
             result_processor=response_parser(CreateResponse),
         )
 
-    def delete(self, *, userid: str) -> StatusResponse:
+    @renamed_keywords(userid="user_id")
+    def delete(self, *, user_id: str) -> StatusResponse:
         """接口英文名：delete
 
         该接口用于删除成员。
 
-        :type userid: str
+        :type user_id: str
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -175,17 +183,18 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/delete",
-            params={"userid": userid},
+            params={"userid": user_id},
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
 
-    def get(self, *, userid: str) -> GetResponse:
+    @renamed_keywords(userid="user_id")
+    def get(self, *, user_id: str) -> GetResponse:
         """接口英文名：get
 
         该接口用于读取成员。
 
-        :type userid: str
+        :type user_id: str
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
 
@@ -194,18 +203,18 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/get",
-            params={"userid": userid},
+            params={"userid": user_id},
             result_processor=response_parser(GetResponse),
         )
 
-    def get_userid_by_email(
+    def get_user_id_by_email(
         self, **fields: Unpack[GetUseridByEmailBody]
     ) -> GetUseridByEmailResponse:
         """接口英文名：get_userid_by_email
 
         该接口用于邮箱获取userid。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUseridByEmailBody]
         :returns: GetUseridByEmailResponse 对象，保留微信返回的业务字段。
         :rtype: GetUseridByEmailResponse
@@ -219,12 +228,12 @@ class UserAPI(WorkAPI):
             result_processor=response_parser(GetUseridByEmailResponse),
         )
 
-    def getuserid(self, **fields: Unpack[GetuseridBody]) -> GetuseridResponse:
+    def get_user_id(self, **fields: Unpack[GetuseridBody]) -> GetuseridResponse:
         """接口英文名：getuserid
 
         该接口用于手机号获取userid。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetuseridBody]
         :returns: GetuseridResponse 对象，保留微信返回的业务字段。
         :rtype: GetuseridResponse
@@ -238,7 +247,7 @@ class UserAPI(WorkAPI):
             result_processor=response_parser(GetuseridResponse),
         )
 
-    def getuserinfo(self, *, code: str) -> GetuserinfoResponse:
+    def get_user_info(self, *, code: str) -> GetuserinfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于通过授权码获取企业成员身份。
@@ -280,7 +289,7 @@ class UserAPI(WorkAPI):
 
         该接口用于获取成员ID列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListIdBody]
         :returns: ListIdResponse 对象，保留微信返回的业务字段。
         :rtype: ListIdResponse
@@ -290,7 +299,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/list_id",
-            json=fields,
+            json=wire_body(ListIdBody, fields),
             result_processor=response_parser(ListIdResponse),
         )
 
@@ -301,7 +310,7 @@ class UserAPI(WorkAPI):
 
         该接口用于获取成员授权列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListMemberAuthBody]
         :returns: ListMemberAuthResponse 对象，保留微信返回的业务字段。
         :rtype: ListMemberAuthResponse
@@ -311,7 +320,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/list_member_auth",
-            json=fields,
+            json=wire_body(ListMemberAuthBody, fields),
             result_processor=response_parser(ListMemberAuthResponse),
         )
 
@@ -322,7 +331,7 @@ class UserAPI(WorkAPI):
 
         该接口用于获取选人ticket对应的用户。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListSelectedTicketUserBody]
         :returns: ListSelectedTicketUserResponse 对象，保留微信返回的业务字段。
         :rtype: ListSelectedTicketUserResponse
@@ -336,7 +345,7 @@ class UserAPI(WorkAPI):
             result_processor=response_parser(ListSelectedTicketUserResponse),
         )
 
-    def simplelist(self, *, department_id: int) -> SimplelistResponse:
+    def simple_list(self, *, department_id: int) -> SimplelistResponse:
         """接口英文名：simplelist
 
         该接口用于获取部门成员。
@@ -359,7 +368,7 @@ class UserAPI(WorkAPI):
 
         该接口用于使用二次验证。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[TfaSuccBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -373,13 +382,14 @@ class UserAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def update(self, *, userid: str, **fields: Unpack[UpdateBody]) -> StatusResponse:
+    @renamed_keywords(userid="user_id")
+    def update(self, *, user_id: str, **fields: Unpack[UpdateBody]) -> StatusResponse:
         """接口英文名：update
 
         该接口用于更新成员。
 
-        :type userid: str
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type user_id: str
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -389,6 +399,15 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/update",
-            json={"userid": userid, **fields},
+            json={"userid": user_id, **wire_body(UpdateBody, fields)},
             result_processor=response_parser(StatusResponse),
         )
+
+    authsucc = auth_succ
+    batchdelete = batch_delete
+    convert_to_openid = convert_to_open_id
+    convert_to_userid = convert_to_user_id
+    get_userid_by_email = get_user_id_by_email
+    getuserid = get_user_id
+    getuserinfo = get_user_info
+    simplelist = simple_list

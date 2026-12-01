@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.league.promoter import (
@@ -16,19 +16,20 @@ from wechat_sdk.store.models.shop.league.promoter import (
 
 
 class PromoterAPI(StoreAPI):
+    @renamed_keywords(talent_appid="talent_app_id")
     @validate_request
     def get_promoter(
         self,
         *,
-        talent_appid: Optional[str] = None,
+        talent_app_id: Optional[str] = None,
         talent_search_key: Optional[str] = None,
     ) -> GetPromoterResponse:
         """接口英文名：getpromoter
 
         该接口用于获取带货者详情信息。
 
-        :param talent_appid: 带货者appid。
-        :type talent_appid: Optional[str]
+        :param talent_app_id: 带货者appid。
+        :type talent_app_id: Optional[str]
         :param talent_search_key: 带货者搜索参数，支持带货者appid和 视频号finder_id。
         :type talent_search_key: Optional[str]
         :returns: GetPromoterResponse 对象中的 talent 表示带货者信息。
@@ -40,7 +41,7 @@ class PromoterAPI(StoreAPI):
             "POST",
             "/channels/ec/league/promoter/get",
             json=GetPromoterRequest(
-                talent_appid=talent_appid, talent_search_key=talent_search_key
+                talent_appid=talent_app_id, talent_search_key=talent_search_key
             ).to_payload(),
             result_processor=response_parser(GetPromoterResponse),
         )
@@ -71,6 +72,7 @@ class PromoterAPI(StoreAPI):
             result_processor=response_parser(GetPromoterListResponse),
         )
 
+    @renamed_keywords(talent_appid="talent_app_id")
     @validate_request
     def get_talent_product_data(
         self,
@@ -78,7 +80,7 @@ class PromoterAPI(StoreAPI):
         get_data_type: int,
         page_index: int = 1,
         page_size: int,
-        talent_appid: str,
+        talent_app_id: str,
     ) -> GetTalentProductDataResponse:
         """接口英文名：gettalentproductdata
 
@@ -90,8 +92,8 @@ class PromoterAPI(StoreAPI):
         :type page_index: int
         :param page_size: 单页带货者数（不超过20）。
         :type page_size: int
-        :param talent_appid: 带货者appid。
-        :type talent_appid: str
+        :param talent_app_id: 带货者appid。
+        :type talent_app_id: str
         :returns: GetTalentProductDataResponse 对象，包含 total_num、continue_flag、list。
         :rtype: GetTalentProductDataResponse
 
@@ -104,21 +106,22 @@ class PromoterAPI(StoreAPI):
                 get_data_type=get_data_type,
                 page_index=page_index,
                 page_size=page_size,
-                talent_appid=talent_appid,
+                talent_appid=talent_app_id,
             ).to_payload(),
             result_processor=response_parser(GetTalentProductDataResponse),
         )
 
+    @renamed_keywords(talent_appid="talent_app_id")
     @validate_request
     def update_talent(
-        self, *, talent_appid: str, upd_talent_type: int
+        self, *, talent_app_id: str, upd_talent_type: int
     ) -> StatusResponse:
         """接口英文名：updatetalent
 
         该接口用于编辑带货者。
 
-        :param talent_appid: 带货者appid。
-        :type talent_appid: str
+        :param talent_app_id: 带货者appid。
+        :type talent_app_id: str
         :param upd_talent_type: 编辑操作类型。
         :type upd_talent_type: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -130,7 +133,7 @@ class PromoterAPI(StoreAPI):
             "POST",
             "/channels/ec/league/talent/update",
             json=UpdateTalentRequest(
-                talent_appid=talent_appid, upd_talent_type=upd_talent_type
+                talent_appid=talent_app_id, upd_talent_type=upd_talent_type
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

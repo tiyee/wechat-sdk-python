@@ -20,9 +20,13 @@ class DeauthorizeCopyrightResponse(BaseResponse):
 
 
 class GetCopyrightAuthorizationListList(BaseResponse):
-    authorizer_appid: Optional[str] = Field(None, description="授权方小程序 id")
+    authorizer_app_id: Optional[str] = Field(
+        None, alias="authorizer_appid", description="授权方小程序 id"
+    )
     authorization_type: Optional[int] = Field(None, description="授权类型")
-    authorized_appid: Optional[str] = Field(None, description="被授权方小程序 id")
+    authorized_app_id: Optional[str] = Field(
+        None, alias="authorized_appid", description="被授权方小程序 id"
+    )
     authorized_subject_cert_no: Optional[str] = Field(
         None, description="被授权方主体证件号"
     )
@@ -51,8 +55,10 @@ class AuthorizeCopyrightRequest(BaseRequest):
     authorization_type: int = Field(
         description="授权类型：1. 授权给主体；2. 授权给小程序。"
     )
-    authorized_appid: Optional[str] = Field(
-        None, description="被授权方小程序id，INLINECODE_2 为 2 时必填。"
+    authorized_app_id: Optional[str] = Field(
+        None,
+        alias="authorized_appid",
+        description="被授权方小程序id，INLINECODE_2 为 2 时必填。",
     )
     authorized_subject_cert_no: Optional[str] = Field(
         None,
@@ -68,8 +74,10 @@ class DeauthorizeCopyrightRequest(BaseRequest):
     authorization_type: int = Field(
         description="被授权方授权类型：1. 主体；2. 小程序。"
     )
-    authorized_appid: Optional[str] = Field(
-        None, description="被授权方小程序id，INLINECODE_2 为 2 时必填。"
+    authorized_app_id: Optional[str] = Field(
+        None,
+        alias="authorized_appid",
+        description="被授权方小程序id，INLINECODE_2 为 2 时必填。",
     )
     authorized_subject_cert_no: Optional[str] = Field(
         None,
@@ -87,8 +95,10 @@ class GetCopyrightAuthorizationListRequest(BaseRequest):
         0,
         description="授权类型：1. 授权给主体；2. 授权给小程序。不填默认值为 0，表示查询全部。",
     )
-    authorized_appid: Optional[str] = Field(
-        None, description="被授权方小程序id，authorization_type 为 2 时必填。"
+    authorized_app_id: Optional[str] = Field(
+        None,
+        alias="authorized_appid",
+        description="被授权方小程序id，authorization_type 为 2 时必填。",
     )
     authorized_subject_cert_no: Optional[str] = Field(
         None,
@@ -102,8 +112,8 @@ class GetCopyrightAuthorizationListRequest(BaseRequest):
 
 
 class GetCopyrightAuthorizedListRequest(BaseRequest):
-    authorizer_appid: Optional[str] = Field(
-        None, description="授权方小程序id，不填表示查全部。"
+    authorizer_app_id: Optional[str] = Field(
+        None, alias="authorizer_appid", description="授权方小程序id，不填表示查全部。"
     )
     offset: Optional[int] = Field(None, description="偏移值，分页请求用。")
     limit: Optional[int] = Field(

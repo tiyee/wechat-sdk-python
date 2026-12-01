@@ -14,14 +14,14 @@ from wechat_sdk.work.models.card.invoice.reimburse import (
 
 
 class ReimburseAPI(WorkAPI):
-    def getinvoiceinfo(
+    def get_invoice_info(
         self, **fields: Unpack[GetinvoiceinfoBody]
     ) -> GetinvoiceinfoResponse:
         """接口英文名：getinvoiceinfo
 
         该接口用于查询电子发票。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetinvoiceinfoBody]
         :returns: GetinvoiceinfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetinvoiceinfoResponse
@@ -35,14 +35,14 @@ class ReimburseAPI(WorkAPI):
             result_processor=response_parser(GetinvoiceinfoResponse),
         )
 
-    def getinvoiceinfobatch(
+    def get_invoice_info_batch(
         self, **fields: Unpack[GetinvoiceinfobatchBody]
     ) -> GetinvoiceinfobatchResponse:
         """接口英文名：getinvoiceinfobatch
 
         该接口用于批量查询电子发票。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetinvoiceinfobatchBody]
         :returns: GetinvoiceinfobatchResponse 对象，保留微信返回的业务字段。
         :rtype: GetinvoiceinfobatchResponse
@@ -56,14 +56,14 @@ class ReimburseAPI(WorkAPI):
             result_processor=response_parser(GetinvoiceinfobatchResponse),
         )
 
-    def updateinvoicestatus(
+    def update_invoice_status(
         self, **fields: Unpack[UpdateinvoicestatusBody]
     ) -> StatusResponse:
         """接口英文名：updateinvoicestatus
 
         该接口用于更新发票状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateinvoicestatusBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -77,14 +77,14 @@ class ReimburseAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def updatestatusbatch(
+    def update_status_batch(
         self, **fields: Unpack[UpdatestatusbatchBody]
     ) -> StatusResponse:
         """接口英文名：updatestatusbatch
 
         该接口用于批量更新发票状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdatestatusbatchBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -97,3 +97,8 @@ class ReimburseAPI(WorkAPI):
             json=self._checked_body(UpdatestatusbatchBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    getinvoiceinfo = get_invoice_info
+    getinvoiceinfobatch = get_invoice_info_batch
+    updateinvoicestatus = update_invoice_status
+    updatestatusbatch = update_status_batch

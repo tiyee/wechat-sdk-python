@@ -1,7 +1,14 @@
 from typing import Optional, Union
 
 from wechat_sdk.core.api import WECHAT_MEDIA_HOSTS
-from wechat_sdk.core.request import JSON, File, fields, parse_query, validate_request
+from wechat_sdk.core.request import (
+    JSON,
+    File,
+    fields,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
 from wechat_sdk.core.responses import (
     media_response_parser,
     response_parser,
@@ -63,10 +70,11 @@ class KfMessageAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(kf_openid="kf_open_id")
     @validate_request
     def cancel_kf_admin(
         self,
-        kf_openid: str,
+        kf_open_id: str,
         *,
         business_id: Optional[str] = None,
     ) -> StatusResponse:
@@ -74,8 +82,8 @@ class KfMessageAPI(MiniAppAPI):
 
         该接口用于取消客服管理员。
 
-        :param kf_openid: 账号openid。
-        :type kf_openid: str
+        :param kf_open_id: 账号openid。
+        :type kf_open_id: str
         :param business_id: 客服子商户的business_id，对于普通账号客服不需要填business_id。
         :type business_id: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -91,7 +99,7 @@ class KfMessageAPI(MiniAppAPI):
             "/customservice/kfaccount/canceladmin",
             params=parse_query(
                 CustomerServiceAdminParams,
-                {"kf_openid": kf_openid, "business_id": business_id},
+                {"kf_openid": kf_open_id, "business_id": business_id},
             ),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
@@ -203,11 +211,23 @@ class KfMessageAPI(MiniAppAPI):
             result_processor=response_parser(GetOnlineKfListResponse),
         )
 
+    @renamed_keywords(
+        touser="to_user",
+        msgtype="msg_type",
+        mpnews="mp_news",
+        mpnewsarticle="mp_news_article",
+        msgmenu="msg_menu",
+        wxcard="wx_card",
+        miniprogrampage="mini_program_page",
+        customservice="custom_service",
+        aimsgcontext="ai_msg_context",
+        businessid="business_id",
+    )
     @validate_request
     def send_custom_message(
         self,
-        touser: str,
-        msgtype: str,
+        to_user: str,
+        msg_type: str,
         *,
         text: Optional[JSON] = None,
         image: Optional[JSON] = None,
@@ -215,39 +235,39 @@ class KfMessageAPI(MiniAppAPI):
         video: Optional[JSON] = None,
         music: Optional[JSON] = None,
         news: Optional[JSON] = None,
-        mpnews: Optional[JSON] = None,
-        mpnewsarticle: Optional[JSON] = None,
-        msgmenu: Optional[JSON] = None,
-        wxcard: Optional[JSON] = None,
-        miniprogrampage: Optional[JSON] = None,
-        customservice: Optional[JSON] = None,
-        aimsgcontext: Optional[JSON] = None,
-        businessid: Optional[str] = None,
+        mp_news: Optional[JSON] = None,
+        mp_news_article: Optional[JSON] = None,
+        msg_menu: Optional[JSON] = None,
+        wx_card: Optional[JSON] = None,
+        mini_program_page: Optional[JSON] = None,
+        custom_service: Optional[JSON] = None,
+        ai_msg_context: Optional[JSON] = None,
+        business_id: Optional[str] = None,
     ) -> StatusResponse:
         """接口英文名：sendCustomMessage
 
         该接口用于发送客服消息。
 
-        :param touser: 用户的 OpenID。
-        :type touser: str
-        :param msgtype: 消息类型。
-        :type msgtype: str
-        :param text: 文本消息，msgtype="text" 时必填。
+        :param to_user: 用户的 OpenID。
+        :type to_user: str
+        :param msg_type: 消息类型。
+        :type msg_type: str
+        :param text: 文本消息，msg_type="text" 时必填。
 
             - content（str）
 
         :type text: Optional[JSON]
-        :param image: 图片消息，msgtype="image" 时必填。
+        :param image: 图片消息，msg_type="image" 时必填。
 
             - media_id（str，媒体ID，通过素材上传接口获得）
 
         :type image: Optional[JSON]
-        :param voice: 语音消息，msgtype="voice" 时必填。
+        :param voice: 语音消息，msg_type="voice" 时必填。
 
             - media_id（str，媒体ID，通过素材上传接口获得）
 
         :type voice: Optional[JSON]
-        :param video: 视频消息，msgtype="video" 时必填。
+        :param video: 视频消息，msg_type="video" 时必填。
 
             - media_id（str，媒体ID，通过素材上传接口获得）
             - thumb_media_id（str，缩略图媒体ID，通过素材上传接口获得）
@@ -255,7 +275,7 @@ class KfMessageAPI(MiniAppAPI):
             - description（str，视频描述）
 
         :type video: Optional[JSON]
-        :param music: 音乐消息，msgtype="music" 时必填。
+        :param music: 音乐消息，msg_type="music" 时必填。
 
             - title（str，音乐标题）
             - description（str，音乐描述）
@@ -264,50 +284,50 @@ class KfMessageAPI(MiniAppAPI):
             - thumb_media_id（str，缩略图媒体ID）
 
         :type music: Optional[JSON]
-        :param news: 图文消息（点击跳转到外链），msgtype="news" 时必填。
+        :param news: 图文消息（点击跳转到外链），msg_type="news" 时必填。
 
             - articles（对象列表，图文消息条数限制在1条以内）
 
         :type news: Optional[JSON]
-        :param mpnews: 图文消息（点击跳转到图文消息页面），msgtype="mpnews" 时必填，图文消息条数限制在1条以内，注意，如果图文数超过1，则将会返回错误码45008。
+        :param mp_news: 图文消息（点击跳转到图文消息页面），msg_type="mpnews" 时必填，图文消息条数限制在1条以内，注意，如果图文数超过1，则将会返回错误码45008。
 
             - media_id（str，素材ID，通过素材上传接口获得）
 
-        :type mpnews: Optional[JSON]
-        :param mpnewsarticle: 图文消息（点击跳转到图文消息页面），msgtype="mpnewsarticle" 时必填，使用通过 “发布” 系列接口得到的 article_id。
-        :type mpnewsarticle: Optional[JSON]
-        :param msgmenu: 菜单消息，msgtype="msgmenu" 时必填。
+        :type mp_news: Optional[JSON]
+        :param mp_news_article: 图文消息（点击跳转到图文消息页面），msg_type="mpnewsarticle" 时必填，使用通过 “发布” 系列接口得到的 article_id。
+        :type mp_news_article: Optional[JSON]
+        :param msg_menu: 菜单消息，msg_type="msgmenu" 时必填。
 
             - head_content（str，菜单描述）
             - list（对象列表，菜单内容）
             - tail_content（str，菜单结尾）
 
-        :type msgmenu: Optional[JSON]
-        :param wxcard: 卡券信息，msgtype="wxcard"时必填。
+        :type msg_menu: Optional[JSON]
+        :param wx_card: 卡券信息，msg_type="wxcard"时必填。
 
             - card_id（str，卡券ID）
 
-        :type wxcard: Optional[JSON]
-        :param miniprogrampage: 小程序消息，msgtype="miniprogrampage"时必填。
+        :type wx_card: Optional[JSON]
+        :param mini_program_page: 小程序消息，msg_type="miniprogrampage"时必填。
 
             - title（str，小程序卡片标题）
             - appid（str，小程序APPID）
             - pagepath（str）
             - thumb_media_id（str）
 
-        :type miniprogrampage: Optional[JSON]
-        :param customservice: 以某个客服账号来发消息。
+        :type mini_program_page: Optional[JSON]
+        :param custom_service: 以某个客服账号来发消息。
 
             - kf_account（str，客服账号）
 
-        :type customservice: Optional[JSON]
-        :param aimsgcontext: ai 消息上下文。
+        :type custom_service: Optional[JSON]
+        :param ai_msg_context: ai 消息上下文。
 
             - is_ai_msg（数值，消息下方增加灰色 wording “内容由第三方AI生成” 0 不增加 1 增加）
 
-        :type aimsgcontext: Optional[JSON]
-        :param businessid: 子商户ID，普通账号无需传。
-        :type businessid: Optional[str]
+        :type ai_msg_context: Optional[JSON]
+        :param business_id: 子商户ID，普通账号无需传。
+        :type business_id: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -321,30 +341,31 @@ class KfMessageAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/message/custom/send",
             json=SendCustomMessageRequest(
-                touser=touser,
-                msgtype=msgtype,
+                to_user=to_user,
+                msg_type=msg_type,
                 text=text,
                 image=image,
                 voice=voice,
                 video=video,
                 music=music,
                 news=news,
-                mpnews=mpnews,
-                mpnewsarticle=mpnewsarticle,
-                msgmenu=msgmenu,
-                wxcard=wxcard,
-                miniprogrampage=miniprogrampage,
-                customservice=customservice,
-                aimsgcontext=aimsgcontext,
-                businessid=businessid,
+                mp_news=mp_news,
+                mp_news_article=mp_news_article,
+                msg_menu=msg_menu,
+                wx_card=wx_card,
+                mini_program_page=mini_program_page,
+                custom_service=custom_service,
+                ai_msg_context=ai_msg_context,
+                business_id=business_id,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(kf_openid="kf_open_id")
     @validate_request
     def set_kf_admin(
         self,
-        kf_openid: str,
+        kf_open_id: str,
         *,
         business_id: Optional[str] = None,
     ) -> StatusResponse:
@@ -352,8 +373,8 @@ class KfMessageAPI(MiniAppAPI):
 
         该接口用于设置客服管理员。
 
-        :param kf_openid: 账号openid。
-        :type kf_openid: str
+        :param kf_open_id: 账号openid。
+        :type kf_open_id: str
         :param business_id: 客服子商户的business_id，对于普通账号客服不需要填business_id。
         :type business_id: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -369,30 +390,31 @@ class KfMessageAPI(MiniAppAPI):
             "/customservice/kfaccount/setadmin",
             params=parse_query(
                 CustomerServiceAdminParams,
-                {"kf_openid": kf_openid, "business_id": business_id},
+                {"kf_openid": kf_open_id, "business_id": business_id},
             ),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(touser="to_user", businessid="business_id")
     @validate_request
     def typing(
         self,
-        touser: str,
+        to_user: str,
         command: str,
         *,
-        businessid: Optional[str] = None,
+        business_id: Optional[str] = None,
     ) -> StatusResponse:
         """接口英文名：typing
 
         该接口用于设置用户看到的客服输入状态。
 
-        :param touser: 用户的 OpenID。
-        :type touser: str
+        :param to_user: 用户的 OpenID。
+        :type to_user: str
         :param command: 命令。
         :type command: str
-        :param businessid: 子商户 ID，普通账号无需填写。
-        :type businessid: Optional[str]
+        :param business_id: 子商户 ID，普通账号无需填写。
+        :type business_id: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -405,7 +427,7 @@ class KfMessageAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/message/custom/business/typing",
             json=TypingRequest(
-                touser=touser, command=command, businessid=businessid
+                to_user=to_user, command=command, business_id=business_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

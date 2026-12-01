@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.usermanage.userinfo import (
     BatchBlacklistRequest,
@@ -24,14 +24,15 @@ from ...base_api import OfficialAccountAPI
 
 
 class UserInfoAPI(OfficialAccountAPI):
+    @renamed_keywords(openid_list="open_id_list")
     @validate_request
-    def batch_blacklist(self, openid_list: list[str]) -> StatusResponse:
+    def batch_blacklist(self, open_id_list: list[str]) -> StatusResponse:
         """接口英文名：batchBlacklist
 
         该接口用于按 OpenID 批量将用户加入账号黑名单。
 
-        :param openid_list: 需要拉黑的openid列表。
-        :type openid_list: list[str]
+        :param open_id_list: 需要拉黑的openid列表。
+        :type open_id_list: list[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -44,18 +45,19 @@ class UserInfoAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/tags/members/batchblacklist",
-            json=BatchBlacklistRequest(openid_list=openid_list).to_payload(),
+            json=BatchBlacklistRequest(openid_list=open_id_list).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid_list="open_id_list")
     @validate_request
-    def batch_unblacklist(self, openid_list: list[str]) -> StatusResponse:
+    def batch_unblacklist(self, open_id_list: list[str]) -> StatusResponse:
         """接口英文名：batchUnblacklist
 
         该接口用于按 OpenID 批量将用户移出账号黑名单。
 
-        :param openid_list: 需要取消拉黑的openid列表。
-        :type openid_list: list[str]
+        :param open_id_list: 需要取消拉黑的openid列表。
+        :type open_id_list: list[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -68,7 +70,7 @@ class UserInfoAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/tags/members/batchunblacklist",
-            json=BatchUnblacklistRequest(openid_list=openid_list).to_payload(),
+            json=BatchUnblacklistRequest(openid_list=open_id_list).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -101,16 +103,17 @@ class UserInfoAPI(OfficialAccountAPI):
             result_processor=response_parser(BatchUserInfoResponse),
         )
 
+    @renamed_keywords(begin_openid="begin_open_id")
     @validate_request
     def get_blacklist(
-        self, *, begin_openid: Optional[str] = None
+        self, *, begin_open_id: Optional[str] = None
     ) -> GetBlacklistResponse:
         """接口英文名：getBlacklist
 
         该接口用于分页获取账号黑名单中的用户 OpenID。
 
-        :param begin_openid: 起始OpenID，为空时从开头拉取。
-        :type begin_openid: Optional[str]
+        :param begin_open_id: 起始OpenID，为空时从开头拉取。
+        :type begin_open_id: Optional[str]
         :returns: GetBlacklistResponse 对象，包含 total、count、data、next_openid。
         :rtype: GetBlacklistResponse
 
@@ -123,18 +126,19 @@ class UserInfoAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/tags/members/getblacklist",
-            json=GetBlacklistRequest(begin_openid=begin_openid).to_payload(),
+            json=GetBlacklistRequest(begin_openid=begin_open_id).to_payload(),
             result_processor=response_parser(GetBlacklistResponse),
         )
 
+    @renamed_keywords(next_openid="next_open_id")
     @validate_request
-    def get_fans(self, *, next_openid: Optional[str] = None) -> GetFansResponse:
+    def get_fans(self, *, next_open_id: Optional[str] = None) -> GetFansResponse:
         """接口英文名：getFans
 
         该接口用于分页获取关注当前账号的用户 OpenID。
 
-        :param next_openid: 上一批列表的最后一个OPENID，不填默认从头开始拉取。
-        :type next_openid: Optional[str]
+        :param next_open_id: 上一批列表的最后一个OPENID，不填默认从头开始拉取。
+        :type next_open_id: Optional[str]
         :returns: GetFansResponse 对象，包含 total、count、data、next_openid。
         :rtype: GetFansResponse
 
@@ -147,18 +151,19 @@ class UserInfoAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/get",
-            params=parse_query(GetFansParams, {"next_openid": next_openid}),
+            params=parse_query(GetFansParams, {"next_openid": next_open_id}),
             result_processor=response_parser(GetFansResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
-    def update_remark(self, openid: str, remark: str) -> StatusResponse:
+    def update_remark(self, open_id: str, remark: str) -> StatusResponse:
         """接口英文名：updateRemark
 
         该接口用于为指定关注者设置备注名。
 
-        :param openid: 用户标识。
-        :type openid: str
+        :param open_id: 用户标识。
+        :type open_id: str
         :param remark: 新的备注名，长度必须小于30字节。
         :type remark: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -174,14 +179,15 @@ class UserInfoAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/info/updateremark",
-            json=UpdateRemarkRequest(openid=openid, remark=remark).to_payload(),
+            json=UpdateRemarkRequest(openid=open_id, remark=remark).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def user_info(
         self,
-        openid: str,
+        open_id: str,
         *,
         lang: Optional[str] = None,
     ) -> UserInfoResponse:
@@ -189,8 +195,8 @@ class UserInfoAPI(OfficialAccountAPI):
 
         该接口用于根据 OpenID 查询用户的关注状态和基本信息。
 
-        :param openid: 普通用户的标识，对当前公众号唯一。
-        :type openid: str
+        :param open_id: 普通用户的标识，对当前公众号唯一。
+        :type open_id: str
         :param lang: 返回国家地区语言版本。
         :type lang: Optional[str]
         :returns: UserInfoResponse 对象，包含 subscribe、openid、language、subscribe_time 等字段。
@@ -205,6 +211,6 @@ class UserInfoAPI(OfficialAccountAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/info",
-            params=parse_query(UserInfoParams, {"openid": openid, "lang": lang}),
+            params=parse_query(UserInfoParams, {"openid": open_id, "lang": lang}),
             result_processor=response_parser(UserInfoResponse),
         )

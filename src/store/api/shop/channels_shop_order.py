@@ -1,6 +1,6 @@
 from typing import Any, List, Optional, Union
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_order import (
@@ -50,6 +50,7 @@ from wechat_sdk.store.models.shop.channels_shop_order import (
 
 
 class ChannelsShopOrderAPI(StoreAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_order_list(
         self,
@@ -57,7 +58,7 @@ class ChannelsShopOrderAPI(StoreAPI):
         create_time_range: Optional[JSON] = None,
         update_time_range: Optional[JSON] = None,
         status: Optional[int] = None,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         page_size: Optional[int] = None,
         next_key: Optional[str] = None,
     ) -> GetOrderListResponse:
@@ -79,8 +80,8 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type update_time_range: Optional[JSON]
         :param status: 订单状态，具体枚举值请参考下文。
         :type status: Optional[int]
-        :param openid: 买家身份标识，可通过 订单下单通知、订单通知：合作帐号小程序 获取。
-        :type openid: Optional[str]
+        :param open_id: 买家身份标识，可通过 订单下单通知、订单通知：合作帐号小程序 获取。
+        :type open_id: Optional[str]
         :param page_size: 每页数量(不超过100)。
         :type page_size: Optional[int]
         :param next_key: 分页参数，上一页请求返回。
@@ -97,7 +98,7 @@ class ChannelsShopOrderAPI(StoreAPI):
                 create_time_range=create_time_range,
                 update_time_range=update_time_range,
                 status=status,
-                openid=openid,
+                openid=open_id,
                 page_size=page_size,
                 next_key=next_key,
             ).to_payload(),
@@ -124,13 +125,14 @@ class ChannelsShopOrderAPI(StoreAPI):
             result_processor=response_parser(GetOrderResponse),
         )
 
+    @renamed_keywords(on_aftersale_order_exist="on_after_sale_order_exist")
     @validate_request
     def search_order(
         self,
         *,
         search_condition: JSON,
         page_size: int,
-        on_aftersale_order_exist: Optional[int] = None,
+        on_after_sale_order_exist: Optional[int] = None,
         status: Optional[int] = None,
         next_key: Optional[str] = None,
     ) -> SearchOrderResponse:
@@ -154,8 +156,8 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type search_condition: JSON
         :param page_size: 每页数量(不超过100)。
         :type page_size: int
-        :param on_aftersale_order_exist: 售后筛选：省略查全部订单，0 查无进行中售后的订单，1 查至少有一笔进行中售后的订单。
-        :type on_aftersale_order_exist: Optional[int]
+        :param on_after_sale_order_exist: 售后筛选：省略查全部订单，0 查无进行中售后的订单，1 查至少有一笔进行中售后的订单。
+        :type on_after_sale_order_exist: Optional[int]
         :param status: 订单状态。
         :type status: Optional[int]
         :param next_key: 分页参数，上一页请求返回。
@@ -170,7 +172,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             "/channels/ec/order/search",
             json=SearchOrderRequest(
                 search_condition=search_condition,
-                on_aftersale_order_exist=on_aftersale_order_exist,
+                on_aftersale_order_exist=on_after_sale_order_exist,
                 status=status,
                 page_size=page_size,
                 next_key=next_key,
@@ -655,9 +657,10 @@ class ChannelsShopOrderAPI(StoreAPI):
             result_processor=response_parser(DelayVirtualNumberResponse),
         )
 
+    @renamed_keywords(wxusername="wx_username")
     @validate_request
     def private_number_add_phone(
-        self, *, mobile: str, verify_code: str, wxusername: str
+        self, *, mobile: str, verify_code: str, wx_username: str
     ) -> PrivateNumberAddPhoneResponse:
         """接口英文名：privatenumberaddphone
 
@@ -667,8 +670,8 @@ class ChannelsShopOrderAPI(StoreAPI):
         :type mobile: str
         :param verify_code: 通过获取短信验证码接口获取的短信验证码。
         :type verify_code: str
-        :param wxusername: 小店成员的微信号。
-        :type wxusername: str
+        :param wx_username: 小店成员的微信号。
+        :type wx_username: str
         :returns: PrivateNumberAddPhoneResponse 对象，包含 qrcode_url、status。
         :rtype: PrivateNumberAddPhoneResponse
 
@@ -678,7 +681,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             "POST",
             "/channels/ec/merchant/privatenumber/addphone",
             json=PrivateNumberAddPhoneRequest(
-                mobile=mobile, verify_code=verify_code, wxusername=wxusername
+                mobile=mobile, verify_code=verify_code, wxusername=wx_username
             ).to_payload(),
             result_processor=response_parser(PrivateNumberAddPhoneResponse),
         )

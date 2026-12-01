@@ -8,7 +8,9 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 class GetPromoteCooperativeCouponListCoupons(BaseResponse):
     coupon_id: Optional[str] = Field(None, description="券的 id")
-    from_head_supplier_appid: Optional[str] = Field(None, description="券的来源机构")
+    from_head_supplier_app_id: Optional[str] = Field(
+        None, alias="from_head_supplier_appid", description="券的来源机构"
+    )
 
 
 class GetPromoteCooperativeCouponListResponse(BaseResponse):
@@ -111,7 +113,9 @@ class GetPromoteCouponDetailCoupon(BaseResponse):
     stock_info: Optional[GetPromoteCouponDetailCouponStockInfo] = Field(
         None, description="库存信息"
     )
-    shop_appid: Optional[str] = Field(None, description="优惠券所属店铺id")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="优惠券所属店铺id"
+    )
 
 
 class GetPromoteCouponDetailResponse(BaseResponse):
@@ -154,7 +158,9 @@ class GetPromotePublishCouponListResponse(BaseResponse):
 
 class GetCouponToHeadSupplierList(BaseResponse):
     coupon_id: Optional[str] = Field(None, description="券id")
-    to_head_supplier_appid: Optional[str] = Field(None, description="券的接收机构")
+    to_head_supplier_app_id: Optional[str] = Field(
+        None, alias="to_head_supplier_appid", description="券的接收机构"
+    )
     give_time: Optional[int] = Field(None, description="发放时间")
 
 
@@ -167,8 +173,8 @@ class GetCouponToHeadSupplierResponse(BaseResponse):
 
 
 class GetPromoteCooperativeCouponListRequest(BaseRequest):
-    shop_appid: Optional[str] = Field(
-        None, description="店铺id，填了只返回属于该店铺的券。"
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="店铺id，填了只返回属于该店铺的券。"
     )
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
@@ -177,55 +183,67 @@ class GetPromoteCooperativeCouponListRequest(BaseRequest):
     is_from_head_supplier: Optional[bool] = Field(
         None, description="是否查询这个机构提供的券。"
     )
-    from_head_supplier_appid: Optional[str] = Field(
+    from_head_supplier_app_id: Optional[str] = Field(
         None,
+        alias="from_head_supplier_appid",
         description="查询特定机构提供的券，仅在is_from_head_supplier为true的情况下有效。",
     )
 
 
 class GetPromoteCouponDetailRequest(BaseRequest):
     coupon_id: str = Field(description="券id。")
-    from_head_supplier_appid: Optional[str] = Field(
-        None, description="来源的机构，该机构通过“分发优惠券给其他机构”接口给予优惠券。"
+    from_head_supplier_app_id: Optional[str] = Field(
+        None,
+        alias="from_head_supplier_appid",
+        description="来源的机构，该机构通过“分发优惠券给其他机构”接口给予优惠券。",
     )
 
 
 class GetPromoteCouponPromoterShareLinkRequest(BaseRequest):
     coupon_id: str = Field(description="券id。")
-    sharer_appid: Optional[str] = Field(
-        None, description="推客的 appid，不传时生成只带机构参数的推广参数。"
-    )
-    from_head_supplier_appid: Optional[str] = Field(
+    sharer_app_id: Optional[str] = Field(
         None,
+        alias="sharer_appid",
+        description="推客的 appid，不传时生成只带机构参数的推广参数。",
+    )
+    from_head_supplier_app_id: Optional[str] = Field(
+        None,
+        alias="from_head_supplier_appid",
         description="来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。",
     )
 
 
 class GetPromoteCouponQrCodeRequest(BaseRequest):
     coupon_id: str = Field(description="券id。")
-    sharer_appid: Optional[str] = Field(
-        None, description="推客的 appid，不传时生成只带机构参数的券短链。"
-    )
-    from_head_supplier_appid: Optional[str] = Field(
+    sharer_app_id: Optional[str] = Field(
         None,
+        alias="sharer_appid",
+        description="推客的 appid，不传时生成只带机构参数的券短链。",
+    )
+    from_head_supplier_app_id: Optional[str] = Field(
+        None,
+        alias="from_head_supplier_appid",
         description="来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。",
     )
 
 
 class GetPromoteCouponShortLinkRequest(BaseRequest):
     coupon_id: str = Field(description="券id。")
-    sharer_appid: Optional[str] = Field(
-        None, description="推客的 appid，不传时生成只带机构参数的券短链。"
-    )
-    from_head_supplier_appid: Optional[str] = Field(
+    sharer_app_id: Optional[str] = Field(
         None,
+        alias="sharer_appid",
+        description="推客的 appid，不传时生成只带机构参数的券短链。",
+    )
+    from_head_supplier_app_id: Optional[str] = Field(
+        None,
+        alias="from_head_supplier_appid",
         description="来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予本机构优惠券。",
     )
 
 
 class GetPromotePublishCouponListRequest(BaseRequest):
-    shop_appid: Optional[str] = Field(
-        None, description="店铺id，填了只返回属于该店铺的券。"
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="店铺id，填了只返回属于该店铺的券。"
     )
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
@@ -234,13 +252,17 @@ class GetPromotePublishCouponListRequest(BaseRequest):
 
 
 class SetCouponToHeadSupplierRequest(BaseRequest):
-    to_head_supplier_appid: str = Field(description="优惠券的接收机构appid。")
+    to_head_supplier_app_id: str = Field(
+        alias="to_head_supplier_appid", description="优惠券的接收机构appid。"
+    )
     coupon_id: str = Field(
         description="优惠券id，注意只能是商家给予的定向券，获取方式：获取定向券ID列表。"
     )
 
 
 class GetCouponToHeadSupplierRequest(BaseRequest):
-    to_head_supplier_appid: str = Field(description="券的接收机构。")
+    to_head_supplier_app_id: str = Field(
+        alias="to_head_supplier_appid", description="券的接收机构。"
+    )
     limit: int = Field(description="一页数量。")
     page_context: str = Field(description="翻页参数，第一页放空。")

@@ -93,8 +93,8 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         self.callback = (
             Callback(
                 callback_token,
-                appid=app_id
-                or (encryption.appid if isinstance(encryption, APIEncryption) else ""),
+                app_id=app_id
+                or (encryption.app_id if isinstance(encryption, APIEncryption) else ""),
                 encoding_aes_key=encoding_aes_key,
                 callback_max_skew_seconds=callback_max_skew_seconds,
             )
@@ -162,16 +162,16 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         return hmac.digest(session_key.encode(), b"", "sha256").hex()
 
     def _delivery_signature(
-        self, shopid: str, shop_order_id: str, signature: Optional[str]
+        self, shop_id: str, shop_order_id: str, signature: Optional[str]
     ) -> str:
         if signature is not None:
             return signature
-        secret = self._delivery_secrets.get(shopid)
+        secret = self._delivery_secrets.get(shop_id)
         if not secret:
             raise ValueError(
                 "Configure the delivery secret for shopid or provide delivery_sign"
             )
-        return hashlib.sha1((shopid + shop_order_id + secret).encode()).hexdigest()
+        return hashlib.sha1((shop_id + shop_order_id + secret).encode()).hexdigest()
 
     @staticmethod
     def _payment_signature(key: str, path: bytes, content: bytes) -> str:

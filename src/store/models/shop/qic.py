@@ -109,47 +109,81 @@ class GetInspectSubmitConfigResponse(BaseResponse):
 
 
 class PrintInspectCodeDataBoxDtoList(BaseResponse):
-    boxId: Optional[JSONNumber] = Field(None, description="包装盒id")
-    boxName: Optional[str] = Field(None, description="包装盒名称")
-    boxNum: Optional[int] = Field(None, description="包装盒数量")
+    box_id: Optional[JSONNumber] = Field(None, alias="boxId", description="包装盒id")
+    box_name: Optional[str] = Field(None, alias="boxName", description="包装盒名称")
+    box_num: Optional[int] = Field(None, alias="boxNum", description="包装盒数量")
 
 
 class PrintInspectCodeData(BaseResponse):
-    backupDeliveryId: Optional[str] = Field(None, description="备用发货快递编码")
-    backupDeliveryName: Optional[str] = Field(None, description="用发货快递名称")
-    boxDTOList: Optional[list[PrintInspectCodeDataBoxDtoList]] = Field(
-        None, description="包装盒列表"
+    backup_delivery_id: Optional[str] = Field(
+        None, alias="backupDeliveryId", description="备用发货快递编码"
     )
-    channelAppId: Optional[str] = Field(None, description="视频号店铺appid")
-    deliveryId: Optional[str] = Field(
-        None, description="发货快递公司编码（同视频号小店电子面单支持快递公司编码）"
+    backup_delivery_name: Optional[str] = Field(
+        None, alias="backupDeliveryName", description="用发货快递名称"
     )
-    deliveryName: Optional[str] = Field(None, description="发货快递公司名称")
-    embedGoodsMaterial: Optional[str] = Field(None, description="商品镶嵌材质")
-    goodsDesc: Optional[str] = Field(None, description="商品描述")
-    expressMerge: Optional[bool] = Field(
-        None, description="是否合并发货，true：合并，false：不合并"
+    box_dto_list: Optional[list[PrintInspectCodeDataBoxDtoList]] = Field(
+        None, alias="boxDTOList", description="包装盒列表"
     )
-    goodsMainMaterial: Optional[str] = Field(None, description="商品主材质")
-    goodsName: Optional[str] = Field(None, description="商品名称")
-    goodsNum: Optional[JSONNumber] = Field(None, ge=0, description="商品件数")
-    goodsPartsMaterial: Optional[str] = Field(None, description="商品配件材质")
-    inspectBaseId: Optional[str] = Field(None, description="质检仓id")
-    inspectBaseName: Optional[str] = Field(None, description="质检仓名称")
-    inspectCode: Optional[str] = Field(None, description="质检码")
-    inspectOrgId: Optional[str] = Field(None, description="质检机构id")
-    inspectOrgName: Optional[str] = Field(None, description="质检机构名称")
-    inspectOrgShortName: Optional[str] = Field(None, description="质检机构名称简称")
-    merchantName: Optional[str] = Field(None, description="商家名称")
-    orderId: Optional[str] = Field(None, description="订单号")
-    urgentOrder: Optional[bool] = Field(
-        None, description="是否加急订单，true-加急，false-非加急"
+    channel_app_id: Optional[str] = Field(
+        None, alias="channelAppId", description="视频号店铺appid"
     )
-    printInfo: Optional[str] = Field(
-        None, description="打印模板数据和模板html地址(base64)"
+    delivery_id: Optional[str] = Field(
+        None,
+        alias="deliveryId",
+        description="发货快递公司编码（同视频号小店电子面单支持快递公司编码）",
     )
-    needLabel: Optional[bool] = Field(
-        None, description="是否需要打标，true：需要打标，false：不需要打标"
+    delivery_name: Optional[str] = Field(
+        None, alias="deliveryName", description="发货快递公司名称"
+    )
+    embed_goods_material: Optional[str] = Field(
+        None, alias="embedGoodsMaterial", description="商品镶嵌材质"
+    )
+    goods_desc: Optional[str] = Field(None, alias="goodsDesc", description="商品描述")
+    express_merge: Optional[bool] = Field(
+        None,
+        alias="expressMerge",
+        description="是否合并发货，true：合并，false：不合并",
+    )
+    goods_main_material: Optional[str] = Field(
+        None, alias="goodsMainMaterial", description="商品主材质"
+    )
+    goods_name: Optional[str] = Field(None, alias="goodsName", description="商品名称")
+    goods_num: Optional[JSONNumber] = Field(
+        None, alias="goodsNum", ge=0, description="商品件数"
+    )
+    goods_parts_material: Optional[str] = Field(
+        None, alias="goodsPartsMaterial", description="商品配件材质"
+    )
+    inspect_base_id: Optional[str] = Field(
+        None, alias="inspectBaseId", description="质检仓id"
+    )
+    inspect_base_name: Optional[str] = Field(
+        None, alias="inspectBaseName", description="质检仓名称"
+    )
+    inspect_code: Optional[str] = Field(None, alias="inspectCode", description="质检码")
+    inspect_org_id: Optional[str] = Field(
+        None, alias="inspectOrgId", description="质检机构id"
+    )
+    inspect_org_name: Optional[str] = Field(
+        None, alias="inspectOrgName", description="质检机构名称"
+    )
+    inspect_org_short_name: Optional[str] = Field(
+        None, alias="inspectOrgShortName", description="质检机构名称简称"
+    )
+    merchant_name: Optional[str] = Field(
+        None, alias="merchantName", description="商家名称"
+    )
+    order_id: Optional[str] = Field(None, alias="orderId", description="订单号")
+    urgent_order: Optional[bool] = Field(
+        None, alias="urgentOrder", description="是否加急订单，true-加急，false-非加急"
+    )
+    print_info: Optional[str] = Field(
+        None, alias="printInfo", description="打印模板数据和模板html地址(base64)"
+    )
+    need_label: Optional[bool] = Field(
+        None,
+        alias="needLabel",
+        description="是否需要打标，true：需要打标，false：不需要打标",
     )
 
 

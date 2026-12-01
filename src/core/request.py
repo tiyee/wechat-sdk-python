@@ -1,6 +1,7 @@
 """Shared request fields and media types for WeChat APIs."""
 
 from contextlib import nullcontext
+from functools import wraps
 from os import PathLike
 from typing import (
     Annotated,
@@ -14,6 +15,7 @@ from typing import (
 )
 
 from pydantic import BaseModel, ConfigDict, InstanceOf, PlainValidator, validate_call
+from typing_extensions import ParamSpec
 
 # Compile each public signature on first use. Preserve protocol types before signing.
 validate_request = validate_call(
@@ -24,6 +26,30 @@ validate_request = validate_call(
         defer_build=True,
     )
 )
+
+
+_Params = ParamSpec("_Params")
+_Return = TypeVar("_Return")
+
+
+def renamed_keywords(
+    **aliases: str,
+) -> Callable[[Callable[_Params, _Return]], Callable[_Params, _Return]]:
+    """Accept former keyword names while exposing the current Python signature."""
+
+    def decorate(method: Callable[_Params, _Return]) -> Callable[_Params, _Return]:
+        @wraps(method)
+        def call(*args, **kwargs):
+            for previous, current in aliases.items():
+                if previous in kwargs:
+                    if current in kwargs:
+                        raise TypeError(f"Use only one of {current!r} and {previous!r}")
+                    kwargs[current] = kwargs.pop(previous)
+            return method(*args, **kwargs)
+
+        return call
+
+    return decorate
 
 
 def _readable_stream(value: Any) -> BinaryIO:

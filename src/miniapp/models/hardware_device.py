@@ -16,7 +16,9 @@ class ActiveLicenseDeviceDeviceList(BaseResponse):
     model_id: Optional[str] = Field(None, description="设备型号唯一标识")
     sn: Optional[str] = Field(None, description="设备的唯一标识")
     expire_time: Optional[int] = Field(None, description="设备的过期时间")
-    errcode: Optional[Union[int, str]] = Field(None, description="错误码")
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="错误码"
+    )
 
 
 class ActiveLicenseDeviceResponse(BaseResponse):
@@ -28,7 +30,9 @@ class ActiveLicenseDeviceResponse(BaseResponse):
 class AddIotGroupDeviceDeviceList(BaseResponse):
     model_id: Optional[str] = Field(None, description="设备型号 id")
     sn: Optional[str] = Field(None, description="设备唯一序列号")
-    errcode: Optional[Union[int, str]] = Field(None, description="错误码")
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="错误码"
+    )
 
 
 class AddIotGroupDeviceResponse(BaseResponse):
@@ -150,13 +154,17 @@ class SendHardwareDeviceMessageRequest(BaseRequest):
     page: Optional[str] = Field(
         None, description="点击模板卡片后的跳转页面，仅限本小程序内的页面。"
     )
-    to_openid_list: List[JSONValue] = Field(
-        description="接收者（用户）的 openid 列表。"
+    to_open_id_list: List[JSONValue] = Field(
+        alias="to_openid_list", description="接收者（用户）的 openid 列表。"
     )
-    miniprogram_state: Optional[str] = Field(
-        None, description="跳转小程序类型：developer为开发版。"
+    mini_program_state: Optional[str] = Field(
+        None,
+        alias="miniprogram_state",
+        description="跳转小程序类型：developer为开发版。",
     )
-    modelId: str = Field(description="设备型号 id ，通过注册设备获得。")
+    model_id: str = Field(
+        alias="modelId", description="设备型号 id ，通过注册设备获得。"
+    )
     data: JSONObject = Field(description="这是个object，不是string。")
     lang: Optional[str] = Field(
         "zh_CN",

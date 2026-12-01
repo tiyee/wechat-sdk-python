@@ -1,6 +1,6 @@
 # 小程序接口映射
 
-在 `MiniAppClient` 实例上调用表中的方法，例如 `client.user_login.code2_session(code)`。可按 SDK 方法名、请求路径或官方英文名查找接口。[官方文档页面清单](微信小程序服务端文档页面清单.md)
+在 `MiniAppClient` 实例上调用表中的方法，例如 `client.user_login.code_to_session(code)`。可按 SDK 方法名、请求路径或官方英文名查找接口。[官方文档页面清单](微信小程序服务端文档页面清单.md)
 
 ## 服务端接口
 
@@ -38,7 +38,7 @@
 | `b2b.notify.retail_notify_business` | `POST /wxa/business/retailnotifybusiness` | [retailNotifyBusiness](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/notify/api_retailnotifybusiness.md) |
 | `b2b.store_assistant.batch_create_retail` | `POST /wxa/business/batchcreateretail` | [batchcreateretail](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_batchcreateretail.md) |
 | `b2b.store_assistant.get_retail_info` | `POST /wxa/business/getretailinfo` | [getRetailInfo](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailinfo.md) |
-| `b2b.store_assistant.get_retail_openid_list` | `POST /wxa/business/getretailopenidlist` | [getRetailOpenidList](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailopenidlist.md) |
+| `b2b.store_assistant.get_retail_open_id_list` | `POST /wxa/business/getretailopenidlist` | [getRetailOpenidList](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailopenidlist.md) |
 | `b2b.store_assistant.retail_business_apply` | `POST /wxa/business/retailbusinessapply` | [retailBusinessApply](https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_retailbusinessapply.md) |
 | `virtual_payment.bind_transfer_accout` | `POST /xpay/bind_transfer_accout` | [bind_transfer_accout](https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_bind_transfer_accout.md) |
 | `virtual_payment.cancel_currency_pay` | `POST /xpay/cancel_currency_pay` | [cancel_currency_pay](https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_cancel_currency_pay.md) |
@@ -394,7 +394,7 @@
 | `user_info.internet.get_user_encrypt_key` | `GET /wxa/business/getuserencryptkey` | [getUserEncryptKey](https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/internet/api_getuserencryptkey.md) |
 | `user_info.phone_number.get_phone_number` | `POST /wxa/business/getuserphonenumber` | [getPhoneNumber](https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/phone-number/api_getphonenumber.md) |
 | `user_login.check_session_key` | `GET /wxa/checksession` | [checkSessionKey](https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_checksessionkey.md) |
-| `user_login.code2_session` | `GET /sns/jscode2session` | [code2Session](https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.md) |
+| `user_login.code_to_session` | `GET /sns/jscode2session` | [code2Session](https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.md) |
 | `user_login.reset_user_session_key` | `GET /wxa/resetusersessionkey` | [ResetUserSessionKey](https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_resetusersessionkey.md) |
 | `weixin_express.express_msg.follow_waybill` | `POST /cgi-bin/express/delivery/open_msg/follow_waybill` | [follow_waybill](https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-msg/api_follow_waybill.md) |
 | `weixin_express.express_msg.get_delivery_list` | `POST /cgi-bin/express/delivery/open_msg/get_delivery_list` | [get_delivery_list](https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-msg/api_get_delivery_list.md) |

@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -9,8 +9,8 @@ from wechat_sdk.core.models import JSONValue, StatusResponse
 class GetBody(TypedDict, total=False):
     """获取会话状态的 JSON 业务字段。"""
 
-    open_kfid: Required[JSONValue]
-    external_userid: Required[JSONValue]
+    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
 
 
 class GetResponse(StatusResponse):
@@ -19,16 +19,18 @@ class GetResponse(StatusResponse):
     service_state: Optional[int] = Field(
         None, description="当前的会话状态，状态定义参考概述中的表格"
     )
-    servicer_userid: Optional[str] = Field(None, description="接待人员的userid")
+    servicer_user_id: Optional[str] = Field(
+        None, alias="servicer_userid", description="接待人员的userid"
+    )
 
 
 class TransBody(TypedDict, total=False):
     """变更会话状态的 JSON 业务字段。"""
 
-    open_kfid: Required[JSONValue]
-    external_userid: Required[JSONValue]
+    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
+    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
     service_state: Required[JSONValue]
-    servicer_userid: JSONValue
+    servicer_user_id: Annotated[JSONValue, Field(alias="servicer_userid")]
 
 
 class TransResponse(StatusResponse):

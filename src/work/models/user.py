@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -8,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class CheckMemberAuthBody(TypedDict, total=False):
     """查询成员用户是否已授权的 JSON 业务字段。"""
 
-    open_userid: JSONValue
+    open_user_id: Annotated[JSONValue, Field(alias="open_userid")]
 
 
 class CheckMemberAuthResponse(StatusResponse):
@@ -20,13 +22,17 @@ class CheckMemberAuthResponse(StatusResponse):
 class ConvertToOpenidResponse(StatusResponse):
     """userid转openid的返回字段。"""
 
-    openid: JSONValue = Field(None, description="企业微信成员userid对应的openid")
+    open_id: JSONValue = Field(
+        None, alias="openid", description="企业微信成员userid对应的openid"
+    )
 
 
 class ConvertToUseridResponse(StatusResponse):
     """openid转userid的返回字段。"""
 
-    userid: JSONValue = Field(None, description="该openid在企业微信对应的成员userid")
+    user_id: JSONValue = Field(
+        None, alias="userid", description="该openid在企业微信对应的成员userid"
+    )
 
 
 class CreateBody(TypedDict, total=False):
@@ -43,11 +49,11 @@ class CreateBody(TypedDict, total=False):
     is_leader_in_dept: list[JSONValue]
     direct_leader: list[JSONValue]
     enable: JSONValue
-    avatar_mediaid: JSONValue
+    avatar_media_id: Annotated[JSONValue, Field(alias="avatar_mediaid")]
     telephone: JSONValue
     address: JSONValue
     main_department: JSONValue
-    extattr: JSONObject
+    ext_attr: Annotated[JSONObject, Field(alias="extattr")]
     to_invite: JSONValue
     external_position: JSONValue
     external_profile: JSONObject
@@ -64,7 +70,7 @@ class CreateResponse(StatusResponse):
 class GetResponse(StatusResponse):
     """读取成员的返回字段。"""
 
-    userid: JSONValue = Field(None, description="成员UserID")
+    user_id: JSONValue = Field(None, alias="userid", description="成员UserID")
     name: JSONValue = Field(None, description="成员名称")
     department: JSONValue = Field(
         None, description="成员所属部门id列表，仅返回该应用有查看权限的部门id"
@@ -93,11 +99,13 @@ class GetResponse(StatusResponse):
     telephone: JSONValue = Field(None, description="座机")
     alias: JSONValue = Field(None, description="别名")
     address: JSONValue = Field(None, description="地址")
-    open_userid: JSONValue = Field(None, description="全局唯一")
+    open_user_id: JSONValue = Field(None, alias="open_userid", description="全局唯一")
     main_department: JSONValue = Field(
         None, description="主部门，仅当应用对主部门有查看权限时返回"
     )
-    extattr: JSONValue = Field(None, description="扩展属性，字段详见成员扩展属性")
+    ext_attr: JSONValue = Field(
+        None, alias="extattr", description="扩展属性，字段详见成员扩展属性"
+    )
     status: JSONValue = Field(
         None, description="激活状态: 1=已激活，2=已禁用，4=未激活，5=退出企业"
     )
@@ -124,7 +132,7 @@ class GetUseridByEmailBody(TypedDict, total=False):
 class GetUseridByEmailResponse(StatusResponse):
     """邮箱获取userid的返回字段。"""
 
-    userid: JSONValue = Field(None, description="成员UserID")
+    user_id: JSONValue = Field(None, alias="userid", description="成员UserID")
 
 
 class GetuseridBody(TypedDict, total=False):
@@ -136,13 +144,13 @@ class GetuseridBody(TypedDict, total=False):
 class GetuseridResponse(StatusResponse):
     """手机号获取userid的返回字段。"""
 
-    userid: JSONValue = Field(None, description="成员UserID")
+    user_id: JSONValue = Field(None, alias="userid", description="成员UserID")
 
 
 class GetuserinfoResponse(StatusResponse):
     """通过授权码获取企业成员身份的返回字段。"""
 
-    UserId: JSONValue = Field(None, description="成员UserID")
+    user_id: JSONValue = Field(None, alias="UserId", description="成员UserID")
 
 
 class ListIdBody(TypedDict, total=False):
@@ -181,7 +189,7 @@ class ListMemberAuthResponse(StatusResponse):
 class ListResponse(StatusResponse):
     """获取部门成员详情的返回字段。"""
 
-    userlist: JSONValue = Field(None, description="成员列表")
+    user_list: JSONValue = Field(None, alias="userlist", description="成员列表")
 
 
 class ListSelectedTicketUserBody(TypedDict, total=False):
@@ -193,12 +201,18 @@ class ListSelectedTicketUserBody(TypedDict, total=False):
 class ListSelectedTicketUserResponse(StatusResponse):
     """获取选人ticket对应的用户的返回字段。"""
 
-    operator_open_userid: JSONValue = Field(None, description="选人用户的open_userid")
-    open_userid_list: JSONValue = Field(
-        None, description="此次选人操作中，在应用可见范围内的open_userid列表"
+    operator_open_user_id: JSONValue = Field(
+        None, alias="operator_open_userid", description="选人用户的open_userid"
     )
-    unauth_open_userid_list: JSONValue = Field(
-        None, description="此次选人操作中，不在应用可见范围内的open_userid列表"
+    open_user_id_list: JSONValue = Field(
+        None,
+        alias="open_userid_list",
+        description="此次选人操作中，在应用可见范围内的open_userid列表",
+    )
+    unauth_open_user_id_list: JSONValue = Field(
+        None,
+        alias="unauth_open_userid_list",
+        description="此次选人操作中，不在应用可见范围内的open_userid列表",
     )
     total: JSONValue = Field(None, description="用户选择的总人数")
 
@@ -206,13 +220,13 @@ class ListSelectedTicketUserResponse(StatusResponse):
 class SimplelistResponse(StatusResponse):
     """获取部门成员的返回字段。"""
 
-    userlist: JSONValue = Field(None, description="成员列表")
+    user_list: JSONValue = Field(None, alias="userlist", description="成员列表")
 
 
 class TfaSuccBody(TypedDict, total=False):
     """使用二次验证的 JSON 业务字段。"""
 
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
     tfa_code: Required[JSONValue]
 
 
@@ -231,11 +245,11 @@ class UpdateBody(TypedDict, total=False):
     is_leader_in_dept: list[JSONValue]
     direct_leader: list[JSONValue]
     enable: JSONValue
-    avatar_mediaid: JSONValue
+    avatar_media_id: Annotated[JSONValue, Field(alias="avatar_mediaid")]
     telephone: JSONValue
     alias: JSONValue
     address: JSONValue
     main_department: JSONValue
-    extattr: JSONObject
+    ext_attr: Annotated[JSONObject, Field(alias="extattr")]
     external_position: JSONValue
     external_profile: JSONObject

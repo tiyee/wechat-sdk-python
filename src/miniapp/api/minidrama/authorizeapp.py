@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.authorizeapp import (
@@ -14,10 +14,11 @@ from wechat_sdk.miniapp.models.minidrama.authorizeapp import (
 
 
 class AuthorizeAppAPI(MiniAppAPI):
+    @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     def authorize_app(
         self,
-        authorized_appid: str,
+        authorized_app_id: str,
         *,
         authz_expire_time: Optional[int] = 0,
     ) -> StatusResponse:
@@ -25,8 +26,8 @@ class AuthorizeAppAPI(MiniAppAPI):
 
         该接口用于增加账号授权。
 
-        :param authorized_appid: 被授权方小程序id。
-        :type authorized_appid: str
+        :param authorized_app_id: 被授权方小程序id。
+        :type authorized_app_id: str
         :param authz_expire_time: 不传或者传0，表示永久有效。
         :type authz_expire_time: Optional[int]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -41,19 +42,20 @@ class AuthorizeAppAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/vod/authorizeapp",
             json=AuthorizeAppRequest(
-                authorized_appid=authorized_appid, authz_expire_time=authz_expire_time
+                authorized_appid=authorized_app_id, authz_expire_time=authz_expire_time
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
-    def deauthorize_app(self, authorized_appid: str) -> StatusResponse:
+    def deauthorize_app(self, authorized_app_id: str) -> StatusResponse:
         """接口英文名：deauthorizeApp
 
         该接口用于解除账号授权。
 
-        :param authorized_appid: 被授权方小程序id。
-        :type authorized_appid: str
+        :param authorized_app_id: 被授权方小程序id。
+        :type authorized_app_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -65,7 +67,7 @@ class AuthorizeAppAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/sec/vod/deauthorizeapp",
-            json=DeauthorizeAppRequest(authorized_appid=authorized_appid).to_payload(),
+            json=DeauthorizeAppRequest(authorized_appid=authorized_app_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -89,11 +91,12 @@ class AuthorizeAppAPI(MiniAppAPI):
             result_processor=response_parser(GetAuthorizeAppsResponse),
         )
 
+    @renamed_keywords(authorizer_appid="authorizer_app_id")
     @validate_request
     def get_authorized_objects(
         self,
         *,
-        authorizer_appid: Optional[str] = None,
+        authorizer_app_id: Optional[str] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
     ) -> GetAuthorizedObjectsResponse:
@@ -101,8 +104,8 @@ class AuthorizeAppAPI(MiniAppAPI):
 
         该接口用于查询被授权信息。
 
-        :param authorizer_appid: 授权方小程序id。
-        :type authorizer_appid: Optional[str]
+        :param authorizer_app_id: 授权方小程序id。
+        :type authorizer_app_id: Optional[str]
         :param offset: 偏移值，分页请求用。
         :type offset: Optional[int]
         :param limit: 分页大小，默认100，最大值为1000。
@@ -119,7 +122,7 @@ class AuthorizeAppAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/vod/getauthorizedobjects",
             json=GetAuthorizedObjectsRequest(
-                authorizer_appid=authorizer_appid, offset=offset, limit=limit
+                authorizer_appid=authorizer_app_id, offset=offset, limit=limit
             ).to_payload(),
             result_processor=response_parser(GetAuthorizedObjectsResponse),
         )

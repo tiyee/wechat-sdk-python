@@ -3,7 +3,9 @@ from typing import Optional
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import JSONValue, StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.api.externalcontact.batch import BatchAPI
 from wechat_sdk.work.api.externalcontact.customer_acquisition import (
@@ -140,7 +142,7 @@ class ExternalcontactAPI(WorkAPI):
         self.customer_acquisition_app = CustomerAcquisitionAppAPI(client)
         self.customer_strategy = CustomerStrategyAPI(client)
         self.group_welcome_template = GroupWelcomeTemplateAPI(client)
-        self.groupchat = GroupchatAPI(client)
+        self.group_chat = self.groupchat = GroupchatAPI(client)
         self.message = MessageAPI(client)
         self.moment_strategy = MomentStrategyAPI(client)
         self.resigned = ResignedAPI(client)
@@ -152,7 +154,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于配置客户联系「联系我」方式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddContactWayBody]
         :returns: AddContactWayResponse 对象，保留微信返回的业务字段。
         :rtype: AddContactWayResponse
@@ -171,7 +173,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于添加企业客户或班级标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddCorpTagBody]
         :returns: AddCorpTagResponse 对象，保留微信返回的业务字段。
         :rtype: AddCorpTagResponse
@@ -181,7 +183,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/add_corp_tag",
-            json=fields,
+            json=wire_body(AddCorpTagBody, fields),
             result_processor=response_parser(AddCorpTagResponse),
         )
 
@@ -192,7 +194,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于添加规则配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddFollowRuleBody]
         :returns: AddFollowRuleResponse 对象，保留微信返回的业务字段。
         :rtype: AddFollowRuleResponse
@@ -213,7 +215,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于新建敏感词规则。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddInterceptRuleBody]
         :returns: AddInterceptRuleResponse 对象，保留微信返回的业务字段。
         :rtype: AddInterceptRuleResponse
@@ -234,7 +236,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于创建发表任务。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddMomentTaskBody]
         :returns: AddMomentTaskResponse 对象，保留微信返回的业务字段。
         :rtype: AddMomentTaskResponse
@@ -257,7 +259,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于创建企业群发。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddMsgTemplateBody]
         :returns: AddMsgTemplateResponse 对象，保留微信返回的业务字段。
         :rtype: AddMsgTemplateResponse
@@ -280,7 +282,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于批量导入家长。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddPendingSubsciberBody]
         :returns: AddPendingSubsciberResponse 对象，保留微信返回的业务字段。
         :rtype: AddPendingSubsciberResponse
@@ -301,7 +303,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于创建商品图册。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddProductAlbumBody]
         :returns: AddProductAlbumResponse 对象，保留微信返回的业务字段。
         :rtype: AddProductAlbumResponse
@@ -322,7 +324,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于为指定规则组创建企业客户标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddStrategyTagBody]
         :returns: AddStrategyTagResponse 对象，保留微信返回的业务字段。
         :rtype: AddStrategyTagResponse
@@ -336,14 +338,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(AddStrategyTagResponse),
         )
 
-    def batch_to_external_userid(
+    def batch_to_external_user_id(
         self, **fields: Unpack[BatchToExternalUseridBody]
     ) -> BatchToExternalUseridResponse:
         """接口英文名：batch_to_external_userid
 
         该接口用于手机号转外部联系人ID。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchToExternalUseridBody]
         :returns: BatchToExternalUseridResponse 对象，保留微信返回的业务字段。
         :rtype: BatchToExternalUseridResponse
@@ -357,14 +359,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(BatchToExternalUseridResponse),
         )
 
-    def cancel_groupmsg_send(
+    def cancel_group_msg_send(
         self, **fields: Unpack[CancelGroupmsgSendBody]
     ) -> StatusResponse:
         """接口英文名：cancel_groupmsg_send
 
         该接口用于停止企业群发。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelGroupmsgSendBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -385,7 +387,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于停止发表企业朋友圈。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelMomentTaskBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -406,7 +408,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于检查用户是否配置了客户联系功能使用权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CheckFollowUserBody]
         :returns: CheckFollowUserResponse 对象，保留微信返回的业务字段。
         :rtype: CheckFollowUserResponse
@@ -416,7 +418,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/check_follow_user",
-            json=fields,
+            json=wire_body(CheckFollowUserBody, fields),
             result_processor=response_parser(CheckFollowUserResponse),
         )
 
@@ -425,7 +427,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于结束临时会话。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CloseTempChatBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -446,7 +448,7 @@ class ExternalcontactAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ContactListBody]
         :returns: ContactListResponse 对象，保留微信返回的业务字段。
         :rtype: ContactListResponse
@@ -456,19 +458,19 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/contact_list",
-            json=fields,
+            json=wire_body(ContactListBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(ContactListResponse),
         )
 
-    def convert_to_openid(
+    def convert_to_open_id(
         self, **fields: Unpack[ConvertToOpenidBody]
     ) -> StatusResponse:
         """接口英文名：convert_to_openid
 
         该接口用于外部联系人openid转换。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ConvertToOpenidBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -503,7 +505,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于删除企业已配置的「联系我」方式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelContactWayBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -522,7 +524,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于删除企业客户或班级标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelCorpTagBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -543,7 +545,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于删除规则配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelFollowRuleBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -564,7 +566,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于删除敏感词规则。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelInterceptRuleBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -602,7 +604,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于删除指定规则组下的企业客户标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelStrategyTagBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -625,7 +627,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于删除商品图册。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteProductAlbumBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -644,7 +646,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于编辑企业客户或班级标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[EditCorpTagBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -663,7 +665,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于编辑规则配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[EditFollowRuleBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -684,7 +686,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于编辑指定规则组下的企业客户标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[EditStrategyTagBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -703,7 +705,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于编辑已关注「学校通知」的家长。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[EditSubscriberBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -717,14 +719,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def from_service_external_userid(
+    def from_service_external_user_id(
         self, **fields: Unpack[FromServiceExternalUseridBody]
     ) -> FromServiceExternalUseridResponse:
         """接口英文名：from_service_external_userid
 
         该接口用于external_userid转换。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FromServiceExternalUseridBody]
         代开发应用、第三方应用暂不支持此接口。
 
@@ -741,12 +743,15 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(FromServiceExternalUseridResponse),
         )
 
-    def get(self, *, external_userid: str, cursor: Optional[str] = None) -> GetResponse:
+    @renamed_keywords(external_userid="external_user_id")
+    def get(
+        self, *, external_user_id: str, cursor: Optional[str] = None
+    ) -> GetResponse:
         """接口英文名：get
 
         该接口用于获取客户详情。
 
-        :type external_userid: str
+        :type external_user_id: str
         :type cursor: Optional[str]
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -756,7 +761,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/externalcontact/get",
-            params={"external_userid": external_userid, "cursor": cursor},
+            params={"external_userid": external_user_id, "cursor": cursor},
             result_processor=response_parser(GetResponse),
         )
 
@@ -767,7 +772,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取企业已配置的「联系我」方式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetContactWayBody]
         :returns: GetContactWayResponse 对象，保留微信返回的业务字段。
         :rtype: GetContactWayResponse
@@ -788,7 +793,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取企业客户或班级标签库。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetCorpTagListBody]
         :returns: GetCorpTagListResponse 对象，保留微信返回的业务字段。
         :rtype: GetCorpTagListResponse
@@ -798,7 +803,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/get_corp_tag_list",
-            json=fields,
+            json=wire_body(GetCorpTagListBody, fields),
             result_processor=response_parser(GetCorpTagListResponse),
         )
 
@@ -818,14 +823,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(GetFollowUserListResponse),
         )
 
-    def get_groupmsg_list_v2(
+    def get_group_msg_list_v2(
         self, **fields: Unpack[GetGroupmsgListV2Body]
     ) -> GetGroupmsgListV2Response:
         """接口英文名：get_groupmsg_list_v2
 
         该接口用于获取群发记录列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetGroupmsgListV2Body]
         :returns: GetGroupmsgListV2Response 对象，保留微信返回的业务字段。
         :rtype: GetGroupmsgListV2Response
@@ -839,14 +844,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(GetGroupmsgListV2Response),
         )
 
-    def get_groupmsg_send_result(
+    def get_group_msg_send_result(
         self, **fields: Unpack[GetGroupmsgSendResultBody]
     ) -> GetGroupmsgSendResultResponse:
         """接口英文名：get_groupmsg_send_result
 
         该接口用于获取企业群发成员执行结果。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetGroupmsgSendResultBody]
         :returns: GetGroupmsgSendResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetGroupmsgSendResultResponse
@@ -860,14 +865,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(GetGroupmsgSendResultResponse),
         )
 
-    def get_groupmsg_task(
+    def get_group_msg_task(
         self, **fields: Unpack[GetGroupmsgTaskBody]
     ) -> GetGroupmsgTaskResponse:
         """接口英文名：get_groupmsg_task
 
         该接口用于获取群发成员发送任务列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetGroupmsgTaskBody]
         :returns: GetGroupmsgTaskResponse 对象，保留微信返回的业务字段。
         :rtype: GetGroupmsgTaskResponse
@@ -888,7 +893,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取敏感词规则详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetInterceptRuleBody]
         :returns: GetInterceptRuleResponse 对象，保留微信返回的业务字段。
         :rtype: GetInterceptRuleResponse
@@ -925,7 +930,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取客户朋友圈的互动数据。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetMomentCommentsBody]
         :returns: GetMomentCommentsResponse 对象，保留微信返回的业务字段。
         :rtype: GetMomentCommentsResponse
@@ -946,7 +951,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取客户朋友圈发表时选择的可见范围。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetMomentCustomerListBody]
         :returns: GetMomentCustomerListResponse 对象，保留微信返回的业务字段。
         :rtype: GetMomentCustomerListResponse
@@ -967,7 +972,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取企业全部的发表列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetMomentListBody]
         :returns: GetMomentListResponse 对象，保留微信返回的业务字段。
         :rtype: GetMomentListResponse
@@ -988,7 +993,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取客户朋友圈发表后的可见客户列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetMomentSendResultBody]
         :returns: GetMomentSendResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetMomentSendResultResponse
@@ -1009,7 +1014,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取客户朋友圈企业发表的列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetMomentTaskBody]
         :returns: GetMomentTaskResponse 对象，保留微信返回的业务字段。
         :rtype: GetMomentTaskResponse
@@ -1023,12 +1028,13 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(GetMomentTaskResponse),
         )
 
-    def get_moment_task_result(self, *, jobid: str) -> GetMomentTaskResultResponse:
+    @renamed_keywords(jobid="job_id")
+    def get_moment_task_result(self, *, job_id: str) -> GetMomentTaskResultResponse:
         """接口英文名：get_moment_task_result
 
         该接口用于获取任务创建结果。
 
-        :type jobid: str
+        :type job_id: str
         :returns: GetMomentTaskResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetMomentTaskResultResponse
 
@@ -1037,18 +1043,18 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/externalcontact/get_moment_task_result",
-            params={"jobid": jobid},
+            params={"jobid": job_id},
             result_processor=response_parser(GetMomentTaskResultResponse),
         )
 
-    def get_new_external_userid(
+    def get_new_external_user_id(
         self, **fields: Unpack[GetNewExternalUseridBody]
     ) -> GetNewExternalUseridResponse:
         """接口英文名：get_new_external_userid
 
         该接口用于转换external_userid。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetNewExternalUseridBody]
         自建应用暂不支持此接口。
 
@@ -1072,7 +1078,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取家长信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetPendingSubsciberBody]
         :returns: GetPendingSubsciberResponse 对象，保留微信返回的业务字段。
         :rtype: GetPendingSubsciberResponse
@@ -1093,7 +1099,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取商品图册。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetProductAlbumBody]
         :returns: GetProductAlbumResponse 对象，保留微信返回的业务字段。
         :rtype: GetProductAlbumResponse
@@ -1114,7 +1120,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取商品图册列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetProductAlbumListBody]
         :returns: GetProductAlbumListResponse 对象，保留微信返回的业务字段。
         :rtype: GetProductAlbumListResponse
@@ -1124,7 +1130,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/get_product_album_list",
-            json=fields,
+            json=wire_body(GetProductAlbumListBody, fields),
             result_processor=response_parser(GetProductAlbumListResponse),
         )
 
@@ -1135,7 +1141,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取指定规则组下的企业客户标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetStrategyTagListBody]
         :returns: GetStrategyTagListResponse 对象，保留微信返回的业务字段。
         :rtype: GetStrategyTagListResponse
@@ -1145,7 +1151,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/get_strategy_tag_list",
-            json=fields,
+            json=wire_body(GetStrategyTagListBody, fields),
             result_processor=response_parser(GetStrategyTagListResponse),
         )
 
@@ -1188,7 +1194,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取待分配的离职成员列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUnassignedListBody]
         :returns: GetUnassignedListResponse 对象，保留微信返回的业务字段。
         :rtype: GetUnassignedListResponse
@@ -1198,7 +1204,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/get_unassigned_list",
-            json=fields,
+            json=wire_body(GetUnassignedListBody, fields),
             result_processor=response_parser(GetUnassignedListResponse),
         )
 
@@ -1209,7 +1215,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取「联系客户统计」数据。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUserBehaviorDataBody]
         :returns: GetUserBehaviorDataResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserBehaviorDataResponse
@@ -1223,12 +1229,13 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(GetUserBehaviorDataResponse),
         )
 
-    def list(self, *, userid: str) -> ListResponse:
+    @renamed_keywords(userid="user_id")
+    def list(self, *, user_id: str) -> ListResponse:
         """接口英文名：list
 
         该接口用于获取客户列表。
 
-        :type userid: str
+        :type user_id: str
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
 
@@ -1237,7 +1244,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/externalcontact/list",
-            params={"userid": userid},
+            params={"userid": user_id},
             result_processor=response_parser(ListResponse),
         )
 
@@ -1248,7 +1255,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取企业已配置的「联系我」列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListContactWayBody]
         :returns: ListContactWayResponse 对象，保留微信返回的业务字段。
         :rtype: ListContactWayResponse
@@ -1258,7 +1265,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/list_contact_way",
-            json=fields,
+            json=wire_body(ListContactWayBody, fields),
             result_processor=response_parser(ListContactWayResponse),
         )
 
@@ -1285,7 +1292,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取家长列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListPendingSubsciberBody]
         :returns: ListPendingSubsciberResponse 对象，保留微信返回的业务字段。
         :rtype: ListPendingSubsciberResponse
@@ -1306,7 +1313,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于获取已关注「学校通知」的家长列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListSubscriberBody]
         :returns: ListSubscriberResponse 对象，保留微信返回的业务字段。
         :rtype: ListSubscriberResponse
@@ -1316,7 +1323,7 @@ class ExternalcontactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/list_subscriber",
-            json=fields,
+            json=wire_body(ListSubscriberBody, fields),
             result_processor=response_parser(ListSubscriberResponse),
         )
 
@@ -1325,7 +1332,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于编辑客户企业标签。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[MarkTagBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1339,14 +1346,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def opengid_to_chatid(
+    def open_gid_to_chat_id(
         self, **fields: Unpack[OpengidToChatidBody]
     ) -> StatusResponse:
         """接口英文名：opengid_to_chatid
 
         该接口用于客户群opengid转换。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[OpengidToChatidBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1365,7 +1372,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于修改客户备注信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RemarkBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1379,14 +1386,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def remind_groupmsg_send(
+    def remind_group_msg_send(
         self, **fields: Unpack[RemindGroupmsgSendBody]
     ) -> StatusResponse:
         """接口英文名：remind_groupmsg_send
 
         该接口用于提醒成员群发。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RemindGroupmsgSendBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1407,7 +1414,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于移除已关注「学校通知」的家长。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RemoveSubscriberBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1426,7 +1433,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于发送新客户欢迎语。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SendWelcomeMsgBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1447,7 +1454,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于设置关注「学校通知」的模式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetSubscribeModeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1461,14 +1468,14 @@ class ExternalcontactAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def to_service_external_userid(
+    def to_service_external_user_id(
         self, **fields: Unpack[ToServiceExternalUseridBody]
     ) -> StatusResponse:
         """接口英文名：to_service_external_userid
 
         该接口用于代开发应用external_userid转换。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ToServiceExternalUseridBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1487,7 +1494,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于离职成员的外部联系人再分配。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[TransferBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1508,7 +1515,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于分配在职成员的客户。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[TransferCustomerBody]
         :returns: TransferCustomerResponse 对象，保留微信返回的业务字段。
         :rtype: TransferCustomerResponse
@@ -1529,7 +1536,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于查询客户接替状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[TransferResultBody]
         :returns: TransferResultResponse 对象，保留微信返回的业务字段。
         :rtype: TransferResultResponse
@@ -1550,7 +1557,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于更新企业已配置的「联系我」方式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateContactWayBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1571,7 +1578,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于修改敏感词规则。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateInterceptRuleBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1592,7 +1599,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于修改家长信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdatePendingSubsciberBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1613,7 +1620,7 @@ class ExternalcontactAPI(WorkAPI):
 
         该接口用于编辑商品图册。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateProductAlbumBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -1626,3 +1633,15 @@ class ExternalcontactAPI(WorkAPI):
             json=self._checked_body(UpdateProductAlbumBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    batch_to_external_userid = batch_to_external_user_id
+    cancel_groupmsg_send = cancel_group_msg_send
+    convert_to_openid = convert_to_open_id
+    from_service_external_userid = from_service_external_user_id
+    get_groupmsg_list_v2 = get_group_msg_list_v2
+    get_groupmsg_send_result = get_group_msg_send_result
+    get_groupmsg_task = get_group_msg_task
+    get_new_external_userid = get_new_external_user_id
+    opengid_to_chatid = open_gid_to_chat_id
+    remind_groupmsg_send = remind_group_msg_send
+    to_service_external_userid = to_service_external_user_id

@@ -20,7 +20,7 @@ class SecurityAPI(WorkAPI):
         super().__init__(client)
         self.admin_oper_log = AdminOperLogAPI(client)
         self.member_oper_log = MemberOperLogAPI(client)
-        self.trustdevice = TrustdeviceAPI(client)
+        self.trust_device = self.trustdevice = TrustdeviceAPI(client)
         self.vip = VipAPI(client)
 
     def get_file_oper_record(
@@ -32,7 +32,7 @@ class SecurityAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFileOperRecordBody]
         :returns: GetFileOperRecordResponse 对象，保留微信返回的业务字段。
         :rtype: GetFileOperRecordResponse
@@ -56,7 +56,7 @@ class SecurityAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetScreenOperRecordBody]
         :returns: GetScreenOperRecordResponse 对象，保留微信返回的业务字段。
         :rtype: GetScreenOperRecordResponse

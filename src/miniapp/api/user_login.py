@@ -2,7 +2,7 @@ from typing import Annotated, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.user_login import (
@@ -15,10 +15,11 @@ from wechat_sdk.miniapp.models.user_login import (
 
 
 class UserLoginAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def check_session_key(
         self,
-        openid: str,
+        open_id: str,
         signature: Optional[str] = None,
         *,
         session_key: Optional[str] = None,
@@ -28,8 +29,8 @@ class UserLoginAPI(MiniAppAPI):
 
         该接口用于校验指定用户的登录会话密钥。
 
-        :param openid: 用户唯一标识符。
-        :type openid: str
+        :param open_id: 用户唯一标识符。
+        :type open_id: str
         :param signature: 用户登录态签名，用session_key对空字符串签名得到的结果。
         :type signature: Optional[str]
         :param session_key: 当前用户的会话密钥，用于由 Client 计算签名。
@@ -50,7 +51,7 @@ class UserLoginAPI(MiniAppAPI):
             params=parse_query(
                 SessionSignatureParams,
                 {
-                    "openid": openid,
+                    "openid": open_id,
                     "signature": self.client._session_signature(session_key, signature),
                     "sig_method": sig_method,
                 },
@@ -59,7 +60,7 @@ class UserLoginAPI(MiniAppAPI):
         )
 
     @validate_request
-    def code2_session(
+    def code_to_session(
         self, js_code: Annotated[str, Field(min_length=1)]
     ) -> Code2SessionResponse:
         """接口英文名：code2Session
@@ -92,10 +93,11 @@ class UserLoginAPI(MiniAppAPI):
             result_processor=response_parser(Code2SessionResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def reset_user_session_key(
         self,
-        openid: str,
+        open_id: str,
         signature: Optional[str] = None,
         *,
         session_key: Optional[str] = None,
@@ -105,8 +107,8 @@ class UserLoginAPI(MiniAppAPI):
 
         该接口用于重置登录态。
 
-        :param openid: 用户唯一标识符。
-        :type openid: str
+        :param open_id: 用户唯一标识符。
+        :type open_id: str
         :param signature: 用户登录态签名，用session_key对空字符串签名得到的结果。
         :type signature: Optional[str]
         :param session_key: 当前用户的会话密钥，用于由 Client 计算签名。
@@ -127,7 +129,7 @@ class UserLoginAPI(MiniAppAPI):
             params=parse_query(
                 SessionSignatureParams,
                 {
-                    "openid": openid,
+                    "openid": open_id,
                     "signature": self.client._session_signature(session_key, signature),
                     "sig_method": sig_method,
                 },
@@ -135,3 +137,5 @@ class UserLoginAPI(MiniAppAPI):
             allow_retry=False,
             result_processor=response_parser(ResetUserSessionKeyResponse),
         )
+
+    code2_session = code_to_session

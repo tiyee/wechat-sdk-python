@@ -23,12 +23,14 @@ class PromotionTalents(RequestFields, total=False):
 
 
 class BatchAddItemResultInfoList(BaseResponse):
-    errcode: Optional[Union[int, str]] = Field(None, description="单个商品添加错误码")
-    errmsg: Optional[str] = Field(None, description="单个商品错误信息")
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="单个商品添加错误码"
+    )
+    err_msg: Optional[str] = Field(None, alias="errmsg", description="单个商品错误信息")
     promotion_plan_id: Optional[int] = Field(None, description="推广计划id")
     product_id: Optional[int] = Field(None, description="商品id")
-    fail_talent_appids: Optional[list[str]] = Field(
-        None, description="推广失败带货者列表"
+    fail_talent_app_ids: Optional[list[str]] = Field(
+        None, alias="fail_talent_appids", description="推广失败带货者列表"
     )
     info_id: Optional[int] = Field(None, description="信息记录标识")
     ratio: Optional[int] = Field(None, description="商品佣金比例")
@@ -81,8 +83,10 @@ class GetItemResponse(BaseResponse):
 
 
 class BatchAddHeadSupplierItemResultInfoList(BaseResponse):
-    errcode: Optional[Union[int, str]] = Field(None, description="单个商品添加错误码")
-    errmsg: Optional[str] = Field(None, description="单个商品错误信息")
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="单个商品添加错误码"
+    )
+    err_msg: Optional[str] = Field(None, alias="errmsg", description="单个商品错误信息")
     product_id: Optional[int] = Field(None, description="商品id")
 
 
@@ -105,8 +109,8 @@ class GetItemListResponse(BaseResponse):
 
 class UpdItemResponse(BaseResponse):
     promotion_plan_id: Optional[int] = Field(None, description="推广计划id")
-    fail_talent_appids: Optional[list[JSONValue]] = Field(
-        None, description="更新失败的达人appid列表"
+    fail_talent_app_ids: Optional[list[JSONValue]] = Field(
+        None, alias="fail_talent_appids", description="更新失败的达人appid列表"
     )
 
 
@@ -163,8 +167,8 @@ class BatchAddItemRequest(BaseRequest):
     begin_time: Optional[int] = Field(None, description="推广开始时间戳。")
     end_time: Optional[int] = Field(None, description="推广结束时间戳。")
     is_forerver: Optional[bool] = Field(None, description="是否永久推广。")
-    talent_appids: Optional[List[JSONValue]] = Field(
-        None, description="带货者appid列表。"
+    talent_app_ids: Optional[List[JSONValue]] = Field(
+        None, alias="talent_appids", description="带货者appid列表。"
     )
     promoter_ids: Optional[List[JSONValue]] = Field(
         None, description="推广者标识列表。"
@@ -178,8 +182,9 @@ class GetItemRequest(BaseRequest):
 
 
 class BatchAddHeadSupplierItemRequest(BaseRequest):
-    headsupplier_appid: str = Field(
-        description="机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。"
+    headsupplier_app_id: str = Field(
+        alias="headsupplier_appid",
+        description="机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。",
     )
     list: List[JSONObject] = Field(max_length=20, description="商品列表。")
     begin_time: Optional[int] = Field(None, description="推广开始时间戳。")
@@ -227,4 +232,6 @@ class ListSpuPromotionTalentsRequest(BaseRequest):
     page_index: int = Field(1, ge=1, description="页面下标，下标从1开始，默认为1。")
     page_size: int = Field(le=10, description="单页带货者数（不超过10）。")
     promotion_plan_id: int = Field(description="推广计划id。")
-    talent_appid: Optional[str] = Field(None, description="带货者appid。")
+    talent_app_id: Optional[str] = Field(
+        None, alias="talent_appid", description="带货者appid。"
+    )

@@ -18,10 +18,10 @@ class GetTaskTaskInfo(BaseResponse):
     id: Optional[int] = Field(None, description="任务id")
     task_type: Optional[int] = Field(None, description="任务类型")
     status: Optional[int] = Field(None, description="任务状态")
-    errcode: Optional[Union[int, str]] = Field(
-        None, description="任务错误码，0表示成功，其它表示失败"
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="任务错误码，0表示成功，其它表示失败"
     )
-    errmsg: Optional[str] = Field(None, description="任务错误原因")
+    err_msg: Optional[str] = Field(None, alias="errmsg", description="任务错误原因")
     create_time: Optional[int] = Field(None, description="创建时间，时间戳")
     finish_time: Optional[int] = Field(None, description="完成时间，时间戳")
     media_id: Optional[int] = Field(None, description="媒体文件id")

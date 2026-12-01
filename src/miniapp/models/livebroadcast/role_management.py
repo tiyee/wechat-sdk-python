@@ -19,11 +19,17 @@ class GetRoleListParams(BaseRequest):
 class GetRoleListList(BaseResponse):
     headingimg: Optional[str] = Field(None, description="微信用户头像url")
     nickname: Optional[str] = Field(None, description="微信用户昵称")
-    openid: Optional[str] = Field(None, description="用户在当前应用的 OpenID")
-    roleList: Optional[list[JSONNumber]] = Field(
-        None, description="具有的身份，[0-超级管理员，1-管理员，2-主播，3-运营者]"
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户在当前应用的 OpenID"
     )
-    updateTimestamp: Optional[str] = Field(None, description="更新时间")
+    role_list: Optional[list[JSONNumber]] = Field(
+        None,
+        alias="roleList",
+        description="具有的身份，[0-超级管理员，1-管理员，2-主播，3-运营者]",
+    )
+    update_timestamp: Optional[str] = Field(
+        None, alias="updateTimestamp", description="更新时间"
+    )
     username: Optional[str] = Field(None, description="微信号")
 
 

@@ -28,7 +28,9 @@ class GetVoucherVoucher(BaseResponse):
     voucher_buy_amount: Optional[int] = Field(None, description="购券金额")
     voucher_actual_amount: Optional[int] = Field(None, description="券实际金额")
     telphone_no: Optional[str] = Field(None, description="联系电话")
-    openid: Optional[str] = Field(None, description="用户在当前应用的 OpenID")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户在当前应用的 OpenID"
+    )
     code_type: Optional[int] = Field(None, description="码类型")
     order_id: Optional[str] = Field(None, description="订单标识")
     sku_id: Optional[str] = Field(None, description="商品规格标识")
@@ -42,7 +44,7 @@ class GetVoucherResponse(BaseResponse):
 
 
 class FindVoucherResponse(BaseResponse):
-    openid: Optional[str] = Field(None, description="用户openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户openid")
     voucher_list: Optional[list[JSONValue]] = Field(None, description="用户券列表")
     page_ctx: Optional[str] = Field(
         None, description="翻页上下文，第一次请求填空，后续请求值为上次请求的返回"
@@ -72,7 +74,7 @@ class GetVoucherRequest(BaseRequest):
 
 
 class FindVoucherRequest(BaseRequest):
-    openid: str = Field(description="用户openid。")
+    open_id: str = Field(alias="openid", description="用户openid。")
     status: Optional[int] = Field(None, description="不填代表查所有券。")
     page_size: int = Field(ge=1, le=50, description="页大小值限制: 1 ≤ value ≤ 50。")
     page_ctx: str = Field(

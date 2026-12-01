@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI, _legacy_positionals
 from wechat_sdk.miniapp.models.b2b.bill import (
@@ -144,13 +144,14 @@ class BillAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(mchid="mch_id")
     @_legacy_positionals("receiver_account")
     @validate_request
     def create_profit_sharing_order(
         self,
         pay_sig: Optional[str] = None,
         *,
-        mchid: str,
+        mch_id: str,
         out_trade_no: str,
         profit_fee: int,
         receiver_type: str,
@@ -162,8 +163,8 @@ class BillAPI(MiniAppAPI):
 
         :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
         :type pay_sig: Optional[str]
-        :param mchid: 子商户id。
-        :type mchid: str
+        :param mch_id: 子商户id。
+        :type mch_id: str
         :param out_trade_no: 支付单 id。
         :type out_trade_no: str
         :param profit_fee: 分账费用。
@@ -185,7 +186,7 @@ class BillAPI(MiniAppAPI):
             "/retail/B2b/createprofitsharingorder",
             pay_sig=pay_sig,
             payload=CreateProfitSharingOrderRequest(
-                mchid=mchid,
+                mchid=mch_id,
                 out_trade_no=out_trade_no,
                 profit_fee=profit_fee,
                 receiver_type=receiver_type,
@@ -290,10 +291,11 @@ class BillAPI(MiniAppAPI):
             ),
         )
 
+    @renamed_keywords(mchid="mch_id")
     @_legacy_positionals("out_trade_no")
     @validate_request
     def finish_profit_sharing_order(
-        self, pay_sig: Optional[str] = None, *, mchid: str, out_trade_no: str
+        self, pay_sig: Optional[str] = None, *, mch_id: str, out_trade_no: str
     ) -> StatusResponse:
         """接口英文名：finishProfitSharingOrder
 
@@ -301,8 +303,8 @@ class BillAPI(MiniAppAPI):
 
         :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
         :type pay_sig: Optional[str]
-        :param mchid: 子商户id。
-        :type mchid: str
+        :param mch_id: 子商户id。
+        :type mch_id: str
         :param out_trade_no: 订单 id。
         :type out_trade_no: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -318,7 +320,7 @@ class BillAPI(MiniAppAPI):
             "/retail/B2b/finishprofitsharingorder",
             pay_sig=pay_sig,
             payload=FinishProfitSharingOrderRequest(
-                mchid=mchid, out_trade_no=out_trade_no
+                mchid=mch_id, out_trade_no=out_trade_no
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
@@ -469,14 +471,15 @@ class BillAPI(MiniAppAPI):
             result_processor=response_parser(GetRefundResponse),
         )
 
+    @renamed_keywords(sub_mchid="sub_mch_id")
     @validate_request
-    def get_wqf_charge_fee(self, sub_mchid: str) -> GetWqfChargeFeeResponse:
+    def get_wqf_charge_fee(self, sub_mch_id: str) -> GetWqfChargeFeeResponse:
         """接口英文名：getWqfChargeFee
 
         该接口用于查询银行转账的技术服务费率。
 
-        :param sub_mchid: 商户号。
-        :type sub_mchid: str
+        :param sub_mch_id: 商户号。
+        :type sub_mch_id: str
         :returns: GetWqfChargeFeeResponse 对象，包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。
         :rtype: GetWqfChargeFeeResponse
 
@@ -488,7 +491,7 @@ class BillAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/retail/B2b/getwqfchargefee",
-            json=GetWqfChargeFeeRequest(sub_mchid=sub_mchid).to_payload(),
+            json=GetWqfChargeFeeRequest(sub_mchid=sub_mch_id).to_payload(),
             result_processor=response_parser(GetWqfChargeFeeResponse),
         )
 
@@ -610,10 +613,11 @@ class BillAPI(MiniAppAPI):
             result_processor=response_parser(QueryProfitSharingOrderResponse),
         )
 
+    @renamed_keywords(mchid="mch_id")
     @_legacy_positionals("out_trade_no")
     @validate_request
     def query_profit_sharing_remain_amt(
-        self, pay_sig: Optional[str] = None, *, mchid: str, out_trade_no: str
+        self, pay_sig: Optional[str] = None, *, mch_id: str, out_trade_no: str
     ) -> QueryProfitSharingRemainAmtResponse:
         """接口英文名：queryProfitSharingRemainamt
 
@@ -621,8 +625,8 @@ class BillAPI(MiniAppAPI):
 
         :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
         :type pay_sig: Optional[str]
-        :param mchid: 子商户id。
-        :type mchid: str
+        :param mch_id: 子商户id。
+        :type mch_id: str
         :param out_trade_no: 订单 id。
         :type out_trade_no: str
         :returns: QueryProfitSharingRemainAmtResponse 对象中的 remain_amt 表示冻结金额，单位：分。
@@ -638,11 +642,12 @@ class BillAPI(MiniAppAPI):
             "/retail/B2b/queryprofitsharingremainamt",
             pay_sig=pay_sig,
             payload=QueryProfitSharingRemainAmtRequest(
-                mchid=mchid, out_trade_no=out_trade_no
+                mchid=mch_id, out_trade_no=out_trade_no
             ).to_payload(),
             result_processor=response_parser(QueryProfitSharingRemainAmtResponse),
         )
 
+    @renamed_keywords(mchid="mch_id")
     @_legacy_positionals("payee_id")
     @validate_request
     def query_refund_profit_sharing_order(
@@ -651,7 +656,7 @@ class BillAPI(MiniAppAPI):
         *,
         out_trade_no: str,
         out_refund_no: str,
-        mchid: str,
+        mch_id: str,
         payee_type: str,
         payee_id: str,
     ) -> QueryRefundProfitSharingOrderResponse:
@@ -665,8 +670,8 @@ class BillAPI(MiniAppAPI):
         :type out_trade_no: str
         :param out_refund_no: 退款单 id。
         :type out_refund_no: str
-        :param mchid: 商户号 id。
-        :type mchid: str
+        :param mch_id: 商户号 id。
+        :type mch_id: str
         :param payee_type: 退款分账方类型。
         :type payee_type: str
         :param payee_id: 退款分账方 id。
@@ -686,7 +691,7 @@ class BillAPI(MiniAppAPI):
             payload=QueryRefundProfitSharingOrderRequest(
                 out_trade_no=out_trade_no,
                 out_refund_no=out_refund_no,
-                mchid=mchid,
+                mchid=mch_id,
                 payee_type=payee_type,
                 payee_id=payee_id,
             ).to_payload(),
@@ -784,6 +789,7 @@ class BillAPI(MiniAppAPI):
             result_processor=response_parser(RefundOrderResponse),
         )
 
+    @renamed_keywords(mchid="mch_id")
     @_legacy_positionals("refund_amt")
     @validate_request
     def refund_profit_sharing(
@@ -794,7 +800,7 @@ class BillAPI(MiniAppAPI):
         out_refund_no: str,
         payee_type: str,
         payee_id: str,
-        mchid: str,
+        mch_id: str,
         refund_amt: int,
     ) -> StatusResponse:
         """接口英文名：refundProfitSharing
@@ -811,8 +817,8 @@ class BillAPI(MiniAppAPI):
         :type payee_type: str
         :param payee_id: 退款分账方 id。
         :type payee_id: str
-        :param mchid: 商户号 id。
-        :type mchid: str
+        :param mch_id: 商户号 id。
+        :type mch_id: str
         :param refund_amt: 退款金额。
         :type refund_amt: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -832,7 +838,7 @@ class BillAPI(MiniAppAPI):
                 out_refund_no=out_refund_no,
                 payee_type=payee_type,
                 payee_id=payee_id,
-                mchid=mchid,
+                mchid=mch_id,
                 refund_amt=refund_amt,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
@@ -900,6 +906,7 @@ class BillAPI(MiniAppAPI):
             result_processor=response_parser(RetailGetMchOrderResponse),
         )
 
+    @renamed_keywords(merchant_shortname="merchant_short_name")
     @validate_request
     def retail_register_mch(
         self,
@@ -907,7 +914,7 @@ class BillAPI(MiniAppAPI):
         account_info: JSON,
         contact_info: JSON,
         business_license: JSON,
-        merchant_shortname: str,
+        merchant_short_name: str,
         organization_type: bool,
         qualification: JSON,
         open_type: int,
@@ -964,8 +971,8 @@ class BillAPI(MiniAppAPI):
             - cert_type（str，1、主体为"政府机关/事业单位/社会组织"时，请上传登记证书类型）
 
         :type business_license: JSON
-        :param merchant_shortname: 商户名缩写。
-        :type merchant_shortname: str
+        :param merchant_short_name: 商户名缩写。
+        :type merchant_short_name: str
         :param organization_type: 主体类型。
         :type organization_type: bool
         :param qualification: 行业特殊资质资料。
@@ -1035,7 +1042,7 @@ class BillAPI(MiniAppAPI):
                 account_info=account_info,
                 contact_info=contact_info,
                 business_license=business_license,
-                merchant_shortname=merchant_shortname,
+                merchant_shortname=merchant_short_name,
                 organization_type=organization_type,
                 qualification=qualification,
                 business_addition_desc=business_addition_desc,
@@ -1116,14 +1123,15 @@ class BillAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(sub_mchid="sub_mch_id")
     @validate_request
-    def set_mch_profit_rate(self, sub_mchid: str, profit_rate: int) -> StatusResponse:
+    def set_mch_profit_rate(self, sub_mch_id: str, profit_rate: int) -> StatusResponse:
         """接口英文名：setMchProfitrate
 
         该接口用于报名微信支付技术服务费优惠活动。
 
-        :param sub_mchid: 商户号。
-        :type sub_mchid: str
+        :param sub_mch_id: 商户号。
+        :type sub_mch_id: str
         :param profit_rate: 费率 万分比，比如 40 指的是 0.40%。
         :type profit_rate: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -1138,21 +1146,22 @@ class BillAPI(MiniAppAPI):
             "POST",
             "/retail/B2b/setmchprofitrate",
             json=SetMchProfitRateRequest(
-                sub_mchid=sub_mchid, profit_rate=profit_rate
+                sub_mchid=sub_mch_id, profit_rate=profit_rate
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(sub_mchid="sub_mch_id")
     @validate_request
     def update_wqf_charge_fee(
-        self, sub_mchid: str, certified_charge_fee_numerator: int
+        self, sub_mch_id: str, certified_charge_fee_numerator: int
     ) -> UpdateWqfChargeFeeResponse:
         """接口英文名：updateWqfChargeFee
 
         该接口用于报名银行转账技术服务费优惠活动。
 
-        :param sub_mchid: 商户号。
-        :type sub_mchid: str
+        :param sub_mch_id: 商户号。
+        :type sub_mch_id: str
         :param certified_charge_fee_numerator: 认证费率分子 认证门店的费率分子，分母统一为10000，certified_charge_fee_numerator 取值范围应该大于等于22，小于等于40。
         :type certified_charge_fee_numerator: int
         :returns: UpdateWqfChargeFeeResponse 对象，包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。
@@ -1167,7 +1176,7 @@ class BillAPI(MiniAppAPI):
             "POST",
             "/retail/B2b/updatewqfchargefee",
             json=UpdateWqfChargeFeeRequest(
-                sub_mchid=sub_mchid,
+                sub_mchid=sub_mch_id,
                 certified_charge_fee_numerator=certified_charge_fee_numerator,
             ).to_payload(),
             result_processor=response_parser(UpdateWqfChargeFeeResponse),

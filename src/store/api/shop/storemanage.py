@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.storemanage import (
@@ -61,11 +61,12 @@ class StoreManageAPI(StoreAPI):
             result_processor=response_parser(GetShopH5UrlResponse),
         )
 
+    @renamed_keywords(qrcode_type="qr_code_type")
     @validate_request
     def get_shop_qr_code(
         self,
         *,
-        qrcode_type: int,
+        qr_code_type: int,
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
     ) -> GetShopQrCodeResponse:
@@ -73,8 +74,8 @@ class StoreManageAPI(StoreAPI):
 
         该接口用于获取店铺二维码。
 
-        :param qrcode_type: 二维码类型。
-        :type qrcode_type: int
+        :param qr_code_type: 二维码类型。
+        :type qr_code_type: int
         :param wecom_corp_id: 小店通过关联账号绑定的企业微信id，获取方式见获取关联账号企微id。
         :type wecom_corp_id: Optional[str]
         :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员id，获取方式见获取关联账号企微id。
@@ -90,7 +91,7 @@ class StoreManageAPI(StoreAPI):
             json=GetShopQrCodeRequest(
                 wecom_corp_id=wecom_corp_id,
                 wecom_user_id=wecom_user_id,
-                qrcode_type=qrcode_type,
+                qrcode_type=qr_code_type,
             ).to_payload(),
             result_processor=response_parser(GetShopQrCodeResponse),
         )

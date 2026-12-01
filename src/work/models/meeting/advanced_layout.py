@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class AddBody(TypedDict, total=False):
     """添加会议高级布局的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     layout_list: Required[list[JSONObject]]
 
 
@@ -25,7 +25,7 @@ class AddResponse(StatusResponse):
 class ApplyBody(TypedDict, total=False):
     """设置高级布局的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     layout_id: Required[str]
     user_list: list[JSONObject]
 
@@ -33,15 +33,15 @@ class ApplyBody(TypedDict, total=False):
 class BatchDeleteBody(TypedDict, total=False):
     """批量删除布局的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     layout_id_list: Required[list[str]]
 
 
 class GetUserLayoutBody(TypedDict, total=False):
     """获取用户布局的 JSON 业务字段。"""
 
-    meetingid: Required[str]
-    tmp_openid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
+    tmp_open_id: Required[Annotated[str, Field(alias="tmp_openid")]]
     instance_id: Required[int]
 
 
@@ -59,7 +59,7 @@ class GetUserLayoutResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取会议布局列表的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class ListResponse(StatusResponse):
@@ -74,7 +74,7 @@ class ListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """修改会议高级布局的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     layout_id: Required[str]
     layout_name: str
     page_list: Required[list[JSONObject]]

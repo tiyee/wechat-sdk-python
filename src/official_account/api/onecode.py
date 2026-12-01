@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.onecode import (
     IntpMarketCodeApplyCodeDownloadRequest,
@@ -114,6 +114,7 @@ class OneCodeAPI(OfficialAccountAPI):
             result_processor=response_parser(IntpMarketCodeApplyCodeQueryResponse),
         )
 
+    @renamed_keywords(wxa_appid="wxa_app_id")
     @validate_request
     def intp_market_code_code_active(
         self,
@@ -122,7 +123,7 @@ class OneCodeAPI(OfficialAccountAPI):
         product_brand: str,
         product_title: str,
         product_code: str,
-        wxa_appid: str,
+        wxa_app_id: str,
         wxa_path: str,
         code_start: int,
         code_end: int,
@@ -143,8 +144,8 @@ class OneCodeAPI(OfficialAccountAPI):
         :type product_title: str
         :param product_code: 商品条码,EAN商品条码，请规范填写。
         :type product_code: str
-        :param wxa_appid: 小程序的appid,扫码跳转小程序的appid。
-        :type wxa_appid: str
+        :param wxa_app_id: 小程序的appid,扫码跳转小程序的appid。
+        :type wxa_app_id: str
         :param wxa_path: 小程序的path,扫码跳转小程序的path。
         :type wxa_path: str
         :param code_start: 激活码段的起始位,如0（包含该值）。
@@ -169,7 +170,7 @@ class OneCodeAPI(OfficialAccountAPI):
                 product_brand=product_brand,
                 product_title=product_title,
                 product_code=product_code,
-                wxa_appid=wxa_appid,
+                wxa_appid=wxa_app_id,
                 wxa_path=wxa_path,
                 wxa_type=wxa_type,
                 code_start=code_start,
@@ -218,16 +219,17 @@ class OneCodeAPI(OfficialAccountAPI):
             result_processor=response_parser(IntpMarketCodeCodeActiveQueryResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def intp_market_code_ticket_to_code(
-        self, openid: str, code_ticket: str
+        self, open_id: str, code_ticket: str
     ) -> IntpMarketCodeTicketToCodeResponse:
         """接口英文名：intp_marketcode_tickettocode
 
         该接口用于将用户扫码得到的临时票据兑换为营销码。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param code_ticket: 跳转时带上的code_ticket参数。
         :type code_ticket: str
         :returns: IntpMarketCodeTicketToCodeResponse 对象，包含 code、application_id、isv_application_id、activity_name 等字段。
@@ -242,7 +244,7 @@ class OneCodeAPI(OfficialAccountAPI):
             "/intp/marketcode/tickettocode",
             inject_access_token=False,
             json=IntpMarketCodeTicketToCodeRequest(
-                openid=openid, code_ticket=code_ticket
+                openid=open_id, code_ticket=code_ticket
             ).to_payload(),
             result_processor=response_parser(IntpMarketCodeTicketToCodeResponse),
         )

@@ -4,7 +4,7 @@ from wechat_sdk.work.models.service.school import Getuserinfo3rdResponse
 
 
 class SchoolAPI(WorkAPI):
-    def getuserinfo3rd(self, *, code: str) -> Getuserinfo3rdResponse:
+    def get_user_info_3rd(self, *, code: str) -> Getuserinfo3rdResponse:
         """接口英文名：getuserinfo3rd
 
         该接口用于获取家校访问用户身份。
@@ -23,3 +23,5 @@ class SchoolAPI(WorkAPI):
             allow_retry=False,
             result_processor=response_parser(Getuserinfo3rdResponse),
         )
+
+    getuserinfo3rd = get_user_info_3rd

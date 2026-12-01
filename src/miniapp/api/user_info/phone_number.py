@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.user_info.phone_number import (
@@ -10,12 +10,13 @@ from wechat_sdk.miniapp.models.user_info.phone_number import (
 
 
 class PhoneNumberAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_phone_number(
         self,
         code: str,
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
     ) -> GetPhoneNumberResponse:
         """接口英文名：getPhoneNumber
 
@@ -23,8 +24,8 @@ class PhoneNumberAPI(MiniAppAPI):
 
         :param code: 手机号获取凭证。
         :type code: str
-        :param openid: 用户openid， 填入后会校验openid和code的绑定关系，并在不匹配时报错。
-        :type openid: Optional[str]
+        :param open_id: 用户openid， 填入后会校验openid和code的绑定关系，并在不匹配时报错。
+        :type open_id: Optional[str]
         :returns: GetPhoneNumberResponse 对象中的 phone_info 表示用户手机号信息。
         :rtype: GetPhoneNumberResponse
 
@@ -37,6 +38,6 @@ class PhoneNumberAPI(MiniAppAPI):
         return self._encryptable_request(
             "POST",
             "/wxa/business/getuserphonenumber",
-            json=GetPhoneNumberRequest(code=code, openid=openid).to_payload(),
+            json=GetPhoneNumberRequest(code=code, openid=open_id).to_payload(),
             result_processor=response_parser(GetPhoneNumberResponse),
         )

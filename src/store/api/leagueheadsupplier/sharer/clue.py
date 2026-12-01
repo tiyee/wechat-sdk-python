@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.sharer.clue import (
@@ -34,14 +34,15 @@ class ClueAPI(StoreAPI):
             result_processor=response_parser(GetClueResponse),
         )
 
+    @renamed_keywords(appid="app_id", sharer_appid="sharer_app_id")
     @validate_request
     def get_clue_list(
         self,
         *,
         create_time_range: JSON,
         page_size: int,
-        appid: Optional[str] = None,
-        sharer_appid: Optional[str] = None,
+        app_id: Optional[str] = None,
+        sharer_app_id: Optional[str] = None,
         next_key: Optional[str] = None,
     ) -> GetClueListResponse:
         """接口英文名：getcluelist
@@ -56,10 +57,10 @@ class ClueAPI(StoreAPI):
         :type create_time_range: JSON
         :param page_size: 单页数量（不超过100）。
         :type page_size: int
-        :param appid: 线索订单所属小店appid。
-        :type appid: Optional[str]
-        :param sharer_appid: 用于查询推客，或者达人平台产生的订单数据。
-        :type sharer_appid: Optional[str]
+        :param app_id: 线索订单所属小店appid。
+        :type app_id: Optional[str]
+        :param sharer_app_id: 用于查询推客，或者达人平台产生的订单数据。
+        :type sharer_app_id: Optional[str]
         :param next_key: 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。
         :type next_key: Optional[str]
         :returns: GetClueListResponse 对象，包含 list、next_key、has_more。
@@ -71,8 +72,8 @@ class ClueAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/clue/list/get",
             json=GetClueListRequest(
-                appid=appid,
-                sharer_appid=sharer_appid,
+                appid=app_id,
+                sharer_appid=sharer_app_id,
                 create_time_range=create_time_range,
                 page_size=page_size,
                 next_key=next_key,

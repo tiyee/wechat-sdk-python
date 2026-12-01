@@ -38,7 +38,9 @@ class GetPromoterResponse(BaseResponse):
 
 
 class GetPromoterListList(BaseResponse):
-    talent_appid: Optional[str] = Field(None, description="带货者appid")
+    talent_app_id: Optional[str] = Field(
+        None, alias="talent_appid", description="带货者appid"
+    )
     nickname: Optional[str] = Field(None, description="带货者昵称")
 
 
@@ -87,7 +89,9 @@ class GetTalentProductDataResponse(BaseResponse):
 
 
 class GetPromoterRequest(BaseRequest):
-    talent_appid: Optional[str] = Field(None, description="带货者appid。")
+    talent_app_id: Optional[str] = Field(
+        None, alias="talent_appid", description="带货者appid。"
+    )
     talent_search_key: Optional[str] = Field(
         None, description="带货者搜索参数，支持带货者appid和 视频号finder_id。"
     )
@@ -104,9 +108,9 @@ class GetTalentProductDataRequest(BaseRequest):
     get_data_type: int = Field(description="获取的商品数据类型。")
     page_index: int = Field(1, ge=1, description="页面下标，下标从1开始，默认为1。")
     page_size: int = Field(le=20, description="单页带货者数（不超过20）。")
-    talent_appid: str = Field(description="带货者appid。")
+    talent_app_id: str = Field(alias="talent_appid", description="带货者appid。")
 
 
 class UpdateTalentRequest(BaseRequest):
-    talent_appid: str = Field(description="带货者appid。")
+    talent_app_id: str = Field(alias="talent_appid", description="带货者appid。")
     upd_talent_type: int = Field(description="编辑操作类型。")

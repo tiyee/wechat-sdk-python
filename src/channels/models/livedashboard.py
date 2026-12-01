@@ -60,8 +60,8 @@ class GetLiveDataLiveDashboardDataLiveDashboardData2(BaseResponse):
 
 
 class GetLiveDataLiveDashboardData(BaseResponse):
-    LiveDashboardData2: Optional[GetLiveDataLiveDashboardDataLiveDashboardData2] = (
-        Field(None, description="直播看板指标数据")
+    live_dashboard_data2: Optional[GetLiveDataLiveDashboardDataLiveDashboardData2] = (
+        Field(None, alias="LiveDashboardData2", description="直播看板指标数据")
     )
 
 

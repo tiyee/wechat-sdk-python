@@ -78,21 +78,27 @@ class GetShopMpArticleListRequest(BaseRequest):
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
     page_size: int = Field(le=10, description="一页获取多少个数据，最大 10。")
-    shop_appid: str = Field(description="小店的 appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店的 appid。")
     promoter_id: str = Field(
         description="关联账号的id，可从获取合作小店的关联账号列表中获取。"
     )
     promoter_type: int = Field(description="关联账号类型【需要是公众号或服务号】。")
-    sharer_appid: str = Field(description="推客appid【为了生成某个推客推广的 link】。")
+    sharer_app_id: str = Field(
+        alias="sharer_appid", description="推客appid【为了生成某个推客推广的 link】。"
+    )
 
 
 class GetTalentBizArticleListRequest(BaseRequest):
-    talent_appid: str = Field(description="带货者 appid。")
+    talent_app_id: str = Field(alias="talent_appid", description="带货者 appid。")
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
     page_size: int = Field(le=10, description="一页获取多少个数据，最大 10。")
-    sharer_appid: Optional[str] = Field(
-        None, description="推客appid【为了生成某个推客推广的 link】。"
+    sharer_app_id: Optional[str] = Field(
+        None,
+        alias="sharer_appid",
+        description="推客appid【为了生成某个推客推广的 link】。",
     )
-    biz_appid: Optional[str] = Field(None, description="公众号 appid。")
+    biz_app_id: Optional[str] = Field(
+        None, alias="biz_appid", description="公众号 appid。"
+    )

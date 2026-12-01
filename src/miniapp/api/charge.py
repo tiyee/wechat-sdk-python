@@ -1,4 +1,4 @@
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.charge import (
@@ -10,14 +10,15 @@ from wechat_sdk.miniapp.models.charge import (
 
 
 class ChargeAPI(MiniAppAPI):
+    @renamed_keywords(spuId="spu_id")
     @validate_request
-    def get_recent_average_usage(self, spuId: str) -> GetRecentAverageUsageResponse:
+    def get_recent_average_usage(self, spu_id: str) -> GetRecentAverageUsageResponse:
         """接口英文名：getRecentAverageUsage
 
         该接口用于获取小程序某个付费能力的最近用量数据。
 
-        :param spuId: 商品SPU ID。
-        :type spuId: str
+        :param spu_id: 商品SPU ID。
+        :type spu_id: str
         :returns: GetRecentAverageUsageResponse 对象中的 averageData 表示最近月平均用量，经模糊化处理，非精确值。
         :rtype: GetRecentAverageUsageResponse
 
@@ -29,20 +30,21 @@ class ChargeAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxa/charge/usage/get_recent_average",
-            params=parse_query(GetRecentAverageUsageParams, {"spuId": spuId}),
+            params=parse_query(GetRecentAverageUsageParams, {"spuId": spu_id}),
             result_processor=response_parser(GetRecentAverageUsageResponse),
         )
 
+    @renamed_keywords(spuId="spu_id")
     @validate_request
     def get_usage_detail(
-        self, spuId: str, offset: int, limit: int
+        self, spu_id: str, offset: int, limit: int
     ) -> GetUsageDetailResponse:
         """接口英文名：getUsageDetail
 
         该接口用于查询购买资源包的用量情况。
 
-        :param spuId: 商品SPU ID。
-        :type spuId: str
+        :param spu_id: 商品SPU ID。
+        :type spu_id: str
         :param offset: 分页偏移量，从0开始。
         :type offset: int
         :param limit: 每页个数，最大20。
@@ -59,7 +61,8 @@ class ChargeAPI(MiniAppAPI):
             "GET",
             "/wxa/charge/usage/get",
             params=parse_query(
-                GetUsageDetailParams, {"spuId": spuId, "offset": offset, "limit": limit}
+                GetUsageDetailParams,
+                {"spuId": spu_id, "offset": offset, "limit": limit},
             ),
             result_processor=response_parser(GetUsageDetailResponse),
         )

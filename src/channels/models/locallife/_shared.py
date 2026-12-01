@@ -20,7 +20,9 @@ class WithdrawConsumeVoucherList(BaseResponse):
     voucher_buy_amount: Optional[int] = Field(None, description="购券金额")
     voucher_actual_amount: Optional[int] = Field(None, description="券实际金额")
     telphone_no: Optional[str] = Field(None, description="联系电话")
-    openid: Optional[str] = Field(None, description="用户在当前应用的 OpenID")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户在当前应用的 OpenID"
+    )
     code_type: Optional[int] = Field(None, description="码类型")
     order_id: Optional[str] = Field(None, description="订单标识")
     sku_id: Optional[str] = Field(None, description="商品规格标识")

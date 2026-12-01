@@ -18,7 +18,9 @@ class GetKfListKfList(BaseResponse):
     )
     kf_nick: Optional[str] = Field(None, description="客服昵称")
     kf_id: Optional[str] = Field(None, description="客服编号")
-    kf_headimgurl: Optional[str] = Field(None, description="客服头像")
+    kf_head_img_url: Optional[str] = Field(
+        None, alias="kf_headimgurl", description="客服头像"
+    )
     kf_wx: Optional[str] = Field(
         None, description="如果客服账号已绑定了客服人员微信号， 则此处显示微信号"
     )
@@ -34,16 +36,20 @@ class GetKfListKfList(BaseResponse):
         None,
         description="邀请的状态，有等待确认“waiting”，被拒绝“rejected”， 过期“expired”",
     )
-    kf_openid: Optional[str] = Field(None, description="客服openid")
+    kf_open_id: Optional[str] = Field(None, alias="kf_openid", description="客服openid")
 
 
 class GetKfListKfOnlineList(BaseResponse):
     kf_account: Optional[str] = Field(None, description="客服账号")
-    kf_headimgurl: Optional[str] = Field(None, description="客服头像链接")
+    kf_head_img_url: Optional[str] = Field(
+        None, alias="kf_headimgurl", description="客服头像链接"
+    )
     kf_id: Optional[str] = Field(None, description="客服编号")
     kf_nick: Optional[str] = Field(None, description="客服昵称")
     kf_wx: Optional[str] = Field(None, description="客服绑定的微信号")
-    kf_openid: Optional[str] = Field(None, description="客服的 OpenID")
+    kf_open_id: Optional[str] = Field(
+        None, alias="kf_openid", description="客服的 OpenID"
+    )
     status: Optional[int] = Field(None, description="客服在线状态")
     accepted_case: Optional[int] = Field(None, ge=0, description="已接入的会话数")
 
@@ -66,7 +72,7 @@ class GetOnlineKfListKfOnlineList(BaseResponse):
     accepted_case: Optional[JSONNumber] = Field(
         None, description="客服当前正在接待的会话数"
     )
-    kf_openid: Optional[str] = Field(None, description="客服openid")
+    kf_open_id: Optional[str] = Field(None, alias="kf_openid", description="客服openid")
 
 
 class GetOnlineKfListResponse(BaseResponse):

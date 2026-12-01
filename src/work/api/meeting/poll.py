@@ -26,7 +26,7 @@ class PollAPI(WorkAPI):
 
         该接口用于创建会议投票主题。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateThemeBody]
         :returns: CreateThemeResponse 对象，保留微信返回的业务字段。
         :rtype: CreateThemeResponse
@@ -45,7 +45,7 @@ class PollAPI(WorkAPI):
 
         该接口用于删除会议投票。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -64,7 +64,7 @@ class PollAPI(WorkAPI):
 
         该接口用于结束会议投票。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FinishBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -85,7 +85,7 @@ class PollAPI(WorkAPI):
 
         该接口用于获取会议投票详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetPollDetailBody]
         :returns: GetPollDetailResponse 对象，保留微信返回的业务字段。
         :rtype: GetPollDetailResponse
@@ -104,7 +104,7 @@ class PollAPI(WorkAPI):
 
         该接口用于获取会议投票列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetPollListBody]
         :returns: GetPollListResponse 对象，保留微信返回的业务字段。
         :rtype: GetPollListResponse
@@ -125,7 +125,7 @@ class PollAPI(WorkAPI):
 
         该接口用于获取会议投票主题信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetThemeInfoBody]
         :returns: GetThemeInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetThemeInfoResponse
@@ -144,7 +144,7 @@ class PollAPI(WorkAPI):
 
         该接口用于发起会议投票。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[StartBody]
         :returns: StartResponse 对象，保留微信返回的业务字段。
         :rtype: StartResponse
@@ -163,7 +163,7 @@ class PollAPI(WorkAPI):
 
         该接口用于修改会议投票主题。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateThemeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

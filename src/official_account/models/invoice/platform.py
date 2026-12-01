@@ -23,9 +23,13 @@ class SetInvoiceUrlResponse(BaseResponse):
 
 class InsertInvoiceResponse(BaseResponse):
     code: Optional[str] = Field(None, description="发票code")
-    openid: Optional[str] = Field(None, description="获得发票用户的openid")
-    unionid: Optional[str] = Field(
-        None, description="只有在用户将公众号绑定到微信开放平台账号后，才会出现该字段"
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="获得发票用户的openid"
+    )
+    union_id: Optional[str] = Field(
+        None,
+        alias="unionid",
+        description="只有在用户将公众号绑定到微信开放平台账号后，才会出现该字段",
     )
 
 
@@ -50,7 +54,9 @@ class InvoicePlatformGetPdfRequest(BaseRequest):
 class InsertInvoiceRequest(BaseRequest):
     order_id: str = Field(description="发票order_id，既商户给用户授权开票的订单号。")
     card_id: str = Field(description="发票card_id。")
-    appid: str = Field(description="该订单号授权时使用的appid，一般为商户appid。")
+    app_id: str = Field(
+        alias="appid", description="该订单号授权时使用的appid，一般为商户appid。"
+    )
     card_ext: JSONObject = Field(description="发票具体内容。")
 
 

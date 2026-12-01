@@ -180,9 +180,10 @@ class GetGuaranteeOrderGuaranteeOrder(BaseResponse):
         None, description="商品信息"
     )
     expire_time: Optional[int] = Field(None, description="保障单过期时间")
-    openid: Optional[str] = Field(None, description="买家身份标识")
-    unionid: Optional[str] = Field(
+    open_id: Optional[str] = Field(None, alias="openid", description="买家身份标识")
+    union_id: Optional[str] = Field(
         None,
+        alias="unionid",
         description="买家在开放平台的唯一标识符，若当前微信小店已绑定到微信开放平台账号下会返回，详见 小店UnionID 机制说明",
     )
     pay_amount: Optional[JSONNumber] = Field(None, description="退款金额（分）")
@@ -239,9 +240,10 @@ class SearchGuaranteeOrderGuaranteeOrderList(BaseResponse):
         Field(None, description="商品信息")
     )
     expire_time: Optional[int] = Field(None, description="保障单过期时间")
-    openid: Optional[str] = Field(None, description="买家身份标识")
-    unionid: Optional[str] = Field(
+    open_id: Optional[str] = Field(None, alias="openid", description="买家身份标识")
+    union_id: Optional[str] = Field(
         None,
+        alias="unionid",
         description="买家在开放平台的唯一标识符，若当前微信小店已绑定到微信开放平台账号下会返回，详见UnionID 机制说明",
     )
     pay_amount: Optional[JSONNumber] = Field(None, description="退款金额（分）")

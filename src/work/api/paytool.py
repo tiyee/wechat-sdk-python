@@ -1,11 +1,15 @@
+from typing_extensions import Unpack
+
 from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.paytool import (
     GetInvoiceListResponse,
     GetOrderDetailResponse,
     GetOrderListResponse,
+    OpenOrderBody,
     OpenOrderResponse,
 )
 
@@ -96,12 +100,13 @@ class PaytoolAPI(WorkAPI):
             result_processor=response_parser(GetOrderListResponse),
         )
 
+    @renamed_keywords(oper_userid="oper_user_id")
     @validate_request
     def mark_invoice_status(
         self,
         *,
         order_id: str,
-        oper_userid: str,
+        oper_user_id: str,
         invoice_status: int,
         invoice_note: str,
         **fields: JSONValue,
@@ -112,8 +117,8 @@ class PaytoolAPI(WorkAPI):
 
         :param order_id: 订单号。
         :type order_id: str
-        :param oper_userid: 有发票管理权限的操作人。
-        :type oper_userid: str
+        :param oper_user_id: 有发票管理权限的操作人。
+        :type oper_user_id: str
         :param invoice_status: 1 表示已寄纸质发票，2 表示已发电子发票，3 表示取消开票。
         :type invoice_status: int
         :param invoice_note: 开票备注。
@@ -131,7 +136,7 @@ class PaytoolAPI(WorkAPI):
             "/cgi-bin/paytool/mark_invoice_status",
             json={
                 "order_id": order_id,
-                "oper_userid": oper_userid,
+                "oper_userid": oper_user_id,
                 "invoice_status": invoice_status,
                 "invoice_note": invoice_note,
                 **fields,
@@ -140,13 +145,13 @@ class PaytoolAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def open_order(self, **fields: JSONValue) -> OpenOrderResponse:
+    def open_order(self, **fields: Unpack[OpenOrderBody]) -> OpenOrderResponse:
         """接口英文名：open_order
 
         该接口用于创建收款订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :param fields: 收款订单的业务参数，商品明细字典使用微信协议字段名。
+        :type fields: Unpack[OpenOrderBody]
         :returns: OpenOrderResponse 对象，保留微信返回的业务字段。
         :rtype: OpenOrderResponse
 
@@ -156,7 +161,7 @@ class PaytoolAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/paytool/open_order",
-            json=self.client._sign_order(fields),
+            json=self.client._sign_order(wire_body(OpenOrderBody, fields)),
             credential="provider",
             result_processor=response_parser(OpenOrderResponse),
         )

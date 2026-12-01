@@ -18,7 +18,7 @@ class SpreadsheetAPI(WorkAPI):
 
         该接口用于编辑表格内容。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchUpdateBody]
         :returns: BatchUpdateResponse 对象，保留微信返回的业务字段。
         :rtype: BatchUpdateResponse
@@ -39,7 +39,7 @@ class SpreadsheetAPI(WorkAPI):
 
         该接口用于获取表格行列信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetSheetPropertiesBody]
         :returns: GetSheetPropertiesResponse 对象，保留微信返回的业务字段。
         :rtype: GetSheetPropertiesResponse
@@ -60,7 +60,7 @@ class SpreadsheetAPI(WorkAPI):
 
         该接口用于获取表格数据。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetSheetRangeDataBody]
         :returns: GetSheetRangeDataResponse 对象，保留微信返回的业务字段。
         :rtype: GetSheetRangeDataResponse

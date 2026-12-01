@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import JSON, PayResource, one_id, segment
 from wechat_sdk.pay.models.partner_transactions import (
@@ -20,12 +20,13 @@ from wechat_sdk.pay.models.transactions.requests import OrderAmount, OrderDetail
 
 
 class NativeAPI(PayResource):
+    @renamed_keywords(sub_mchid="sub_mch_id", sub_appid="sub_app_id")
     @validate_request
     def prepay(
         self,
         *,
-        sub_mchid: str,
-        sub_appid: Optional[str] = None,
+        sub_mch_id: str,
+        sub_app_id: Optional[str] = None,
         description: str,
         out_trade_no: str,
         time_expire: Optional[str] = None,
@@ -42,10 +43,10 @@ class NativeAPI(PayResource):
 
         该接口用于为子商户创建 Native 支付订单并获取二维码链接。
 
-        :param sub_mchid: 本次收款的子商户号。
-        :type sub_mchid: str
-        :param sub_appid: 子商户应用 ID。
-        :type sub_appid: Optional[str]
+        :param sub_mch_id: 本次收款的子商户号。
+        :type sub_mch_id: str
+        :param sub_app_id: 子商户应用 ID。
+        :type sub_app_id: Optional[str]
         :param description: 商品描述。
         :type description: str
         :param out_trade_no: 商户订单号。
@@ -94,8 +95,8 @@ class NativeAPI(PayResource):
             "POST",
             "/v3/pay/partner/transactions/native",
             json=PartnerPrepayRequest(
-                sub_mchid=sub_mchid,
-                sub_appid=sub_appid,
+                sub_mchid=sub_mch_id,
+                sub_appid=sub_app_id,
                 sp_appid=self.client._require_credential("app_id"),
                 sp_mchid=self.client.merchant.mchid,
                 description=description,
@@ -115,12 +116,13 @@ class NativeAPI(PayResource):
 
 
 class JsapiAPI(PayResource):
+    @renamed_keywords(sub_mchid="sub_mch_id", sub_appid="sub_app_id")
     @validate_request
     def prepay(
         self,
         *,
-        sub_mchid: str,
-        sub_appid: Optional[str] = None,
+        sub_mch_id: str,
+        sub_app_id: Optional[str] = None,
         description: str,
         out_trade_no: str,
         time_expire: Optional[str] = None,
@@ -138,10 +140,10 @@ class JsapiAPI(PayResource):
 
         该接口用于为子商户创建 JSAPI 支付订单并获取预支付凭证。
 
-        :param sub_mchid: 本次收款的子商户号。
-        :type sub_mchid: str
-        :param sub_appid: 子商户应用 ID。
-        :type sub_appid: Optional[str]
+        :param sub_mch_id: 本次收款的子商户号。
+        :type sub_mch_id: str
+        :param sub_app_id: 子商户应用 ID。
+        :type sub_app_id: Optional[str]
         :param description: 商品描述。
         :type description: str
         :param out_trade_no: 商户订单号。
@@ -196,8 +198,8 @@ class JsapiAPI(PayResource):
             "POST",
             "/v3/pay/partner/transactions/jsapi",
             json=PartnerJSAPIPrepayRequest(
-                sub_mchid=sub_mchid,
-                sub_appid=sub_appid,
+                sub_mchid=sub_mch_id,
+                sub_appid=sub_app_id,
                 sp_appid=self.client._require_credential("app_id"),
                 sp_mchid=self.client.merchant.mchid,
                 description=description,
@@ -218,12 +220,13 @@ class JsapiAPI(PayResource):
 
 
 class AppAPI(PayResource):
+    @renamed_keywords(sub_mchid="sub_mch_id", sub_appid="sub_app_id")
     @validate_request
     def prepay(
         self,
         *,
-        sub_mchid: str,
-        sub_appid: Optional[str] = None,
+        sub_mch_id: str,
+        sub_app_id: Optional[str] = None,
         description: str,
         out_trade_no: str,
         time_expire: Optional[str] = None,
@@ -240,10 +243,10 @@ class AppAPI(PayResource):
 
         该接口用于为子商户创建 APP 支付订单并获取预支付凭证。
 
-        :param sub_mchid: 本次收款的子商户号。
-        :type sub_mchid: str
-        :param sub_appid: 子商户应用 ID。
-        :type sub_appid: Optional[str]
+        :param sub_mch_id: 本次收款的子商户号。
+        :type sub_mch_id: str
+        :param sub_app_id: 子商户应用 ID。
+        :type sub_app_id: Optional[str]
         :param description: 商品描述。
         :type description: str
         :param out_trade_no: 商户订单号。
@@ -292,8 +295,8 @@ class AppAPI(PayResource):
             "POST",
             "/v3/pay/partner/transactions/app",
             json=PartnerPrepayRequest(
-                sub_mchid=sub_mchid,
-                sub_appid=sub_appid,
+                sub_mchid=sub_mch_id,
+                sub_appid=sub_app_id,
                 sp_appid=self.client._require_credential("app_id"),
                 sp_mchid=self.client.merchant.mchid,
                 description=description,
@@ -313,12 +316,13 @@ class AppAPI(PayResource):
 
 
 class H5API(PayResource):
+    @renamed_keywords(sub_mchid="sub_mch_id", sub_appid="sub_app_id")
     @validate_request
     def prepay(
         self,
         *,
-        sub_mchid: str,
-        sub_appid: Optional[str] = None,
+        sub_mch_id: str,
+        sub_app_id: Optional[str] = None,
         description: str,
         out_trade_no: str,
         time_expire: Optional[str] = None,
@@ -335,10 +339,10 @@ class H5API(PayResource):
 
         该接口用于为子商户创建 H5 支付订单并获取支付跳转链接。
 
-        :param sub_mchid: 本次收款的子商户号。
-        :type sub_mchid: str
-        :param sub_appid: 子商户应用 ID。
-        :type sub_appid: Optional[str]
+        :param sub_mch_id: 本次收款的子商户号。
+        :type sub_mch_id: str
+        :param sub_app_id: 子商户应用 ID。
+        :type sub_app_id: Optional[str]
         :param description: 商品描述。
         :type description: str
         :param out_trade_no: 商户订单号。
@@ -388,8 +392,8 @@ class H5API(PayResource):
             "POST",
             "/v3/pay/partner/transactions/h5",
             json=PartnerH5PrepayRequest(
-                sub_mchid=sub_mchid,
-                sub_appid=sub_appid,
+                sub_mchid=sub_mch_id,
+                sub_appid=sub_app_id,
                 sp_appid=self.client._require_credential("app_id"),
                 sp_mchid=self.client.merchant.mchid,
                 description=description,
@@ -415,11 +419,12 @@ class PartnerTransactionsAPI(PayResource):
         self.jsapi = JsapiAPI(self.client)
         self.native = NativeAPI(self.client)
 
+    @renamed_keywords(sub_mchid="sub_mch_id")
     @validate_request
     def get_order(
         self,
         *,
-        sub_mchid: str,
+        sub_mch_id: str,
         transaction_id: Optional[str] = None,
         out_trade_no: Optional[str] = None,
     ) -> PartnerOrderResponse:
@@ -431,8 +436,8 @@ class PartnerTransactionsAPI(PayResource):
         :type transaction_id: Optional[str]
         :param out_trade_no: 商户订单号，与 transaction_id 二选一。
         :type out_trade_no: Optional[str]
-        :param sub_mchid: 本次收款的子商户号。
-        :type sub_mchid: str
+        :param sub_mch_id: 本次收款的子商户号。
+        :type sub_mch_id: str
         :returns: PartnerOrderResponse 对象。订单的 trade_state 和商户订单号。付款人信息在 payer 中，amount 内的金额以分为单位。
         :rtype: PartnerOrderResponse
         :raises ValueError: 未指定订单号、同时指定两种订单号或传入空标识。
@@ -450,16 +455,17 @@ class PartnerTransactionsAPI(PayResource):
             "GET",
             path,
             params=PartnerMerchants(
-                sp_mchid=self.client.merchant.mchid, sub_mchid=sub_mchid
+                sp_mchid=self.client.merchant.mchid, sub_mchid=sub_mch_id
             ).to_payload(),
             result_processor=response_parser(PartnerOrderResponse),
         )
 
+    @renamed_keywords(sub_mchid="sub_mch_id")
     @validate_request
     def close_order(
         self,
         *,
-        sub_mchid: str,
+        sub_mch_id: str,
         out_trade_no: str,
     ) -> EmptyResponse:
         """接口英文名：POST /v3/pay/partner/transactions/out-trade-no/{out_trade_no}/close
@@ -468,8 +474,8 @@ class PartnerTransactionsAPI(PayResource):
 
         :param out_trade_no: 商户订单号。
         :type out_trade_no: str
-        :param sub_mchid: 本次收款的子商户号。
-        :type sub_mchid: str
+        :param sub_mch_id: 本次收款的子商户号。
+        :type sub_mch_id: str
         :returns: EmptyResponse 对象。微信支付成功响应没有包体。
         :rtype: EmptyResponse
 
@@ -479,7 +485,7 @@ class PartnerTransactionsAPI(PayResource):
             "POST",
             f"/v3/pay/partner/transactions/out-trade-no/{segment(out_trade_no)}/close",
             json=PartnerMerchants(
-                sp_mchid=self.client.merchant.mchid, sub_mchid=sub_mchid
+                sp_mchid=self.client.merchant.mchid, sub_mchid=sub_mch_id
             ).to_payload(),
             result_processor=response_parser(EmptyResponse),
         )

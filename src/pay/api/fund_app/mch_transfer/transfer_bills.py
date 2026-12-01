@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import JSON, PayResource, one_id, segment
 from wechat_sdk.pay.models.fund_app.mch_transfer.transfer_bills import (
@@ -16,13 +16,14 @@ from wechat_sdk.pay.models.fund_app.mch_transfer.transfer_bills import (
 
 
 class TransferBillsAPI(PayResource):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def create_transfer(
         self,
         *,
         out_bill_no: str,
         transfer_scene_id: str,
-        openid: str,
+        open_id: str,
         user_name: Optional[str] = None,
         transfer_amount: int,
         transfer_remark: str,
@@ -39,8 +40,8 @@ class TransferBillsAPI(PayResource):
         :type out_bill_no: str
         :param transfer_scene_id: 转账场景ID。
         :type transfer_scene_id: str
-        :param openid: 收款用户OpenID。
-        :type openid: str
+        :param open_id: 收款用户OpenID。
+        :type open_id: str
         :param user_name: 收款用户姓名。
         :type user_name: Optional[str]
         :param transfer_amount: 转账金额。
@@ -75,7 +76,7 @@ class TransferBillsAPI(PayResource):
                 appid=self.client._require_credential("app_id"),
                 out_bill_no=out_bill_no,
                 transfer_scene_id=transfer_scene_id,
-                openid=openid,
+                openid=open_id,
                 user_name=user_name,
                 transfer_amount=transfer_amount,
                 transfer_remark=transfer_remark,
@@ -138,13 +139,14 @@ class TransferBillsAPI(PayResource):
             result_processor=response_parser(CancelResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def pre_transfer_with_authorization(
         self,
         *,
         out_bill_no: str,
         transfer_scene_id: str,
-        openid: str,
+        open_id: str,
         user_name: Optional[str] = None,
         transfer_amount: int,
         transfer_remark: str,
@@ -161,8 +163,8 @@ class TransferBillsAPI(PayResource):
         :type out_bill_no: str
         :param transfer_scene_id: 转账场景ID。
         :type transfer_scene_id: str
-        :param openid: 收款用户OpenID。
-        :type openid: str
+        :param open_id: 收款用户OpenID。
+        :type open_id: str
         :param user_name: 收款用户姓名。
         :type user_name: Optional[str]
         :param transfer_amount: 转账金额。
@@ -201,7 +203,7 @@ class TransferBillsAPI(PayResource):
                 appid=self.client._require_credential("app_id"),
                 out_bill_no=out_bill_no,
                 transfer_scene_id=transfer_scene_id,
-                openid=openid,
+                openid=open_id,
                 user_name=user_name,
                 transfer_amount=transfer_amount,
                 transfer_remark=transfer_remark,

@@ -28,7 +28,7 @@ class GetVerifyIdRequest(BaseRequest):
         description="业务方系统内部流水号，要求5-32个字符内，只能包含数字、大小写字母和_-字符，且在同一个appid下唯一。",
     )
     cert_info: JSONObject = Field(description="用户身份信息。")
-    openid: str = Field(description="用户身份标识。")
+    open_id: str = Field(alias="openid", description="用户身份标识。")
 
 
 class QueryVerifyInfoRequest(BaseRequest):
@@ -39,4 +39,6 @@ class QueryVerifyInfoRequest(BaseRequest):
     cert_hash: str = Field(
         description="根据 getVerifyId 中传入的证件信息生成的信息摘要，计算方式见注意事项。"
     )
-    openid: str = Field(description="用户身份标识，必须和 getVerifyId 接口传入的一致。")
+    open_id: str = Field(
+        alias="openid", description="用户身份标识，必须和 getVerifyId 接口传入的一致。"
+    )

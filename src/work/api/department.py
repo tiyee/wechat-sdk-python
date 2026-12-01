@@ -3,7 +3,9 @@ from typing import Optional
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.department import (
     CreateBody,
@@ -16,16 +18,17 @@ from wechat_sdk.work.models.department import (
 
 
 class DepartmentAPI(WorkAPI):
+    @renamed_keywords(parentid="parent_id")
     def create(
-        self, *, name: str, parentid: int, **fields: Unpack[CreateBody]
+        self, *, name: str, parent_id: int, **fields: Unpack[CreateBody]
     ) -> CreateResponse:
         """接口英文名：create
 
         该接口用于创建部门。
 
         :type name: str
-        :type parentid: int
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type parent_id: int
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -35,7 +38,7 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/department/create",
-            json={"name": name, "parentid": parentid, **fields},
+            json={"name": name, "parentid": parent_id, **wire_body(CreateBody, fields)},
             result_processor=response_parser(CreateResponse),
         )
 
@@ -94,7 +97,7 @@ class DepartmentAPI(WorkAPI):
             result_processor=response_parser(ListResponse),
         )
 
-    def simplelist(self, *, id: Optional[int] = None) -> SimplelistResponse:
+    def simple_list(self, *, id: Optional[int] = None) -> SimplelistResponse:
         """接口英文名：simplelist
 
         该接口用于获取子部门ID列表。
@@ -118,7 +121,7 @@ class DepartmentAPI(WorkAPI):
         该接口用于更新部门。
 
         :type id: int
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -128,6 +131,8 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/department/update",
-            json={"id": id, **fields},
+            json={"id": id, **wire_body(UpdateBody, fields)},
             result_processor=response_parser(StatusResponse),
         )
+
+    simplelist = simple_list

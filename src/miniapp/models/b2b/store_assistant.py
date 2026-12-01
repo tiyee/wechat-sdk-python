@@ -27,7 +27,9 @@ class BatchCreateRetailResponse(BaseResponse):
 
 
 class GetRetailInfoStaffList(BaseResponse):
-    openid: Optional[str] = Field(None, description="管理员/员工 openid")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="管理员/员工 openid"
+    )
     role: Optional[JSONNumber] = Field(None, description="角色。1：管理员，2：员工")
     create_time: Optional[int] = Field(None, description="员工加入时间，管理员无该字段")
 
@@ -41,7 +43,9 @@ class GetRetailInfoInfo(BaseResponse):
     identification: Optional[str] = Field(None, description="身份标识")
     principal: Optional[str] = Field(None, description="主体信息")
     legal_person_name: Optional[str] = Field(None, description="法定代表人姓名")
-    openid: Optional[str] = Field(None, description="用户在当前应用的 OpenID")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户在当前应用的 OpenID"
+    )
     status: Optional[int] = Field(None, description="门店状态")
     auth_time: Optional[int] = Field(None, description="授权时间")
     grant_time: Optional[int] = Field(None, description="授权时间")
@@ -59,7 +63,9 @@ class GetRetailInfoResponse(BaseResponse):
     identification: Optional[str] = Field(None, description="营业执照注册号")
     principal: Optional[str] = Field(None, description="企业名称")
     legal_person_name: Optional[str] = Field(None, description="法人姓名")
-    openid: Optional[str] = Field(None, description="门店管理员/员工 openid")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="门店管理员/员工 openid"
+    )
     role: Optional[str] = Field(
         None, description="角色。1：管理员，2：员工。手机号查询时返回管理员"
     )
@@ -77,7 +83,9 @@ class GetRetailInfoResponse(BaseResponse):
 
 
 class GetRetailOpenIDListResponse(BaseResponse):
-    openid_list: Optional[list[str]] = Field(None, description="openid 列表")
+    open_id_list: Optional[list[str]] = Field(
+        None, alias="openid_list", description="openid 列表"
+    )
     page_context: Optional[str] = Field(None, description="分页上下文")
 
 
@@ -86,8 +94,9 @@ class BatchCreateRetailRequest(BaseRequest):
 
 
 class GetRetailInfoRequest(BaseRequest):
-    openid: Optional[str] = Field(
+    open_id: Optional[str] = Field(
         None,
+        alias="openid",
         description="门店管理员/员工 openid。与手机号二选一，若都填写，优先使用 openid。",
     )
     mobile_phone: Optional[str] = Field(None, description="手机号。")

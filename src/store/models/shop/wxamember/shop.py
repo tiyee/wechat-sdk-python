@@ -19,8 +19,8 @@ class V3GetWxaInfoInfoDisplayInfo(BaseResponse):
 
 class V3GetWxaInfoInfo(BaseResponse):
     paths: Optional[V3GetWxaInfoInfoPaths] = Field(None, description="小程序会员信息")
-    whitelist_openids: Optional[list[str]] = Field(
-        None, description="小程序测试白名单用户 openid 列表"
+    whitelist_open_ids: Optional[list[str]] = Field(
+        None, alias="whitelist_openids", description="小程序测试白名单用户 openid 列表"
     )
     display_info: Optional[V3GetWxaInfoInfoDisplayInfo] = Field(
         None, description="下单页权益"
@@ -28,7 +28,9 @@ class V3GetWxaInfoInfo(BaseResponse):
 
 
 class V3GetWxaInfoResponse(BaseResponse):
-    wxa_appid: Optional[str] = Field(None, description="关联的小程序 appid")
+    wxa_app_id: Optional[str] = Field(
+        None, alias="wxa_appid", description="关联的小程序 appid"
+    )
     info: Optional[V3GetWxaInfoInfo] = Field(None, description="关联小程序信息")
     state: Optional[JSONNumber] = Field(
         None, description="状态，1:上线,2:未上线,3:上线前测试状态"

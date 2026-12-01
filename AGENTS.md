@@ -13,6 +13,8 @@
 该接口用于创建公众号/服务号的自定义菜单。
 ```
 
+Python 公开方法名、参数名和模型属性使用蛇形命名，例如 `get_user_info`、`to_user` 和 `msg_type`。接口声明 Python 名称与协议字段的对应关系。请求路径、序列化字段和签名输入按微信协议保留原拼写。
+
 # Client 与 API 的职责
 
 - Client 持有当前调用账号的 `app_id`、`secret_id`、`mch_id`、密钥和证书。公开接口方法从 Client 读取所需凭据。

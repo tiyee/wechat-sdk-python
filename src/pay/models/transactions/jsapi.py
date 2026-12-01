@@ -15,8 +15,8 @@ class JSAPIPrepayResponse(BaseResponse):
 
 
 class JSAPIPrepayRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
-    mchid: str = Field(description="调用账号的商户号")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     description: str = Field(description="商品描述。")
     out_trade_no: str = Field(description="商户订单号。")
     time_expire: Optional[str] = Field(None, description="支付结束时间。")

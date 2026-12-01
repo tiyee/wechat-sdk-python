@@ -14,7 +14,9 @@ class AuthorizeDramaParams(BaseRequest):
     drama_id: list[int] = Field(description="授权的剧目ID")
     authorized: Optional[str] = Field(None, description="被授权方小程序id")
     authz_expire_time: Optional[int] = Field(0, description="不传或者传0，表示永久有效")
-    authorized_appid: Optional[str] = Field(None, description="被授权的小程序 AppID")
+    authorized_app_id: Optional[str] = Field(
+        None, alias="authorized_appid", description="被授权的小程序 AppID"
+    )
 
 
 class AuthorizeDramaResponse(BaseResponse):
@@ -25,9 +27,11 @@ class AuthorizeDramaResponse(BaseResponse):
 
 class DeauthorizeDramaResult(BaseResponse):
     drama_id: Optional[int] = Field(None, description="授权剧目 id")
-    errcode: Optional[Union[int, str]] = Field(None, description="该剧目授权时的错误码")
-    errmsg: Optional[Union[JSONNumber, str]] = Field(
-        None, description="该剧目授权时的错误原因"
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="该剧目授权时的错误码"
+    )
+    err_msg: Optional[Union[JSONNumber, str]] = Field(
+        None, alias="errmsg", description="该剧目授权时的错误原因"
     )
 
 
@@ -39,7 +43,9 @@ class DeauthorizeDramaResponse(BaseResponse):
 
 class GetAuthorizeObjectsObjects(BaseResponse):
     drama_id: Optional[int] = Field(None, description="授权的剧目ID")
-    authorized_appid: Optional[str] = Field(None, description="被授权方小程序id")
+    authorized_app_id: Optional[str] = Field(
+        None, alias="authorized_appid", description="被授权方小程序id"
+    )
     authorized_time: Optional[int] = Field(None, description="授权时间戳")
     authz_expire_time: Optional[int] = Field(None, description="授权到期时间戳")
 
@@ -53,11 +59,15 @@ class GetAuthorizeObjectsResponse(BaseResponse):
 
 class DeauthorizeDramaRequest(BaseRequest):
     drama_id: List[int] = Field(description="解除授权剧目ID。")
-    authorized_appid: str = Field(description="被授权方小程序id。")
+    authorized_app_id: str = Field(
+        alias="authorized_appid", description="被授权方小程序id。"
+    )
 
 
 class GetAuthorizedObjectsRequest(BaseRequest):
-    authorizer_appid: Optional[str] = Field(None, description="授权方小程序id。")
+    authorizer_app_id: Optional[str] = Field(
+        None, alias="authorizer_appid", description="授权方小程序id。"
+    )
     offset: Optional[int] = Field(None, description="偏移值，分页请求用。")
     limit: Optional[int] = Field(
         100, le=1000, description="分页大小，默认100，最大值为1000。"
@@ -66,8 +76,8 @@ class GetAuthorizedObjectsRequest(BaseRequest):
 
 class GetAuthorizeObjectsRequest(BaseRequest):
     drama_id: Optional[int] = Field(None, description="查询的剧目ID。")
-    authorized_appid: Optional[str] = Field(
-        None, description="查询的被授权方小程序id。"
+    authorized_app_id: Optional[str] = Field(
+        None, alias="authorized_appid", description="查询的被授权方小程序id。"
     )
     offset: Optional[int] = Field(None, description="偏移值，分页请求用。")
     limit: Optional[int] = Field(

@@ -7,7 +7,7 @@ from wechat_sdk.core.models import EmptyResponse as EmptyResponse
 
 
 class GetOrderCombinePayerInfo(BaseResponse):
-    openid: Optional[str] = Field(None, description="用户标识")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户标识")
 
 
 class GetOrderSubOrdersAmount(BaseResponse):
@@ -43,7 +43,7 @@ class GetOrderSubOrdersPromotionDetail(BaseResponse):
 
 
 class GetOrderSubOrders(BaseResponse):
-    mchid: str = Field(description="商品单商户号")
+    mch_id: str = Field(alias="mchid", description="商品单商户号")
     trade_type: Optional[str] = Field(None, description="交易类型")
     trade_state: str = Field(description="交易状态")
     bank_type: Optional[str] = Field(None, description="银行类型")
@@ -64,8 +64,8 @@ class GetOrderSceneInfo(BaseResponse):
 
 
 class GetOrderResponse(BaseResponse):
-    combine_appid: str = Field(description="合单商户公众账号ID")
-    combine_mchid: str = Field(description="合单商户号")
+    combine_app_id: str = Field(alias="combine_appid", description="合单商户公众账号ID")
+    combine_mch_id: str = Field(alias="combine_mchid", description="合单商户号")
     combine_payer_info: Optional[GetOrderCombinePayerInfo] = Field(
         None, description="合单支付者信息"
     )
@@ -77,5 +77,5 @@ class GetOrderResponse(BaseResponse):
 
 
 class CloseOrderRequest(BaseRequest):
-    combine_appid: str = Field(description="combine_appid")
+    combine_app_id: str = Field(alias="combine_appid", description="combine_appid")
     sub_orders: List[JSONValue] = Field(description="商品单信息。")

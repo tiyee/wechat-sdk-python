@@ -1,19 +1,21 @@
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.menu import CreateBody
 
 
 class MenuAPI(WorkAPI):
-    def create(self, *, agentid: int, **fields: Unpack[CreateBody]) -> StatusResponse:
+    @renamed_keywords(agentid="agent_id")
+    def create(self, *, agent_id: int, **fields: Unpack[CreateBody]) -> StatusResponse:
         """接口英文名：create
 
         该接口用于创建菜单。
 
-        :type agentid: int
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :type agent_id: int
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -23,17 +25,18 @@ class MenuAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/menu/create",
-            params={"agentid": agentid},
+            params={"agentid": agent_id},
             json=self._checked_body(CreateBody, fields),
             result_processor=response_parser(StatusResponse),
         )
 
-    def delete(self, *, agentid: int) -> StatusResponse:
+    @renamed_keywords(agentid="agent_id")
+    def delete(self, *, agent_id: int) -> StatusResponse:
         """接口英文名：delete
 
         该接口用于删除菜单。
 
-        :type agentid: int
+        :type agent_id: int
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -42,17 +45,18 @@ class MenuAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/menu/delete",
-            params={"agentid": agentid},
+            params={"agentid": agent_id},
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
 
-    def get(self, *, agentid: int) -> StatusResponse:
+    @renamed_keywords(agentid="agent_id")
+    def get(self, *, agent_id: int) -> StatusResponse:
         """接口英文名：get
 
         该接口用于获取菜单。
 
-        :type agentid: int
+        :type agent_id: int
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -61,6 +65,6 @@ class MenuAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/menu/get",
-            params={"agentid": agentid},
+            params={"agentid": agent_id},
             result_processor=response_parser(StatusResponse),
         )

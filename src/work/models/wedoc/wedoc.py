@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,8 +10,8 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class CreateDocBody(TypedDict, total=False):
     """新建文档的 JSON 业务字段。"""
 
-    spaceid: str
-    fatherid: str
+    space_id: Annotated[str, Field(alias="spaceid")]
+    father_id: Annotated[str, Field(alias="fatherid")]
     doc_type: Required[int]
     doc_name: Required[str]
     admin_users: list[JSONValue]
@@ -21,34 +21,34 @@ class CreateDocResponse(StatusResponse):
     """新建文档的返回字段。"""
 
     url: Optional[str] = Field(None, description="新建文档的访问链接")
-    docid: Optional[str] = Field(None, description="新建文档的docid")
+    doc_id: Optional[str] = Field(None, alias="docid", description="新建文档的docid")
 
 
 class CreateFormBody(TypedDict, total=False):
     """创建收集表的 JSON 业务字段。"""
 
-    spaceid: str
-    fatherid: str
+    space_id: Annotated[str, Field(alias="spaceid")]
+    father_id: Annotated[str, Field(alias="fatherid")]
     form_info: Required[JSONObject]
 
 
 class CreateFormResponse(StatusResponse):
     """创建收集表的返回字段。"""
 
-    formid: Optional[str] = Field(None, description="收集表id")
+    form_id: Optional[str] = Field(None, alias="formid", description="收集表id")
 
 
 class DelDocBody(TypedDict, total=False):
     """删除文档的 JSON 业务字段。"""
 
-    docid: str
-    formid: str
+    doc_id: Annotated[str, Field(alias="docid")]
+    form_id: Annotated[str, Field(alias="formid")]
 
 
 class DocGetAuthBody(TypedDict, total=False):
     """获取文档权限信息的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
 
 
 class DocGetAuthResponse(StatusResponse):
@@ -67,8 +67,8 @@ class DocGetAuthResponse(StatusResponse):
 class DocShareBody(TypedDict, total=False):
     """分享文档的 JSON 业务字段。"""
 
-    docid: str
-    formid: JSONValue
+    doc_id: Annotated[str, Field(alias="docid")]
+    form_id: Annotated[JSONValue, Field(alias="formid")]
 
 
 class DocShareResponse(StatusResponse):
@@ -80,7 +80,7 @@ class DocShareResponse(StatusResponse):
 class FileUploadBody(TypedDict, total=False):
     """上传文档文件的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     file_name: Required[str]
     file_base64_content: Required[str]
 
@@ -100,7 +100,7 @@ class FileUploadFinishResponse(StatusResponse):
 class FileUploadInitBody(TypedDict, total=False):
     """分块上传初始化的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     file_name: Required[str]
     size: Required[int]
     block_sha: Required[list[str]]
@@ -131,7 +131,7 @@ class FileUploadResponse(StatusResponse):
 class GetDocBaseInfoBody(TypedDict, total=False):
     """获取文档基础信息的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
 
 
 class GetDocBaseInfoResponse(StatusResponse):
@@ -156,7 +156,7 @@ class GetFormAnswerResponse(StatusResponse):
 class GetFormInfoBody(TypedDict, total=False):
     """获取收集表信息的 JSON 业务字段。"""
 
-    formid: Required[str]
+    form_id: Required[Annotated[str, Field(alias="formid")]]
 
 
 class GetFormInfoResponse(StatusResponse):
@@ -191,7 +191,7 @@ class GetFormStatisticResponse(StatusResponse):
 class ImageUploadBody(TypedDict, total=False):
     """上传文档图片的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     base64_content: Required[str]
 
 
@@ -207,7 +207,7 @@ class ImageUploadResponse(StatusResponse):
 class ModDocJoinRuleBody(TypedDict, total=False):
     """修改文档加入规则的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     enable_corp_internal: bool
     corp_internal_auth: int
     enable_corp_external: bool
@@ -222,7 +222,7 @@ class ModDocJoinRuleBody(TypedDict, total=False):
 class ModDocMemberBody(TypedDict, total=False):
     """修改文档成员与权限的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     update_file_member_list: list[JSONObject]
     del_file_member_list: list[JSONObject]
 
@@ -230,8 +230,8 @@ class ModDocMemberBody(TypedDict, total=False):
 class ModDocSaftySettingBody(TypedDict, total=False):
     """修改文档安全设置的 JSON 业务字段。"""
 
-    docid: Required[str]
-    enable_readonly_copy: bool
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
+    enable_read_only_copy: Annotated[bool, Field(alias="enable_readonly_copy")]
     watermark: JSONObject
 
 
@@ -239,13 +239,13 @@ class ModifyFormBody(TypedDict, total=False):
     """编辑收集表的 JSON 业务字段。"""
 
     oper: Required[int]
-    formid: Required[str]
+    form_id: Required[Annotated[str, Field(alias="formid")]]
     form_info: JSONObject
 
 
 class RenameDocBody(TypedDict, total=False):
     """重命名文档的 JSON 业务字段。"""
 
-    docid: str
-    formid: str
+    doc_id: Annotated[str, Field(alias="docid")]
+    form_id: Annotated[str, Field(alias="formid")]
     new_name: Required[str]

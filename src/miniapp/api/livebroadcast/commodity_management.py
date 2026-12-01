@@ -1,6 +1,11 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, parse_query, validate_request
+from wechat_sdk.core.request import (
+    JSON,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.commodity_management import (
@@ -20,13 +25,14 @@ from wechat_sdk.miniapp.models.livebroadcast.commodity_management import (
 
 
 class CommodityManagementAPI(MiniAppAPI):
+    @renamed_keywords(goodsInfo="goods_info")
     @validate_request
-    def add_goods(self, goodsInfo: JSON) -> AddGoodsResponse:
+    def add_goods(self, goods_info: JSON) -> AddGoodsResponse:
         """接口英文名：addGoods
 
         该接口用于添加并提审商品。
 
-        :param goodsInfo: 商品信息。
+        :param goods_info: 商品信息。
 
             - coverImgUrl（str）
             - name（str，商品名称，最长14个汉字，1个汉字相当于2个字符）
@@ -36,7 +42,7 @@ class CommodityManagementAPI(MiniAppAPI):
             - url（str）
             - thirdPartyAppid（str，当商品为第三方小程序的商品则填写为对应第三方小程序的appid，自身小程序商品则填空）
 
-        :type goodsInfo: JSON
+        :type goods_info: JSON
         :returns: AddGoodsResponse 对象，包含 goodsId、auditId。
         :rtype: AddGoodsResponse
 
@@ -48,18 +54,19 @@ class CommodityManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/add",
-            json=AddGoodsRequest(goodsInfo=goodsInfo).to_payload(),
+            json=AddGoodsRequest(goodsInfo=goods_info).to_payload(),
             result_processor=response_parser(AddGoodsResponse),
         )
 
+    @renamed_keywords(goodsId="goods_id")
     @validate_request
-    def delete_goods_info(self, goodsId: int) -> StatusResponse:
+    def delete_goods_info(self, goods_id: int) -> StatusResponse:
         """接口英文名：deleteGoodsInfo
 
         该接口用于删除商品。
 
-        :param goodsId: 商品ID。
-        :type goodsId: int
+        :param goods_id: 商品ID。
+        :type goods_id: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -71,7 +78,7 @@ class CommodityManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/delete",
-            json=DeleteGoodsInfoRequest(goodsId=goodsId).to_payload(),
+            json=DeleteGoodsInfoRequest(goodsId=goods_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -133,16 +140,17 @@ class CommodityManagementAPI(MiniAppAPI):
             result_processor=response_parser(GetGoodsInfoResponse),
         )
 
+    @renamed_keywords(goodsId="goods_id", auditId="audit_id")
     @validate_request
-    def reset_audit(self, goodsId: int, auditId: int) -> StatusResponse:
+    def reset_audit(self, goods_id: int, audit_id: int) -> StatusResponse:
         """接口英文名：resetAudit
 
         该接口用于撤回商品审核。
 
-        :param goodsId: 商品ID。
-        :type goodsId: int
-        :param auditId: 审核单ID。
-        :type auditId: int
+        :param goods_id: 商品ID。
+        :type goods_id: int
+        :param audit_id: 审核单ID。
+        :type audit_id: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -154,18 +162,19 @@ class CommodityManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/resetaudit",
-            json=ResetAuditRequest(goodsId=goodsId, auditId=auditId).to_payload(),
+            json=ResetAuditRequest(goodsId=goods_id, auditId=audit_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(goodsId="goods_id")
     @validate_request
-    def resubmit_audit(self, goodsId: int) -> ResubmitAuditResponse:
+    def resubmit_audit(self, goods_id: int) -> ResubmitAuditResponse:
         """接口英文名：resubmitAudit
 
         该接口用于重新提交商品审核。
 
-        :param goodsId: 商品ID。
-        :type goodsId: int
+        :param goods_id: 商品ID。
+        :type goods_id: int
         :returns: ResubmitAuditResponse 对象中的 auditId 表示审核单ID。
         :rtype: ResubmitAuditResponse
 
@@ -177,17 +186,18 @@ class CommodityManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/audit",
-            json=ResubmitAuditRequest(goodsId=goodsId).to_payload(),
+            json=ResubmitAuditRequest(goodsId=goods_id).to_payload(),
             result_processor=response_parser(ResubmitAuditResponse),
         )
 
+    @renamed_keywords(goodsInfo="goods_info")
     @validate_request
-    def update_goods_info(self, goodsInfo: JSON) -> StatusResponse:
+    def update_goods_info(self, goods_info: JSON) -> StatusResponse:
         """接口英文名：updateGoodsinfo
 
         该接口用于更新商品。
 
-        :param goodsInfo: 商品信息。
+        :param goods_info: 商品信息。
 
             - coverImgUrl（str）
             - name（str，商品名称，最长14个汉字，1个汉字相当于2个字符）
@@ -198,7 +208,7 @@ class CommodityManagementAPI(MiniAppAPI):
             - thirdPartyAppid（str，当商品为第三方小程序的商品则填写为对应第三方小程序的appid，自身小程序商品则填空）
             - goodsId（数值，商品ID）
 
-        :type goodsInfo: JSON
+        :type goods_info: JSON
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -210,6 +220,6 @@ class CommodityManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/update",
-            json=UpdateGoodsInfoRequest(goodsInfo=goodsInfo).to_payload(),
+            json=UpdateGoodsInfoRequest(goodsInfo=goods_info).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

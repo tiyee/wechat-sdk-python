@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.hardware_device import (
@@ -265,18 +265,23 @@ class HardwareDeviceAPI(MiniAppAPI):
             result_processor=response_parser(RemoveIotGroupDeviceResponse),
         )
 
+    @renamed_keywords(
+        modelId="model_id",
+        to_openid_list="to_open_id_list",
+        miniprogram_state="mini_program_state",
+    )
     @validate_request
     def send_hardware_device_message(
         self,
         template_id: str,
         sn: str,
-        to_openid_list: List[Any],
-        modelId: str,
+        to_open_id_list: List[Any],
+        model_id: str,
         data: JSON,
         *,
         page: Optional[str] = None,
         lang: Optional[str] = "zh_CN",
-        miniprogram_state: Optional[str] = None,
+        mini_program_state: Optional[str] = None,
     ) -> StatusResponse:
         """接口英文名：sendHardwareDeviceMessage
 
@@ -286,18 +291,18 @@ class HardwareDeviceAPI(MiniAppAPI):
         :type template_id: str
         :param sn: 设备唯一序列号。
         :type sn: str
-        :param to_openid_list: 接收者（用户）的 openid 列表。
-        :type to_openid_list: List[Any]
-        :param modelId: 设备型号 id ，通过注册设备获得。
-        :type modelId: str
+        :param to_open_id_list: 接收者（用户）的 openid 列表。
+        :type to_open_id_list: List[Any]
+        :param model_id: 设备型号 id ，通过注册设备获得。
+        :type model_id: str
         :param data: 这是个object，不是string。
         :type data: JSON
         :param page: 点击模板卡片后的跳转页面，仅限本小程序内的页面。
         :type page: Optional[str]
         :param lang: 进入小程序查看”的语言类型，支持zh_CN(简体中文)、en_US(英文)、zh_HK(繁体中文)、zh_TW(繁体中文)，默认为zh_CN。
         :type lang: Optional[str]
-        :param miniprogram_state: 跳转小程序类型：developer为开发版。
-        :type miniprogram_state: Optional[str]
+        :param mini_program_state: 跳转小程序类型：developer为开发版。
+        :type mini_program_state: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -313,9 +318,9 @@ class HardwareDeviceAPI(MiniAppAPI):
                 template_id=template_id,
                 sn=sn,
                 page=page,
-                to_openid_list=to_openid_list,
-                miniprogram_state=miniprogram_state,
-                modelId=modelId,
+                to_openid_list=to_open_id_list,
+                mini_program_state=mini_program_state,
+                modelId=model_id,
                 data=data,
                 lang=lang,
             ).to_payload(),

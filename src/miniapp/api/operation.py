@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.operation import (
@@ -131,18 +131,29 @@ class OperationAPI(MiniAppAPI):
             result_processor=response_parser(GetGrayReleasePlanResponse),
         )
 
+    @renamed_keywords(
+        startTime="start_time",
+        endTime="end_time",
+        errorMsgMd5="error_msg_md5",
+        errorStackMd5="error_stack_md5",
+        appVersion="app_version",
+        sdkVersion="sdk_version",
+        osName="os_name",
+        clientVersion="client_version",
+        openid="open_id",
+    )
     @validate_request
     def get_js_err_detail(
         self,
-        startTime: str,
-        endTime: str,
-        errorMsgMd5: str,
-        errorStackMd5: str,
-        appVersion: str,
-        sdkVersion: str,
-        osName: str,
-        clientVersion: str,
-        openid: str,
+        start_time: str,
+        end_time: str,
+        error_msg_md5: str,
+        error_stack_md5: str,
+        app_version: str,
+        sdk_version: str,
+        os_name: str,
+        client_version: str,
+        open_id: str,
         offset: int,
         limit: int,
         desc: str,
@@ -151,24 +162,24 @@ class OperationAPI(MiniAppAPI):
 
         该接口用于查询js错误详情。
 
-        :param startTime: 开始时间， 格式 "xxxx-xx-xx"。
-        :type startTime: str
-        :param endTime: 结束时间，格式 “xxxx-xx-xx”。
-        :type endTime: str
-        :param errorMsgMd5: 错误信息的md5。
-        :type errorMsgMd5: str
-        :param errorStackMd5: errorStack的Md5信息。
-        :type errorStackMd5: str
-        :param appVersion: 小程序版本 "0"代表全部， 例如：“2.0.18”。
-        :type appVersion: str
-        :param sdkVersion: 基础库版本 "0"表示所有版本，例如 "2.14.1"。
-        :type sdkVersion: str
-        :param osName: 系统类型 "0"【全部】，"1" 【安卓】，"2" 【IOS】，"3"【其他】。
-        :type osName: str
-        :param clientVersion: 客户端版本 "0"表示所有版本， 例如 "7.0.22"。
-        :type clientVersion: str
-        :param openid: 发生错误的用户 openId。
-        :type openid: str
+        :param start_time: 开始时间， 格式 "xxxx-xx-xx"。
+        :type start_time: str
+        :param end_time: 结束时间，格式 “xxxx-xx-xx”。
+        :type end_time: str
+        :param error_msg_md5: 错误信息的md5。
+        :type error_msg_md5: str
+        :param error_stack_md5: errorStack的Md5信息。
+        :type error_stack_md5: str
+        :param app_version: 小程序版本 "0"代表全部， 例如：“2.0.18”。
+        :type app_version: str
+        :param sdk_version: 基础库版本 "0"表示所有版本，例如 "2.14.1"。
+        :type sdk_version: str
+        :param os_name: 系统类型 "0"【全部】，"1" 【安卓】，"2" 【IOS】，"3"【其他】。
+        :type os_name: str
+        :param client_version: 客户端版本 "0"表示所有版本， 例如 "7.0.22"。
+        :type client_version: str
+        :param open_id: 发生错误的用户 openId。
+        :type open_id: str
         :param offset: 分页起始值。
         :type offset: int
         :param limit: 一次拉取最大值。
@@ -188,15 +199,15 @@ class OperationAPI(MiniAppAPI):
             "POST",
             "/wxaapi/log/jserr_detail",
             json=GetJsErrDetailRequest(
-                startTime=startTime,
-                endTime=endTime,
-                errorMsgMd5=errorMsgMd5,
-                errorStackMd5=errorStackMd5,
-                appVersion=appVersion,
-                sdkVersion=sdkVersion,
-                osName=osName,
-                clientVersion=clientVersion,
-                openid=openid,
+                startTime=start_time,
+                endTime=end_time,
+                errorMsgMd5=error_msg_md5,
+                errorStackMd5=error_stack_md5,
+                appVersion=app_version,
+                sdkVersion=sdk_version,
+                osName=os_name,
+                clientVersion=client_version,
+                openid=open_id,
                 offset=offset,
                 limit=limit,
                 desc=desc,
@@ -204,16 +215,24 @@ class OperationAPI(MiniAppAPI):
             result_processor=response_parser(GetJsErrDetailResponse),
         )
 
+    @renamed_keywords(
+        appVersion="app_version",
+        errType="err_type",
+        startTime="start_time",
+        endTime="end_time",
+        openid="open_id",
+        orderby="order_by",
+    )
     @validate_request
     def get_js_err_list(
         self,
-        appVersion: str,
-        errType: str,
-        startTime: str,
-        endTime: str,
+        app_version: str,
+        err_type: str,
+        start_time: str,
+        end_time: str,
         keyword: str,
-        openid: str,
-        orderby: str,
+        open_id: str,
+        order_by: str,
         desc: str,
         offset: int,
         limit: int,
@@ -222,20 +241,20 @@ class OperationAPI(MiniAppAPI):
 
         该接口用于查询错误列表。
 
-        :param appVersion: 小程序版本 "0"代表全部， 例如：“2.0.18”。
-        :type appVersion: str
-        :param errType: 错误类型 "0"【全部】，"1"【业务代码错误】，"2"【插件错误】，"3"【系统框架错误】。
-        :type errType: str
-        :param startTime: 开始时间， 格式 "xxxx-xx-xx"。
-        :type startTime: str
-        :param endTime: 结束时间，格式 “xxxx-xx-xx”。
-        :type endTime: str
+        :param app_version: 小程序版本 "0"代表全部， 例如：“2.0.18”。
+        :type app_version: str
+        :param err_type: 错误类型 "0"【全部】，"1"【业务代码错误】，"2"【插件错误】，"3"【系统框架错误】。
+        :type err_type: str
+        :param start_time: 开始时间， 格式 "xxxx-xx-xx"。
+        :type start_time: str
+        :param end_time: 结束时间，格式 “xxxx-xx-xx”。
+        :type end_time: str
         :param keyword: 从错误中搜索关键词，关键词过滤。
         :type keyword: str
-        :param openid: 发生错误的用户 openId。
-        :type openid: str
-        :param orderby: 排序字段 "uv", "pv" 二选一。
-        :type orderby: str
+        :param open_id: 发生错误的用户 openId。
+        :type open_id: str
+        :param order_by: 排序字段 "uv", "pv" 二选一。
+        :type order_by: str
         :param desc: 排序规则 "1" orderby字段降序，"2" orderby字段升序。
         :type desc: str
         :param offset: 分页起始值。
@@ -255,13 +274,13 @@ class OperationAPI(MiniAppAPI):
             "POST",
             "/wxaapi/log/jserr_list",
             json=GetJsErrListRequest(
-                appVersion=appVersion,
-                errType=errType,
-                startTime=startTime,
-                endTime=endTime,
+                appVersion=app_version,
+                errType=err_type,
+                startTime=start_time,
+                endTime=end_time,
                 keyword=keyword,
-                openid=openid,
-                orderby=orderby,
+                openid=open_id,
+                orderby=order_by,
                 desc=desc,
                 offset=offset,
                 limit=limit,
@@ -269,6 +288,7 @@ class OperationAPI(MiniAppAPI):
             result_processor=response_parser(GetJsErrListResponse),
         )
 
+    @renamed_keywords(networktype="network_type")
     @validate_request
     def get_performance(
         self,
@@ -278,7 +298,7 @@ class OperationAPI(MiniAppAPI):
         device: str,
         is_download_code: str,
         scene: str,
-        networktype: str,
+        network_type: str,
     ) -> GetPerformanceResponse:
         """接口英文名：getPerformance
 
@@ -296,8 +316,8 @@ class OperationAPI(MiniAppAPI):
         :type is_download_code: str
         :param scene: 访问来源，当 type 为 1 或者 2 的时候才生效，通过 getSceneList 接口获取。
         :type scene: str
-        :param networktype: 网络环境, 当 type 为 2 的时候才生效，可选值 "@_all:"，wifi, 4g, 3g, 2g。
-        :type networktype: str
+        :param network_type: 网络环境, 当 type 为 2 的时候才生效，可选值 "@_all:"，wifi, 4g, 3g, 2g。
+        :type network_type: str
         :returns: GetPerformanceResponse 对象，包含 default_time_data、compare_time_data。
         :rtype: GetPerformanceResponse
 
@@ -317,7 +337,7 @@ class OperationAPI(MiniAppAPI):
                 device=device,
                 is_download_code=is_download_code,
                 scene=scene,
-                networktype=networktype,
+                networktype=network_type,
             ).to_payload(),
             result_processor=response_parser(GetPerformanceResponse),
         )
@@ -362,19 +382,25 @@ class OperationAPI(MiniAppAPI):
             result_processor=response_parser(GetVersionListResponse),
         )
 
+    @renamed_keywords(
+        traceId="trace_id",
+        filterMsg="filter_msg",
+        begintime="begin_time",
+        endtime="end_time",
+    )
     @validate_request
     def real_time_log_search(
         self,
         date: str,
-        begintime: int,
-        endtime: int,
+        begin_time: int,
+        end_time: int,
         *,
         start: Optional[int] = 0,
         limit: Optional[int] = 20,
-        traceId: Optional[str] = None,
+        trace_id: Optional[str] = None,
         url: Optional[str] = None,
         id: Optional[str] = None,
-        filterMsg: Optional[str] = None,
+        filter_msg: Optional[str] = None,
         level: Optional[int] = None,
     ) -> RealTimeLogSearchResponse:
         """接口英文名：realtimelogSearch
@@ -383,22 +409,22 @@ class OperationAPI(MiniAppAPI):
 
         :param date: YYYYMMDD格式的日期，仅支持最近7天。
         :type date: str
-        :param begintime: 开始时间，必须是 date 指定日期的时间。
-        :type begintime: int
-        :param endtime: 结束时间，必须是 date 指定日期的时间。
-        :type endtime: int
+        :param begin_time: 开始时间，必须是 date 指定日期的时间。
+        :type begin_time: int
+        :param end_time: 结束时间，必须是 date 指定日期的时间。
+        :type end_time: int
         :param start: 开始返回的数据下标，用作分页，默认为0。
         :type start: Optional[int]
         :param limit: 返回的数据条数，用作分页，默认为20。
         :type limit: Optional[int]
-        :param traceId: 小程序启动的唯一ID，按 TraceId 查询会展示该次小程序启动过程的所有页面的日志。
-        :type traceId: Optional[str]
+        :param trace_id: 小程序启动的唯一ID，按 TraceId 查询会展示该次小程序启动过程的所有页面的日志。
+        :type trace_id: Optional[str]
         :param url: 小程序页面路径，例如pages/index/index。
         :type url: Optional[str]
         :param id: 用户微信号或者OpenId。
         :type id: Optional[str]
-        :param filterMsg: 开发者通过setFileterMsg/addFilterMsg指定的 filterMsg 字段。
-        :type filterMsg: Optional[str]
+        :param filter_msg: 开发者通过setFileterMsg/addFilterMsg指定的 filterMsg 字段。
+        :type filter_msg: Optional[str]
         :param level: 日志等级。
         :type level: Optional[int]
         :returns: RealTimeLogSearchResponse 对象，业务结果位于 data，其中的字段有 list、total。
@@ -416,14 +442,14 @@ class OperationAPI(MiniAppAPI):
                 RealTimeLogSearchParams,
                 {
                     "date": date,
-                    "begintime": begintime,
-                    "endtime": endtime,
+                    "begintime": begin_time,
+                    "endtime": end_time,
                     "start": start,
                     "limit": limit,
-                    "traceId": traceId,
+                    "traceId": trace_id,
                     "url": url,
                     "id": id,
-                    "filterMsg": filterMsg,
+                    "filterMsg": filter_msg,
                     "level": level,
                 },
             ),

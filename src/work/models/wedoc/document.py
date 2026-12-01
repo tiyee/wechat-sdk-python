@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class BatchUpdateBody(TypedDict, total=False):
     """编辑文档内容的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     version: int
     requests: Required[list[JSONObject]]
 
@@ -18,7 +18,7 @@ class BatchUpdateBody(TypedDict, total=False):
 class GetBody(TypedDict, total=False):
     """获取文档数据的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
 
 
 class GetResponse(StatusResponse):

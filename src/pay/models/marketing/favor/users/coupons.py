@@ -6,22 +6,26 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse
 
 
 class GetCouponsParams(BaseRequest):
-    appid: str = Field(max_length=128, min_length=1, description="公众账号ID")
+    app_id: str = Field(
+        alias="appid", max_length=128, min_length=1, description="公众账号ID"
+    )
     stock_id: Optional[str] = Field(None, max_length=20, description="批次号")
     status: Optional[str] = Field(None, max_length=6, description="券或消费金状态")
     business_type: Optional[str] = Field(None, description="业务类型")
-    creator_mchid: Optional[str] = Field(
-        None, max_length=20, description="创建批次的商户号"
+    creator_mch_id: Optional[str] = Field(
+        None, alias="creator_mchid", max_length=20, description="创建批次的商户号"
     )
-    available_mchid: Optional[str] = Field(
-        None, max_length=20, description="可用商户号"
+    available_mch_id: Optional[str] = Field(
+        None, alias="available_mchid", max_length=20, description="可用商户号"
     )
     offset: Optional[int] = Field(None, ge=0, description="分页页码")
     limit: Optional[int] = Field(None, ge=0, description="分页大小")
 
 
 class GetCouponParams(BaseRequest):
-    appid: str = Field(max_length=128, min_length=1, description="公众账号ID")
+    app_id: str = Field(
+        alias="appid", max_length=128, min_length=1, description="公众账号ID"
+    )
 
 
 class GetCouponsDataCutToMessage(BaseResponse):
@@ -41,7 +45,9 @@ class GetCouponsDataDiscountMsg(BaseResponse):
 
 
 class GetCouponsData(BaseResponse):
-    stock_creator_mchid: str = Field(description="创建批次的商户号")
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid", description="创建批次的商户号"
+    )
     stock_id: str = Field(description="批次号")
     coupon_id: str = Field(description="代金券或消费金id")
     cut_to_message: Optional[GetCouponsDataCutToMessage] = Field(
@@ -79,7 +85,9 @@ class CreateCouponResponse(BaseResponse):
 
 
 class GetCouponResponse(BaseResponse):
-    stock_creator_mchid: str = Field(description="创建批次的商户号")
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid", description="创建批次的商户号"
+    )
     stock_id: str = Field(description="批次号")
     coupon_id: str = Field(description="代金券或消费金id")
     cut_to_message: Optional[GetCouponsDataCutToMessage] = Field(
@@ -108,8 +116,10 @@ class GetCouponResponse(BaseResponse):
 class CreateCouponRequest(BaseRequest):
     stock_id: str = Field(description="批次id。")
     out_request_no: str = Field(description="商户单据号。")
-    appid: str = Field(description="调用账号的 AppID")
-    stock_creator_mchid: str = Field(description="创建批次的商户号。")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid", description="创建批次的商户号。"
+    )
     coupon_value: Optional[int] = Field(
         None, description="指定面额发券，面额，单位为分。"
     )

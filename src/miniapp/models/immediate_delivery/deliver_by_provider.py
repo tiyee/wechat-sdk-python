@@ -20,7 +20,9 @@ class UpdateOrderRequest(BaseRequest):
     agent: Optional[JSONObject] = Field(
         None, description="骑手信息, 骑手接单时需返回。"
     )
-    shopid: str = Field(description="商家id， 由配送公司分配，可以是dev_id或者appkey。")
+    shop_id: str = Field(
+        alias="shopid", description="商家id， 由配送公司分配，可以是dev_id或者appkey。"
+    )
     shop_order_id: str = Field(description="唯一标识订单的 ID，由商户生成。")
     shop_no: Optional[str] = Field(
         None, description="商家门店编号， 在配送公司侧登记。"

@@ -20,8 +20,8 @@ class GetOrderAmount(BaseResponse):
 
 
 class GetOrderResponse(BaseResponse):
-    appid: str = Field(max_length=32, description="公众账号ID")
-    sp_mchid: str = Field(max_length=32, description="商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="公众账号ID")
+    sp_mch_id: str = Field(alias="sp_mchid", max_length=32, description="商户号")
     description: str = Field(max_length=128, description="服务描述")
     create_time: str = Field(max_length=32, description="订单创建时间")
     out_trade_no: str = Field(max_length=32, description="商户订单号")

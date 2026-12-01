@@ -1,7 +1,9 @@
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import JSONValue, StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.agent import (
     BatchSetWorkbenchDataBody,
@@ -36,7 +38,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于批量设置应用在用户工作台展示的数据。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchSetWorkbenchDataBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -57,7 +59,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于自建应用迁移成代开发应用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[MigrateCustomizedAppBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -76,7 +78,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于删除应用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -90,12 +92,13 @@ class AgentAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def get(self, *, agentid: int) -> GetResponse:
+    @renamed_keywords(agentid="agent_id")
+    def get(self, *, agent_id: int) -> GetResponse:
         """接口英文名：get
 
         该接口用于获取指定的应用详情。
 
-        :type agentid: int
+        :type agent_id: int
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
 
@@ -104,7 +107,7 @@ class AgentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/agent/get",
-            params={"agentid": agentid},
+            params={"agentid": agent_id},
             result_processor=response_parser(GetResponse),
         )
 
@@ -136,7 +139,7 @@ class AgentAPI(WorkAPI):
 
         此方法为兼容入口，当前公开文档正文未列出此路由。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAppMigrateFlagBody]
         自建应用、第三方应用暂不支持此接口。
 
@@ -148,7 +151,7 @@ class AgentAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/agent/get_app_migrate_flag",
-            json=fields,
+            json=wire_body(GetAppMigrateFlagBody, fields),
             unsupported=("self-built", "third-party"),
             result_processor=response_parser(GetAppMigrateFlagResponse),
         )
@@ -179,7 +182,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于获取应用在用户工作台展示的数据。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetWorkbenchDataBody]
         :returns: GetWorkbenchDataResponse 对象，保留微信返回的业务字段。
         :rtype: GetWorkbenchDataResponse
@@ -200,7 +203,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于获取应用在工作台展示的模版。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetWorkbenchTemplateBody]
         :returns: GetWorkbenchTemplateResponse 对象，保留微信返回的业务字段。
         :rtype: GetWorkbenchTemplateResponse
@@ -253,7 +256,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于自建应用迁移成代开发自建应用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[MigrateCustomizedAppBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -272,7 +275,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于批量设置分组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ReplaceGroupBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -285,7 +288,7 @@ class AgentAPI(WorkAPI):
             json=self._checked_body(
                 ReplaceGroupBody,
                 fields,
-                required=() if fields.get("reset") else ("grouplist",),
+                required=() if fields.get("reset") else ("group_list",),
             ),
             result_processor=response_parser(StatusResponse),
         )
@@ -297,7 +300,7 @@ class AgentAPI(WorkAPI):
 
         代开发和第三方应用不可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -321,7 +324,7 @@ class AgentAPI(WorkAPI):
 
         此方法为兼容入口，当前公开文档正文未列出此路由。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetAppMigrateFlagBody]
         自建应用、第三方应用暂不支持此接口。
 
@@ -333,7 +336,7 @@ class AgentAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/agent/set_app_migrate_flag",
-            json=fields,
+            json=wire_body(SetAppMigrateFlagBody, fields),
             unsupported=("self-built", "third-party"),
             result_processor=response_parser(StatusResponse),
         )
@@ -345,7 +348,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于设置授权应用可见范围。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetScopeBody]
         :param access_token: 查询新企业注册状态返回的 contact_sync.access_token。
         :type access_token: str
@@ -370,7 +373,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于设置应用在用户工作台展示的数据。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetWorkbenchDataBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -391,7 +394,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于设置应用在工作台展示的模版。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetWorkbenchTemplateBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

@@ -7,7 +7,7 @@
 | 场景 | 服务端数据 | 客户端处理 |
 | --- | --- | --- |
 | Native、H5 | `native.prepay(...).code_url`、`h5.prepay(...).h5_url` | 展示二维码或跳转至返回的 H5 地址 |
-| JSAPI、小程序 | `jsapi.prepay(..., payer={"openid": openid}).prepay_id` | 取 `frontend.payment(...)` 返回的参数，调用 `getBrandWCPayRequest` 或 `wx.requestPayment` |
+| JSAPI、小程序 | `jsapi.prepay(..., payer={"openid": open_id}).prepay_id` | 取 `frontend.payment(...)` 返回的参数，调用 `getBrandWCPayRequest` 或 `wx.requestPayment` |
 | APP | `app.prepay(...).prepay_id` | 用 `frontend.payment(channel="app", ...)` 填充 OpenSDK 请求，iOS 使用 `channel="ios"` |
 | 合单 | `client.combine_transactions` 下的同名渠道返回对应链接或凭据 | 签名使用下单的 `combine_appid` 和合单商户的凭据 |
 | 医保混合支付 | `client.med_ins.orders.create_order(...).mix_trade_no` | 调用 `frontend.medical` 生成 `requestMedicalInsurancePay` 参数。有自费部分时同时传入普通订单的 `prepay_id` |
@@ -16,7 +16,7 @@
 ```python
 # 小程序和 JSAPI 的 OpenID 均取自本次下单的 appid。
 prepay = client.transactions.jsapi.prepay(
-    payer={"openid": openid},
+    payer={"openid": open_id},
     description="商品",
     out_trade_no=order_no,
     amount={"total": 125},
@@ -39,29 +39,29 @@ refund = refunds.get_refund(out_refund_no=refund_no)
 
 ## 服务商代子商户收款
 
-用服务商的 AppID、商户号和私钥创建 `PayV3Client`。同一个 Client 可以服务多个子商户，每笔下单、查单和关单都传入该笔订单的 `sub_mchid`。以下示例在子商户的小程序内收款。
+用服务商的 AppID、商户号和私钥创建 `PayV3Client`。同一个 Client 可以服务多个子商户，每笔下单、查单和关单都传入该笔订单的 `sub_mch_id`。以下示例在子商户的小程序内收款。
 
 ```python
 orders = client.partner_transactions
 prepay = orders.jsapi.prepay(
-    sub_mchid=sub_mchid,
-    sub_appid=sub_appid,
-    payer={"sub_openid": sub_openid},
+    sub_mch_id=sub_mch_id,
+    sub_app_id=sub_app_id,
+    payer={"sub_openid": sub_open_id},
     description="商品",
     out_trade_no=order_no,
     amount={"total": 125},
     notify_url=payment_notify_url,
 )
 launch = client.frontend.payment(
-    channel="miniapp", prepay_id=prepay.prepay_id, sub_appid=sub_appid
+    channel="miniapp", prepay_id=prepay.prepay_id, sub_app_id=sub_app_id
 )
 # 小程序将 launch 传给 wx.requestPayment。
-order = orders.get_order(sub_mchid=sub_mchid, out_trade_no=order_no)
+order = orders.get_order(sub_mch_id=sub_mch_id, out_trade_no=order_no)
 ```
 
-在服务商自己的公众号或小程序内支付时，使用 `payer={"sp_openid": sp_openid}`，调起签名使用 Client 的 AppID。App、H5 和 Native 支付分别使用 `orders.app.prepay`、`orders.h5.prepay` 和 `orders.native.prepay`。子商户 App 调起支付时，给 `frontend.payment` 同时传入原订单的 `sub_appid` 和 `sub_mchid`。未支付的订单可用 `orders.close_order(sub_mchid=sub_mchid, out_trade_no=order_no)` 关闭。[微信支付服务商接入指引](https://pay.wechatpay.cn/doc/v3/partner/4012069859)
+在服务商自己的公众号或小程序内支付时，使用 `payer={"sp_openid": sp_open_id}`，调起签名使用 Client 的 AppID。App、H5 和 Native 支付分别使用 `orders.app.prepay`、`orders.h5.prepay` 和 `orders.native.prepay`。子商户 App 调起支付时，给 `frontend.payment` 同时传入原订单的 `sub_app_id` 和 `sub_mch_id`。未支付的订单可用 `orders.close_order(sub_mch_id=sub_mch_id, out_trade_no=order_no)` 关闭。[微信支付服务商接入指引](https://pay.wechatpay.cn/doc/v3/partner/4012069859)
 
-服务商收款回调使用 `client.notifications.parse(headers, raw_body, scenario="partner_payment")`。SDK 验签、解密并检查服务商商户号。入账前，按原订单核对 `sub_mchid`、商户订单号、金额和币种，并按通知 ID 幂等处理。
+服务商收款回调使用 `client.notifications.parse(headers, raw_body, scenario="partner_payment")`。SDK 验签、解密并检查服务商商户号。入账前，按原订单核对 `sub_mch_id`、商户订单号、金额和币种，并按通知 ID 幂等处理。
 
 ## 账单、电子回单和图片
 
@@ -116,10 +116,10 @@ response = client.notifications.acknowledge()  # 在事务成功提交后向微�
 
 ## 支付分、停车与发券
 
-支付分详情页和发券使用 V2 签名。下文的 `v2` 是通过 `PayV2Client(appid=appid, mchid=mchid, api_key=api_v2_key)` 创建的客户端。
+支付分详情页和发券使用 V2 签名。下文的 `v2` 是通过 `PayV2Client(app_id=app_id, mch_id=mch_id, api_key=api_v2_key)` 创建的客户端。
 
 - 支付分创单返回的 `package` 传给 `frontend.score_confirm(channel=..., package=...)`。打开详情页用 `v2.frontend.score_detail(channel=..., service_id=..., out_order_no=...)`。JSAPI 使用 `jsapi`，Android、iOS、鸿蒙使用 `app`，小程序使用 `miniapp`。旧版小程序跳转使用 `miniapp_legacy`。用户返回后，用 `client.pay_score.service_order.get_order(service_id=..., query_id=...)` 核对订单。
-- 停车开通使用 `frontend.parking(channel=..., openid=..., plate_number=..., plate_color=...)`。返回后调用 `vehicle.parking.services.find` 查询开通状态。停车入场通知使用 `parking_entry`，离场扣费结果使用 `parking_payment`。垫资还款参数由 `frontend.parking_repayment(channel=..., openid=...)` 生成。
+- 停车开通使用 `frontend.parking(channel=..., open_id=..., plate_number=..., plate_color=...)`。返回后调用 `vehicle.parking.services.find` 查询开通状态。停车入场通知使用 `parking_entry`，离场扣费结果使用 `parking_payment`。垫资还款参数由 `frontend.parking_repayment(channel=..., open_id=...)` 生成。
 - 发券插件使用 `v2.frontend.coupon_plugin(coupons=[{"stock_id": stock_id, "out_request_no": request_no}])` 填充 `send-coupon` 组件。H5 使用 `v2.frontend.coupon_url(stock_id=..., out_request_no=..., open_id=...)` 生成跳转链接。按发券结果核对每张券的状态，可通过 `marketing.favor.users.coupons.get_coupon` 查询详情。
 
 ## x402
@@ -156,8 +156,8 @@ with X402Client(
 from wechat_sdk.pay import PayV2Client
 
 with PayV2Client(
-    appid=appid,
-    mchid=mchid,
+    app_id=app_id,
+    mch_id=mch_id,
     api_key=api_v2_key,
     cert=("apiclient_cert.pem", "apiclient_key.pem"),
 ) as v2:

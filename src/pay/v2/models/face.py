@@ -14,7 +14,9 @@ class GetWxPayFaceAuthInfoResponse(BaseResponse):
     )
     nonce_str: str = Field(description="随机字符串")
     sign: str = Field(description="签名")
-    appid: str = Field(description="微信应用的 AppID")
+    app_id: str = Field(alias="appid", description="微信应用的 AppID")
     mch_id: Optional[str] = Field(None, description="微信支付商户号")
-    sub_appid: Optional[str] = Field(None, description="子商户应用的 AppID")
+    sub_app_id: Optional[str] = Field(
+        None, alias="sub_appid", description="子商户应用的 AppID"
+    )
     sub_mch_id: Optional[str] = Field(None, description="子商户号")

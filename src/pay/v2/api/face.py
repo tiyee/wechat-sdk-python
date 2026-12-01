@@ -2,7 +2,7 @@ from typing import Any, Callable, Union, overload
 
 import httpx
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import fields
 from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
@@ -19,7 +19,7 @@ class FaceAPI(V2Resource):
         store_id: str,
         store_name: str,
         device_id: str,
-        rawdata: str,
+        raw_data: str,
         response_decoder: Callable[[httpx.Response], DecodedT],
         result_processor: Callable[[DecodedT], ResultT],
         **options: Any,
@@ -31,7 +31,7 @@ class FaceAPI(V2Resource):
         store_id: str,
         store_name: str,
         device_id: str,
-        rawdata: str,
+        raw_data: str,
         result_processor: Callable[[dict[str, Any]], ResultT],
         response_decoder: None = None,
         **options: Any,
@@ -43,7 +43,7 @@ class FaceAPI(V2Resource):
         store_id: str,
         store_name: str,
         device_id: str,
-        rawdata: str,
+        raw_data: str,
         response_decoder: Callable[[httpx.Response], DecodedT],
         result_processor: None = None,
         **options: Any,
@@ -55,12 +55,13 @@ class FaceAPI(V2Resource):
         store_id: str,
         store_name: str,
         device_id: str,
-        rawdata: str,
+        raw_data: str,
         response_decoder: None = None,
         result_processor: None = None,
         **options: Any,
     ) -> GetWxPayFaceAuthInfoResponse: ...
 
+    @renamed_keywords(rawdata="raw_data")
     @validate_request
     def get_wx_pay_face_auth_info(
         self,
@@ -68,7 +69,7 @@ class FaceAPI(V2Resource):
         store_id: str,
         store_name: str,
         device_id: str,
-        rawdata: str,
+        raw_data: str,
         **options: Any,
     ) -> Union[GetWxPayFaceAuthInfoResponse, ResultT, DecodedT]:
         """接口英文名：get_wxpayface_authinfo
@@ -81,8 +82,8 @@ class FaceAPI(V2Resource):
         :type store_name: str
         :param device_id: 终端设备标识。
         :type device_id: str
-        :param rawdata: 刷脸终端 SDK 返回的初始化数据。
-        :type rawdata: str
+        :param raw_data: 刷脸终端 SDK 返回的初始化数据。
+        :type raw_data: str
         :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
         :type options: Any
         :returns: 默认返回 GetWxPayFaceAuthInfoResponse 对象，包含 authinfo、expires_in。自定义处理时返回最后一个回调的结果。
@@ -96,7 +97,7 @@ class FaceAPI(V2Resource):
                 store_id=store_id,
                 store_name=store_name,
                 device_id=device_id,
-                rawdata=rawdata,
+                rawdata=raw_data,
                 **options,
             ),
             default_processor=response_parser(GetWxPayFaceAuthInfoResponse),

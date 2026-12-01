@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -11,14 +11,14 @@ from wechat_sdk.work.models.multipart import MediaUploadResponse as MediaUploadR
 class AsyncProgramResultBody(TypedDict, total=False):
     """获取专区程序任务结果的 JSON 业务字段。"""
 
-    jobid: Required[JSONValue]
+    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
 
 
 class AsyncProgramResultResponse(StatusResponse):
     """获取专区程序任务结果的返回字段。"""
 
-    response_errcode: JSONValue = Field(
-        None, description="上报异步任务结果中上报的errcode"
+    response_err_code: JSONValue = Field(
+        None, alias="response_errcode", description="上报异步任务结果中上报的errcode"
     )
     response_data: JSONValue = Field(None, description="上报异步任务结果中上报的result")
 
@@ -34,7 +34,7 @@ class AsyncProgramTaskBody(TypedDict, total=False):
 class AsyncProgramTaskResponse(StatusResponse):
     """创建专区程序调用任务的返回字段。"""
 
-    jobid: JSONValue = Field(None, description="任务id")
+    job_id: JSONValue = Field(None, alias="jobid", description="任务id")
 
 
 class CheckDebugModeBody(TypedDict, total=False):
@@ -83,7 +83,7 @@ class GetCorpAuthInfoResponse(StatusResponse):
 class GetHideSensitiveinfoConfigBody(TypedDict, total=False):
     """获取成员会话组件敏感信息隐藏配置的 JSON 业务字段。"""
 
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
 
 
 class GetHideSensitiveinfoConfigResponse(StatusResponse):
@@ -114,7 +114,7 @@ class OpenDebugModeBody(TypedDict, total=False):
 class SetHideSensitiveinfoConfigBody(TypedDict, total=False):
     """设置成员会话组件敏感信息隐藏配置的 JSON 业务字段。"""
 
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
     config: Required[JSONObject]
 
 

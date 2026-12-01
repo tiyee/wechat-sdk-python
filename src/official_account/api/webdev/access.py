@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.webdev.access import (
     SnsAccessTokenParams,
@@ -53,14 +53,15 @@ class AccessAPI(OfficialAccountAPI):
             ),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
-    def sns_auth(self, openid: str) -> StatusResponse:
+    def sns_auth(self, open_id: str) -> StatusResponse:
         """接口英文名：snsAuth
 
         该接口用于检验指定用户的网页授权 access_token 是否有效。
 
-        :param openid: 用户的唯一标识。
-        :type openid: str
+        :param open_id: 用户的唯一标识。
+        :type open_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -74,7 +75,7 @@ class AccessAPI(OfficialAccountAPI):
             "/sns/auth",
             params=parse_query(
                 SnsAuthParams,
-                {"access_token": self.client._oauth_token(openid), "openid": openid},
+                {"access_token": self.client._oauth_token(open_id), "openid": open_id},
             ),
             inject_access_token=False,
             result_processor=response_parser(StatusResponse),
@@ -113,16 +114,17 @@ class AccessAPI(OfficialAccountAPI):
             ),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def sns_user_info(
-        self, openid: str, *, lang: Optional[str] = None
+        self, open_id: str, *, lang: Optional[str] = None
     ) -> SnsUserInfoResponse:
         """接口英文名：snsUserInfo
 
         该接口用于使用网页授权 access_token 和 OpenID 获取已授权用户的资料。
 
-        :param openid: 用户的唯一标识。
-        :type openid: str
+        :param open_id: 用户的唯一标识。
+        :type open_id: str
         :param lang: 返回国家地区语言版本，zh_CN 简体，zh_TW 繁体，en 英语。
         :type lang: Optional[str]
         :returns: SnsUserInfoResponse 对象，包含 openid、nickname、sex、headimgurl 等字段。
@@ -139,8 +141,8 @@ class AccessAPI(OfficialAccountAPI):
             params=parse_query(
                 SnsUserInfoParams,
                 {
-                    "access_token": self.client._oauth_token(openid),
-                    "openid": openid,
+                    "access_token": self.client._oauth_token(open_id),
+                    "openid": open_id,
                     "lang": lang,
                 },
             ),

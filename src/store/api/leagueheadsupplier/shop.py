@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.shop import (
@@ -17,16 +17,17 @@ from wechat_sdk.store.models.leagueheadsupplier.shop import (
 
 
 class ShopAPI(StoreAPI):
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
     def get_product_detail(
-        self, *, shop_appid: str, product_id: int
+        self, *, shop_app_id: str, product_id: int
     ) -> GetProductDetailResponse:
         """接口英文名：getproductdetail
 
         该接口用于获取商品基础详情。
 
-        :param shop_appid: 机构商品 所属小店appid。
-        :type shop_appid: str
+        :param shop_app_id: 机构商品 所属小店appid。
+        :type shop_app_id: str
         :param product_id: 商品id。
         :type product_id: int
         :returns: GetProductDetailResponse 对象中的 item 表示商品详情。
@@ -38,7 +39,7 @@ class ShopAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/productdetail/get",
             json=GetProductDetailRequest(
-                shop_appid=shop_appid, product_id=product_id
+                shop_appid=shop_app_id, product_id=product_id
             ).to_payload(),
             result_processor=response_parser(GetProductDetailResponse),
         )
@@ -126,9 +127,10 @@ class ShopAPI(StoreAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
     def league_get_product_activity_info(
-        self, *, product_id: int, shop_appid: str
+        self, *, product_id: int, shop_app_id: str
     ) -> LeagueGetProductActivityInfoResponse:
         """接口英文名：league_get_product_activity_info
 
@@ -136,8 +138,8 @@ class ShopAPI(StoreAPI):
 
         :param product_id: 商品ID，必填。
         :type product_id: int
-        :param shop_appid: 所属小店appid，必填。
-        :type shop_appid: str
+        :param shop_app_id: 所属小店appid，必填。
+        :type shop_app_id: str
         :returns: LeagueGetProductActivityInfoResponse 对象，包含 has_activity、product_activity_list。
         :rtype: LeagueGetProductActivityInfoResponse
 
@@ -147,7 +149,7 @@ class ShopAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/product/getactivity",
             json=LeagueGetProductActivityInfoRequest(
-                product_id=product_id, shop_appid=shop_appid
+                product_id=product_id, shop_appid=shop_app_id
             ).to_payload(),
             result_processor=response_parser(LeagueGetProductActivityInfoResponse),
         )

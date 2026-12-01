@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -20,15 +22,19 @@ class GetresultResponse(StatusResponse):
 class UseridToOpenuseridBody(TypedDict, total=False):
     """批量将成员 userid 转为服务商的 open_userid的 JSON 业务字段。"""
 
-    open_userid_list: Required[list[JSONValue]]
-    source_botid: Required[JSONValue]
+    open_user_id_list: Required[
+        Annotated[list[JSONValue], Field(alias="open_userid_list")]
+    ]
+    source_bot_id: Required[Annotated[JSONValue, Field(alias="source_botid")]]
 
 
 class UseridToOpenuseridResponse(StatusResponse):
     """批量将成员 userid 转为服务商的 open_userid的返回字段。"""
 
     items: JSONValue = Field(None, description="ID转换结果")
-    open_corpid: JSONValue = Field(None, description="智能机器人所在企业ID")
-    invalid_open_userid_list: JSONValue = Field(
-        None, description="无法转换的open_userid列表"
+    open_corp_id: JSONValue = Field(
+        None, alias="open_corpid", description="智能机器人所在企业ID"
+    )
+    invalid_open_user_id_list: JSONValue = Field(
+        None, alias="invalid_open_userid_list", description="无法转换的open_userid列表"
     )

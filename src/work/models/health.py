@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -20,7 +22,7 @@ class GetHealthReportStatResponse(StatusResponse):
 class GetReportAnswerBody(TypedDict, total=False):
     """获取用户填写答案的 JSON 业务字段。"""
 
-    jobid: Required[JSONValue]
+    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
     date: Required[JSONValue]
     offset: JSONValue
     limit: JSONValue
@@ -35,7 +37,7 @@ class GetReportAnswerResponse(StatusResponse):
 class GetReportJobInfoBody(TypedDict, total=False):
     """获取健康上报任务详情的 JSON 业务字段。"""
 
-    jobid: Required[JSONValue]
+    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
     date: Required[JSONValue]
 
 
@@ -56,4 +58,4 @@ class GetReportJobidsResponse(StatusResponse):
     """获取健康上报任务ID列表的返回字段。"""
 
     ending: JSONValue = Field(None, description="是否结束")
-    jobids: JSONValue = Field(None, description="任务id")
+    job_ids: JSONValue = Field(None, alias="jobids", description="任务id")

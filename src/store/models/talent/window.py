@@ -8,8 +8,8 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 class GetProductListProducts(BaseResponse):
     product_id: Optional[int] = Field(None, description="橱窗商品id")
-    appid: Optional[str] = Field(
-        None, description="自营商品时返回，代表商品来源店铺的appid"
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="自营商品时返回，代表商品来源店铺的appid"
     )
     product_source: Optional[JSONNumber] = Field(
         None, description="商品来源类型，枚举值：1-自营商品，2-带货商品"
@@ -30,7 +30,9 @@ class GetProductListResponse(BaseResponse):
 
 class GetProductDetailProduct(BaseResponse):
     product_id: Optional[str] = Field(None, description="橱窗商品ID")
-    appid: Optional[str] = Field(None, description="商品来源店铺的appid")
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="商品来源店铺的appid"
+    )
     out_product_id: Optional[str] = Field(
         None, description="商品在货源店铺的商品ID，对于带货商品会返回"
     )

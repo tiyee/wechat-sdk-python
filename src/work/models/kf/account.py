@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -17,13 +17,15 @@ class AddBody(TypedDict, total=False):
 class AddResponse(StatusResponse):
     """添加客服账号的返回字段。"""
 
-    open_kfid: Optional[str] = Field(None, description="新创建的客服账号ID")
+    open_kf_id: Optional[str] = Field(
+        None, alias="open_kfid", description="新创建的客服账号ID"
+    )
 
 
 class DelBody(TypedDict, total=False):
     """删除客服账号的 JSON 业务字段。"""
 
-    open_kfid: Required[str]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
 
 
 class ListBody(TypedDict, total=False):
@@ -42,6 +44,6 @@ class ListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """修改客服账号的 JSON 业务字段。"""
 
-    open_kfid: Required[str]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
     name: str
     media_id: str

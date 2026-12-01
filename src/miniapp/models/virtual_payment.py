@@ -77,8 +77,8 @@ class GetComplaintDetailComplaint(BaseResponse):
     complaint_detail: Optional[str] = Field(None, description="投诉内容")
     complaint_state: Optional[str] = Field(None, description="投诉状态 PENDING-待处理")
     payer_phone: Optional[str] = Field(None, description="投诉人联系方式")
-    payer_openid: Optional[str] = Field(
-        None, description="投诉人在商户AppID下的唯一标识"
+    payer_open_id: Optional[str] = Field(
+        None, alias="payer_openid", description="投诉人在商户AppID下的唯一标识"
     )
     complaint_order_info: Optional[list[JSONValue]] = Field(
         None, description="投诉单关联订单信息"
@@ -162,8 +162,8 @@ class GetComplaintListComplaints(BaseResponse):
     complaint_detail: Optional[str] = Field(None, description="投诉内容")
     complaint_state: Optional[str] = Field(None, description="投诉状态 PENDING-待处理")
     payer_phone: Optional[str] = Field(None, description="投诉人联系方式")
-    payer_openid: Optional[str] = Field(
-        None, description="投诉人在商户AppID下的唯一标识"
+    payer_open_id: Optional[str] = Field(
+        None, alias="payer_openid", description="投诉人在商户AppID下的唯一标识"
     )
     complaint_order_info: Optional[
         list[GetComplaintListComplaintsComplaintOrderInfo]
@@ -396,7 +396,7 @@ class QueryPublishGoodsPublishItem(BaseResponse):
     publish_status: Optional[int] = Field(
         None, description="0-上传中 1-id已经存在 2-发布成功 3-发布失败"
     )
-    errmsg: Optional[str] = Field(None, description="发布失败的原因")
+    err_msg: Optional[str] = Field(None, alias="errmsg", description="发布失败的原因")
 
 
 class QueryPublishGoodsResponse(BaseResponse):
@@ -448,7 +448,7 @@ class QueryPunishmentReasonsRecoverySpecifications(BaseResponse):
 
 
 class QueryPunishmentReasonsResponse(BaseResponse):
-    appid: Optional[str] = Field(None, description="小程序 AppID")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序 AppID")
     nickname: Optional[str] = Field(None, description="小程序昵称")
     merchant_code: Optional[str] = Field(None, description="微信支付商户号")
     limited_functions: Optional[list[str]] = Field(
@@ -523,7 +523,7 @@ class QueryUploadGoodsUploadItem(BaseResponse):
     upload_status: Optional[int] = Field(
         None, description="0-上传中 1-id已经存在 2-上传成功 3-上传失败"
     )
-    errmsg: Optional[str] = Field(None, description="上传失败的原因")
+    err_msg: Optional[str] = Field(None, alias="errmsg", description="上传失败的原因")
 
 
 class QueryUploadGoodsResponse(BaseResponse):
@@ -597,7 +597,7 @@ class BindTransferAccoutRequest(BaseRequest):
 
 
 class CancelCurrencyPayRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     env: int = Field(description="0-正式环境 1-沙箱环境。")
     user_ip: str = Field(description="用户ip，例如1.1.1.1。")
     pay_order_id: str = Field(
@@ -608,7 +608,7 @@ class CancelCurrencyPayRequest(BaseRequest):
 
 
 class CancelSubscribeContractRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     termination_reason: str = Field(description="解约原因。")
     product_id: str = Field(description="道具 id，需为订阅制道具。")
     out_contract_code: str = Field(description="签约时传入的协议号。")
@@ -659,7 +659,7 @@ class CreateWithdrawOrderRequest(BaseRequest):
 
 
 class CurrencyPayRequest(BaseRequest):
-    openid: Optional[str] = Field(None, description="用户的openid。")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户的openid。")
     env: Optional[int] = Field(None, description="0-正式环境 1-沙箱环境。")
     user_ip: Optional[str] = Field(None, description="用户ip，例如:1.1.1.1。")
     amount: Optional[int] = Field(None, description="支付的代币数量。")
@@ -733,7 +733,7 @@ class NotifyProvideGoodsRequest(BaseRequest):
 
 
 class PresentCurrencyRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     env: int = Field(description="0-正式环境 1-沙箱环境。")
     order_id: str = Field(description="赠送单号。")
     amount: int = Field(description="赠送金额。")
@@ -770,7 +770,7 @@ class QueryFundsBillRequest(BaseRequest):
 
 
 class QueryOrderRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     env: int = Field(description="0-正式环境 1-沙箱环境。")
     order_id: Optional[str] = Field(None, description="创建的订单号。")
     wx_order_id: Optional[str] = Field(
@@ -796,7 +796,7 @@ class QueryRecoverBillRequest(BaseRequest):
 
 
 class QuerySubscribeContractRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     product_id: str = Field(description="道具 id，需为订阅制道具。")
     out_contract_code: str = Field(description="签约时传入的协议号。")
 
@@ -812,7 +812,7 @@ class QueryUploadGoodsRequest(BaseRequest):
 
 
 class QueryUserBalanceRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     env: int = Field(description="0-正式环境 1-沙箱环境。")
     user_ip: str = Field(description="用户ip，例如:1.1.1.1。")
 
@@ -823,7 +823,7 @@ class QueryWithdrawOrderRequest(BaseRequest):
 
 
 class RefundOrderRequest(BaseRequest):
-    openid: str = Field(description="下单时的用户openid。")
+    open_id: str = Field(alias="openid", description="下单时的用户openid。")
     order_id: Optional[str] = Field(
         None,
         description="下单时的单号，即jsapi接口传入的OutTradeNo，与wx_order_id字段二选一。",
@@ -873,7 +873,7 @@ class ResponseComplaintRequest(BaseRequest):
 
 
 class SendSubscribePrePaymentRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     deduct_price: int = Field(description="金额/分，属于 [100，道具价格]。")
     product_id: str = Field(description="道具 id，需为订阅制道具。")
     out_contract_code: str = Field(description="签约时传入的协议号。")
@@ -927,7 +927,7 @@ class StartUploadGoodsRequest(BaseRequest):
 
 
 class SubmitSubscribePayOrderRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     offer_id: str = Field(
         description="在米大师侧申请的应用 id, mp-支付基础配置中的offerid。"
     )

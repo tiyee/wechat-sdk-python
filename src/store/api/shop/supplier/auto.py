@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.supplier.auto import (
@@ -50,14 +50,15 @@ class AutoAPI(StoreAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(supplier_appid="supplier_app_id")
     @validate_request
-    def set_all_distribution(self, *, supplier_appid: str) -> StatusResponse:
+    def set_all_distribution(self, *, supplier_app_id: str) -> StatusResponse:
         """接口英文名：set_all_distribution
 
         该接口用于设置全店订单自动分配。
 
-        :param supplier_appid: 全店订单自动分配给该供货商。
-        :type supplier_appid: str
+        :param supplier_app_id: 全店订单自动分配给该供货商。
+        :type supplier_app_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -66,7 +67,7 @@ class AutoAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/supplier/relation/set_all_distribution",
-            json=SetAllDistributionRequest(supplier_appid=supplier_appid).to_payload(),
+            json=SetAllDistributionRequest(supplier_appid=supplier_app_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -121,14 +122,18 @@ class AutoAPI(StoreAPI):
             result_processor=response_parser(GetProductDefaultDistributionResponse),
         )
 
+    @renamed_keywords(
+        is_filter_supplier_appid="is_filter_supplier_app_id",
+        supplier_appid="supplier_app_id",
+    )
     @validate_request
     def get_product_list(
         self,
         *,
         is_filter_distribute_status: Optional[bool] = None,
         distribute_status: Optional[int] = None,
-        is_filter_supplier_appid: Optional[bool] = None,
-        supplier_appid: Optional[str] = None,
+        is_filter_supplier_app_id: Optional[bool] = None,
+        supplier_app_id: Optional[str] = None,
         limit: Optional[int] = None,
         page_context: Optional[str] = None,
         is_filter_product_status: Optional[bool] = None,
@@ -142,10 +147,10 @@ class AutoAPI(StoreAPI):
         :type is_filter_distribute_status: Optional[bool]
         :param distribute_status: 分配状态，当且仅当is_filter_distribute_status = true时生效。
         :type distribute_status: Optional[int]
-        :param is_filter_supplier_appid: 是否过滤supplier_appid。
-        :type is_filter_supplier_appid: Optional[bool]
-        :param supplier_appid: 供货商appid，当且仅当is_filter_supplier_appid = true时有效。
-        :type supplier_appid: Optional[str]
+        :param is_filter_supplier_app_id: 是否过滤supplier_appid。
+        :type is_filter_supplier_app_id: Optional[bool]
+        :param supplier_app_id: 供货商appid，当且仅当is_filter_supplier_appid = true时有效。
+        :type supplier_app_id: Optional[str]
         :param limit: 单页数量。
         :type limit: Optional[int]
         :param page_context: 偏移量，分页用。
@@ -165,8 +170,8 @@ class AutoAPI(StoreAPI):
             json=GetProductListRequest(
                 is_filter_distribute_status=is_filter_distribute_status,
                 distribute_status=distribute_status,
-                is_filter_supplier_appid=is_filter_supplier_appid,
-                supplier_appid=supplier_appid,
+                is_filter_supplier_appid=is_filter_supplier_app_id,
+                supplier_appid=supplier_app_id,
                 limit=limit,
                 page_context=page_context,
                 is_filter_product_status=is_filter_product_status,

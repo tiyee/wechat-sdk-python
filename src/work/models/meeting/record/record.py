@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -11,35 +11,35 @@ class DeleteBody(TypedDict, total=False):
     """删除会议录制的 JSON 业务字段。"""
 
     meeting_record_id: Required[str]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class DeleteFileBody(TypedDict, total=False):
     """删除单个录制文件的 JSON 业务字段。"""
 
     record_file_id: Required[str]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class GetFileBody(TypedDict, total=False):
     """获取单个录制文件详情的 JSON 业务字段。"""
 
     record_file_id: Required[str]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class GetFileListBody(TypedDict, total=False):
     """获取会议录制地址的 JSON 业务字段。"""
 
     meeting_record_id: Required[str]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class GetFileListResponse(StatusResponse):
     """获取会议录制地址的返回字段。"""
 
     meeting_record_id: Optional[str] = Field(None, description="会议录制 ID")
-    meetingid: Optional[str] = Field(None, description="会议 ID")
+    meeting_id: Optional[str] = Field(None, alias="meetingid", description="会议 ID")
     meeting_code: Optional[str] = Field(None, description="会议 code")
     title: Optional[str] = Field(None, description="会议主题")
     record_files: Optional[list[JSONObject]] = Field(
@@ -51,7 +51,7 @@ class GetFileResponse(StatusResponse):
     """获取单个录制文件详情的返回字段。"""
 
     record_file_id: Optional[str] = Field(None, description="录制文件 ID")
-    meetingid: Optional[str] = Field(None, description="会议ID")
+    meeting_id: Optional[str] = Field(None, alias="meetingid", description="会议ID")
     meeting_code: Optional[str] = Field(None, description="入会码")
     view_address: Optional[str] = Field(None, description="播放地址")
     download_address: Optional[str] = Field(None, description="下载地址，默认6小时过期")
@@ -80,7 +80,7 @@ class GetStatisticsBody(TypedDict, total=False):
     """获取录制文件访问统计的 JSON 业务字段。"""
 
     meeting_record_id: Required[str]
-    meetingid: JSONValue
+    meeting_id: Annotated[JSONValue, Field(alias="meetingid")]
     start_time: int
     end_time: int
 
@@ -94,11 +94,11 @@ class GetStatisticsResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取会议录制列表的 JSON 业务字段。"""
 
-    meetingid: str
+    meeting_id: Annotated[str, Field(alias="meetingid")]
     meeting_code: str
     start_time: Required[int]
     end_time: Required[int]
-    userid: str
+    user_id: Annotated[str, Field(alias="userid")]
     cursor: str
     limit: int
 
@@ -113,5 +113,5 @@ class UpdateSharingConfigBody(TypedDict, total=False):
     """修改会议录制共享设置的 JSON 业务字段。"""
 
     meeting_record_id: Required[str]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     sharing_config: JSONObject

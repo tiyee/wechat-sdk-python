@@ -14,8 +14,8 @@ class GetUserRiskRankResponse(BaseResponse):
 
 
 class GetUserRiskRankRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
-    openid: str = Field(description="用户的openid。")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     scene: int = Field(description="场景值，0:注册，1:营销作弊, 2:UGC。")
     mobile_no: Optional[str] = Field(None, description="用户手机号。")
     client_ip: str = Field(description="用户访问源ip。")

@@ -58,12 +58,12 @@ class MeetingAPI(WorkAPI):
         self.mra = MraAPI(client)
         self.phone = PhoneAPI(client)
         self.poll = PollAPI(client)
-        self.realcontrol = RealcontrolAPI(client)
+        self.real_control = self.realcontrol = RealcontrolAPI(client)
         self.record = RecordAPI(client)
         self.rooms = RoomsAPI(client)
         self.statistics = StatisticsAPI(client)
         self.vip = VipAPI(client)
-        self.waitingroom = WaitingroomAPI(client)
+        self.waiting_room = self.waitingroom = WaitingroomAPI(client)
         self.webinar = WebinarAPI(client)
 
     def cancel(self, **fields: Unpack[CancelBody]) -> StatusResponse:
@@ -71,7 +71,7 @@ class MeetingAPI(WorkAPI):
 
         该接口用于取消预约会议。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -94,7 +94,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CheckDeviceInMeetingBody]
         :returns: CheckDeviceInMeetingResponse 对象，保留微信返回的业务字段。
         :rtype: CheckDeviceInMeetingResponse
@@ -114,7 +114,7 @@ class MeetingAPI(WorkAPI):
 
         该接口用于创建预约会议。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -141,7 +141,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateCustomerShortUrlBody]
         :returns: CreateCustomerShortUrlResponse 对象，保留微信返回的业务字段。
         :rtype: CreateCustomerShortUrlResponse
@@ -165,7 +165,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAttendeeListBody]
         :returns: GetAttendeeListResponse 对象，保留微信返回的业务字段。
         :rtype: GetAttendeeListResponse
@@ -189,7 +189,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetCustomerShortUrlBody]
         :returns: GetCustomerShortUrlResponse 对象，保留微信返回的业务字段。
         :rtype: GetCustomerShortUrlResponse
@@ -211,7 +211,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetGuestsBody]
         :returns: GetGuestsResponse 对象，保留微信返回的业务字段。
         :rtype: GetGuestsResponse
@@ -231,7 +231,7 @@ class MeetingAPI(WorkAPI):
 
         该接口用于获取会议详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetInfoBody]
         :returns: GetInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetInfoResponse
@@ -242,7 +242,7 @@ class MeetingAPI(WorkAPI):
             "POST",
             "/cgi-bin/meeting/get_info",
             json=self._checked_body(
-                GetInfoBody, fields, any_of=("meetingid", "meeting_code")
+                GetInfoBody, fields, any_of=("meeting_id", "meeting_code")
             ),
             result_processor=response_parser(GetInfoResponse),
         )
@@ -254,7 +254,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetInviteesBody]
         :returns: GetInviteesResponse 对象，保留微信返回的业务字段。
         :rtype: GetInviteesResponse
@@ -276,7 +276,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetQualityBody]
         :returns: GetQualityResponse 对象，保留微信返回的业务字段。
         :rtype: GetQualityResponse
@@ -291,7 +291,7 @@ class MeetingAPI(WorkAPI):
             result_processor=response_parser(GetQualityResponse),
         )
 
-    def get_realtime_attendee_list(
+    def get_real_time_attendee_list(
         self,
         *,
         cursort: Optional[str] = None,
@@ -305,7 +305,7 @@ class MeetingAPI(WorkAPI):
 
         :param cursort: 兼容旧版 SDK 的分页游标参数，等同于 cursor。
         :type cursort: Optional[str]
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRealtimeAttendeeListBody]
         :returns: GetRealtimeAttendeeListResponse 对象，保留微信返回的业务字段。
         :rtype: GetRealtimeAttendeeListResponse
@@ -324,14 +324,14 @@ class MeetingAPI(WorkAPI):
             result_processor=response_parser(GetRealtimeAttendeeListResponse),
         )
 
-    def get_user_meetingid(
+    def get_user_meeting_id(
         self, **fields: Unpack[GetUserMeetingidBody]
     ) -> GetUserMeetingidResponse:
         """接口英文名：get_user_meetingid
 
         该接口用于获取成员会议ID列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUserMeetingidBody]
         :returns: GetUserMeetingidResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserMeetingidResponse
@@ -352,7 +352,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetGuestsBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -374,7 +374,7 @@ class MeetingAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetInviteesBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -394,7 +394,7 @@ class MeetingAPI(WorkAPI):
 
         该接口用于修改预约会议。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
         :returns: UpdateResponse 对象，保留微信返回的业务字段。
         :rtype: UpdateResponse
@@ -407,3 +407,6 @@ class MeetingAPI(WorkAPI):
             json=self._checked_body(UpdateBody, fields),
             result_processor=response_parser(UpdateResponse),
         )
+
+    get_realtime_attendee_list = get_real_time_attendee_list
+    get_user_meetingid = get_user_meeting_id

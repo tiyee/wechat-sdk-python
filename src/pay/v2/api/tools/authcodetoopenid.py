@@ -11,7 +11,7 @@ from wechat_sdk.pay.v2.models.tools.authcodetoopenid import GetOpenIDResponse
 
 class AuthCodeToOpenIdAPI(V2Resource):
     @overload
-    def get_openid(
+    def get_open_id(
         self,
         *,
         auth_code: str,
@@ -20,7 +20,7 @@ class AuthCodeToOpenIdAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def get_openid(
+    def get_open_id(
         self,
         *,
         auth_code: str,
@@ -29,7 +29,7 @@ class AuthCodeToOpenIdAPI(V2Resource):
         **options: Any,
     ) -> ResultT: ...
     @overload
-    def get_openid(
+    def get_open_id(
         self,
         *,
         auth_code: str,
@@ -38,7 +38,7 @@ class AuthCodeToOpenIdAPI(V2Resource):
         **options: Any,
     ) -> DecodedT: ...
     @overload
-    def get_openid(
+    def get_open_id(
         self,
         *,
         auth_code: str,
@@ -48,7 +48,7 @@ class AuthCodeToOpenIdAPI(V2Resource):
     ) -> GetOpenIDResponse: ...
 
     @validate_request
-    def get_openid(
+    def get_open_id(
         self, *, auth_code: str, **options: Any
     ) -> Union[GetOpenIDResponse, ResultT, DecodedT]:
         """接口英文名：POST /tools/authcodetoopenid
@@ -69,3 +69,5 @@ class AuthCodeToOpenIdAPI(V2Resource):
             fields(auth_code=auth_code, **options),
             default_processor=response_parser(GetOpenIDResponse),
         )
+
+    get_openid = get_open_id

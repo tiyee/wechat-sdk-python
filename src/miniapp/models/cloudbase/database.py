@@ -36,9 +36,11 @@ class GetDatabaseCollectionCollections(BaseResponse):
 
 
 class GetDatabaseCollectionPager(BaseResponse):
-    Offset: Optional[JSONNumber] = Field(None, description="偏移")
-    Limit: Optional[JSONNumber] = Field(None, description="单次查询限制")
-    Total: Optional[int] = Field(None, description="符合查询条件的记录总数")
+    offset: Optional[JSONNumber] = Field(None, alias="Offset", description="偏移")
+    limit: Optional[JSONNumber] = Field(None, alias="Limit", description="单次查询限制")
+    total: Optional[int] = Field(
+        None, alias="Total", description="符合查询条件的记录总数"
+    )
 
 
 class GetDatabaseCollectionResponse(BaseResponse):

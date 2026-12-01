@@ -20,7 +20,7 @@ class AppAPI(WorkAPI):
 
         该接口用于发送普通邮件。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ComposeSendBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -58,7 +58,7 @@ class AppAPI(WorkAPI):
 
         该接口用于获取收件箱邮件列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetMailListBody]
         :returns: GetMailListResponse 对象，保留微信返回的业务字段。
         :rtype: GetMailListResponse
@@ -77,7 +77,7 @@ class AppAPI(WorkAPI):
 
         该接口用于获取邮件内容。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ReadMailBody]
         :returns: ReadMailResponse 对象，保留微信返回的业务字段。
         :rtype: ReadMailResponse
@@ -98,7 +98,7 @@ class AppAPI(WorkAPI):
 
         该接口用于更新应用邮箱账号。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateEmailAliasBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

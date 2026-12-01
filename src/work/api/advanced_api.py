@@ -23,7 +23,7 @@ class AdvancedApiAPI(WorkAPI):
 
         该接口用于取消订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelOrderBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -43,7 +43,7 @@ class AdvancedApiAPI(WorkAPI):
 
         该接口用于为企业下单购买高级接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateOrderBody]
         :returns: CreateOrderResponse 对象，保留微信返回的业务字段。
         :rtype: CreateOrderResponse
@@ -65,7 +65,7 @@ class AdvancedApiAPI(WorkAPI):
 
         该接口用于获取企业已购信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetCorpBuyInfoBody]
         :returns: GetCorpBuyInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetCorpBuyInfoResponse
@@ -85,7 +85,7 @@ class AdvancedApiAPI(WorkAPI):
 
         该接口用于获取订单详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetOrderBody]
         :returns: GetOrderResponse 对象，保留微信返回的业务字段。
         :rtype: GetOrderResponse
@@ -105,7 +105,7 @@ class AdvancedApiAPI(WorkAPI):
 
         该接口用于获取订单列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListOrderBody]
         :returns: ListOrderResponse 对象，保留微信返回的业务字段。
         :rtype: ListOrderResponse
@@ -125,7 +125,7 @@ class AdvancedApiAPI(WorkAPI):
 
         该接口用于使用余额支付订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SubmitPayBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

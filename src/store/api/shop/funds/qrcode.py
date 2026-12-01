@@ -1,4 +1,4 @@
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.funds.qrcode import (
@@ -10,14 +10,15 @@ from wechat_sdk.store.models.shop.funds.qrcode import (
 
 
 class QrCodeAPI(StoreAPI):
+    @renamed_keywords(qrcode_ticket="qr_code_ticket")
     @validate_request
-    def ec_get_qr_code(self, *, qrcode_ticket: str) -> EcGetQrCodeResponse:
+    def ec_get_qr_code(self, *, qr_code_ticket: str) -> EcGetQrCodeResponse:
         """接口英文名：ecgetqrcode
 
         该接口用于获取二维码。
 
-        :param qrcode_ticket: 二维码ticket，可通过生成二维码接口获取。
-        :type qrcode_ticket: str
+        :param qr_code_ticket: 二维码ticket，可通过生成二维码接口获取。
+        :type qr_code_ticket: str
         :returns: EcGetQrCodeResponse 对象中的 qrcode_buf 表示二维码(base64编码二进制,需要base64解码)。
         :rtype: EcGetQrCodeResponse
 
@@ -26,18 +27,19 @@ class QrCodeAPI(StoreAPI):
         return self._request(
             "POST",
             "/shop/funds/qrcode/get",
-            json=EcGetQrCodeRequest(qrcode_ticket=qrcode_ticket).to_payload(),
+            json=EcGetQrCodeRequest(qrcode_ticket=qr_code_ticket).to_payload(),
             result_processor=response_parser(EcGetQrCodeResponse),
         )
 
+    @renamed_keywords(qrcode_ticket="qr_code_ticket")
     @validate_request
-    def ec_check_qr_code(self, *, qrcode_ticket: str) -> EcCheckQrCodeResponse:
+    def ec_check_qr_code(self, *, qr_code_ticket: str) -> EcCheckQrCodeResponse:
         """接口英文名：eccheckqrcode
 
         该接口用于查询扫码状态。
 
-        :param qrcode_ticket: 二维码ticket，可从商户提现接口获取。
-        :type qrcode_ticket: str
+        :param qr_code_ticket: 二维码ticket，可从商户提现接口获取。
+        :type qr_code_ticket: str
         :returns: EcCheckQrCodeResponse 对象，包含 status、self_check_err_code、self_check_err_msg、scan_user_type。
         :rtype: EcCheckQrCodeResponse
 
@@ -46,6 +48,6 @@ class QrCodeAPI(StoreAPI):
         return self._request(
             "POST",
             "/shop/funds/qrcode/check",
-            json=EcCheckQrCodeRequest(qrcode_ticket=qrcode_ticket).to_payload(),
+            json=EcCheckQrCodeRequest(qrcode_ticket=qr_code_ticket).to_payload(),
             result_processor=response_parser(EcCheckQrCodeResponse),
         )

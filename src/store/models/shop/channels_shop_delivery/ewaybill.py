@@ -273,8 +273,8 @@ class EWaybillCreateOrderOrderRiskInfoRiskEcOrderInfo(BaseResponse):
     ewaybill_order_code: Optional[str] = Field(
         None, description="电子面单跨店铺取号的订单密文"
     )
-    ewaybill_order_appid: Optional[str] = Field(
-        None, description="跨店铺取号的订单所属店铺appid"
+    ewaybill_order_app_id: Optional[str] = Field(
+        None, alias="ewaybill_order_appid", description="跨店铺取号的订单所属店铺appid"
     )
 
 

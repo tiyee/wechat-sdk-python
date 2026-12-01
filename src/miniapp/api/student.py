@@ -1,4 +1,4 @@
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.student import (
@@ -8,18 +8,19 @@ from wechat_sdk.miniapp.models.student import (
 
 
 class StudentAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id", wx_studentcheck_code="wx_student_check_code")
     @validate_request
     def quick_check_student_identity(
-        self, openid: str, wx_studentcheck_code: str
+        self, open_id: str, wx_student_check_code: str
     ) -> QuickCheckStudentIdentityResponse:
         """接口英文名：quickCheckStudentIdentity
 
         该接口用于使用授权查询码核验用户的学生身份。
 
-        :param openid: 用户在业务方下的openid。
-        :type openid: str
-        :param wx_studentcheck_code: 用户授权查询code。
-        :type wx_studentcheck_code: str
+        :param open_id: 用户在业务方下的openid。
+        :type open_id: str
+        :param wx_student_check_code: 用户授权查询code。
+        :type wx_student_check_code: str
         :returns: QuickCheckStudentIdentityResponse 对象，包含 bind_status、is_student。
         :rtype: QuickCheckStudentIdentityResponse
 
@@ -32,7 +33,7 @@ class StudentAPI(MiniAppAPI):
             "POST",
             "/intp/quickcheckstudentidentity",
             json=QuickCheckStudentIdentityRequest(
-                openid=openid, wx_studentcheck_code=wx_studentcheck_code
+                openid=open_id, wx_studentcheck_code=wx_student_check_code
             ).to_payload(),
             result_processor=response_parser(QuickCheckStudentIdentityResponse),
         )

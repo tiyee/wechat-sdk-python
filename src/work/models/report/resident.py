@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -73,7 +75,7 @@ class GetOrderListResponse(StatusResponse):
 class GetUserStatusBody(TypedDict, total=False):
     """获取个人居民上报数据统计的 JSON 业务字段。"""
 
-    userid: Required[JSONValue]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
 
 
 class GetUserStatusResponse(StatusResponse):

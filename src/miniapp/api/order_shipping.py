@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.order_shipping import (
@@ -25,18 +25,19 @@ from wechat_sdk.miniapp.models.order_shipping import (
 
 
 class OrderShippingAPI(MiniAppAPI):
+    @renamed_keywords(Application="application")
     @validate_request
-    def famous_brand_apply(self, Application: JSON) -> StatusResponse:
+    def famous_brand_apply(self, application: JSON) -> StatusResponse:
         """接口英文名：famousBrandApply
 
         该接口用于品牌申请。
 
-        :param Application: 申请品牌信息。
+        :param application: 申请品牌信息。
 
             - apply_for（数值，品牌申请类型枚举值）
             - audit_info（对象，申请品牌信息，当申请类型为知名品牌时必填）
 
-        :type Application: JSON
+        :type application: JSON
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -48,7 +49,7 @@ class OrderShippingAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/sec/famousbrand/apply",
-            json=FamousBrandApplyRequest(Application=Application).to_payload(),
+            json=FamousBrandApplyRequest(Application=application).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -115,13 +116,14 @@ class OrderShippingAPI(MiniAppAPI):
             result_processor=response_parser(GetOrderResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_order_list(
         self,
         *,
         pay_time_range: Optional[JSON] = None,
         order_state: Optional[int] = None,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         last_index: Optional[str] = None,
         page_size: Optional[int] = 100,
     ) -> GetOrderListResponse:
@@ -136,8 +138,8 @@ class OrderShippingAPI(MiniAppAPI):
         :type pay_time_range: Optional[JSON]
         :param order_state: 订单状态枚举：(1) 待发货。
         :type order_state: Optional[int]
-        :param openid: 支付者openid。
-        :type openid: Optional[str]
+        :param open_id: 支付者openid。
+        :type open_id: Optional[str]
         :param last_index: 翻页时使用，获取第一页时不用传入，如果查询结果中 has_more 字段为 true，则传入该次查询结果中返回的 last_index 字段可获取下一页。
         :type last_index: Optional[str]
         :param page_size: 翻页时使用，返回列表的长度，默认为100。
@@ -156,21 +158,22 @@ class OrderShippingAPI(MiniAppAPI):
             json=GetOrderListRequest(
                 pay_time_range=pay_time_range,
                 order_state=order_state,
-                openid=openid,
+                openid=open_id,
                 last_index=last_index,
                 page_size=page_size,
             ).to_payload(),
             result_processor=response_parser(GetOrderListResponse),
         )
 
+    @renamed_keywords(appid="app_id")
     @validate_request
-    def is_trade_managed(self, appid: Optional[str] = None) -> IsTradeManagedResponse:
+    def is_trade_managed(self, app_id: Optional[str] = None) -> IsTradeManagedResponse:
         """接口英文名：isTradeManaged
 
         该接口用于查询小程序是否已开通发货信息管理服务。
 
-        :param appid: 待查询小程序的 appid，非服务商调用时仅能查询本账号。
-        :type appid: Optional[str]
+        :param app_id: 待查询小程序的 appid，非服务商调用时仅能查询本账号。
+        :type app_id: Optional[str]
         :returns: IsTradeManagedResponse 对象中的 is_trade_managed 表示是否已开通小程序发货信息管理服务。
         :rtype: IsTradeManagedResponse
 
@@ -183,23 +186,24 @@ class OrderShippingAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/order/is_trade_managed",
             json=IsTradeManagedRequest(
-                appid=appid
-                if appid is not None
+                appid=app_id
+                if app_id is not None
                 else self.client._require_credential("app_id")
             ).to_payload(),
             result_processor=response_parser(IsTradeManagedResponse),
         )
 
+    @renamed_keywords(appid="app_id")
     @validate_request
     def is_trade_management_confirmation_completed(
-        self, appid: Optional[str] = None
+        self, app_id: Optional[str] = None
     ) -> IsTradeManagementConfirmationCompletedResponse:
         """接口英文名：isTradeManagementConfirmationCompleted
 
         该接口用于查询小程序是否已完成交易结算管理确认。
 
-        :param appid: 待查询小程序的 appid，非服务商调用时仅能查询本账号。
-        :type appid: Optional[str]
+        :param app_id: 待查询小程序的 appid，非服务商调用时仅能查询本账号。
+        :type app_id: Optional[str]
         :returns: IsTradeManagementConfirmationCompletedResponse 对象中的 completed 表示是否已完成交易结算管理确认。
         :rtype: IsTradeManagementConfirmationCompletedResponse
 
@@ -212,8 +216,8 @@ class OrderShippingAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/order/is_trade_management_confirmation_completed",
             json=IsTradeManagementConfirmationCompletedRequest(
-                appid=appid
-                if appid is not None
+                appid=app_id
+                if app_id is not None
                 else self.client._require_credential("app_id")
             ).to_payload(),
             result_processor=response_parser(

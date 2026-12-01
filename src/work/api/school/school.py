@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.api.school.agent import AgentAPI
 from wechat_sdk.work.api.school.department import DepartmentAPI
@@ -56,7 +57,7 @@ class SchoolAPI(WorkAPI):
 
         该接口用于获取学生付款结果。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetPaymentResultBody]
         :returns: GetPaymentResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetPaymentResultResponse
@@ -91,7 +92,7 @@ class SchoolAPI(WorkAPI):
 
         该接口用于获取订单详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetTradeBody]
         :returns: GetTradeResponse 对象，保留微信返回的业务字段。
         :rtype: GetTradeResponse
@@ -105,7 +106,7 @@ class SchoolAPI(WorkAPI):
             result_processor=response_parser(GetTradeResponse),
         )
 
-    def getuserinfo(self, *, code: str) -> GetuserinfoResponse:
+    def get_user_info(self, *, code: str) -> GetuserinfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于获取家校访问用户身份。
@@ -131,7 +132,7 @@ class SchoolAPI(WorkAPI):
 
         该接口用于设置家校通讯录自动同步模式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetArchSyncModeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -152,7 +153,7 @@ class SchoolAPI(WorkAPI):
 
         该接口用于设置创建方式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetChatCreateModeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -173,7 +174,7 @@ class SchoolAPI(WorkAPI):
 
         该接口用于设置家长可使用的应用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetParentVisibleAgentBody]
         :returns: SetParentVisibleAgentResponse 对象，保留微信返回的业务字段。
         :rtype: SetParentVisibleAgentResponse
@@ -194,7 +195,7 @@ class SchoolAPI(WorkAPI):
 
         该接口用于设置「老师可查看班级」的模式。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetTeacherViewModeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -215,7 +216,7 @@ class SchoolAPI(WorkAPI):
 
         该接口用于修改自动升年级的配置。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetUpgradeInfoBody]
         :returns: SetUpgradeInfoResponse 对象，保留微信返回的业务字段。
         :rtype: SetUpgradeInfoResponse
@@ -225,6 +226,8 @@ class SchoolAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/school/set_upgrade_info",
-            json=fields,
+            json=wire_body(SetUpgradeInfoBody, fields),
             result_processor=response_parser(SetUpgradeInfoResponse),
         )
+
+    getuserinfo = get_user_info

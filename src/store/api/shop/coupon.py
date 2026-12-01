@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.coupon import (
@@ -153,9 +153,10 @@ class CouponAPI(StoreAPI):
             result_processor=response_parser(GetCouponListResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_user_coupon(
-        self, *, user_coupon_id: str, openid: str
+        self, *, user_coupon_id: str, open_id: str
     ) -> GetUserCouponResponse:
         """接口英文名：getusercoupon
 
@@ -163,8 +164,8 @@ class CouponAPI(StoreAPI):
 
         :param user_coupon_id: 用户优惠券 ID。
         :type user_coupon_id: str
-        :param openid: 用户 openid。
-        :type openid: str
+        :param open_id: 用户 openid。
+        :type open_id: str
         :returns: GetUserCouponResponse 对象，包含 openid、unionid、user_coupon。
         :rtype: GetUserCouponResponse
 
@@ -174,16 +175,17 @@ class CouponAPI(StoreAPI):
             "POST",
             "/channels/ec/coupon/get_user_coupon",
             json=GetUserCouponRequest(
-                user_coupon_id=user_coupon_id, openid=openid
+                user_coupon_id=user_coupon_id, openid=open_id
             ).to_payload(),
             result_processor=response_parser(GetUserCouponResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_user_coupon_list(
         self,
         *,
-        openid: str,
+        open_id: str,
         page: int,
         page_size: int,
         status: Optional[int] = None,
@@ -193,8 +195,8 @@ class CouponAPI(StoreAPI):
 
         该接口用于获取用户优惠券ID列表。
 
-        :param openid: 用户 openid。
-        :type openid: str
+        :param open_id: 用户 openid。
+        :type open_id: str
         :param page: 页码。
         :type page: int
         :param page_size: 每页数量。
@@ -212,7 +214,7 @@ class CouponAPI(StoreAPI):
             "POST",
             "/channels/ec/coupon/get_user_coupon_list",
             json=GetUserCouponListRequest(
-                openid=openid,
+                openid=open_id,
                 status=status,
                 page=page,
                 page_size=page_size,

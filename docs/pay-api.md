@@ -163,7 +163,7 @@
 | `refund_query.get_refund` | `POST /pay/refundquery` | [详情](https://pay.weixin.qq.com/doc/v2/merchant/4011939577.md) |
 | `sec_api.reverse` | `POST /secapi/pay/reverse` | [详情](https://pay.weixin.qq.com/doc/v2/merchant/4011937361.md) |
 | `sec_api.refund.create_refund` | `POST /secapi/pay/refund` | [详情](https://pay.weixin.qq.com/doc/v2/merchant/4011937624.md) |
-| `tools.auth_code_to_openid.get_openid` | `POST /tools/authcodetoopenid` | [详情](https://pay.weixin.qq.com/doc/v2/merchant/4011940944.md) |
+| `tools.auth_code_to_open_id.get_open_id` | `POST /tools/authcodetoopenid` | [详情](https://pay.weixin.qq.com/doc/v2/merchant/4011940944.md) |
 | `decrypt_refund_notification` | — | [详情](https://pay.weixin.qq.com/doc/v2/merchant/4011940955.md) |
 | `frontend.score_detail` | — | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012587983.md) |
 | `frontend.coupon_plugin` | — | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012285674.md) |

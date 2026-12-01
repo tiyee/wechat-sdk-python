@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -7,7 +9,7 @@ from wechat_sdk.core.models import JSONObject, JSONValue, StatusResponse
 class ApplyeventBody(TypedDict, total=False):
     """提交审批申请的 JSON 业务字段。"""
 
-    creator_userid: Required[JSONValue]
+    creator_user_id: Required[Annotated[JSONValue, Field(alias="creator_userid")]]
     template_id: Required[JSONValue]
     use_template_approver: JSONValue
     choose_department: JSONValue
@@ -37,8 +39,8 @@ class GetapprovaldetailResponse(StatusResponse):
 class GetapprovalinfoBody(TypedDict, total=False):
     """批量获取审批单号的 JSON 业务字段。"""
 
-    starttime: Required[JSONValue]
-    endtime: Required[JSONValue]
+    start_time: Required[Annotated[JSONValue, Field(alias="starttime")]]
+    end_time: Required[Annotated[JSONValue, Field(alias="endtime")]]
     new_cursor: JSONValue
     size: JSONValue
     filters: list[JSONValue]

@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.fiscal_receipt import (
     NoTaxInvoiceCreateCardInvoiceInfoRequest,
@@ -54,10 +54,11 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
             result_processor=response_parser(NoTaxInvoiceCreateCardResponse),
         )
 
+    @renamed_keywords(s_pappid="sp_app_id")
     @validate_request
     def no_tax_invoice_get_auth_url(
         self,
-        s_pappid: str,
+        sp_app_id: str,
         order_id: str,
         money: int,
         timestamp: int,
@@ -70,8 +71,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
 
         该接口用于获取供用户授权领取财政电子票据的页面链接。
 
-        :param s_pappid: 财政局id，需要找财政局提供。
-        :type s_pappid: str
+        :param sp_app_id: 财政局id，需要找财政局提供。
+        :type sp_app_id: str
         :param order_id: 订单id。
         :type order_id: str
         :param money: 订单金额，以分为单位。
@@ -95,7 +96,7 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
             "POST",
             "/nontax/getbillauthurl",
             json=NoTaxInvoiceGetAuthUrlRequest(
-                s_pappid=s_pappid,
+                s_pappid=sp_app_id,
                 order_id=order_id,
                 money=money,
                 timestamp=timestamp,
@@ -106,9 +107,10 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
             result_processor=response_parser(NoTaxInvoiceGetAuthUrlResponse),
         )
 
+    @renamed_keywords(appid="app_id")
     @validate_request
     def no_tax_invoice_insert(
-        self, order_id: str, card_id: str, appid: str, card_ext: JSON
+        self, order_id: str, card_id: str, app_id: str, card_ext: JSON
     ) -> NoTaxInvoiceInsertResponse:
         """接口英文名：notaxinvoiceinsert
 
@@ -118,8 +120,8 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
         :type order_id: str
         :param card_id: 财政电子票据card_id。
         :type card_id: str
-        :param appid: 该订单号授权时使用的appid，一般为执收单位appid。
-        :type appid: str
+        :param app_id: 该订单号授权时使用的appid，一般为执收单位appid。
+        :type app_id: str
         :param card_ext: 财政电子票据具体内容。
 
             - user_card（对象，用户信息结构体）
@@ -136,7 +138,7 @@ class FiscalReceiptAPI(InvoiceAuthAPI, InvoicePlatformAPI):
             "POST",
             "/nontax/insertbill",
             json=NoTaxInvoiceInsertRequest(
-                order_id=order_id, card_id=card_id, appid=appid, card_ext=card_ext
+                order_id=order_id, card_id=card_id, appid=app_id, card_ext=card_ext
             ).to_payload(),
             result_processor=response_parser(NoTaxInvoiceInsertResponse),
         )

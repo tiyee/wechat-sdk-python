@@ -10,17 +10,18 @@ from wechat_sdk.channels.models.windowproduct import (
     OffWindowProductRequest,
     StatusResponse,
 )
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 
 
 class WindowProductAPI(ChannelsAPI):
+    @renamed_keywords(appid="app_id")
     @validate_request
     def add_window_product(
         self,
         *,
         product_id: Union[int, str],
-        appid: str,
+        app_id: str,
         is_hide_for_window: Optional[bool] = False,
     ) -> StatusResponse:
         """接口英文名：addwindowproduct
@@ -29,8 +30,8 @@ class WindowProductAPI(ChannelsAPI):
 
         :param product_id: 橱窗商品ID。
         :type product_id: Union[int, str]
-        :param appid: 商品来源店铺的appid。
-        :type appid: str
+        :param app_id: 商品来源店铺的appid。
+        :type app_id: str
         :param is_hide_for_window: 是否需要在个人橱窗页隐藏 (默认为false)。
         :type is_hide_for_window: Optional[bool]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -43,15 +44,16 @@ class WindowProductAPI(ChannelsAPI):
             "/channels/ec/window/product/add",
             json=AddWindowProductRequest(
                 product_id=product_id,
-                appid=appid,
+                appid=app_id,
                 is_hide_for_window=is_hide_for_window,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(appid="app_id")
     @validate_request
     def get_window_product(
-        self, *, product_id: str, appid: str, need_cps_product: Optional[bool] = None
+        self, *, product_id: str, app_id: str, need_cps_product: Optional[bool] = None
     ) -> GetWindowProductResponse:
         """接口英文名：getwindowproduct
 
@@ -59,8 +61,8 @@ class WindowProductAPI(ChannelsAPI):
 
         :param product_id: 橱窗商品ID。
         :type product_id: str
-        :param appid: 商品来源店铺的appid，need_cps_product为true时可留空, 否则必填。
-        :type appid: str
+        :param app_id: 商品来源店铺的appid，need_cps_product为true时可留空, 否则必填。
+        :type app_id: str
         :param need_cps_product: 是否查询带货商品。
         :type need_cps_product: Optional[bool]
         :returns: GetWindowProductResponse 对象，包含 product、cps_products。
@@ -72,17 +74,18 @@ class WindowProductAPI(ChannelsAPI):
             "POST",
             "/channels/ec/window/product/get",
             json=GetWindowProductRequest(
-                product_id=product_id, appid=appid, need_cps_product=need_cps_product
+                product_id=product_id, appid=app_id, need_cps_product=need_cps_product
             ).to_payload(),
             result_processor=response_parser(GetWindowProductResponse),
         )
 
+    @renamed_keywords(appid="app_id")
     @validate_request
     def get_window_product_list(
         self,
         *,
         page_size: int,
-        appid: Optional[str] = None,
+        app_id: Optional[str] = None,
         branch_id: Optional[int] = None,
         page_index: Optional[int] = 1,
         last_buffer: Optional[str] = None,
@@ -95,8 +98,8 @@ class WindowProductAPI(ChannelsAPI):
 
         :param page_size: 单页商品数（不超过200）。
         :type page_size: int
-        :param appid: 用于指定查询某个店铺来源的商品。
-        :type appid: Optional[str]
+        :param app_id: 用于指定查询某个店铺来源的商品。
+        :type app_id: Optional[str]
         :param branch_id: 用于指定查询属于某个分店ID下的商品。
         :type branch_id: Optional[int]
         :param page_index: 页面下标，下标从1开始，默认为1。
@@ -116,7 +119,7 @@ class WindowProductAPI(ChannelsAPI):
             "POST",
             "/channels/ec/window/product/list/get",
             json=GetWindowProductListRequest(
-                appid=appid,
+                appid=app_id,
                 branch_id=branch_id,
                 page_size=page_size,
                 page_index=page_index,
@@ -127,16 +130,17 @@ class WindowProductAPI(ChannelsAPI):
             result_processor=response_parser(GetWindowProductListResponse),
         )
 
+    @renamed_keywords(appid="app_id")
     @validate_request
-    def off_window_product(self, *, product_id: str, appid: str) -> StatusResponse:
+    def off_window_product(self, *, product_id: str, app_id: str) -> StatusResponse:
         """接口英文名：offwindowproduct
 
         该接口用于下架橱窗商品。
 
         :param product_id: 橱窗商品ID。
         :type product_id: str
-        :param appid: 商品来源店铺的appid。
-        :type appid: str
+        :param app_id: 商品来源店铺的appid。
+        :type app_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -146,7 +150,7 @@ class WindowProductAPI(ChannelsAPI):
             "POST",
             "/channels/ec/window/product/off",
             json=OffWindowProductRequest(
-                product_id=product_id, appid=appid
+                product_id=product_id, appid=app_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

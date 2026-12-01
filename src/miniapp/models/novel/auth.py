@@ -7,8 +7,8 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class AddBookAuthResults(BaseResponse):
-    errcode: Optional[Union[int, str]] = Field(
-        None, description="内层errcode，表示每条授权关系是成功/失败"
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="内层errcode，表示每条授权关系是成功/失败"
     )
 
 
@@ -27,8 +27,12 @@ DelBookAuthResponse = StatusResponse
 
 class QueryBookAuthResults(BaseResponse):
     book_id: Optional[str] = Field(None, description="作品id")
-    grantor_appid: Optional[str] = Field(None, description="主授权账号appid")
-    grantee_appid: Optional[str] = Field(None, description="被授权账号appid")
+    grantor_app_id: Optional[str] = Field(
+        None, alias="grantor_appid", description="主授权账号appid"
+    )
+    grantee_app_id: Optional[str] = Field(
+        None, alias="grantee_appid", description="被授权账号appid"
+    )
     expire_time: Optional[int] = Field(
         None, description="授权到期时间，unix时间戳，单位秒，按CST时区"
     )
@@ -44,8 +48,12 @@ class QueryBookAuthResponse(BaseResponse):
 
 
 class QueryBookAuthV2AppIDResults(BaseResponse):
-    grantor_appid: Optional[str] = Field(None, description="主授权账号appid")
-    grantee_appid: Optional[str] = Field(None, description="被授权账号appid")
+    grantor_app_id: Optional[str] = Field(
+        None, alias="grantor_appid", description="主授权账号appid"
+    )
+    grantee_app_id: Optional[str] = Field(
+        None, alias="grantee_appid", description="被授权账号appid"
+    )
     expire_time: Optional[int] = Field(
         None, description="授权到期时间，unix时间戳，单位秒，按CST时区"
     )
@@ -56,14 +64,20 @@ class QueryBookAuthV2AppIDResults(BaseResponse):
 
 class QueryBookAuthV2BookResults(BaseResponse):
     book_id: Optional[str] = Field(None, description="书籍标识")
-    grantor_appid: Optional[str] = Field(None, description="授权方 AppID")
-    grantee_appid: Optional[str] = Field(None, description="被授权方 AppID")
+    grantor_app_id: Optional[str] = Field(
+        None, alias="grantor_appid", description="授权方 AppID"
+    )
+    grantee_app_id: Optional[str] = Field(
+        None, alias="grantee_appid", description="被授权方 AppID"
+    )
     expire_time: Optional[int] = Field(None, description="过期时间")
 
 
 class QueryBookAuthV2Response(BaseResponse):
-    appid_results: Optional[list[QueryBookAuthV2AppIDResults]] = Field(
-        None, description="被授权方列表, 结果按授权过期时间从早到晚排序"
+    app_id_results: Optional[list[QueryBookAuthV2AppIDResults]] = Field(
+        None,
+        alias="appid_results",
+        description="被授权方列表, 结果按授权过期时间从早到晚排序",
     )
     next_cursor: Optional[str] = Field(None, description="下一页游标")
     book_results: Optional[list[QueryBookAuthV2BookResults]] = Field(
@@ -81,11 +95,11 @@ class AddBookAuthByAppIdRequest(BaseRequest):
 
 class DelBookAuthRequest(BaseRequest):
     book_id: str = Field(description="作品id。")
-    grantee_appid: str = Field(description="被授权账号appid。")
+    grantee_app_id: str = Field(alias="grantee_appid", description="被授权账号appid。")
 
 
 class DelBookAuthByAppIdRequest(BaseRequest):
-    grantee_appid: str = Field(description="被授权账号appid。")
+    grantee_app_id: str = Field(alias="grantee_appid", description="被授权账号appid。")
 
 
 class QueryBookAuthRequest(BaseRequest):
@@ -113,8 +127,9 @@ class QueryBookAuthV2Request(BaseRequest):
         le=100, description="获取记录的数量, 上限一次 100 条，用于分页。"
     )
     cursor: Optional[str] = Field(None, description="分页游标。")
-    grantor_appid: Optional[str] = Field(
+    grantor_app_id: Optional[str] = Field(
         None,
+        alias="grantor_appid",
         description="用于查询指定授权方授权给当前账户的小说列表，当查询指定授权方所授权的小说列表时需要传。",
     )
     book_ids: Optional[List[JSONValue]] = Field(

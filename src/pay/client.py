@@ -73,7 +73,7 @@ class PayV3Client(PayResources, ClientSession):
         )
         self.api_v3_key = api_v3_key
         self.app_id = app_id
-        self.mch_id = merchant.mchid
+        self.mch_id = merchant.mch_id
         super().__init__(
             timeout=timeout,
             http_client=http_client,
@@ -190,7 +190,7 @@ class PayV3Client(PayResources, ClientSession):
         signature = self.sign(message)
         request.headers["Authorization"] = (
             'WECHATPAY2-SHA256-RSA2048 mchid="{}",nonce_str="{}",timestamp="{}",serial_no="{}",signature="{}"'.format(
-                self.merchant.mchid, nonce, timestamp, self.merchant.serial, signature
+                self.merchant.mch_id, nonce, timestamp, self.merchant.serial, signature
             )
         )
         response = send_http(self, self._client.send, request, follow_redirects=False)

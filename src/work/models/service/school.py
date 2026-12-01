@@ -12,4 +12,4 @@ class Getuserinfo3rdResponse(StatusResponse):
     students: Optional[list[JSONObject]] = Field(
         None, description="学生所在学校和账号列表"
     )
-    DeviceId: Optional[str] = Field(None, description="移动端设备号")
+    device_id: Optional[str] = Field(None, alias="DeviceId", description="移动端设备号")

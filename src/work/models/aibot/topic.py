@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -31,7 +31,9 @@ class GetChatRecordResponse(StatusResponse):
     """获取聊天记录内容的返回字段。"""
 
     status: Optional[int] = Field(None, description="内容状态：0-完整内容")
-    msgtype: Optional[str] = Field(None, description="固定为 `merged_msg")
+    msg_type: Optional[str] = Field(
+        None, alias="msgtype", description="固定为 `merged_msg"
+    )
     merged_msg: Optional[JSONObject] = Field(None, description="聊天记录内容")
 
 
@@ -81,7 +83,7 @@ class GetReplyListResponse(StatusResponse):
 class GetSearchResultBody(TypedDict, total=False):
     """获取搜索结果详情的 JSON 业务字段。"""
 
-    jobid: Required[str]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
     topic_id: Required[str]
     cursor: str
     limit: int
@@ -170,8 +172,8 @@ class SearchBody(TypedDict, total=False):
 class SearchResponse(StatusResponse):
     """搜索频道列表的返回字段。"""
 
-    jobid: Optional[str] = Field(
-        None, description="搜索任务 ID，获取搜索结果详情时需传入"
+    job_id: Optional[str] = Field(
+        None, alias="jobid", description="搜索任务 ID，获取搜索结果详情时需传入"
     )
     topic_list: Optional[list[JSONObject]] = Field(None, description="命中的频道列表")
     has_more: Optional[bool] = Field(None, description="是否有更多频道")

@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import TypedDict
 
@@ -42,5 +44,5 @@ class UpdateBody(TypedDict, total=False):
 
     name: JSONValue
     name_en: JSONValue
-    parentid: JSONValue
+    parent_id: Annotated[JSONValue, Field(alias="parentid")]
     order: JSONValue

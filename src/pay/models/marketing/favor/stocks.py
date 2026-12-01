@@ -8,8 +8,11 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse
 class GetStocksParams(BaseRequest):
     offset: int = Field(ge=0, description="分页页码")
     limit: int = Field(ge=0, le=10, description="分页大小")
-    stock_creator_mchid: str = Field(
-        max_length=20, min_length=1, description="创建批次的商户号"
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid",
+        max_length=20,
+        min_length=1,
+        description="创建批次的商户号",
     )
     create_start_time: Optional[str] = Field(
         None, max_length=64, description="起始时间"
@@ -21,16 +24,22 @@ class GetStocksParams(BaseRequest):
 
 
 class GetStockParams(BaseRequest):
-    stock_creator_mchid: str = Field(
-        max_length=20, min_length=1, description="创建批次的商户号"
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid",
+        max_length=20,
+        min_length=1,
+        description="创建批次的商户号",
     )
 
 
 class StockPageParams(BaseRequest):
     offset: int = Field(ge=0, description="分页页码")
     limit: int = Field(ge=0, description="分页大小")
-    stock_creator_mchid: str = Field(
-        max_length=20, min_length=1, description="创建批次的商户号"
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid",
+        max_length=20,
+        min_length=1,
+        description="创建批次的商户号",
     )
 
 
@@ -102,7 +111,9 @@ class GetStocksDataAvailableRegionList(BaseResponse):
 
 class GetStocksData(BaseResponse):
     stock_id: str = Field(description="批次号")
-    stock_creator_mchid: str = Field(description="批次创建方商户号")
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid", description="批次创建方商户号"
+    )
     stock_name: str = Field(description="批次名称")
     status: str = Field(description="批次状态")
     create_time: str = Field(description="创建时间")
@@ -140,7 +151,9 @@ class GetStocksResponse(BaseResponse):
 
 class GetStockResponse(BaseResponse):
     stock_id: str = Field(description="批次号")
-    stock_creator_mchid: str = Field(description="批次创建方商户号")
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid", description="批次创建方商户号"
+    )
     stock_name: str = Field(description="批次名称")
     status: str = Field(description="批次状态")
     create_time: str = Field(description="创建时间")
@@ -198,12 +211,18 @@ class GetUseFlowResponse(BaseResponse):
 
 
 class StartRequest(BaseRequest):
-    stock_creator_mchid: str = Field(description="创建批次的商户号。")
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid", description="创建批次的商户号。"
+    )
 
 
 class PauseRequest(BaseRequest):
-    stock_creator_mchid: str = Field(description="创建批次的商户号。")
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid", description="创建批次的商户号。"
+    )
 
 
 class RestartRequest(BaseRequest):
-    stock_creator_mchid: str = Field(description="创建批次的商户号。")
+    stock_creator_mch_id: str = Field(
+        alias="stock_creator_mchid", description="创建批次的商户号。"
+    )

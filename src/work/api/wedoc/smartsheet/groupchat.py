@@ -18,7 +18,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于获取群聊会话。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetBody]
         代开发应用、第三方应用暂不支持此接口。
 
@@ -40,7 +40,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于获取群聊列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListBody]
         代开发应用、第三方应用暂不支持此接口。
 
@@ -62,7 +62,7 @@ class GroupchatAPI(WorkAPI):
 
         该接口用于修改群聊会话。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
         代开发应用、第三方应用暂不支持此接口。
 

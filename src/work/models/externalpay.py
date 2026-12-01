@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -10,7 +12,7 @@ class GetBillListBody(TypedDict, total=False):
 
     begin_time: Required[JSONValue]
     end_time: Required[JSONValue]
-    payee_userid: JSONValue
+    payee_user_id: Annotated[JSONValue, Field(alias="payee_userid")]
     cursor: JSONValue
     limit: JSONValue
 

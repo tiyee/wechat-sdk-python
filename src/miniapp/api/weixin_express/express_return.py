@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.express_return import (
@@ -14,12 +14,13 @@ from wechat_sdk.miniapp.models.weixin_express.express_return import (
 
 
 class ExpressReturnAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def add_return_id(
         self,
         shop_order_id: str,
         biz_addr: JSON,
-        openid: str,
+        open_id: str,
         order_path: str,
         goods_list: List[JSON],
         order_price: int,
@@ -47,8 +48,8 @@ class ExpressReturnAPI(MiniAppAPI):
             - address（str）
 
         :type biz_addr: JSON
-        :param openid: 退货用户的openid。
-        :type openid: str
+        :param open_id: 退货用户的openid。
+        :type open_id: str
         :param order_path: 退货订单在商家小程序的path。
         :type order_path: str
         :param goods_list: 退货商品list，一个元素为对象的数组,结构如下↓ 如投保时已传入订单商品信息，则以投保时传入的为准。
@@ -91,7 +92,7 @@ class ExpressReturnAPI(MiniAppAPI):
                 shop_order_id=shop_order_id,
                 biz_addr=biz_addr,
                 user_addr=user_addr,
-                openid=openid,
+                openid=open_id,
                 order_path=order_path,
                 goods_list=goods_list,
                 order_price=order_price,

@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -9,8 +9,8 @@ from wechat_sdk.core.models import JSONObject, StatusResponse
 class DownloadWedriveFileBody(TypedDict, total=False):
     """下载微盘文件的 JSON 业务字段。"""
 
-    journaluuid: Required[str]
-    fileid: Required[str]
+    journal_uuid: Required[Annotated[str, Field(alias="journaluuid")]]
+    file_id: Required[Annotated[str, Field(alias="fileid")]]
 
 
 class DownloadWedriveFileResponse(StatusResponse):
@@ -24,7 +24,7 @@ class DownloadWedriveFileResponse(StatusResponse):
 class GetRecordDetailBody(TypedDict, total=False):
     """获取汇报记录详情的 JSON 业务字段。"""
 
-    journaluuid: Required[str]
+    journal_uuid: Required[Annotated[str, Field(alias="journaluuid")]]
 
 
 class GetRecordDetailResponse(StatusResponse):
@@ -36,8 +36,8 @@ class GetRecordDetailResponse(StatusResponse):
 class GetRecordListBody(TypedDict, total=False):
     """批量获取汇报记录单号的 JSON 业务字段。"""
 
-    starttime: Required[int]
-    endtime: Required[int]
+    start_time: Required[Annotated[int, Field(alias="starttime")]]
+    end_time: Required[Annotated[int, Field(alias="endtime")]]
     cursor: Required[int]
     limit: Required[int]
     filters: list[JSONObject]
@@ -46,17 +46,21 @@ class GetRecordListBody(TypedDict, total=False):
 class GetRecordListResponse(StatusResponse):
     """批量获取汇报记录单号的返回字段。"""
 
-    journaluuid_list: Optional[list[str]] = Field(None, description="汇报记录id列表")
+    journal_uuid_list: Optional[list[str]] = Field(
+        None, alias="journaluuid_list", description="汇报记录id列表"
+    )
     next_cursor: Optional[int] = Field(None, description="下一次拉取游标")
-    endflag: Optional[int] = Field(None, description="0代表还有数据，1代表已无数据")
+    end_flag: Optional[int] = Field(
+        None, alias="endflag", description="0代表还有数据，1代表已无数据"
+    )
 
 
 class GetStatListBody(TypedDict, total=False):
     """获取汇报统计数据的 JSON 业务字段。"""
 
     template_id: Required[str]
-    starttime: Required[int]
-    endtime: Required[int]
+    start_time: Required[Annotated[int, Field(alias="starttime")]]
+    end_time: Required[Annotated[int, Field(alias="endtime")]]
 
 
 class GetStatListResponse(StatusResponse):

@@ -11,7 +11,7 @@ class VerifySignatureResponse(BaseResponse):
 
 
 class VerifySignatureRequest(BaseRequest):
-    openid: str = Field(description="用户 openid。")
+    open_id: str = Field(alias="openid", description="用户 openid。")
     json_string: str = Field(
         description="通过 wx.startSoterAuthentication 成功回调获得的 resultJSON 字段。"
     )

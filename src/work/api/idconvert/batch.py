@@ -9,7 +9,7 @@ from wechat_sdk.work.models.idconvert.batch import (
 
 
 class BatchAPI(WorkAPI):
-    def external_userid_to_pending_id(
+    def external_user_id_to_pending_id(
         self, **fields: Unpack[ExternalUseridToPendingIdBody]
     ) -> ExternalUseridToPendingIdResponse:
         """接口英文名：external_userid_to_pending_id
@@ -18,7 +18,7 @@ class BatchAPI(WorkAPI):
 
         仅第三方应用或代开发应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ExternalUseridToPendingIdBody]
         :returns: ExternalUseridToPendingIdResponse 对象，保留微信返回的业务字段。
         :rtype: ExternalUseridToPendingIdResponse
@@ -32,3 +32,5 @@ class BatchAPI(WorkAPI):
             unsupported=("self-built",),
             result_processor=response_parser(ExternalUseridToPendingIdResponse),
         )
+
+    external_userid_to_pending_id = external_user_id_to_pending_id

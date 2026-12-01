@@ -17,7 +17,9 @@ class GetVoucherBillListBillList(BaseResponse):
     product_id: Optional[str] = Field(None, description="通过本地生活api创建的商品id")
     code: Optional[str] = Field(None, description="券code")
     order_id: Optional[str] = Field(None, description="购买券的订单ID")
-    openid: Optional[str] = Field(None, description="用户在商家品牌appid下的openid")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户在商家品牌appid下的openid"
+    )
     voucher_buy_time: Optional[int] = Field(None, description="购买时间")
     voucher_buy_amount: Optional[JSONNumber] = Field(None, description="券售卖金额(分)")
     voucher_pay_amount: Optional[JSONNumber] = Field(

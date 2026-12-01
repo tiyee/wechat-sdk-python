@@ -16,7 +16,7 @@ import httpx
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import ResultT
 from wechat_sdk.pay.v2.models.client import DecryptRefundNotificationResponse
 
@@ -119,11 +119,12 @@ class PayV2Client(PayResources, ClientSession):
     network_error = PayV2NetworkError
     system_error = PayV2SystemError
 
+    @renamed_keywords(appid="app_id", mchid="mch_id")
     def __init__(
         self,
         *,
-        appid: str,
-        mchid: str,
+        app_id: str,
+        mch_id: str,
         api_key: str,
         secret_id: Optional[str] = None,
         http_client=None,
@@ -131,8 +132,8 @@ class PayV2Client(PayResources, ClientSession):
         cert=None,
         timeout: float = 10,
     ):
-        if not appid or not mchid or not api_key:
-            raise ValueError("V2 appid, mchid and api_key are required")
+        if not app_id or not mch_id or not api_key:
+            raise ValueError("V2 app_id, mch_id and api_key are required")
         if cert is not None and cert_http_client is not None:
             raise ValueError("Provide cert or cert_http_client")
         self.secret_id = secret_id
@@ -143,8 +144,8 @@ class PayV2Client(PayResources, ClientSession):
             context = ssl.create_default_context()
             context.load_cert_chain(*cert)
             self._cert_client = httpx.Client(verify=context, timeout=timeout)
-        self.app_id = appid
-        self.mch_id = mchid
+        self.app_id = app_id
+        self.mch_id = mch_id
         super().__init__(http_client=http_client, timeout=timeout)
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
@@ -349,8 +350,8 @@ class PayV2Client(PayResources, ClientSession):
             else "appid"
         )
         if (
-            data.get("mch_id", self.mchid) != self.mchid
-            or data.get(app_key, self.appid) != self.appid
+            data.get("mch_id", self.mch_id) != self.mch_id
+            or data.get(app_key, self.app_id) != self.app_id
         ):
             raise PayV2CryptoError("Unexpected V2 response merchant or app")
         self.result_processor.check_result_code(
@@ -385,8 +386,8 @@ class PayV2Client(PayResources, ClientSession):
         envelope = _xml_fields(body, "xml")
         if (
             envelope.get("return_code") != "SUCCESS"
-            or envelope.get("mch_id") != self.mchid
-            or envelope.get("appid") != self.appid
+            or envelope.get("mch_id") != self.mch_id
+            or envelope.get("appid") != self.app_id
         ):
             raise PayV2CryptoError(
                 "Unexpected V2 refund notification merchant or status"

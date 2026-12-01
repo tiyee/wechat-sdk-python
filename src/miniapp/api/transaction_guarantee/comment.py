@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.transaction_guarantee.comment import (
@@ -25,18 +25,19 @@ from wechat_sdk.miniapp.models.transaction_guarantee.comment import (
 
 
 class CommentAPI(MiniAppAPI):
+    @renamed_keywords(commentId="comment_id", replyId="reply_id")
     @validate_request
     def add_comment_reply(
-        self, commentId: str, replyId: str, content: str
+        self, comment_id: str, reply_id: str, content: str
     ) -> AddCommentReplyResponse:
         """接口英文名：addCommenTreply
 
         该接口用于创建回复。
 
-        :param commentId: 评价的 id。
-        :type commentId: str
-        :param replyId: 评论的 id。
-        :type replyId: str
+        :param comment_id: 评价的 id。
+        :type comment_id: str
+        :param reply_id: 评论的 id。
+        :type reply_id: str
         :param content: 回复评论的内容。
         :type content: str
         :returns: AddCommentReplyResponse 对象中的 success 表示请求是否成功状态。
@@ -51,19 +52,20 @@ class CommentAPI(MiniAppAPI):
             "POST",
             "/wxaapi/comment/commentreply/add",
             json=AddCommentReplyRequest(
-                commentId=commentId, replyId=replyId, content=content
+                commentId=comment_id, replyId=reply_id, content=content
             ).to_payload(),
             result_processor=response_parser(AddCommentReplyResponse),
         )
 
+    @renamed_keywords(commentId="comment_id")
     @validate_request
-    def add_reply(self, commentId: str, content: str) -> AddReplyResponse:
+    def add_reply(self, comment_id: str, content: str) -> AddReplyResponse:
         """接口英文名：addReply
 
         该接口用于创建评论。
 
-        :param commentId: 评价的 id。
-        :type commentId: str
+        :param comment_id: 评价的 id。
+        :type comment_id: str
         :param content: 评论的内容。
         :type content: str
         :returns: AddReplyResponse 对象中的 success 表示请求是否成功状态。
@@ -77,22 +79,23 @@ class CommentAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/comment/reply/add",
-            json=AddReplyRequest(commentId=commentId, content=content).to_payload(),
+            json=AddReplyRequest(commentId=comment_id, content=content).to_payload(),
             result_processor=response_parser(AddReplyResponse),
         )
 
+    @renamed_keywords(commentId="comment_id", picList="pic_list")
     @validate_request
     def confirm_compromise(
-        self, commentId: str, picList: List[Any], content: str
+        self, comment_id: str, pic_list: List[Any], content: str
     ) -> ConfirmCompromiseResponse:
         """接口英文名：confirmCompromise
 
         该接口用于确认和解。
 
-        :param commentId: 评价的 id。
-        :type commentId: str
-        :param picList: 和解的图片mediaId集合,可参考素材管理。
-        :type picList: List[Any]
+        :param comment_id: 评价的 id。
+        :type comment_id: str
+        :param pic_list: 和解的图片mediaId集合,可参考素材管理。
+        :type pic_list: List[Any]
         :param content: 和解的文本内容。
         :type content: str
         :returns: ConfirmCompromiseResponse 对象中的 success 表示请求是否成功状态。
@@ -107,25 +110,28 @@ class CommentAPI(MiniAppAPI):
             "POST",
             "/wxaapi/comment/confirmcompromise",
             json=ConfirmCompromiseRequest(
-                commentId=commentId, picList=picList, content=content
+                commentId=comment_id, picList=pic_list, content=content
             ).to_payload(),
             result_processor=response_parser(ConfirmCompromiseResponse),
         )
 
+    @renamed_keywords(
+        commentId="comment_id", replyId="reply_id", commentReplyId="comment_reply_id"
+    )
     @validate_request
     def delete_comment_reply(
-        self, commentId: str, replyId: str, commentReplyId: str
+        self, comment_id: str, reply_id: str, comment_reply_id: str
     ) -> DeleteCommentReplyResponse:
         """接口英文名：deleteCommenTreply
 
         该接口用于删除回复。
 
-        :param commentId: 评价的 id。
-        :type commentId: str
-        :param replyId: 评论的 id。
-        :type replyId: str
-        :param commentReplyId: 回复评论的 id。
-        :type commentReplyId: str
+        :param comment_id: 评价的 id。
+        :type comment_id: str
+        :param reply_id: 评论的 id。
+        :type reply_id: str
+        :param comment_reply_id: 回复评论的 id。
+        :type comment_reply_id: str
         :returns: DeleteCommentReplyResponse 对象中的 success 表示请求是否成功状态。
         :rtype: DeleteCommentReplyResponse
 
@@ -138,21 +144,22 @@ class CommentAPI(MiniAppAPI):
             "POST",
             "/wxaapi/comment/commentreply/delete",
             json=DeleteCommentReplyRequest(
-                commentId=commentId, replyId=replyId, commentReplyId=commentReplyId
+                commentId=comment_id, replyId=reply_id, commentReplyId=comment_reply_id
             ).to_payload(),
             result_processor=response_parser(DeleteCommentReplyResponse),
         )
 
+    @renamed_keywords(commentId="comment_id", replyId="reply_id")
     @validate_request
-    def delete_reply(self, commentId: str, replyId: str) -> DeleteReplyResponse:
+    def delete_reply(self, comment_id: str, reply_id: str) -> DeleteReplyResponse:
         """接口英文名：deleteReply
 
         该接口用于删除评论。
 
-        :param commentId: 评价的 id。
-        :type commentId: str
-        :param replyId: 评论的 id。
-        :type replyId: str
+        :param comment_id: 评价的 id。
+        :type comment_id: str
+        :param reply_id: 评论的 id。
+        :type reply_id: str
         :returns: DeleteReplyResponse 对象中的 success 表示请求是否成功状态。
         :rtype: DeleteReplyResponse
 
@@ -164,17 +171,22 @@ class CommentAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/comment/reply/delete",
-            json=DeleteReplyRequest(commentId=commentId, replyId=replyId).to_payload(),
+            json=DeleteReplyRequest(
+                commentId=comment_id, replyId=reply_id
+            ).to_payload(),
             result_processor=response_parser(DeleteReplyResponse),
         )
 
+    @renamed_keywords(
+        startTime="start_time", endTime="end_time", filterType="filter_type"
+    )
     @validate_request
     def get_c_comment_list(
         self,
-        startTime: str,
-        endTime: str,
+        start_time: str,
+        end_time: str,
         *,
-        filterType: Optional[int] = None,
+        filter_type: Optional[int] = None,
         offset: Optional[int] = 0,
         limit: Optional[int] = 8,
     ) -> GetCCommentListResponse:
@@ -182,12 +194,12 @@ class CommentAPI(MiniAppAPI):
 
         该接口用于查询评价列表。
 
-        :param startTime: 查询时间段的开始时间。
-        :type startTime: str
-        :param endTime: 查询时间段的结束时间。
-        :type endTime: str
-        :param filterType: 过滤的数据类型。
-        :type filterType: Optional[int]
+        :param start_time: 查询时间段的开始时间。
+        :type start_time: str
+        :param end_time: 查询时间段的结束时间。
+        :type end_time: str
+        :param filter_type: 过滤的数据类型。
+        :type filter_type: Optional[int]
         :param offset: 开始读取评论的位置，首页从 0 开始。
         :type offset: Optional[int]
         :param limit: 查询每页中的数量，默认值为 8。
@@ -206,9 +218,9 @@ class CommentAPI(MiniAppAPI):
             params=parse_query(
                 GetCCommentListParams,
                 {
-                    "startTime": startTime,
-                    "endTime": endTime,
-                    "filterType": filterType,
+                    "startTime": start_time,
+                    "endTime": end_time,
+                    "filterType": filter_type,
                     "offset": offset,
                     "limit": limit,
                 },
@@ -216,14 +228,15 @@ class CommentAPI(MiniAppAPI):
             result_processor=response_parser(GetCCommentListResponse),
         )
 
+    @renamed_keywords(commentId="comment_id")
     @validate_request
-    def get_comment_info(self, commentId: str) -> GetCommentInfoResponse:
+    def get_comment_info(self, comment_id: str) -> GetCommentInfoResponse:
         """接口英文名：getCommentInfo
 
         该接口用于查询评价详情。
 
-        :param commentId: 评价的 id。
-        :type commentId: str
+        :param comment_id: 评价的 id。
+        :type comment_id: str
         :returns: GetCommentInfoResponse 对象，包含 info、processInfo、oldComment。
         :rtype: GetCommentInfoResponse
 
@@ -235,18 +248,19 @@ class CommentAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/comment/commentinfo/get",
-            params=parse_query(CommentIdParams, {"commentId": commentId}),
+            params=parse_query(CommentIdParams, {"commentId": comment_id}),
             result_processor=response_parser(GetCommentInfoResponse),
         )
 
+    @renamed_keywords(commentId="comment_id")
     @validate_request
-    def get_comment_reply_list(self, commentId: str) -> GetCommentReplyListResponse:
+    def get_comment_reply_list(self, comment_id: str) -> GetCommentReplyListResponse:
         """接口英文名：getCommenTreplyList
 
         该接口用于查询评论列表。
 
-        :param commentId: 评价的 id。
-        :type commentId: str
+        :param comment_id: 评价的 id。
+        :type comment_id: str
         :returns: GetCommentReplyListResponse 对象中的 list 表示评论（评论回复第一条内容）。
         :rtype: GetCommentReplyListResponse
 
@@ -258,18 +272,19 @@ class CommentAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/comment/replyandcommentreplylist/get",
-            params=parse_query(CommentIdParams, {"commentId": commentId}),
+            params=parse_query(CommentIdParams, {"commentId": comment_id}),
             result_processor=response_parser(GetCommentReplyListResponse),
         )
 
+    @renamed_keywords(commentId="comment_id")
     @validate_request
-    def reset_api_kf_quota(self, commentId: str) -> ResetApiKfQuotaResponse:
+    def reset_api_kf_quota(self, comment_id: str) -> ResetApiKfQuotaResponse:
         """接口英文名：resetApiKfQuota
 
         该接口用于重置Api客服quota。
 
-        :param commentId: 评价的 id。
-        :type commentId: str
+        :param comment_id: 评价的 id。
+        :type comment_id: str
         :returns: ResetApiKfQuotaResponse 对象中的 success 表示请求是否成功状态。
         :rtype: ResetApiKfQuotaResponse
 
@@ -281,6 +296,6 @@ class CommentAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/comment/apikfquota/reset",
-            json=ResetApiKfQuotaRequest(commentId=commentId).to_payload(),
+            json=ResetApiKfQuotaRequest(commentId=comment_id).to_payload(),
             result_processor=response_parser(ResetApiKfQuotaResponse),
         )

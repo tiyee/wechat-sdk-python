@@ -203,8 +203,9 @@ def test_login(response):
         return httpx.Response(200, json=response)
 
     with mock_account(MiniAppClient, handler) as client:
+        assert client.user_login.code2_session == client.user_login.code_to_session
         assert (
-            client.user_login.code2_session("once").model_dump(exclude_unset=True)
+            client.user_login.code_to_session("once").model_dump(exclude_unset=True)
             == response
         )
 

@@ -21,7 +21,7 @@ class DeleteResponse(BaseResponse):
 
 
 class AddRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     type: str = Field(description="接收方类型。")
     account: str = Field(description="接收方账号。")
     name: Optional[str] = Field(None, description="分账接收方全称。")
@@ -30,6 +30,6 @@ class AddRequest(BaseRequest):
 
 
 class DeleteRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     type: str = Field(description="接收方类型。")
     account: str = Field(description="接收方账号。")

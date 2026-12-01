@@ -1,6 +1,6 @@
 """微信公众号 invoice/reimburser 接口。"""
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.invoice.reimburser import (
     InvoiceBxGetInvoiceRequest,
@@ -109,16 +109,17 @@ class ReimburserAPI(OfficialAccountAPI):
             result_processor=response_parser(InvoiceReimburseGetInvoiceBatchResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def invoice_reimburse_update_status_batch(
-        self, openid: str, reimburse_status: str, invoice_list: list[JSON]
+        self, open_id: str, reimburse_status: str, invoice_list: list[JSON]
     ) -> StatusResponse:
         """接口英文名：invoicereimburseupdatestatusbatch
 
         该接口用于批量更新电子发票的报销状态。
 
-        :param openid: 用户openid。
-        :type openid: str
+        :param open_id: 用户openid。
+        :type open_id: str
         :param reimburse_status: 发票报销状态。
         :type reimburse_status: str
         :param invoice_list: 发票列表。
@@ -141,7 +142,7 @@ class ReimburserAPI(OfficialAccountAPI):
             "POST",
             "/card/invoice/reimburse/updatestatusbatch",
             json=InvoiceReimburseUpdateStatusBatchRequest(
-                openid=openid,
+                openid=open_id,
                 reimburse_status=reimburse_status,
                 invoice_list=invoice_list,
             ).to_payload(),

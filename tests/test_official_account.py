@@ -33,10 +33,10 @@ def test_public_index():
         methods = {
             f"{group}.{name}"
             for group in groups
-            for name, _ in inspect.getmembers(
+            for name, method in inspect.getmembers(
                 attrgetter(group)(client), inspect.ismethod
             )
-            if not name.startswith("_")
+            if not name.startswith("_") and name == method.__name__
         }
     assert methods == entries
 

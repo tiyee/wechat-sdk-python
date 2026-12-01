@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -12,7 +12,7 @@ class CreateBody(TypedDict, total=False):
 
     email: Required[str]
     name: Required[str]
-    userid_list: JSONObject
+    user_id_list: Annotated[JSONObject, Field(alias="userid_list")]
     department_list: JSONObject
     tag_list: JSONObject
     create_auth_code: int
@@ -81,7 +81,7 @@ class UpdateBody(TypedDict, total=False):
 
     id: Required[int]
     name: str
-    userid_list: JSONObject
+    user_id_list: Annotated[JSONObject, Field(alias="userid_list")]
     department_list: JSONObject
     tag_list: JSONObject
     alias_list: JSONObject

@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -7,7 +9,7 @@ from wechat_sdk.core.models import JSONValue, StatusResponse
 class GetByUserBody(TypedDict, total=False):
     """批量获取客户详情的 JSON 业务字段。"""
 
-    userid_list: Required[list[JSONValue]]
+    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
     cursor: JSONValue
     limit: JSONValue
 

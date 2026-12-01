@@ -10,11 +10,11 @@ class GetAuthInfoResponse(BaseResponse):
 
 
 class GetAuthInfoRequest(BaseRequest):
-    sp_appid: str = Field(description="sp_appid")
-    sub_mchid: str = Field(description="子商户号。")
+    sp_app_id: str = Field(alias="sp_appid", description="sp_appid")
+    sub_mch_id: str = Field(alias="sub_mchid", description="子商户号。")
     device_id: str = Field(description="设备id。")
     raw_data: str = Field(
         description="微信人脸 SDK 返回的终端初始化数据，按原字符串传入。"
     )
     organization_id: str = Field(description="机构id。")
-    sub_appid: Optional[str] = Field(None, description="子appid。")
+    sub_app_id: Optional[str] = Field(None, alias="sub_appid", description="子appid。")

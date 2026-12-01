@@ -67,8 +67,9 @@ class GetMchBalanceResponse(BaseResponse):
 
 
 class GetMchInfoMchList(BaseResponse):
-    sub_mchid: Optional[str] = Field(
+    sub_mch_id: Optional[str] = Field(
         None,
+        alias="sub_mchid",
         description="商户号 注：有商户号不代表已开通成功，当 wxpay_status 值为 “完成” 才能使用",
     )
     company_name: Optional[str] = Field(None, description="企业名称")
@@ -92,11 +93,11 @@ class GetOrderAmount(BaseResponse):
 
 
 class GetOrderResponse(BaseResponse):
-    appid: Optional[str] = Field(
-        None, min_length=1, max_length=32, description="小程序ID"
+    app_id: Optional[str] = Field(
+        None, alias="appid", min_length=1, max_length=32, description="小程序ID"
     )
-    mchid: Optional[str] = Field(
-        None, min_length=1, max_length=32, description="微信商户号"
+    mch_id: Optional[str] = Field(
+        None, alias="mchid", min_length=1, max_length=32, description="微信商户号"
     )
     out_trade_no: Optional[str] = Field(
         None, min_length=6, max_length=32, description="商户订单号"
@@ -113,7 +114,9 @@ class GetOrderResponse(BaseResponse):
     attach: Optional[str] = Field(
         None, min_length=1, max_length=128, description="附加数据"
     )
-    payer_openid: Optional[str] = Field(None, description="支付者")
+    payer_open_id: Optional[str] = Field(
+        None, alias="payer_openid", description="支付者"
+    )
     amount: Optional[GetOrderAmount] = Field(None, description="订单金额")
     wxpay_transaction_id: Optional[str] = Field(None, description="微信支付订单号")
     env: Optional[JSONNumber] = Field(None, description="订单环境")
@@ -294,8 +297,8 @@ class RetailGetMchOrderListInnerRespSubMerchantRegistrationStatus(BaseResponse):
     sign_url: Optional[str] = Field(
         None, max_length=256, description="二级商户签约链接"
     )
-    sub_mchid: Optional[str] = Field(
-        None, max_length=32, description="电商平台二级商户号"
+    sub_mch_id: Optional[str] = Field(
+        None, alias="sub_mchid", max_length=32, description="电商平台二级商户号"
     )
     account_validation: Optional[
         RetailGetMchOrderListInnerRespSubMerchantRegistrationStatusAccountValidation
@@ -383,13 +386,13 @@ class AddProfitSharingAccountRequest(BaseRequest):
 
 
 class CloseB2BOrderRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     out_trade_no: Optional[str] = Field(None, description="商户订单号。")
     order_id: Optional[str] = Field(None, description="B2b支付订单号。")
 
 
 class CreateProfitSharingOrderRequest(BaseRequest):
-    mchid: str = Field(description="子商户id。")
+    mch_id: str = Field(alias="mchid", description="子商户id。")
     out_trade_no: str = Field(description="支付单 id。")
     profit_fee: int = Field(description="分账费用。")
     receiver_type: str = Field(description="分账接收方类型。")
@@ -406,25 +409,25 @@ class DelProfitSharingAccountRequest(BaseRequest):
 
 
 class DownloadBillRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     bill_date: str = Field(description="账单日期，格式:yyyymmdd。")
 
 
 class FinishProfitSharingOrderRequest(BaseRequest):
-    mchid: str = Field(description="子商户id。")
+    mch_id: str = Field(alias="mchid", description="子商户id。")
     out_trade_no: str = Field(description="订单 id。")
 
 
 class GetAppKeyRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
 
 
 class GetMchBalanceRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
 
 
 class GetOrderRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     out_trade_no: Optional[str] = Field(
         None,
         min_length=6,
@@ -440,17 +443,17 @@ class GetOrderRequest(BaseRequest):
 
 
 class GetRefundRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     out_refund_no: str = Field(description="商户退款单号。")
     refund_id: Optional[str] = Field(None, description="B2b支付退款单号。")
 
 
 class GetWqfChargeFeeRequest(BaseRequest):
-    sub_mchid: str = Field(description="商户号。")
+    sub_mch_id: str = Field(alias="sub_mchid", description="商户号。")
 
 
 class ManualWithdrawRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     withdraw_amount: int = Field(gt=0, description="提现金额，单位为分，金额需大于0。")
     out_withdraw_no: str = Field(description="外部提现单号。")
 
@@ -468,29 +471,29 @@ class QueryProfitSharingOrderRequest(BaseRequest):
     out_trade_no: str = Field(description="支付单 id。")
     receiver_type: str = Field(description="分账接收方类型。")
     receiver_account: str = Field(description="分账接收方账号。")
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
 
 
 class QueryProfitSharingRemainAmtRequest(BaseRequest):
-    mchid: str = Field(description="子商户id。")
+    mch_id: str = Field(alias="mchid", description="子商户id。")
     out_trade_no: str = Field(description="订单 id。")
 
 
 class QueryRefundProfitSharingOrderRequest(BaseRequest):
     out_trade_no: str = Field(description="订单 id。")
     out_refund_no: str = Field(description="退款单 id。")
-    mchid: str = Field(description="商户号 id。")
+    mch_id: str = Field(alias="mchid", description="商户号 id。")
     payee_type: str = Field(description="退款分账方类型。")
     payee_id: str = Field(description="退款分账方 id。")
 
 
 class QueryWithdrawRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     out_withdraw_no: str = Field(description="外部提现单号。")
 
 
 class RefundOrderRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     out_trade_no: Optional[str] = Field(None, description="商户订单号。")
     order_id: Optional[str] = Field(None, description="B2b支付订单号。")
     out_refund_no: str = Field(description="商户退款单号。")
@@ -510,7 +513,7 @@ class RefundProfitSharingRequest(BaseRequest):
     out_refund_no: str = Field(description="退款单 id。")
     payee_type: str = Field(description="退款分账方类型。")
     payee_id: str = Field(description="退款分账方 id。")
-    mchid: str = Field(description="商户号 id。")
+    mch_id: str = Field(alias="mchid", description="商户号 id。")
     refund_amt: int = Field(description="退款金额。")
 
 
@@ -560,18 +563,18 @@ class RetailUploadMchFileRequest(BaseRequest):
 
 
 class SetAutoWithdrawRequest(BaseRequest):
-    mchid: str = Field(description="调用账号的商户号")
+    mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     status: Optional[int] = Field(None, description="自动提现状态。")
     retain_amt: Optional[int] = Field(None, description="留存额。")
 
 
 class SetMchProfitRateRequest(BaseRequest):
-    sub_mchid: str = Field(description="商户号。")
+    sub_mch_id: str = Field(alias="sub_mchid", description="商户号。")
     profit_rate: int = Field(description="费率 万分比，比如 40 指的是 0.40%。")
 
 
 class UpdateWqfChargeFeeRequest(BaseRequest):
-    sub_mchid: str = Field(description="商户号。")
+    sub_mch_id: str = Field(alias="sub_mchid", description="商户号。")
     certified_charge_fee_numerator: int = Field(
         ge=22,
         le=40,

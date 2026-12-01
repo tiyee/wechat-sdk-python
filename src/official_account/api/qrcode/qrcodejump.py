@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.qrcode.qrcodejump import (
     QrCodeJumpAddRequest,
@@ -17,6 +17,7 @@ from ...base_api import OfficialAccountAPI
 
 
 class QRCodeJumpAPI(OfficialAccountAPI):
+    @renamed_keywords(appid="app_id")
     @validate_request
     def qr_code_jump_add(
         self,
@@ -24,7 +25,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         path: str,
         is_edit: int,
         *,
-        appid: Optional[str] = None,
+        app_id: Optional[str] = None,
         open_version: Optional[int] = None,
         debug_url: Optional[list[str]] = None,
         permit_sub_rule: Optional[int] = None,
@@ -39,8 +40,8 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         :type path: str
         :param is_edit: 编辑标志位，0 表示新增二维码规则，1 表示修改已有二维码规则（注意，已经发布的规则，不支持修改）。
         :type is_edit: int
-        :param appid: 扫了服务号二维码之后要跳转的小程序的appid。
-        :type appid: Optional[str]
+        :param app_id: 扫了服务号二维码之后要跳转的小程序的appid。
+        :type app_id: Optional[str]
         :param open_version: 测试范围。 1表示开发版（配置只对开发者生效）；2表示体验版（配置对管理员、体验者生效)；3表示正式版（配置对开发者、管理员和体验者生效）。 增加或修改“扫普通二维码打开小程序”的二维码规则才需要传这个参数。
         :type open_version: Optional[int]
         :param debug_url: 测试链接，至多 5 个用于测试的二维码完整链接，此链接必须符合已填写的二维码规则。
@@ -60,7 +61,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
             "/cgi-bin/wxopen/qrcodejumpadd",
             json=QrCodeJumpAddRequest(
                 prefix=prefix,
-                appid=appid,
+                appid=app_id,
                 path=path,
                 is_edit=is_edit,
                 open_version=open_version,
@@ -70,12 +71,13 @@ class QRCodeJumpAPI(OfficialAccountAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(appid="app_id")
     @validate_request
     def qr_code_jump_delete(
         self,
         prefix: str,
         *,
-        appid: Optional[str] = None,
+        app_id: Optional[str] = None,
     ) -> StatusResponse:
         """接口英文名：qrcodeJumpDelete
 
@@ -83,8 +85,8 @@ class QRCodeJumpAPI(OfficialAccountAPI):
 
         :param prefix: 二维码规则。
         :type prefix: str
-        :param appid: 小程序appid。
-        :type appid: Optional[str]
+        :param app_id: 小程序appid。
+        :type app_id: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -96,15 +98,16 @@ class QRCodeJumpAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/wxopen/qrcodejumpdelete",
-            json=QrCodeJumpDeleteRequest(prefix=prefix, appid=appid).to_payload(),
+            json=QrCodeJumpDeleteRequest(prefix=prefix, appid=app_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(appid="app_id")
     @validate_request
     def qr_code_jump_get(
         self,
         *,
-        appid: Optional[str] = None,
+        app_id: Optional[str] = None,
         get_type: Optional[int] = 0,
         prefix_list: Optional[list[str]] = None,
         page_num: Optional[int] = None,
@@ -114,8 +117,8 @@ class QRCodeJumpAPI(OfficialAccountAPI):
 
         该接口用于查询已配置的二维码跳转小程序规则。
 
-        :param appid: 小程序的appid。
-        :type appid: Optional[str]
+        :param app_id: 小程序的appid。
+        :type app_id: Optional[str]
         :param get_type: 默认值为0。 0：查询最近新增 10000 条（数量大建议用1或者2）；1：prefix查询；2：分页查询，按新增顺序返回。获取“扫服务号二维码打开小程序”已设置的二维码规则才需要传这个参数。
         :type get_type: Optional[int]
         :param prefix_list: prefix查询，get_type=1 必传，最多传 200 个前缀。
@@ -136,7 +139,7 @@ class QRCodeJumpAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/wxopen/qrcodejumpget",
             json=QrCodeJumpGetRequest(
-                appid=appid,
+                appid=app_id,
                 get_type=get_type,
                 prefix_list=prefix_list,
                 page_num=page_num,

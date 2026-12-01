@@ -7,10 +7,12 @@ from wechat_sdk.core.models import EmptyResponse as EmptyResponse
 
 
 class NotifyRequest(BaseRequest):
-    sub_mchid: Optional[str] = Field(None, description="商圈商户ID。")
+    sub_mch_id: Optional[str] = Field(
+        None, alias="sub_mchid", description="商圈商户ID。"
+    )
     transaction_id: str = Field(description="微信订单号。")
-    appid: Optional[str] = Field(None, description="调用账号的 AppID")
-    openid: Optional[str] = Field(None, description="顾客OpenID。")
+    app_id: Optional[str] = Field(None, alias="appid", description="调用账号的 AppID")
+    open_id: Optional[str] = Field(None, alias="openid", description="顾客OpenID。")
     earn_points: bool = Field(description="是否获得积分。")
     increased_points: int = Field(description="订单新增积分值。")
     points_update_time: str = Field(description="积分更新时间。")

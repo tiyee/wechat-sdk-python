@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI, _legacy_positionals
 from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_business import (
@@ -33,11 +33,12 @@ from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_business import (
 
 
 class DeliverByBusinessAPI(MiniAppAPI):
+    @renamed_keywords(shopid="shop_id")
     @_legacy_positionals("shop_no")
     @validate_request
     def abnormal_confirm(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         waybill_id: str,
         delivery_sign: Optional[str] = None,
@@ -49,8 +50,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于异常件退回商家确认。
 
-        :param shopid: 商家id，由配送公司分配的appkey。
-        :type shopid: str
+        :param shop_id: 商家id，由配送公司分配的appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
         :param waybill_id: 配送单id。
@@ -73,11 +74,11 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/order/confirm_return",
             json=AbnormalConfirmRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 waybill_id=waybill_id,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
                 shop_no=shop_no,
                 remark=remark,
@@ -85,14 +86,15 @@ class DeliverByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(AbnormalConfirmResponse),
         )
 
+    @renamed_keywords(shopid="shop_id", openid="open_id")
     @_legacy_positionals("shop_no")
     @validate_request
     def add_local_order(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         delivery_id: str,
-        openid: str,
+        open_id: str,
         receiver: JSON,
         cargo: JSON,
         order_info: JSON,
@@ -108,14 +110,14 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于添加配送单。
 
-        :param shopid: 商家id，由配送公司分配的appkey。
-        :type shopid: str
+        :param shop_id: 商家id，由配送公司分配的appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成, 不超过128字节。
         :type shop_order_id: str
         :param delivery_id: 配送公司ID。
         :type delivery_id: str
-        :param openid: 下单用户的openid。
-        :type openid: str
+        :param open_id: 下单用户的openid。
+        :type open_id: str
         :param receiver: 收件人信息。
 
             - name（str，姓名，最长不超过256个字符）
@@ -203,10 +205,10 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/order/add",
             json=AddLocalOrderRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 delivery_id=delivery_id,
-                openid=openid,
+                openid=open_id,
                 sender=sender,
                 receiver=receiver,
                 cargo=cargo,
@@ -214,7 +216,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 shop=shop,
                 delivery_token=delivery_token,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
                 shop_no=shop_no,
                 sub_biz_id=sub_biz_id,
@@ -222,11 +224,12 @@ class DeliverByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(AddLocalOrderResponse),
         )
 
+    @renamed_keywords(shopid="shop_id")
     @_legacy_positionals("shop_no")
     @validate_request
     def add_tips(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         waybill_id: str,
         tips: int,
@@ -239,8 +242,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于添加小费。
 
-        :param shopid: 商家id， 由配送公司分配的appkey。
-        :type shopid: str
+        :param shop_id: 商家id， 由配送公司分配的appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
         :param waybill_id: 配送单id。
@@ -265,13 +268,13 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/order/addtips",
             json=AddTipsRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 waybill_id=waybill_id,
                 tips=tips,
                 remark=remark,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
                 shop_no=shop_no,
             ).to_payload(),
@@ -301,10 +304,11 @@ class DeliverByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(BindLocalAccountResponse),
         )
 
+    @renamed_keywords(shopid="shop_id")
     @validate_request
     def cancel_local_order(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         delivery_id: str,
         cancel_reason_id: int,
@@ -318,8 +322,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于取消配送单。
 
-        :param shopid: 商家id， 由配送公司分配的appkey。
-        :type shopid: str
+        :param shop_id: 商家id， 由配送公司分配的appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
         :param delivery_id: 快递公司ID。
@@ -346,7 +350,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/order/cancel",
             json=CancelLocalOrderRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 delivery_id=delivery_id,
                 waybill_id=waybill_id,
@@ -354,7 +358,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 cancel_reason=cancel_reason,
                 shop_no=shop_no,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
             ).to_payload(),
             result_processor=response_parser(CancelLocalOrderResponse),
@@ -400,10 +404,11 @@ class DeliverByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(GetBindAccountResponse),
         )
 
+    @renamed_keywords(shopid="shop_id")
     @validate_request
     def get_local_order(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         delivery_sign: Optional[str] = None,
         *,
@@ -413,8 +418,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于拉取配送单信息。
 
-        :param shopid: 商家id， 由配送公司分配的appkey。
-        :type shopid: str
+        :param shop_id: 商家id， 由配送公司分配的appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
         :param delivery_sign: 用配送公司提供的appSecret加密的校验串，见注意事项。 省略时由 Client 使用 shopid 对应的配送密钥计算。
@@ -433,20 +438,21 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/order/get",
             json=GetLocalOrderRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 shop_no=shop_no,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
             ).to_payload(),
             result_processor=response_parser(GetLocalOrderResponse),
         )
 
+    @renamed_keywords(shopid="shop_id")
     @validate_request
     def mock_update_order(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         order_status: int,
         action_time: int,
@@ -457,8 +463,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于模拟配送公司更新配送单状态。
 
-        :param shopid: 商家id, 必须是 "test_shop_id"。
-        :type shopid: str
+        :param shop_id: 商家id, 必须是 "test_shop_id"。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
         :param order_status: 配送状态。
@@ -479,7 +485,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/test_update_order",
             json=MockUpdateOrderRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 order_status=order_status,
                 action_time=action_time,
@@ -508,14 +514,15 @@ class DeliverByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(OpenDeliveryResponse),
         )
 
+    @renamed_keywords(shopid="shop_id", openid="open_id")
     @_legacy_positionals("sub_biz_id")
     @validate_request
     def pre_add_order(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         delivery_id: str,
-        openid: str,
+        open_id: str,
         receiver: JSON,
         cargo: JSON,
         order_info: JSON,
@@ -530,14 +537,14 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于预下配送单。
 
-        :param shopid: 商家id， 由配送公司分配的appkey。
-        :type shopid: str
+        :param shop_id: 商家id， 由配送公司分配的appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成, 不超过128字节。
         :type shop_order_id: str
         :param delivery_id: 配送公司ID。
         :type delivery_id: str
-        :param openid: 下单用户的openid。
-        :type openid: str
+        :param open_id: 下单用户的openid。
+        :type open_id: str
         :param receiver: 收件人信息。
 
             - name（str，姓名，最长不超过256个字符）
@@ -623,17 +630,17 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/order/pre_add",
             json=PreAddOrderRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 delivery_id=delivery_id,
-                openid=openid,
+                openid=open_id,
                 sender=sender,
                 receiver=receiver,
                 cargo=cargo,
                 order_info=order_info,
                 shop=shop,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
                 shop_no=shop_no,
                 sub_biz_id=sub_biz_id,
@@ -641,10 +648,11 @@ class DeliverByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(PreAddOrderResponse),
         )
 
+    @renamed_keywords(shopid="shop_id")
     @validate_request
     def pre_cancel_order(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         delivery_id: str,
         waybill_id: str,
@@ -658,8 +666,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于预取消配送单。
 
-        :param shopid: 商家id， 由配送公司分配的appkey。
-        :type shopid: str
+        :param shop_id: 商家id， 由配送公司分配的appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
         :param delivery_id: 快递公司ID。
@@ -686,7 +694,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/order/precancel",
             json=PreCancelOrderRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 delivery_id=delivery_id,
                 waybill_id=waybill_id,
@@ -694,16 +702,17 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 cancel_reason=cancel_reason,
                 shop_no=shop_no,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
             ).to_payload(),
             result_processor=response_parser(PreCancelOrderResponse),
         )
 
+    @renamed_keywords(shopid="shop_id")
     @validate_request
     def real_mock_update_order(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         order_status: int,
         action_time: int,
@@ -715,8 +724,8 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于模拟更新配送单状态。
 
-        :param shopid: 商家id。
-        :type shopid: str
+        :param shop_id: 商家id。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
         :param order_status: 配送状态，详见下文。
@@ -739,26 +748,27 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/realmock_update_order",
             json=RealMockUpdateOrderRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 order_status=order_status,
                 action_time=action_time,
                 action_msg=action_msg,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
             ).to_payload(),
             result_processor=response_parser(RealMockUpdateOrderResponse),
         )
 
+    @renamed_keywords(shopid="shop_id", openid="open_id")
     @_legacy_positionals("shop_no")
     @validate_request
     def reorder(
         self,
-        shopid: str,
+        shop_id: str,
         shop_order_id: str,
         delivery_id: str,
-        openid: str,
+        open_id: str,
         receiver: JSON,
         cargo: JSON,
         order_info: JSON,
@@ -774,14 +784,14 @@ class DeliverByBusinessAPI(MiniAppAPI):
 
         该接口用于重新下单。
 
-        :param shopid: 商家id，由配送公司分配的appkey。
-        :type shopid: str
+        :param shop_id: 商家id，由配送公司分配的appkey。
+        :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成, 不超过128字节。
         :type shop_order_id: str
         :param delivery_id: 配送公司ID。
         :type delivery_id: str
-        :param openid: 下单用户的openid。
-        :type openid: str
+        :param open_id: 下单用户的openid。
+        :type open_id: str
         :param receiver: 收件人信息。
 
             - name（str，姓名，最长不超过256个字符）
@@ -869,10 +879,10 @@ class DeliverByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/local/business/order/readd",
             json=ReorderRequest(
-                shopid=shopid,
+                shopid=shop_id,
                 shop_order_id=shop_order_id,
                 delivery_id=delivery_id,
-                openid=openid,
+                openid=open_id,
                 sender=sender,
                 receiver=receiver,
                 cargo=cargo,
@@ -880,7 +890,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
                 shop=shop,
                 delivery_token=delivery_token,
                 delivery_sign=self.client._delivery_signature(
-                    shopid, shop_order_id, delivery_sign
+                    shop_id, shop_order_id, delivery_sign
                 ),
                 shop_no=shop_no,
                 sub_biz_id=sub_biz_id,

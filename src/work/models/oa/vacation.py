@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -16,7 +16,7 @@ class GetcorpconfResponse(StatusResponse):
 class GetuservacationquotaBody(TypedDict, total=False):
     """获取成员假期余额的 JSON 业务字段。"""
 
-    userid: Required[str]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetuservacationquotaResponse(StatusResponse):
@@ -28,8 +28,8 @@ class GetuservacationquotaResponse(StatusResponse):
 class SetoneuserquotaBody(TypedDict, total=False):
     """修改成员假期余额的 JSON 业务字段。"""
 
-    userid: Required[str]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
     vacation_id: Required[int]
-    leftduration: Required[int]
+    left_duration: Required[Annotated[int, Field(alias="leftduration")]]
     time_attr: Required[int]
     remarks: str

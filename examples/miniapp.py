@@ -44,8 +44,8 @@ def main() -> None:
             app_key="sandbox-key",
             http_client=http,
         ) as client:
-            login = client.user_login.code2_session("login-code")
-            user = login.openid
+            login = client.user_login.code_to_session("login-code")
+            user = login.open_id
             client.mp_message_management.subscribe_message.send_message(
                 "demo-template", user, {"thing1": {"value": "已发货"}}
             )
@@ -58,7 +58,7 @@ def main() -> None:
                 "demo-env", job.job_id
             )
             delivery = client.express.express_by_business.get_order(
-                "order-1", "SF", openid=user
+                "order-1", "SF", open_id=user
             )
             balance = client.virtual_payment.query_user_balance(
                 user,

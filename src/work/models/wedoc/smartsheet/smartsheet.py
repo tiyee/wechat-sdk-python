@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class AddFieldGroupBody(TypedDict, total=False):
     """添加编组的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     name: Required[str]
     children: list[JSONObject]
@@ -25,7 +25,7 @@ class AddFieldGroupResponse(StatusResponse):
 class AddFieldsBody(TypedDict, total=False):
     """添加字段的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     fields: Required[list[JSONValue]]
 
@@ -39,7 +39,7 @@ class AddFieldsResponse(StatusResponse):
 class AddRecordsBody(TypedDict, total=False):
     """添加记录的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     key_type: JSONValue
     records: Required[list[JSONValue]]
@@ -56,7 +56,7 @@ class AddRecordsResponse(StatusResponse):
 class AddSheetBody(TypedDict, total=False):
     """添加子表的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     properties: JSONObject
 
 
@@ -69,7 +69,7 @@ class AddSheetResponse(StatusResponse):
 class AddViewBody(TypedDict, total=False):
     """添加视图的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     view_title: Required[str]
     view_type: Required[str]
@@ -86,7 +86,7 @@ class AddViewResponse(StatusResponse):
 class DeleteFieldGroupsBody(TypedDict, total=False):
     """删除编组的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     field_group_ids: Required[list[JSONValue]]
 
@@ -94,7 +94,7 @@ class DeleteFieldGroupsBody(TypedDict, total=False):
 class DeleteFieldsBody(TypedDict, total=False):
     """删除字段的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     field_ids: Required[list[str]]
 
@@ -102,7 +102,7 @@ class DeleteFieldsBody(TypedDict, total=False):
 class DeleteRecordsBody(TypedDict, total=False):
     """删除记录的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     record_ids: Required[list[JSONValue]]
 
@@ -110,14 +110,14 @@ class DeleteRecordsBody(TypedDict, total=False):
 class DeleteSheetBody(TypedDict, total=False):
     """删除子表的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
 
 
 class DeleteViewsBody(TypedDict, total=False):
     """删除视图的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     view_ids: Required[list[JSONValue]]
 
@@ -125,7 +125,7 @@ class DeleteViewsBody(TypedDict, total=False):
 class GetFieldGroupsBody(TypedDict, total=False):
     """获取编组的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     offset: int
     limit: int
@@ -143,7 +143,7 @@ class GetFieldGroupsResponse(StatusResponse):
 class GetFieldsBody(TypedDict, total=False):
     """查询字段的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     offset: int
     limit: int
@@ -162,7 +162,7 @@ class GetFieldsResponse(StatusResponse):
 class GetRecordsBody(TypedDict, total=False):
     """查询记录的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     view_id: str
     record_ids: list[JSONValue]
@@ -186,7 +186,7 @@ class GetRecordsResponse(StatusResponse):
 class GetSheetBody(TypedDict, total=False):
     """查询子表的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: str
     need_all_type_sheet: bool
 
@@ -200,7 +200,7 @@ class GetSheetResponse(StatusResponse):
 class GetViewsBody(TypedDict, total=False):
     """查询视图的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     view_ids: list[JSONValue]
     offset: int
@@ -219,7 +219,7 @@ class GetViewsResponse(StatusResponse):
 class UpdateFieldGroupBody(TypedDict, total=False):
     """更新编组的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     field_group_id: Required[str]
     name: str
@@ -235,7 +235,7 @@ class UpdateFieldGroupResponse(StatusResponse):
 class UpdateFieldsBody(TypedDict, total=False):
     """更新字段的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     fields: Required[list[JSONValue]]
 
@@ -249,7 +249,7 @@ class UpdateFieldsResponse(StatusResponse):
 class UpdateRecordsBody(TypedDict, total=False):
     """更新记录的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     key_type: JSONValue
     records: Required[list[JSONValue]]
@@ -266,14 +266,14 @@ class UpdateRecordsResponse(StatusResponse):
 class UpdateSheetBody(TypedDict, total=False):
     """更新子表的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     properties: JSONObject
 
 
 class UpdateViewBody(TypedDict, total=False):
     """更新视图的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     view_id: Required[str]
     view_title: str

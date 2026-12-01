@@ -1,7 +1,7 @@
 from typing import Optional
 
 from wechat_sdk.core.models import JSONObject
-from wechat_sdk.core.request import fields, validate_request
+from wechat_sdk.core.request import fields, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.hr import (
@@ -31,13 +31,14 @@ class HrAPI(WorkAPI):
             result_processor=response_parser(StaffFieldsResponse),
         )
 
+    @renamed_keywords(userid="user_id", fieldids="field_ids")
     @validate_request
     def get_staff_info(
         self,
         *,
-        userid: str,
+        user_id: str,
         get_all: Optional[bool] = None,
-        fieldids: Optional[list[JSONObject]] = None,
+        field_ids: Optional[list[JSONObject]] = None,
     ) -> GetStaffInfoResponse:
         """接口英文名：get_staff_info
 
@@ -45,30 +46,33 @@ class HrAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :type userid: str
-        :param get_all: 取得全部字段时传 True，否则需提供 fieldids。
+        :type user_id: str
+        :param get_all: 取得全部字段时传 True，否则需提供 field_ids。
         :type get_all: Optional[bool]
-        :type fieldids: Optional[list[JSONObject]]
+        :type field_ids: Optional[list[JSONObject]]
         :returns: GetStaffInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetStaffInfoResponse
 
         https://developer.work.weixin.qq.com/document/path/99132
         """
-        if not get_all and not fieldids:
-            raise ValueError("Provide fieldids or request all fields with get_all=True")
+        if not get_all and not field_ids:
+            raise ValueError(
+                "Provide field_ids or request all fields with get_all=True"
+            )
         return self._request(
             "POST",
             "/cgi-bin/hr/get_staff_info",
-            json=fields(userid=userid, get_all=get_all, fieldids=fieldids),
+            json=fields(userid=user_id, get_all=get_all, fieldids=field_ids),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(GetStaffInfoResponse),
         )
 
+    @renamed_keywords(userid="user_id")
     @validate_request
     def update_staff_info(
         self,
         *,
-        userid: str,
+        user_id: str,
         update_items: Optional[list[JSONObject]] = None,
         remove_items: Optional[list[JSONObject]] = None,
         insert_items: Optional[list[JSONObject]] = None,
@@ -79,7 +83,7 @@ class HrAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :type userid: str
+        :type user_id: str
         :type update_items: Optional[list[JSONObject]]
         :type remove_items: Optional[list[JSONObject]]
         :type insert_items: Optional[list[JSONObject]]
@@ -96,7 +100,7 @@ class HrAPI(WorkAPI):
             "POST",
             "/cgi-bin/hr/update_staff_info",
             json=fields(
-                userid=userid,
+                userid=user_id,
                 update_items=update_items,
                 remove_items=remove_items,
                 insert_items=insert_items,

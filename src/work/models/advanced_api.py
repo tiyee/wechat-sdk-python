@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -15,8 +17,8 @@ class CreateOrderBody(TypedDict, total=False):
     """为企业下单购买高级接口的 JSON 业务字段。"""
 
     advanced_api_type: JSONValue
-    custom_corpid: Required[JSONValue]
-    buyer_userid: Required[JSONValue]
+    custom_corp_id: Required[Annotated[JSONValue, Field(alias="custom_corpid")]]
+    buyer_user_id: Required[Annotated[JSONValue, Field(alias="buyer_userid")]]
     order_type: JSONValue
     chat_archive_api: JSONObject
     doc_archive_api: JSONObject
@@ -32,7 +34,7 @@ class GetCorpBuyInfoBody(TypedDict, total=False):
     """获取企业已购信息的 JSON 业务字段。"""
 
     advanced_api_type: Required[JSONValue]
-    custom_corpid: Required[JSONValue]
+    custom_corp_id: Required[Annotated[JSONValue, Field(alias="custom_corpid")]]
 
 
 class GetCorpBuyInfoResponse(StatusResponse):
@@ -61,7 +63,7 @@ class GetOrderResponse(StatusResponse):
 class ListOrderBody(TypedDict, total=False):
     """获取订单列表的 JSON 业务字段。"""
 
-    custom_corpid: JSONValue
+    custom_corp_id: Annotated[JSONValue, Field(alias="custom_corpid")]
     start_time: JSONValue
     end_time: JSONValue
     advanced_api_type: Required[JSONValue]
@@ -82,5 +84,5 @@ class ListOrderResponse(StatusResponse):
 class SubmitPayBody(TypedDict, total=False):
     """使用余额支付订单的 JSON 业务字段。"""
 
-    payer_userid: Required[JSONValue]
+    payer_user_id: Required[Annotated[JSONValue, Field(alias="payer_userid")]]
     order_id: Required[JSONValue]

@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.nontaxpay import (
     NonTaxDownloadBillRequest,
@@ -404,6 +404,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
             result_processor=response_parser(NonTaxRefundResponse),
         )
 
+    @renamed_keywords(openid="open_id", app_appid="app_app_id")
     @validate_request
     def non_tax_unified_order(
         self,
@@ -420,14 +421,14 @@ class NonTaxPayAPI(OfficialAccountAPI):
         service_id: Optional[int] = None,
         bank_id: Optional[str] = None,
         bank_account: Optional[str] = None,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         return_url: Optional[str] = None,
         order_no: Optional[str] = None,
         payment_notice_no: Optional[str] = None,
         payment_notice_type: Optional[int] = None,
         user_name: Optional[str] = None,
         payment_expire_date: Optional[str] = None,
-        app_appid: Optional[str] = None,
+        app_app_id: Optional[str] = None,
         trade_type: Optional[str] = "JSAPI",
         auto_call_pay: Optional[bool] = None,
     ) -> NonTaxUnifiedOrderResponse:
@@ -467,8 +468,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type bank_id: Optional[str]
         :param bank_account: 清分银行账号（不使用清分机制的不用填）。
         :type bank_account: Optional[str]
-        :param openid: 用户标识。
-        :type openid: Optional[str]
+        :param open_id: 用户标识。
+        :type open_id: Optional[str]
         :param return_url: 支付中间页支付完成后跳转的页面（小程序下单非必填，其他必填）。
         :type return_url: Optional[str]
         :param order_no: 订单号。
@@ -481,8 +482,8 @@ class NonTaxPayAPI(OfficialAccountAPI):
         :type user_name: Optional[str]
         :param payment_expire_date: 限缴日期，格式YYYYMMDD。
         :type payment_expire_date: Optional[str]
-        :param app_appid: app的appid，app下单时必填。
-        :type app_appid: Optional[str]
+        :param app_app_id: app的appid，app下单时必填。
+        :type app_app_id: Optional[str]
         :param trade_type: 默认是JSAPI类型，非微信浏览器的H5下单请填MWEB。
         :type trade_type: Optional[str]
         :param auto_call_pay: 支付中间页/小程序是否自动调起支付。
@@ -503,7 +504,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 bank_id=bank_id,
                 bank_account=bank_account,
                 mch_id=self.client.mch_id,
-                openid=openid,
+                openid=open_id,
                 desc=desc,
                 fee=fee,
                 return_url=return_url,
@@ -519,7 +520,7 @@ class NonTaxPayAPI(OfficialAccountAPI):
                 payment_notice_create_time=payment_notice_create_time,
                 payment_expire_date=payment_expire_date,
                 scene=scene,
-                app_appid=app_appid,
+                app_appid=app_app_id,
                 trade_type=trade_type,
                 auto_call_pay=auto_call_pay,
             ).to_payload(),

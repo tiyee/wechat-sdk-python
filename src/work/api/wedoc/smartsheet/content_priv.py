@@ -20,7 +20,7 @@ class ContentPrivAPI(WorkAPI):
 
         该接口用于新增智能表格指定成员额外权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateRuleBody]
         :returns: CreateRuleResponse 对象，保留微信返回的业务字段。
         :rtype: CreateRuleResponse
@@ -39,7 +39,7 @@ class ContentPrivAPI(WorkAPI):
 
         该接口用于删除智能表格指定成员额外权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteRuleBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -60,7 +60,7 @@ class ContentPrivAPI(WorkAPI):
 
         该接口用于查询智能表格子表权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetSheetPrivBody]
         :returns: GetSheetPrivResponse 对象，保留微信返回的业务字段。
         :rtype: GetSheetPrivResponse
@@ -79,7 +79,7 @@ class ContentPrivAPI(WorkAPI):
 
         该接口用于更新智能表格指定成员额外权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModRuleMemberBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -100,7 +100,7 @@ class ContentPrivAPI(WorkAPI):
 
         该接口用于更新智能表格子表权限。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateSheetPrivBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

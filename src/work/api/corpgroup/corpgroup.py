@@ -1,6 +1,8 @@
 from typing_extensions import Unpack
 
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.api.corpgroup.batch import BatchAPI
 from wechat_sdk.work.api.corpgroup.corp import CorpAPI
@@ -32,7 +34,7 @@ class CorpgroupAPI(WorkAPI):
 
         该接口用于获取下级企业加入的上下游。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetCorpSharedChainListBody]
         :returns: GetCorpSharedChainListResponse 对象，保留微信返回的业务字段。
         :rtype: GetCorpSharedChainListResponse
@@ -42,16 +44,17 @@ class CorpgroupAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/corpgroup/get_corp_shared_chain_list",
-            json=fields,
+            json=wire_body(GetCorpSharedChainListBody, fields),
             result_processor=response_parser(GetCorpSharedChainListResponse),
         )
 
-    def getresult(self, *, jobid: str) -> GetresultResponse:
+    @renamed_keywords(jobid="job_id")
+    def get_result(self, *, job_id: str) -> GetresultResponse:
         """接口英文名：getresult
 
         该接口用于获取异步任务结果。
 
-        :type jobid: str
+        :type job_id: str
         :returns: GetresultResponse 对象，保留微信返回的业务字段。
         :rtype: GetresultResponse
 
@@ -60,7 +63,7 @@ class CorpgroupAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/corpgroup/getresult",
-            params={"jobid": jobid},
+            params={"jobid": job_id},
             result_processor=response_parser(GetresultResponse),
         )
 
@@ -71,7 +74,7 @@ class CorpgroupAPI(WorkAPI):
 
         该接口用于批量导入上下游联系人。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ImportChainContactBody]
         :returns: ImportChainContactResponse 对象，保留微信返回的业务字段。
         :rtype: ImportChainContactResponse
@@ -85,14 +88,14 @@ class CorpgroupAPI(WorkAPI):
             result_processor=response_parser(ImportChainContactResponse),
         )
 
-    def unionid_to_external_userid(
+    def union_id_to_external_user_id(
         self, **fields: Unpack[UnionidToExternalUseridBody]
     ) -> UnionidToExternalUseridResponse:
         """接口英文名：unionid_to_external_userid
 
         该接口用于将 unionid 转换为上下游已添加客户的 external_userid。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UnionidToExternalUseridBody]
         :returns: UnionidToExternalUseridResponse 对象，保留微信返回的业务字段。
         :rtype: UnionidToExternalUseridResponse
@@ -106,14 +109,14 @@ class CorpgroupAPI(WorkAPI):
             result_processor=response_parser(UnionidToExternalUseridResponse),
         )
 
-    def unionid_to_pending_id(
+    def union_id_to_pending_id(
         self, **fields: Unpack[UnionidToPendingIdBody]
     ) -> UnionidToPendingIdResponse:
         """接口英文名：unionid_to_pending_id
 
         该接口用于unionid查询pending_id。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UnionidToPendingIdBody]
         :returns: UnionidToPendingIdResponse 对象，保留微信返回的业务字段。
         :rtype: UnionidToPendingIdResponse
@@ -126,3 +129,7 @@ class CorpgroupAPI(WorkAPI):
             json=self._checked_body(UnionidToPendingIdBody, fields),
             result_processor=response_parser(UnionidToPendingIdResponse),
         )
+
+    getresult = get_result
+    unionid_to_external_userid = union_id_to_external_user_id
+    unionid_to_pending_id = union_id_to_pending_id

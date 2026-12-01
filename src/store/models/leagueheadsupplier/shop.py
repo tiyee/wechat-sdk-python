@@ -268,7 +268,9 @@ class GetProductDetailItemShop(BaseResponse):
 
 
 class GetProductDetailItem(BaseResponse):
-    shop_appid: Optional[str] = Field(None, description="所属小店appid")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="所属小店appid"
+    )
     product_id: Optional[int] = Field(None, description="商品id")
     product_info: Optional[GetProductDetailItemProductInfo] = Field(
         None, description="商品信息"
@@ -354,7 +356,9 @@ class GetProductDetailProductShop(BaseResponse):
 
 
 class GetProductDetailProduct(BaseResponse):
-    shop_appid: Optional[str] = Field(None, description="小店 AppID")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="小店 AppID"
+    )
     product_id: Optional[int] = Field(None, description="商品标识")
     product_info: Optional[GetProductDetailProductProductInfo] = Field(
         None, description="商品信息"
@@ -369,7 +373,9 @@ class GetProductDetailResponse(BaseResponse):
 
 class GetSubscribeProductSubscribeInfoList(BaseResponse):
     product_id: Optional[int] = Field(None, description="商品id")
-    shop_appid: Optional[str] = Field(None, description="店铺AppID")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="店铺AppID"
+    )
 
 
 class GetSubscribeProductResponse(BaseResponse):
@@ -411,7 +417,7 @@ class LeagueGetProductActivityInfoResponse(BaseResponse):
 
 
 class GetProductDetailRequest(BaseRequest):
-    shop_appid: str = Field(description="机构商品 所属小店appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="机构商品 所属小店appid。")
     product_id: int = Field(description="商品id。")
 
 
@@ -436,4 +442,4 @@ class UnsubscribeProductRequest(BaseRequest):
 
 class LeagueGetProductActivityInfoRequest(BaseRequest):
     product_id: int = Field(description="商品ID，必填。")
-    shop_appid: str = Field(description="所属小店appid，必填。")
+    shop_app_id: str = Field(alias="shop_appid", description="所属小店appid，必填。")

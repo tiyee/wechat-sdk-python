@@ -34,7 +34,7 @@ class GetLocalProductListResponse(BaseResponse):
 
 
 class GetLocalProductOnlineDataVerifyPage(BaseResponse):
-    appid: Optional[str] = Field(None, description="小程序appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序appid")
     path: Optional[str] = Field(None, description="小程序path")
 
 

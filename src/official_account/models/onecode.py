@@ -43,7 +43,9 @@ class IntpMarketCodeCodeActiveQueryResponse(BaseResponse):
     activity_name: Optional[str] = Field(None, description="活动名称")
     product_brand: Optional[str] = Field(None, description="商品品牌")
     product_title: Optional[str] = Field(None, description="商品标题")
-    wxa_appid: Optional[str] = Field(None, description="小程序的appid")
+    wxa_app_id: Optional[str] = Field(
+        None, alias="wxa_appid", description="小程序的appid"
+    )
     wxa_path: Optional[str] = Field(None, description="小程序的path")
     wxa_type: Optional[int] = Field(None, description="小程序版本")
     code_start: Optional[int] = Field(
@@ -63,7 +65,9 @@ class IntpMarketCodeTicketToCodeResponse(BaseResponse):
     activity_name: Optional[str] = Field(None, description="活动名称")
     product_brand: Optional[str] = Field(None, description="商品品牌")
     product_title: Optional[str] = Field(None, description="商品标题")
-    wxa_appid: Optional[str] = Field(None, description="小程序的appid")
+    wxa_app_id: Optional[str] = Field(
+        None, alias="wxa_appid", description="小程序的appid"
+    )
     wxa_path: Optional[str] = Field(None, description="小程序的path")
     code_start: Optional[int] = Field(
         None, description="激活码段的起始位,如0（包含该值）"
@@ -110,7 +114,9 @@ class IntpMarketCodeCodeActiveRequest(BaseRequest):
         description="商品标题,数据分析商品区分依据，请规范命名。"
     )
     product_code: str = Field(description="商品条码,EAN商品条码，请规范填写。")
-    wxa_appid: str = Field(description="小程序的appid,扫码跳转小程序的appid。")
+    wxa_app_id: str = Field(
+        alias="wxa_appid", description="小程序的appid,扫码跳转小程序的appid。"
+    )
     wxa_path: str = Field(description="小程序的path,扫码跳转小程序的path。")
     wxa_type: Optional[int] = Field(
         0, description="小程序版本,默认为0正式版，开发版为1，体验版为2。"
@@ -139,5 +145,5 @@ class IntpMarketCodeCodeActiveQueryRequest(BaseRequest):
 
 
 class IntpMarketCodeTicketToCodeRequest(BaseRequest):
-    openid: str = Field(description="用户的openid。")
+    open_id: str = Field(alias="openid", description="用户的openid。")
     code_ticket: str = Field(description="跳转时带上的code_ticket参数。")

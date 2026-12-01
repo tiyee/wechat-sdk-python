@@ -13,12 +13,12 @@ from wechat_sdk.work.models.kf.customer import (
 
 
 class CustomerAPI(WorkAPI):
-    def batchget(self, **fields: Unpack[BatchgetBody]) -> BatchgetResponse:
+    def batch_get(self, **fields: Unpack[BatchgetBody]) -> BatchgetResponse:
         """接口英文名：batchget
 
         该接口用于获取客户基础信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchgetBody]
         :returns: BatchgetResponse 对象，保留微信返回的业务字段。
         :rtype: BatchgetResponse
@@ -39,7 +39,7 @@ class CustomerAPI(WorkAPI):
 
         该接口用于为客户取消推荐。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelUpgradeServiceBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -74,7 +74,7 @@ class CustomerAPI(WorkAPI):
 
         该接口用于为客户升级为专员或客户群服务。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpgradeServiceBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -87,3 +87,5 @@ class CustomerAPI(WorkAPI):
             json=self._checked_body(UpgradeServiceBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    batchget = batch_get

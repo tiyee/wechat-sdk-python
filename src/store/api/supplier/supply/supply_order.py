@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.supplier.supply.supply_order import (
@@ -14,13 +14,14 @@ from wechat_sdk.store.models.supplier.supply.supply_order import (
 
 
 class SupplyOrderAPI(StoreAPI):
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
     def supply_order_list(
         self,
         *,
         create_time_range: Optional[JSON] = None,
         status: Optional[int] = None,
-        shop_appid: Optional[str] = None,
+        shop_app_id: Optional[str] = None,
         page_info: Optional[JSON] = None,
         order_id: Optional[str] = None,
         update_time_range: Optional[JSON] = None,
@@ -37,8 +38,8 @@ class SupplyOrderAPI(StoreAPI):
         :type create_time_range: Optional[JSON]
         :param status: 供货单状态，具体枚举值请参考下文。
         :type status: Optional[int]
-        :param shop_appid: 商家appid。
-        :type shop_appid: Optional[str]
+        :param shop_app_id: 商家appid。
+        :type shop_app_id: Optional[str]
         :param page_info: 分页参数，上一页请求返回。
 
             - offset（数值，游标，从0开始）
@@ -65,7 +66,7 @@ class SupplyOrderAPI(StoreAPI):
             json=SupplyOrderListRequest(
                 create_time_range=create_time_range,
                 status=status,
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 page_info=page_info,
                 order_id=order_id,
                 update_time_range=update_time_range,

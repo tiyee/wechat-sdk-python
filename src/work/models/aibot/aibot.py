@@ -1,8 +1,9 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
+from wechat_sdk.core.models import JSONObject
 from wechat_sdk.core.models import StatusResponse as StatusResponse
 from wechat_sdk.work.models.credentials import BotTokenResponse as BotTokenResponse
 
@@ -48,7 +49,7 @@ class UploadMediaInitBody(TypedDict, total=False):
     """上传初始化的 JSON 业务字段。"""
 
     type: Required[str]
-    filename: Required[str]
+    file_name: Required[Annotated[str, Field(alias="filename")]]
     total_size: Required[int]
     total_chunks: Required[int]
     md5: str
@@ -60,3 +61,12 @@ class UploadMediaInitResponse(StatusResponse):
     upload_id: Optional[str] = Field(
         None, description="本次上传操作的 ID，用于后续分片上传和完成上传"
     )
+
+
+class ResponseBody(TypedDict, total=False):
+    """智能机器人回复消息的顶层请求字段。"""
+
+    msg_type: Annotated[str, Field(alias="msgtype")]
+    markdown: JSONObject
+    template_card: JSONObject
+    to_ai_assistant: JSONObject

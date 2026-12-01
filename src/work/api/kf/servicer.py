@@ -1,5 +1,6 @@
 from typing_extensions import Unpack
 
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.kf.servicer import (
@@ -17,7 +18,7 @@ class ServicerAPI(WorkAPI):
 
         该接口用于添加接待人员。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddBody]
         :returns: AddResponse 对象，保留微信返回的业务字段。
         :rtype: AddResponse
@@ -36,7 +37,7 @@ class ServicerAPI(WorkAPI):
 
         该接口用于删除接待人员。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DelBody]
         :returns: DelResponse 对象，保留微信返回的业务字段。
         :rtype: DelResponse
@@ -50,12 +51,13 @@ class ServicerAPI(WorkAPI):
             result_processor=response_parser(DelResponse),
         )
 
-    def list(self, *, open_kfid: str) -> ListResponse:
+    @renamed_keywords(open_kfid="open_kf_id")
+    def list(self, *, open_kf_id: str) -> ListResponse:
         """接口英文名：list
 
         该接口用于获取接待人员列表。
 
-        :type open_kfid: str
+        :type open_kf_id: str
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
 
@@ -64,6 +66,6 @@ class ServicerAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/kf/servicer/list",
-            params={"open_kfid": open_kfid},
+            params={"open_kfid": open_kf_id},
             result_processor=response_parser(ListResponse),
         )

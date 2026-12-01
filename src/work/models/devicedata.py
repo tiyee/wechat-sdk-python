@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -39,16 +41,18 @@ class GetAccesscontrolDataBody(TypedDict, total=False):
     end_time: Required[int]
     data_filter_type: Required[int]
     device_sn_list: list[JSONValue]
-    open_userid_list: list[JSONValue]
+    open_user_id_list: Annotated[list[JSONValue], Field(alias="open_userid_list")]
     cursor: str
     limit: JSONValue
-    agentid: int
+    agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class GetAccesscontrolDataResponse(StatusResponse):
     """获取门禁通行原始数据的返回字段。"""
 
-    accesscontrol_data: JSONValue = Field(None, description="门禁通行数据")
+    access_control_data: JSONValue = Field(
+        None, alias="accesscontrol_data", description="门禁通行数据"
+    )
     next_cursor: JSONValue = Field(
         None,
         description="分页游标，用于实现分页拉取，拉取下一页数据时需将前一页next_cursor填入请求cursor",
@@ -73,7 +77,7 @@ class GetAccesscontrolRuleResponse(StatusResponse):
 class GetAuthInfoBody(TypedDict, total=False):
     """获取硬件授权结果的 JSON 业务字段。"""
 
-    agentid: int
+    agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class GetAuthInfoResponse(StatusResponse):
@@ -92,13 +96,13 @@ class GetCheckinDataBody(TypedDict, total=False):
     device_sn_list: list[JSONValue]
     cursor: str
     limit: JSONValue
-    agentid: int
+    agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class GetCheckinDataResponse(StatusResponse):
     """获取考勤打卡原始数据的返回字段。"""
 
-    checkindata: JSONValue = Field(None, description="打卡数据")
+    check_in_data: JSONValue = Field(None, alias="checkindata", description="打卡数据")
     next_cursor: JSONValue = Field(
         None,
         description="分页游标，用于实现分页拉取，拉取下一页数据时需将前一页next_cursor填入请求cursor",
@@ -113,10 +117,10 @@ class GetTemperatureDataBody(TypedDict, total=False):
     end_time: Required[int]
     data_filter_type: Required[int]
     device_sn_list: list[JSONValue]
-    open_userid_list: list[JSONValue]
+    open_user_id_list: Annotated[list[JSONValue], Field(alias="open_userid_list")]
     cursor: str
     limit: JSONValue
-    agentid: int
+    agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class GetTemperatureDataResponse(StatusResponse):

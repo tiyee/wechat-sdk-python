@@ -97,7 +97,7 @@ class InsuranceFreightApplyPayRequest(BaseRequest):
 
 
 class InsuranceFreightClaimRequest(BaseRequest):
-    openid: str = Field(description="买家openid，与投保保持一致。")
+    open_id: str = Field(alias="openid", description="买家openid，与投保保持一致。")
     order_no: str = Field(description="微信支付单号，与投保保持一致。")
     refund_delivery_no: str = Field(description="退款运单号，理赔退款运单号唯一。")
     refund_company: str = Field(description="退款快递公司。")
@@ -108,7 +108,9 @@ class InsuranceFreightCreateChargeIdRequest(BaseRequest):
 
 
 class InsuranceFreightCreateOrderRequest(BaseRequest):
-    openid: str = Field(description="买家openid，必须和理赔openid一致。")
+    open_id: str = Field(
+        alias="openid", description="买家openid，必须和理赔openid一致。"
+    )
     order_no: str = Field(description="微信支付单号，一个微信支付单号只能投保一次。")
     pay_time: int = Field(description="微信支付时间，秒级时间戳，时间误差3天内。")
     pay_amount: int = Field(description="微信支付金额（单位：分）。")
@@ -123,7 +125,9 @@ class InsuranceFreightCreateOrderRequest(BaseRequest):
 
 
 class InsuranceFreightGetOrderListRequest(BaseRequest):
-    openid: Optional[str] = Field(None, description="买家openid，与投保理赔保持一致。")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="买家openid，与投保理赔保持一致。"
+    )
     order_no: Optional[str] = Field(
         None, description="微信支付单号，与投保理赔保持一致。"
     )

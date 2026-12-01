@@ -20,7 +20,7 @@ class WaitingroomAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetCurrentUserListBody]
         :returns: GetCurrentUserListResponse 对象，保留微信返回的业务字段。
         :rtype: GetCurrentUserListResponse
@@ -42,7 +42,7 @@ class WaitingroomAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUserListBody]
         :returns: GetUserListResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserListResponse

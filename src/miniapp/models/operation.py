@@ -37,16 +37,19 @@ class RealTimeLogSearchParams(BaseRequest):
     limit: Optional[int] = Field(
         20, ge=0, description="返回的数据条数，用作分页，默认为20"
     )
-    traceId: Optional[str] = Field(
+    trace_id: Optional[str] = Field(
         None,
+        alias="traceId",
         description="小程序启动的唯一ID，按 TraceId 查询会展示该次小程序启动过程的所有页面的日志",
     )
     url: Optional[str] = Field(
         None, description="小程序页面路径，例如pages/index/index"
     )
     id: Optional[str] = Field(None, description="用户微信号或者OpenId")
-    filterMsg: Optional[str] = Field(
-        None, description="开发者通过setFileterMsg/addFilterMsg指定的 filterMsg 字段"
+    filter_msg: Optional[str] = Field(
+        None,
+        alias="filterMsg",
+        description="开发者通过setFileterMsg/addFilterMsg指定的 filterMsg 字段",
     )
     level: Optional[Literal[2, 4, 8]] = Field(
         None, description="最低日志等级，2 表示 Info，4 表示 Warn，8 表示 Error"
@@ -71,12 +74,16 @@ class GetFeedbackList(BaseResponse):
     create_time: Optional[int] = Field(None, description="创建时间")
     content: Optional[str] = Field(None, description="用户反馈内容")
     phone: Optional[Union[str, int]] = Field(None, description="联系方式：手机或邮箱")
-    openid: Optional[str] = Field(None, description="用户在当前应用的 OpenID")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户在当前应用的 OpenID"
+    )
     nickname: Optional[str] = Field(None, description="反馈用户昵称")
     head_url: Optional[str] = Field(None, description="反馈用户头像")
     type: Optional[int] = Field(None, description="业务类型")
-    mediaIds: Optional[list[JSONValue]] = Field(None, description="图片实体id")
-    systemInfo: Optional[str] = Field(None, description="系统信息")
+    media_ids: Optional[list[JSONValue]] = Field(
+        None, alias="mediaIds", description="图片实体id"
+    )
+    system_info: Optional[str] = Field(None, alias="systemInfo", description="系统信息")
 
 
 class GetFeedbackResponse(BaseResponse):
@@ -107,21 +114,31 @@ class GetGrayReleasePlanResponse(BaseResponse):
 
 
 class GetJsErrDetailData(BaseResponse):
-    Count: Optional[str] = Field(None, description="数量")
-    sdkVersion: Optional[str] = Field(None, description="基础库版本")
-    ClientVersion: Optional[str] = Field(None, description="客户端版本")
-    errorStackMd5: Optional[str] = Field(None, description="错误堆栈的 MD5 摘要")
-    TimeStamp: Optional[str] = Field(None, description="时间戳")
-    appVersion: Optional[str] = Field(None, description="应用版本")
-    errorMsgMd5: Optional[str] = Field(None, description="错误消息的 MD5 摘要")
-    errorMsg: Optional[str] = Field(None, description="错误消息")
-    errorStack: Optional[str] = Field(None, description="错误堆栈")
-    Ds: Optional[str] = Field(None, description="日期")
-    OsName: Optional[str] = Field(None, description="操作系统名称")
-    openId: Optional[str] = Field(None, description="用户的 OpenID")
+    count: Optional[str] = Field(None, alias="Count", description="数量")
+    sdk_version: Optional[str] = Field(
+        None, alias="sdkVersion", description="基础库版本"
+    )
+    client_version: Optional[str] = Field(
+        None, alias="ClientVersion", description="客户端版本"
+    )
+    error_stack_md5: Optional[str] = Field(
+        None, alias="errorStackMd5", description="错误堆栈的 MD5 摘要"
+    )
+    time_stamp: Optional[str] = Field(None, alias="TimeStamp", description="时间戳")
+    app_version: Optional[str] = Field(None, alias="appVersion", description="应用版本")
+    error_msg_md5: Optional[str] = Field(
+        None, alias="errorMsgMd5", description="错误消息的 MD5 摘要"
+    )
+    error_msg: Optional[str] = Field(None, alias="errorMsg", description="错误消息")
+    error_stack: Optional[str] = Field(None, alias="errorStack", description="错误堆栈")
+    ds: Optional[str] = Field(None, alias="Ds", description="日期")
+    os_name: Optional[str] = Field(None, alias="OsName", description="操作系统名称")
+    open_id: Optional[str] = Field(None, alias="openId", description="用户的 OpenID")
     pluginversion: Optional[str] = Field(None, description="插件版本")
-    appId: Optional[str] = Field(None, description="应用的 AppID")
-    DeviceModel: Optional[str] = Field(None, description="设备型号")
+    app_id: Optional[str] = Field(None, alias="appId", description="应用的 AppID")
+    device_model: Optional[str] = Field(
+        None, alias="DeviceModel", description="设备型号"
+    )
     source: Optional[str] = Field(None, description="错误来源")
     route: Optional[str] = Field(None, description="发生错误的页面路径")
     nickname: Optional[str] = Field(None, description="昵称")
@@ -129,27 +146,43 @@ class GetJsErrDetailData(BaseResponse):
 
 class GetJsErrDetailResponse(BaseResponse):
     data: Optional[list[GetJsErrDetailData]] = Field(None, description="错误列表")
-    totalCount: Optional[JSONNumber] = Field(None, ge=0, description="总条数")
+    total_count: Optional[JSONNumber] = Field(
+        None, alias="totalCount", ge=0, description="总条数"
+    )
     success: Optional[bool] = Field(None, description="是否成功")
-    openid: Optional[str] = Field(None, description="用户在当前应用的 OpenID")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户在当前应用的 OpenID"
+    )
 
 
 class GetJsErrListData(BaseResponse):
-    errorMsgMd5: Optional[str] = Field(None, description="错误消息的 MD5 摘要")
-    errorMsg: Optional[str] = Field(None, description="错误消息")
+    error_msg_md5: Optional[str] = Field(
+        None, alias="errorMsgMd5", description="错误消息的 MD5 摘要"
+    )
+    error_msg: Optional[str] = Field(None, alias="errorMsg", description="错误消息")
     uv: Optional[JSONNumber] = Field(None, ge=0, description="独立访问用户数")
     pv: Optional[JSONNumber] = Field(None, ge=0, description="访问次数")
-    errorStackMd5: Optional[str] = Field(None, description="错误堆栈的 MD5 摘要")
-    errorStack: Optional[str] = Field(None, description="错误堆栈")
-    pvPercent: Optional[str] = Field(None, description="访问次数占比")
-    uvPercent: Optional[str] = Field(None, description="访问用户数占比")
+    error_stack_md5: Optional[str] = Field(
+        None, alias="errorStackMd5", description="错误堆栈的 MD5 摘要"
+    )
+    error_stack: Optional[str] = Field(None, alias="errorStack", description="错误堆栈")
+    pv_percent: Optional[str] = Field(
+        None, alias="pvPercent", description="访问次数占比"
+    )
+    uv_percent: Optional[str] = Field(
+        None, alias="uvPercent", description="访问用户数占比"
+    )
 
 
 class GetJsErrListResponse(BaseResponse):
     data: Optional[list[GetJsErrListData]] = Field(None, description="错误列表")
-    totalCount: Optional[JSONNumber] = Field(None, ge=0, description="总条数")
+    total_count: Optional[JSONNumber] = Field(
+        None, alias="totalCount", ge=0, description="总条数"
+    )
     success: Optional[bool] = Field(None, description="是否成功")
-    openid: Optional[str] = Field(None, description="用户在当前应用的 OpenID")
+    open_id: Optional[str] = Field(
+        None, alias="openid", description="用户在当前应用的 OpenID"
+    )
 
 
 class GetPerformanceResponse(BaseResponse):
@@ -191,8 +224,12 @@ class RealTimeLogSearchDataList(BaseResponse):
     level: Optional[JSONNumber] = Field(
         None, description="日志等级，是 msg 数组里面的所有 level 字段的或操作得到的结果"
     )
-    libraryVersion: Optional[str] = Field(None, description="基础库版本")
-    clientVersion: Optional[str] = Field(None, description="客户端版本")
+    library_version: Optional[str] = Field(
+        None, alias="libraryVersion", description="基础库版本"
+    )
+    client_version: Optional[str] = Field(
+        None, alias="clientVersion", description="客户端版本"
+    )
     id: Optional[str] = Field(None, description="微信用户OpenID")
     timestamp: Optional[int] = Field(None, description="打日志的 Unix 时间戳")
     platform: Optional[JSONNumber] = Field(None, description="1 安卓 2 IOS")
@@ -200,11 +237,14 @@ class RealTimeLogSearchDataList(BaseResponse):
     msg: Optional[list[RealTimeLogSearchDataListMsg]] = Field(
         None, description="日志内容数组，log.info等的内容存在这里"
     )
-    traceid: Optional[str] = Field(
+    trace_id: Optional[str] = Field(
         None,
+        alias="traceid",
         description="小程序启动的唯一ID，按 TraceId 查询会展示该次小程序启动过程的所有页面的日志",
     )
-    filterMsg: Optional[str] = Field(None, description="日志过滤消息")
+    filter_msg: Optional[str] = Field(
+        None, alias="filterMsg", description="日志过滤消息"
+    )
 
 
 class RealTimeLogSearchData(BaseResponse):
@@ -228,33 +268,48 @@ class GetDomainInfoRequest(BaseRequest):
 
 
 class GetJsErrDetailRequest(BaseRequest):
-    startTime: str = Field(description='开始时间， 格式 "xxxx-xx-xx"。')
-    endTime: str = Field(description="结束时间，格式 “xxxx-xx-xx”。")
-    errorMsgMd5: str = Field(description="错误信息的md5。")
-    errorStackMd5: str = Field(description="errorStack的Md5信息。")
-    appVersion: str = Field(description='小程序版本 "0"代表全部， 例如：“2.0.18”。')
-    sdkVersion: str = Field(description='基础库版本 "0"表示所有版本，例如 "2.14.1"。')
-    osName: str = Field(
-        description='系统类型 "0"【全部】，"1" 【安卓】，"2" 【IOS】，"3"【其他】。'
+    start_time: str = Field(
+        alias="startTime", description='开始时间， 格式 "xxxx-xx-xx"。'
     )
-    clientVersion: str = Field(
-        description='客户端版本 "0"表示所有版本， 例如 "7.0.22"。'
+    end_time: str = Field(alias="endTime", description="结束时间，格式 “xxxx-xx-xx”。")
+    error_msg_md5: str = Field(alias="errorMsgMd5", description="错误信息的md5。")
+    error_stack_md5: str = Field(
+        alias="errorStackMd5", description="errorStack的Md5信息。"
     )
-    openid: str = Field(description="发生错误的用户 openId。")
+    app_version: str = Field(
+        alias="appVersion", description='小程序版本 "0"代表全部， 例如：“2.0.18”。'
+    )
+    sdk_version: str = Field(
+        alias="sdkVersion", description='基础库版本 "0"表示所有版本，例如 "2.14.1"。'
+    )
+    os_name: str = Field(
+        alias="osName",
+        description='系统类型 "0"【全部】，"1" 【安卓】，"2" 【IOS】，"3"【其他】。',
+    )
+    client_version: str = Field(
+        alias="clientVersion",
+        description='客户端版本 "0"表示所有版本， 例如 "7.0.22"。',
+    )
+    open_id: str = Field(alias="openid", description="发生错误的用户 openId。")
     offset: int = Field(description="分页起始值。")
     limit: int = Field(description="一次拉取最大值。")
     desc: str = Field(description='排序规则 "0" 升序, "1" 降序。')
 
 
 class GetJsErrListRequest(BaseRequest):
-    appVersion: str = Field(description='小程序版本 "0"代表全部， 例如：“2.0.18”。')
-    errType: str = Field(
-        description='错误类型 "0"【全部】，"1"【业务代码错误】，"2"【插件错误】，"3"【系统框架错误】。'
+    app_version: str = Field(
+        alias="appVersion", description='小程序版本 "0"代表全部， 例如：“2.0.18”。'
     )
-    startTime: str = Field(description='开始时间， 格式 "xxxx-xx-xx"。')
-    endTime: str = Field(description="结束时间，格式 “xxxx-xx-xx”。")
+    err_type: str = Field(
+        alias="errType",
+        description='错误类型 "0"【全部】，"1"【业务代码错误】，"2"【插件错误】，"3"【系统框架错误】。',
+    )
+    start_time: str = Field(
+        alias="startTime", description='开始时间， 格式 "xxxx-xx-xx"。'
+    )
+    end_time: str = Field(alias="endTime", description="结束时间，格式 “xxxx-xx-xx”。")
     keyword: str = Field(description="从错误中搜索关键词，关键词过滤。")
-    openid: str = Field(description="发生错误的用户 openId。")
+    open_id: str = Field(alias="openid", description="发生错误的用户 openId。")
     orderby: str = Field(description='排序字段 "uv", "pv" 二选一。')
     desc: str = Field(description='排序规则 "1" orderby字段降序，"2" orderby字段升序。')
     offset: int = Field(description="分页起始值。")

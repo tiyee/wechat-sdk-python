@@ -7,7 +7,9 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class GetWindowProductProductPagePath(BaseResponse):
-    appid: Optional[str] = Field(None, description="商品详情半屏页、全屏页所属appid")
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="商品详情半屏页、全屏页所属appid"
+    )
     half_page_path: Optional[str] = Field(None, description="商品详情半屏页path")
     full_page_path: Optional[str] = Field(None, description="商品详情全屏页path")
 
@@ -66,8 +68,8 @@ class GetWindowProductProduct(BaseResponse):
     )
     stock: Optional[JSONNumber] = Field(None, description="剩余库存")
     sales: Optional[JSONNumber] = Field(None, description="销量")
-    appid: Optional[str] = Field(
-        None, description="商品来源店铺的appid(非带货商品才拥有)"
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="商品来源店铺的appid(非带货商品才拥有)"
     )
     page_path: Optional[GetWindowProductProductPagePath] = Field(
         None, description="商品页面路径"
@@ -120,8 +122,8 @@ class GetWindowProductCpsProducts(BaseResponse):
     )
     stock: Optional[JSONNumber] = Field(None, description="剩余库存")
     sales: Optional[JSONNumber] = Field(None, description="销量")
-    appid: Optional[str] = Field(
-        None, description="商品来源店铺的appid(非带货商品才拥有)"
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="商品来源店铺的appid(非带货商品才拥有)"
     )
     platform_id: Optional[int] = Field(None, description="商品所属电商平台ID")
     platform_name: Optional[str] = Field(None, description="商品所属电商平台名")
@@ -150,8 +152,8 @@ class GetWindowProductListProducts(BaseResponse):
     product_id: Optional[str] = Field(
         None, description="橱窗商品id，对于带货商品则为带货商品id"
     )
-    appid: Optional[str] = Field(
-        None, description="对于自营商品会返回，代表商品来源店铺的appid"
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="对于自营商品会返回，代表商品来源店铺的appid"
     )
     out_product_id: Optional[str] = Field(
         None, description="对于带货商品会返回, 代表商品在货源小店中的商品id"
@@ -173,7 +175,7 @@ class GetWindowProductListResponse(BaseResponse):
 
 class AddWindowProductRequest(BaseRequest):
     product_id: Union[int, str] = Field(description="橱窗商品ID。")
-    appid: str = Field(description="商品来源店铺的appid。")
+    app_id: str = Field(alias="appid", description="商品来源店铺的appid。")
     is_hide_for_window: Optional[bool] = Field(
         False, description="是否需要在个人橱窗页隐藏 (默认为false)。"
     )
@@ -181,14 +183,17 @@ class AddWindowProductRequest(BaseRequest):
 
 class GetWindowProductRequest(BaseRequest):
     product_id: str = Field(description="橱窗商品ID。")
-    appid: str = Field(
-        description="商品来源店铺的appid，need_cps_product为true时可留空, 否则必填。"
+    app_id: str = Field(
+        alias="appid",
+        description="商品来源店铺的appid，need_cps_product为true时可留空, 否则必填。",
     )
     need_cps_product: Optional[bool] = Field(None, description="是否查询带货商品。")
 
 
 class GetWindowProductListRequest(BaseRequest):
-    appid: Optional[str] = Field(None, description="用于指定查询某个店铺来源的商品。")
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="用于指定查询某个店铺来源的商品。"
+    )
     branch_id: Optional[int] = Field(
         None, description="用于指定查询属于某个分店ID下的商品。"
     )
@@ -210,4 +215,4 @@ class GetWindowProductListRequest(BaseRequest):
 
 class OffWindowProductRequest(BaseRequest):
     product_id: str = Field(description="橱窗商品ID。")
-    appid: str = Field(description="商品来源店铺的appid。")
+    app_id: str = Field(alias="appid", description="商品来源店铺的appid。")

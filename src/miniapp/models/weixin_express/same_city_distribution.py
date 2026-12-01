@@ -45,7 +45,7 @@ class IntracityBalanceQueryBalanceDetail(BaseResponse):
 
 class IntracityBalanceQueryResponse(BaseResponse):
     wx_store_id: Optional[str] = Field(None, description="门店ID")
-    appid: Optional[str] = Field(None, description="微信应用的 AppID")
+    app_id: Optional[str] = Field(None, alias="appid", description="微信应用的 AppID")
     all_balance: Optional[JSONNumber] = Field(None, description="总余额")
     balance_detail: Optional[
         Union[
@@ -61,7 +61,7 @@ class IntracityCancelOrderResponse(BaseResponse):
     order_status: Optional[int] = Field(
         None, description="订单状态，详情看其他说明订单状态列表"
     )
-    appid: Optional[str] = Field(None, description="小程序appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序appid")
     deductfee: Optional[JSONNumber] = Field(None, description="违约金")
 
 
@@ -69,7 +69,9 @@ class IntracityCreateStoreResponse(BaseResponse):
     wx_store_id: Optional[str] = Field(
         None, description="微信门店编号，在请求成功时返回"
     )
-    appid: Optional[str] = Field(None, description="小程序appid，在请求成功时返回")
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="小程序appid，在请求成功时返回"
+    )
     out_store_id: Optional[str] = Field(
         None, description="自定义门店ID，在请求成功时返回"
     )
@@ -95,15 +97,17 @@ class IntracityGetCityResponse(BaseResponse):
 
 class IntracityGetPayModeResponse(BaseResponse):
     pay_mode: Optional[str] = Field(None, description="扣费主体")
-    pay_appid: Optional[str] = Field(None, description="扣费appid")
-    pay_component_appid: Optional[str] = Field(None, description="扣费component_appid")
+    pay_app_id: Optional[str] = Field(None, alias="pay_appid", description="扣费appid")
+    pay_component_app_id: Optional[str] = Field(
+        None, alias="pay_component_appid", description="扣费component_appid"
+    )
 
 
 class IntracityQueryFlowFlowList(BaseResponse):
     flow_type: Optional[int] = Field(
         None, description="流水类型。1:充值流水，2:消费流水，3:退款流水"
     )
-    appid: Optional[str] = Field(None, description="微信应用的 AppID")
+    app_id: Optional[str] = Field(None, alias="appid", description="微信应用的 AppID")
     wx_store_id: Optional[str] = Field(None, description="微信门店ID")
     pay_order_id: Optional[Union[str, int]] = Field(
         None, description="充值订单号（订单ID）"
@@ -120,7 +124,7 @@ class IntracityQueryFlowFlowList(BaseResponse):
     refund_amount: Optional[int] = Field(
         None, description="退款金额，时间戳类型，单位：分"
     )
-    openid: Optional[str] = Field(None, description="用户openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户openid")
     delivery_status: Optional[int] = Field(
         None, description="运单状态，当flow_type=2消费流水时返回"
     )
@@ -190,8 +194,10 @@ class IntracityQueryOrderResponse(BaseResponse):
     store_order_id: Optional[str] = Field(None, description="门店订单号")
     wx_store_id: Optional[str] = Field(None, description="微信门店编号")
     order_status: Optional[int] = Field(None, description="订单状态")
-    appid: Optional[str] = Field(None, description="微信应用的 AppID")
-    user_openid: Optional[str] = Field(None, description="收件用户openid")
+    app_id: Optional[str] = Field(None, alias="appid", description="微信应用的 AppID")
+    user_open_id: Optional[str] = Field(
+        None, alias="user_openid", description="收件用户openid"
+    )
     service_trans_id: Optional[str] = Field(None, description="运力ID")
     delivery_no: Optional[str] = Field(None, description="运力订单号")
     distance: Optional[float] = Field(None, description="配送距离，单位：米")
@@ -247,25 +253,27 @@ class IntracityQueryStoreResponse(BaseResponse):
         None, description="门店信息列表，在请求成功时返回"
     )
     total: Optional[int] = Field(None, description="符合条件的门店总数")
-    appid: Optional[str] = Field(None, description="小程序appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序appid")
 
 
 class IntracityStoreRefundResponse(BaseResponse):
-    appid: Optional[str] = Field(None, description="小程序appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小程序appid")
     wx_store_id: Optional[str] = Field(None, description="微信门店编号")
     refund_amount: Optional[int] = Field(None, description="退款金额（单位：分）")
 
 
 class IntracityStoreChargeResponse(BaseResponse):
     payurl: Optional[str] = Field(None, description="充值页面地址，请求成功时返回")
-    appid: Optional[str] = Field(None, description="小程序appid，请求成功时返回")
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="小程序appid，请求成功时返回"
+    )
     wx_store_id: Optional[str] = Field(None, description="微信门店编号，请求成功时返回")
 
 
 class IntracityAddOrderRequest(BaseRequest):
     wx_store_id: str = Field(description="微信门店编号。")
     store_order_id: str = Field(description="门店订单编号。")
-    user_openid: str = Field(description="收货用户openid。")
+    user_open_id: str = Field(alias="user_openid", description="收货用户openid。")
     user_lng: int = Field(description="收货用户地址经度。")
     user_lat: int = Field(description="收货用户地址维度。")
     user_address: str = Field(description="收货用户详细地址。")
@@ -319,7 +327,7 @@ class IntracityGetCityRequest(BaseRequest):
 
 
 class IntracityGetPayModeRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
 
 
 class IntracityMockNotifyRequest(BaseRequest):
@@ -378,7 +386,7 @@ class IntracityQueryStoreRequest(BaseRequest):
 
 
 class IntracitySetPayModeRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     pay_mode: str = Field(description="扣费主体。")
 
 

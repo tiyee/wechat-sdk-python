@@ -1,6 +1,6 @@
 """微信公众号 custommenu 接口。"""
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.custommenu import (
     AddConditionalMenuRequest,
@@ -19,9 +19,10 @@ from ..base_api import OfficialAccountAPI
 
 
 class CustomMenuAPI(OfficialAccountAPI):
+    @renamed_keywords(matchrule="match_rule")
     @validate_request
     def add_conditional_menu(
-        self, button: list[JSON], matchrule: JSON
+        self, button: list[JSON], match_rule: JSON
     ) -> AddConditionalMenuResponse:
         """接口英文名：addConditionalMenu
 
@@ -41,12 +42,12 @@ class CustomMenuAPI(OfficialAccountAPI):
             - sub_button（对象列表，二级菜单结构体数组）
 
         :type button: list[JSON]
-        :param matchrule: 菜单匹配规则(至少一个非空字段)。
+        :param match_rule: 菜单匹配规则(至少一个非空字段)。
 
             - tag_id（str，用户标签的id，可通过用户标签管理接口获取）
             - client_platform_type（str）
 
-        :type matchrule: JSON
+        :type match_rule: JSON
         :returns: AddConditionalMenuResponse 对象中的 menuid 表示菜单ID。
         :rtype: AddConditionalMenuResponse
 
@@ -61,7 +62,7 @@ class CustomMenuAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/menu/addconditional",
             json=AddConditionalMenuRequest(
-                button=button, matchrule=matchrule
+                button=button, matchrule=match_rule
             ).to_payload(),
             result_processor=response_parser(AddConditionalMenuResponse),
         )
@@ -92,14 +93,15 @@ class CustomMenuAPI(OfficialAccountAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(menuid="menu_id")
     @validate_request
-    def delete_conditional_menu(self, menuid: str) -> StatusResponse:
+    def delete_conditional_menu(self, menu_id: str) -> StatusResponse:
         """接口英文名：deleteConditionalMenu
 
         该接口用于根据菜单 ID 删除指定的个性化菜单。
 
-        :param menuid: 菜单ID。
-        :type menuid: str
+        :param menu_id: 菜单ID。
+        :type menu_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -113,7 +115,7 @@ class CustomMenuAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/menu/delconditional",
-            json=DeleteConditionalMenuRequest(menuid=menuid).to_payload(),
+            json=DeleteConditionalMenuRequest(menuid=menu_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 

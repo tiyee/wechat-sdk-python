@@ -28,7 +28,7 @@ class EnrollAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ApproveBody]
         :returns: ApproveResponse 对象，保留微信返回的业务字段。
         :rtype: ApproveResponse
@@ -50,7 +50,7 @@ class EnrollAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteBody]
         :returns: DeleteResponse 对象，保留微信返回的业务字段。
         :rtype: DeleteResponse
@@ -72,7 +72,7 @@ class EnrollAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetConfigBody]
         :returns: GetConfigResponse 对象，保留微信返回的业务字段。
         :rtype: GetConfigResponse
@@ -94,7 +94,7 @@ class EnrollAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ImportBody]
         :returns: ImportResponse 对象，保留微信返回的业务字段。
         :rtype: ImportResponse
@@ -116,7 +116,7 @@ class EnrollAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListBody]
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
@@ -131,7 +131,7 @@ class EnrollAPI(WorkAPI):
             result_processor=response_parser(ListResponse),
         )
 
-    def query_by_tmp_openid(
+    def query_by_tmp_open_id(
         self, **fields: Unpack[QueryByTmpOpenidBody]
     ) -> QueryByTmpOpenidResponse:
         """接口英文名：query_by_tmp_openid
@@ -140,7 +140,7 @@ class EnrollAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[QueryByTmpOpenidBody]
         :returns: QueryByTmpOpenidResponse 对象，保留微信返回的业务字段。
         :rtype: QueryByTmpOpenidResponse
@@ -162,7 +162,7 @@ class EnrollAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetConfigBody]
         :returns: SetConfigResponse 对象，保留微信返回的业务字段。
         :rtype: SetConfigResponse
@@ -176,3 +176,5 @@ class EnrollAPI(WorkAPI):
             unsupported=("customized", "third-party"),
             result_processor=response_parser(SetConfigResponse),
         )
+
+    query_by_tmp_openid = query_by_tmp_open_id

@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.leagueheadsupplier.opentalent.getshop import (
@@ -67,6 +67,7 @@ class GetShopAPI(StoreAPI):
             result_processor=response_parser(GetCooperativeItemListResponse),
         )
 
+    @renamed_keywords(from_head_supplier_appid="from_head_supplier_app_id")
     @validate_request
     def list_selection_products(
         self,
@@ -79,7 +80,7 @@ class GetShopAPI(StoreAPI):
         commission_type: Optional[int] = None,
         page_size: Optional[int] = None,
         next_key: Optional[str] = None,
-        from_head_supplier_appid: Optional[str] = None,
+        from_head_supplier_app_id: Optional[str] = None,
     ) -> ListSelectionProductsResponse:
         """接口英文名：listselectionproducts
 
@@ -117,8 +118,8 @@ class GetShopAPI(StoreAPI):
         :type page_size: Optional[int]
         :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
         :type next_key: Optional[str]
-        :param from_head_supplier_appid: 来源带货机构的 AppID。
-        :type from_head_supplier_appid: Optional[str]
+        :param from_head_supplier_app_id: 来源带货机构的 AppID。
+        :type from_head_supplier_app_id: Optional[str]
         :returns: ListSelectionProductsResponse 对象，包含 product_list、next_key。
         :rtype: ListSelectionProductsResponse
 
@@ -136,7 +137,7 @@ class GetShopAPI(StoreAPI):
                 commission_type=commission_type,
                 page_size=page_size,
                 next_key=next_key,
-                from_head_supplier_appid=from_head_supplier_appid,
+                from_head_supplier_appid=from_head_supplier_app_id,
             ).to_payload(),
             result_processor=response_parser(ListSelectionProductsResponse),
         )
@@ -264,6 +265,7 @@ class GetShopAPI(StoreAPI):
             result_processor=response_parser(AddCooperativeItemResponse),
         )
 
+    @renamed_keywords(to_head_supplier_appid="to_head_supplier_app_id")
     @validate_request
     def add_second_head_supplier_item(
         self,
@@ -272,7 +274,7 @@ class GetShopAPI(StoreAPI):
         head_supplier_item_link: str,
         plan_type: int,
         service_ratio: int,
-        to_head_supplier_appid: Optional[str] = None,
+        to_head_supplier_app_id: Optional[str] = None,
         start_time: Optional[int] = None,
         end_time: Optional[int] = None,
     ) -> StatusResponse:
@@ -288,8 +290,8 @@ class GetShopAPI(StoreAPI):
         :type plan_type: int
         :param service_ratio: 商品帮卖服务费率，百万分之N，例如10000表示1%，数值需要能被1000整除。
         :type service_ratio: int
-        :param to_head_supplier_appid: 定向给该机构。
-        :type to_head_supplier_appid: Optional[str]
+        :param to_head_supplier_app_id: 定向给该机构。
+        :type to_head_supplier_app_id: Optional[str]
         :param start_time: 开始时间戳（秒），如果plan_type是定向计划，则可填。
         :type start_time: Optional[int]
         :param end_time: 结束时间戳（秒），如果plan_type是定向计划，则可填。
@@ -307,13 +309,14 @@ class GetShopAPI(StoreAPI):
                 head_supplier_item_link=head_supplier_item_link,
                 plan_type=plan_type,
                 service_ratio=service_ratio,
-                to_head_supplier_appid=to_head_supplier_appid,
+                to_head_supplier_appid=to_head_supplier_app_id,
                 start_time=start_time,
                 end_time=end_time,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(to_head_supplier_appid="to_head_supplier_app_id")
     @validate_request
     def get_second_head_supplier_item_list(
         self,
@@ -321,7 +324,7 @@ class GetShopAPI(StoreAPI):
         plan_type: int,
         limit: int,
         offset: int,
-        to_head_supplier_appid: Optional[str] = None,
+        to_head_supplier_app_id: Optional[str] = None,
         title: Optional[str] = None,
         spu_id: Optional[int] = None,
         status: Optional[int] = None,
@@ -336,8 +339,8 @@ class GetShopAPI(StoreAPI):
         :type limit: int
         :param offset: 翻页参数，页起始位置。
         :type offset: int
-        :param to_head_supplier_appid: 如果是定向计划，需要填定向的机构appid。
-        :type to_head_supplier_appid: Optional[str]
+        :param to_head_supplier_app_id: 如果是定向计划，需要填定向的机构appid。
+        :type to_head_supplier_app_id: Optional[str]
         :param title: 商品标题筛选，不填则不筛选（注：定向计划还不支持标题筛选）。
         :type title: Optional[str]
         :param spu_id: 商品id筛选，不填则不筛选。
@@ -354,7 +357,7 @@ class GetShopAPI(StoreAPI):
             "/channels/ec/league/headsupplier/secondheadsupplieritem/getlist",
             json=GetSecondHeadSupplierItemListRequest(
                 plan_type=plan_type,
-                to_head_supplier_appid=to_head_supplier_appid,
+                to_head_supplier_appid=to_head_supplier_app_id,
                 title=title,
                 spu_id=spu_id,
                 status=status,
@@ -364,6 +367,7 @@ class GetShopAPI(StoreAPI):
             result_processor=response_parser(GetSecondHeadSupplierItemListResponse),
         )
 
+    @renamed_keywords(to_head_supplier_appid="to_head_supplier_app_id")
     @validate_request
     def update_second_head_supplier_item(
         self,
@@ -373,7 +377,7 @@ class GetShopAPI(StoreAPI):
         cooperative_item_id: int,
         head_supplier_item_link: str,
         service_ratio: Optional[int] = None,
-        to_head_supplier_appid: Optional[str] = None,
+        to_head_supplier_app_id: Optional[str] = None,
     ) -> StatusResponse:
         """接口英文名：update_secondheadsupplier_item
 
@@ -389,8 +393,8 @@ class GetShopAPI(StoreAPI):
         :type head_supplier_item_link: str
         :param service_ratio: 更新的情况必填，单位是百万分之N，如10000是1%。
         :type service_ratio: Optional[int]
-        :param to_head_supplier_appid: 定向计划的情况必填，定向到的机构appid。
-        :type to_head_supplier_appid: Optional[str]
+        :param to_head_supplier_app_id: 定向计划的情况必填，定向到的机构appid。
+        :type to_head_supplier_app_id: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -405,7 +409,7 @@ class GetShopAPI(StoreAPI):
                 cooperative_item_id=cooperative_item_id,
                 head_supplier_item_link=head_supplier_item_link,
                 service_ratio=service_ratio,
-                to_head_supplier_appid=to_head_supplier_appid,
+                to_head_supplier_appid=to_head_supplier_app_id,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

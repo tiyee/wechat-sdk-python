@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -16,15 +16,15 @@ class MigrateCustomizedAppBody(TypedDict, total=False):
 class BatchSetWorkbenchDataBody(TypedDict, total=False):
     """批量设置应用在用户工作台展示的数据的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
-    userid_list: Required[list[JSONValue]]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
+    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
     data: Required[JSONObject]
 
 
 class DeleteBody(TypedDict, total=False):
     """删除应用的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
 
 
 class GetAdminListResponse(StatusResponse):
@@ -61,12 +61,14 @@ class GetPermissionsResponse(StatusResponse):
 class GetResponse(StatusResponse):
     """获取指定的应用详情的返回字段。"""
 
-    agentid: JSONValue = Field(None, description="企业应用id")
+    agent_id: JSONValue = Field(None, alias="agentid", description="企业应用id")
     name: JSONValue = Field(None, description="企业应用名称")
     square_logo_url: JSONValue = Field(None, description="企业应用方形头像")
     description: JSONValue = Field(None, description="企业应用详情")
-    allow_userinfos: JSONValue = Field(
-        None, description="企业应用可见范围（人员），其中包括userid"
+    allow_user_infos: JSONValue = Field(
+        None,
+        alias="allow_userinfos",
+        description="企业应用可见范围（人员），其中包括userid",
     )
     allow_partys: JSONValue = Field(None, description="企业应用可见范围（部门）")
     allow_tags: JSONValue = Field(None, description="企业应用可见范围（标签）")
@@ -75,7 +77,9 @@ class GetResponse(StatusResponse):
     report_location_flag: JSONValue = Field(
         None, description="企业应用是否打开地理位置上报 0：不上报"
     )
-    isreportenter: JSONValue = Field(None, description="是否上报用户进入应用事件")
+    is_report_enter: JSONValue = Field(
+        None, alias="isreportenter", description="是否上报用户进入应用事件"
+    )
     home_url: JSONValue = Field(None, description="应用主页url")
     customized_publish_status: JSONValue = Field(
         None, description="代开发自建应用返回该字段，表示代开发发布状态"
@@ -85,14 +89,14 @@ class GetResponse(StatusResponse):
 class GetWorkbenchDataBody(TypedDict, total=False):
     """获取应用在用户工作台展示的数据的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
-    userid: Required[JSONValue]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
 
 
 class GetWorkbenchTemplateBody(TypedDict, total=False):
     """获取应用在工作台展示的模版的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
 
 
 class GetWorkbenchTemplateResponse(StatusResponse):
@@ -106,22 +110,26 @@ class GetWorkbenchTemplateResponse(StatusResponse):
 class ListGroupResponse(StatusResponse):
     """获取企业应用分组列表的返回字段。"""
 
-    grouplist: JSONValue = Field(
-        None, description="所有应用分组列表，当grouplist size为0时，删除所有分组"
+    group_list: JSONValue = Field(
+        None,
+        alias="grouplist",
+        description="所有应用分组列表，当grouplist size为0时，删除所有分组",
     )
 
 
 class ListResponse(StatusResponse):
     """获取access_token对应的应用列表的返回字段。"""
 
-    agentlist: JSONValue = Field(None, description="当前凭证可访问的应用列表")
+    agent_list: JSONValue = Field(
+        None, alias="agentlist", description="当前凭证可访问的应用列表"
+    )
 
 
 class ReplaceGroupBody(TypedDict, total=False):
     """批量设置分组的 JSON 业务字段。"""
 
     reset: JSONValue
-    grouplist: list[JSONValue]
+    group_list: Annotated[list[JSONValue], Field(alias="grouplist")]
 
 
 class SetAppMigrateFlagBody(TypedDict, total=False):
@@ -133,22 +141,22 @@ class SetAppMigrateFlagBody(TypedDict, total=False):
 class SetBody(TypedDict, total=False):
     """设置应用的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
     report_location_flag: JSONValue
-    logo_mediaid: JSONValue
+    logo_media_id: Annotated[JSONValue, Field(alias="logo_mediaid")]
     name: JSONValue
     description: JSONValue
     redirect_domain: JSONValue
-    isreportenter: JSONValue
+    is_report_enter: Annotated[JSONValue, Field(alias="isreportenter")]
     home_url: JSONValue
-    groupid: JSONValue
+    group_id: Annotated[JSONValue, Field(alias="groupid")]
     order: JSONValue
 
 
 class SetScopeBody(TypedDict, total=False):
     """设置授权应用可见范围的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
     allow_user: list[JSONValue]
     allow_party: list[JSONValue]
     allow_tag: list[JSONValue]
@@ -157,24 +165,28 @@ class SetScopeBody(TypedDict, total=False):
 class SetScopeResponse(StatusResponse):
     """设置授权应用可见范围的返回字段。"""
 
-    invaliduser: JSONValue = Field(None, description="非法成员列表")
-    invalidparty: JSONValue = Field(None, description="非法部门列表")
-    invalidtag: JSONValue = Field(None, description="非法标签列表")
+    invalid_user: JSONValue = Field(
+        None, alias="invaliduser", description="非法成员列表"
+    )
+    invalid_party: JSONValue = Field(
+        None, alias="invalidparty", description="非法部门列表"
+    )
+    invalid_tag: JSONValue = Field(None, alias="invalidtag", description="非法标签列表")
 
 
 class SetWorkbenchDataBody(TypedDict, total=False):
     """设置应用在用户工作台展示的数据的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
-    userid: Required[JSONValue]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
     type: Required[JSONValue]
-    keydata: JSONObject
+    key_data: Annotated[JSONObject, Field(alias="keydata")]
 
 
 class SetWorkbenchTemplateBody(TypedDict, total=False):
     """设置应用在工作台展示的模版的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
     type: Required[JSONValue]
     image: JSONObject
     replace_user_data: JSONValue

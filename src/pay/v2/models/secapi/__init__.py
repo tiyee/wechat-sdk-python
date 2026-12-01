@@ -8,7 +8,7 @@ from wechat_sdk.core.models import BaseResponse
 class ReverseResponse(BaseResponse):
     return_code: str = Field(description="返回状态码")
     return_msg: str = Field(description="返回信息")
-    appid: str = Field(description="公众账号ID")
+    app_id: str = Field(alias="appid", description="公众账号ID")
     mch_id: str = Field(description="商户号")
     nonce_str: str = Field(description="随机字符串")
     sign: str = Field(description="签名")

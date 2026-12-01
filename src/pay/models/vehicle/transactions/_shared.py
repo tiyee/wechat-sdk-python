@@ -17,7 +17,9 @@ class GetOrderParkingInfo(BaseResponse):
 
 
 class GetOrderPayer(BaseResponse):
-    openid: str = Field(max_length=32, description="用户在AppID下的标识")
+    open_id: str = Field(
+        alias="openid", max_length=32, description="用户在AppID下的标识"
+    )
 
 
 class GetOrderPromotionDetail(BaseResponse):

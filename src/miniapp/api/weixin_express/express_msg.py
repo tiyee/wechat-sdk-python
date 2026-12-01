@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.weixin_express.express_msg import (
@@ -15,10 +15,11 @@ from wechat_sdk.miniapp.models.weixin_express.express_msg import (
 
 
 class ExpressMsgAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def follow_waybill(
         self,
-        openid: str,
+        open_id: str,
         receiver_phone: str,
         waybill_id: str,
         goods_info: JSON,
@@ -32,8 +33,8 @@ class ExpressMsgAPI(MiniAppAPI):
 
         该接口用于向微信物流服务上传运单信息。
 
-        :param openid: 用户openid。
-        :type openid: str
+        :param open_id: 用户openid。
+        :type open_id: str
         :param receiver_phone: 收件人手机号，部分运力需要用户手机号作为查单依据。
         :type receiver_phone: str
         :param waybill_id: 运单号。
@@ -63,7 +64,7 @@ class ExpressMsgAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/delivery/open_msg/follow_waybill",
             json=FollowWaybillRequest(
-                openid=openid,
+                openid=open_id,
                 sender_phone=sender_phone,
                 receiver_phone=receiver_phone,
                 waybill_id=waybill_id,
@@ -95,12 +96,13 @@ class ExpressMsgAPI(MiniAppAPI):
             result_processor=response_parser(GetDeliveryListResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def query_follow_trace(
         self,
         waybill_token: str,
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
     ) -> QueryFollowTraceResponse:
         """接口英文名：query_follow_trace
 
@@ -108,8 +110,8 @@ class ExpressMsgAPI(MiniAppAPI):
 
         :param waybill_token: 查询id。
         :type waybill_token: str
-        :param openid: 用户openid。
-        :type openid: Optional[str]
+        :param open_id: 用户openid。
+        :type open_id: Optional[str]
         :returns: QueryFollowTraceResponse 对象，包含 waybill_info、shop_info、delivery_info。
         :rtype: QueryFollowTraceResponse
 
@@ -122,18 +124,19 @@ class ExpressMsgAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/delivery/open_msg/query_follow_trace",
             json=QueryFollowTraceRequest(
-                waybill_token=waybill_token, openid=openid
+                waybill_token=waybill_token, openid=open_id
             ).to_payload(),
             result_processor=response_parser(QueryFollowTraceResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def update_follow_waybill_goods(
         self,
         waybill_token: str,
         goods_info: JSON,
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
     ) -> StatusResponse:
         """接口英文名：update_follow_waybill_goods
 
@@ -146,8 +149,8 @@ class ExpressMsgAPI(MiniAppAPI):
             - detail_list（对象列表，商品信息）
 
         :type goods_info: JSON
-        :param openid: 当前用户的 OpenID。
-        :type openid: Optional[str]
+        :param open_id: 当前用户的 OpenID。
+        :type open_id: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -160,7 +163,7 @@ class ExpressMsgAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/delivery/open_msg/update_follow_waybill_goods",
             json=UpdateFollowWaybillGoodsRequest(
-                waybill_token=waybill_token, goods_info=goods_info, openid=openid
+                waybill_token=waybill_token, goods_info=goods_info, openid=open_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

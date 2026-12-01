@@ -7,7 +7,9 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class ListPresentActivityList(BaseResponse):
-    shop_appid: Optional[str] = Field(None, description="小店appid")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="小店appid"
+    )
     shop_nickname: Optional[str] = Field(None, description="小店昵称")
     activity_id: Optional[Union[int, str]] = Field(None, description="小店活动id")
     status: Optional[int] = Field(None, description="活动状态")
@@ -21,7 +23,7 @@ class ListPresentActivityResponse(BaseResponse):
 
 class GetActivityActivityInfoBasicInfoShopInfo(BaseResponse):
     nickname: Optional[str] = Field(None, description="小店昵称")
-    appid: Optional[str] = Field(None, description="小店appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小店appid")
 
 
 class GetActivityActivityInfoBasicInfo(BaseResponse):
@@ -130,7 +132,7 @@ class GetPresentPresentPresentDetail(BaseResponse):
 
 class GetPresentPresentSubOrderList(BaseResponse):
     order_id: Optional[str] = Field(None, description="子单订单ID")
-    openid: Optional[str] = Field(None, description="收礼者openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="收礼者openid")
     status: Optional[int] = Field(None, description="子单订单状态")
 
 
@@ -156,7 +158,9 @@ class GetPresentResponse(BaseResponse):
 class ListPresentActivityRequest(BaseRequest):
     offset: int = Field(description="偏移量。")
     limit: int = Field(le=100, description="单次请求个数，最大为100。")
-    shop_appid: Optional[str] = Field(None, description="小店appid。")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="小店appid。"
+    )
     status: Optional[int] = Field(
         None, description="活动状态：1 未开始，2 进行中，4 已开奖，5 失效。"
     )
@@ -166,7 +170,7 @@ class ListPresentActivityRequest(BaseRequest):
 
 
 class GetActivityRequest(BaseRequest):
-    shop_appid: str = Field(description="小店appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店appid。")
     activity_id: int = Field(description="小店活动id。")
 
 
@@ -177,8 +181,8 @@ class SetPresentReceiverRequest(BaseRequest):
 
 class CreatePresentOrderRequest(BaseRequest):
     activity_id: int = Field(description="活动id。")
-    openid: str = Field(description="用户openid。")
-    shop_appid: str = Field(description="合作小店appid。")
+    open_id: str = Field(alias="openid", description="用户openid。")
+    shop_app_id: str = Field(alias="shop_appid", description="合作小店appid。")
     wishmessage: str = Field(
         max_length=100, description="礼物祝福语信息，最大100字符。"
     )
@@ -194,7 +198,7 @@ class GetPresentListRequest(BaseRequest):
     update_time_range: Optional[JSONObject] = Field(
         None, description="礼物单更新时间范围，时间范围至少填一个。"
     )
-    shop_appid: str = Field(description="小店appid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店appid。")
     page_size: int = Field(le=100, description="每页数量(不超过100)。")
     next_key: Optional[str] = Field(
         None, description="分页参数，上一页请求返回，首次置空即可。"
@@ -208,8 +212,8 @@ class GetReceiverOrderListRequest(BaseRequest):
     update_time_range: Optional[JSONObject] = Field(
         None, description="订单更新时间范围，时间范围至少填一个。"
     )
-    shop_appid: str = Field(description="小店appid。")
-    openid: str = Field(description="收礼者openid。")
+    shop_app_id: str = Field(alias="shop_appid", description="小店appid。")
+    open_id: str = Field(alias="openid", description="收礼者openid。")
     page_size: int = Field(le=100, description="每页数量(不超过100)。")
     next_key: Optional[str] = Field(
         None, description="分页参数，上一页请求返回，首次置空即可。"

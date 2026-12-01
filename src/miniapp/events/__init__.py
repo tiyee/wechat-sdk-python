@@ -11,7 +11,7 @@ from ...core._callback import (
     decode_xml,
     encode_xml,
 )
-from ...core.request import JSON
+from ...core.request import JSON, renamed_keywords
 from .contracts import EVENTS, EventSpec
 
 __all__ = ["Callback", "Event", "parse_event"]
@@ -80,17 +80,18 @@ def parse_event(body: Union[str, bytes]) -> Event:
 class Callback:
     """校验消息推送签名；配置 EncodingAESKey 后对回调与业务应答启用安全模式。"""
 
+    @renamed_keywords(appid="app_id")
     def __init__(
         self,
         token: str,
         *,
-        appid: str = "",
+        app_id: str = "",
         encoding_aes_key: Optional[str] = None,
         callback_max_skew_seconds: int = DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
     ):
         self._protocol = CallbackProtocol(
             token,
-            appid=appid,
+            app_id=app_id,
             encoding_aes_key=encoding_aes_key,
             callback_max_skew_seconds=callback_max_skew_seconds,
         )

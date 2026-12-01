@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -54,14 +56,20 @@ class GetNewExternalUseridBody(TypedDict, total=False):
     """转换客户群成员external_userid的 JSON 业务字段。"""
 
     chat_id: Required[JSONValue]
-    external_userid_list: Required[list[JSONValue]]
+    external_user_id_list: Required[
+        Annotated[list[JSONValue], Field(alias="external_userid_list")]
+    ]
 
 
 class GetNewExternalUseridResponse(StatusResponse):
     """转换客户群成员external_userid的返回字段。"""
 
-    external_userid: JSONValue = Field(None, description="external_userid")
-    new_external_userid: JSONValue = Field(None, description="新外部联系人id")
+    external_user_id: JSONValue = Field(
+        None, alias="external_userid", description="external_userid"
+    )
+    new_external_user_id: JSONValue = Field(
+        None, alias="new_external_userid", description="新外部联系人id"
+    )
 
 
 class GetResponse(StatusResponse):

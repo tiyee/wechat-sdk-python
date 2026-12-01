@@ -1,5 +1,6 @@
 from typing_extensions import Unpack
 
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.school.living import (
@@ -16,12 +17,13 @@ from wechat_sdk.work.models.school.living import (
 
 
 class LivingAPI(WorkAPI):
-    def get_living_info(self, *, livingid: str) -> GetLivingInfoResponse:
+    @renamed_keywords(livingid="living_id")
+    def get_living_info(self, *, living_id: str) -> GetLivingInfoResponse:
         """接口英文名：get_living_info
 
         该接口用于获取直播详情。
 
-        :type livingid: str
+        :type living_id: str
         :returns: GetLivingInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetLivingInfoResponse
 
@@ -30,7 +32,7 @@ class LivingAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/school/living/get_living_info",
-            params={"livingid": livingid},
+            params={"livingid": living_id},
             result_processor=response_parser(GetLivingInfoResponse),
         )
 
@@ -41,7 +43,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于获取未观看直播统计。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUnwatchStatBody]
         :returns: GetUnwatchStatResponse 对象，保留微信返回的业务字段。
         :rtype: GetUnwatchStatResponse
@@ -62,7 +64,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于获取未观看直播统计V2。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUnwatchStatV2Body]
         :returns: GetUnwatchStatV2Response 对象，保留微信返回的业务字段。
         :rtype: GetUnwatchStatV2Response
@@ -83,7 +85,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于获取观看直播统计。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetWatchStatBody]
         :returns: GetWatchStatResponse 对象，保留微信返回的业务字段。
         :rtype: GetWatchStatResponse
@@ -104,7 +106,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于获取观看直播统计V2。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetWatchStatV2Body]
         :returns: GetWatchStatV2Response 对象，保留微信返回的业务字段。
         :rtype: GetWatchStatV2Response

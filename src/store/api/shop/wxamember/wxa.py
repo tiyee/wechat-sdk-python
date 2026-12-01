@@ -1,4 +1,4 @@
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.wxamember.wxa import (
@@ -15,9 +15,10 @@ from wechat_sdk.store.models.shop.wxamember.wxa import (
 
 
 class WxaAPI(StoreAPI):
+    @renamed_keywords(wxa_openid="wxa_open_id")
     @validate_request
     def v3_wxa_add_user_info(
-        self, *, session_id: str, wxa_openid: str, info: JSON
+        self, *, session_id: str, wxa_open_id: str, info: JSON
     ) -> StatusResponse:
         """接口英文名：v3_wxa_adduserinfo
 
@@ -25,8 +26,8 @@ class WxaAPI(StoreAPI):
 
         :param session_id: 用户操作的会话 id，由小店传递给小程序，有效期 10 分钟。
         :type session_id: str
-        :param wxa_openid: 小程序用户 openid。
-        :type wxa_openid: str
+        :param wxa_open_id: 小程序用户 openid。
+        :type wxa_open_id: str
         :param info: 小程序会员信息。
 
             - identity（str，小程序定义的用户会员身份）
@@ -42,19 +43,22 @@ class WxaAPI(StoreAPI):
             "POST",
             "/wxa/vip/user/info/add",
             json=V3WxaAddUserInfoRequest(
-                session_id=session_id, wxa_openid=wxa_openid, info=info
+                session_id=session_id, wxa_openid=wxa_open_id, info=info
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(wxa_openid="wxa_open_id")
     @validate_request
-    def v3_wxa_update_user_info(self, *, wxa_openid: str, info: JSON) -> StatusResponse:
+    def v3_wxa_update_user_info(
+        self, *, wxa_open_id: str, info: JSON
+    ) -> StatusResponse:
         """接口英文名：v3_wxa_updateuserinfo
 
         该接口用于更新小程序会员信息。
 
-        :param wxa_openid: 小程序用户 openid。
-        :type wxa_openid: str
+        :param wxa_open_id: 小程序用户 openid。
+        :type wxa_open_id: str
         :param info: 小程序会员信息。
 
             - identity（str，小程序定义的用户会员身份）
@@ -70,19 +74,20 @@ class WxaAPI(StoreAPI):
             "POST",
             "/wxa/vip/user/info/update",
             json=V3WxaUpdateUserInfoRequest(
-                wxa_openid=wxa_openid, info=info
+                wxa_openid=wxa_open_id, info=info
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(wxa_openid="wxa_open_id")
     @validate_request
-    def v3_wxa_get_user_info(self, *, wxa_openid: str) -> V3WxaGetUserInfoResponse:
+    def v3_wxa_get_user_info(self, *, wxa_open_id: str) -> V3WxaGetUserInfoResponse:
         """接口英文名：v3_wxa_getuserinfo
 
         该接口用于获取小程序会员信息。
 
-        :param wxa_openid: 小程序用户 openid。
-        :type wxa_openid: str
+        :param wxa_open_id: 小程序用户 openid。
+        :type wxa_open_id: str
         :returns: V3WxaGetUserInfoResponse 对象中的 info 表示小程序会员信息。
         :rtype: V3WxaGetUserInfoResponse
 
@@ -91,7 +96,7 @@ class WxaAPI(StoreAPI):
         return self._request(
             "POST",
             "/wxa/vip/user/info/get",
-            json=V3WxaGetUserInfoRequest(wxa_openid=wxa_openid).to_payload(),
+            json=V3WxaGetUserInfoRequest(wxa_openid=wxa_open_id).to_payload(),
             result_processor=response_parser(V3WxaGetUserInfoResponse),
         )
 
@@ -119,14 +124,15 @@ class WxaAPI(StoreAPI):
             result_processor=response_parser(V3WxaGetUserListResponse),
         )
 
+    @renamed_keywords(wxa_openid="wxa_open_id")
     @validate_request
-    def v3_wxa_del_user_info(self, *, wxa_openid: str) -> StatusResponse:
+    def v3_wxa_del_user_info(self, *, wxa_open_id: str) -> StatusResponse:
         """接口英文名：v3_wxa_deluserinfo
 
         该接口用于删除小程序会员信息。
 
-        :param wxa_openid: 小程序用户 openid。
-        :type wxa_openid: str
+        :param wxa_open_id: 小程序用户 openid。
+        :type wxa_open_id: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -135,7 +141,7 @@ class WxaAPI(StoreAPI):
         return self._request(
             "POST",
             "/wxa/vip/user/info/delete",
-            json=V3WxaDelUserInfoRequest(wxa_openid=wxa_openid).to_payload(),
+            json=V3WxaDelUserInfoRequest(wxa_openid=wxa_open_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 

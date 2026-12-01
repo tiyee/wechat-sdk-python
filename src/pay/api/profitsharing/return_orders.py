@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import PayResource, segment
 from wechat_sdk.pay.models.profitsharing.return_orders import (
@@ -12,6 +12,7 @@ from wechat_sdk.pay.models.profitsharing.return_orders import (
 
 
 class ReturnOrdersAPI(PayResource):
+    @renamed_keywords(return_mchid="return_mch_id")
     @validate_request
     def create_return_order(
         self,
@@ -19,7 +20,7 @@ class ReturnOrdersAPI(PayResource):
         order_id: Optional[str] = None,
         out_order_no: Optional[str] = None,
         out_return_no: str,
-        return_mchid: str,
+        return_mch_id: str,
         amount: int,
         description: str,
     ) -> CreateReturnOrderResponse:
@@ -33,8 +34,8 @@ class ReturnOrdersAPI(PayResource):
         :type out_order_no: Optional[str]
         :param out_return_no: 商户回退单号。
         :type out_return_no: str
-        :param return_mchid: 回退商户号。
-        :type return_mchid: str
+        :param return_mch_id: 回退商户号。
+        :type return_mch_id: str
         :param amount: 回退金额，单位为分。
         :type amount: int
         :param description: 回退描述。
@@ -51,7 +52,7 @@ class ReturnOrdersAPI(PayResource):
                 order_id=order_id,
                 out_order_no=out_order_no,
                 out_return_no=out_return_no,
-                return_mchid=return_mchid,
+                return_mchid=return_mch_id,
                 amount=amount,
                 description=description,
             ).to_payload(),

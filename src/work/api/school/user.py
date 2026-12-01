@@ -1,6 +1,7 @@
 from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
+from wechat_sdk.core.request import renamed_keywords
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.school.user import (
@@ -38,7 +39,7 @@ class UserAPI(WorkAPI):
 
         该接口用于批量创建家长。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchCreateParentBody]
         :returns: BatchCreateParentResponse 对象，保留微信返回的业务字段。
         :rtype: BatchCreateParentResponse
@@ -59,7 +60,7 @@ class UserAPI(WorkAPI):
 
         该接口用于批量创建学生。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchCreateStudentBody]
         :returns: BatchCreateStudentResponse 对象，保留微信返回的业务字段。
         :rtype: BatchCreateStudentResponse
@@ -80,7 +81,7 @@ class UserAPI(WorkAPI):
 
         该接口用于批量删除家长。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchDeleteParentBody]
         :returns: BatchDeleteParentResponse 对象，保留微信返回的业务字段。
         :rtype: BatchDeleteParentResponse
@@ -101,7 +102,7 @@ class UserAPI(WorkAPI):
 
         该接口用于批量删除学生。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchDeleteStudentBody]
         :returns: BatchDeleteStudentResponse 对象，保留微信返回的业务字段。
         :rtype: BatchDeleteStudentResponse
@@ -122,7 +123,7 @@ class UserAPI(WorkAPI):
 
         该接口用于批量更新家长。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchUpdateParentBody]
         :returns: BatchUpdateParentResponse 对象，保留微信返回的业务字段。
         :rtype: BatchUpdateParentResponse
@@ -143,7 +144,7 @@ class UserAPI(WorkAPI):
 
         该接口用于批量更新学生。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchUpdateStudentBody]
         :returns: BatchUpdateStudentResponse 对象，保留微信返回的业务字段。
         :rtype: BatchUpdateStudentResponse
@@ -162,7 +163,7 @@ class UserAPI(WorkAPI):
 
         该接口用于创建家长。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateParentBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -181,7 +182,7 @@ class UserAPI(WorkAPI):
 
         该接口用于创建学生。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateStudentBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -195,12 +196,13 @@ class UserAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def delete_parent(self, *, userid: str) -> StatusResponse:
+    @renamed_keywords(userid="user_id")
+    def delete_parent(self, *, user_id: str) -> StatusResponse:
         """接口英文名：delete_parent
 
         该接口用于删除家长。
 
-        :type userid: str
+        :type user_id: str
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -209,17 +211,18 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/school/user/delete_parent",
-            params={"userid": userid},
+            params={"userid": user_id},
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
 
-    def delete_student(self, *, userid: str) -> StatusResponse:
+    @renamed_keywords(userid="user_id")
+    def delete_student(self, *, user_id: str) -> StatusResponse:
         """接口英文名：delete_student
 
         该接口用于删除学生。
 
-        :type userid: str
+        :type user_id: str
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -228,17 +231,18 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/school/user/delete_student",
-            params={"userid": userid},
+            params={"userid": user_id},
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
 
-    def get(self, *, userid: str) -> GetResponse:
+    @renamed_keywords(userid="user_id")
+    def get(self, *, user_id: str) -> GetResponse:
         """接口英文名：get
 
         该接口用于读取学生或家长。
 
-        :type userid: str
+        :type user_id: str
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
 
@@ -247,18 +251,18 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/school/user/get",
-            params={"userid": userid},
+            params={"userid": user_id},
             result_processor=response_parser(GetResponse),
         )
 
-    def get_health_qrcode(
+    def get_health_qr_code(
         self, **fields: Unpack[GetHealthQrcodeBody]
     ) -> GetHealthQrcodeResponse:
         """接口英文名：get_health_qrcode
 
         该接口用于获取企业成员健康码。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetHealthQrcodeBody]
         :returns: GetHealthQrcodeResponse 对象，保留微信返回的业务字段。
         :rtype: GetHealthQrcodeResponse
@@ -279,7 +283,7 @@ class UserAPI(WorkAPI):
 
         该接口用于获取企业成员健康信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetTeacherCustomizeHealthInfoBody]
         :returns: GetTeacherCustomizeHealthInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetTeacherCustomizeHealthInfoResponse
@@ -334,7 +338,7 @@ class UserAPI(WorkAPI):
 
         该接口用于更新家长。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateParentBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -353,7 +357,7 @@ class UserAPI(WorkAPI):
 
         该接口用于更新学生。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateStudentBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -366,3 +370,5 @@ class UserAPI(WorkAPI):
             json=self._checked_body(UpdateStudentBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    get_health_qrcode = get_health_qr_code

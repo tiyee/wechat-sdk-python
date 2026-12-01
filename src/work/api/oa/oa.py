@@ -26,16 +26,16 @@ class OaAPI(WorkAPI):
         self.approval = ApprovalAPI(client)
         self.calendar = CalendarAPI(client)
         self.journal = JournalAPI(client)
-        self.meetingroom = MeetingroomAPI(client)
+        self.meeting_room = self.meetingroom = MeetingroomAPI(client)
         self.schedule = ScheduleAPI(client)
         self.vacation = VacationAPI(client)
 
-    def applyevent(self, **fields: Unpack[ApplyeventBody]) -> ApplyeventResponse:
+    def apply_event(self, **fields: Unpack[ApplyeventBody]) -> ApplyeventResponse:
         """接口英文名：applyevent
 
         该接口用于提交审批申请。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ApplyeventBody]
         :returns: ApplyeventResponse 对象，保留微信返回的业务字段。
         :rtype: ApplyeventResponse
@@ -55,14 +55,14 @@ class OaAPI(WorkAPI):
             result_processor=response_parser(ApplyeventResponse),
         )
 
-    def getapprovaldetail(
+    def get_approval_detail(
         self, **fields: Unpack[GetapprovaldetailBody]
     ) -> GetapprovaldetailResponse:
         """接口英文名：getapprovaldetail
 
         该接口用于获取审批申请详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetapprovaldetailBody]
         :returns: GetapprovaldetailResponse 对象，保留微信返回的业务字段。
         :rtype: GetapprovaldetailResponse
@@ -76,14 +76,14 @@ class OaAPI(WorkAPI):
             result_processor=response_parser(GetapprovaldetailResponse),
         )
 
-    def getapprovalinfo(
+    def get_approval_info(
         self, **fields: Unpack[GetapprovalinfoBody]
     ) -> GetapprovalinfoResponse:
         """接口英文名：getapprovalinfo
 
         该接口用于批量获取审批单号。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetapprovalinfoBody]
         :returns: GetapprovalinfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetapprovalinfoResponse
@@ -97,14 +97,14 @@ class OaAPI(WorkAPI):
             result_processor=response_parser(GetapprovalinfoResponse),
         )
 
-    def gettemplatedetail(
+    def get_template_detail(
         self, **fields: Unpack[GettemplatedetailBody]
     ) -> GettemplatedetailResponse:
         """接口英文名：gettemplatedetail
 
         该接口用于获取审批模板详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GettemplatedetailBody]
         :returns: GettemplatedetailResponse 对象，保留微信返回的业务字段。
         :rtype: GettemplatedetailResponse
@@ -117,3 +117,8 @@ class OaAPI(WorkAPI):
             json=self._checked_body(GettemplatedetailBody, fields),
             result_processor=response_parser(GettemplatedetailResponse),
         )
+
+    applyevent = apply_event
+    getapprovaldetail = get_approval_detail
+    getapprovalinfo = get_approval_info
+    gettemplatedetail = get_template_detail

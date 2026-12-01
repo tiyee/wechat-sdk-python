@@ -14,5 +14,5 @@ class QuickCheckStudentIdentityResponse(BaseResponse):
 
 
 class QuickCheckStudentIdentityRequest(BaseRequest):
-    openid: str = Field(description="用户在业务方下的openid。")
+    open_id: str = Field(alias="openid", description="用户在业务方下的openid。")
     wx_studentcheck_code: str = Field(description="用户授权查询code。")

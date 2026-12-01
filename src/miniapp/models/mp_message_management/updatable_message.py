@@ -7,11 +7,15 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class CreateActivityIdParams(BaseRequest):
-    unionid: Optional[str] = Field(
-        None, description="为私密消息创建activity_id时，指定分享者为unionid用户"
+    union_id: Optional[str] = Field(
+        None,
+        alias="unionid",
+        description="为私密消息创建activity_id时，指定分享者为unionid用户",
     )
-    openid: Optional[str] = Field(
-        None, description="为私密消息创建activity_id时，指定分享者为openid用户"
+    open_id: Optional[str] = Field(
+        None,
+        alias="openid",
+        description="为私密消息创建activity_id时，指定分享者为openid用户",
     )
 
 

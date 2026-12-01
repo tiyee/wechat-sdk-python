@@ -21,7 +21,7 @@ class RuleAPI(WorkAPI):
 
         该接口用于新增对接规则。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddRuleBody]
         :returns: AddRuleResponse 对象，保留微信返回的业务字段。
         :rtype: AddRuleResponse
@@ -40,7 +40,7 @@ class RuleAPI(WorkAPI):
 
         该接口用于删除对接规则。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteRuleBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -59,7 +59,7 @@ class RuleAPI(WorkAPI):
 
         该接口用于获取对接规则详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRuleInfoBody]
         :returns: GetRuleInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetRuleInfoResponse
@@ -78,7 +78,7 @@ class RuleAPI(WorkAPI):
 
         该接口用于获取对接规则id列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListIdsBody]
         :returns: ListIdsResponse 对象，保留微信返回的业务字段。
         :rtype: ListIdsResponse
@@ -97,7 +97,7 @@ class RuleAPI(WorkAPI):
 
         该接口用于更新对接规则。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ModifyRuleBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

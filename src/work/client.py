@@ -11,7 +11,7 @@ from typing import Callable, Optional, Union
 import httpx
 
 from ..core import TokenStore
-from ..core.request import validate_request
+from ..core.request import renamed_keywords, validate_request
 from ._session import WorkSession
 
 Ticket = Union[str, Callable[[], str]]
@@ -56,10 +56,10 @@ class WorkClient(WorkSession):
             return (
                 self._require_credential("app_id"),
                 self._require_credential("secret_id"),
-            ), self.cgi_bin.gettoken
+            ), self.cgi_bin.get_token
         if kind == "downstream":
             raise ValueError(
-                "Bind the downstream application with for_downstream(corpid=..., agentid=...)"
+                "Bind the downstream application with for_downstream(corp_id=..., agent_id=...)"
             )
         return super()._token_source(kind)
 
@@ -73,32 +73,33 @@ class WorkClient(WorkSession):
         """
         return self._token_record("corp")[2]
 
+    @renamed_keywords(corpid="corp_id", agentid="agent_id")
     @validate_request
     def for_downstream(
-        self, *, corpid: str, agentid: int, business_type: int = 0
+        self, *, corp_id: str, agent_id: int, business_type: int = 0
     ) -> "WorkClient":
         """绑定一个已授权下级企业的共享应用，按需获取并缓存其凭据。
 
         派生客户端有独立的凭据存储，在上游客户端关闭前使用。
         """
-        return _DownstreamClient(self, corpid, agentid, business_type)
+        return _DownstreamClient(self, corp_id, agent_id, business_type)
 
 
 class _DownstreamClient(WorkClient):
     def __init__(
-        self, upstream: WorkClient, corpid: str, agentid: int, business_type: int
+        self, upstream: WorkClient, corp_id: str, agent_id: int, business_type: int
     ):
         super().__init__(
-            app_id=corpid,
+            app_id=corp_id,
             http_client=upstream._client,
             max_retries=upstream.max_retries,
         )
         self.role = upstream.role
-        self._target = (corpid, agentid, business_type)
+        self._target = (corp_id, agent_id, business_type)
         self._fetch_downstream = partial(
-            upstream.corpgroup.corp.gettoken,
-            corpid=corpid,
-            agentid=agentid,
+            upstream.corp_group.corp.get_token,
+            corp_id=corp_id,
+            agent_id=agent_id,
             business_type=business_type,
         )
 
@@ -124,22 +125,31 @@ class WorkThirdPartyClient(WorkSession):
     role = "third-party"
     default_credential = "suite"
 
+    @renamed_keywords(auth_corpid="auth_corp_id")
     def __init__(
         self,
         *,
         suite_id: str,
         suite_secret: str,
         suite_ticket: Ticket,
-        auth_corpid: Optional[str] = None,
+        auth_corp_id: Optional[str] = None,
         permanent_code: Optional[str] = None,
         **options,
     ):
         self.suite_id = suite_id
         self.suite_secret = suite_secret
         self.suite_ticket = suite_ticket
-        self.auth_corpid = auth_corpid
+        self.auth_corp_id = auth_corp_id
         self.permanent_code = permanent_code
         super().__init__(**options)
+
+    @property
+    def auth_corpid(self):
+        return self.auth_corp_id
+
+    @auth_corpid.setter
+    def auth_corpid(self, value):
+        self.auth_corp_id = value
 
     def _suite_credentials(self):
         return {
@@ -150,7 +160,7 @@ class WorkThirdPartyClient(WorkSession):
 
     def _corp_authorization(self):
         return {
-            "auth_corpid": self._require_credential("auth_corpid"),
+            "auth_corpid": self._require_credential("auth_corp_id"),
             "permanent_code": self._require_credential("permanent_code"),
         }
 
@@ -192,22 +202,31 @@ class WorkProviderClient(WorkSession):
     role = "provider"
     default_credential = "provider"
 
+    @renamed_keywords(corpid="corp_id")
     def __init__(
         self,
         *,
-        corpid: str,
+        corp_id: str,
         provider_secret: str,
         pay_key: Optional[str] = None,
         **options,
     ):
-        self.corpid = corpid
+        self.corp_id = corp_id
         self.provider_secret = provider_secret
         self.pay_key = pay_key
         super().__init__(**options)
 
+    @property
+    def corpid(self):
+        return self.corp_id
+
+    @corpid.setter
+    def corpid(self, value):
+        self.corp_id = value
+
     def _token_source(self, kind):
         if kind == "provider":
-            return (self.corpid, self.provider_secret), self.service.get_provider_token
+            return (self.corp_id, self.provider_secret), self.service.get_provider_token
         return super()._token_source(kind)
 
     def _sign_order(self, fields):
@@ -272,7 +291,7 @@ class WorkBotClient(WorkSession):
 
     def _token_source(self, kind):
         if kind == "bot":
-            return (self.bot_id, self.secret_id), self.aibot.get_token
+            return (self.bot_id, self.secret_id), self.ai_bot.get_token
         return super()._token_source(kind)
 
 
@@ -315,10 +334,10 @@ class WorkHardwareClient(WorkSession):
     def _token_source(self, kind):
         identity = (self.model_id, self.model_secret)
         if kind == "model":
-            return identity, self.openhw.get_model_token
+            return identity, self.open_hw.get_model_token
         if kind == "device":
             return (
                 *identity,
                 *self._device_credentials().values(),
-            ), self.openhw.get_device_token
+            ), self.open_hw.get_device_token
         return super()._token_source(kind)

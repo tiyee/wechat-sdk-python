@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -9,7 +9,7 @@ from wechat_sdk.core.models import JSONObject, StatusResponse
 class ApproveBody(TypedDict, total=False):
     """审批网络研讨会报名信息的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     enroll_id_list: Required[list[str]]
     action: Required[int]
 
@@ -23,7 +23,7 @@ class ApproveResponse(StatusResponse):
 class DeleteBody(TypedDict, total=False):
     """删除网络研讨会报名信息的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     enroll_id_list: Required[list[JSONObject]]
 
 
@@ -36,7 +36,7 @@ class DeleteResponse(StatusResponse):
 class GetConfigBody(TypedDict, total=False):
     """获取网络研讨会报名配置的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class GetConfigResponse(StatusResponse):
@@ -55,7 +55,7 @@ class GetConfigResponse(StatusResponse):
 class ImportBody(TypedDict, total=False):
     """导入网络研讨会报名信息的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     enroll_list: Required[list[JSONObject]]
 
 
@@ -69,7 +69,7 @@ class ImportResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取网络研讨会报名信息的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     status: int
     cursor: str
     limit: int
@@ -90,9 +90,9 @@ class ListResponse(StatusResponse):
 class QueryByTmpOpenidBody(TypedDict, total=False):
     """获取网络研讨会成员报名 ID的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     sorting_rules: int
-    tmp_openid_list: Required[list[str]]
+    tmp_open_id_list: Required[Annotated[list[str], Field(alias="tmp_openid_list")]]
 
 
 class QueryByTmpOpenidResponse(StatusResponse):
@@ -107,7 +107,7 @@ class QueryByTmpOpenidResponse(StatusResponse):
 class SetConfigBody(TypedDict, total=False):
     """修改网络研讨会报名配置的 JSON 业务字段。"""
 
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     approve_type: int
     is_collect_question: int
     no_registration_needed_for_staff: bool

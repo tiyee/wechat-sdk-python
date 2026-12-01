@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.b2b.store_assistant import (
@@ -61,19 +61,20 @@ class StoreAssistantAPI(MiniAppAPI):
             result_processor=response_parser(BatchCreateRetailResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_retail_info(
         self,
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         mobile_phone: Optional[str] = None,
     ) -> GetRetailInfoResponse:
         """接口英文名：getRetailInfo
 
         该接口用于门店信息查询。
 
-        :param openid: 门店管理员/员工 openid。与手机号二选一，若都填写，优先使用 openid。
-        :type openid: Optional[str]
+        :param open_id: 门店管理员/员工 openid。与手机号二选一，若都填写，优先使用 openid。
+        :type open_id: Optional[str]
         :param mobile_phone: 手机号。
         :type mobile_phone: Optional[str]
         :returns: GetRetailInfoResponse 对象，包含 mobile_phone、retail_type、sub_retail_type、retail_address 等字段。
@@ -88,13 +89,13 @@ class StoreAssistantAPI(MiniAppAPI):
             "POST",
             "/wxa/business/getretailinfo",
             json=GetRetailInfoRequest(
-                openid=openid, mobile_phone=mobile_phone
+                openid=open_id, mobile_phone=mobile_phone
             ).to_payload(),
             result_processor=response_parser(GetRetailInfoResponse),
         )
 
     @validate_request
-    def get_retail_openid_list(
+    def get_retail_open_id_list(
         self, limit: int, page_context: str
     ) -> GetRetailOpenIDListResponse:
         """接口英文名：getRetailOpenidList
@@ -177,3 +178,5 @@ class StoreAssistantAPI(MiniAppAPI):
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
+
+    get_retail_openid_list = get_retail_open_id_list

@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.draftbox.draftmanage import (
     DraftAddRequest,
@@ -144,14 +144,15 @@ class DraftManageAPI(OfficialAccountAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(checkonly="check_only")
     @validate_request
-    def draft_switch(self, *, checkonly: Optional[int] = None) -> DraftSwitchResponse:
+    def draft_switch(self, *, check_only: Optional[int] = None) -> DraftSwitchResponse:
         """接口英文名：draft_switch
 
         该接口用于查询或设置旧版草稿箱开关。
 
-        :param checkonly: 仅检查状态时传1。
-        :type checkonly: Optional[int]
+        :param check_only: 仅检查状态时传1。
+        :type check_only: Optional[int]
         :returns: 包含 is_open 的 DraftSwitchResponse 对象。
         :rtype: DraftSwitchResponse
 
@@ -165,7 +166,7 @@ class DraftManageAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/draft/switch",
-            params=parse_query(DraftSwitchParams, {"checkonly": checkonly}),
+            params=parse_query(DraftSwitchParams, {"checkonly": check_only}),
             result_processor=response_parser(DraftSwitchResponse),
         )
 

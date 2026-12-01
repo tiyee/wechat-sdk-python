@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.usermanage.tag import (
     BatchTaggingRequest,
@@ -24,16 +24,17 @@ from ...base_api import OfficialAccountAPI
 
 
 class TagAPI(OfficialAccountAPI):
+    @renamed_keywords(openid_list="open_id_list", tagid="tag_id")
     @validate_request
-    def batch_tagging(self, openid_list: list[str], tagid: int) -> StatusResponse:
+    def batch_tagging(self, open_id_list: list[str], tag_id: int) -> StatusResponse:
         """接口英文名：batchTagging
 
         该接口用于为一批用户添加指定标签。
 
-        :param openid_list: 粉丝openid列表，最多50个。
-        :type openid_list: list[str]
-        :param tagid: 标签id。
-        :type tagid: int
+        :param open_id_list: 粉丝openid列表，最多50个。
+        :type open_id_list: list[str]
+        :param tag_id: 标签id。
+        :type tag_id: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -46,20 +47,23 @@ class TagAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/tags/members/batchtagging",
-            json=BatchTaggingRequest(openid_list=openid_list, tagid=tagid).to_payload(),
+            json=BatchTaggingRequest(
+                openid_list=open_id_list, tagid=tag_id
+            ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid_list="open_id_list", tagid="tag_id")
     @validate_request
-    def batch_untagging(self, openid_list: list[str], tagid: int) -> StatusResponse:
+    def batch_untagging(self, open_id_list: list[str], tag_id: int) -> StatusResponse:
         """接口英文名：batchUntagging
 
         该接口用于为一批用户移除指定标签。
 
-        :param openid_list: 粉丝openid列表。
-        :type openid_list: list[str]
-        :param tagid: 标签id。
-        :type tagid: int
+        :param open_id_list: 粉丝openid列表。
+        :type open_id_list: list[str]
+        :param tag_id: 标签id。
+        :type tag_id: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -73,7 +77,7 @@ class TagAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/tags/members/batchuntagging",
             json=BatchUntaggingRequest(
-                openid_list=openid_list, tagid=tagid
+                openid_list=open_id_list, tagid=tag_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
@@ -132,21 +136,22 @@ class TagAPI(OfficialAccountAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(tagid="tag_id", next_openid="next_open_id")
     @validate_request
     def get_tag_fans(
         self,
         *,
-        tagid: Optional[int] = None,
-        next_openid: Optional[str] = None,
+        tag_id: Optional[int] = None,
+        next_open_id: Optional[str] = None,
     ) -> GetTagFansResponse:
         """接口英文名：getTagFans
 
         该接口用于分页查询带有指定标签的关注者 OpenID 列表。
 
-        :param tagid: 标签 ID。
-        :type tagid: Optional[int]
-        :param next_openid: 第一个拉取的OPENID，不填默认从头开始拉取。
-        :type next_openid: Optional[str]
+        :param tag_id: 标签 ID。
+        :type tag_id: Optional[int]
+        :param next_open_id: 第一个拉取的OPENID，不填默认从头开始拉取。
+        :type next_open_id: Optional[str]
         :returns: GetTagFansResponse 对象，包含 count、data、next_openid。
         :rtype: GetTagFansResponse
 
@@ -159,18 +164,19 @@ class TagAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/tag/get",
-            json=GetTagFansRequest(tagid=tagid, next_openid=next_openid).to_payload(),
+            json=GetTagFansRequest(tagid=tag_id, next_openid=next_open_id).to_payload(),
             result_processor=response_parser(GetTagFansResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
-    def get_tag_id_list(self, openid: str) -> GetTagIdListResponse:
+    def get_tag_id_list(self, open_id: str) -> GetTagIdListResponse:
         """接口英文名：getTagidList
 
         该接口用于查询指定用户已有的标签 ID 列表。
 
-        :param openid: 用户 openid。
-        :type openid: str
+        :param open_id: 用户 openid。
+        :type open_id: str
         :returns: GetTagIdListResponse 对象中的 tagid_list 表示用户的标签列表。
         :rtype: GetTagIdListResponse
 
@@ -183,7 +189,7 @@ class TagAPI(OfficialAccountAPI):
         return self._request(
             "POST",
             "/cgi-bin/tags/getidlist",
-            json=GetTagIdListRequest(openid=openid).to_payload(),
+            json=GetTagIdListRequest(openid=open_id).to_payload(),
             result_processor=response_parser(GetTagIdListResponse),
         )
 

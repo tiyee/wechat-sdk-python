@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.notify.subscribe import (
     StatusResponse,
@@ -14,24 +14,25 @@ from ...base_api import OfficialAccountAPI
 
 
 class SubscribeAPI(OfficialAccountAPI):
+    @renamed_keywords(touser="to_user", miniprogram="mini_program")
     @validate_request
     def template_subscribe(
         self,
-        touser: str,
+        to_user: str,
         template_id: str,
         scene: str,
         title: str,
         data: JSON,
         *,
         url: Optional[str] = None,
-        miniprogram: Optional[JSON] = None,
+        mini_program: Optional[JSON] = None,
     ) -> StatusResponse:
         """接口英文名：templateSubscribe
 
         该接口用于向已授权的用户发送一次性订阅消息。
 
-        :param touser: 接收消息的用户openid。
-        :type touser: str
+        :param to_user: 接收消息的用户openid。
+        :type to_user: str
         :param template_id: 订阅消息模板ID。
         :type template_id: str
         :param scene: 订阅场景值。
@@ -45,12 +46,12 @@ class SubscribeAPI(OfficialAccountAPI):
         :type data: JSON
         :param url: 点击消息跳转链接(需ICP备案)。
         :type url: Optional[str]
-        :param miniprogram: 跳小程序配置。
+        :param mini_program: 跳小程序配置。
 
             - appid（str，小程序appid）
             - pagepath（str，小程序页面路径）
 
-        :type miniprogram: Optional[JSON]
+        :type mini_program: Optional[JSON]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -64,10 +65,10 @@ class SubscribeAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/message/template/subscribe",
             json=TemplateSubscribeRequest(
-                touser=touser,
+                to_user=to_user,
                 template_id=template_id,
                 url=url,
-                miniprogram=miniprogram,
+                mini_program=mini_program,
                 scene=scene,
                 title=title,
                 data=data,

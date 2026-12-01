@@ -2,7 +2,7 @@ from wechat_sdk.work.api import WorkAPI
 
 
 class GetAPI(WorkAPI):
-    def jssdk(self, *, media_id: str) -> bytes:
+    def js_sdk(self, *, media_id: str) -> bytes:
         """接口英文名：jssdk
 
         该接口用于获取高清语音素材。
@@ -21,3 +21,5 @@ class GetAPI(WorkAPI):
             response_decoder=self.client.response_decoder.media,
             result_processor=self.client.result_processor.media_content,
         )
+
+    jssdk = js_sdk

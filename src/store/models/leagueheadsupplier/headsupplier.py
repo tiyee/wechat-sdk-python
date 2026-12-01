@@ -7,7 +7,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class GetShopShopDetailBaseInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="小店appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="小店appid")
     headimg_url: Optional[str] = Field(None, description="小店头像")
     nickname: Optional[str] = Field(None, description="小店昵称")
 
@@ -87,7 +87,7 @@ class GetShopLockTimeResponse(BaseResponse):
 
 
 class GetShopRequest(BaseRequest):
-    appid: str = Field(description="小店的appid。")
+    app_id: str = Field(alias="appid", description="小店的appid。")
 
 
 class GetShopListRequest(BaseRequest):
@@ -99,14 +99,16 @@ class GetShopListRequest(BaseRequest):
 
 
 class GetShopLockTimeRequest(BaseRequest):
-    shop_appid: str = Field(description="指定查询的店铺。")
+    shop_app_id: str = Field(alias="shop_appid", description="指定查询的店铺。")
 
 
 class UpdateHsRelationRequest(BaseRequest):
     object_type: int = Field(description="对象类型 1: 机构 2: 店铺。")
-    to_shop_appid: Optional[str] = Field(None, description="对象类型为店铺时，必填。")
-    to_head_supplier_appid: Optional[str] = Field(
-        None, description="对象类型为机构时，必填。"
+    to_shop_app_id: Optional[str] = Field(
+        None, alias="to_shop_appid", description="对象类型为店铺时，必填。"
+    )
+    to_head_supplier_app_id: Optional[str] = Field(
+        None, alias="to_head_supplier_appid", description="对象类型为机构时，必填。"
     )
     hs_update_type: Optional[int] = Field(
         None,

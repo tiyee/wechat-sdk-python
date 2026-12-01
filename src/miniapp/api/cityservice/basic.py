@@ -2,7 +2,7 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cityservice.basic import (
@@ -18,10 +18,11 @@ from wechat_sdk.miniapp.models.cityservice.basic import (
 
 
 class BasicAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def check_real_name_info(
         self,
-        openid: str,
+        open_id: str,
         real_name: str,
         cred_id: str,
         cred_type: str = "1",
@@ -31,8 +32,8 @@ class BasicAPI(MiniAppAPI):
 
         该接口用于校验实名信息。
 
-        :param openid: 用户在业务方下的openid，与申请权限时提供的业务方的小程序appid保持一致。
-        :type openid: str
+        :param open_id: 用户在业务方下的openid，与申请权限时提供的业务方的小程序appid保持一致。
+        :type open_id: str
         :param real_name: 需要校验的姓名。
         :type real_name: str
         :param cred_id: 需要校验的证件号。
@@ -53,7 +54,7 @@ class BasicAPI(MiniAppAPI):
             "POST",
             "/intp/realname/checkrealnameinfo",
             json=CheckRealNameInfoRequest(
-                openid=openid,
+                openid=open_id,
                 real_name=real_name,
                 cred_id=cred_id,
                 cred_type=cred_type,
@@ -62,10 +63,11 @@ class BasicAPI(MiniAppAPI):
             result_processor=response_parser(CheckRealNameInfoResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def city_service_send_msg_data(
         self,
-        openid: str,
+        open_id: str,
         biz_template_id: str,
         order_no: str,
         data: JSON,
@@ -79,8 +81,8 @@ class BasicAPI(MiniAppAPI):
 
         该接口用于向城市服务用户发送业务消息。
 
-        :param openid: 用户唯一标识。
-        :type openid: str
+        :param open_id: 用户唯一标识。
+        :type open_id: str
         :param biz_template_id: 城市服务分配给公众号的模板id。
         :type biz_template_id: str
         :param order_no: 订单号，同一订单号的办事记录会合并。
@@ -107,7 +109,7 @@ class BasicAPI(MiniAppAPI):
             "POST",
             "/cityservice/sendmsgdata",
             json=CityServiceSendMsgDataRequest(
-                openid=openid,
+                openid=open_id,
                 biz_template_id=biz_template_id,
                 result_page_style_id=result_page_style_id,
                 deal_msg_style_id=deal_msg_style_id,

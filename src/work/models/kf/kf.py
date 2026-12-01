@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class AddContactWayBody(TypedDict, total=False):
     """获取客服账号链接的 JSON 业务字段。"""
 
-    open_kfid: Required[str]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
     scene: str
 
 
@@ -26,7 +26,7 @@ class AddContactWayResponse(StatusResponse):
 class GetCorpStatisticBody(TypedDict, total=False):
     """获取「客户数据统计」企业汇总数据的 JSON 业务字段。"""
 
-    open_kfid: Required[str]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
     start_time: Required[int]
     end_time: Required[int]
 
@@ -40,8 +40,8 @@ class GetCorpStatisticResponse(StatusResponse):
 class GetServicerStatisticBody(TypedDict, total=False):
     """获取「客户数据统计」接待人员明细数据的 JSON 业务字段。"""
 
-    open_kfid: Required[str]
-    servicer_userid: str
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
+    servicer_user_id: Annotated[str, Field(alias="servicer_userid")]
     start_time: Required[int]
     end_time: Required[int]
 
@@ -68,30 +68,30 @@ class GetStatisticResponse(StatusResponse):
 class RecallMsgBody(TypedDict, total=False):
     """撤回消息的 JSON 业务字段。"""
 
-    msgid: Required[JSONValue]
-    open_kfid: Required[JSONValue]
+    msg_id: Required[Annotated[JSONValue, Field(alias="msgid")]]
+    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
 
 
 class SendMsgOnEventBody(TypedDict, total=False):
     """发送欢迎语等事件响应消息的 JSON 业务字段。"""
 
     code: Required[str]
-    msgid: str
-    msgtype: Required[str]
+    msg_id: Annotated[str, Field(alias="msgid")]
+    msg_type: Required[Annotated[str, Field(alias="msgtype")]]
     text: JSONObject
-    msgmenu: JSONObject
+    msg_menu: Annotated[JSONObject, Field(alias="msgmenu")]
 
 
 class SendMsgOnEventResponse(StatusResponse):
     """发送欢迎语等事件响应消息的返回字段。"""
 
-    msgid: Optional[str] = Field(None, description="消息ID")
+    msg_id: Optional[str] = Field(None, alias="msgid", description="消息ID")
 
 
 class SendMsgResponse(StatusResponse):
     """发送消息的返回字段。"""
 
-    msgid: Optional[str] = Field(None, description="消息ID")
+    msg_id: Optional[str] = Field(None, alias="msgid", description="消息ID")
 
 
 class SyncMsgBody(TypedDict, total=False):
@@ -101,7 +101,7 @@ class SyncMsgBody(TypedDict, total=False):
     token: str
     limit: int
     voice_format: int
-    open_kfid: str
+    open_kf_id: Annotated[str, Field(alias="open_kfid")]
 
 
 class SyncMsgResponse(StatusResponse):
@@ -112,3 +112,23 @@ class SyncMsgResponse(StatusResponse):
     )
     has_more: Optional[int] = Field(None, description="是否还有更多数据")
     msg_list: Optional[list[JSONObject]] = Field(None, description="消息列表")
+
+
+class SendMsgBody(TypedDict, total=False):
+    """客服消息的顶层请求字段。"""
+
+    to_user: Annotated[str, Field(alias="touser")]
+    open_kf_id: Annotated[str, Field(alias="open_kfid")]
+    msg_id: Annotated[str, Field(alias="msgid")]
+    msg_type: Annotated[str, Field(alias="msgtype")]
+    text: JSONObject
+    image: JSONObject
+    voice: JSONObject
+    video: JSONObject
+    file: JSONObject
+    link: JSONObject
+    mini_program: Annotated[JSONObject, Field(alias="miniprogram")]
+    msg_menu: Annotated[JSONObject, Field(alias="msgmenu")]
+    location: JSONObject
+    business_card: JSONObject
+    ca_link: JSONObject

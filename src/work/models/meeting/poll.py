@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,9 +10,9 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class CreateThemeBody(TypedDict, total=False):
     """创建会议投票主题的 JSON 业务字段。"""
 
-    operator_userid: Required[str]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     instance_id: Required[int]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     poll_topic: Required[str]
     poll_desc: Required[str]
     is_anony: int
@@ -28,9 +28,9 @@ class CreateThemeResponse(StatusResponse):
 class DeleteBody(TypedDict, total=False):
     """删除会议投票的 JSON 业务字段。"""
 
-    operator_userid: Required[str]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     instance_id: Required[int]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     poll_theme_id: str
     poll_id: str
 
@@ -38,9 +38,9 @@ class DeleteBody(TypedDict, total=False):
 class FinishBody(TypedDict, total=False):
     """结束会议投票的 JSON 业务字段。"""
 
-    operator_userid: Required[str]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     instance_id: Required[int]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     poll_theme_id: Required[str]
     poll_id: Required[str]
 
@@ -48,9 +48,9 @@ class FinishBody(TypedDict, total=False):
 class GetPollDetailBody(TypedDict, total=False):
     """获取会议投票详情的 JSON 业务字段。"""
 
-    operator_userid: Required[str]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     instance_id: Required[int]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     poll_id: Required[str]
 
 
@@ -72,9 +72,9 @@ class GetPollDetailResponse(StatusResponse):
 class GetPollListBody(TypedDict, total=False):
     """获取会议投票列表的 JSON 业务字段。"""
 
-    operator_userid: Required[str]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     instance_id: Required[int]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class GetPollListResponse(StatusResponse):
@@ -88,9 +88,9 @@ class GetPollListResponse(StatusResponse):
 class GetThemeInfoBody(TypedDict, total=False):
     """获取会议投票主题信息的 JSON 业务字段。"""
 
-    operator_userid: Required[str]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     instance_id: Required[int]
-    meetingid: str
+    meeting_id: Annotated[str, Field(alias="meetingid")]
     poll_theme_id: Required[str]
 
 
@@ -108,9 +108,9 @@ class GetThemeInfoResponse(StatusResponse):
 class StartBody(TypedDict, total=False):
     """发起会议投票的 JSON 业务字段。"""
 
-    operator_userid: Required[str]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     instance_id: Required[int]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     poll_theme_id: Required[str]
 
 
@@ -123,9 +123,9 @@ class StartResponse(StatusResponse):
 class UpdateThemeBody(TypedDict, total=False):
     """修改会议投票主题的 JSON 业务字段。"""
 
-    operator_userid: Required[str]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     instance_id: Required[int]
-    meetingid: Required[str]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     poll_theme_id: Required[str]
     poll_topic: Required[str]
     poll_desc: Required[str]

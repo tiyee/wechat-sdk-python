@@ -6,7 +6,7 @@ from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
 
 
 class GetContractParams(BaseRequest):
-    appid: Optional[str] = Field(None, description="微信应用的 AppID")
+    app_id: Optional[str] = Field(None, alias="appid", description="微信应用的 AppID")
 
 
 class PresignResponse(BaseResponse):
@@ -15,10 +15,10 @@ class PresignResponse(BaseResponse):
 
 class GetContractResponse(BaseResponse):
     contract_id: str = Field(description="签约ID")
-    mchid: str = Field(description="商户号")
+    mch_id: str = Field(alias="mchid", description="商户号")
     organization_id: str = Field(description="机构id")
     user_id: str = Field(description="用户id")
-    openid: Optional[str] = Field(None, description="签约用户openid")
+    open_id: Optional[str] = Field(None, alias="openid", description="签约用户openid")
     contract_state: str = Field(description="签约状态")
     contract_signed_time: str = Field(description="签约时间")
     contract_terminated_time: Optional[str] = Field(None, description="解约时间")

@@ -2,7 +2,7 @@
 
 from typing import Optional, Union
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.official_account.models.stores.miniapp import (
     AddEntityShopRequest,
@@ -94,12 +94,17 @@ class MiniAppAPI(OfficialAccountAPI):
             result_processor=response_parser(AddEntityShopResponse),
         )
 
+    @renamed_keywords(
+        first_catid="first_cat_id",
+        second_catid="second_cat_id",
+        headimg_mediaid="head_img_media_id",
+    )
     @validate_request
     def apply_wxa_store(
         self,
-        first_catid: int,
-        second_catid: int,
-        headimg_mediaid: str,
+        first_cat_id: int,
+        second_cat_id: int,
+        head_img_media_id: str,
         nickname: str,
         intro: str,
         qualification_list: str,
@@ -111,12 +116,12 @@ class MiniAppAPI(OfficialAccountAPI):
 
         该接口用于提交主体资料以申请创建门店小程序。
 
-        :param first_catid: 一级类目id。
-        :type first_catid: int
-        :param second_catid: 二级类目id。
-        :type second_catid: int
-        :param headimg_mediaid: 头像临时素材mediaid( 支持jpg和png格式的图片)。
-        :type headimg_mediaid: str
+        :param first_cat_id: 一级类目id。
+        :type first_cat_id: int
+        :param second_cat_id: 二级类目id。
+        :type second_cat_id: int
+        :param head_img_media_id: 头像临时素材mediaid( 支持jpg和png格式的图片)。
+        :type head_img_media_id: str
         :param nickname: 门店小程序的昵称 名称长度为4-30个字符（中文算两个字符）。
         :type nickname: str
         :param intro: 门店小程序的介绍。
@@ -140,9 +145,9 @@ class MiniAppAPI(OfficialAccountAPI):
             "POST",
             "/wxa/apply_merchant",
             json=ApplyWxaStoreRequest(
-                first_catid=first_catid,
-                second_catid=second_catid,
-                headimg_mediaid=headimg_mediaid,
+                first_catid=first_cat_id,
+                second_catid=second_cat_id,
+                headimg_mediaid=head_img_media_id,
                 nickname=nickname,
                 intro=intro,
                 qualification_list=qualification_list,
@@ -152,6 +157,7 @@ class MiniAppAPI(OfficialAccountAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(districtid="district_id")
     @validate_request
     def create_new_poi_id(
         self,
@@ -167,7 +173,7 @@ class MiniAppAPI(OfficialAccountAPI):
         photo: str,
         license: str,
         introduct: str,
-        districtid: str,
+        district_id: str,
         poi_id: str,
     ) -> CreateNewPoiIdResponse:
         """接口英文名：createnewpoid
@@ -198,8 +204,8 @@ class MiniAppAPI(OfficialAccountAPI):
         :type license: str
         :param introduct: 介绍。
         :type introduct: str
-        :param districtid: 腾讯地图拉取省市区信息接口返回的id。
-        :type districtid: str
+        :param district_id: 腾讯地图拉取省市区信息接口返回的id。
+        :type district_id: str
         :param poi_id: 如果是迁移门店， 必须填 poi_id字段。
         :type poi_id: str
         :returns: CreateNewPoiIdResponse 对象，业务结果位于 data，其中的字段有 base_id、rich_id。
@@ -227,7 +233,7 @@ class MiniAppAPI(OfficialAccountAPI):
                 photo=photo,
                 license=license,
                 introduct=introduct,
-                districtid=districtid,
+                districtid=district_id,
                 poi_id=poi_id,
             ).to_payload(),
             result_processor=response_parser(CreateNewPoiIdResponse),
@@ -304,14 +310,15 @@ class MiniAppAPI(OfficialAccountAPI):
             result_processor=response_parser(GetWxaStoreCateListResponse),
         )
 
+    @renamed_keywords(headimg_mediaid="head_img_media_id")
     @validate_request
-    def modify_wxa_store(self, headimg_mediaid: str, intro: str) -> StatusResponse:
+    def modify_wxa_store(self, head_img_media_id: str, intro: str) -> StatusResponse:
         """接口英文名：modifywxastore
 
         该接口用于修改门店小程序的头像或简介。
 
-        :param headimg_mediaid: 门店头像的临时素材mediaid，不改可传空值。
-        :type headimg_mediaid: str
+        :param head_img_media_id: 门店头像的临时素材mediaid，不改可传空值。
+        :type head_img_media_id: str
         :param intro: 门店小程序的介绍，不改可传空值。
         :type intro: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -327,7 +334,7 @@ class MiniAppAPI(OfficialAccountAPI):
             "POST",
             "/wxa/modify_merchant",
             json=ModifyWxaStoreRequest(
-                headimg_mediaid=headimg_mediaid, intro=intro
+                headimg_mediaid=head_img_media_id, intro=intro
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
@@ -457,14 +464,15 @@ class MiniAppAPI(OfficialAccountAPI):
             result_processor=response_parser(NewUpdatePoiResponse),
         )
 
+    @renamed_keywords(districtid="district_id")
     @validate_request
-    def poi_list_search(self, districtid: int, keyword: str) -> PoiListSearchResponse:
+    def poi_list_search(self, district_id: int, keyword: str) -> PoiListSearchResponse:
         """接口英文名：poilistsearch
 
         该接口用于搜索地图上的门店地点信息。
 
-        :param districtid: 对应 拉取省市区信息接口 中的id字段。
-        :type districtid: int
+        :param district_id: 对应 拉取省市区信息接口 中的id字段。
+        :type district_id: int
         :param keyword: 搜索的关键词。
         :type keyword: str
         :returns: PoiListSearchResponse 对象，业务结果位于 data，其中的字段有 item。
@@ -480,7 +488,7 @@ class MiniAppAPI(OfficialAccountAPI):
             "POST",
             "/wxa/search_map_poi",
             json=PoiListSearchRequest(
-                districtid=districtid, keyword=keyword
+                districtid=district_id, keyword=keyword
             ).to_payload(),
             result_processor=response_parser(PoiListSearchResponse),
         )

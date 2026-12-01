@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.user_info.internet import (
@@ -10,10 +10,11 @@ from wechat_sdk.miniapp.models.user_info.internet import (
 
 
 class InternetAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_user_encrypt_key(
         self,
-        openid: str,
+        open_id: str,
         signature: Optional[str] = None,
         *,
         session_key: Optional[str] = None,
@@ -23,8 +24,8 @@ class InternetAPI(MiniAppAPI):
 
         该接口用于获取用户encryptKey。
 
-        :param openid: 用户的openid。
-        :type openid: str
+        :param open_id: 用户的openid。
+        :type open_id: str
         :param signature: 用sessionkey作为密钥对空字符串签名得到的结果。
         :type signature: Optional[str]
         :param session_key: 当前用户的会话密钥，用于由 Client 计算签名。
@@ -46,7 +47,7 @@ class InternetAPI(MiniAppAPI):
             params=parse_query(
                 SessionSignatureParams,
                 {
-                    "openid": openid,
+                    "openid": open_id,
                     "signature": self.client._session_signature(session_key, signature),
                     "sig_method": sig_method,
                 },

@@ -136,7 +136,7 @@ class Notifications(PayResource):
                 raise PayCryptoError("Missing payment notification business identifier")
             if (
                 rule.merchant_field
-                and data.get(rule.merchant_field) != self.client.merchant.mchid
+                and data.get(rule.merchant_field) != self.client.merchant.mch_id
             ):
                 raise PayCryptoError("Unexpected notification merchant")
             if scenario == "profitsharing":
@@ -145,7 +145,7 @@ class Notifications(PayResource):
                     not data.get("mchid")
                     or not isinstance(receiver, dict)
                     or receiver.get("type") != "MERCHANT_ID"
-                    or receiver.get("account") != self.client.merchant.mchid
+                    or receiver.get("account") != self.client.merchant.mch_id
                 ):
                     raise PayCryptoError("Unexpected profitsharing receiver")
             if scenario == "partner_payment" and not data.get("sub_mchid"):

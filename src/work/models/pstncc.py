@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -7,7 +9,7 @@ from wechat_sdk.core.models import JSONValue, StatusResponse
 class CallBody(TypedDict, total=False):
     """发起语音电话的 JSON 业务字段。"""
 
-    callee_userid: Required[list[JSONValue]]
+    callee_user_id: Required[Annotated[list[JSONValue], Field(alias="callee_userid")]]
 
 
 class CallResponse(StatusResponse):
@@ -19,14 +21,18 @@ class CallResponse(StatusResponse):
 class GetstatesBody(TypedDict, total=False):
     """获取接听状态的 JSON 业务字段。"""
 
-    callee_userid: Required[JSONValue]
-    callid: Required[JSONValue]
+    callee_user_id: Required[Annotated[JSONValue, Field(alias="callee_userid")]]
+    call_id: Required[Annotated[JSONValue, Field(alias="callid")]]
 
 
 class GetstatesResponse(StatusResponse):
     """获取接听状态的返回字段。"""
 
-    istalked: JSONValue = Field(None, description="0.表示未接听，1.表示接听")
-    calltime: JSONValue = Field(None, description="呼叫发起时间戳")
-    talktime: JSONValue = Field(None, description="通话时长单位（s）")
+    is_talked: JSONValue = Field(
+        None, alias="istalked", description="0.表示未接听，1.表示接听"
+    )
+    call_time: JSONValue = Field(None, alias="calltime", description="呼叫发起时间戳")
+    talk_time: JSONValue = Field(
+        None, alias="talktime", description="通话时长单位（s）"
+    )
     reason: JSONValue = Field(None, description="呼叫结果状态：0正常结束")

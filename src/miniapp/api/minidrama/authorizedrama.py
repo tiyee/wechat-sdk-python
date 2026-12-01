@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.minidrama.authorizedrama import (
@@ -16,6 +16,7 @@ from wechat_sdk.miniapp.models.minidrama.authorizedrama import (
 
 
 class AuthorizeDramaAPI(MiniAppAPI):
+    @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     def authorize_drama(
         self,
@@ -23,7 +24,7 @@ class AuthorizeDramaAPI(MiniAppAPI):
         *,
         authorized: Optional[str] = None,
         authz_expire_time: Optional[int] = 0,
-        authorized_appid: Optional[str] = None,
+        authorized_app_id: Optional[str] = None,
     ) -> AuthorizeDramaResponse:
         """接口英文名：authorizedRama
 
@@ -35,8 +36,8 @@ class AuthorizeDramaAPI(MiniAppAPI):
         :type authorized: Optional[str]
         :param authz_expire_time: 不传或者传0，表示永久有效。
         :type authz_expire_time: Optional[int]
-        :param authorized_appid: 被授权的小程序 AppID。
-        :type authorized_appid: Optional[str]
+        :param authorized_app_id: 被授权的小程序 AppID。
+        :type authorized_app_id: Optional[str]
         :returns: AuthorizeDramaResponse 对象中的 result 表示剧目的授权结果。
         :rtype: AuthorizeDramaResponse
 
@@ -54,16 +55,17 @@ class AuthorizeDramaAPI(MiniAppAPI):
                     "drama_id": drama_id,
                     "authorized": authorized,
                     "authz_expire_time": authz_expire_time,
-                    "authorized_appid": authorized_appid,
+                    "authorized_appid": authorized_app_id,
                 },
             ),
             allow_retry=False,
             result_processor=response_parser(AuthorizeDramaResponse),
         )
 
+    @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     def deauthorize_drama(
-        self, drama_id: List[int], authorized_appid: str
+        self, drama_id: List[int], authorized_app_id: str
     ) -> DeauthorizeDramaResponse:
         """接口英文名：deauthorizeDrama
 
@@ -71,8 +73,8 @@ class AuthorizeDramaAPI(MiniAppAPI):
 
         :param drama_id: 解除授权剧目ID。
         :type drama_id: List[int]
-        :param authorized_appid: 被授权方小程序id。
-        :type authorized_appid: str
+        :param authorized_app_id: 被授权方小程序id。
+        :type authorized_app_id: str
         :returns: DeauthorizeDramaResponse 对象中的 result 表示剧目的解除授权结果。
         :rtype: DeauthorizeDramaResponse
 
@@ -85,16 +87,17 @@ class AuthorizeDramaAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/vod/deauthorizedrama",
             json=DeauthorizeDramaRequest(
-                drama_id=drama_id, authorized_appid=authorized_appid
+                drama_id=drama_id, authorized_appid=authorized_app_id
             ).to_payload(),
             result_processor=response_parser(DeauthorizeDramaResponse),
         )
 
+    @renamed_keywords(authorizer_appid="authorizer_app_id")
     @validate_request
     def get_authorized_objects(
         self,
         *,
-        authorizer_appid: Optional[str] = None,
+        authorizer_app_id: Optional[str] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
     ) -> GetAuthorizedObjectsResponse:
@@ -102,8 +105,8 @@ class AuthorizeDramaAPI(MiniAppAPI):
 
         该接口用于查询被授权信息。
 
-        :param authorizer_appid: 授权方小程序id。
-        :type authorizer_appid: Optional[str]
+        :param authorizer_app_id: 授权方小程序id。
+        :type authorizer_app_id: Optional[str]
         :param offset: 偏移值，分页请求用。
         :type offset: Optional[int]
         :param limit: 分页大小，默认100，最大值为1000。
@@ -120,17 +123,18 @@ class AuthorizeDramaAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/vod/getauthorizedobjects",
             json=GetAuthorizedObjectsRequest(
-                authorizer_appid=authorizer_appid, offset=offset, limit=limit
+                authorizer_appid=authorizer_app_id, offset=offset, limit=limit
             ).to_payload(),
             result_processor=response_parser(GetAuthorizedObjectsResponse),
         )
 
+    @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     def get_authorize_objects(
         self,
         *,
         drama_id: Optional[int] = None,
-        authorized_appid: Optional[str] = None,
+        authorized_app_id: Optional[str] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
     ) -> GetAuthorizeObjectsResponse:
@@ -140,8 +144,8 @@ class AuthorizeDramaAPI(MiniAppAPI):
 
         :param drama_id: 查询的剧目ID。
         :type drama_id: Optional[int]
-        :param authorized_appid: 查询的被授权方小程序id。
-        :type authorized_appid: Optional[str]
+        :param authorized_app_id: 查询的被授权方小程序id。
+        :type authorized_app_id: Optional[str]
         :param offset: 偏移值，分页请求用。
         :type offset: Optional[int]
         :param limit: 分页大小，默认100，最大值为1000。
@@ -159,7 +163,7 @@ class AuthorizeDramaAPI(MiniAppAPI):
             "/wxa/sec/vod/getauthorizeobjects",
             json=GetAuthorizeObjectsRequest(
                 drama_id=drama_id,
-                authorized_appid=authorized_appid,
+                authorized_appid=authorized_app_id,
                 offset=offset,
                 limit=limit,
             ).to_payload(),

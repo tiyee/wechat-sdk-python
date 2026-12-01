@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.express.express_by_business import (
@@ -27,11 +27,12 @@ from wechat_sdk.miniapp.models.express.express_by_business import (
 
 
 class ExpressByBusinessAPI(MiniAppAPI):
+    @renamed_keywords(openid="open_id", tagid="tag_id", wx_appid="wx_app_id")
     @validate_request
     def add_order(
         self,
         order_id: str,
-        openid: str,
+        open_id: str,
         delivery_id: str,
         biz_id: str,
         add_source: int,
@@ -43,8 +44,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         service: JSON,
         *,
         custom_remark: Optional[str] = None,
-        tagid: Optional[int] = None,
-        wx_appid: Optional[str] = None,
+        tag_id: Optional[int] = None,
+        wx_app_id: Optional[str] = None,
         expect_time: Optional[int] = None,
         take_mode: Optional[int] = 0,
     ) -> AddOrderResponse:
@@ -54,8 +55,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
 
         :param order_id: 订单ID，须保证全局唯一，不超过512字节。
         :type order_id: str
-        :param openid: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
-        :type openid: str
+        :param open_id: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
+        :type open_id: str
         :param delivery_id: 快递公司ID，参见getAllDelivery。
         :type delivery_id: str
         :param biz_id: 快递客户编码或者现付编码。
@@ -123,10 +124,10 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type service: JSON
         :param custom_remark: 快递备注信息，比如"易碎物品"，不超过1024字节。
         :type custom_remark: Optional[str]
-        :param tagid: 订单标签id，用于平台型小程序区分平台上的入驻方，tagid须与入驻方账号一一对应，非平台型小程序无需填写该字段。
-        :type tagid: Optional[int]
-        :param wx_appid: App或H5的appid，add_source=2时必填，需和开通了物流助手的小程序绑定同一open帐号。
-        :type wx_appid: Optional[str]
+        :param tag_id: 订单标签id，用于平台型小程序区分平台上的入驻方，tagid须与入驻方账号一一对应，非平台型小程序无需填写该字段。
+        :type tag_id: Optional[int]
+        :param wx_app_id: App或H5的appid，add_source=2时必填，需和开通了物流助手的小程序绑定同一open帐号。
+        :type wx_app_id: Optional[str]
         :param expect_time: Unix 时间戳, 单位秒，顺丰必须传。
         :type expect_time: Optional[int]
         :param take_mode: 分单策略，【0：线下网点签约，1：总部签约结算】，不传默认线下网点签约。
@@ -144,13 +145,13 @@ class ExpressByBusinessAPI(MiniAppAPI):
             "/cgi-bin/express/business/order/add",
             json=AddOrderRequest(
                 order_id=order_id,
-                openid=openid,
+                openid=open_id,
                 delivery_id=delivery_id,
                 biz_id=biz_id,
                 custom_remark=custom_remark,
-                tagid=tagid,
+                tagid=tag_id,
                 add_source=add_source,
-                wx_appid=wx_appid,
+                wx_appid=wx_app_id,
                 sender=sender,
                 receiver=receiver,
                 cargo=cargo,
@@ -237,6 +238,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def cancel_order(
         self,
@@ -244,7 +246,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
         waybill_id: str,
         order_id: str,
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
     ) -> CancelOrderResponse:
         """接口英文名：cancelOrder
 
@@ -256,8 +258,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type waybill_id: str
         :param order_id: 订单 ID，需保证全局唯一。
         :type order_id: str
-        :param openid: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
-        :type openid: Optional[str]
+        :param open_id: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
+        :type open_id: Optional[str]
         :returns: CancelOrderResponse 对象，包含 delivery_resultcode、delivery_resultmsg。
         :rtype: CancelOrderResponse
 
@@ -270,7 +272,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/business/order/cancel",
             json=CancelOrderRequest(
-                openid=openid,
+                openid=open_id,
                 delivery_id=delivery_id,
                 waybill_id=waybill_id,
                 order_id=order_id,
@@ -320,13 +322,14 @@ class ExpressByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(GetAllDeliveryResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_order(
         self,
         order_id: str,
         delivery_id: str,
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         waybill_id: Optional[str] = None,
         print_type: Optional[int] = 0,
     ) -> GetOrderResponse:
@@ -338,8 +341,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type order_id: str
         :param delivery_id: 快递公司ID，参见getAllDelivery, 必须和waybill_id对应。
         :type delivery_id: str
-        :param openid: 该参数仅在getOrder接口生效，batchGetOrder接口不生效。
-        :type openid: Optional[str]
+        :param open_id: 该参数仅在getOrder接口生效，batchGetOrder接口不生效。
+        :type open_id: Optional[str]
         :param waybill_id: 运单ID。
         :type waybill_id: Optional[str]
         :param print_type: 本次获取的打印面单类型：0 二联单（默认），1 一联单。
@@ -357,7 +360,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             "/cgi-bin/express/business/order/get",
             json=GetOrderRequest(
                 order_id=order_id,
-                openid=openid,
+                openid=open_id,
                 delivery_id=delivery_id,
                 waybill_id=waybill_id,
                 print_type=print_type,
@@ -365,13 +368,14 @@ class ExpressByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(GetOrderResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_path(
         self,
         delivery_id: str,
         waybill_id: str,
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
         order_id: Optional[str] = None,
     ) -> GetPathResponse:
         """接口英文名：getPath
@@ -382,8 +386,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
         :type delivery_id: str
         :param waybill_id: 运单ID。
         :type waybill_id: str
-        :param openid: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
-        :type openid: Optional[str]
+        :param open_id: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
+        :type open_id: Optional[str]
         :param order_id: 订单标识。
         :type order_id: Optional[str]
         :returns: GetPathResponse 对象，包含 openid、delivery_id、waybill_id、path_item_num 等字段。
@@ -398,7 +402,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/business/path/get",
             json=GetPathRequest(
-                openid=openid,
+                openid=open_id,
                 delivery_id=delivery_id,
                 waybill_id=waybill_id,
                 order_id=order_id,
@@ -504,24 +508,25 @@ class ExpressByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(openid="open_id", tagid_list="tag_id_list")
     @validate_request
     def update_printer(
         self,
-        openid: str,
+        open_id: str,
         update_type: str,
         *,
-        tagid_list: Optional[str] = None,
+        tag_id_list: Optional[str] = None,
     ) -> StatusResponse:
         """接口英文名：updatePrinter
 
         该接口用于配置面单打印员。
 
-        :param openid: 打印员 openid。
-        :type openid: str
+        :param open_id: 打印员 openid。
+        :type open_id: str
         :param update_type: 更新类型。
         :type update_type: str
-        :param tagid_list: 用于平台型小程序设置入驻方的打印员面单打印权限。
-        :type tagid_list: Optional[str]
+        :param tag_id_list: 用于平台型小程序设置入驻方的打印员面单打印权限。
+        :type tag_id_list: Optional[str]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -534,7 +539,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/business/printer/update",
             json=UpdatePrinterRequest(
-                openid=openid, update_type=update_type, tagid_list=tagid_list
+                openid=open_id, update_type=update_type, tagid_list=tag_id_list
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

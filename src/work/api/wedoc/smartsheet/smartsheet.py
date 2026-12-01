@@ -48,7 +48,7 @@ class SmartsheetAPI(WorkAPI):
     def __init__(self, client):
         super().__init__(client)
         self.content_priv = ContentPrivAPI(client)
-        self.groupchat = GroupchatAPI(client)
+        self.group_chat = self.groupchat = GroupchatAPI(client)
 
     def add_field_group(
         self, **fields: Unpack[AddFieldGroupBody]
@@ -57,7 +57,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于添加编组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddFieldGroupBody]
         :returns: AddFieldGroupResponse 对象，保留微信返回的业务字段。
         :rtype: AddFieldGroupResponse
@@ -76,7 +76,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于添加字段。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddFieldsBody]
         :returns: AddFieldsResponse 对象，保留微信返回的业务字段。
         :rtype: AddFieldsResponse
@@ -95,7 +95,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于添加记录。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddRecordsBody]
         :returns: AddRecordsResponse 对象，保留微信返回的业务字段。
         :rtype: AddRecordsResponse
@@ -114,7 +114,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于添加子表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddSheetBody]
         :returns: AddSheetResponse 对象，保留微信返回的业务字段。
         :rtype: AddSheetResponse
@@ -133,7 +133,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于添加视图。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[AddViewBody]
         :returns: AddViewResponse 对象，保留微信返回的业务字段。
         :rtype: AddViewResponse
@@ -154,7 +154,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于删除编组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteFieldGroupsBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -173,7 +173,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于删除字段。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteFieldsBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -192,7 +192,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于删除记录。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteRecordsBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -211,7 +211,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于删除子表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteSheetBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -230,7 +230,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于删除视图。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[DeleteViewsBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -251,7 +251,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于获取编组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFieldGroupsBody]
         :returns: GetFieldGroupsResponse 对象，保留微信返回的业务字段。
         :rtype: GetFieldGroupsResponse
@@ -270,7 +270,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于查询字段。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFieldsBody]
         :returns: GetFieldsResponse 对象，保留微信返回的业务字段。
         :rtype: GetFieldsResponse
@@ -289,7 +289,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于查询记录。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetRecordsBody]
         :returns: GetRecordsResponse 对象，保留微信返回的业务字段。
         :rtype: GetRecordsResponse
@@ -308,7 +308,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于查询子表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetSheetBody]
         :returns: GetSheetResponse 对象，保留微信返回的业务字段。
         :rtype: GetSheetResponse
@@ -327,7 +327,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于查询视图。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetViewsBody]
         :returns: GetViewsResponse 对象，保留微信返回的业务字段。
         :rtype: GetViewsResponse
@@ -348,7 +348,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于更新编组。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateFieldGroupBody]
         :returns: UpdateFieldGroupResponse 对象，保留微信返回的业务字段。
         :rtype: UpdateFieldGroupResponse
@@ -367,7 +367,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于更新字段。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateFieldsBody]
         :returns: UpdateFieldsResponse 对象，保留微信返回的业务字段。
         :rtype: UpdateFieldsResponse
@@ -388,7 +388,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于更新记录。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateRecordsBody]
         :returns: UpdateRecordsResponse 对象，保留微信返回的业务字段。
         :rtype: UpdateRecordsResponse
@@ -407,7 +407,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于更新子表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateSheetBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -426,7 +426,7 @@ class SmartsheetAPI(WorkAPI):
 
         该接口用于更新视图。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateViewBody]
         :returns: UpdateViewResponse 对象，保留微信返回的业务字段。
         :rtype: UpdateViewResponse

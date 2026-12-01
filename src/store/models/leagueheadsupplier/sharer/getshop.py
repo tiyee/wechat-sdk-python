@@ -12,7 +12,9 @@ class GetProductPromotionLinkInfoResponse(BaseResponse):
         None, description="http短链，外部点击可跳转微信"
     )
     product_id: Optional[int] = Field(None, description="商品id")
-    shop_appid: Optional[str] = Field(None, description="店铺appid")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="店铺appid"
+    )
 
 
 class GetProductPromotionQrCodeInfoResponse(BaseResponse):
@@ -155,8 +157,8 @@ class GetPromoteProductDetailProductCommissionInfo(BaseResponse):
 
 
 class GetPromoteProductDetailProductHeadSupplierInfo(BaseResponse):
-    head_supplier_appid: Optional[str] = Field(
-        None, description="商品所属供货机构appid"
+    head_supplier_app_id: Optional[str] = Field(
+        None, alias="head_supplier_appid", description="商品所属供货机构appid"
     )
     name: Optional[str] = Field(None, description="商品所属供货机构名称")
 
@@ -171,7 +173,9 @@ class GetPromoteProductDetailProduct(BaseResponse):
     head_supplier_info: Optional[GetPromoteProductDetailProductHeadSupplierInfo] = (
         Field(None, description="供货服务机构信息")
     )
-    shop_appid: Optional[str] = Field(None, description="小店 AppID")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="小店 AppID"
+    )
     product_id: Optional[int] = Field(None, description="商品标识")
     product_promotion_link: Optional[str] = Field(None, description="商品推广链接")
 
@@ -196,9 +200,11 @@ class GetPromoteProductDetailResponse(BaseResponse):
 
 class GetPromoteProductListProductList(BaseResponse):
     product_id: Optional[Union[str, int]] = Field(None, description="商品 id")
-    shop_appid: Optional[str] = Field(None, description="商品所属店铺 appid")
-    head_supplier_appid: Optional[str] = Field(
-        None, description="商品所属供货机构appid"
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="商品所属店铺 appid"
+    )
+    head_supplier_app_id: Optional[str] = Field(
+        None, alias="head_supplier_appid", description="商品所属供货机构appid"
     )
 
 
@@ -234,52 +240,64 @@ class GetPromoterProductShareStatsResponse(BaseResponse):
 
 
 class GetProductPromotionLinkInfoRequest(BaseRequest):
-    sharer_appid: Optional[str] = Field(
-        None, description="推客 appid，和sharer_openid二选一。"
+    sharer_app_id: Optional[str] = Field(
+        None, alias="sharer_appid", description="推客 appid，和sharer_openid二选一。"
     )
-    sharer_openid: Optional[str] = Field(None, description="推客在小程序中的openid。")
+    sharer_open_id: Optional[str] = Field(
+        None, alias="sharer_openid", description="推客在小程序中的openid。"
+    )
     product_id: Optional[int] = Field(
         None, description="商品 id，如果使用该参数，需要传入shop_appid。"
     )
-    shop_appid: Optional[str] = Field(None, description="商品所属店铺 appid。")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="商品所属店铺 appid。"
+    )
     product_short_link: Optional[str] = Field(
         None, description="商品短链，和 product_id 二选一。"
     )
-    head_supplier_appid: Optional[str] = Field(
-        None, description="商品所属供货机构appid。"
+    head_supplier_app_id: Optional[str] = Field(
+        None, alias="head_supplier_appid", description="商品所属供货机构appid。"
     )
 
 
 class GetProductPromotionQrCodeInfoRequest(BaseRequest):
-    sharer_appid: Optional[str] = Field(
-        None, description="推客 appid，和sharer_openid二选一。"
+    sharer_app_id: Optional[str] = Field(
+        None, alias="sharer_appid", description="推客 appid，和sharer_openid二选一。"
     )
-    sharer_openid: Optional[str] = Field(None, description="推客在小程序中的openid。")
+    sharer_open_id: Optional[str] = Field(
+        None, alias="sharer_openid", description="推客在小程序中的openid。"
+    )
     product_id: Optional[int] = Field(
         None, description="商品 id，如果使用该参数，需要传入shop_appid。"
     )
-    shop_appid: Optional[str] = Field(None, description="商品所属店铺 appid。")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="商品所属店铺 appid。"
+    )
     product_short_link: Optional[str] = Field(
         None, description="商品短链，和 product_id 二选一。"
     )
-    head_supplier_appid: Optional[str] = Field(
-        None, description="商品所属供货机构appid。"
+    head_supplier_app_id: Optional[str] = Field(
+        None, alias="head_supplier_appid", description="商品所属供货机构appid。"
     )
 
 
 class GetPromoteProductDetailRequest(BaseRequest):
-    shop_appid: str = Field(description="店铺 AppID。")
+    shop_app_id: str = Field(alias="shop_appid", description="店铺 AppID。")
     plan_type: int = Field(description="合作计划类型。")
     product_id: int = Field(description="商品 ID。")
     get_available_coupon: Optional[bool] = Field(
         None, description="是否同时查询可用优惠券。"
     )
-    head_supplier_appid: Optional[str] = Field(None, description="带货机构的 AppID。")
+    head_supplier_app_id: Optional[str] = Field(
+        None, alias="head_supplier_appid", description="带货机构的 AppID。"
+    )
     custom_token: Optional[str] = Field(None, description="调用方携带的自定义标识。")
 
 
 class GetPromoteProductListRequest(BaseRequest):
-    shop_appid: Optional[str] = Field(None, description="查询某个店铺下的推广商品。")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="查询某个店铺下的推广商品。"
+    )
     plan_type: Optional[int] = Field(
         None,
         description="商品的计划类型 1：定向计划 2：公开计划 3: 机构定向计划 4: 机构普通计划。",
@@ -295,25 +313,31 @@ class GetPromoteProductListRequest(BaseRequest):
     next_key: Optional[str] = Field(
         None, description="分页参数，第一页为空，后面返回前面一页返回的数据。"
     )
-    from_head_supplier_appid: Optional[str] = Field(
-        None, description="来源机构筛选，当商品是机构公开或定向时有效。"
+    from_head_supplier_app_id: Optional[str] = Field(
+        None,
+        alias="from_head_supplier_appid",
+        description="来源机构筛选，当商品是机构公开或定向时有效。",
     )
 
 
 class GetPromoterSingleProductPromotionInfoRequest(BaseRequest):
-    sharer_appid: Optional[str] = Field(
-        None, description="推客 appid，和sharer_openid二选一。"
+    sharer_app_id: Optional[str] = Field(
+        None, alias="sharer_appid", description="推客 appid，和sharer_openid二选一。"
     )
-    sharer_openid: Optional[str] = Field(None, description="推客在小程序中的openid。")
+    sharer_open_id: Optional[str] = Field(
+        None, alias="sharer_openid", description="推客在小程序中的openid。"
+    )
     product_id: Optional[int] = Field(
         None, description="商品 id，如果使用该参数，需要传入shop_appid。"
     )
-    shop_appid: Optional[str] = Field(None, description="商品所属店铺 appid。")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="商品所属店铺 appid。"
+    )
     product_short_link: Optional[str] = Field(
         None, description="商品短链，和 product_id 二选一。"
     )
-    head_supplier_appid: Optional[str] = Field(
-        None, description="商品所属供货机构appid。"
+    head_supplier_app_id: Optional[str] = Field(
+        None, alias="head_supplier_appid", description="商品所属供货机构appid。"
     )
     custom_token: Optional[str] = Field(
         None,
@@ -323,12 +347,16 @@ class GetPromoterSingleProductPromotionInfoRequest(BaseRequest):
 
 
 class GetSharerProductCommissionInfoRequest(BaseRequest):
-    sharer_appid: str = Field(description="推客在微信电商平台注册的身份标识。")
+    sharer_app_id: str = Field(
+        alias="sharer_appid", description="推客在微信电商平台注册的身份标识。"
+    )
     product_id: int = Field(description="要设置的商品 id。")
 
 
 class SetSharerProductCommissionInfoRequest(BaseRequest):
-    sharer_appid: str = Field(description="推客在微信电商平台注册的身份标识。")
+    sharer_app_id: str = Field(
+        alias="sharer_appid", description="推客在微信电商平台注册的身份标识。"
+    )
     commission_ratio: str = Field(
         pattern=r"^0*(?:[1-9][0-9]{5}|1000000)$",
         description="平台分佣时的分佣比例，范围为【100000 - 1000000】，代表【10%-100%】。",
@@ -337,7 +365,7 @@ class SetSharerProductCommissionInfoRequest(BaseRequest):
 
 
 class GetPromoterProductShareStatsRequest(BaseRequest):
-    sharer_appid: str = Field(description="推客appid。")
+    sharer_app_id: str = Field(alias="sharer_appid", description="推客appid。")
     product_id: int = Field(description="商品ID。")
     start_time: int = Field(description="开始时间戳(秒)。")
     end_time: int = Field(description="结束时间戳(秒)。")

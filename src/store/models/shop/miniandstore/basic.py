@@ -8,7 +8,9 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 class UploadEcFileParams(BaseRequest):
     upload_type: Literal[0] = Field(description="上传方式")
-    openid: str = Field(min_length=1, description="上传文件关联的用户 OpenID")
+    open_id: str = Field(
+        alias="openid", min_length=1, description="上传文件关联的用户 OpenID"
+    )
 
 
 class UploadEcUrlParams(BaseRequest):
@@ -27,12 +29,14 @@ class UploadEcResponse(BaseResponse):
 
 
 class GetDownloadUrlRequest(BaseRequest):
-    openid: str = Field(description="下单用户openid。")
+    open_id: str = Field(alias="openid", description="下单用户openid。")
     order_id: str = Field(description="用户下单的订单号。")
 
 
 class UploadEcRequest(BaseRequest):
-    openid: str = Field(description="上传资料的用户openid（upload_type=1时必填）。")
+    open_id: str = Field(
+        alias="openid", description="上传资料的用户openid（upload_type=1时必填）。"
+    )
     file_url: str = Field(
         description="上传文件的url，支持图片、CAD、3dMax、压缩包、PDF,Excel、Word等。"
     )

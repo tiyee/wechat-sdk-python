@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.license import (
     ActiveAccountBody,
@@ -60,7 +61,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于激活账号。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ActiveAccountBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -82,7 +83,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于指定账号类型激活。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ActiveAccountByTypeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -104,7 +105,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于批量激活账号。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchActiveAccountBody]
         :returns: BatchActiveAccountResponse 对象，保留微信返回的业务字段。
         :rtype: BatchActiveAccountResponse
@@ -126,7 +127,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于批量获取激活码详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchGetActiveInfoByCodeBody]
         :returns: BatchGetActiveInfoByCodeResponse 对象，保留微信返回的业务字段。
         :rtype: BatchGetActiveInfoByCodeResponse
@@ -148,7 +149,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于分配激活码给下游/下级企业。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchShareActiveCodeBody]
         :returns: BatchShareActiveCodeResponse 对象，保留微信返回的业务字段。
         :rtype: BatchShareActiveCodeResponse
@@ -170,7 +171,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于账号继承。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[BatchTransferLicenseBody]
         :returns: BatchTransferLicenseResponse 对象，保留微信返回的业务字段。
         :rtype: BatchTransferLicenseResponse
@@ -190,7 +191,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于取消订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelOrderBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -212,7 +213,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于下单购买账号。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateNewOrderBody]
         :returns: CreateNewOrderResponse 对象，保留微信返回的业务字段。
         :rtype: CreateNewOrderResponse
@@ -234,7 +235,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于创建多企业新购任务。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateNewOrderJobBody]
         :returns: CreateNewOrderJobResponse 对象，保留微信返回的业务字段。
         :rtype: CreateNewOrderJobResponse
@@ -256,7 +257,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于创建续期任务。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateRenewOrderJobBody]
         :returns: CreateRenewOrderJobResponse 对象，保留微信返回的业务字段。
         :rtype: CreateRenewOrderJobResponse
@@ -278,7 +279,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取激活码详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetActiveInfoByCodeBody]
         :returns: GetActiveInfoByCodeResponse 对象，保留微信返回的业务字段。
         :rtype: GetActiveInfoByCodeResponse
@@ -300,7 +301,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取成员的激活详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetActiveInfoByUserBody]
         :returns: GetActiveInfoByUserResponse 对象，保留微信返回的业务字段。
         :rtype: GetActiveInfoByUserResponse
@@ -322,7 +323,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取应用的接口许可状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAppLicenseInfoBody]
         :returns: GetAppLicenseInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetAppLicenseInfoResponse
@@ -344,7 +345,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于查询企业的许可自动激活状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAutoActiveStatusBody]
         :returns: GetAutoActiveStatusResponse 对象，保留微信返回的业务字段。
         :rtype: GetAutoActiveStatusResponse
@@ -364,7 +365,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取订单详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetOrderBody]
         :returns: GetOrderResponse 对象，保留微信返回的业务字段。
         :rtype: GetOrderResponse
@@ -386,7 +387,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取多企业订单详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetUnionOrderBody]
         :returns: GetUnionOrderResponse 对象，保留微信返回的业务字段。
         :rtype: GetUnionOrderResponse
@@ -408,7 +409,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取企业的账号列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListActivedAccountBody]
         :returns: ListActivedAccountResponse 对象，保留微信返回的业务字段。
         :rtype: ListActivedAccountResponse
@@ -428,7 +429,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取订单列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListOrderBody]
         :returns: ListOrderResponse 对象，保留微信返回的业务字段。
         :rtype: ListOrderResponse
@@ -438,7 +439,7 @@ class LicenseAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/license/list_order",
-            json=fields,
+            json=wire_body(ListOrderBody, fields),
             credential="provider",
             result_processor=response_parser(ListOrderResponse),
         )
@@ -450,7 +451,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取订单中的账号列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListOrderAccountBody]
         :returns: ListOrderAccountResponse 对象，保留微信返回的业务字段。
         :rtype: ListOrderAccountResponse
@@ -472,7 +473,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取多企业新购订单提交结果。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[NewOrderJobResultBody]
         :returns: NewOrderJobResultResponse 对象，保留微信返回的业务字段。
         :rtype: NewOrderJobResultResponse
@@ -494,7 +495,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于获取订单支付结果。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[PayJobResultBody]
         :returns: PayJobResultResponse 对象，保留微信返回的业务字段。
         :rtype: PayJobResultResponse
@@ -516,7 +517,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于设置企业的许可自动激活状态。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetAutoActiveStatusBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -538,7 +539,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于提交多企业新购订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SubmitNewOrderJobBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -560,7 +561,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于提交续期订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SubmitOrderJobBody]
         :returns: SubmitOrderJobResponse 对象，保留微信返回的业务字段。
         :rtype: SubmitOrderJobResponse
@@ -582,7 +583,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于提交余额支付订单任务。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SubmitPayJobBody]
         :returns: SubmitPayJobResponse 对象，保留微信返回的业务字段。
         :rtype: SubmitPayJobResponse
@@ -604,7 +605,7 @@ class LicenseAPI(WorkAPI):
 
         该接口用于民生优惠条件查询。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SupportPolicyQueryBody]
         :returns: SupportPolicyQueryResponse 对象，保留微信返回的业务字段。
         :rtype: SupportPolicyQueryResponse

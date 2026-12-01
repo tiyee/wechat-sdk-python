@@ -26,8 +26,10 @@ class CreateOrderResponse(BaseResponse):
     )
     mix_pay_type: str = Field(description="混合支付类型")
     order_type: str = Field(description="订单类型")
-    appid: str = Field(max_length=32, description="医疗机构的公众号ID")
-    openid: str = Field(max_length=128, description="用户在appid下的唯一标识")
+    app_id: str = Field(alias="appid", max_length=32, description="医疗机构的公众号ID")
+    open_id: str = Field(
+        alias="openid", max_length=128, description="用户在appid下的唯一标识"
+    )
     pay_for_relatives: Optional[bool] = Field(None, description="是否代亲属支付")
     out_trade_no: str = Field(max_length=64, description="商户订单号")
     serial_no: str = Field(max_length=40, description="医疗机构订单号")
@@ -93,8 +95,10 @@ class GetOrderResponse(BaseResponse):
     )
     mix_pay_type: str = Field(description="混合支付类型")
     order_type: str = Field(description="订单类型")
-    appid: str = Field(max_length=32, description="医疗机构的公众号ID")
-    openid: str = Field(max_length=128, description="用户在appid下的唯一标识")
+    app_id: str = Field(alias="appid", max_length=32, description="医疗机构的公众号ID")
+    open_id: str = Field(
+        alias="openid", max_length=128, description="用户在appid下的唯一标识"
+    )
     pay_for_relatives: Optional[bool] = Field(None, description="是否代亲属支付")
     out_trade_no: str = Field(max_length=64, description="商户订单号")
     serial_no: str = Field(max_length=40, description="医疗机构订单号")
@@ -152,8 +156,8 @@ class GetOrderResponse(BaseResponse):
 class CreateOrderRequest(BaseRequest):
     mix_pay_type: str = Field(description="混合支付类型。")
     order_type: str = Field(description="订单类型。")
-    appid: str = Field(description="调用账号的 AppID")
-    openid: str = Field(description="用户在appid下的唯一标识。")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
+    open_id: str = Field(alias="openid", description="用户在appid下的唯一标识。")
     payer: JSONObject = Field(description="支付人身份信息。")
     pay_for_relatives: Optional[bool] = Field(None, description="是否代亲属支付。")
     relative: Optional[JSONObject] = Field(None, description="亲属身份信息。")

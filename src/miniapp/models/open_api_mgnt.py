@@ -16,5 +16,9 @@ from wechat_sdk.core.models.account import ServerIPResponse as ServerIPResponse
 
 
 class ClearQuotaByAppSecretParams(BaseRequest):
-    appid: str = Field(min_length=1, description="要被清空的账号的appid")
-    appsecret: str = Field(min_length=1, description="唯一凭证密钥，即 AppSecret")
+    app_id: str = Field(
+        alias="appid", min_length=1, description="要被清空的账号的appid"
+    )
+    app_secret: str = Field(
+        alias="appsecret", min_length=1, description="唯一凭证密钥，即 AppSecret"
+    )

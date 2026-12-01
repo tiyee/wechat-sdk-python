@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -10,15 +12,15 @@ class GetChainCorpinfoBody(TypedDict, total=False):
     """获取企业上下游通讯录下的企业信息的 JSON 业务字段。"""
 
     chain_id: Required[JSONValue]
-    corpid: JSONValue
-    pending_corpid: JSONValue
+    corp_id: Annotated[JSONValue, Field(alias="corpid")]
+    pending_corp_id: Annotated[JSONValue, Field(alias="pending_corpid")]
 
 
 class GetChainCorpinfoListBody(TypedDict, total=False):
     """获取企业上下游通讯录分组下的企业详情列表的 JSON 业务字段。"""
 
     chain_id: Required[JSONValue]
-    groupid: JSONValue
+    group_id: Annotated[JSONValue, Field(alias="groupid")]
     need_pending: JSONValue
     cursor: JSONValue
     limit: JSONValue
@@ -44,7 +46,9 @@ class GetChainCorpinfoResponse(StatusResponse):
         None,
         description="上下游企业自定义id，返回批量导入上下游联系人时指定的企业自定义id，如未指定则该字段为空",
     )
-    groupid: JSONValue = Field(None, description="企业所属上下游的分组id")
+    group_id: JSONValue = Field(
+        None, alias="groupid", description="企业所属上下游的分组id"
+    )
     is_joined: JSONValue = Field(None, description="企业是否已加入")
 
 
@@ -52,7 +56,7 @@ class GetChainGroupBody(TypedDict, total=False):
     """获取上下游通讯录分组的 JSON 业务字段。"""
 
     chain_id: Required[JSONValue]
-    groupid: JSONValue
+    group_id: Annotated[JSONValue, Field(alias="groupid")]
 
 
 class GetChainGroupResponse(StatusResponse):
@@ -71,8 +75,8 @@ class GetChainUserCustomIdBody(TypedDict, total=False):
     """查询成员自定义id的 JSON 业务字段。"""
 
     chain_id: Required[JSONValue]
-    corpid: Required[JSONValue]
-    userid: Required[JSONValue]
+    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
+    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
 
 
 class GetChainUserCustomIdResponse(StatusResponse):
@@ -84,9 +88,9 @@ class GetChainUserCustomIdResponse(StatusResponse):
 class ListAppShareInfoBody(TypedDict, total=False):
     """获取应用共享信息的 JSON 业务字段。"""
 
-    agentid: Required[JSONValue]
+    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
     business_type: JSONValue
-    corpid: JSONValue
+    corp_id: Annotated[JSONValue, Field(alias="corpid")]
     limit: JSONValue
     cursor: JSONValue
 
@@ -106,5 +110,5 @@ class RemoveCorpBody(TypedDict, total=False):
     """移除企业的 JSON 业务字段。"""
 
     chain_id: Required[JSONValue]
-    corpid: JSONValue
-    pending_corpid: JSONValue
+    corp_id: Annotated[JSONValue, Field(alias="corpid")]
+    pending_corp_id: Annotated[JSONValue, Field(alias="pending_corpid")]

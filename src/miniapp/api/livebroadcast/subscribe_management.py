@@ -1,6 +1,6 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.subscribe_management import (
@@ -42,16 +42,19 @@ class SubscribeManagementAPI(MiniAppAPI):
             result_processor=response_parser(GetFollowersResponse),
         )
 
+    @renamed_keywords(user_openid="user_open_id")
     @validate_request
-    def push_message(self, room_id: int, user_openid: List[Any]) -> PushMessageResponse:
+    def push_message(
+        self, room_id: int, user_open_id: List[Any]
+    ) -> PushMessageResponse:
         """接口英文名：pushMessage
 
         该接口用于发送直播开始事件。
 
         :param room_id: 直播开始事件的房间ID。
         :type room_id: int
-        :param user_openid: 接收该群发开播事件的订阅用户OpenId列表。
-        :type user_openid: List[Any]
+        :param user_open_id: 接收该群发开播事件的订阅用户OpenId列表。
+        :type user_open_id: List[Any]
         :returns: PushMessageResponse 对象中的 message_id 表示此次群发消息的标识ID，用于对应【长期订阅群发结果回调】的message_id。
         :rtype: PushMessageResponse
 
@@ -64,7 +67,7 @@ class SubscribeManagementAPI(MiniAppAPI):
             "POST",
             "/wxa/business/push_message",
             json=PushMessageRequest(
-                room_id=room_id, user_openid=user_openid
+                room_id=room_id, user_openid=user_open_id
             ).to_payload(),
             result_processor=response_parser(PushMessageResponse),
         )

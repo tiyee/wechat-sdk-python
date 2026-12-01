@@ -30,7 +30,7 @@ class WebinarAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CancelBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -52,7 +52,7 @@ class WebinarAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
         :returns: CreateResponse 对象，保留微信返回的业务字段。
         :rtype: CreateResponse
@@ -74,7 +74,7 @@ class WebinarAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetBody]
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -85,7 +85,7 @@ class WebinarAPI(WorkAPI):
             "POST",
             "/cgi-bin/meeting/webinar/get",
             json=self._checked_body(
-                GetBody, fields, any_of=("meetingid", "meeting_code")
+                GetBody, fields, any_of=("meeting_id", "meeting_code")
             ),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(GetResponse),
@@ -98,7 +98,7 @@ class WebinarAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListGuestBody]
         :returns: ListGuestResponse 对象，保留微信返回的业务字段。
         :rtype: ListGuestResponse
@@ -109,7 +109,7 @@ class WebinarAPI(WorkAPI):
             "POST",
             "/cgi-bin/meeting/webinar/list_guest",
             json=self._checked_body(
-                ListGuestBody, fields, any_of=("meetingid", "meeting_code")
+                ListGuestBody, fields, any_of=("meeting_id", "meeting_code")
             ),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(ListGuestResponse),
@@ -122,7 +122,7 @@ class WebinarAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -146,7 +146,7 @@ class WebinarAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateGuestListBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -168,7 +168,7 @@ class WebinarAPI(WorkAPI):
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateWarmUpBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

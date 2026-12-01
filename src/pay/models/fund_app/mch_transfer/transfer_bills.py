@@ -17,12 +17,14 @@ class GetTransferResponse(BaseResponse):
     mch_id: str = Field(description="商户号")
     out_bill_no: str = Field(max_length=32, description="商户单号")
     transfer_bill_no: str = Field(description="微信转账单号")
-    appid: str = Field(description="商户AppID")
+    app_id: str = Field(alias="appid", description="商户AppID")
     state: str = Field(description="单据状态")
     transfer_amount: int = Field(description="转账金额")
     transfer_remark: str = Field(max_length=32, description="转账备注")
     fail_reason: Optional[str] = Field(None, description="失败原因")
-    openid: Optional[str] = Field(None, max_length=64, description="收款用户OpenID")
+    open_id: Optional[str] = Field(
+        None, alias="openid", max_length=64, description="收款用户OpenID"
+    )
     user_name: Optional[str] = Field(None, description="收款用户姓名")
     create_time: str = Field(description="单据创建时间")
     update_time: str = Field(description="最后一次状态变更时间")
@@ -49,7 +51,7 @@ class TransferResponse(BaseResponse):
     mch_id: str = Field(description="商户号")
     out_bill_no: str = Field(max_length=32, description="商户单号")
     transfer_bill_no: str = Field(description="微信转账单号")
-    appid: str = Field(description="商户AppID")
+    app_id: str = Field(alias="appid", description="商户AppID")
     state: str = Field(description="单据状态")
     transfer_amount: int = Field(description="转账金额")
     transfer_remark: str = Field(max_length=32, description="转账备注")
@@ -60,10 +62,10 @@ class TransferResponse(BaseResponse):
 
 
 class CreateTransferRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     out_bill_no: str = Field(description="商户单号。")
     transfer_scene_id: str = Field(description="转账场景ID。")
-    openid: str = Field(description="收款用户OpenID。")
+    open_id: str = Field(alias="openid", description="收款用户OpenID。")
     user_name: Optional[str] = Field(None, description="收款用户姓名。")
     transfer_amount: int = Field(description="转账金额。")
     transfer_remark: str = Field(description="转账备注。")
@@ -76,10 +78,10 @@ class CreateTransferRequest(BaseRequest):
 
 
 class PreTransferWithAuthorizationRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     out_bill_no: str = Field(description="商户单号。")
     transfer_scene_id: str = Field(description="转账场景ID。")
-    openid: str = Field(description="收款用户OpenID。")
+    open_id: str = Field(alias="openid", description="收款用户OpenID。")
     user_name: Optional[str] = Field(None, description="收款用户姓名。")
     transfer_amount: int = Field(description="转账金额。")
     transfer_remark: str = Field(description="转账备注。")
@@ -94,7 +96,7 @@ class PreTransferWithAuthorizationRequest(BaseRequest):
 
 
 class TransferRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     out_bill_no: str = Field(description="商户单号。")
     transfer_scene_id: str = Field(description="转账场景ID。")
     user_name: Optional[str] = Field(None, description="收款用户姓名。")

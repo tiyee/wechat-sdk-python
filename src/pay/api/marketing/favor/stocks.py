@@ -1,6 +1,6 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
+from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.pay._resource import PayResource, segment
 from wechat_sdk.pay.models.marketing.favor.stocks import (
@@ -24,16 +24,17 @@ from wechat_sdk.pay.models.marketing.favor.stocks import (
 
 
 class StocksAPI(PayResource):
+    @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
-    def start(self, *, stock_id: str, stock_creator_mchid: str) -> StartResponse:
+    def start(self, *, stock_id: str, stock_creator_mch_id: str) -> StartResponse:
         """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/start
 
         该接口用于激活代金券批次。
 
         :param stock_id: 批次号。
         :type stock_id: str
-        :param stock_creator_mchid: 创建批次的商户号。
-        :type stock_creator_mchid: str
+        :param stock_creator_mch_id: 创建批次的商户号。
+        :type stock_creator_mch_id: str
         :returns: StartResponse 对象，包含 start_time、stock_id。
         :rtype: StartResponse
 
@@ -42,20 +43,21 @@ class StocksAPI(PayResource):
         return self._request(
             "POST",
             f"/v3/marketing/favor/stocks/{segment(stock_id)}/start",
-            json=StartRequest(stock_creator_mchid=stock_creator_mchid).to_payload(),
+            json=StartRequest(stock_creator_mchid=stock_creator_mch_id).to_payload(),
             result_processor=response_parser(StartResponse),
         )
 
+    @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
-    def pause(self, *, stock_id: str, stock_creator_mchid: str) -> PauseResponse:
+    def pause(self, *, stock_id: str, stock_creator_mch_id: str) -> PauseResponse:
         """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/pause
 
         该接口用于暂停代金券批次。
 
         :param stock_id: 批次号。
         :type stock_id: str
-        :param stock_creator_mchid: 创建批次的商户号。
-        :type stock_creator_mchid: str
+        :param stock_creator_mch_id: 创建批次的商户号。
+        :type stock_creator_mch_id: str
         :returns: PauseResponse 对象，包含 pause_time、stock_id。
         :rtype: PauseResponse
 
@@ -64,20 +66,21 @@ class StocksAPI(PayResource):
         return self._request(
             "POST",
             f"/v3/marketing/favor/stocks/{segment(stock_id)}/pause",
-            json=PauseRequest(stock_creator_mchid=stock_creator_mchid).to_payload(),
+            json=PauseRequest(stock_creator_mchid=stock_creator_mch_id).to_payload(),
             result_processor=response_parser(PauseResponse),
         )
 
+    @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
-    def restart(self, *, stock_id: str, stock_creator_mchid: str) -> RestartResponse:
+    def restart(self, *, stock_id: str, stock_creator_mch_id: str) -> RestartResponse:
         """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/restart
 
         该接口用于重启代金券批次。
 
         :param stock_id: 批次号。
         :type stock_id: str
-        :param stock_creator_mchid: 创建批次的商户号。
-        :type stock_creator_mchid: str
+        :param stock_creator_mch_id: 创建批次的商户号。
+        :type stock_creator_mch_id: str
         :returns: RestartResponse 对象，包含 restart_time、stock_id。
         :rtype: RestartResponse
 
@@ -86,17 +89,18 @@ class StocksAPI(PayResource):
         return self._request(
             "POST",
             f"/v3/marketing/favor/stocks/{segment(stock_id)}/restart",
-            json=RestartRequest(stock_creator_mchid=stock_creator_mchid).to_payload(),
+            json=RestartRequest(stock_creator_mchid=stock_creator_mch_id).to_payload(),
             result_processor=response_parser(RestartResponse),
         )
 
+    @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
     def get_stocks(
         self,
         *,
         offset: int,
         limit: int,
-        stock_creator_mchid: str,
+        stock_creator_mch_id: str,
         create_start_time: Optional[str] = None,
         create_end_time: Optional[str] = None,
         status: Optional[str] = None,
@@ -109,8 +113,8 @@ class StocksAPI(PayResource):
         :type offset: int
         :param limit: 分页大小。
         :type limit: int
-        :param stock_creator_mchid: 创建批次的商户号。
-        :type stock_creator_mchid: str
+        :param stock_creator_mch_id: 创建批次的商户号。
+        :type stock_creator_mch_id: str
         :param create_start_time: 起始时间。
         :type create_start_time: Optional[str]
         :param create_end_time: 终止时间。
@@ -130,7 +134,7 @@ class StocksAPI(PayResource):
                 {
                     "offset": offset,
                     "limit": limit,
-                    "stock_creator_mchid": stock_creator_mchid,
+                    "stock_creator_mchid": stock_creator_mch_id,
                     "create_start_time": create_start_time,
                     "create_end_time": create_end_time,
                     "status": status,
@@ -139,16 +143,19 @@ class StocksAPI(PayResource):
             result_processor=response_parser(GetStocksResponse),
         )
 
+    @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
-    def get_stock(self, *, stock_id: str, stock_creator_mchid: str) -> GetStockResponse:
+    def get_stock(
+        self, *, stock_id: str, stock_creator_mch_id: str
+    ) -> GetStockResponse:
         """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}
 
         该接口用于查询批次详情。
 
         :param stock_id: 批次号。
         :type stock_id: str
-        :param stock_creator_mchid: 创建批次的商户号。
-        :type stock_creator_mchid: str
+        :param stock_creator_mch_id: 创建批次的商户号。
+        :type stock_creator_mch_id: str
         :returns: GetStockResponse 对象，包含 stock_id、stock_creator_mchid、stock_name、status 等字段。
         :rtype: GetStockResponse
 
@@ -158,14 +165,15 @@ class StocksAPI(PayResource):
             "GET",
             f"/v3/marketing/favor/stocks/{segment(stock_id)}",
             params=parse_query(
-                GetStockParams, {"stock_creator_mchid": stock_creator_mchid}
+                GetStockParams, {"stock_creator_mchid": stock_creator_mch_id}
             ),
             result_processor=response_parser(GetStockResponse),
         )
 
+    @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
     def get_merchants(
-        self, *, stock_id: str, offset: int, limit: int, stock_creator_mchid: str
+        self, *, stock_id: str, offset: int, limit: int, stock_creator_mch_id: str
     ) -> GetMerchantsResponse:
         """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/merchants
 
@@ -177,8 +185,8 @@ class StocksAPI(PayResource):
         :type offset: int
         :param limit: 分页大小。
         :type limit: int
-        :param stock_creator_mchid: 创建批次的商户号。
-        :type stock_creator_mchid: str
+        :param stock_creator_mch_id: 创建批次的商户号。
+        :type stock_creator_mch_id: str
         :returns: GetMerchantsResponse 对象，包含 total_count、data、offset、limit 等字段。
         :rtype: GetMerchantsResponse
 
@@ -192,15 +200,16 @@ class StocksAPI(PayResource):
                 {
                     "offset": offset,
                     "limit": limit,
-                    "stock_creator_mchid": stock_creator_mchid,
+                    "stock_creator_mchid": stock_creator_mch_id,
                 },
             ),
             result_processor=response_parser(GetMerchantsResponse),
         )
 
+    @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
     def get_items(
-        self, *, stock_id: str, offset: int, limit: int, stock_creator_mchid: str
+        self, *, stock_id: str, offset: int, limit: int, stock_creator_mch_id: str
     ) -> GetItemsResponse:
         """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/items
 
@@ -212,8 +221,8 @@ class StocksAPI(PayResource):
         :type offset: int
         :param limit: 分页大小。
         :type limit: int
-        :param stock_creator_mchid: 创建批次的商户号。
-        :type stock_creator_mchid: str
+        :param stock_creator_mch_id: 创建批次的商户号。
+        :type stock_creator_mch_id: str
         :returns: GetItemsResponse 对象，包含 total_count、data、offset、limit 等字段。
         :rtype: GetItemsResponse
 
@@ -227,7 +236,7 @@ class StocksAPI(PayResource):
                 {
                     "offset": offset,
                     "limit": limit,
-                    "stock_creator_mchid": stock_creator_mchid,
+                    "stock_creator_mchid": stock_creator_mch_id,
                 },
             ),
             result_processor=response_parser(GetItemsResponse),

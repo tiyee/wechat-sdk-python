@@ -19,11 +19,15 @@ class CreateTagResponse(BaseResponse):
 class GetTagFansResponse(BaseResponse):
     count: Optional[int] = Field(None, description="本次获取的粉丝数量")
     data: Optional[GetTagFansData] = Field(None, description="标签下粉丝数据")
-    next_openid: Optional[str] = Field(None, description="拉取列表最后一个用户的openid")
+    next_open_id: Optional[str] = Field(
+        None, alias="next_openid", description="拉取列表最后一个用户的openid"
+    )
 
 
 class GetTagIdListResponse(BaseResponse):
-    tagid_list: Optional[list[JSONNumber]] = Field(None, description="用户的标签列表")
+    tag_id_list: Optional[list[JSONNumber]] = Field(
+        None, alias="tagid_list", description="用户的标签列表"
+    )
 
 
 class GetTagsTags(BaseResponse):
@@ -37,15 +41,15 @@ class GetTagsResponse(BaseResponse):
 
 
 class BatchTaggingRequest(BaseRequest):
-    openid_list: List[str] = Field(
-        max_length=50, description="粉丝openid列表，最多50个。"
+    open_id_list: List[str] = Field(
+        alias="openid_list", max_length=50, description="粉丝openid列表，最多50个。"
     )
-    tagid: int = Field(description="标签id。")
+    tag_id: int = Field(alias="tagid", description="标签id。")
 
 
 class BatchUntaggingRequest(BaseRequest):
-    openid_list: List[str] = Field(description="粉丝openid列表。")
-    tagid: int = Field(description="标签id。")
+    open_id_list: List[str] = Field(alias="openid_list", description="粉丝openid列表。")
+    tag_id: int = Field(alias="tagid", description="标签id。")
 
 
 class CreateTagRequest(BaseRequest):
@@ -57,14 +61,16 @@ class DeleteTagRequest(BaseRequest):
 
 
 class GetTagFansRequest(BaseRequest):
-    tagid: Optional[int] = Field(None, description="标签 ID。")
-    next_openid: Optional[str] = Field(
-        None, description="第一个拉取的OPENID，不填默认从头开始拉取。"
+    tag_id: Optional[int] = Field(None, alias="tagid", description="标签 ID。")
+    next_open_id: Optional[str] = Field(
+        None,
+        alias="next_openid",
+        description="第一个拉取的OPENID，不填默认从头开始拉取。",
     )
 
 
 class GetTagIdListRequest(BaseRequest):
-    openid: str = Field(description="用户 openid。")
+    open_id: str = Field(alias="openid", description="用户 openid。")
 
 
 class UpdateTagRequest(BaseRequest):

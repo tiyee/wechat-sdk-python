@@ -25,8 +25,8 @@ class GetAuthorizationCloseInfo(BaseResponse):
 
 class GetAuthorizationResponse(BaseResponse):
     out_authorization_no: str = Field(max_length=32, description="商户侧授权单号")
-    appid: str = Field(max_length=32, description="商户AppID")
-    openid: str = Field(max_length=64, description="收款用户OpenID")
+    app_id: str = Field(alias="appid", max_length=32, description="商户AppID")
+    open_id: str = Field(alias="openid", max_length=64, description="收款用户OpenID")
     user_display_name: str = Field(max_length=32, description="用户展示昵称")
     authorization_id: Optional[str] = Field(
         None, max_length=32, description="微信免确认收款授权单号"
@@ -52,8 +52,8 @@ class GetAuthorizationResponse(BaseResponse):
 
 class CloseResponse(BaseResponse):
     out_authorization_no: str = Field(max_length=32, description="商户侧授权单号")
-    appid: str = Field(max_length=32, description="商户AppID")
-    openid: str = Field(max_length=64, description="收款用户OpenID")
+    app_id: str = Field(alias="appid", max_length=32, description="商户AppID")
+    open_id: str = Field(alias="openid", max_length=64, description="收款用户OpenID")
     user_display_name: str = Field(max_length=32, description="用户展示昵称")
     authorization_id: Optional[str] = Field(
         None, max_length=32, description="微信免确认收款授权单号"
@@ -76,8 +76,8 @@ class CloseResponse(BaseResponse):
 
 class CreateAuthorizationRequest(BaseRequest):
     out_authorization_no: str = Field(description="商户侧授权单号。")
-    appid: str = Field(description="调用账号的 AppID")
-    openid: str = Field(description="收款用户OpenID。")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
+    open_id: str = Field(alias="openid", description="收款用户OpenID。")
     transfer_scene_id: str = Field(description="转账场景ID。")
     user_display_name: str = Field(description="用户展示名称。")
     user_recv_perception: Optional[str] = Field(None, description="用户收款感知。")

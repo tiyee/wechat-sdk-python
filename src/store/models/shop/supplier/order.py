@@ -293,7 +293,9 @@ class DropShipGetDropShipOrderDropShipOrderDetailDeliveryInfoRechargeInfoRelated
 class DropShipGetDropShipOrderDropShipOrderDetailDeliveryInfoRechargeInfo(BaseResponse):
     account_no: Optional[str] = Field(None, description="账户号码")
     account_type: Optional[str] = Field(None, description="账户类型")
-    wx_openid: Optional[str] = Field(None, description="用户的微信 OpenID")
+    wx_open_id: Optional[str] = Field(
+        None, alias="wx_openid", description="用户的微信 OpenID"
+    )
     related_node_list: Optional[
         DropShipGetDropShipOrderDropShipOrderDetailDeliveryInfoRechargeInfoRelatedNodeList
     ] = Field(None, description="关联节点列表")
@@ -400,13 +402,17 @@ class DropShipGetDropShipOrder(BaseResponse):
     create_time: Optional[int] = Field(None, description="秒级时间戳")
     update_time: Optional[int] = Field(None, description="秒级时间戳")
     status: Optional[int] = Field(None, description="代发单状态")
-    supplier_appid: Optional[str] = Field(None, description="供货商appid")
+    supplier_app_id: Optional[str] = Field(
+        None, alias="supplier_appid", description="供货商appid"
+    )
     supplier_name: Optional[str] = Field(None, description="供货商名称")
     order_id: Optional[int] = Field(None, description="关联订单号")
     dropship_order_detail: Optional[DropShipGetDropShipOrderDropShipOrderDetail] = (
         Field(None, description="代发单详情")
     )
-    shop_appid: Optional[str] = Field(None, description="小店 AppID")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="小店 AppID"
+    )
     shop_name: Optional[str] = Field(None, description="店铺名称")
 
 
@@ -450,7 +456,7 @@ class DropShipSearchResponse(BaseResponse):
 
 class DropshipAssignRequest(BaseRequest):
     order_id: str = Field(description="订单号。")
-    supplier_appid: str = Field(description="供货商appid。")
+    supplier_app_id: str = Field(alias="supplier_appid", description="供货商appid。")
     dropship_product_list: List[JSONObject] = Field(description="代发商品信息。")
 
 
@@ -468,7 +474,9 @@ class DropShipListRequest(BaseRequest):
     order_id: Optional[int] = Field(
         None, description="订单号，非必填，可根据订单号反查代发单。"
     )
-    supplier_appid: Optional[str] = Field(None, description="供货商appid。")
+    supplier_app_id: Optional[str] = Field(
+        None, alias="supplier_appid", description="供货商appid。"
+    )
     status: Optional[int] = Field(None, description="代发单状态。")
     create_time_range: Optional[JSONObject] = Field(
         None, description="代发单创建时间范围。"

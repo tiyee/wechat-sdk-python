@@ -22,7 +22,7 @@ class ExternalpayAPI(WorkAPI):
 
         该接口用于获取对外收款记录。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetBillListBody]
         :returns: GetBillListResponse 对象，保留微信返回的业务字段。
         :rtype: GetBillListResponse
@@ -43,7 +43,7 @@ class ExternalpayAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetFundFlowBody]
         :returns: GetFundFlowResponse 对象，保留微信返回的业务字段。
         :rtype: GetFundFlowResponse
@@ -65,7 +65,7 @@ class ExternalpayAPI(WorkAPI):
 
         该接口用于获取收款项目的商户单号。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetPaymentInfoBody]
         :returns: GetPaymentInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetPaymentInfoResponse
@@ -79,14 +79,14 @@ class ExternalpayAPI(WorkAPI):
             result_processor=response_parser(GetPaymentInfoResponse),
         )
 
-    def getmerchant(self, **fields: Unpack[GetmerchantBody]) -> GetmerchantResponse:
+    def get_merchant(self, **fields: Unpack[GetmerchantBody]) -> GetmerchantResponse:
         """接口英文名：getmerchant
 
         该接口用于查询商户号详情。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetmerchantBody]
         :returns: GetmerchantResponse 对象，保留微信返回的业务字段。
         :rtype: GetmerchantResponse
@@ -108,7 +108,7 @@ class ExternalpayAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetMchUseScopeBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -122,3 +122,5 @@ class ExternalpayAPI(WorkAPI):
             unsupported=("customized", "third-party"),
             result_processor=response_parser(StatusResponse),
         )
+
+    getmerchant = get_merchant

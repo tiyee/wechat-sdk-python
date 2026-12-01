@@ -21,7 +21,7 @@ class OrderFlowPagination(RequestFields, total=False):
 class GetBalanceResponse(BaseResponse):
     available_amount: Optional[JSONNumber] = Field(None, description="可提现余额")
     pending_amount: Optional[JSONNumber] = Field(None, description="待结算余额")
-    sub_mchid: Optional[str] = Field(None, description="二级商户号")
+    sub_mch_id: Optional[str] = Field(None, alias="sub_mchid", description="二级商户号")
 
 
 class GetBankAcctAccountInfo(BaseResponse):

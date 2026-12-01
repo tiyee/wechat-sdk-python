@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cloudbase.storage import (
@@ -17,9 +17,10 @@ class StorageAPI(MiniAppAPI):
     DOWNLOAD_HOSTS = ("tcb.qcloud.la",)
     DOWNLOAD_SUBDOMAINS = ("tcb.qcloud.la",)
 
+    @renamed_keywords(fileid_list="file_id_list")
     @validate_request
     def delete_tcb_cloud_file(
-        self, env: str, fileid_list: List[Any]
+        self, env: str, file_id_list: List[Any]
     ) -> DeleteTcbCloudFileResponse:
         """接口英文名：deleteTcbCloudFile
 
@@ -27,8 +28,8 @@ class StorageAPI(MiniAppAPI):
 
         :param env: 云环境ID。
         :type env: str
-        :param fileid_list: 文件 ID 列表。
-        :type fileid_list: List[Any]
+        :param file_id_list: 文件 ID 列表。
+        :type file_id_list: List[Any]
         :returns: DeleteTcbCloudFileResponse 对象中的 delete_list 表示文件列表。
         :rtype: DeleteTcbCloudFileResponse
 
@@ -41,7 +42,7 @@ class StorageAPI(MiniAppAPI):
             "POST",
             "/tcb/batchdeletefile",
             json=DeleteTcbCloudFileRequest(
-                env=env, fileid_list=fileid_list
+                env=env, fileid_list=file_id_list
             ).to_payload(),
             result_processor=response_parser(DeleteTcbCloudFileResponse),
         )

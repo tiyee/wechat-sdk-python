@@ -46,7 +46,7 @@ class UnfreezeResponse(BaseResponse):
 
 
 class CreateOrderRequest(BaseRequest):
-    appid: Optional[str] = Field(None, description="调用账号的 AppID")
+    app_id: Optional[str] = Field(None, alias="appid", description="调用账号的 AppID")
     transaction_id: str = Field(description="微信订单号。")
     out_order_no: str = Field(description="商户分账单号。")
     receivers: List[JSONValue] = Field(description="分账接收方列表。")

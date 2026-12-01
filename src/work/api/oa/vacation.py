@@ -12,7 +12,7 @@ from wechat_sdk.work.models.oa.vacation import (
 
 
 class VacationAPI(WorkAPI):
-    def getcorpconf(self) -> GetcorpconfResponse:
+    def get_corp_conf(self) -> GetcorpconfResponse:
         """接口英文名：getcorpconf
 
         该接口用于获取企业假期管理配置。
@@ -28,14 +28,14 @@ class VacationAPI(WorkAPI):
             result_processor=response_parser(GetcorpconfResponse),
         )
 
-    def getuservacationquota(
+    def get_user_vacation_quota(
         self, **fields: Unpack[GetuservacationquotaBody]
     ) -> GetuservacationquotaResponse:
         """接口英文名：getuservacationquota
 
         该接口用于获取成员假期余额。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetuservacationquotaBody]
         :returns: GetuservacationquotaResponse 对象，保留微信返回的业务字段。
         :rtype: GetuservacationquotaResponse
@@ -49,12 +49,14 @@ class VacationAPI(WorkAPI):
             result_processor=response_parser(GetuservacationquotaResponse),
         )
 
-    def setoneuserquota(self, **fields: Unpack[SetoneuserquotaBody]) -> StatusResponse:
+    def set_one_user_quota(
+        self, **fields: Unpack[SetoneuserquotaBody]
+    ) -> StatusResponse:
         """接口英文名：setoneuserquota
 
         该接口用于修改成员假期余额。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetoneuserquotaBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -67,3 +69,7 @@ class VacationAPI(WorkAPI):
             json=self._checked_body(SetoneuserquotaBody, fields),
             result_processor=response_parser(StatusResponse),
         )
+
+    getcorpconf = get_corp_conf
+    getuservacationquota = get_user_vacation_quota
+    setoneuserquota = set_one_user_quota

@@ -7,7 +7,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class GetOrderCommssionOrderOrderDetailShopInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="所属小店appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="所属小店appid")
     shop_name: Optional[str] = Field(None, description="小店名称")
 
 
@@ -31,25 +31,35 @@ class GetOrderCommssionOrderOrderDetailCommissionInfoFinderInfo(BaseResponse):
     nickname: Optional[str] = Field(None, description="视频号昵称")
     ratio: Optional[JSONNumber] = Field(None, description="佣金率[0, 1000000]")
     amount: Optional[JSONNumber] = Field(None, description="佣金")
-    openfinderid: Optional[str] = Field(None, description="视频号openfinderid")
+    open_finder_id: Optional[str] = Field(
+        None, alias="openfinderid", description="视频号openfinderid"
+    )
     head_img_url: Optional[str] = Field(None, description="头像")
 
 
 class GetOrderCommssionOrderOrderDetailCommissionInfoSharerInfo(BaseResponse):
-    sharer_appid: Optional[str] = Field(None, description="推客appid")
+    sharer_app_id: Optional[str] = Field(
+        None, alias="sharer_appid", description="推客appid"
+    )
     nickname: Optional[str] = Field(None, description="推客昵称")
     ratio: Optional[JSONNumber] = Field(None, description="佣金率[0, 1000000]")
     amount: Optional[JSONNumber] = Field(None, description="佣金")
-    opensharerid: Optional[str] = Field(None, description="推客的opensharerid")
+    open_sharer_id: Optional[str] = Field(
+        None, alias="opensharerid", description="推客的opensharerid"
+    )
     head_img_url: Optional[str] = Field(None, description="头像")
 
 
 class GetOrderCommssionOrderOrderDetailCommissionInfoTalentInfo(BaseResponse):
-    talent_appid: Optional[str] = Field(None, description="新带货达人appid")
+    talent_app_id: Optional[str] = Field(
+        None, alias="talent_appid", description="新带货达人appid"
+    )
     nickname: Optional[str] = Field(None, description="达人昵称")
     ratio: Optional[JSONNumber] = Field(None, description="佣金率[0, 1000000]")
     amount: Optional[JSONNumber] = Field(None, description="佣金")
-    opentalentid: Optional[str] = Field(None, description="带货助手的opentalentid")
+    open_talent_id: Optional[str] = Field(
+        None, alias="opentalentid", description="带货助手的opentalentid"
+    )
     head_img_url: Optional[str] = Field(None, description="头像")
 
 
@@ -58,20 +68,26 @@ class GetOrderCommssionOrderOrderDetailCommissionInfoPromotionInfoFinderInfo(
 ):
     finder_id: Optional[str] = Field(None, description="视频号 id")
     nickname: Optional[str] = Field(None, description="昵称")
-    openfinderid: Optional[str] = Field(None, description="视频号的openfinderid")
+    open_finder_id: Optional[str] = Field(
+        None, alias="openfinderid", description="视频号的openfinderid"
+    )
 
 
 class GetOrderCommssionOrderOrderDetailCommissionInfoPromotionInfoMpInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="公众号的 appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="公众号的 appid")
     nickname: Optional[str] = Field(None, description="昵称")
 
 
 class GetOrderCommssionOrderOrderDetailCommissionInfoPromotionInfoTalentInfo(
     BaseResponse
 ):
-    talent_appid: Optional[str] = Field(None, description="带货助手的appid")
+    talent_app_id: Optional[str] = Field(
+        None, alias="talent_appid", description="带货助手的appid"
+    )
     nickname: Optional[str] = Field(None, description="达人昵称")
-    opentalentid: Optional[str] = Field(None, description="带货助手的opentalentid")
+    open_talent_id: Optional[str] = Field(
+        None, alias="opentalentid", description="带货助手的opentalentid"
+    )
 
 
 class GetOrderCommssionOrderOrderDetailCommissionInfoPromotionInfo(BaseResponse):
@@ -94,7 +110,7 @@ class GetOrderCommssionOrderOrderDetailCommissionInfoPromotionInfo(BaseResponse)
 
 
 class GetOrderCommssionOrderOrderDetailCommissionInfoSubAgencyInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="机构appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="机构appid")
     nickname: Optional[str] = Field(None, description="帮卖机构昵称")
     ratio: Optional[JSONNumber] = Field(None, description="服务费率[0, 1000000]")
     amount: Optional[JSONNumber] = Field(None, description="服务费")
@@ -103,7 +119,7 @@ class GetOrderCommssionOrderOrderDetailCommissionInfoSubAgencyInfo(BaseResponse)
 
 
 class GetOrderCommssionOrderOrderDetailCommissionInfoPromoterAgencyInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="机构appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="机构appid")
     nickname: Optional[str] = Field(None, description="帮卖机构昵称")
     ratio: Optional[JSONNumber] = Field(None, description="服务费率[0, 1000000]")
     amount: Optional[JSONNumber] = Field(None, description="服务费")
@@ -112,7 +128,7 @@ class GetOrderCommssionOrderOrderDetailCommissionInfoPromoterAgencyInfo(BaseResp
 
 
 class GetOrderCommssionOrderOrderDetailCommissionInfoHeadAgencyInfo(BaseResponse):
-    appid: Optional[str] = Field(None, description="机构appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="机构appid")
     nickname: Optional[str] = Field(None, description="帮卖机构昵称")
     ratio: Optional[JSONNumber] = Field(None, description="服务费率[0, 1000000]")
     amount: Optional[JSONNumber] = Field(None, description="服务费")
@@ -222,7 +238,9 @@ class GetOrderRequest(BaseRequest):
 
 
 class GetOrderListRequest(BaseRequest):
-    appid: Optional[str] = Field(None, description="佣金单所属小店appid。")
+    app_id: Optional[str] = Field(
+        None, alias="appid", description="佣金单所属小店appid。"
+    )
     finder_id: Optional[str] = Field(None, description="视频号finder_id。")
     page_size: int = Field(le=30, description="单页佣金单数（不超过30）。")
     next_key: Optional[str] = Field(
@@ -240,7 +258,11 @@ class GetOrderListRequest(BaseRequest):
     order_id: Optional[str] = Field(
         None, description="订单ID，填此参数后其他过滤参数无。"
     )
-    openfinderid: Optional[str] = Field(None, description="视频号openfinderid。")
-    sharer_appid: Optional[str] = Field(
-        None, description="用于查询推客，或者达人平台产生的订单数据。"
+    open_finder_id: Optional[str] = Field(
+        None, alias="openfinderid", description="视频号openfinderid。"
+    )
+    sharer_app_id: Optional[str] = Field(
+        None,
+        alias="sharer_appid",
+        description="用于查询推客，或者达人平台产生的订单数据。",
     )

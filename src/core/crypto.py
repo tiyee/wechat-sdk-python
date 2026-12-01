@@ -25,7 +25,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from .._transport import check_unsigned_gateway
 from .exceptions import WeChatSystemError
-from .request import RequestParser, parse_body
+from .request import RequestParser, parse_body, renamed_keywords
 
 _PSS = padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32)
 
@@ -44,15 +44,32 @@ def _b64(value: bytes) -> str:
 class APIEncryption:
     """API 安全配置。key 为解码后的 32 字节密钥，平台公钥按后台证书编号索引。"""
 
-    appid: str
+    app_id: str
     key_serial: str
     key: bytes
     private_key: rsa.RSAPrivateKey
     platform_keys: Mapping[str, rsa.RSAPublicKey]
 
-    def __post_init__(self) -> None:
-        if len(self.key) != 32:
+    @renamed_keywords(appid="app_id")
+    def __init__(
+        self,
+        app_id: str,
+        key_serial: str,
+        key: bytes,
+        private_key: rsa.RSAPrivateKey,
+        platform_keys: Mapping[str, rsa.RSAPublicKey],
+    ) -> None:
+        if len(key) != 32:
             raise ValueError("AES-256-GCM requires a 32-byte key")
+        object.__setattr__(self, "app_id", app_id)
+        object.__setattr__(self, "key_serial", key_serial)
+        object.__setattr__(self, "key", key)
+        object.__setattr__(self, "private_key", private_key)
+        object.__setattr__(self, "platform_keys", platform_keys)
+
+    @property
+    def appid(self) -> str:
+        return self.app_id
 
 
 class EncryptionSettings(TypedDict):
@@ -66,11 +83,11 @@ EncryptionConfig = Union[APIEncryption, EncryptionSettings]
 
 
 def _aad(config: APIEncryption, url: str, timestamp: str) -> bytes:
-    return f"{url}|{config.appid}|{timestamp}|{config.key_serial}".encode()
+    return f"{url}|{config.app_id}|{timestamp}|{config.key_serial}".encode()
 
 
 def _message(config: APIEncryption, url: str, timestamp: str, content: bytes) -> bytes:
-    return f"{url}\n{config.appid}\n{timestamp}\n".encode() + content
+    return f"{url}\n{config.app_id}\n{timestamp}\n".encode() + content
 
 
 def _seal(
@@ -79,7 +96,7 @@ def _seal(
     timestamp = int(time.time())
     iv = os.urandom(12)
     payload = dict(
-        fields, _appid=config.appid, _n=_b64(os.urandom(18)), _timestamp=timestamp
+        fields, _appid=config.app_id, _n=_b64(os.urandom(18)), _timestamp=timestamp
     )
     sealed = AESGCM(config.key).encrypt(
         iv, _json(payload), _aad(config, url, str(timestamp))
@@ -92,7 +109,7 @@ def _seal(
     )
     return content, {
         "Content-Type": "application/json",
-        "Wechatmp-AppId": config.appid,
+        "Wechatmp-AppId": config.app_id,
         "Wechatmp-TimeStamp": str(timestamp),
         "Wechatmp-Signature": _b64(signature),
     }
@@ -106,7 +123,7 @@ def _open(
     try:
         ts = headers["Wechatmp-TimeStamp"]
         if (
-            headers["Wechatmp-AppId"] != config.appid
+            headers["Wechatmp-AppId"] != config.app_id
             or abs(time.time() - int(ts)) > 300
         ):
             raise ValueError
@@ -135,7 +152,7 @@ def _open(
         )
         if (
             not isinstance(plain, dict)
-            or plain.pop("_appid") != config.appid
+            or plain.pop("_appid") != config.app_id
             or plain.pop("_timestamp") != int(ts)
         ):
             raise ValueError
@@ -167,15 +184,15 @@ class _APIEncryptionMixin:
         self, app_id: Optional[str], encryption: Optional[EncryptionConfig]
     ) -> Optional[str]:
         if isinstance(encryption, APIEncryption):
-            if app_id is not None and app_id != encryption.appid:
+            if app_id is not None and app_id != encryption.app_id:
                 raise ValueError("Encryption AppID must match the client")
-            app_id = encryption.appid
+            app_id = encryption.app_id
         elif encryption is not None:
             if not app_id:
                 raise ValueError(
                     "Configure app_id on the client for content encryption"
                 )
-            encryption = APIEncryption(appid=app_id, **encryption)
+            encryption = APIEncryption(app_id=app_id, **encryption)
         self.encryption = encryption
         return app_id
 

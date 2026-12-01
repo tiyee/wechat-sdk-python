@@ -318,13 +318,17 @@ class SupplyOrderGetSupplyOrder(BaseResponse):
     create_time: Optional[int] = Field(None, description="秒级时间戳")
     update_time: Optional[int] = Field(None, description="秒级时间戳")
     status: Optional[int] = Field(None, description="供货单状态，具体枚举值请参考下文")
-    shop_appid: Optional[str] = Field(None, description="合作商家appid")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="合作商家appid"
+    )
     shop_name: Optional[str] = Field(None, description="合作商家名称")
     order_id: Optional[str] = Field(None, description="合作商家订单号")
     supply_order_detail: Optional[SupplyOrderGetSupplyOrderSupplyOrderDetail] = Field(
         None, description="供货单详情"
     )
-    supplier_appid: Optional[str] = Field(None, description="供货商 AppID")
+    supplier_app_id: Optional[str] = Field(
+        None, alias="supplier_appid", description="供货商 AppID"
+    )
     supplier_name: Optional[str] = Field(None, description="供货商名称")
 
 
@@ -350,7 +354,9 @@ class SupplyOrderListRequest(BaseRequest):
     status: Optional[int] = Field(
         None, description="供货单状态，具体枚举值请参考下文。"
     )
-    shop_appid: Optional[str] = Field(None, description="商家appid。")
+    shop_app_id: Optional[str] = Field(
+        None, alias="shop_appid", description="商家appid。"
+    )
     page_info: Optional[JSONObject] = Field(
         None, description="分页参数，上一页请求返回。"
     )

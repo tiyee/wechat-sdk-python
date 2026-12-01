@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.supplier.order import (
@@ -17,9 +17,10 @@ from wechat_sdk.store.models.shop.supplier.order import (
 
 
 class OrderAPI(StoreAPI):
+    @renamed_keywords(supplier_appid="supplier_app_id")
     @validate_request
     def dropship_assign(
-        self, *, order_id: str, supplier_appid: str, dropship_product_list: List[JSON]
+        self, *, order_id: str, supplier_app_id: str, dropship_product_list: List[JSON]
     ) -> StatusResponse:
         """接口英文名：dropship_assign
 
@@ -27,8 +28,8 @@ class OrderAPI(StoreAPI):
 
         :param order_id: 订单号。
         :type order_id: str
-        :param supplier_appid: 供货商appid。
-        :type supplier_appid: str
+        :param supplier_app_id: 供货商appid。
+        :type supplier_app_id: str
         :param dropship_product_list: 代发商品信息。
             每个元素使用以下字段。
 
@@ -47,7 +48,7 @@ class OrderAPI(StoreAPI):
             "/channels/ec/order/dropship/assign",
             json=DropshipAssignRequest(
                 order_id=order_id,
-                supplier_appid=supplier_appid,
+                supplier_appid=supplier_app_id,
                 dropship_product_list=dropship_product_list,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
@@ -109,12 +110,13 @@ class OrderAPI(StoreAPI):
             result_processor=response_parser(DropShipGetResponse),
         )
 
+    @renamed_keywords(supplier_appid="supplier_app_id")
     @validate_request
     def dropship_list(
         self,
         *,
         order_id: Optional[int] = None,
-        supplier_appid: Optional[str] = None,
+        supplier_app_id: Optional[str] = None,
         status: Optional[int] = None,
         create_time_range: Optional[JSON] = None,
         page_info: Optional[JSON] = None,
@@ -126,8 +128,8 @@ class OrderAPI(StoreAPI):
 
         :param order_id: 订单号，非必填，可根据订单号反查代发单。
         :type order_id: Optional[int]
-        :param supplier_appid: 供货商appid。
-        :type supplier_appid: Optional[str]
+        :param supplier_app_id: 供货商appid。
+        :type supplier_app_id: Optional[str]
         :param status: 代发单状态。
         :type status: Optional[int]
         :param create_time_range: 代发单创建时间范围。
@@ -159,7 +161,7 @@ class OrderAPI(StoreAPI):
             "/channels/ec/order/dropship/list",
             json=DropShipListRequest(
                 order_id=order_id,
-                supplier_appid=supplier_appid,
+                supplier_appid=supplier_app_id,
                 status=status,
                 create_time_range=create_time_range,
                 page_info=page_info,

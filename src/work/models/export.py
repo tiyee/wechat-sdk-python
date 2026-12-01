@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -7,15 +9,15 @@ from wechat_sdk.core.models import JSONValue, StatusResponse
 class DepartmentBody(TypedDict, total=False):
     """导出部门的 JSON 业务字段。"""
 
-    encoding_aeskey: Required[JSONValue]
+    encoding_aes_key: Required[Annotated[JSONValue, Field(alias="encoding_aeskey")]]
     block_size: JSONValue
 
 
 class DepartmentResponse(StatusResponse):
     """导出部门的返回字段。"""
 
-    jobid: JSONValue = Field(
-        None, description="任务ID，可通过获取导出结果接口查询任务结果"
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="任务ID，可通过获取导出结果接口查询任务结果"
     )
 
 
@@ -31,44 +33,44 @@ class GetResultResponse(StatusResponse):
 class SimpleUserBody(TypedDict, total=False):
     """导出成员的 JSON 业务字段。"""
 
-    encoding_aeskey: Required[JSONValue]
+    encoding_aes_key: Required[Annotated[JSONValue, Field(alias="encoding_aeskey")]]
     block_size: JSONValue
 
 
 class SimpleUserResponse(StatusResponse):
     """导出成员的返回字段。"""
 
-    jobid: JSONValue = Field(
-        None, description="任务ID，可通过获取导出结果接口查询任务结果"
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="任务ID，可通过获取导出结果接口查询任务结果"
     )
 
 
 class TaguserBody(TypedDict, total=False):
     """导出标签成员的 JSON 业务字段。"""
 
-    tagid: Required[JSONValue]
-    encoding_aeskey: Required[JSONValue]
+    tag_id: Required[Annotated[JSONValue, Field(alias="tagid")]]
+    encoding_aes_key: Required[Annotated[JSONValue, Field(alias="encoding_aeskey")]]
     block_size: JSONValue
 
 
 class TaguserResponse(StatusResponse):
     """导出标签成员的返回字段。"""
 
-    jobid: JSONValue = Field(
-        None, description="任务ID，可通过获取导出结果接口查询任务结果"
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="任务ID，可通过获取导出结果接口查询任务结果"
     )
 
 
 class UserBody(TypedDict, total=False):
     """导出成员详情的 JSON 业务字段。"""
 
-    encoding_aeskey: Required[JSONValue]
+    encoding_aes_key: Required[Annotated[JSONValue, Field(alias="encoding_aeskey")]]
     block_size: JSONValue
 
 
 class UserResponse(StatusResponse):
     """导出成员详情的返回字段。"""
 
-    jobid: JSONValue = Field(
-        None, description="任务ID，可通过获取导出结果接口查询任务结果"
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="任务ID，可通过获取导出结果接口查询任务结果"
     )

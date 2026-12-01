@@ -20,8 +20,8 @@ class DeductAmount(BaseResponse):
 
 
 class DeductResponse(BaseResponse):
-    appid: str = Field(max_length=32, description="公众账号ID")
-    sp_mchid: str = Field(max_length=32, description="商户号")
+    app_id: str = Field(alias="appid", max_length=32, description="公众账号ID")
+    sp_mch_id: str = Field(alias="sp_mchid", max_length=32, description="商户号")
     description: str = Field(max_length=128, description="服务描述")
     create_time: str = Field(max_length=32, description="订单创建时间")
     out_trade_no: str = Field(max_length=32, description="商户订单号")
@@ -48,7 +48,7 @@ class DeductResponse(BaseResponse):
 
 
 class DeductRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     description: str = Field(description="服务描述。")
     attach: Optional[str] = Field(None, description="附加数据。")
     out_trade_no: str = Field(description="商户订单号。")

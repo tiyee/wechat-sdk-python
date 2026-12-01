@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -7,8 +9,8 @@ from wechat_sdk.core.models import JSONValue, StatusResponse
 class BatchsearchBody(TypedDict, total=False):
     """通讯录批量搜索的 JSON 业务字段。"""
 
-    auth_corpid: Required[JSONValue]
-    agentid: JSONValue
+    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
     query_request_list: Required[list[JSONValue]]
 
 
@@ -21,7 +23,7 @@ class BatchsearchResponse(StatusResponse):
 class IdTranslateBody(TypedDict, total=False):
     """异步通讯录id转译的 JSON 业务字段。"""
 
-    auth_corpid: Required[JSONValue]
+    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
     media_id_list: Required[list[JSONValue]]
     output_file_name: JSONValue
     output_file_format: JSONValue
@@ -30,17 +32,19 @@ class IdTranslateBody(TypedDict, total=False):
 class IdTranslateResponse(StatusResponse):
     """异步通讯录id转译的返回字段。"""
 
-    jobid: JSONValue = Field(None, description="异步任务id，最大长度为64字节")
+    job_id: JSONValue = Field(
+        None, alias="jobid", description="异步任务id，最大长度为64字节"
+    )
 
 
 class SearchBody(TypedDict, total=False):
     """通讯录单个搜索的 JSON 业务字段。"""
 
-    auth_corpid: Required[JSONValue]
+    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
     query_word: Required[JSONValue]
     query_type: JSONValue
     query_range: JSONValue
-    agentid: JSONValue
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
     limit: JSONValue
     full_match_field: JSONValue
     cursor: JSONValue
@@ -63,12 +67,14 @@ class SearchResponse(StatusResponse):
 class SortBody(TypedDict, total=False):
     """通讯录userid排序的 JSON 业务字段。"""
 
-    auth_corpid: Required[JSONValue]
-    useridlist: Required[list[JSONValue]]
+    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
+    user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
     sort_options: list[JSONValue]
 
 
 class SortResponse(StatusResponse):
     """通讯录userid排序的返回字段。"""
 
-    useridlist: JSONValue = Field(None, description="排序后的userid列表")
+    user_id_list: JSONValue = Field(
+        None, alias="useridlist", description="排序后的userid列表"
+    )

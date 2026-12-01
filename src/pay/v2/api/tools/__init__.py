@@ -5,4 +5,8 @@ from .authcodetoopenid import AuthCodeToOpenIdAPI
 
 class ToolsAPI(V2Resource):
     def _init_children(self) -> None:
-        self.auth_code_to_openid = AuthCodeToOpenIdAPI(self.client)
+        self.auth_code_to_open_id = AuthCodeToOpenIdAPI(self.client)
+
+    @property
+    def auth_code_to_openid(self) -> AuthCodeToOpenIdAPI:
+        return self.auth_code_to_open_id

@@ -33,26 +33,29 @@ class NonTaxGetOrderPartialRefundInfo(BaseResponse):
 class NonTaxGetOrderNotifyHistoryNotifyDetail(BaseResponse):
     notify_time: Optional[int] = Field(None, description="通知时间（时间戳，单位是秒）")
     ret: Optional[JSONNumber] = Field(None, description="微信后台通知总返回码")
-    ret_errmsg: Optional[str] = Field(None, description="微信后台通知总返回信息")
+    ret_err_msg: Optional[str] = Field(
+        None, alias="ret_errmsg", description="微信后台通知总返回信息"
+    )
     cost_time: Optional[int] = Field(None, description="耗时（单位是毫秒）")
     wxnontaxstr: Optional[str] = Field(
         None, description="带在url参数上的一次请求的随机字符串"
     )
     status: Optional[int] = Field(None, description="订单状态;3或4：支付成功;5：已退款")
     url: Optional[str] = Field(None, description="第三方接收通知的url")
-    errcode: Optional[Union[int, str]] = Field(
+    err_code: Optional[Union[int, str]] = Field(
         None,
+        alias="errcode",
         description="第三方返回码;0– 成功;210 – 数据格式错误;232 – 缴款通知书已缴费;236 – 不允许在该银行缴费;298 – 解密失败;299 – 系统错误;300 – 签名错误",
     )
-    errmsg: Optional[str] = Field(
-        None, description="第三方返回信息，如非空，为错误原因"
+    err_msg: Optional[str] = Field(
+        None, alias="errmsg", description="第三方返回信息，如非空，为错误原因"
     )
     third_resp: Optional[str] = Field(None, description="第三方的返回")
     third_resp_data: Optional[str] = Field(None, description="第三方的返回解密出的data")
 
 
 class NonTaxGetOrderNotifyHistory(BaseResponse):
-    appid: Optional[str] = Field(None, description="第三方appid")
+    app_id: Optional[str] = Field(None, alias="appid", description="第三方appid")
     name: Optional[str] = Field(None, description="第三方名字")
     notify_detail: Optional[
         Union[
@@ -64,8 +67,8 @@ class NonTaxGetOrderNotifyHistory(BaseResponse):
 
 
 class NonTaxGetOrderResponse(BaseResponse):
-    appid: Optional[str] = Field(None, description="微信应用的 AppID")
-    openid: Optional[str] = Field(None, description="用户标识")
+    app_id: Optional[str] = Field(None, alias="appid", description="微信应用的 AppID")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户标识")
     order_id: Optional[str] = Field(None, description="订单号")
     create_time: Optional[int] = Field(
         None, description="订单创建时间（时间戳，单位是秒）"
@@ -169,7 +172,7 @@ class NonTaxUnifiedOrderResponse(BaseResponse):
 
 
 class NonTaxDownloadBillRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     mch_id: str = Field(description="调用账号的商户号")
     bill_date: str = Field(description="对账单日期，格式：20170903。")
     bill_type: Optional[str] = Field(
@@ -178,13 +181,13 @@ class NonTaxDownloadBillRequest(BaseRequest):
 
 
 class NonTaxGetOrderRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: Optional[int] = Field(None, description="服务id。")
     order_id: str = Field(description="订单id。")
 
 
 class NonTaxGetOrderListRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     region_code: str = Field(description="行政区划代码。")
     department_code: str = Field(description="执收单位编码。")
     payment_notice_no: Optional[str] = Field(
@@ -194,7 +197,7 @@ class NonTaxGetOrderListRequest(BaseRequest):
 
 
 class NonTaxMicroPayRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     bank_id: Optional[str] = Field(
         None,
         description="银行id（由微信非税平台分配的全局唯一id），不指定时在已配置的银行列表中随机选择。",
@@ -230,24 +233,24 @@ class NonTaxMicroPayRequest(BaseRequest):
 
 
 class NonTaxMockNotificationRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     url: str = Field(description="接收通知的url。")
     version: int = Field(1, description="协议版本号，默认为1。")
 
 
 class NonTaxMockQueryFeeRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     url: str = Field(description="接收通知的url。")
     version: int = Field(1, description="协议版本号，默认为1。")
 
 
 class NonTaxNotifyInconsistentOrderRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     order_id: str = Field(description="订单号。")
 
 
 class NonTaxQueryFeeRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: int = Field(description="服务id。")
     bank_id: Optional[str] = Field(
         None,
@@ -262,7 +265,7 @@ class NonTaxQueryFeeRequest(BaseRequest):
 
 
 class NonTaxRefundRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     order_id: str = Field(description="订单号。")
     reason: str = Field(description="退款原因。")
     refund_fee: Optional[int] = Field(
@@ -274,7 +277,7 @@ class NonTaxRefundRequest(BaseRequest):
 
 
 class NonTaxUnifiedOrderRequest(BaseRequest):
-    appid: str = Field(description="调用账号的 AppID")
+    app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: Optional[int] = Field(None, description="服务id。")
     bank_id: Optional[str] = Field(
         None,
@@ -284,7 +287,7 @@ class NonTaxUnifiedOrderRequest(BaseRequest):
         None, description="清分银行账号（不使用清分机制的不用填）。"
     )
     mch_id: Optional[str] = Field(None, description="调用账号的商户号")
-    openid: Optional[str] = Field(None, description="用户标识。")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户标识。")
     desc: str = Field(description="描述（服务名称）。")
     fee: int = Field(description="总金额（单位是分）。")
     return_url: Optional[str] = Field(
@@ -309,7 +312,9 @@ class NonTaxUnifiedOrderRequest(BaseRequest):
         None, description="限缴日期，格式YYYYMMDD。"
     )
     scene: str = Field(description="场景。")
-    app_appid: Optional[str] = Field(None, description="app的appid，app下单时必填。")
+    app_app_id: Optional[str] = Field(
+        None, alias="app_appid", description="app的appid，app下单时必填。"
+    )
     trade_type: Optional[str] = Field(
         "JSAPI", description="默认是JSAPI类型，非微信浏览器的H5下单请填MWEB。"
     )

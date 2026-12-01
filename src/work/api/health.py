@@ -1,6 +1,7 @@
 from typing_extensions import Unpack
 
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.health import (
     GetHealthReportStatBody,
@@ -24,7 +25,7 @@ class HealthAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetHealthReportStatBody]
         :returns: GetHealthReportStatResponse 对象，保留微信返回的业务字段。
         :rtype: GetHealthReportStatResponse
@@ -48,7 +49,7 @@ class HealthAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetReportAnswerBody]
         :returns: GetReportAnswerResponse 对象，保留微信返回的业务字段。
         :rtype: GetReportAnswerResponse
@@ -72,7 +73,7 @@ class HealthAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetReportJobInfoBody]
         :returns: GetReportJobInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetReportJobInfoResponse
@@ -87,7 +88,7 @@ class HealthAPI(WorkAPI):
             result_processor=response_parser(GetReportJobInfoResponse),
         )
 
-    def get_report_jobids(
+    def get_report_job_ids(
         self, **fields: Unpack[GetReportJobidsBody]
     ) -> GetReportJobidsResponse:
         """接口英文名：get_report_jobids
@@ -96,7 +97,7 @@ class HealthAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetReportJobidsBody]
         :returns: GetReportJobidsResponse 对象，保留微信返回的业务字段。
         :rtype: GetReportJobidsResponse
@@ -106,7 +107,9 @@ class HealthAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/health/get_report_jobids",
-            json=fields,
+            json=wire_body(GetReportJobidsBody, fields),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(GetReportJobidsResponse),
         )
+
+    get_report_jobids = get_report_job_ids

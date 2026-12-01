@@ -1,5 +1,5 @@
 from datetime import date
-from typing import Annotated, Optional, TypeVar, Union
+from typing import Annotated, Any, ClassVar, Optional, TypeVar, Union
 from unicodedata import east_asian_width
 
 from pydantic import (
@@ -99,7 +99,29 @@ def date_span(allowed_days: Union[range, tuple[int, ...]]) -> AfterValidator:
     return AfterValidator(validate)
 
 
-class BaseRequest(BaseModel):
+class _AliasedFields(BaseModel):
+    """Keep previously public wire-name attributes usable after a Python rename."""
+
+    model_config = ConfigDict(validate_by_name=True)
+    _wire_names: ClassVar[dict[str, str]] = {}
+
+    @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs: Any) -> None:
+        super().__pydantic_init_subclass__(**kwargs)
+        cls._wire_names = {
+            field.alias: name for name, field in cls.model_fields.items() if field.alias
+        }
+
+    def __getattr__(self, name: str) -> Any:
+        if name in type(self)._wire_names:
+            return getattr(self, type(self)._wire_names[name])
+        return super().__getattr__(name)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        super().__setattr__(type(self)._wire_names.get(name, name), value)
+
+
+class BaseRequest(_AliasedFields):
     """微信业务请求参数，严格校验类型和字段名。"""
 
     model_config = ConfigDict(
@@ -119,7 +141,7 @@ class EmptyRequest(BaseRequest):
     """请求体为一个空 JSON 对象。"""
 
 
-class BaseResponse(BaseModel):
+class BaseResponse(_AliasedFields):
     """微信结构化响应。保留上游新增的字段及微信协议中的别名。"""
 
     model_config = ConfigDict(
@@ -133,10 +155,12 @@ class BaseResponse(BaseModel):
 class StatusResponse(BaseResponse):
     """微信操作状态。部分接口只返回 errcode，部分接口使用字符串状态码。"""
 
-    errcode: Optional[Union[int, str]] = Field(
-        None, description="微信接口错误码，0 表示成功"
+    err_code: Optional[Union[int, str]] = Field(
+        None, alias="errcode", description="微信接口错误码，0 表示成功"
     )
-    errmsg: Optional[str] = Field(None, description="微信接口返回的状态说明")
+    err_msg: Optional[str] = Field(
+        None, alias="errmsg", description="微信接口返回的状态说明"
+    )
 
 
 class AccessTokenResponse(BaseResponse):

@@ -96,7 +96,7 @@ stores.miniapp.new_get_poi	POST	/wxa/get_store_info	{"access_token":"stored"}	{"
 stores.miniapp.new_get_poi_list	POST	/wxa/get_store_list	{"access_token":"stored"}	{"offset":1,"limit":1}	stores/miniapp/api_newgetpoilist
 stores.miniapp.new_update_poi	POST	/wxa/update_store	{"access_token":"stored"}	{"poi_id":"test-poi_id","pic_list":"test-pic_list","contract_phone":"test-contract_phone","hour":"test-hour","card_id":"test-card_id","map_poi_id":"map-id"}	stores/miniapp/api_newupdatepoi
 stores.miniapp.poi_list_search	POST	/wxa/search_map_poi	{"access_token":"stored"}	{"districtid":1,"keyword":"test-keyword"}	stores/miniapp/api_poilistsearch
-user_manage.change_openid.change_openid	POST	/cgi-bin/changeopenid	{"access_token":"stored"}	{"from_appid":"test-from_appid","openid_list":["subscriber"]}	usermanage/changeopenid/api_changeopenid
+user_manage.change_open_id.change_open_id	POST	/cgi-bin/changeopenid	{"access_token":"stored"}	{"from_appid":"test-from_appid","openid_list":["subscriber"]}	usermanage/changeopenid/api_changeopenid
 user_manage.tag.batch_tagging	POST	/cgi-bin/tags/members/batchtagging	{"access_token":"stored"}	{"openid_list":["subscriber"],"tagid":42}	usermanage/tag/api_batchtagging
 user_manage.tag.batch_untagging	POST	/cgi-bin/tags/members/batchuntagging	{"access_token":"stored"}	{"openid_list":["subscriber"],"tagid":42}	usermanage/tag/api_batchuntagging
 user_manage.tag.create_tag	POST	/cgi-bin/tags/create	{"access_token":"stored"}	{"tag":{"id":42,"name":"news"}}	usermanage/tag/api_createtag

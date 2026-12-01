@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.miniandstore.cooperation_gift import (
@@ -23,13 +23,14 @@ from wechat_sdk.store.models.shop.miniandstore.cooperation_gift import (
 
 
 class CooperationGiftAPI(StoreAPI):
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
     def list_present_activity(
         self,
         *,
         offset: int,
         limit: int,
-        shop_appid: Optional[str] = None,
+        shop_app_id: Optional[str] = None,
         status: Optional[int] = None,
         type: Optional[int] = 0,
     ) -> ListPresentActivityResponse:
@@ -41,8 +42,8 @@ class CooperationGiftAPI(StoreAPI):
         :type offset: int
         :param limit: 单次请求个数，最大为100。
         :type limit: int
-        :param shop_appid: 小店appid。
-        :type shop_appid: Optional[str]
+        :param shop_app_id: 小店appid。
+        :type shop_app_id: Optional[str]
         :param status: 活动状态：1 未开始，2 进行中，4 已开奖，5 失效。
         :type status: Optional[int]
         :param type: 类型：0 小店授权，1 自购，2 全部，默认为0。
@@ -58,21 +59,24 @@ class CooperationGiftAPI(StoreAPI):
             json=ListPresentActivityRequest(
                 offset=offset,
                 limit=limit,
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 status=status,
                 type=type,
             ).to_payload(),
             result_processor=response_parser(ListPresentActivityResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
-    def get_activity(self, *, shop_appid: str, activity_id: int) -> GetActivityResponse:
+    def get_activity(
+        self, *, shop_app_id: str, activity_id: int
+    ) -> GetActivityResponse:
         """接口英文名：get_activity
 
         该接口用于查询礼物活动详情。
 
-        :param shop_appid: 小店appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店appid。
+        :type shop_app_id: str
         :param activity_id: 小店活动id。
         :type activity_id: int
         :returns: GetActivityResponse 对象中的 activity 表示活动信息。
@@ -84,7 +88,7 @@ class CooperationGiftAPI(StoreAPI):
             "POST",
             "/channels/ec/b2c/activity/info/promoter/get",
             json=GetActivityRequest(
-                shop_appid=shop_appid, activity_id=activity_id
+                shop_appid=shop_app_id, activity_id=activity_id
             ).to_payload(),
             result_processor=response_parser(GetActivityResponse),
         )
@@ -120,14 +124,17 @@ class CooperationGiftAPI(StoreAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(
+        openid="open_id", shop_appid="shop_app_id", wishmessage="wish_message"
+    )
     @validate_request
     def create_present_order(
         self,
         *,
         activity_id: int,
-        openid: str,
-        shop_appid: str,
-        wishmessage: str,
+        open_id: str,
+        shop_app_id: str,
+        wish_message: str,
         product_id: int,
         sku_id: int,
         idempotent_id: Optional[str] = None,
@@ -138,12 +145,12 @@ class CooperationGiftAPI(StoreAPI):
 
         :param activity_id: 活动id。
         :type activity_id: int
-        :param openid: 用户openid。
-        :type openid: str
-        :param shop_appid: 合作小店appid。
-        :type shop_appid: str
-        :param wishmessage: 礼物祝福语信息，最大100字符。
-        :type wishmessage: str
+        :param open_id: 用户openid。
+        :type open_id: str
+        :param shop_app_id: 合作小店appid。
+        :type shop_app_id: str
+        :param wish_message: 礼物祝福语信息，最大100字符。
+        :type wish_message: str
         :param product_id: 指定活动商品。
         :type product_id: int
         :param sku_id: 指定活动sku。
@@ -160,9 +167,9 @@ class CooperationGiftAPI(StoreAPI):
             "/channels/ec/order/presentorder/create",
             json=CreatePresentOrderRequest(
                 activity_id=activity_id,
-                openid=openid,
-                shop_appid=shop_appid,
-                wishmessage=wishmessage,
+                openid=open_id,
+                shop_appid=shop_app_id,
+                wishmessage=wish_message,
                 product_id=product_id,
                 sku_id=sku_id,
                 idempotent_id=idempotent_id,
@@ -170,11 +177,12 @@ class CooperationGiftAPI(StoreAPI):
             result_processor=response_parser(CreatePresentOrderResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id")
     @validate_request
     def get_present_list(
         self,
         *,
-        shop_appid: str,
+        shop_app_id: str,
         page_size: int,
         create_time_range: Optional[JSON] = None,
         update_time_range: Optional[JSON] = None,
@@ -184,8 +192,8 @@ class CooperationGiftAPI(StoreAPI):
 
         该接口用于查询礼物订单列表。
 
-        :param shop_appid: 小店appid。
-        :type shop_appid: str
+        :param shop_app_id: 小店appid。
+        :type shop_app_id: str
         :param page_size: 每页数量(不超过100)。
         :type page_size: int
         :param create_time_range: 礼物单创建时间范围，时间范围至少填一个。
@@ -213,19 +221,20 @@ class CooperationGiftAPI(StoreAPI):
             json=GetPresentListRequest(
                 create_time_range=create_time_range,
                 update_time_range=update_time_range,
-                shop_appid=shop_appid,
+                shop_appid=shop_app_id,
                 page_size=page_size,
                 next_key=next_key,
             ).to_payload(),
             result_processor=response_parser(GetPresentListResponse),
         )
 
+    @renamed_keywords(shop_appid="shop_app_id", openid="open_id")
     @validate_request
     def get_receiver_order_list(
         self,
         *,
-        shop_appid: str,
-        openid: str,
+        shop_app_id: str,
+        open_id: str,
         page_size: int,
         create_time_range: Optional[JSON] = None,
         update_time_range: Optional[JSON] = None,
@@ -235,10 +244,10 @@ class CooperationGiftAPI(StoreAPI):
 
         该接口用于查询收礼者订单列表。
 
-        :param shop_appid: 小店appid。
-        :type shop_appid: str
-        :param openid: 收礼者openid。
-        :type openid: str
+        :param shop_app_id: 小店appid。
+        :type shop_app_id: str
+        :param open_id: 收礼者openid。
+        :type open_id: str
         :param page_size: 每页数量(不超过100)。
         :type page_size: int
         :param create_time_range: 订单创建时间范围，时间范围至少填一个。
@@ -266,8 +275,8 @@ class CooperationGiftAPI(StoreAPI):
             json=GetReceiverOrderListRequest(
                 create_time_range=create_time_range,
                 update_time_range=update_time_range,
-                shop_appid=shop_appid,
-                openid=openid,
+                shop_appid=shop_app_id,
+                openid=open_id,
                 page_size=page_size,
                 next_key=next_key,
             ).to_payload(),

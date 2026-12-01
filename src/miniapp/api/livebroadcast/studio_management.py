@@ -1,6 +1,11 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, parse_query, validate_request
+from wechat_sdk.core.request import (
+    JSON,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.livebroadcast.studio_management import (
@@ -40,14 +45,15 @@ from wechat_sdk.miniapp.models.livebroadcast.studio_management import (
 
 
 class StudioManagementAPI(MiniAppAPI):
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def add_sub_anchor(self, roomId: int, username: str) -> StatusResponse:
+    def add_sub_anchor(self, room_id: int, username: str) -> StatusResponse:
         """接口英文名：addSubAnchor
 
         该接口用于添加主播副号。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :param username: 用户微信号。
         :type username: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -61,18 +67,19 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/room/addsubanchor",
-            json=AddSubAnchorRequest(roomId=roomId, username=username).to_payload(),
+            json=AddSubAnchorRequest(roomId=room_id, username=username).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def add_ve_assistant(self, roomId: int, users: List[JSON]) -> StatusResponse:
+    def add_ve_assistant(self, room_id: int, users: List[JSON]) -> StatusResponse:
         """接口英文名：addveAssistant
 
         该接口用于添加管理直播间小助手。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :param users: 用户数组。
             每个元素使用以下字段。
 
@@ -91,32 +98,50 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/room/addassistant",
-            json=AddVeAssistantRequest(roomId=roomId, users=users).to_payload(),
+            json=AddVeAssistantRequest(roomId=room_id, users=users).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(
+        coverImg="cover_img",
+        startTime="start_time",
+        endTime="end_time",
+        anchorName="anchor_name",
+        anchorWechat="anchor_wechat",
+        shareImg="share_img",
+        feedsImg="feeds_img",
+        closeLike="close_like",
+        closeGoods="close_goods",
+        closeComment="close_comment",
+        subAnchorWechat="sub_anchor_wechat",
+        createrWechat="creater_wechat",
+        isFeedsPublic="is_feeds_public",
+        closeReplay="close_replay",
+        closeShare="close_share",
+        closeKf="close_kf",
+    )
     @validate_request
     def create_room(
         self,
         name: str,
-        coverImg: str,
-        startTime: int,
-        endTime: int,
-        anchorName: str,
-        anchorWechat: str,
-        shareImg: str,
-        feedsImg: str,
+        cover_img: str,
+        start_time: int,
+        end_time: int,
+        anchor_name: str,
+        anchor_wechat: str,
+        share_img: str,
+        feeds_img: str,
         type: int,
-        closeLike: int,
-        closeGoods: int,
-        closeComment: int,
+        close_like: int,
+        close_goods: int,
+        close_comment: int,
         *,
-        subAnchorWechat: Optional[str] = None,
-        createrWechat: Optional[str] = None,
-        isFeedsPublic: Optional[int] = 1,
-        closeReplay: Optional[int] = 1,
-        closeShare: Optional[int] = 0,
-        closeKf: Optional[int] = 1,
+        sub_anchor_wechat: Optional[str] = None,
+        creater_wechat: Optional[str] = None,
+        is_feeds_public: Optional[int] = 1,
+        close_replay: Optional[int] = 1,
+        close_share: Optional[int] = 0,
+        close_kf: Optional[int] = 1,
     ) -> CreateRoomResponse:
         """接口英文名：createRoom
 
@@ -124,40 +149,40 @@ class StudioManagementAPI(MiniAppAPI):
 
         :param name: 直播间名字，最短3个汉字，最长17个汉字，1个汉字相当于2个字符。
         :type name: str
-        :param coverImg: 背景图，填入mediaID（mediaID获取后，三天内有效）。
-        :type coverImg: str
-        :param startTime: 直播计划开始时间（开播时间需要在当前时间的10分钟后 并且 开始时间不能在 6 个月后）。
-        :type startTime: int
-        :param endTime: 直播计划结束时间（开播时间和结束时间间隔不得短于30分钟，不得超过24小时）。
-        :type endTime: int
-        :param anchorName: 主播昵称，最短2个汉字，最长15个汉字，1个汉字相当于2个字符。
-        :type anchorName: str
-        :param anchorWechat: 主播微信号，如果未实名认证，需要先前往小程序直播小程序进行实名验证。
-        :type anchorWechat: str
-        :param shareImg: 分享图，填入mediaID（mediaID获取后，三天内有效）。
-        :type shareImg: str
-        :param feedsImg: 购物直播频道封面图，填入mediaID（mediaID获取后，三天内有效）。
-        :type feedsImg: str
+        :param cover_img: 背景图，填入mediaID（mediaID获取后，三天内有效）。
+        :type cover_img: str
+        :param start_time: 直播计划开始时间（开播时间需要在当前时间的10分钟后 并且 开始时间不能在 6 个月后）。
+        :type start_time: int
+        :param end_time: 直播计划结束时间（开播时间和结束时间间隔不得短于30分钟，不得超过24小时）。
+        :type end_time: int
+        :param anchor_name: 主播昵称，最短2个汉字，最长15个汉字，1个汉字相当于2个字符。
+        :type anchor_name: str
+        :param anchor_wechat: 主播微信号，如果未实名认证，需要先前往小程序直播小程序进行实名验证。
+        :type anchor_wechat: str
+        :param share_img: 分享图，填入mediaID（mediaID获取后，三天内有效）。
+        :type share_img: str
+        :param feeds_img: 购物直播频道封面图，填入mediaID（mediaID获取后，三天内有效）。
+        :type feeds_img: str
         :param type: 直播间类型 【1: 推流，0：手机直播】。
         :type type: int
-        :param closeLike: 是否关闭点赞 【0：开启，1：关闭】（若关闭，观众端将隐藏点赞按钮，直播开始后不允许开启）。
-        :type closeLike: int
-        :param closeGoods: 是否关闭货架 【0：开启，1：关闭】（若关闭，观众端将隐藏商品货架，直播开始后不允许开启）。
-        :type closeGoods: int
-        :param closeComment: 是否关闭评论 【0：开启，1：关闭】（若关闭，观众端将隐藏评论入口，直播开始后不允许开启）。
-        :type closeComment: int
-        :param subAnchorWechat: 主播副号微信号，如果未实名认证，需要先前往小程序直播小程序进行实名验证。
-        :type subAnchorWechat: Optional[str]
-        :param createrWechat: 创建者微信号，不传入则此直播间所有成员可见。
-        :type createrWechat: Optional[str]
-        :param isFeedsPublic: 是否开启官方收录 【1: 开启，0：关闭】，默认开启收录。
-        :type isFeedsPublic: Optional[int]
-        :param closeReplay: 是否关闭回放 【0：开启，1：关闭】默认关闭回放（直播开始后允许开启）。
-        :type closeReplay: Optional[int]
-        :param closeShare: 是否关闭分享 【0：开启，1：关闭】默认开启分享（直播开始后不允许修改）。
-        :type closeShare: Optional[int]
-        :param closeKf: 是否关闭客服 【0：开启，1：关闭】 默认关闭客服（直播开始后允许开启）。
-        :type closeKf: Optional[int]
+        :param close_like: 是否关闭点赞 【0：开启，1：关闭】（若关闭，观众端将隐藏点赞按钮，直播开始后不允许开启）。
+        :type close_like: int
+        :param close_goods: 是否关闭货架 【0：开启，1：关闭】（若关闭，观众端将隐藏商品货架，直播开始后不允许开启）。
+        :type close_goods: int
+        :param close_comment: 是否关闭评论 【0：开启，1：关闭】（若关闭，观众端将隐藏评论入口，直播开始后不允许开启）。
+        :type close_comment: int
+        :param sub_anchor_wechat: 主播副号微信号，如果未实名认证，需要先前往小程序直播小程序进行实名验证。
+        :type sub_anchor_wechat: Optional[str]
+        :param creater_wechat: 创建者微信号，不传入则此直播间所有成员可见。
+        :type creater_wechat: Optional[str]
+        :param is_feeds_public: 是否开启官方收录 【1: 开启，0：关闭】，默认开启收录。
+        :type is_feeds_public: Optional[int]
+        :param close_replay: 是否关闭回放 【0：开启，1：关闭】默认关闭回放（直播开始后允许开启）。
+        :type close_replay: Optional[int]
+        :param close_share: 是否关闭分享 【0：开启，1：关闭】默认开启分享（直播开始后不允许修改）。
+        :type close_share: Optional[int]
+        :param close_kf: 是否关闭客服 【0：开启，1：关闭】 默认关闭客服（直播开始后允许开启）。
+        :type close_kf: Optional[int]
         :returns: CreateRoomResponse 对象，包含 roomId、qrcode_url。
         :rtype: CreateRoomResponse
 
@@ -171,37 +196,38 @@ class StudioManagementAPI(MiniAppAPI):
             "/wxaapi/broadcast/room/create",
             json=CreateRoomRequest(
                 name=name,
-                coverImg=coverImg,
-                startTime=startTime,
-                endTime=endTime,
-                anchorName=anchorName,
-                anchorWechat=anchorWechat,
-                subAnchorWechat=subAnchorWechat,
-                createrWechat=createrWechat,
-                shareImg=shareImg,
-                feedsImg=feedsImg,
-                isFeedsPublic=isFeedsPublic,
+                coverImg=cover_img,
+                startTime=start_time,
+                endTime=end_time,
+                anchorName=anchor_name,
+                anchorWechat=anchor_wechat,
+                subAnchorWechat=sub_anchor_wechat,
+                createrWechat=creater_wechat,
+                shareImg=share_img,
+                feedsImg=feeds_img,
+                isFeedsPublic=is_feeds_public,
                 type=type,
-                closeLike=closeLike,
-                closeGoods=closeGoods,
-                closeComment=closeComment,
-                closeReplay=closeReplay,
-                closeShare=closeShare,
-                closeKf=closeKf,
+                closeLike=close_like,
+                closeGoods=close_goods,
+                closeComment=close_comment,
+                closeReplay=close_replay,
+                closeShare=close_share,
+                closeKf=close_kf,
             ).to_payload(),
             result_processor=response_parser(CreateRoomResponse),
         )
 
+    @renamed_keywords(roomId="room_id", goodsId="goods_id")
     @validate_request
-    def delete_doods(self, roomId: int, goodsId: int) -> StatusResponse:
+    def delete_doods(self, room_id: int, goods_id: int) -> StatusResponse:
         """接口英文名：deleteDoods
 
         该接口用于删除直播间商品。
 
-        :param roomId: 房间ID。
-        :type roomId: int
-        :param goodsId: 商品ID。
-        :type goodsId: int
+        :param room_id: 房间ID。
+        :type room_id: int
+        :param goods_id: 商品ID。
+        :type goods_id: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -213,7 +239,7 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/deleteInRoom",
-            json=DeleteDoodsRequest(roomId=roomId, goodsId=goodsId).to_payload(),
+            json=DeleteDoodsRequest(roomId=room_id, goodsId=goods_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -240,14 +266,15 @@ class StudioManagementAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def delete_sub_anchor(self, roomId: int) -> StatusResponse:
+    def delete_sub_anchor(self, room_id: int) -> StatusResponse:
         """接口英文名：deleteSubAnchor
 
         该接口用于删除主播副号。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -259,22 +286,23 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/room/deletesubanchor",
-            json=DeleteSubAnchorRequest(roomId=roomId).to_payload(),
+            json=DeleteSubAnchorRequest(roomId=room_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id", goodsId="goods_id")
     @validate_request
     def download_goods_video(
-        self, roomId: int, goodsId: int
+        self, room_id: int, goods_id: int
     ) -> DownloadGoodsVideoResponse:
         """接口英文名：downloadGoodsVideo
 
         该接口用于下载商品讲解视频。
 
-        :param roomId: 房间ID。
-        :type roomId: int
-        :param goodsId: 商品ID。
-        :type goodsId: int
+        :param room_id: 房间ID。
+        :type room_id: int
+        :param goods_id: 商品ID。
+        :type goods_id: int
         :returns: DownloadGoodsVideoResponse 对象中的 url 表示讲解链接。
         :rtype: DownloadGoodsVideoResponse
 
@@ -286,30 +314,48 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/getVideo",
-            json=DownloadGoodsVideoRequest(roomId=roomId, goodsId=goodsId).to_payload(),
+            json=DownloadGoodsVideoRequest(
+                roomId=room_id, goodsId=goods_id
+            ).to_payload(),
             result_processor=response_parser(DownloadGoodsVideoResponse),
         )
 
+    @renamed_keywords(
+        coverImg="cover_img",
+        startTime="start_time",
+        endTime="end_time",
+        anchorName="anchor_name",
+        anchorWechat="anchor_wechat",
+        shareImg="share_img",
+        feedsImg="feeds_img",
+        closeLike="close_like",
+        closeGoods="close_goods",
+        closeComment="close_comment",
+        isFeedsPublic="is_feeds_public",
+        closeReplay="close_replay",
+        closeShare="close_share",
+        closeKf="close_kf",
+    )
     @validate_request
     def edit_room(
         self,
         id: int,
         name: str,
-        coverImg: str,
-        startTime: int,
-        endTime: int,
-        anchorName: str,
-        anchorWechat: str,
-        shareImg: str,
-        feedsImg: str,
-        closeLike: int,
-        closeGoods: int,
-        closeComment: int,
+        cover_img: str,
+        start_time: int,
+        end_time: int,
+        anchor_name: str,
+        anchor_wechat: str,
+        share_img: str,
+        feeds_img: str,
+        close_like: int,
+        close_goods: int,
+        close_comment: int,
         *,
-        isFeedsPublic: Optional[int] = 1,
-        closeReplay: Optional[int] = 1,
-        closeShare: Optional[int] = 0,
-        closeKf: Optional[int] = 1,
+        is_feeds_public: Optional[int] = 1,
+        close_replay: Optional[int] = 1,
+        close_share: Optional[int] = 0,
+        close_kf: Optional[int] = 1,
     ) -> StatusResponse:
         """接口英文名：editRoom
 
@@ -319,34 +365,34 @@ class StudioManagementAPI(MiniAppAPI):
         :type id: int
         :param name: 直播间名字，最短3个汉字，最长17个汉字，1个汉字相当于2个字符。
         :type name: str
-        :param coverImg: 背景图，填入mediaID（mediaID获取后，三天内有效）。
-        :type coverImg: str
-        :param startTime: 直播计划开始时间（开播时间需要在当前时间的10分钟后 并且 开始时间不能在 6 个月后）。
-        :type startTime: int
-        :param endTime: 直播计划结束时间（开播时间和结束时间间隔不得短于30分钟，不得超过24小时）。
-        :type endTime: int
-        :param anchorName: 主播昵称，最短2个汉字，最长15个汉字，1个汉字相当于2个字符。
-        :type anchorName: str
-        :param anchorWechat: 主播微信号，如果未实名认证，需要先前往小程序直播小程序进行实名验证。
-        :type anchorWechat: str
-        :param shareImg: 分享图，填入mediaID（mediaID获取后，三天内有效）。
-        :type shareImg: str
-        :param feedsImg: 购物直播频道封面图，填入mediaID（mediaID获取后，三天内有效）。
-        :type feedsImg: str
-        :param closeLike: 是否关闭点赞 【0：开启，1：关闭】（若关闭，观众端将隐藏点赞按钮，直播开始后不允许开启）。
-        :type closeLike: int
-        :param closeGoods: 是否关闭货架 【0：开启，1：关闭】（若关闭，观众端将隐藏商品货架，直播开始后不允许开启）。
-        :type closeGoods: int
-        :param closeComment: 是否关闭评论 【0：开启，1：关闭】（若关闭，观众端将隐藏评论入口，直播开始后不允许开启）。
-        :type closeComment: int
-        :param isFeedsPublic: 是否开启官方收录 【1: 开启，0：关闭】，默认开启收录。
-        :type isFeedsPublic: Optional[int]
-        :param closeReplay: 是否关闭回放 【0：开启，1：关闭】默认关闭回放（直播开始后允许开启）。
-        :type closeReplay: Optional[int]
-        :param closeShare: 是否关闭分享 【0：开启，1：关闭】默认开启分享（直播开始后不允许修改）。
-        :type closeShare: Optional[int]
-        :param closeKf: 是否关闭客服 【0：开启，1：关闭】 默认关闭客服（直播开始后允许开启）。
-        :type closeKf: Optional[int]
+        :param cover_img: 背景图，填入mediaID（mediaID获取后，三天内有效）。
+        :type cover_img: str
+        :param start_time: 直播计划开始时间（开播时间需要在当前时间的10分钟后 并且 开始时间不能在 6 个月后）。
+        :type start_time: int
+        :param end_time: 直播计划结束时间（开播时间和结束时间间隔不得短于30分钟，不得超过24小时）。
+        :type end_time: int
+        :param anchor_name: 主播昵称，最短2个汉字，最长15个汉字，1个汉字相当于2个字符。
+        :type anchor_name: str
+        :param anchor_wechat: 主播微信号，如果未实名认证，需要先前往小程序直播小程序进行实名验证。
+        :type anchor_wechat: str
+        :param share_img: 分享图，填入mediaID（mediaID获取后，三天内有效）。
+        :type share_img: str
+        :param feeds_img: 购物直播频道封面图，填入mediaID（mediaID获取后，三天内有效）。
+        :type feeds_img: str
+        :param close_like: 是否关闭点赞 【0：开启，1：关闭】（若关闭，观众端将隐藏点赞按钮，直播开始后不允许开启）。
+        :type close_like: int
+        :param close_goods: 是否关闭货架 【0：开启，1：关闭】（若关闭，观众端将隐藏商品货架，直播开始后不允许开启）。
+        :type close_goods: int
+        :param close_comment: 是否关闭评论 【0：开启，1：关闭】（若关闭，观众端将隐藏评论入口，直播开始后不允许开启）。
+        :type close_comment: int
+        :param is_feeds_public: 是否开启官方收录 【1: 开启，0：关闭】，默认开启收录。
+        :type is_feeds_public: Optional[int]
+        :param close_replay: 是否关闭回放 【0：开启，1：关闭】默认关闭回放（直播开始后允许开启）。
+        :type close_replay: Optional[int]
+        :param close_share: 是否关闭分享 【0：开启，1：关闭】默认开启分享（直播开始后不允许修改）。
+        :type close_share: Optional[int]
+        :param close_kf: 是否关闭客服 【0：开启，1：关闭】 默认关闭客服（直播开始后允许开启）。
+        :type close_kf: Optional[int]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -361,32 +407,33 @@ class StudioManagementAPI(MiniAppAPI):
             json=EditRoomRequest(
                 id=id,
                 name=name,
-                coverImg=coverImg,
-                startTime=startTime,
-                endTime=endTime,
-                anchorName=anchorName,
-                anchorWechat=anchorWechat,
-                shareImg=shareImg,
-                feedsImg=feedsImg,
-                isFeedsPublic=isFeedsPublic,
-                closeLike=closeLike,
-                closeGoods=closeGoods,
-                closeComment=closeComment,
-                closeReplay=closeReplay,
-                closeShare=closeShare,
-                closeKf=closeKf,
+                coverImg=cover_img,
+                startTime=start_time,
+                endTime=end_time,
+                anchorName=anchor_name,
+                anchorWechat=anchor_wechat,
+                shareImg=share_img,
+                feedsImg=feeds_img,
+                isFeedsPublic=is_feeds_public,
+                closeLike=close_like,
+                closeGoods=close_goods,
+                closeComment=close_comment,
+                closeReplay=close_replay,
+                closeShare=close_share,
+                closeKf=close_kf,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def get_assistant_list(self, roomId: int) -> GetAssistantListResponse:
+    def get_assistant_list(self, room_id: int) -> GetAssistantListResponse:
         """接口英文名：getAssistantList
 
         该接口用于查询直播间小助手。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :returns: GetAssistantListResponse 对象，包含 list、count、maxCount。
         :rtype: GetAssistantListResponse
 
@@ -398,7 +445,7 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/broadcast/room/getassistantlist",
-            params=parse_query(LiveRoomParams, {"roomId": roomId}),
+            params=parse_query(LiveRoomParams, {"roomId": room_id}),
             result_processor=response_parser(GetAssistantListResponse),
         )
 
@@ -460,14 +507,15 @@ class StudioManagementAPI(MiniAppAPI):
             result_processor=response_parser(GetLiveInfoResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def get_push_url(self, roomId: int) -> GetPushUrlResponse:
+    def get_push_url(self, room_id: int) -> GetPushUrlResponse:
         """接口英文名：getPushUrl
 
         该接口用于获取直播间推流地址。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :returns: GetPushUrlResponse 对象中的 pushAddr 表示推流地址。
         :rtype: GetPushUrlResponse
 
@@ -479,14 +527,15 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/broadcast/room/getpushurl",
-            params=parse_query(LiveRoomParams, {"roomId": roomId}),
+            params=parse_query(LiveRoomParams, {"roomId": room_id}),
             result_processor=response_parser(GetPushUrlResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
     def get_shared_code(
         self,
-        roomId: int,
+        room_id: int,
         *,
         params: Optional[str] = None,
     ) -> GetShaRedCodeResponse:
@@ -494,8 +543,8 @@ class StudioManagementAPI(MiniAppAPI):
 
         该接口用于获取直播间分享二维码。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :param params: 自定义参数。
         :type params: Optional[str]
         :returns: GetShaRedCodeResponse 对象，包含 cdnUrl、pagePath、posterUrl。
@@ -510,19 +559,20 @@ class StudioManagementAPI(MiniAppAPI):
             "GET",
             "/wxaapi/broadcast/room/getsharedcode",
             params=parse_query(
-                GetSharedCodeParams, {"roomId": roomId, "params": params}
+                GetSharedCodeParams, {"roomId": room_id, "params": params}
             ),
             result_processor=response_parser(GetShaRedCodeResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def get_sub_anchor(self, roomId: int) -> GetSubAnchorResponse:
+    def get_sub_anchor(self, room_id: int) -> GetSubAnchorResponse:
         """接口英文名：getSubAnchor
 
         该接口用于获取主播副号。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :returns: GetSubAnchorResponse 对象中的 username 表示主播微信号。
         :rtype: GetSubAnchorResponse
 
@@ -534,20 +584,21 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "GET",
             "/wxaapi/broadcast/room/getsubanchor",
-            params=parse_query(LiveRoomParams, {"roomId": roomId}),
+            params=parse_query(LiveRoomParams, {"roomId": room_id}),
             result_processor=response_parser(GetSubAnchorResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def import_goods(self, ids: List[int], roomId: int) -> StatusResponse:
+    def import_goods(self, ids: List[int], room_id: int) -> StatusResponse:
         """接口英文名：importGoods
 
         该接口用于导入商品。
 
         :param ids: 数组列表，可传入多个，里面填写 商品 ID。
         :type ids: List[int]
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -559,20 +610,21 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/room/addgoods",
-            json=ImportGoodsRequest(ids=ids, roomId=roomId).to_payload(),
+            json=ImportGoodsRequest(ids=ids, roomId=room_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
     def modify_assistant(
-        self, roomId: int, username: str, nickname: str
+        self, room_id: int, username: str, nickname: str
     ) -> StatusResponse:
         """接口英文名：modifyAssistant
 
         该接口用于修改直播间小助手。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :param username: 用户微信号。
         :type username: str
         :param nickname: 用户微信昵称。
@@ -589,19 +641,20 @@ class StudioManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/room/modifyassistant",
             json=ModifyAssistantRequest(
-                roomId=roomId, username=username, nickname=nickname
+                roomId=room_id, username=username, nickname=nickname
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def modify_sub_anchor(self, roomId: int, username: str) -> StatusResponse:
+    def modify_sub_anchor(self, room_id: int, username: str) -> StatusResponse:
         """接口英文名：modifySubAnchor
 
         该接口用于修改主播副号。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :param username: 微信号。
         :type username: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -615,20 +668,21 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/room/modifysubanchor",
-            json=ModifySubAnchorRequest(roomId=roomId, username=username).to_payload(),
+            json=ModifySubAnchorRequest(roomId=room_id, username=username).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id", goodsId="goods_id")
     @validate_request
-    def push_goods(self, roomId: int, goodsId: int) -> StatusResponse:
+    def push_goods(self, room_id: int, goods_id: int) -> StatusResponse:
         """接口英文名：pushGoods
 
         该接口用于推送商品。
 
-        :param roomId: 房间ID。
-        :type roomId: int
-        :param goodsId: 商品ID。
-        :type goodsId: int
+        :param room_id: 房间ID。
+        :type room_id: int
+        :param goods_id: 商品ID。
+        :type goods_id: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -640,18 +694,19 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/push",
-            json=PushGoodsRequest(roomId=roomId, goodsId=goodsId).to_payload(),
+            json=PushGoodsRequest(roomId=room_id, goodsId=goods_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def remove_assistant(self, roomId: int, username: str) -> StatusResponse:
+    def remove_assistant(self, room_id: int, username: str) -> StatusResponse:
         """接口英文名：removeAssistant
 
         该接口用于删除直播间小助手。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :param username: 用户微信号。
         :type username: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -665,22 +720,23 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/room/removeassistant",
-            json=RemoveAssistantRequest(roomId=roomId, username=username).to_payload(),
+            json=RemoveAssistantRequest(roomId=room_id, username=username).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id", goodsId="goods_id", onSale="on_sale")
     @validate_request
-    def sale_goods(self, roomId: int, goodsId: int, onSale: int) -> StatusResponse:
+    def sale_goods(self, room_id: int, goods_id: int, on_sale: int) -> StatusResponse:
         """接口英文名：SaleGoods
 
         该接口用于上下架商品。
 
-        :param roomId: 房间ID。
-        :type roomId: int
-        :param goodsId: 商品ID。
-        :type goodsId: int
-        :param onSale: 上下架 【0：下架，1：上架】。
-        :type onSale: int
+        :param room_id: 房间ID。
+        :type room_id: int
+        :param goods_id: 商品ID。
+        :type goods_id: int
+        :param on_sale: 上下架 【0：下架，1：上架】。
+        :type on_sale: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -693,19 +749,20 @@ class StudioManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/goods/onsale",
             json=SaleGoodsRequest(
-                roomId=roomId, goodsId=goodsId, onSale=onSale
+                roomId=room_id, goodsId=goods_id, onSale=on_sale
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(goodsKey="goods_key")
     @validate_request
-    def set_default_goods_key(self, goodsKey: List[Any]) -> StatusResponse:
+    def set_default_goods_key(self, goods_key: List[Any]) -> StatusResponse:
         """接口英文名：setdefault_goodskey
 
         该接口用于直播挂件设置全局KEY。
 
-        :param goodsKey: 商品KEY。
-        :type goodsKey: List[Any]
+        :param goods_key: 商品KEY。
+        :type goods_key: List[Any]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -717,18 +774,19 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/setkey",
-            json=SetDefaultGoodsKeyRequest(goodsKey=goodsKey).to_payload(),
+            json=SetDefaultGoodsKeyRequest(goodsKey=goods_key).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id")
     @validate_request
-    def sort_goods(self, roomId: int, goods: List[JSON]) -> StatusResponse:
+    def sort_goods(self, room_id: int, goods: List[JSON]) -> StatusResponse:
         """接口英文名：sortGoods
 
         该接口用于直播间商品排序。
 
-        :param roomId: 房间ID。
-        :type roomId: int
+        :param room_id: 房间ID。
+        :type room_id: int
         :param goods: 商品ID列表。
             每个元素使用以下字段。
 
@@ -746,28 +804,29 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/goods/sort",
-            json=SortGoodsRequest(roomId=roomId, goods=goods).to_payload(),
+            json=SortGoodsRequest(roomId=room_id, goods=goods).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(banComment="ban_comment", roomId="room_id")
     @validate_request
     def update_comment(
         self,
-        banComment: int,
+        ban_comment: int,
         *,
         id: Optional[int] = None,
-        roomId: Optional[int] = None,
+        room_id: Optional[int] = None,
     ) -> StatusResponse:
         """接口英文名：updateComment
 
         该接口用于设置直播间的禁言状态。
 
-        :param banComment: 1-禁言，0-取消禁言。
-        :type banComment: int
+        :param ban_comment: 1-禁言，0-取消禁言。
+        :type ban_comment: int
         :param id: 房间ID。
         :type id: Optional[int]
-        :param roomId: 直播间 ID。
-        :type roomId: Optional[int]
+        :param room_id: 直播间 ID。
+        :type room_id: Optional[int]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -780,21 +839,22 @@ class StudioManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/room/updatecomment",
             json=UpdateCommentRequest(
-                id=id, banComment=banComment, roomId=roomId
+                id=id, banComment=ban_comment, roomId=room_id
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id", isFeedsPublic="is_feeds_public")
     @validate_request
-    def update_feed_public(self, roomId: int, isFeedsPublic: int) -> StatusResponse:
+    def update_feed_public(self, room_id: int, is_feeds_public: int) -> StatusResponse:
         """接口英文名：updateFeedPublic
 
         该接口用于设置直播间是否允许官方收录。
 
-        :param roomId: 房间ID。
-        :type roomId: int
-        :param isFeedsPublic: 是否开启官方收录 【1: 开启，0：关闭】。
-        :type isFeedsPublic: int
+        :param room_id: 房间ID。
+        :type room_id: int
+        :param is_feeds_public: 是否开启官方收录 【1: 开启，0：关闭】。
+        :type is_feeds_public: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -807,21 +867,22 @@ class StudioManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/room/updatefeedpublic",
             json=UpdateFeedPublicRequest(
-                roomId=roomId, isFeedsPublic=isFeedsPublic
+                roomId=room_id, isFeedsPublic=is_feeds_public
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id", closeKf="close_kf")
     @validate_request
-    def update_kf(self, roomId: int, closeKf: int) -> StatusResponse:
+    def update_kf(self, room_id: int, close_kf: int) -> StatusResponse:
         """接口英文名：updateKF
 
         该接口用于客服功能管理。
 
-        :param roomId: 房间ID。
-        :type roomId: int
-        :param closeKf: 是否关闭客服 【0：开启，1：关闭】。
-        :type closeKf: int
+        :param room_id: 房间ID。
+        :type room_id: int
+        :param close_kf: 是否关闭客服 【0：开启，1：关闭】。
+        :type close_kf: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -833,20 +894,21 @@ class StudioManagementAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxaapi/broadcast/room/updatekf",
-            json=UpdateKFRequest(roomId=roomId, closeKf=closeKf).to_payload(),
+            json=UpdateKFRequest(roomId=room_id, closeKf=close_kf).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(roomId="room_id", closeReplay="close_replay")
     @validate_request
-    def update_replay(self, roomId: int, closeReplay: int) -> StatusResponse:
+    def update_replay(self, room_id: int, close_replay: int) -> StatusResponse:
         """接口英文名：updateReplay
 
         该接口用于回放功能管理。
 
-        :param roomId: 房间ID。
-        :type roomId: int
-        :param closeReplay: 是否关闭回放 【0：开启，1：关闭】。
-        :type closeReplay: int
+        :param room_id: 房间ID。
+        :type room_id: int
+        :param close_replay: 是否关闭回放 【0：开启，1：关闭】。
+        :type close_replay: int
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -859,7 +921,7 @@ class StudioManagementAPI(MiniAppAPI):
             "POST",
             "/wxaapi/broadcast/room/updatereplay",
             json=UpdateReplayRequest(
-                roomId=roomId, closeReplay=closeReplay
+                roomId=room_id, closeReplay=close_replay
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

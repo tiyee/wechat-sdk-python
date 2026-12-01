@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from wechat_sdk.core.models import StatusResponse
 from wechat_sdk.core.responses import response_parser
+from wechat_sdk.work._field_names import wire_body
 from wechat_sdk.work.api import WorkAPI
 from wechat_sdk.work.models.aibot.topic import (
     EditBody,
@@ -63,7 +64,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于编辑帖子/评论。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[EditBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -85,7 +86,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于获取聊天记录内容。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetChatRecordBody]
         :returns: GetChatRecordResponse 对象，保留微信返回的业务字段。
         :rtype: GetChatRecordResponse
@@ -105,7 +106,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于获取指定的帖子列表和内容。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetPostListBody]
         :returns: GetPostListResponse 对象，保留微信返回的业务字段。
         :rtype: GetPostListResponse
@@ -129,7 +130,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于获取指定的评论列表和内容。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetReplyListBody]
         :returns: GetReplyListResponse 对象，保留微信返回的业务字段。
         :rtype: GetReplyListResponse
@@ -153,7 +154,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于获取搜索结果详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetSearchResultBody]
         :returns: GetSearchResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetSearchResultResponse
@@ -175,7 +176,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于获取频道列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetTopicListBody]
         :returns: GetTopicListResponse 对象，保留微信返回的业务字段。
         :rtype: GetTopicListResponse
@@ -185,7 +186,7 @@ class TopicAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/aibot/topic/get_topic_list",
-            json=fields,
+            json=wire_body(GetTopicListBody, fields),
             credential="bot",
             result_processor=response_parser(GetTopicListResponse),
         )
@@ -197,7 +198,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于获取频道成员列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetTopicMemberListBody]
         :returns: GetTopicMemberListResponse 对象，保留微信返回的业务字段。
         :rtype: GetTopicMemberListResponse
@@ -217,7 +218,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于贴表情/取消贴表情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[PostEmojiBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -237,7 +238,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于撤回帖子/评论。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[RecallBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -257,7 +258,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于搜索频道列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SearchBody]
         :returns: SearchResponse 对象，保留微信返回的业务字段。
         :rtype: SearchResponse
@@ -277,7 +278,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于发送帖子。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SendPostBody]
         :returns: SendPostResponse 对象，保留微信返回的业务字段。
         :rtype: SendPostResponse
@@ -297,7 +298,7 @@ class TopicAPI(WorkAPI):
 
         该接口用于发送评论。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SendReplyBody]
         :returns: SendReplyResponse 对象，保留微信返回的业务字段。
         :rtype: SendReplyResponse

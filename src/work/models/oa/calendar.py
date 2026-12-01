@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
@@ -9,7 +11,7 @@ class AddBody(TypedDict, total=False):
     """创建日历的 JSON 业务字段。"""
 
     calendar: Required[JSONObject]
-    agentid: JSONValue
+    agent_id: Annotated[JSONValue, Field(alias="agentid")]
 
 
 class AddResponse(StatusResponse):

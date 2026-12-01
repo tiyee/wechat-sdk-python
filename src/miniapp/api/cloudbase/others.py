@@ -1,6 +1,11 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, parse_query, validate_request
+from wechat_sdk.core.request import (
+    JSON,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp.base_api import MiniAppAPI
 from wechat_sdk.miniapp.models.cloudbase.others import (
@@ -115,21 +120,22 @@ class OthersAPI(MiniAppAPI):
             result_processor=response_parser(CreateSendSmsTaskResponse),
         )
 
+    @renamed_keywords(ExtensionFiles="extension_files")
     @validate_request
     def describe_extension_upload_info(
-        self, ExtensionFiles: List[JSON]
+        self, extension_files: List[JSON]
     ) -> DescribeExtensionUploadInfoResponse:
         """接口英文名：describeExtensionUploadInfo
 
         该接口用于描述扩展上传文件信息。
 
-        :param ExtensionFiles: 待上传的文件列表。
+        :param extension_files: 待上传的文件列表。
             每个元素使用以下字段。
 
             - FileType（str，文件类型）
             - FileName（str，文件名，长度不超过24）
 
-        :type ExtensionFiles: List[JSON]
+        :type extension_files: List[JSON]
         :returns: DescribeExtensionUploadInfoResponse 对象，包含 FilesData、RequestId。
         :rtype: DescribeExtensionUploadInfoResponse
 
@@ -143,42 +149,51 @@ class OthersAPI(MiniAppAPI):
             "/tcb/describeextensionuploadinfo",
             json=DescribeExtensionUploadInfoRequest(
                 PostData=DescribeExtensionUploadInfoPostDataRequest(
-                    ExtensionFiles=ExtensionFiles
+                    ExtensionFiles=extension_files
                 )
             ).to_payload(),
             result_processor=response_parser(DescribeExtensionUploadInfoResponse),
         )
 
+    @renamed_keywords(
+        EnvId="env_id",
+        StartDate="start_date",
+        EndDate="end_date",
+        PageNumber="page_number",
+        PageSize="page_size",
+        Mobile="mobile",
+        QueryId="query_id",
+    )
     @validate_request
     def describe_sms_records(
         self,
-        EnvId: str,
-        StartDate: str,
-        EndDate: str,
-        PageNumber: int,
-        PageSize: int,
+        env_id: str,
+        start_date: str,
+        end_date: str,
+        page_number: int,
+        page_size: int,
         *,
-        Mobile: Optional[str] = None,
-        QueryId: Optional[str] = None,
+        mobile: Optional[str] = None,
+        query_id: Optional[str] = None,
     ) -> DescribeSmsRecordsResponse:
         """接口英文名：describeSmsRecords
 
         该接口用于查询短信记录。
 
-        :param EnvId: 环境 ID。
-        :type EnvId: str
-        :param StartDate: 开始日期, 如:2021-01-01。
-        :type StartDate: str
-        :param EndDate: 结束日期, 如2021-01-07。
-        :type EndDate: str
-        :param PageNumber: 页码(1开始)。
-        :type PageNumber: int
-        :param PageSize: 每页条目数。
-        :type PageSize: int
-        :param Mobile: 电话号码。
-        :type Mobile: Optional[str]
-        :param QueryId: 查询ID。
-        :type QueryId: Optional[str]
+        :param env_id: 环境 ID。
+        :type env_id: str
+        :param start_date: 开始日期, 如:2021-01-01。
+        :type start_date: str
+        :param end_date: 结束日期, 如2021-01-07。
+        :type end_date: str
+        :param page_number: 页码(1开始)。
+        :type page_number: int
+        :param page_size: 每页条目数。
+        :type page_size: int
+        :param mobile: 电话号码。
+        :type mobile: Optional[str]
+        :param query_id: 查询ID。
+        :type query_id: Optional[str]
         :returns: DescribeSmsRecordsResponse 对象，包含 SmsRecords、TotalCount、RequestId。
         :rtype: DescribeSmsRecordsResponse
 
@@ -192,13 +207,13 @@ class OthersAPI(MiniAppAPI):
             "/tcb/describesmsrecords",
             json=DescribeSmsRecordsRequest(
                 PostData=DescribeSmsRecordsPostDataRequest(
-                    EnvId=EnvId,
-                    StartDate=StartDate,
-                    EndDate=EndDate,
-                    Mobile=Mobile,
-                    QueryId=QueryId,
-                    PageNumber=PageNumber,
-                    PageSize=PageSize,
+                    EnvId=env_id,
+                    StartDate=start_date,
+                    EndDate=end_date,
+                    Mobile=mobile,
+                    QueryId=query_id,
+                    PageNumber=page_number,
+                    PageSize=page_size,
                 )
             ).to_payload(),
             result_processor=response_parser(DescribeSmsRecordsResponse),
@@ -307,21 +322,22 @@ class OthersAPI(MiniAppAPI):
             result_processor=response_parser(GetCloudTokenResponse),
         )
 
+    @renamed_keywords(cloudid_list="cloud_id_list", openid="open_id")
     @validate_request
     def get_open_data(
         self,
-        cloudid_list: List[Any],
+        cloud_id_list: List[Any],
         *,
-        openid: Optional[str] = None,
+        open_id: Optional[str] = None,
     ) -> GetOpenDataResponse:
         """接口英文名：getOpenData
 
         该接口用于获取cloudID对应的数据。
 
-        :param cloudid_list: CloudID 列表。
-        :type cloudid_list: List[Any]
-        :param openid: 用户openid（敏感信息需要传入）。
-        :type openid: Optional[str]
+        :param cloud_id_list: CloudID 列表。
+        :type cloud_id_list: List[Any]
+        :param open_id: 用户openid（敏感信息需要传入）。
+        :type open_id: Optional[str]
         :returns: GetOpenDataResponse 对象中的 data_list 表示开放数据列表。
         :rtype: GetOpenDataResponse
 
@@ -333,7 +349,7 @@ class OthersAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/wxa/getopendata",
-            params=parse_query(GetOpenDataParams, {"openid": openid}),
-            json=GetOpenDataRequest(cloudid_list=cloudid_list).to_payload(),
+            params=parse_query(GetOpenDataParams, {"openid": open_id}),
+            json=GetOpenDataRequest(cloudid_list=cloud_id_list).to_payload(),
             result_processor=response_parser(GetOpenDataResponse),
         )

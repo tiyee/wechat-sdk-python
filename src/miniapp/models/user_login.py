@@ -10,7 +10,7 @@ from wechat_sdk.core.models.account import (
 
 
 class Code2SessionParams(BaseRequest):
-    appid: str = Field(min_length=1, description="小程序 appId")
+    app_id: str = Field(alias="appid", min_length=1, description="小程序 appId")
     secret: str = Field(min_length=1, description="小程序 appSecret")
     js_code: str = Field(
         min_length=1, description="小程序调用 wx.login 取得的一次性登录凭证"
@@ -22,13 +22,14 @@ class Code2SessionParams(BaseRequest):
 
 class Code2SessionResponse(BaseResponse):
     session_key: str = Field(min_length=1, description="会话密钥")
-    unionid: Optional[str] = Field(
+    union_id: Optional[str] = Field(
         None,
+        alias="unionid",
         description="用户在开放平台的唯一标识符，若当前小程序已绑定到微信开放平台帐号下会返回，详见 UnionID 机制说明",
     )
-    openid: str = Field(min_length=1, description="用户唯一标识")
+    open_id: str = Field(alias="openid", min_length=1, description="用户唯一标识")
 
 
 class ResetUserSessionKeyResponse(BaseResponse):
-    openid: Optional[str] = Field(None, description="用户唯一标识符")
+    open_id: Optional[str] = Field(None, alias="openid", description="用户唯一标识符")
     session_key: Optional[str] = Field(None, description="重置后的用户登录态")

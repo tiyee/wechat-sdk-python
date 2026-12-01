@@ -1,4 +1,4 @@
-from wechat_sdk.core.request import validate_request
+from wechat_sdk.core.request import renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.vip import (
@@ -14,14 +14,15 @@ from wechat_sdk.store.models.shop.vip import (
 
 
 class VipAPI(StoreAPI):
+    @renamed_keywords(openid="open_id")
     @validate_request
-    def get_vip_user_score(self, *, openid: str) -> GetVipUserScoreResponse:
+    def get_vip_user_score(self, *, open_id: str) -> GetVipUserScoreResponse:
         """接口英文名：getvipuserscore
 
         该接口用于获取用户积分。
 
-        :param openid: 用户 openid。
-        :type openid: str
+        :param open_id: 用户 openid。
+        :type open_id: str
         :returns: GetVipUserScoreResponse 对象中的 info 表示用户积分信息。
         :rtype: GetVipUserScoreResponse
 
@@ -30,18 +31,19 @@ class VipAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/vip/user/score/get",
-            json=GetVipUserScoreRequest(openid=openid).to_payload(),
+            json=GetVipUserScoreRequest(openid=open_id).to_payload(),
             result_processor=response_parser(GetVipUserScoreResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
-    def get_user_info(self, *, openid: str) -> GetUserInfoResponse:
+    def get_user_info(self, *, open_id: str) -> GetUserInfoResponse:
         """接口英文名：getuserinfo
 
         该接口用于获取用户信息。
 
-        :param openid: 用户 openid。
-        :type openid: str
+        :param open_id: 用户 openid。
+        :type open_id: str
         :returns: GetUserInfoResponse 对象中的 info 表示用户信息。
         :rtype: GetUserInfoResponse
 
@@ -50,7 +52,7 @@ class VipAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/vip/user/info/get",
-            json=GetUserInfoRequest(openid=openid).to_payload(),
+            json=GetUserInfoRequest(openid=open_id).to_payload(),
             result_processor=response_parser(GetUserInfoResponse),
         )
 
@@ -78,16 +80,17 @@ class VipAPI(StoreAPI):
             result_processor=response_parser(GetUserListResponse),
         )
 
+    @renamed_keywords(openid="open_id")
     @validate_request
     def get_user_score_flow_record(
-        self, *, openid: str, page_num: int, page_size: int
+        self, *, open_id: str, page_num: int, page_size: int
     ) -> GetUserScoreFlowRecordResponse:
         """接口英文名：getuserscoreflowrecord
 
         该接口用于获取用户积分流水。
 
-        :param openid: 用户 openid。
-        :type openid: str
+        :param open_id: 用户 openid。
+        :type open_id: str
         :param page_num: 当前页，从 1 开始。
         :type page_num: int
         :param page_size: 每页数量。
@@ -101,7 +104,7 @@ class VipAPI(StoreAPI):
             "POST",
             "/channels/ec/vip/user/score/flowrecord/get",
             json=GetUserScoreFlowRecordRequest(
-                openid=openid, page_num=page_num, page_size=page_size
+                openid=open_id, page_num=page_num, page_size=page_size
             ).to_payload(),
             result_processor=response_parser(GetUserScoreFlowRecordResponse),
         )

@@ -8,7 +8,9 @@ from wechat_sdk.core.models import EmptyResponse as EmptyResponse
 
 class GetGuidesParams(BaseRequest):
     store_id: int = Field(description="门店ID")
-    userid: Optional[str] = Field(None, max_length=64, description="企业微信的员工ID")
+    user_id: Optional[str] = Field(
+        None, alias="userid", max_length=64, description="企业微信的员工ID"
+    )
     mobile: Optional[str] = Field(None, description="手机号码")
     work_id: Optional[str] = Field(None, description="工号")
     limit: Optional[int] = Field(None, ge=0, le=10, description="最大资源条数")
@@ -20,7 +22,7 @@ class GetGuidesData(BaseResponse):
     store_id: Optional[int] = Field(None, description="门店ID")
     name: Optional[str] = Field(None, description="服务人员姓名")
     mobile: Optional[str] = Field(None, description="手机号码")
-    userid: Optional[str] = Field(None, description="企业微信的员工ID")
+    user_id: Optional[str] = Field(None, alias="userid", description="企业微信的员工ID")
     work_id: Optional[str] = Field(None, description="工号")
 
 
@@ -36,9 +38,9 @@ class CreateGuideResponse(BaseResponse):
 
 
 class CreateGuideRequest(BaseRequest):
-    corpid: str = Field(description="企业ID。")
+    corp_id: str = Field(alias="corpid", description="企业ID。")
     store_id: int = Field(description="门店ID。")
-    userid: str = Field(description="企业微信的员工ID。")
+    user_id: str = Field(alias="userid", description="企业微信的员工ID。")
     name: str = Field(description="企业微信的员工姓名。")
     mobile: str = Field(description="手机号码。")
     qr_code: str = Field(description="员工个人二维码URL。")

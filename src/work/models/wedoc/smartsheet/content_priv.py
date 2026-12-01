@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import StatusResponse as StatusResponse
 class CreateRuleBody(TypedDict, total=False):
     """新增智能表格指定成员额外权限的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     name: Required[str]
 
 
@@ -23,14 +23,14 @@ class CreateRuleResponse(StatusResponse):
 class DeleteRuleBody(TypedDict, total=False):
     """删除智能表格指定成员额外权限的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     rule_id_list: Required[list[JSONValue]]
 
 
 class GetSheetPrivBody(TypedDict, total=False):
     """查询智能表格子表权限的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     type: Required[int]
     rule_id_list: list[JSONValue]
 
@@ -44,7 +44,7 @@ class GetSheetPrivResponse(StatusResponse):
 class ModRuleMemberBody(TypedDict, total=False):
     """更新智能表格指定成员额外权限的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     rule_id: Required[int]
     add_member_range: JSONObject
     del_member_range: JSONObject
@@ -53,7 +53,7 @@ class ModRuleMemberBody(TypedDict, total=False):
 class UpdateSheetPrivBody(TypedDict, total=False):
     """更新智能表格子表权限的 JSON 业务字段。"""
 
-    docid: Required[str]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
     type: Required[int]
     rule_id: int
     name: str

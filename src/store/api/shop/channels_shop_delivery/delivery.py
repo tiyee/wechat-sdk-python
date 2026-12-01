@@ -1,6 +1,6 @@
 from typing import List
 
-from wechat_sdk.core.request import JSON, validate_request
+from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.store.api._api import StoreAPI
 from wechat_sdk.store.models.shop.channels_shop_delivery.delivery import (
@@ -83,16 +83,17 @@ class DeliveryAPI(StoreAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(ewaybill_only="e_waybill_only")
     @validate_request
     def get_delivery_company_list_new(
-        self, *, ewaybill_only: bool
+        self, *, e_waybill_only: bool
     ) -> GetDeliveryCompanyListNewResponse:
         """接口英文名：getdeliverycompanylistnew
 
         该接口用于获取快递公司列表。
 
-        :param ewaybill_only: 是否仅返回支持电子面单功能的快递公司。
-        :type ewaybill_only: bool
+        :param e_waybill_only: 是否仅返回支持电子面单功能的快递公司。
+        :type e_waybill_only: bool
         :returns: GetDeliveryCompanyListNewResponse 对象中的 company_list 表示快递公司列表。
         :rtype: GetDeliveryCompanyListNewResponse
 
@@ -102,7 +103,7 @@ class DeliveryAPI(StoreAPI):
             "POST",
             "/channels/ec/order/deliverycompanylist/new/get",
             json=GetDeliveryCompanyListNewRequest(
-                ewaybill_only=ewaybill_only
+                ewaybill_only=e_waybill_only
             ).to_payload(),
             result_processor=response_parser(GetDeliveryCompanyListNewResponse),
         )

@@ -22,8 +22,10 @@ class GetArticleReadListDetail(BaseResponse):
 
 class GetArticleReadList(BaseResponse):
     ref_date: Optional[str] = Field(None, description="统计日期")
-    msgid: Optional[str] = Field(
-        None, description="请注意：这里的msgid实际上是由msgid（图文消息id"
+    msg_id: Optional[str] = Field(
+        None,
+        alias="msgid",
+        description="请注意：这里的msgid实际上是由msgid（图文消息id",
     )
     detail: Optional[GetArticleReadListDetail] = Field(
         None, description="每篇文章的详细数据"
@@ -45,8 +47,10 @@ class GetArticleShareListDetail(BaseResponse):
 
 class GetArticleShareList(BaseResponse):
     ref_date: Optional[str] = Field(None, description="统计日期")
-    msgid: Optional[str] = Field(
-        None, description="请注意：这里的msgid实际上是由msgid（图文消息id"
+    msg_id: Optional[str] = Field(
+        None,
+        alias="msgid",
+        description="请注意：这里的msgid实际上是由msgid（图文消息id",
     )
     detail: Optional[GetArticleShareListDetail] = Field(
         None, description="每篇文章的详细数据"
@@ -66,8 +70,10 @@ class GetArticleSummaryList(BaseResponse):
     ref_date: Optional[str] = Field(
         None, description="数据的日期，需在begin_date和end_date之间"
     )
-    msgid: Optional[str] = Field(
-        None, description="请注意：这里的msgid实际上是由msgid（图文消息id"
+    msg_id: Optional[str] = Field(
+        None,
+        alias="msgid",
+        description="请注意：这里的msgid实际上是由msgid（图文消息id",
     )
     title: Optional[str] = Field(None, description="图文消息的标题")
     int_page_read_user: Optional[int] = Field(
@@ -216,8 +222,10 @@ class GetArticleTotalDetailListDetailList(BaseResponse):
 
 class GetArticleTotalDetailList(BaseResponse):
     ref_date: Optional[str] = Field(None, description="文章发表日期")
-    msgid: Optional[str] = Field(
-        None, description="请注意：这里的msgid实际上是由msg_data_id（消息数据id"
+    msg_id: Optional[str] = Field(
+        None,
+        alias="msgid",
+        description="请注意：这里的msgid实际上是由msg_data_id（消息数据id",
     )
     publish_type: Optional[int] = Field(
         None, description="发表类型，0.已通知; 1.未开启通知"
