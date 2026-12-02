@@ -141,6 +141,36 @@ class BaseWeChatAPI(ABC, Generic[ApiClientT]):
         request_parser: Optional[RequestParser] = None,
         **options: Any,
     ):
+        self._prepare_body(request_parser, options)
+        return self.client.request(method, path, api=type(self), **options)
+
+    @overload
+    async def _arequest(
+        self,
+        method: str,
+        path: str,
+        *,
+        request_parser: Optional[RequestParser] = None,
+        result_processor: Callable[[Any], ResultT],
+        **options: Any,
+    ) -> ResultT: ...
+    @overload
+    async def _arequest(
+        self,
+        method: str,
+        path: str,
+        *,
+        request_parser: Optional[RequestParser] = None,
+        result_processor: None = None,
+        **options: Any,
+    ) -> Any: ...
+
+    async def _arequest(self, method, path, *, request_parser=None, **options):
+        self._prepare_body(request_parser, options)
+        return await self.client.arequest(method, path, api=type(self), **options)
+
+    @staticmethod
+    def _prepare_body(request_parser, options):
         if request_parser is not None:
             body_keys = [
                 key for key in ("json", "data") if options.get(key) is not None
@@ -153,4 +183,3 @@ class BaseWeChatAPI(ABC, Generic[ApiClientT]):
             if key == "json" and options.get("files"):
                 raise ValueError("Multipart requests must supply form fields via data")
             options[key] = parse_body(options[key], request_parser)
-        return self.client.request(method, path, api=type(self), **options)

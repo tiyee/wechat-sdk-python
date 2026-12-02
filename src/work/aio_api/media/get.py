@@ -1,0 +1,26 @@
+# Generated from src/work/api/media/get.py by tools/generate_aio_api.py.
+from wechat_sdk.work.aio_api import WorkAPI
+
+
+class GetAPI(WorkAPI):
+    async def js_sdk(self, *, media_id: str) -> bytes:
+        """接口英文名：jssdk
+
+        该接口用于获取高清语音素材。
+
+        :type media_id: str
+        :returns: 下载文件的原始字节。
+        :rtype: bytes
+
+        https://developer.work.weixin.qq.com/document/path/90255
+        """
+        return await self._arequest(
+            "GET",
+            "/cgi-bin/media/get/jssdk",
+            params={"media_id": media_id},
+            allow_binary=True,
+            response_decoder=self.client.response_decoder.media,
+            result_processor=self.client.result_processor.media_content,
+        )
+
+    jssdk = js_sdk

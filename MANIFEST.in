@@ -5,3 +5,4 @@ include docs/channels-api-inventory.md docs/store-api-inventory.md
 include docs/subscription-api-index.md docs/微信小程序服务端文档页面清单.md docs/微信订阅消息API文档地址清单.md
 recursive-include examples *.py
 recursive-include tests *.py *.json *.jsonl *.txt
+include tools/generate_aio_api.py

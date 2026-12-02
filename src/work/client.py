@@ -37,6 +37,7 @@ class WorkClient(WorkSession):
         mch_id: Optional[str] = None,
         timeout: float = 10.0,
         http_client: Optional[httpx.Client] = None,
+        async_http_client: Optional[httpx.AsyncClient] = None,
         token_store: Optional[TokenStore] = None,
         max_retries: int = 0,
     ) -> None:
@@ -46,12 +47,16 @@ class WorkClient(WorkSession):
         super().__init__(
             timeout=timeout,
             http_client=http_client,
+            async_http_client=async_http_client,
             token_store=token_store,
             max_retries=max_retries,
         )
 
-    def _fetch_corp_token(self):
-        from .api.cgi_bin import CgiBinAPI
+    def _fetch_corp_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.cgi_bin import CgiBinAPI
+        else:
+            from .api.cgi_bin import CgiBinAPI
 
         return CgiBinAPI(self).get_token()
 
@@ -76,6 +81,16 @@ class WorkClient(WorkSession):
         :rtype: str
         """
         return self._token_record("corp")[2]
+
+    async def aget_access_token(self) -> str:
+        """接口英文名：gettoken
+
+        该接口用于获取当前企业应用的调用凭据，并在有效期内复用。
+
+        :returns: 当前身份的凭据字符串。
+        :rtype: str
+        """
+        return (await self._atoken_record("corp"))[2]
 
     @renamed_keywords(corpid="corp_id", agentid="agent_id")
     @validate_request
@@ -102,8 +117,16 @@ class _DownstreamClient(WorkClient):
         self._target = (corp_id, agent_id, business_type)
         self._upstream = upstream
 
-    def _fetch_downstream(self):
-        from .api.corp_group.corp import CorpAPI
+    @property
+    def _async_client(self):
+        self._ensure_open()
+        return self._upstream._async_client
+
+    def _fetch_downstream(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.corp_group.corp import CorpAPI
+        else:
+            from .api.corp_group.corp import CorpAPI
 
         corp_id, agent_id, business_type = self._target
         return CorpAPI(self._upstream).get_token(
@@ -118,6 +141,10 @@ class _DownstreamClient(WorkClient):
     def _token_record(self, kind):
         # All enterprise routes on this client share its bound downstream credential.
         return super()._token_record("corp" if kind == "downstream" else kind)
+
+    async def _atoken_record(self, kind):
+        # All enterprise routes on this client share its bound downstream credential.
+        return await super()._atoken_record("corp" if kind == "downstream" else kind)
 
 
 class WorkCustomizedClient(WorkClient):
@@ -171,13 +198,19 @@ class WorkThirdPartyClient(WorkSession):
             "permanent_code": self._require_credential("permanent_code"),
         }
 
-    def _fetch_suite_token(self):
-        from .api.service import ServiceAPI
+    def _fetch_suite_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.service import ServiceAPI
+        else:
+            from .api.service import ServiceAPI
 
         return ServiceAPI(self).get_suite_token()
 
-    def _fetch_corp_token(self):
-        from .api.service import ServiceAPI
+    def _fetch_corp_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.service import ServiceAPI
+        else:
+            from .api.service import ServiceAPI
 
         return ServiceAPI(self).get_corp_token()
 
@@ -202,6 +235,16 @@ class WorkThirdPartyClient(WorkSession):
         """
         return self._token_record("corp")[2]
 
+    async def aget_access_token(self) -> str:
+        """接口英文名：get_corp_token
+
+        该接口用于获取当前授权企业的调用凭据，并在有效期内复用。
+
+        :returns: 当前身份的凭据字符串。
+        :rtype: str
+        """
+        return (await self._atoken_record("corp"))[2]
+
     def get_suite_access_token(self) -> str:
         """接口英文名：get_suite_token
 
@@ -211,6 +254,16 @@ class WorkThirdPartyClient(WorkSession):
         :rtype: str
         """
         return self._token_record("suite")[2]
+
+    async def aget_suite_access_token(self) -> str:
+        """接口英文名：get_suite_token
+
+        该接口用于获取当前套件或代开发模板的调用凭据，并在有效期内复用。
+
+        :returns: 当前身份的凭据字符串。
+        :rtype: str
+        """
+        return (await self._atoken_record("suite"))[2]
 
 
 class WorkProviderClient(WorkSession):
@@ -241,8 +294,11 @@ class WorkProviderClient(WorkSession):
     def corpid(self, value):
         self.corp_id = value
 
-    def _fetch_provider_token(self):
-        from .api.service import ServiceAPI
+    def _fetch_provider_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.service import ServiceAPI
+        else:
+            from .api.service import ServiceAPI
 
         return ServiceAPI(self).get_provider_token()
 
@@ -284,6 +340,16 @@ class WorkProviderClient(WorkSession):
         """
         return self._token_record("provider")[2]
 
+    async def aget_provider_access_token(self) -> str:
+        """接口英文名：get_provider_token
+
+        该接口用于获取当前服务商的调用凭据，并在有效期内复用。
+
+        :returns: 当前身份的凭据字符串。
+        :rtype: str
+        """
+        return (await self._atoken_record("provider"))[2]
+
 
 class WorkBotClient(WorkSession):
     """智能机器人使用管理后台配置的机器人 ID 和 Secret。"""
@@ -311,8 +377,11 @@ class WorkBotClient(WorkSession):
             "signature": signature,
         }
 
-    def _fetch_bot_token(self):
-        from .api.ai_bot import AiBotAPI
+    def _fetch_bot_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.ai_bot import AiBotAPI
+        else:
+            from .api.ai_bot import AiBotAPI
 
         return AiBotAPI(self).get_token()
 
@@ -358,13 +427,19 @@ class WorkHardwareClient(WorkSession):
             "device_secret": self._require_credential("device_secret"),
         }
 
-    def _fetch_model_token(self):
-        from .api.open_hw import OpenHwAPI
+    def _fetch_model_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.open_hw import OpenHwAPI
+        else:
+            from .api.open_hw import OpenHwAPI
 
         return OpenHwAPI(self).get_model_token()
 
-    def _fetch_device_token(self):
-        from .api.open_hw import OpenHwAPI
+    def _fetch_device_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.open_hw import OpenHwAPI
+        else:
+            from .api.open_hw import OpenHwAPI
 
         return OpenHwAPI(self).get_device_token()
 

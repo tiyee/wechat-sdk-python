@@ -238,6 +238,7 @@ class _APIEncryptionMixin:
         api,
         path: str,
         *,
+        asynchronous=False,
         params: Optional[Dict[str, Any]] = None,
         json: Optional[Dict[str, Any]] = None,
         request_parser: Optional[RequestParser] = None,
@@ -245,7 +246,8 @@ class _APIEncryptionMixin:
     ):
         if request_parser is not None:
             json = parse_body(json, request_parser)
-        request = cast("AccountTokenSession", self).request
+        client = cast("AccountTokenSession", self)
+        request = client.arequest if asynchronous else client.request
         if self.encryption is None:
             return request(method, path, api=api, params=params, json=json, **options)
         content, headers = self.encrypt_request(

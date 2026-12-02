@@ -13,7 +13,7 @@ import httpx
 from wechat_sdk.core.request import RequestParser, parse_body, renamed_keywords
 from wechat_sdk.core.responses import ResultT
 
-from .._transport import ClientSession, check_unsigned_gateway, send_http
+from .._transport import ClientSession, check_unsigned_gateway
 from ._resource import PayResource
 from .exceptions import PayAPIError, PayNetworkError, PaySystemError
 from .models.merchant_service.images import UploadImageMetadata
@@ -52,6 +52,7 @@ class PayV3Client(ClientSession):
         api_v3_key: Optional[bytes] = None,
         timeout: float = 10.0,
         http_client: Optional[httpx.Client] = None,
+        async_http_client: Optional[httpx.AsyncClient] = None,
     ) -> None:
         if api_v3_key is not None and (
             not isinstance(api_v3_key, bytes) or len(api_v3_key) != 32
@@ -76,6 +77,7 @@ class PayV3Client(ClientSession):
         super().__init__(
             timeout=timeout,
             http_client=http_client,
+            async_http_client=async_http_client,
         )
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
@@ -154,11 +156,36 @@ class PayV3Client(ClientSession):
         **kwargs: Any,
     ) -> Any:
         """Send a signed request and verify the exact response bytes before parsing."""
+        return self._payment_request(
+            False,
+            method,
+            path,
+            api=api,
+            response_decoder=response_decoder,
+            result_processor=result_processor,
+            **kwargs,
+        )
+
+    async def _arequest(self, method, path, **options):
+        return await self._payment_request(True, method, path, **options)
+
+    def _payment_request(
+        self,
+        asynchronous,
+        method: str,
+        path: str,
+        *,
+        api=None,
+        response_decoder=None,
+        result_processor=None,
+        **kwargs: Any,
+    ) -> Any:
         if any(k not in {"params", "json", "content", "headers"} for k in kwargs):
             raise TypeError("Unsupported payment request option")
         return self._send(
             method,
             (api or self.api_class)._url(path),
+            asynchronous=asynchronous,
             response_decoder=response_decoder,
             result_processor=result_processor,
             **kwargs,
@@ -169,6 +196,7 @@ class PayV3Client(ClientSession):
         method,
         url: httpx.URL,
         *,
+        asynchronous=False,
         signed_body=None,
         unsigned_success=False,
         preserve_url=False,
@@ -183,8 +211,9 @@ class PayV3Client(ClientSession):
         headers.setdefault("Wechatpay-Serial", self._encryption_platform.identifier)
         if "files" not in kwargs:
             headers.setdefault("Content-Type", "application/json")
+        http = self._async_client if asynchronous else self._client
         request = build_payment_request(
-            self._client,
+            http,
             method.upper(),
             url,
             preserve_url=preserve_url,
@@ -198,14 +227,16 @@ class PayV3Client(ClientSession):
                 self.merchant.mch_id, nonce, timestamp, self.merchant.serial, signature
             )
         )
-        response = send_http(self, self._client.send, request, follow_redirects=False)
-        return self._handle_result(
-            response,
+        handle_response = partial(
+            self._handle_result,
             method=method,
             url=url,
             result_processor=result_processor,
             unsigned_success=unsigned_success,
             response_decoder=response_decoder,
+        )
+        return self._exchange(
+            asynchronous, handle_response, http.send, request, follow_redirects=False
         )
 
     def _parse_response(
@@ -221,7 +252,13 @@ class PayV3Client(ClientSession):
         return self.result_processor.parse_response(response, response_decoder)
 
     def _download(
-        self, url: httpx.URL, hash_type: str, hash_value: str, *, bill: bool
+        self,
+        url: httpx.URL,
+        hash_type: str,
+        hash_value: str,
+        *,
+        bill: bool,
+        asynchronous=False,
     ) -> bytes:
         algorithm = hash_type.lower()
         if algorithm not in {"sha1", "sha256", "sm3"}:
@@ -229,6 +266,7 @@ class PayV3Client(ClientSession):
         return self._send(
             "GET",
             url,
+            asynchronous=asynchronous,
             unsigned_success=True,
             preserve_url=True,
             headers={"Accept": "*/*"},
@@ -246,6 +284,7 @@ class PayV3Client(ClientSession):
         filename: str,
         file: bytes,
         *,
+        asynchronous=False,
         result_processor: Callable[[dict[str, Any]], ResultT],
     ) -> ResultT:
         if (
@@ -266,6 +305,7 @@ class PayV3Client(ClientSession):
             url,
             files=files,
             signed_body=meta,
+            asynchronous=asynchronous,
             result_processor=result_processor,
         )
 
@@ -277,6 +317,7 @@ class PayV3Client(ClientSession):
         sensitive_fields,
         *,
         request_parser: Optional[RequestParser] = None,
+        asynchronous=False,
         result_processor: Callable[[dict[str, Any]], ResultT],
     ) -> ResultT:
         if request_parser is None:
@@ -302,6 +343,7 @@ class PayV3Client(ClientSession):
             method,
             url,
             result_processor=result_processor,
+            asynchronous=asynchronous,
             **{"params" if method == "GET" else "json": values},
         )
 

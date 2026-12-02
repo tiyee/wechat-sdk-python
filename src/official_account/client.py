@@ -21,7 +21,7 @@ from .result_processor import ResultProcessor
 
 
 class OfficialAccountClient(_APIEncryptionMixin, AccountTokenSession):
-    """微信公众号同步客户端，各接口共用连接池和凭据存储。"""
+    """微信公众号客户端，各接口共用连接池和凭据存储。"""
 
     token_store: TokenStore
     response_decoder: ResponseDecoder
@@ -39,6 +39,7 @@ class OfficialAccountClient(_APIEncryptionMixin, AccountTokenSession):
         mch_id: Optional[str] = None,
         timeout: float = 10.0,
         http_client: Optional[httpx.Client] = None,
+        async_http_client: Optional[httpx.AsyncClient] = None,
         token_store: Optional[TokenStore] = None,
         max_retries: int = 0,
         callback_token: Optional[str] = None,
@@ -67,14 +68,18 @@ class OfficialAccountClient(_APIEncryptionMixin, AccountTokenSession):
         super().__init__(
             timeout=timeout,
             http_client=http_client,
+            async_http_client=async_http_client,
             token_store=token_store if token_store is not None else MemoryTokenStore(),
             max_retries=max_retries,
         )
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
 
-    def _fetch_access_token(self):
-        from .api.base import BaseAPI
+    def _fetch_access_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.base import BaseAPI
+        else:
+            from .api.base import BaseAPI
 
         return BaseAPI(self).get_stable_access_token(force_refresh=False)
 

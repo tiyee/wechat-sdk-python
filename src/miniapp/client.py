@@ -1,4 +1,4 @@
-"""同步微信小程序客户端。"""
+"""微信小程序客户端。"""
 
 import hashlib
 import hmac
@@ -40,6 +40,7 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         mch_id: Optional[str] = None,
         timeout: float = 10.0,
         http_client: Optional[httpx.Client] = None,
+        async_http_client: Optional[httpx.AsyncClient] = None,
         token_store: Optional[TokenStore] = None,
         max_retries: int = 0,
         app_key: Optional[str] = None,
@@ -72,6 +73,7 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         super().__init__(
             timeout=timeout,
             http_client=http_client,
+            async_http_client=async_http_client,
             token_store=token_store if token_store is not None else MemoryTokenStore(),
             max_retries=max_retries,
         )
@@ -107,6 +109,7 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         api,
         path: str,
         *,
+        asynchronous=False,
         payload: JSON,
         pay_sig: Optional[str],
         result_processor: Callable[[JSON], ResultT],
@@ -118,7 +121,8 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
             pay_sig = self._payment_signature(
                 self._b2b_app_key, api._url(path).raw_path, content
             )
-        return self.request(
+        request = self.arequest if asynchronous else self.request
+        return request(
             "POST",
             path,
             api=api,
@@ -135,6 +139,7 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         payload: JSON,
         params: JSON,
         *,
+        asynchronous=False,
         session_key: Optional[str] = None,
         user_signature: bool = False,
         request_parser: Optional[RequestParser] = None,
@@ -153,7 +158,8 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
             ).hex()
         if "pay_sig" not in params or (user_signature and "signature" not in params):
             raise ValueError("Missing virtual payment signing key or signature")
-        return self.request(
+        request = self.arequest if asynchronous else self.request
+        return request(
             "POST",
             path,
             api=api,
@@ -163,7 +169,10 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
             headers={"Content-Type": "application/json"},
         )
 
-    def _fetch_access_token(self):
-        from .api.mp_access_token import MpAccessTokenAPI
+    def _fetch_access_token(self, *, asynchronous=False):
+        if asynchronous:
+            from .aio_api.mp_access_token import MpAccessTokenAPI
+        else:
+            from .api.mp_access_token import MpAccessTokenAPI
 
         return MpAccessTokenAPI(self).get_stable_access_token(force_refresh=False)

@@ -2,7 +2,7 @@
 [![PyPI version](https://badge.fury.io/py/wechat-sdk-python.svg)](https://badge.fury.io/py/wechat-sdk-python)
 [![Download count](https://img.shields.io/pypi/dm/wechat-sdk-python)](https://img.shields.io/pypi/dm/wechat-sdk-python)
 
-用于在 Python 服务端调用微信 API 的同步 SDK，支持 Python 3.9 及以上版本。
+用于在 Python 服务端同步或异步调用微信 API 的 SDK，支持 Python 3.9 及以上版本。
 
 ## 安装
 
@@ -35,6 +35,40 @@ with MiniAppClient(
     session_key = session.session_key
 ```
 
+## 异步调用
+
+小程序、公众号、视频号、微信小店和企业微信共用同一套调用方式。沿用对应的 Client，将资源的导入路径从 `api` 改为 `aio_api`，再用 `await` 调用同名方法。参数、响应模型和微信异常与同步接口一致。下面的登录脚本使用与快速开始相同的环境变量。
+
+```python
+import asyncio
+from os import environ
+
+from wechat_sdk.miniapp import MiniAppClient
+from wechat_sdk.miniapp.aio_api.user_login import UserLoginAPI
+
+
+async def login(js_code: str):
+    async with MiniAppClient(
+        app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
+    ) as client:
+        return await UserLoginAPI(client).code_to_session(js_code)
+
+
+if __name__ == "__main__":
+    session = asyncio.run(login(environ["WECHAT_LOGIN_CODE"]))
+    print(session.open_id)
+```
+
+在 Web 服务中，同一账号的多个协程可以在同一事件循环内复用一个 Client。SDK 默认按需创建 `httpx.AsyncClient` 连接池。用 `async with` 管理 Client，或在服务关闭时调用 `await client.aclose()`。
+
+需要自定义连接时，通过 `async_http_client` 传入已有的 `httpx.AsyncClient`，由创建方负责关闭。仅传入同步 `http_client` 时，异步方法会在线程池中使用它发送请求。
+
+| 支付协议 | Client | 异步资源入口 |
+| --- | --- | --- |
+| 微信支付 V2 | `PayV2Client` | `wechat_sdk.pay.v2.aio_api`，涉及商户双向 TLS 的接口可单独配置 `async_cert_http_client` |
+| 微信支付 V3 | `PayV3Client` | `wechat_sdk.pay.aio_api`，服务商交易接口位于其 `partner.transactions` 子包 |
+| x402 | `X402Client` | 从 `wechat_sdk.pay.aipay.aio_api.x402` 导入 `PreorderAPI` |
+
 ## 调用尚未封装的接口
 
 调用尚未封装的 JSON 接口时，向对应客户端的 `request()` 传入 HTTP 方法和相对路径，用 `params=` 传查询参数，用 `json=` 传请求体。微信支付 V2 使用 `PayV2Client.request(..., data=业务字段)` 生成签名 XML。[各协议的调用方式](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#调用尚未封装的接口)
@@ -65,6 +99,19 @@ with OfficialAccountClient(
         result_processor=response_parser(UserTagsResponse),
     )
     print(result.tag_id_list)
+```
+
+在协程中，对同一个接口使用 `await client.arequest(...)`。下面复用上例的响应模型，由 Client 获取凭据并校验响应。
+
+```python
+async def get_user_tags(client: OfficialAccountClient, open_id: str) -> list[int]:
+    result = await client.arequest(
+        "POST",
+        "/cgi-bin/tags/getidlist",
+        json={"openid": open_id},
+        result_processor=response_parser(UserTagsResponse),
+    )
+    return result.tag_id_list
 ```
 
 ## 企业微信
@@ -120,7 +167,7 @@ def create_miniapp_payment(
     )
 ```
 
-各支付渠道从 `wechat_sdk.pay.api.partner.transactions` 下对应的模块导入。
+各支付渠道从 `wechat_sdk.pay.api.partner.transactions` 下对应的模块导入。异步下单时，从 `wechat_sdk.pay.aio_api.partner.transactions.jsapi` 导入 `JsapiAPI`，在协程中调用 `await JsapiAPI(client).prepay(...)`。取得 `prepay_id` 后，仍用 `PayFrontend(client).payment(...)` 在本地生成调起参数。
 
 | 支付渠道 | 模块 | 下单方法 | 如何使用结果 |
 | --- | --- | --- | --- |

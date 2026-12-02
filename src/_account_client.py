@@ -2,16 +2,38 @@
 
 import json
 from abc import abstractmethod
+from contextlib import contextmanager
 from functools import partial
 from threading import Lock
 from typing import Any, Callable, Optional, overload
 from weakref import WeakValueDictionary
 
-from ._transport import ClientSession, raise_http_error, send_with_retries
-from .core.models import AccessTokenResponse
+from pydantic import ValidationError
+
+from ._refresh_lock import RefreshLock
+from ._transport import (
+    ClientSession,
+    async_send_with_retries,
+    raise_http_error,
+    send_with_retries,
+)
+from .core import session
 from .core.response_decoder import decode_body
 from .core.responses import ResultT
-from .core.session import _cached_access_token, add_access_token
+from .core.session import (
+    _cached_access_token,
+    _store_access_token,
+    _token_params,
+    add_access_token,
+)
+
+
+class _AccountLock(RefreshLock):
+    def __init__(self):
+        super().__init__()
+        self.store_lock = Lock()
+        self.generation = 0
+
 
 _account_locks = WeakValueDictionary()
 _account_locks_guard = Lock()
@@ -26,11 +48,11 @@ class AccountTokenSession(ClientSession):
         with _account_locks_guard:
             lock = _account_locks.get(identity)
             if lock is None:
-                lock = _account_locks[identity] = Lock()
+                lock = _account_locks[identity] = _AccountLock()
             self._token_lock = lock
 
     @abstractmethod
-    def _fetch_access_token(self) -> AccessTokenResponse:
+    def _fetch_access_token(self, *, asynchronous=False):
         """Fetch a stable token for this product after a cache miss."""
 
     def get_access_token(self) -> str:
@@ -42,7 +64,46 @@ class AccountTokenSession(ClientSession):
         :rtype: str
         """
         with self._token_lock:
-            return _cached_access_token(self, self._fetch_access_token)
+            cached = _cached_access_token(self)
+            if cached is not None:
+                return cached
+            generation = self._token_lock.generation
+            now = session.time()
+            with self._token_errors():
+                data = self._fetch_access_token()
+            with self._token_lock.store_lock:
+                if self._token_lock.generation == generation:
+                    _store_access_token(self, data, now)
+            return data.access_token
+
+    async def aget_access_token(self) -> str:
+        """接口英文名：getStableAccessToken
+
+        该接口用于异步获取并缓存当前账号的全局 access_token。
+
+        :rtype: str
+        """
+        async with self._token_lock:
+            cached = _cached_access_token(self)
+            if cached is not None:
+                return cached
+            generation = self._token_lock.generation
+            now = session.time()
+            with self._token_errors():
+                data = await self._fetch_access_token(asynchronous=True)
+            with self._token_lock.store_lock:
+                if self._token_lock.generation == generation:
+                    _store_access_token(self, data, now)
+            return data.access_token
+
+    @contextmanager
+    def _token_errors(self):
+        try:
+            yield
+        except ValidationError:
+            raise self.system_error(
+                "Invalid WeChat stable access token response", client=self
+            ) from None
 
     def invalidate_access_token(self) -> None:
         """立即作废当前账号缓存的全局 access_token，下次请求时重新获取。"""
@@ -50,7 +111,9 @@ class AccountTokenSession(ClientSession):
 
     def _invalidate_cached_token(self, rejected: Optional[str]) -> None:
         store = self.token_store
-        with self._token_lock:
+        with self._token_lock.store_lock:
+            if rejected is None:
+                self._token_lock.generation += 1
             external = store.get("access_token")
             if external and (rejected is None or external == rejected):
                 self._discard_token("access_token", external)
@@ -98,11 +161,7 @@ class AccountTokenSession(ClientSession):
         result_processor=None,
         **options,
     ):
-        url = (api or self.api_class)._url(path)
-        if options.pop("follow_redirects", False):
-            raise ValueError("WeChat API requests cannot follow redirects")
-        if api is not None and "access_token" in self._client.params:
-            raise ValueError("Configure access_token on the SDK client or token store")
+        url = self._request_url(self._client, api, path, options)
         managed_token = add_access_token(
             self, url, options, self.get_access_token, inject=inject_access_token
         )
@@ -119,6 +178,48 @@ class AccountTokenSession(ClientSession):
         return send_with_retries(
             self, method, url, handle_response, allow_retry=allow_retry, **options
         )
+
+    async def _arequest(
+        self,
+        method: str,
+        path: str,
+        *,
+        api=None,
+        inject_access_token=True,
+        allow_retry=True,
+        allow_binary=False,
+        allow_csv=False,
+        response_decoder=None,
+        result_processor=None,
+        **options,
+    ):
+        http = self._async_client
+        url = self._request_url(http, api, path, options)
+        params = _token_params(url, options, http, inject_access_token)
+        managed_token = await self.aget_access_token() if params is not None else None
+        if params is not None:
+            options["params"] = params.set("access_token", managed_token)
+        handle_response = partial(
+            self._handle_result,
+            managed_token=managed_token,
+            method=method,
+            url=url,
+            result_processor=result_processor,
+            allow_binary=allow_binary,
+            allow_csv=allow_csv,
+            response_decoder=response_decoder,
+        )
+        return await async_send_with_retries(
+            self, method, url, handle_response, allow_retry=allow_retry, **options
+        )
+
+    def _request_url(self, http, api, path, options):
+        url = (api or self.api_class)._url(path)
+        if options.pop("follow_redirects", False):
+            raise ValueError("WeChat API requests cannot follow redirects")
+        if api is not None and "access_token" in http.params:
+            raise ValueError("Configure access_token on the SDK client or token store")
+        return url
 
     def _parse_response(self, response, path, *, managed_token=None, **options):
         data = decode_body(self, response, **options)

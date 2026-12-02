@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "wechat-sdk-python"
 version = "1.1.0"
-description = "Synchronous Python SDK for WeChat, WeCom and WeChat Pay APIs"
+description = "Sync and async Python SDK for WeChat, WeCom and WeChat Pay APIs"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"

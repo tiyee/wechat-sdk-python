@@ -30,12 +30,21 @@ class V2Resource(MerchantAPI["PayV2Client"]):
             )
         super().__init__(client)
 
-    def _call(self, path, values, *, response_decoder=None, default_processor=None):
+    def _call(
+        self,
+        path,
+        values,
+        *,
+        response_decoder=None,
+        default_processor=None,
+        asynchronous=False,
+    ):
         response_decoder = values.pop("response_decoder", response_decoder)
         result_processor = values.pop("result_processor", None)
         if response_decoder is None and result_processor is None:
             result_processor = default_processor
-        return self._request(
+        request = self._arequest if asynchronous else self._request
+        return request(
             "POST",
             path,
             data=values,

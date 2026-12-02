@@ -2,7 +2,7 @@
 
 from contextlib import ExitStack
 from functools import wraps
-from inspect import signature
+from inspect import iscoroutinefunction, signature
 from typing import TYPE_CHECKING, Any, Callable, Dict
 
 from wechat_sdk.core.responses import ResultT
@@ -35,6 +35,13 @@ def _legacy_positionals(last: str):
                 kwargs[name] = value
             return method(*args[:start], **kwargs)
 
+        if iscoroutinefunction(method):
+
+            @wraps(method)
+            async def async_call(*args, **kwargs):
+                return await call(*args, **kwargs)
+
+            return async_call
         return call
 
     return decorate

@@ -9,6 +9,7 @@ import secrets
 import ssl
 import time
 import xml.etree.ElementTree as ET
+from functools import partial
 from typing import Any, Callable, Mapping, Optional, overload
 
 import httpx
@@ -22,7 +23,6 @@ from wechat_sdk.pay.v2.models.client import DecryptRefundNotificationResponse
 from ..._transport import (
     ClientSession,
     raise_http_error,
-    send_http,
 )
 from ..result_processor import PAY_SYSTEM_CODES
 from ._resource import V2Resource
@@ -122,25 +122,36 @@ class PayV2Client(ClientSession):
         api_key: str,
         secret_id: Optional[str] = None,
         http_client=None,
+        async_http_client=None,
         cert_http_client=None,
+        async_cert_http_client=None,
         cert=None,
         timeout: float = 10,
     ):
         if not app_id or not mch_id or not api_key:
             raise ValueError("V2 app_id, mch_id and api_key are required")
-        if cert is not None and cert_http_client is not None:
+        if cert is not None and (
+            cert_http_client is not None or async_cert_http_client is not None
+        ):
             raise ValueError("Provide cert or cert_http_client")
         self.secret_id = secret_id
         self._key = api_key
         self._cert_client = cert_http_client
+        self._async_cert_client = async_cert_http_client
+        self._cert_context = None
         self._owns_cert = cert is not None
         if cert is not None:
             context = ssl.create_default_context()
             context.load_cert_chain(*cert)
+            self._cert_context = context
             self._cert_client = httpx.Client(verify=context, timeout=timeout)
         self.app_id = app_id
         self.mch_id = mch_id
-        super().__init__(http_client=http_client, timeout=timeout)
+        super().__init__(
+            http_client=http_client,
+            async_http_client=async_http_client,
+            timeout=timeout,
+        )
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
 
@@ -175,6 +186,35 @@ class PayV2Client(ClientSession):
         Known certificate endpoints use merchant TLS automatically. Set
         require_cert for an additional endpoint that requires a certificate.
         """
+        return self._payment_request(
+            False,
+            method,
+            path,
+            api=api,
+            response_decoder=response_decoder,
+            result_processor=result_processor,
+            data=data,
+            json=json,
+            require_cert=require_cert,
+        )
+
+    async def _arequest(self, method, path, **options):
+        self._ensure_open()
+        return await self._payment_request(True, method, path, **options)
+
+    def _payment_request(
+        self,
+        asynchronous,
+        method: str,
+        path: str,
+        *,
+        api=None,
+        data: Optional[Mapping[str, Any]] = None,
+        json: Optional[Mapping[str, Any]] = None,
+        require_cert: bool = False,
+        response_decoder=None,
+        result_processor=None,
+    ):
         if method.upper() != "POST":
             raise ValueError("WeChat Pay V2 XML requests require POST")
         if data is not None and json is not None:
@@ -190,6 +230,7 @@ class PayV2Client(ClientSession):
             (api or self.api_class)._url(path),
             values if values is not None else {},
             require_cert=require_cert,
+            asynchronous=asynchronous,
             result_processor=result_processor,
             response_decoder=response_decoder,
         )
@@ -211,14 +252,28 @@ class PayV2Client(ClientSession):
         return sign_fields(fields, self._key, algorithm)
 
     def _post_xml(
-        self, url, values, *, require_cert, response_decoder, result_processor
+        self,
+        url,
+        values,
+        *,
+        asynchronous,
+        require_cert,
+        response_decoder,
+        result_processor,
     ):
         path = url.path
-        http = (
-            self._cert_client if require_cert or path in _CERT_PATHS else self._client
-        )
-        if http is None:
-            raise ValueError("This V2 endpoint requires a merchant TLS certificate")
+        if require_cert or path in _CERT_PATHS:
+            if asynchronous and self._cert_context and self._async_cert_client is None:
+                self._async_cert_client = self._new_async_pool(
+                    verify=self._cert_context
+                )
+            http = (
+                self._async_cert_client if asynchronous else None
+            ) or self._cert_client
+            if http is None:
+                raise ValueError("This V2 endpoint requires a merchant TLS certificate")
+        else:
+            http = self._async_client if asynchronous else self._client
         params = {k: v for k, v in values.items() if v is not None}
         for name in ("detail", "scene_info", "trades", "attach"):
             if isinstance(params.get(name), (dict, list)):
@@ -272,21 +327,22 @@ class PayV2Client(ClientSession):
             message = "&".join([*pairs, "secret=" + secret]).encode()
             params["workwx_sign"] = hashlib.md5(message).hexdigest().upper()
         params["sign"] = self.sign(params, algorithm)
-        response = send_http(
-            self,
-            http.post,
-            url,
-            content=_encode(params),
-            headers={"Content-Type": "text/xml; charset=utf-8"},
-            follow_redirects=False,
-        )
-        return self._handle_result(
-            response,
+        handle_response = partial(
+            self._handle_result,
             method="POST",
             url=url,
             result_processor=result_processor,
             algorithm=algorithm,
             response_decoder=response_decoder,
+        )
+        return self._exchange(
+            asynchronous,
+            handle_response,
+            http.post,
+            url,
+            content=_encode(params),
+            headers={"Content-Type": "text/xml; charset=utf-8"},
+            follow_redirects=False,
         )
 
     def _parse_response(self, response, path, *, algorithm, response_decoder=None):

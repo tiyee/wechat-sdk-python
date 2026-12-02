@@ -15,7 +15,6 @@ from typing import (
 )
 
 import httpx
-from pydantic import ValidationError
 
 from wechat_sdk.core.models import AccessTokenResponse
 
@@ -83,9 +82,7 @@ class MemoryTokenStore:
                 self._deadlines.pop(key, None)
 
 
-def _cached_access_token(
-    client: "ClientSession", fetch: Callable[[], AccessTokenResponse]
-) -> str:
+def _cached_access_token(client: "ClientSession") -> Optional[str]:
     store = client.token_store
     assert store is not None
     external = store.get("access_token")
@@ -103,17 +100,27 @@ def _cached_access_token(
         if now < cached["refresh_at"]:
             return cached["access_token"]
 
-    try:
-        data = fetch()
-    except ValidationError:
-        raise client.system_error(
-            "Invalid WeChat stable access token response", client=client
-        ) from None
+    return None
+
+
+def _store_access_token(client, data: AccessTokenResponse, now: float) -> None:
+    key = f"stable_access_token:{client.app_id}"
     token = data.access_token
     ttl = data.expires_in
     refresh_at = now + ttl - min(60, ttl / 10)
-    store.set(key, json.dumps({"access_token": token, "refresh_at": refresh_at}))
-    return token
+    client.token_store.set(
+        key, json.dumps({"access_token": token, "refresh_at": refresh_at})
+    )
+
+
+def _token_params(url: httpx.URL, options: dict, http, inject: bool):
+    """Merge parameters and return them only when an SDK token should be injected."""
+    params = url.params.merge(options.get("params") or {})
+    if url.query:
+        options["params"] = params
+    if inject and "access_token" not in params and "access_token" not in http.params:
+        return params
+    return None
 
 
 def add_access_token(
@@ -125,14 +132,8 @@ def add_access_token(
     inject: bool = True,
 ) -> Optional[str]:
     """Merge path and call parameters, returning the SDK-injected token if any."""
-    params = url.params.merge(options.get("params") or {})
-    if url.query:
-        options["params"] = params
-    if (
-        not inject
-        or "access_token" in params
-        or "access_token" in client._client.params
-    ):
+    params = _token_params(url, options, client._client, inject)
+    if params is None:
         return None
     token = None
     if fetch is not None:

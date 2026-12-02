@@ -238,10 +238,14 @@ def test_login_reply_is_validated_after_wechat_error_check():
 def test_each_resource_exports_its_response_models_at_the_matching_path():
     for info in walk_packages(wechat_sdk.__path__, "wechat_sdk."):
         path = info.name.split(".")
-        if "api" not in path:
+        group = next(
+            (i for i, name in enumerate(path) if name in {"api", "aio_api", "models"}),
+            None,
+        )
+        if group is None or path[group] == "models":
             continue
         module = import_module(info.name)
-        path[path.index("api")] = "models"
+        path[group] = "models"
         for _, resource in getmembers(module, isclass):
             if resource.__module__ != info.name:
                 continue

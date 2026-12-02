@@ -2,6 +2,7 @@
 
 from contextlib import nullcontext
 from functools import wraps
+from inspect import iscoroutinefunction
 from os import PathLike
 from typing import (
     Annotated,
@@ -47,6 +48,13 @@ def renamed_keywords(
                     kwargs[current] = kwargs.pop(previous)
             return method(*args, **kwargs)
 
+        if iscoroutinefunction(method):
+
+            @wraps(method)
+            async def async_call(*args, **kwargs):
+                return await call(*args, **kwargs)
+
+            return async_call
         return call
 
     return decorate

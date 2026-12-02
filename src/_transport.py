@@ -1,5 +1,9 @@
 """HTTP session lifetime and failure handling shared by module clients."""
 
+import asyncio
+from collections.abc import AsyncIterable, Iterable
+from contextlib import AsyncExitStack
+from inspect import iscoroutinefunction
 from typing import Callable, NoReturn, TypeVar
 
 import httpx
@@ -21,14 +25,51 @@ class ClientSession(BaseWeChatClient):
 
     system_error: type[WeChatSystemError]
 
-    def __init__(self, **options):
+    def __init__(self, *, async_http_client=None, **options):
         super().__init__(**options)
+        self._async_http = async_http_client
+        self._async_pools = None
+        self._closed = False
         self._owns_client = self.http_client is None
         self._client = (
             self.http_client
             if self.http_client is not None
             else httpx.Client(timeout=self.timeout)
         )
+
+    def _ensure_open(self):
+        if self._closed:
+            raise RuntimeError("Client is closed")
+
+    def _new_async_pool(self, **options):
+        client = httpx.AsyncClient(timeout=self.timeout, **options)
+        if self._async_pools is None:
+            self._async_pools = AsyncExitStack()
+        self._async_pools.push_async_callback(client.aclose)
+        return client
+
+    @property
+    def _async_client(self):
+        self._ensure_open()
+        if self._async_http is None:
+            if self.http_client is not None:
+                return self.http_client
+            self._async_http = self._new_async_pool()
+        return self._async_http
+
+    async def aclose(self) -> None:
+        try:
+            if self._async_pools is not None:
+                await self._async_pools.aclose()
+        finally:
+            self._async_pools = None
+            self.close()
+
+    async def __aenter__(self: ClientT) -> ClientT:
+        return self
+
+    async def __aexit__(self, *args: object) -> None:
+        await self.aclose()
 
     def _require_credential(self, name: str) -> str:
         value = getattr(self, name)
@@ -69,7 +110,21 @@ class ClientSession(BaseWeChatClient):
                 exc._set_context(self, None, res)
             raise
 
+    def _exchange(self, asynchronous, handle_response, send, *args, **kwargs):
+        if asynchronous:
+            return self._async_exchange(handle_response, send, *args, **kwargs)
+        return handle_response(send_http(self, send, *args, **kwargs))
+
+    async def _async_exchange(self, handle_response, send, *args, **kwargs):
+        response = await async_send_http(self, send, *args, **kwargs)
+        return handle_response(response)
+
     def close(self) -> None:
+        if self._async_pools is not None:
+            raise RuntimeError(
+                "Use await client.aclose() to close the async connection pool"
+            )
+        self._closed = True
         if self._owns_client:
             self._client.close()
 
@@ -85,32 +140,72 @@ def send_http(
 ) -> httpx.Response:
     try:
         return send(*args, **kwargs)
-    except (
-        httpx.NetworkError,
-        httpx.TimeoutException,
-        httpx.RemoteProtocolError,
-        httpx.ProxyError,
-    ) as exc:
-        error = client.network_error(
+    except (httpx.HTTPError, ValueError) as exc:
+        error = _http_error(client, exc)
+    # Raise outside the handler so credentials in the original exception stay private.
+    raise error
+
+
+async def _run_sync_io(call, *args, **kwargs):
+    # A thread cannot be cancelled mid-read. Keep the caller's upload stream
+    # and connection pool alive until the synchronous operation releases them.
+    task = asyncio.create_task(asyncio.to_thread(call, *args, **kwargs))
+    try:
+        return await asyncio.shield(task)
+    except asyncio.CancelledError:
+        await asyncio.gather(task, return_exceptions=True)
+        raise
+
+
+async def _async_chunks(chunks):
+    iterator = iter(chunks)
+    end = object()
+    while (chunk := await _run_sync_io(next, iterator, end)) is not end:
+        yield chunk
+
+
+async def async_send_http(client, send, *args, **kwargs):
+    try:
+        if iscoroutinefunction(send):
+            content = kwargs.get("content")
+            if isinstance(content, Iterable) and not isinstance(
+                content, (str, bytes, AsyncIterable)
+            ):
+                # WeCom multipart bodies and caller-supplied streams yield sync chunks.
+                kwargs["content"] = _async_chunks(content)
+            return await send(*args, **kwargs)
+        # Honor a caller-supplied synchronous HTTP or merchant TLS transport.
+        return await _run_sync_io(send, *args, **kwargs)
+    except (httpx.HTTPError, ValueError) as exc:
+        error = _http_error(client, exc)
+    # Raise outside the handler so credentials in the original exception stay private.
+    raise error
+
+
+def _http_error(client, exc):
+    if isinstance(
+        exc,
+        (
+            httpx.NetworkError,
+            httpx.TimeoutException,
+            httpx.RemoteProtocolError,
+            httpx.ProxyError,
+        ),
+    ):
+        return client.network_error(
             f"WeChat request failed ({type(exc).__name__})",
             client=client,
             request=_original_request(exc),
         )
-    except (httpx.HTTPError, ValueError) as exc:
-        error = client.system_error(
-            f"WeChat request failed ({type(exc).__name__})",
-            client=client,
-            request=_original_request(exc)
-            if isinstance(exc, httpx.HTTPError)
-            else None,
-            response=exc.response if isinstance(exc, httpx.HTTPStatusError) else None,
-        )
-    # The original HTTPX error can contain credentials in its request URL.
-    raise error
+    return client.system_error(
+        f"WeChat request failed ({type(exc).__name__})",
+        client=client,
+        request=_original_request(exc) if isinstance(exc, httpx.HTTPError) else None,
+        response=exc.response if isinstance(exc, httpx.HTTPStatusError) else None,
+    )
 
 
-def send_with_retries(client, method, url, handle_response, *, allow_retry, **kwargs):
-    """Retry safe HTTP exchanges when sending or handling a gateway response fails."""
+def _retry_count(client, method, url, allow_retry):
     retries = (
         client.max_retries if allow_retry and method.upper() in {"GET", "HEAD"} else 0
     )
@@ -125,12 +220,42 @@ def send_with_retries(client, method, url, handle_response, *, allow_retry, **kw
             )
         ):
             retries = 0
+    return retries
+
+
+def send_with_retries(client, method, url, handle_response, *, allow_retry, **kwargs):
+    retries = _retry_count(client, method, url, allow_retry)
     for attempt in range(retries + 1):
         response = None
         try:
             response = send_http(
                 client,
                 client._client.request,
+                method,
+                url,
+                follow_redirects=False,
+                **kwargs,
+            )
+            return handle_response(response)
+        except WeChatNetworkError:
+            # A processor handling a successful reply can raise its own error.
+            # Only a send failure or a gateway response can replay this request.
+            if attempt == retries or (
+                response is not None and response.status_code not in GATEWAY_STATUSES
+            ):
+                raise
+
+
+async def async_send_with_retries(
+    client, method, url, handle_response, *, allow_retry, **kwargs
+):
+    retries = _retry_count(client, method, url, allow_retry)
+    for attempt in range(retries + 1):
+        response = None
+        try:
+            response = await async_send_http(
+                client,
+                client._async_client.request,
                 method,
                 url,
                 follow_redirects=False,
