@@ -1,4 +1,6 @@
 # wechat-sdk-python
+[![PyPI version](https://badge.fury.io/py/wechat-sdk-python.svg)](https://badge.fury.io/py/wechat-sdk-python)
+[![Download count](https://img.shields.io/pypi/dm/wechat-sdk-python)](https://img.shields.io/pypi/dm/wechat-sdk-python)
 
 用于在 Python 服务端调用微信 API 的同步 SDK，支持 Python 3.9 及以上版本。
 
