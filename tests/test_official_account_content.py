@@ -1,15 +1,22 @@
 import json
 from functools import partial
 from io import BytesIO
-from operator import attrgetter
 from pathlib import Path
 
 import httpx
 import pytest
-from account_contracts import PNG, check_route, mock_account, parts
+from account_contracts import PNG, bind_route, check_route, mock_account, parts
 
 from wechat_sdk import WeChatAPIError, WeChatTransportError
 from wechat_sdk.official_account import OfficialAccountClient
+from wechat_sdk.official_account.api.base import BaseAPI
+from wechat_sdk.official_account.api.customer import Customer
+from wechat_sdk.official_account.api.draft_box import DraftBox
+from wechat_sdk.official_account.api.material import Material
+from wechat_sdk.official_account.api.notify import Notify
+from wechat_sdk.official_account.api.open_poc import OpenPoc
+from wechat_sdk.official_account.api.public import PublicAPI
+from wechat_sdk.official_account.api.user_manage import UserManage
 
 ROUTES = [
     line.split("\t")
@@ -57,11 +64,11 @@ def test_token_requests_and_account_injection():
         return httpx.Response(200, json={"access_token": "new", "expires_in": 7200})
 
     with mock_client(handler) as client:
-        client.base.get_access_token()
-        client.base.get_stable_access_token(force_refresh=False)
-        client.base.get_stable_access_token(force_refresh=True)
-        client.user_manage.user_info.get_fans(next_openid="cursor")
-        client.user_manage.user_info.get_fans()
+        BaseAPI(client).get_access_token()
+        BaseAPI(client).get_stable_access_token(force_refresh=False)
+        BaseAPI(client).get_stable_access_token(force_refresh=True)
+        UserManage(client).user_info.get_fans(next_openid="cursor")
+        UserManage(client).user_info.get_fans()
     credentials = {
         "appid": "app",
         "secret": "secret",
@@ -93,7 +100,7 @@ def test_article_image(entry, tmp_path):
         return httpx.Response(200, json={"url": "https://example.org/cover"})
 
     with mock_client(handler) as client:
-        upload = attrgetter(entry)(client)
+        upload = bind_route(client, entry)
         with file.open("rb") as stream:
             for source in [file, stream]:
                 assert upload(source).url.endswith("/cover")
@@ -118,11 +125,11 @@ def test_upload_cleanup_on_failure(tmp_path, monkeypatch):
     monkeypatch.setattr(request_module, "open", tracked_open, raising=False)
     with mock_client(lambda request: httpx.Response(503), max_retries=1) as client:
         with pytest.raises(WeChatTransportError):
-            client.notify.message.upload_image(file)
+            Notify(client).message.upload_image(file)
         assert len(opened) == 1 and opened[0].closed
         with file.open("rb") as stream:
             with pytest.raises(WeChatTransportError):
-                client.notify.message.upload_image(stream)
+                Notify(client).message.upload_image(stream)
             assert not stream.closed
 
 
@@ -135,21 +142,23 @@ def test_media_fields_and_string_success_code():
 
     with mock_client(handler) as client:
         desc = {"title": "标题", "introduction": "说明"}
-        client.material.permanent.add_material(
+        Material(client).permanent.add_material(
             "video", BytesIO(b"video"), description=desc
         )
-        client.customer.servicer_manage.upload_kf_head_img("user@account", BytesIO(PNG))
-        response = client.open_poc.ai.add_voice_to_reco_for_text(
+        Customer(client).servicer_manage.upload_kf_head_img(
+            "user@account", BytesIO(PNG)
+        )
+        response = OpenPoc(client).ai.add_voice_to_reco_for_text(
             "mp3", "audio-id", BytesIO(b"audio")
         )
         assert response.model_dump(exclude_unset=True) == {
             "errcode": "0",
             "errmsg": "ok",
         }
-        assert client.open_poc.ocr.bank_card_ocr(img=BytesIO(PNG)).model_dump(
+        assert OpenPoc(client).ocr.bank_card_ocr(img=BytesIO(PNG)).model_dump(
             exclude_unset=True
         ) == response.model_dump(exclude_unset=True)
-        client.open_poc.image.img_ai_crop(
+        OpenPoc(client).image.img_ai_crop(
             img_url="https://example.org/test.png", ratios="1,2.35"
         )
     video = parts(requests[0])
@@ -204,7 +213,7 @@ def test_media_downloads(entry):
         ]
     )
     with mock_client(lambda request: next(responses)) as client:
-        download = attrgetter(entry)(client)
+        download = bind_route(client, entry)
         assert download("id") == binary
         assert download("id").model_dump(exclude_unset=True) == metadata
         with pytest.raises(WeChatAPIError) as err:
@@ -259,12 +268,14 @@ def test_create_draft_and_check_publication():
         return httpx.Response(200, json=result)
 
     with mock_client(handler) as client:
-        cover = client.material.permanent.add_material("image", BytesIO(PNG))
-        draft = client.draft_box.draft_manage.draft_add(
+        cover = Material(client).permanent.add_material("image", BytesIO(PNG))
+        draft = DraftBox(client).draft_manage.draft_add(
             [dict(articles[0], thumb_media_id=cover.media_id)]
         )
-        job = client.public.free_publish_submit(draft.media_id)
-        assert client.public.free_publish_get(job.publish_id).article_id == "article"
+        job = PublicAPI(client).free_publish_submit(draft.media_id)
+        assert (
+            PublicAPI(client).free_publish_get(job.publish_id).article_id == "article"
+        )
 
 
 @pytest.mark.parametrize(
@@ -300,7 +311,7 @@ def test_json_contracts(entry, body):
         return httpx.Response(200, json={})
 
     with mock_client(handler) as client:
-        attrgetter(entry)(client)(**body)
+        bind_route(client, entry)(**body)
 
 
 @pytest.mark.parametrize(
@@ -326,7 +337,7 @@ def test_message_and_publish_are_submitted_once(entry, body):
 
     with mock_client(handler, max_retries=2) as client:
         with pytest.raises(WeChatTransportError):
-            attrgetter(entry)(client)(**body)
+            bind_route(client, entry)(**body)
     assert calls == [body]
 
 
@@ -342,4 +353,4 @@ def test_material_download_rejects_untrusted_video_host(entry, field):
         lambda _: httpx.Response(200, json={field: "https://example.invalid/file"})
     ) as client:
         with pytest.raises(WeChatTransportError, match="download URL"):
-            attrgetter(entry)(client)("media-id")
+            bind_route(client, entry)("media-id")

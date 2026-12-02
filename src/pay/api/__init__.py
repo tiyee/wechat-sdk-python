@@ -1,45 +1,59 @@
+"""Public payment resources, imported on demand."""
+
+from importlib import import_module
 from typing import TYPE_CHECKING
 
-from .bill import BillAPI
-from .business_circle import BusinessCircleAPI
-from .certificates import CertificatesAPI
-from .combine_transactions import CombineTransactionsAPI
-from .fund_app import FundAppAPI
-from .marketing import MarketingAPI
-from .med_ins import MedInsAPI
-from .merchant_service import MerchantServiceAPI
-from .offline_face import OfflineFaceAPI
-from .offline_face_mch import OfflineFaceMchAPI
-from .partner_transactions import PartnerTransactionsAPI
-from .pay_score import PayScoreAPI
-from .profit_sharing import ProfitSharingAPI
-from .refund import RefundAPI
-from .security import SecurityAPI
-from .smart_guide import SmartGuideAPI
-from .transactions import TransactionsAPI
-from .vehicle import VehicleAPI
-
 if TYPE_CHECKING:
-    from ..client import PayV3Client
+    from .bill import BillAPI as BillAPI
+    from .business_circle import BusinessCircleAPI as BusinessCircleAPI
+    from .certificates import CertificatesAPI as CertificatesAPI
+    from .combine_transactions import CombineTransactionsAPI as CombineTransactionsAPI
+    from .fund_app import FundAppAPI as FundAppAPI
+    from .marketing import MarketingAPI as MarketingAPI
+    from .med_ins import MedInsAPI as MedInsAPI
+    from .merchant_service import MerchantServiceAPI as MerchantServiceAPI
+    from .offline_face import OfflineFaceAPI as OfflineFaceAPI
+    from .offline_face_mch import OfflineFaceMchAPI as OfflineFaceMchAPI
+    from .partner.transactions import PartnerTransactionsAPI as PartnerTransactionsAPI
+    from .pay_score import PayScoreAPI as PayScoreAPI
+    from .profit_sharing import ProfitSharingAPI as ProfitSharingAPI
+    from .refund import RefundAPI as RefundAPI
+    from .security import SecurityAPI as SecurityAPI
+    from .smart_guide import SmartGuideAPI as SmartGuideAPI
+    from .transactions import TransactionsAPI as TransactionsAPI
+    from .vehicle import VehicleAPI as VehicleAPI
+
+_MODULES = {
+    "BillAPI": ".bill",
+    "BusinessCircleAPI": ".business_circle",
+    "CertificatesAPI": ".certificates",
+    "CombineTransactionsAPI": ".combine_transactions",
+    "FundAppAPI": ".fund_app",
+    "MarketingAPI": ".marketing",
+    "MedInsAPI": ".med_ins",
+    "MerchantServiceAPI": ".merchant_service",
+    "OfflineFaceAPI": ".offline_face",
+    "OfflineFaceMchAPI": ".offline_face_mch",
+    "PartnerTransactionsAPI": ".partner.transactions",
+    "PayScoreAPI": ".pay_score",
+    "ProfitSharingAPI": ".profit_sharing",
+    "RefundAPI": ".refund",
+    "SecurityAPI": ".security",
+    "SmartGuideAPI": ".smart_guide",
+    "TransactionsAPI": ".transactions",
+    "VehicleAPI": ".vehicle",
+}
+
+__all__ = list(_MODULES)
 
 
-class PayResources:
-    def _init_resources(self, client: "PayV3Client") -> None:
-        self.bill = BillAPI(client)
-        self.business_circle = BusinessCircleAPI(client)
-        self.certificates = CertificatesAPI(client)
-        self.combine_transactions = CombineTransactionsAPI(client)
-        self.fund_app = FundAppAPI(client)
-        self.marketing = MarketingAPI(client)
-        self.med_ins = MedInsAPI(client)
-        self.merchant_service = MerchantServiceAPI(client)
-        self.offline_face = OfflineFaceAPI(client)
-        self.offline_face_mch = OfflineFaceMchAPI(client)
-        self.partner_transactions = PartnerTransactionsAPI(client)
-        self.pay_score = PayScoreAPI(client)
-        self.profit_sharing = ProfitSharingAPI(client)
-        self.refund = RefundAPI(client)
-        self.security = SecurityAPI(client)
-        self.smart_guide = SmartGuideAPI(client)
-        self.transactions = TransactionsAPI(client)
-        self.vehicle = VehicleAPI(client)
+def __getattr__(name: str):
+    if name not in _MODULES:
+        raise AttributeError(name)
+    resource = getattr(import_module(_MODULES[name], __name__), name)
+    globals()[name] = resource
+    return resource
+
+
+def __dir__():
+    return sorted(set(globals()) | set(__all__))

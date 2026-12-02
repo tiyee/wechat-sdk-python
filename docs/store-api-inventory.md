@@ -1,6 +1,6 @@
 # 微信小店接口映射
 
-先按调用账号的角色选择入口，再查找 SDK 方法或微信请求路径。例如，达人账号通过 `client.talent.order.get_order_list(...)` 查询佣金单。各表的「官方接口」链接列出了请求参数和权限要求。
+按角色和模块查找 SDK 方法，从对应模块导入资源类并传入 `StoreClient`。例如，达人账号通过 `OrderAPI(client).get_order_list(...)` 查询佣金单。各表的「官方接口」链接列出了请求参数和权限要求。
 
 商家查询订单时至少传 `create_time_range` 或 `update_time_range` 之一，每个范围均须有整数秒级 `start_time` 和 `end_time`，起止相距不超过七天。列表返回的十进制字符串订单号可直接用于改价、改址和修改物流接口，SDK 按这些接口字段表将订单号作为 JSON 整数发送。
 

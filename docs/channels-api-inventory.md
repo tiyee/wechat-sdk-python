@@ -1,6 +1,6 @@
 # 视频号接口映射
 
-每节标题给出 `ChannelsClient` 的资源属性。例如，查询直播大屏列表可调用 `client.live_dashboard.get_live_list(...)`。可按 Python 方法名、官方英文名或请求路径查找接口。橱窗商品列表的 `products` 按列表读取，兼容微信返回单个商品对象。
+每节标题给出 API 模块在 `wechat_sdk.channels.api` 下的路径。例如，查询直播大屏列表可调用 `LiveDashboardAPI(client).get_live_list(...)`。可按 Python 方法名、官方英文名或请求路径查找接口。橱窗商品列表的 `products` 按列表读取，兼容微信返回单个商品对象。
 
 四个罗盘接口的官方页面同时写有“查询参数无”和支持授权方凭据。SDK 继续在查询字符串中传递 `access_token`，其线上行为仍需有罗盘权限的账号核验。[罗盘接口说明](https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfinderoverall.md)
 

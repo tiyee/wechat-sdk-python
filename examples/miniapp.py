@@ -6,6 +6,15 @@ from io import BytesIO
 import httpx
 
 from wechat_sdk.miniapp import MiniAppClient
+from wechat_sdk.miniapp.api.cloud_base.database import DatabaseAPI
+from wechat_sdk.miniapp.api.express.express_by_business import ExpressByBusinessAPI
+from wechat_sdk.miniapp.api.mini_drama.vod_file_upload import VodFileUploadAPI
+from wechat_sdk.miniapp.api.mp_message_management.subscribe_message import (
+    SubscribeMessageAPI,
+)
+from wechat_sdk.miniapp.api.student import StudentAPI
+from wechat_sdk.miniapp.api.user_login import UserLoginAPI
+from wechat_sdk.miniapp.api.virtual_payment import VirtualPaymentAPI
 from wechat_sdk.miniapp.events import Event, parse_event
 
 
@@ -44,32 +53,34 @@ def main() -> None:
             app_key="sandbox-key",
             http_client=http,
         ) as client:
-            login = client.user_login.code_to_session("login-code")
+            login = UserLoginAPI(client).code_to_session("login-code")
             user = login.open_id
-            client.mp_message_management.subscribe_message.send_message(
+            SubscribeMessageAPI(client).send_message(
                 "demo-template", user, {"thing1": {"value": "已发货"}}
             )
-            job = client.cloud_base.database.export_database_item(
+            job = DatabaseAPI(client).export_database_item(
                 "demo-env", "exports/orders.json", 1, 'db.collection("orders").get()'
             )
             if job.job_id is None:
                 raise ValueError("导出响应缺少 job_id")
-            export = client.cloud_base.database.get_database_migrate_status(
+            export = DatabaseAPI(client).get_database_migrate_status(
                 "demo-env", job.job_id
             )
-            delivery = client.express.express_by_business.get_order(
+            delivery = ExpressByBusinessAPI(client).get_order(
                 "order-1", "SF", open_id=user
             )
-            balance = client.virtual_payment.query_user_balance(
+            balance = VirtualPaymentAPI(client).query_user_balance(
                 user,
                 1,
                 "127.0.0.1",
                 session_key=login.session_key,
             )
-            part = client.mini_drama.vod_file_upload.upload_part(
+            part = VodFileUploadAPI(client).upload_part(
                 "demo-upload", 1, 1, BytesIO(b"demo-video")
             )
-            student = client.student.quick_check_student_identity(user, "student-code")
+            student = StudentAPI(client).quick_check_student_identity(
+                user, "student-code"
+            )
             print(
                 f"登录成功，导出状态 {export.status}，运单 {delivery.waybill_id}，代币余额 {balance.balance}，分片 {part.etag}，学生身份 {student.is_student}"
             )

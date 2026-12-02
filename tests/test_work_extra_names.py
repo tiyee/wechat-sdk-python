@@ -6,6 +6,7 @@ import httpx
 import pytest
 
 from wechat_sdk.work import WorkProviderClient
+from wechat_sdk.work.api.pay_tool import PayToolAPI
 
 
 def test_open_order_signs_wire_names_for_python_and_legacy_fields():
@@ -31,12 +32,12 @@ def test_open_order_signs_wire_names_for_python_and_legacy_fields():
             pay_key="pay-key",
             http_client=http,
         )
-        client.pay_tool.open_order(custom_corp_id="buyer", **options)
-        client.paytool.open_order(custom_corpid="buyer", **options)
+        PayToolAPI(client).open_order(custom_corp_id="buyer", **options)
+        PayToolAPI(client).open_order(custom_corpid="buyer", **options)
         with pytest.raises(ValueError, match="must match"):
-            client.pay_tool.open_order(custom_corp_id="buyer", custom_corpid="other")
+            PayToolAPI(client).open_order(custom_corp_id="buyer", custom_corpid="other")
         with pytest.raises(ValueError, match="signature"):
-            client.pay_tool.open_order(custom_corp_id="buyer", sig="override")
+            PayToolAPI(client).open_order(custom_corp_id="buyer", sig="override")
 
     signed = hmac.digest(
         b"pay-key", b"appid=2&custom_corpid=buyer&nonce_str=nonce&ts=1", "sha256"

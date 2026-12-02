@@ -15,6 +15,8 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from wechat_sdk.core import WeChatAPIError
 from wechat_sdk.miniapp import MiniAppClient
+from wechat_sdk.miniapp.api.qr_code_link import QrCodeLinkAPI
+from wechat_sdk.miniapp.api.user_info import UserInfoAPI
 from wechat_sdk.miniapp.events import Callback
 from wechat_sdk.miniapp.exceptions import MiniAppNetworkError, MiniAppSystemError
 
@@ -102,7 +104,7 @@ def test_encrypted_qr_image(keys, method, response):
     with mock_account(
         MiniAppClient, handle, app_id="wx-app", encryption=config
     ) as client:
-        generate = getattr(client.qr_code_link.qr_code, method)
+        generate = getattr(QrCodeLinkAPI(client).qr_code, method)
         if response == "api-error":
             with pytest.raises(WeChatAPIError) as err:
                 generate("example")
@@ -183,7 +185,7 @@ def test_encrypted_phone_request(keys, fault):
             app_id="wx-app", http_client=http, encryption=config
         ) as client:
             client.token_store.set("access_token", "token")
-            method = client.user_info.phone_number.get_phone_number
+            method = UserInfoAPI(client).phone_number.get_phone_number
             if fault == "none":
                 assert method("phone-code").model_dump(exclude_unset=True) == {
                     "errcode": 0

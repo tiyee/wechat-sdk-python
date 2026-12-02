@@ -15,7 +15,6 @@ from ..core import MemoryTokenStore
 from ..core.response_decoder import decode_body
 from ..core.responses import ResultT
 from .api import WorkAPI
-from .api._resources import WorkResources
 from .exceptions import WorkAPIError, WorkNetworkError, WorkSystemError
 from .models.media.media import MediaDownload
 from .response_decoder import ResponseDecoder
@@ -40,7 +39,7 @@ TOKEN_ERRORS = {
 }
 
 
-class WorkSession(WorkResources, ClientSession):
+class WorkSession(ClientSession):
     api_class = WorkAPI
     api_error = WorkAPIError
     network_error = WorkNetworkError
@@ -55,7 +54,6 @@ class WorkSession(WorkResources, ClientSession):
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
         self._token_lock = RLock()
-        self._init_resources()
 
     def _require_role(self, *roles):
         if self.role not in roles:

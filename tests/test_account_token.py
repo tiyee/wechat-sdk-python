@@ -1,16 +1,18 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
-from operator import attrgetter
 from threading import Barrier, Event
 
 import httpx
 import pytest
+from account_contracts import bind_route
 from pydantic import ValidationError
 
 from wechat_sdk.channels import ChannelsClient
 from wechat_sdk.core import MemoryTokenStore, WeChatAPIError, WeChatTransportError
 from wechat_sdk.miniapp import MiniAppClient
 from wechat_sdk.official_account import OfficialAccountClient
+from wechat_sdk.official_account.api.base import BaseAPI
+from wechat_sdk.official_account.api.web_dev import WebDev
 from wechat_sdk.store import StoreClient
 
 
@@ -49,7 +51,7 @@ def test_business_requests_fetch_reuse_and_renew(client_type, method, monkeypatc
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         client = client_type(app_id="app", secret_id="secret", http_client=http)
-        call = attrgetter(method)(client)
+        call = bind_route(client, method)
         assert not issued
         call()
         now += 7139
@@ -81,11 +83,11 @@ def test_business_methods_use_client_token_and_oauth_skips_it():
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         client = OfficialAccountClient(app_id="a", secret_id="s", http_client=http)
-        client.web_dev.access.sns_access_token("code")
+        WebDev(client).access.sns_access_token("code")
         client.token_store.set("access_token", "external")
-        client.base.get_callback_ip()
+        BaseAPI(client).get_callback_ip()
         with pytest.raises(ValidationError):
-            client.base.get_callback_ip(access_token="explicit")
+            BaseAPI(client).get_callback_ip(access_token="explicit")
         assert client.get_access_token() == "external"
     assert seen == [None, "external"]
 
@@ -146,7 +148,7 @@ def test_account_resources_reject_token_from_http_defaults(client_type, resource
     ) as http:
         client = client_type(app_id="a", secret_id="s", http_client=http)
         with pytest.raises(ValueError, match="access_token"):
-            attrgetter(resource)(client)()
+            bind_route(client, resource)()
         assert client.request("GET", "/raw", params={"access_token": "explicit"}) == {}
 
 
@@ -168,7 +170,7 @@ def test_failed_fetch_does_not_send_business_request_or_poison_cache(bad):
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         client = OfficialAccountClient(app_id="a", secret_id="s", http_client=http)
         with pytest.raises(WeChatTransportError):
-            client.base.get_callback_ip()
+            BaseAPI(client).get_callback_ip()
         assert client.get_access_token() == "ok"
 
 

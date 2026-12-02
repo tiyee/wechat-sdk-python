@@ -1,6 +1,6 @@
 # 微信支付接口映射
 
-按支付协议选择客户端，将表中的方法名接在实例之后调用。例如，普通商户使用 `PayV3Client` 的 `transactions.native.prepay(...)` 创建 Native 订单。“—”表示本地处理，例如解析回调或生成前端调起参数。[支付接入示例](pay.md)
+表中的方法按资源分组。普通商户从 `wechat_sdk.pay.api.transactions.native` 导入 `NativeAPI`，调用 `NativeAPI(client).prepay(...)` 创建 Native 订单，其中 `client` 为 `PayV3Client`。支付 V2 资源传入 `PayV2Client`。“—”表示本地处理，例如解析回调或生成前端调起参数。[支付接入示例](pay.md)
 
 ## PayV3Client
 
@@ -13,14 +13,14 @@
 | `transactions.get_order` | `GET /v3/pay/transactions/id/{transaction_id}` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012791858.md) |
 | `transactions.get_order` | `GET /v3/pay/transactions/out-trade-no/{out_trade_no}` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012791859.md) |
 | `transactions.close_order` | `POST /v3/pay/transactions/out-trade-no/{out_trade_no}/close` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012791860.md) |
-| `partner_transactions.native.prepay` | `POST /v3/pay/partner/transactions/native` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012738659) |
-| `partner_transactions.jsapi.prepay` | `POST /v3/pay/partner/transactions/jsapi` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012759974) |
-| `partner_transactions.app.prepay` | `POST /v3/pay/partner/transactions/app` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4013080231) |
-| `partner_transactions.h5.prepay` | `POST /v3/pay/partner/transactions/h5` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012738604) |
-| `partner_transactions.get_order` | `GET /v3/pay/partner/transactions/id/{transaction_id}` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012738964) |
-| `partner_transactions.get_order` | `GET /v3/pay/partner/transactions/out-trade-no/{out_trade_no}` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012739008) |
-| `partner_transactions.close_order` | `POST /v3/pay/partner/transactions/out-trade-no/{out_trade_no}/close` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012760108) |
-| `partner_transactions.jsapi.prepay` | `POST /v3/pay/partner/transactions/jsapi` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012738519) |
+| `partner.transactions.native.prepay` | `POST /v3/pay/partner/transactions/native` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012738659) |
+| `partner.transactions.jsapi.prepay` | `POST /v3/pay/partner/transactions/jsapi` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012759974) |
+| `partner.transactions.app.prepay` | `POST /v3/pay/partner/transactions/app` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4013080231) |
+| `partner.transactions.h5.prepay` | `POST /v3/pay/partner/transactions/h5` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012738604) |
+| `partner.transactions.order.get_order` | `GET /v3/pay/partner/transactions/id/{transaction_id}` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012738964) |
+| `partner.transactions.order.get_order` | `GET /v3/pay/partner/transactions/out-trade-no/{out_trade_no}` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012739008) |
+| `partner.transactions.order.close_order` | `POST /v3/pay/partner/transactions/out-trade-no/{out_trade_no}/close` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012760108) |
+| `partner.transactions.jsapi.prepay` | `POST /v3/pay/partner/transactions/jsapi` | [详情](https://pay.wechatpay.cn/doc/v3/partner/4012738519) |
 | `combine_transactions.native.prepay` | `POST /v3/combine-transactions/native` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012556982.md) |
 | `combine_transactions.jsapi.prepay` | `POST /v3/combine-transactions/jsapi` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012556926.md) |
 | `combine_transactions.app.prepay` | `POST /v3/combine-transactions/app` | [详情](https://pay.weixin.qq.com/doc/v3/merchant/4012556944.md) |
@@ -174,7 +174,7 @@
 
 ## 普通商户产品目录
 
-按产品和中文接口名称查找官方详情。最后一列列出客户端实例上的方法或前端操作。x402 预下单使用 `X402Client`，V2 的前端调起方法使用 `PayV2Client`。
+按产品和中文接口名称查找官方详情。最后一列列出 API 分组下的方法或前端操作。x402 预下单使用 `PreorderAPI(x402_client)`，V2 的前端调起参数由 `PayV2Frontend(v2_client)` 生成。
 
 | 产品 | 官方接口 | SDK 方法或用途 |
 | --- | --- | --- |

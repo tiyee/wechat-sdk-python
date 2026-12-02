@@ -1,32 +1,45 @@
+"""Public payment resources, imported on demand."""
+
+from importlib import import_module
 from typing import TYPE_CHECKING
 
-from .download_bill import DownloadBillAPI
-from .download_fund_flow import DownloadFundFlowAPI
-from .face import FaceAPI
-from .mch import MchAPI
-from .micro_pay import MicroPayAPI
-from .mm_pay_mkt_transfers import MmPayMktTransfersAPI
-from .order_query import OrderQueryAPI
-from .pay_itil import PayItilAPI
-from .refund_query import RefundQueryAPI
-from .sec_api import SecApiAPI
-from .tools import ToolsAPI
-
 if TYPE_CHECKING:
-    from ..client import PayV2Client
+    from .download_bill import DownloadBillAPI as DownloadBillAPI
+    from .download_fund_flow import DownloadFundFlowAPI as DownloadFundFlowAPI
+    from .face import FaceAPI as FaceAPI
+    from .mch import MchAPI as MchAPI
+    from .micro_pay import MicroPayAPI as MicroPayAPI
+    from .mm_pay_mkt_transfers import MmPayMktTransfersAPI as MmPayMktTransfersAPI
+    from .order_query import OrderQueryAPI as OrderQueryAPI
+    from .pay_itil import PayItilAPI as PayItilAPI
+    from .refund_query import RefundQueryAPI as RefundQueryAPI
+    from .sec_api import SecApiAPI as SecApiAPI
+    from .tools import ToolsAPI as ToolsAPI
+
+_MODULES = {
+    "DownloadBillAPI": ".download_bill",
+    "DownloadFundFlowAPI": ".download_fund_flow",
+    "FaceAPI": ".face",
+    "MchAPI": ".mch",
+    "MicroPayAPI": ".micro_pay",
+    "MmPayMktTransfersAPI": ".mm_pay_mkt_transfers",
+    "OrderQueryAPI": ".order_query",
+    "PayItilAPI": ".pay_itil",
+    "RefundQueryAPI": ".refund_query",
+    "SecApiAPI": ".sec_api",
+    "ToolsAPI": ".tools",
+}
+
+__all__ = list(_MODULES)
 
 
-class PayResources:
-    def _init_resources(self, client: "PayV2Client") -> None:
-        self.mch = MchAPI(client)
-        self.face = FaceAPI(client)
-        self.mm_pay_mkt_transfers = MmPayMktTransfersAPI(client)
-        self.mmpaymkttransfers = self.mm_pay_mkt_transfers
-        self.download_bill = DownloadBillAPI(client)
-        self.download_fund_flow = DownloadFundFlowAPI(client)
-        self.micro_pay = MicroPayAPI(client)
-        self.order_query = OrderQueryAPI(client)
-        self.refund_query = RefundQueryAPI(client)
-        self.pay_itil = PayItilAPI(client)
-        self.sec_api = SecApiAPI(client)
-        self.tools = ToolsAPI(client)
+def __getattr__(name: str):
+    if name not in _MODULES:
+        raise AttributeError(name)
+    resource = getattr(import_module(_MODULES[name], __name__), name)
+    globals()[name] = resource
+    return resource
+
+
+def __dir__():
+    return sorted(set(globals()) | set(__all__))

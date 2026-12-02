@@ -1,6 +1,6 @@
 # 小程序接口映射
 
-在 `MiniAppClient` 实例上调用表中的方法，例如 `client.user_login.code_to_session(code)`。可按 SDK 方法名、请求路径或官方英文名查找接口。[官方文档页面清单](微信小程序服务端文档页面清单.md)
+从 `wechat_sdk.miniapp.api` 下的对应模块导入资源类，并在构造时传入 `MiniAppClient`，例如 `UserLoginAPI(client).code_to_session(code)`。可按 SDK 方法名、请求路径或官方英文名查找接口。[官方文档页面清单](微信小程序服务端文档页面清单.md)
 
 虚拟支付绑定收款账户使用 `bind_transfer_account`。旧方法 `bind_transfer_accout` 仍可调用，HTTP 路径保留微信原拼写。
 

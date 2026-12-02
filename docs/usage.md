@@ -13,7 +13,7 @@
 | 微信支付 | `from wechat_sdk.pay import PayV2Client, PayV3Client` |
 | x402 支付 | `from wechat_sdk.pay.aipay import X402Client` |
 
-每个客户端对应一个调用账号。小程序、公众号、视频号和微信小店使用该账号的 `app_id` 和 `secret_id` 初始化。首次调用需要全局凭据的接口时，客户端自动获取并缓存 `access_token`，在临近到期时续取。需要读取当前凭据时，调用 `client.get_access_token()`。
+每个客户端对应一个调用账号。业务 API 从对应模块导入，构造时传入该账号的 Client。小程序、公众号、视频号和微信小店使用该账号的 `app_id` 和 `secret_id` 初始化。首次调用需要全局凭据的接口时，客户端自动获取并缓存 `access_token`，在临近到期时续取。需要读取当前凭据时，调用 `client.get_access_token()`。
 
 调用 `client.invalidate_access_token()` 可立即清除该账号的全局凭据缓存。下一次需要凭据时，客户端按正常流程向微信获取 token。微信对 SDK 附加的 token 返回 `40001`、`40014` 或 `42001` 时，SDK 会作废与本次请求匹配的缓存，并将原始错误交给调用方，由业务决定是否重试。该操作只清理配置的 TokenStore，微信仍可能返回相同的有效 token。
 
@@ -21,13 +21,13 @@
 
 通过 `token_store.set("access_token", token)` 注入外部凭据时，每个账号应使用独立的存储命名空间。仅依赖外部供证的应用需要在失效后写入新 token。跨进程共享自定义存储时，可实现 `discard_if_equal(key, value)` 原子比较并删除旧值，避免延迟到达的错误响应清除新凭据。仅实现 `get` 和 `set` 的存储也可使用，SDK 会比对当前值并写入空字符串表示失效。
 
-从旧版升级时，请将调用处的连写方法名和资源属性改为蛇形命名，例如将 `client.notify.template.sendtemplatemessage` 改为 `client.notify.template.send_template_message`。直接导入模型类的代码也需要使用新的大驼峰类名。接口文档首行保留微信官方英文名。企业微信应用消息使用 `to_user`、`msg_type` 等 Python 关键字，SDK 将它们序列化为 `touser`、`msgtype`。旧版关键字仍可使用。直接调用 `client.request()` 或传入嵌套字典时，使用微信协议字段名。
+旧版调用 `client.notify.template.send_template_message(...)` 的代码，需要从 `wechat_sdk.official_account.api.notify.template` 导入 `TemplateAPI`，再调用 `TemplateAPI(client).send_template_message(...)`。同一账号可以在多个 API 实例间复用连接池和凭据缓存。直接导入模型类的代码也需要使用新的大驼峰类名。接口文档首行保留微信官方英文名。企业微信应用消息使用 `to_user`、`msg_type` 等 Python 关键字，SDK 将它们序列化为 `touser`、`msgtype`。旧版关键字仍可使用。直接调用 `client.request()` 或传入嵌套字典时，使用微信协议字段名。
 
 直接从 `api` 或 `models` 导入的代码也需要更新模块路径。例如，视频号直播看板使用 `from wechat_sdk.channels.api.live_dashboard import LiveDashboardAPI`，小店会员模型使用 `from wechat_sdk.store.models.shop.wxa_member.shop import V3GetWxaInfoResponse`。
 
 ## 企业微信
 
-先按凭据来源选择 Client，再调用与请求地址对应的方法。比如 `/cgi-bin/user/get` 对应 `client.user.get(user_id=...)`，`/cgi-bin/kf/account/list` 对应 `client.kf.account.list(...)`。路径直接位于 `/cgi-bin/` 下时使用 `client.cgi_bin`。路径末段是 Python 关键字时追加下划线，如 `client.kf.account.del_()`。同一段同时代表接口和子路径时保留两种调用方式，例如 `client.media.get(media_id=...)` 和 `client.media.get.js_sdk(media_id=...)`。[接口和权限清单](work-api.md)
+先按凭据来源选择 Client，再调用与请求地址对应的方法。比如 `/cgi-bin/user/get` 对应 `UserAPI(client).get(user_id=...)`，`/cgi-bin/kf/account/list` 对应 `AccountAPI(client).list(...)`。路径直接位于 `/cgi-bin/` 下时使用 `CgiBinAPI(client)`。路径末段是 Python 关键字时追加下划线，如 `AccountAPI(client).del_()`。同一段同时代表接口和子路径时保留两种调用方式，例如 `MediaAPI(client).get(media_id=...)` 和 `MediaAPI(client).get.js_sdk(media_id=...)`。[接口和权限清单](work-api.md)
 
 | 调用身份 | Client | 配置 |
 | --- | --- | --- |
@@ -42,10 +42,13 @@
 from os import environ
 
 from wechat_sdk.work import WorkClient, WorkProviderClient, WorkThirdPartyClient
+from wechat_sdk.work.api.hr import HrAPI
+from wechat_sdk.work.api.license import LicenseAPI
+from wechat_sdk.work.api.user import UserAPI
 
 with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as app:
-    member = app.user.get(user_id="zhangsan")
-    groups = app.hr.get_fields().group_list
+    member = UserAPI(app).get(user_id="zhangsan")
+    groups = HrAPI(app).get_fields().group_list
 
 with WorkThirdPartyClient(
     suite_id=environ["SUITE_ID"],
@@ -54,15 +57,15 @@ with WorkThirdPartyClient(
     auth_corp_id=environ["AUTH_CORPID"],
     permanent_code=environ["PERMANENT_CODE"],
 ) as suite:
-    member = suite.user.get(user_id="zhangsan")
+    member = UserAPI(suite).get(user_id="zhangsan")
 
 with WorkProviderClient(
     corp_id=environ["PROVIDER_CORPID"], provider_secret=environ["PROVIDER_SECRET"]
 ) as provider:
-    order = provider.license.get_order(order_id=environ["ORDER_ID"])
+    order = LicenseAPI(provider).get_order(order_id=environ["ORDER_ID"])
 ```
 
-将回调收到的最新 ticket 写入自己的存储。`suite_ticket` 和 `model_ticket` 可以传字符串，也可以传每次取证时读取最新值的无参函数。未绑定企业时可先用 `suite.service.v2.get_permanent_code(auth_code=...)` 换取永久授权码。各 Client 按企业、应用和凭据种类缓存 token，临近到期时续取。自建应用也可使用独立的 `token_store` 注入已有 `access_token`。
+将回调收到的最新 ticket 写入自己的存储。`suite_ticket` 和 `model_ticket` 可以传字符串，也可以传每次取证时读取最新值的无参函数。未绑定企业时可先用 `V2API(suite).get_permanent_code(auth_code=...)` 换取永久授权码。各 Client 按企业、应用和凭据种类缓存 token，临近到期时续取。自建应用也可使用独立的 `token_store` 注入已有 `access_token`。
 
 人事助手要求自建应用已加入“人事助手 → 可调用接口的应用”。第三方及代开发应用调用花名册接口时，SDK 会在发请求前报错。群机器人 Webhook 使用目标群的 `key`，无需配置企业凭据。注册推广产生的通讯录同步方法使用 `get_register_info` 返回的临时 `contact_sync.access_token`。
 
@@ -71,11 +74,13 @@ with WorkProviderClient(
 上游企业调用共享应用时，先用目标企业的 `corp_id` 和应用 `agent_id` 取得绑定该应用的 Client。`business_type=1` 表示上下游企业，默认值 0 表示企业互联或局校互联。派生 Client 按需获取并续取独立的下游凭据，可在上游 Client 的连接关闭前复用。
 
 ```python
+from wechat_sdk.work.api.mini_program import MiniProgramAPI
+
 with WorkClient(app_id=upstream_corp_id, secret_id=app_secret) as upstream:
     downstream = upstream.for_downstream(
         corp_id=target_corp_id, agent_id=target_agent_id, business_type=1
     )
-    session = downstream.mini_program.transfer_session(
+    session = MiniProgramAPI(downstream).transfer_session(
         user_id=user_id, session_key=upstream_session_key
     )
 ```
@@ -87,7 +92,11 @@ with WorkClient(app_id=upstream_corp_id, secret_id=app_secret) as upstream:
 `media.get(media_id=...)` 默认返回文件字节。分块下载时可传 `with_metadata=True`，获得响应状态、响应头和本次内容。HTTP 206 的 `Content-Range` 包含本片末字节位置和文件总长度，末位置加一等于总长度时即为最后一片。
 
 ```python
-part = app.media.get(media_id=media_id, byte_range="bytes=0-65535", with_metadata=True)
+from wechat_sdk.work.api.media.media import MediaAPI
+
+part = MediaAPI(app).get(
+    media_id=media_id, byte_range="bytes=0-65535", with_metadata=True
+)
 chunk = part.content
 if part.status_code == 206:
     byte_range = part.headers["Content-Range"]
@@ -142,11 +151,12 @@ with OfficialAccountClient(
 from os import environ
 
 from wechat_sdk.miniapp import MiniAppClient
+from wechat_sdk.miniapp.api.user_login import UserLoginAPI
 
 with MiniAppClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
 ) as client:
-    session = client.user_login.code_to_session(environ["WECHAT_LOGIN_CODE"])
+    session = UserLoginAPI(client).code_to_session(environ["WECHAT_LOGIN_CODE"])
     open_id = session.open_id
     session_key = session.session_key
 ```
@@ -169,7 +179,7 @@ with MiniAppClient(
 
 ## 公众号
 
-订阅号和服务号均使用 `OfficialAccountClient`。可通过方法文档查看适用的账号类型和认证条件，例如 `help(client.custom_menu.create_custom_menu)`。
+订阅号和服务号均使用 `OfficialAccountClient`。可通过方法文档查看适用的账号类型和认证条件，例如 `help(CustomMenuAPI(client).create_custom_menu)`。
 
 ### 接收用户消息与被动回复
 
@@ -255,11 +265,12 @@ GET 成功时以 HTTP 200 原样写回返回的字节。POST 传入原始请求�
 from os import environ
 
 from wechat_sdk.official_account import OfficialAccountClient
+from wechat_sdk.official_account.api.notify.template import TemplateAPI
 
 with OfficialAccountClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
 ) as client:
-    result = client.notify.template.send_template_message(
+    result = TemplateAPI(client).send_template_message(
         to_user=environ["WECHAT_OPENID"],
         template_id=environ["WECHAT_TEMPLATE_ID"],
         data={"thing1": {"value": "取件通知"}},
@@ -269,9 +280,9 @@ with OfficialAccountClient(
 
 ### 素材与网页授权
 
-使用 `client.notify.message.upload_image(media)` 上传图文正文图片，可传入图片的文件路径或二进制流，图片须为小于 1 MiB 的 JPEG 或 PNG。从成功上传的响应中读取 `url`，即可在正文中引用图片。
+使用 `MessageAPI(client).upload_image(media)` 上传图文正文图片，可传入图片的文件路径或二进制流，图片须为小于 1 MiB 的 JPEG 或 PNG。从成功上传的响应中读取 `url`，即可在正文中引用图片。
 
-通过 `client.web_dev.access` 换取或刷新网页授权凭据后，客户端按 AppID 和 OpenID 保存用户凭据及其到期时间。`client.web_dev.access.sns_user_info(open_id)` 使用该用户仍有效的凭据。接入方保存换证结果中的 `refresh_token`，到期后调用 `sns_refresh_token(refresh_token)` 或重新发起网页授权。默认内存存储会淘汰过期条目，自定义存储可实现 `set_with_expiry(key, value, expires_at)` 以启用存储层 TTL，`expires_at` 为 Unix 时间戳（秒）。[草稿发布、用户分页和数据查询示例](../examples/official_account.py)
+通过 `AccessAPI(client)` 换取或刷新网页授权凭据后，客户端按 AppID 和 OpenID 保存用户凭据及其到期时间。`AccessAPI(client).sns_user_info(open_id)` 使用该用户仍有效的凭据。接入方保存换证结果中的 `refresh_token`，到期后调用 `sns_refresh_token(refresh_token)` 或重新发起网页授权。默认内存存储会淘汰过期条目，自定义存储可实现 `set_with_expiry(key, value, expires_at)` 以启用存储层 TTL，`expires_at` 为 Unix 时间戳（秒）。[草稿发布、用户分页和数据查询示例](../examples/official_account.py)
 
 ## 微信小店接口
 
@@ -283,12 +294,13 @@ with OfficialAccountClient(
 from os import environ
 
 from wechat_sdk.store import StoreClient
+from wechat_sdk.store.api.talent.order import OrderAPI
 
 with StoreClient(
     app_id=environ["WECHAT_TALENT_APP_ID"],
     secret_id=environ["WECHAT_TALENT_APP_SECRET"],
 ) as client:
-    orders = client.talent.order
+    orders = OrderAPI(client)
     page = orders.get_order_list(order_id=environ["WECHAT_ORDER_ID"], page_size=1)
     if page.order_list:
         item = page.order_list[0]
@@ -308,6 +320,7 @@ with StoreClient(
 from os import environ
 
 from wechat_sdk.pay import PayV3Client
+from wechat_sdk.pay.api.transactions import TransactionsAPI
 from wechat_sdk.pay.sign import MerchantCredential, PlatformCredential
 
 merchant = MerchantCredential.from_pem_files(
@@ -315,7 +328,7 @@ merchant = MerchantCredential.from_pem_files(
 )
 platform = PlatformCredential.from_public_key_file("PUB_KEY_ID_...", "pub_key.pem")
 with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as client:
-    transactions = client.transactions
+    transactions = TransactionsAPI(client)
     order = transactions.native.prepay(
         description="商品",
         out_trade_no=environ["WECHAT_ORDER_NO"],
@@ -325,7 +338,7 @@ with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as cli
     code_url = order.code_url
 ```
 
-用 `code_url` 生成二维码，供用户扫码支付。用原商户订单号调用 `client.transactions.get_order(out_trade_no=...)` 可查询支付状态。下单请求超时后也应先用原单号查单。
+用 `code_url` 生成二维码，供用户扫码支付。用原商户订单号调用 `TransactionsAPI(client).get_order(out_trade_no=...)` 可查询支付状态。下单请求超时后也应先用原单号查单。
 
 商户可同时配置多个可信的平台公钥或证书，客户端按响应头选择公钥验签。接口接收明文敏感字段，默认使用列表中的首个凭据加密，也可用 `wechat_pay_serial` 指定加密凭据。[合单、退款、账单下载和支付回调示例](pay.md)
 
@@ -350,6 +363,8 @@ with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as cli
 小程序、视频号和微信小店在创建业务 Client 时可通过 `encryption` 配置服务通信加密。下例中的 `aes_key` 为 Base64 解码后的 32 字节密钥，`app_private_key` 和 `platform_public_key` 为 RSA 密钥对象。
 
 ```python
+from wechat_sdk.miniapp.api.user_info.phone_number import PhoneNumberAPI
+
 with MiniAppClient(
     app_id=app_id,
     secret_id=app_secret,
@@ -360,7 +375,7 @@ with MiniAppClient(
         "platform_keys": {platform_serial: platform_public_key},
     },
 ) as client:
-    phone = client.user_info.phone_number.get_phone_number(code)
+    phone = PhoneNumberAPI(client).get_phone_number(code)
 ```
 
 支持服务通信加密的接口会自动加密请求并签名，收到响应后验签并解密。

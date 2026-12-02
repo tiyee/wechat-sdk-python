@@ -128,7 +128,7 @@ class AuditDramaAPI(MiniAppAPI):
 
         例如，首次提审返回剧目 ID 后，重审时可沿用原简介和版权材料，只替换被驳回的一集::
 
-            client.minidrama.auditdrama.auditdrama(
+            AuditDramaAPI(client).audit_drama(
                 description=description,
                 copyright=copyright_info,
                 drama_id=first_result.drama_id,

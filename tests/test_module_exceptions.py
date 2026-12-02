@@ -15,6 +15,9 @@ from wechat_sdk.channels.exceptions import (
     ChannelsTransportError,
 )
 from wechat_sdk.miniapp import MiniAppClient
+from wechat_sdk.miniapp.api.ad import AdAPI
+from wechat_sdk.miniapp.api.city_service import CityServiceAPI
+from wechat_sdk.miniapp.api.immediate_delivery import ImmediateDeliveryAPI
 from wechat_sdk.miniapp.exceptions import (
     MiniAppAPIError,
     MiniAppSystemError,
@@ -123,18 +126,20 @@ def test_module_errors_preserve_business_and_http_details(
     "method, payload",
     [
         (
-            lambda c: c.city_service.elder_medical.city_service_get_msg_relation(
+            lambda c: CityServiceAPI(c).elder_medical.city_service_get_msg_relation(
                 "1", "user"
             ),
             {"err_code": "42", "err_msg": "denied"},
         ),
         (
-            lambda c: c.immediate_delivery.deliver_by_business.get_all_imme_delivery(),
+            lambda c: ImmediateDeliveryAPI(
+                c
+            ).deliver_by_business.get_all_imme_delivery(),
             {"errcode": 0, "resultcode": 42, "resultmsg": "denied"},
         ),
-        (lambda c: c.ad.get_user_action_sets(), {"ret": 42, "message": "denied"}),
+        (lambda c: AdAPI(c).get_user_action_sets(), {"ret": 42, "message": "denied"}),
         (
-            lambda c: c.ad.get_user_action_sets(),
+            lambda c: AdAPI(c).get_user_action_sets(),
             {"ret": 0, "code": 42, "message": "denied"},
         ),
     ],

@@ -3,12 +3,12 @@ import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from inspect import Parameter, signature
-from operator import attrgetter
 from pathlib import Path
 from typing import get_args, get_origin, get_type_hints
 
 import httpx
 import pytest
+from account_contracts import bind_route
 from pydantic import ValidationError
 from typing_extensions import Required
 
@@ -21,6 +21,21 @@ from wechat_sdk.work import (
     WorkProviderClient,
     WorkThirdPartyClient,
 )
+from wechat_sdk.work.api.agent import AgentAPI
+from wechat_sdk.work.api.ai_bot.ai_bot import AiBotAPI
+from wechat_sdk.work.api.batch import BatchAPI
+from wechat_sdk.work.api.exmail.exmail import ExmailAPI
+from wechat_sdk.work.api.external_contact.external_contact import ExternalContactAPI
+from wechat_sdk.work.api.hr import HrAPI
+from wechat_sdk.work.api.license import LicenseAPI
+from wechat_sdk.work.api.media.media import MediaAPI
+from wechat_sdk.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk.work.api.message import MessageAPI
+from wechat_sdk.work.api.oa.oa import OaAPI
+from wechat_sdk.work.api.pay_tool import PayToolAPI
+from wechat_sdk.work.api.user import UserAPI
+from wechat_sdk.work.api.we_doc.we_doc import WeDocAPI
+from wechat_sdk.work.api.we_drive.we_drive import WeDriveAPI
 from wechat_sdk.work.exceptions import WorkAPIError, WorkSystemError
 
 ROUTES = re.findall(
@@ -202,7 +217,7 @@ def test_every_documented_route_dispatches_with_its_identity():
                     expected = ("access_token", "authorized")
             if entry == "service.get_login_info":
                 expected = ("access_token", "provider")
-            method = attrgetter(entry)(client)
+            method = bind_route(client, entry)
             args = route_arguments(entry, method)
             method(**args)
             req = sent[-1]
@@ -282,7 +297,7 @@ def test_third_party_exchanges_and_cache_are_scoped_to_suite_and_tenant(monkeypa
             )
 
         a, b = client("a"), client("b")
-        assert [c.user.get(userid="member").tenant for c in (a, b, a, b)] == [
+        assert [UserAPI(c).get(userid="member").tenant for c in (a, b, a, b)] == [
             "a",
             "b",
             "a",
@@ -292,7 +307,7 @@ def test_third_party_exchanges_and_cache_are_scoped_to_suite_and_tenant(monkeypa
         assert sum(r.url.path.endswith("/get_corp_token") for r in calls) == 2
         current_ticket[0] = "ticket-b"
         now[0] += 60
-        assert a.user.get(userid="member").tenant == "a"
+        assert UserAPI(a).get(userid="member").tenant == "a"
         assert sum(r.url.path.endswith("/get_suite_token") for r in calls) == 2
 
 
@@ -328,7 +343,7 @@ def test_per_app_cache_and_rejected_token_are_isolated():
         assert b.get_access_token() == "B"
         stale[0] = True
         with pytest.raises(WorkAPIError):
-            a.hr.get_fields()
+            HrAPI(a).get_fields()
         assert (b.get_access_token(), a.get_access_token()) == ("B", "A")
         assert token_requests == ["A", "B", "A"]
 
@@ -344,11 +359,11 @@ def test_role_exclusions_fail_before_network():
         )
         for client in (suite, custom):
             with pytest.raises(ValueError, match="does not support"):
-                client.hr.get_fields()
+                HrAPI(client).get_fields()
         with pytest.raises(ValueError, match="corp credential"):
-            provider.user.get(userid="member")
+            UserAPI(provider).get(userid="member")
         with pytest.raises(ValueError, match="provider credential"):
-            suite.license.get_order(order_id="order")
+            LicenseAPI(suite).get_order(order_id="order")
 
 
 def test_multipart_downloads_json_and_unsafe_url():
@@ -381,23 +396,25 @@ def test_multipart_downloads_json_and_unsafe_url():
         c = WorkClient(http_client=http)
         c.token_store.set("access_token", "external")
         assert (
-            c.media.upload(
-                type="file", media=("x.txt", b"file content", "text/plain")
-            ).media_id
+            MediaAPI(c)
+            .upload(type="file", media=("x.txt", b"file content", "text/plain"))
+            .media_id
             == "m"
         )
         assert (
             'name="media"; filename="x.txt"; filelength=12' in seen[-1].content.decode()
         )
         assert dict(seen[-1].url.params) == {"type": "file", "access_token": "external"}
-        assert c.media.get(media_id="m", byte_range="bytes=0-10") == b"hello world"
+        assert MediaAPI(c).get(media_id="m", byte_range="bytes=0-10") == b"hello world"
         assert seen[-1].headers["range"] == "bytes=0-10"
         with pytest.raises(WorkAPIError, match="bad id"):
-            c.media.get.jssdk(media_id="m")
+            MediaAPI(c).get.jssdk(media_id="m")
         with pytest.raises(WorkSystemError, match="download URL"):
-            c.wedrive.file_download(fileid="f")
-        assert c.wedrive.file_download(fileid="f").download_url.startswith(
-            "https://wedrive."
+            WeDriveAPI(c).file_download(fileid="f")
+        assert (
+            WeDriveAPI(c)
+            .file_download(fileid="f")
+            .download_url.startswith("https://wedrive.")
         )
 
 
@@ -420,7 +437,7 @@ def test_provider_checkout_and_bot_signatures():
             pay_key="pay-key",
             http_client=http,
         )
-        provider.paytool.open_order(
+        PayToolAPI(provider).open_order(
             ts=123, nonce_str="abc", product_list={"items": [{"num": 2}, {"num": 1}]}
         )
         import base64
@@ -432,7 +449,7 @@ def test_provider_checkout_and_bot_signatures():
         assert cases[0][1] == {"corpid": "sp", "provider_secret": "provider-key"}
         assert cases[-1][1]["sig"] == base64.b64encode(expected).decode()
         bot = WorkBotClient(bot_id="bot-id", secret_id="bot-secret", http_client=http)
-        bot.aibot.topic.search(keyword_list=["topic"])
+        AiBotAPI(bot).topic.search(keyword_list=["topic"])
 
 
 def test_hr_response_and_json_business_fields():
@@ -464,11 +481,11 @@ def test_hr_response_and_json_business_fields():
     with httpx.Client(transport=httpx.MockTransport(handle)) as http:
         c = WorkClient(http_client=http)
         c.token_store.set("access_token", "token")
-        assert c.hr.get_fields().group_list[0].field_list[0].field_name == "姓名"
+        assert HrAPI(c).get_fields().group_list[0].field_list[0].field_name == "姓名"
         payload = dict(
             agentid=1, touser="member", msgtype="text", text={"content": "测试"}
         )
-        assert c.message.send(debug=1, **payload).msgid == "42"
+        assert MessageAPI(c).send(debug=1, **payload).msgid == "42"
         assert json.loads(seen[-1].content) == payload
         assert dict(seen[-1].url.params) == {"debug": "1", "access_token": "token"}
 
@@ -489,7 +506,7 @@ def test_missing_or_null_required_body_fields_fail_before_credentials():
             ),
         ]:
             with pytest.raises(ValidationError) as error:
-                client.meeting.rooms.book(**payload)
+                MeetingAPI(client).rooms.book(**payload)
             assert [(e["loc"], e["type"]) for e in error.value.errors()] == [
                 ((key,), kind)
             ]
@@ -509,18 +526,18 @@ def test_conditional_and_alternative_fields_follow_the_selected_request():
         api = WorkClient(token_store=store, http_client=http)
         good = [
             (
-                api.externalcontact.update_product_album,
+                ExternalContactAPI(api).update_product_album,
                 {"product_id": "product", "product_sn": "new"},
             ),
-            (api.meeting.get_info, {"meeting_code": "123"}),
-            (api.meeting.create, {"admin_userid": "u", "title": "Meeting"}),
-            (api.exmail.account.act_email, {"publicemail_id": "public", "type": 1}),
-            (api.agent.replace_group, {"reset": True, "extra": [None, False, 0]}),
-            (api.agent.replace_group, {"reset": False, "grouplist": []}),
-            (api.batch.openuserid_to_userid, {"open_userid_list": ["robot-user"]}),
-            (api.wedrive.file_download, {"selected_ticket": "ticket"}),
+            (MeetingAPI(api).get_info, {"meeting_code": "123"}),
+            (MeetingAPI(api).create, {"admin_userid": "u", "title": "Meeting"}),
+            (ExmailAPI(api).account.act_email, {"publicemail_id": "public", "type": 1}),
+            (AgentAPI(api).replace_group, {"reset": True, "extra": [None, False, 0]}),
+            (AgentAPI(api).replace_group, {"reset": False, "grouplist": []}),
+            (BatchAPI(api).openuserid_to_userid, {"open_userid_list": ["robot-user"]}),
+            (WeDriveAPI(api).file_download, {"selected_ticket": "ticket"}),
             (
-                api.wedrive.file_upload,
+                WeDriveAPI(api).file_upload,
                 {
                     "spaceid": "s",
                     "fatherid": "f",
@@ -528,9 +545,9 @@ def test_conditional_and_alternative_fields_follow_the_selected_request():
                     "file_base64_content": "YQ==",
                 },
             ),
-            (api.wedoc.get_form_statistic, {"req_type": 1, "repeated_id": "r"}),
+            (WeDocAPI(api).get_form_statistic, {"req_type": 1, "repeated_id": "r"}),
             (
-                api.message.update_template_card,
+                MessageAPI(api).update_template_card,
                 {
                     "response_code": "r",
                     "agentid": 1,
@@ -538,7 +555,7 @@ def test_conditional_and_alternative_fields_follow_the_selected_request():
                 },
             ),
             (
-                api.oa.applyevent,
+                OaAPI(api).applyevent,
                 {
                     "creator_userid": "u",
                     "template_id": "t",
@@ -552,20 +569,23 @@ def test_conditional_and_alternative_fields_follow_the_selected_request():
             method(**payload)
             assert sent[-1] == payload
         bad = [
-            (api.meeting.get_info, {}),
-            (api.exmail.account.act_email, {"type": 1, "publicemail_id": None}),
-            (api.agent.replace_group, {"reset": False}),
+            (MeetingAPI(api).get_info, {}),
+            (ExmailAPI(api).account.act_email, {"type": 1, "publicemail_id": None}),
+            (AgentAPI(api).replace_group, {"reset": False}),
             (
-                api.wedrive.file_upload,
+                WeDriveAPI(api).file_upload,
                 {"spaceid": "s", "file_name": "a", "file_base64_content": "YQ=="},
             ),
             (
-                api.wedoc.get_form_statistic,
+                WeDocAPI(api).get_form_statistic,
                 {"req_type": 2, "repeated_id": "r", "end_time": 30},
             ),
-            (api.message.update_template_card, {"agentid": 1, "response_code": "r"}),
             (
-                api.oa.applyevent,
+                MessageAPI(api).update_template_card,
+                {"agentid": 1, "response_code": "r"},
+            ),
+            (
+                OaAPI(api).applyevent,
                 {
                     "creator_userid": "u",
                     "template_id": "t",

@@ -8,6 +8,9 @@ from pydantic import ValidationError
 from wechat_sdk import WeChatAPIError, WeChatTransportError
 from wechat_sdk.core import MemoryTokenStore
 from wechat_sdk.official_account import OfficialAccountClient
+from wechat_sdk.official_account.api.api_manage import APIManageAPI
+from wechat_sdk.official_account.api.base import BaseAPI
+from wechat_sdk.official_account.api.custom_menu import CustomMenuAPI
 from wechat_sdk.open_platform import OpenPlatformClient
 
 
@@ -148,7 +151,7 @@ def test_appsecret_quota_reset_uses_json_and_submits_once_on_failure():
             secret_id=payload["appsecret"],
         )
         with pytest.raises(WeChatTransportError):
-            client.api_manage.clear_quota_by_app_secret()
+            APIManageAPI(client).clear_quota_by_app_secret()
     assert calls == [("POST", "/cgi-bin/clear_quota/v2")]
 
 
@@ -166,7 +169,7 @@ def test_delete_menu_submits_only_once(failure):
         client = OfficialAccountClient(http_client=http, max_retries=2)
         client.token_store.set("access_token", "example")
         with pytest.raises(WeChatTransportError):
-            client.custom_menu.delete_menu()
+            CustomMenuAPI(client).delete_menu()
     assert calls == [("GET", "/cgi-bin/menu/delete")]
 
 
@@ -190,14 +193,14 @@ def test_account_credentials_stay_with_each_client_on_a_shared_transport():
         second = OfficialAccountClient(
             http_client=http, app_id="second", secret_id="two"
         )
-        first.base.get_access_token()
-        second.base.get_access_token()
+        BaseAPI(first).get_access_token()
+        BaseAPI(second).get_access_token()
         with pytest.raises(ValidationError):
-            first.base.get_access_token(appid="second", secret="two")
+            BaseAPI(first).get_access_token(appid="second", secret="two")
         with pytest.raises(ValueError, match="secret_id"):
-            OfficialAccountClient(
-                http_client=http, app_id="first"
-            ).base.get_access_token()
+            BaseAPI(
+                OfficialAccountClient(http_client=http, app_id="first")
+            ).get_access_token()
         assert seen == [
             ("api.weixin.qq.com", "first", "one"),
             ("api.weixin.qq.com", "second", "two"),

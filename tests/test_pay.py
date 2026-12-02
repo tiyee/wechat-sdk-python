@@ -10,8 +10,10 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.x509.oid import NameOID
 
+from wechat_sdk.pay.api.transactions import TransactionsAPI
 from wechat_sdk.pay.client import PayClient
 from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
+from wechat_sdk.pay.v2.api.micro_pay import MicroPayAPI
 
 
 @pytest.fixture(scope="module")
@@ -180,10 +182,8 @@ def test_request_signs_exact_bytes_and_verifies_response(
 def test_payment_resources_require_their_protocol_client(keys):
     from wechat_sdk.pay import PayV2Client, PayV3Client
     from wechat_sdk.pay.api.certificates import CertificatesAPI
-    from wechat_sdk.pay.api.transactions import TransactionsAPI
     from wechat_sdk.pay.frontend import PayFrontend
     from wechat_sdk.pay.notifications import Notifications
-    from wechat_sdk.pay.v2.api.micro_pay import MicroPayAPI
     from wechat_sdk.pay.v2.api.sec_api import SecApiAPI
     from wechat_sdk.pay.v2.frontend import PayV2Frontend
 
@@ -196,8 +196,8 @@ def test_payment_resources_require_their_protocol_client(keys):
             platforms=[PlatformCredential("B1", platform_key.public_key())],
         ) as v3,
     ):
-        assert v2.micro_pay.client is v2
-        assert v3.transactions.native.client is v3
+        assert MicroPayAPI(v2).client is v2
+        assert TransactionsAPI(v3).native.client is v3
         for resource in (SecApiAPI, MicroPayAPI, PayV2Frontend):
             with pytest.raises(TypeError, match="requires PayV2Client"):
                 resource(v3)
@@ -205,4 +205,4 @@ def test_payment_resources_require_their_protocol_client(keys):
             with pytest.raises(TypeError, match="requires PayV3Client"):
                 resource(v2)
         with pytest.raises(AttributeError):
-            v3.transactions.native.client = v2
+            TransactionsAPI(v3).native.client = v2

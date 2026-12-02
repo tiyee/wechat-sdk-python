@@ -1,15 +1,17 @@
 """HTTP session for accounts that obtain their own global access token."""
 
 import json
+from abc import abstractmethod
 from functools import partial
 from threading import Lock
 from typing import Any, Callable, Optional, overload
 from weakref import WeakValueDictionary
 
 from ._transport import ClientSession, raise_http_error, send_with_retries
+from .core.models import AccessTokenResponse
 from .core.response_decoder import decode_body
 from .core.responses import ResultT
-from .core.session import add_access_token
+from .core.session import _cached_access_token, add_access_token
 
 _account_locks = WeakValueDictionary()
 _account_locks_guard = Lock()
@@ -26,6 +28,21 @@ class AccountTokenSession(ClientSession):
             if lock is None:
                 lock = _account_locks[identity] = Lock()
             self._token_lock = lock
+
+    @abstractmethod
+    def _fetch_access_token(self) -> AccessTokenResponse:
+        """Fetch a stable token for this product after a cache miss."""
+
+    def get_access_token(self) -> str:
+        """接口英文名：getStableAccessToken
+
+        该接口用于获取当前账号可用的全局 access_token，并按有效期复用凭据。
+
+        :returns: 当前账号的 access_token 字符串。缓存失效时客户端会重新获取。
+        :rtype: str
+        """
+        with self._token_lock:
+            return _cached_access_token(self, self._fetch_access_token)
 
     def invalidate_access_token(self) -> None:
         """立即作废当前账号缓存的全局 access_token，下次请求时重新获取。"""

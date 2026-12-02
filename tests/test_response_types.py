@@ -23,12 +23,14 @@ from wechat_sdk.core.models import (
 )
 from wechat_sdk.core.responses import response_parser
 from wechat_sdk.miniapp import MiniAppClient
+from wechat_sdk.miniapp.api.ad import AdAPI
 from wechat_sdk.miniapp.api.user_login import UserLoginAPI
 from wechat_sdk.miniapp.models.ad import AdvertisingResponse
 from wechat_sdk.miniapp.models.user_login import Code2SessionResponse
 from wechat_sdk.official_account import OfficialAccountClient
 from wechat_sdk.official_account.api.base import BaseAPI
 from wechat_sdk.official_account.api.material.temporary import TemporaryAPI
+from wechat_sdk.official_account.api.web_dev import WebDev
 from wechat_sdk.official_account.models.custom_menu import (
     GetMenuMenuButton,
     GetMenuMenuButtonSubButton,
@@ -38,6 +40,7 @@ from wechat_sdk.pay.api.transactions.requests import GoodsDetail
 from wechat_sdk.pay.models.merchant_service.complaints_v2 import GetComplaintsParams
 from wechat_sdk.pay.v2.models.order_query import GetOrderResponse
 from wechat_sdk.store import StoreClient
+from wechat_sdk.store.api.shop import Shop
 from wechat_sdk.store.exceptions import StoreSystemError
 
 
@@ -97,7 +100,7 @@ def test_login_success_status_requires_business_fields(status):
         MiniAppClient, lambda _: httpx.Response(200, json=status)
     ) as client:
         with pytest.raises(ValidationError, match="session_key"):
-            client.user_login.code2_session("code")
+            UserLoginAPI(client).code2_session("code")
 
 
 def test_business_fields_select_login_model_even_with_success_code():
@@ -124,10 +127,10 @@ def test_status_only_reply_cannot_bypass_oauth_or_download_url_validation(monkey
             lambda *_: pytest.fail("unexpected OAuth token"),
         )
         with pytest.raises(ValidationError, match="access_token"):
-            client.web_dev.access.sns_access_token("code")
+            WebDev(client).access.sns_access_token("code")
     with mock_account(StoreClient, status_reply) as client:
         with pytest.raises(StoreSystemError, match="download URL"):
-            client.shop.mini_and_store.basic.get_download_url(
+            Shop(client).mini_and_store.basic.get_download_url(
                 openid="buyer", order_id="O1"
             )
 
@@ -222,14 +225,14 @@ def test_invalid_login_argument_precedes_network(code):
         MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
     ) as client:
         with pytest.raises(ValidationError):
-            client.user_login.code2_session(code)
+            UserLoginAPI(client).code2_session(code)
 
 
 def test_login_reply_is_validated_after_wechat_error_check():
     reply = httpx.Response(200, json={"openid": "user"})
     with mock_account(MiniAppClient, lambda _: reply) as client:
         with pytest.raises(ValidationError, match="session_key"):
-            client.user_login.code2_session("code")
+            UserLoginAPI(client).code2_session("code")
 
 
 def test_each_resource_exports_its_response_models_at_the_matching_path():
@@ -275,7 +278,7 @@ def test_advertising_returns_the_model_produced_by_the_client(monkeypatch):
             return result
 
         monkeypatch.setattr(client, "_handle_result", capture)
-        result = client.ad.add_user_action_set("WEB", "test")
+        result = AdAPI(client).add_user_action_set("WEB", "test")
 
     assert isinstance(result, AdvertisingResponse)
     assert result.data == reply["data"]

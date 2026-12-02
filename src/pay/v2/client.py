@@ -26,14 +26,12 @@ from ..._transport import (
 )
 from ..result_processor import PAY_SYSTEM_CODES
 from ._resource import V2Resource
-from .api import PayResources
 from .exceptions import (
     PayV2APIError,
     PayV2CryptoError,
     PayV2NetworkError,
     PayV2SystemError,
 )
-from .frontend import PayV2Frontend
 from .response_decoder import ResponseDecoder, _xml_fields
 from .result_processor import ResultProcessor
 
@@ -106,7 +104,7 @@ def _encode(values):
     return ET.tostring(root, encoding="utf-8")
 
 
-class PayV2Client(PayResources, ClientSession):
+class PayV2Client(ClientSession):
     """Inject a separate certificate-configured HTTP client or PEM certificate/key paths."""
 
     api_class = V2Resource
@@ -145,8 +143,6 @@ class PayV2Client(PayResources, ClientSession):
         super().__init__(http_client=http_client, timeout=timeout)
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
-        self._init_resources(self)
-        self.frontend = PayV2Frontend(self)
 
     @overload
     def request(
@@ -186,10 +182,12 @@ class PayV2Client(PayResources, ClientSession):
         values = data if json is None else json
         if values is not None and not isinstance(values, Mapping):
             raise TypeError("V2 business fields must be a mapping")
-        if api is None:
-            api = type(self.face) if path == _FACE else self.api_class
+        if api is None and path == _FACE:
+            from .api.face import FaceAPI
+
+            api = FaceAPI
         return self._post_xml(
-            api._url(path),
+            (api or self.api_class)._url(path),
             values if values is not None else {},
             require_cert=require_cert,
             result_processor=result_processor,

@@ -15,11 +15,8 @@ from wechat_sdk.core.responses import ResultT
 
 from .._transport import ClientSession, check_unsigned_gateway, send_http
 from ._resource import PayResource
-from .api import PayResources
 from .exceptions import PayAPIError, PayNetworkError, PaySystemError
-from .frontend import PayFrontend
 from .models.merchant_service.images import UploadImageMetadata
-from .notifications import Notifications
 from .response_decoder import ResponseDecoder
 from .result_processor import PAY_SYSTEM_CODES, ResultProcessor
 from .sign import (
@@ -31,7 +28,7 @@ from .sign import (
 from .utils._payment import build_payment_request, signature_input
 
 
-class PayV3Client(PayResources, ClientSession):
+class PayV3Client(ClientSession):
     """Sign API v3 requests and verify WeChat Pay responses.
 
     Supply the current encryption key first, followed by other trusted keys
@@ -82,10 +79,6 @@ class PayV3Client(PayResources, ClientSession):
         )
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
-
-        self._init_resources(self)
-        self.frontend = PayFrontend(self)
-        self.notifications = Notifications(self)
 
     def sign(self, message: bytes) -> str:
         return self.merchant.sign(message)

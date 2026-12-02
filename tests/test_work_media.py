@@ -5,6 +5,9 @@ import pytest
 from account_contracts import mock_account
 
 from wechat_sdk.work import WorkBotClient, WorkClient
+from wechat_sdk.work.api.ai_bot.ai_bot import AiBotAPI
+from wechat_sdk.work.api.media.media import MediaAPI
+from wechat_sdk.work.api.mini_app_pay import MiniAppPayAPI
 from wechat_sdk.work.exceptions import WorkAPIError, WorkSystemError
 from wechat_sdk.work.models.media.media import MediaDownload
 
@@ -48,8 +51,8 @@ def test_chat_record_checks_nested_attachment_urls_and_preserves_message_text(
         bot = WorkBotClient(bot_id="bot", secret_id="secret", http_client=http)
         fields = {"topic_id": "t", "post_id": "p", "chat_record_id": "r"}
         with pytest.raises(WorkSystemError, match="download URL"):
-            bot.aibot.topic.get_chat_record(**fields)
-        result = bot.aibot.topic.get_chat_record(**fields)
+            AiBotAPI(bot).topic.get_chat_record(**fields)
+        result = AiBotAPI(bot).topic.get_chat_record(**fields)
         assert result.merged_msg == reply(trusted)["merged_msg"]
 
 
@@ -74,7 +77,7 @@ def test_media_preserves_json_attachments_but_checks_wecom_error_responses(entry
         ]
     )
     with mock_account(WorkClient, lambda _: next(replies)) as c:
-        method = c.media.get.jssdk if entry == "jssdk" else c.media.get
+        method = MediaAPI(c).get.jssdk if entry == "jssdk" else MediaAPI(c).get
         assert method(media_id="m") == content
         for _ in range(2):
             with pytest.raises(WorkAPIError) as error:
@@ -92,8 +95,10 @@ def test_download_range_exposes_status_and_headers_on_request():
         )
 
     with mock_account(WorkClient, handler) as c:
-        assert c.media.get(media_id="m", byte_range="bytes=16-31") == content
-        part = c.media.get(media_id="m", byte_range="bytes=16-31", with_metadata=True)
+        assert MediaAPI(c).get(media_id="m", byte_range="bytes=16-31") == content
+        part = MediaAPI(c).get(
+            media_id="m", byte_range="bytes=16-31", with_metadata=True
+        )
         assert isinstance(part, MediaDownload)
         assert (part.status_code, part.headers["content-range"], part.content) == (
             206,
@@ -145,7 +150,9 @@ def test_payment_image_sets_supported_filename_without_losing_file_bytes(
         return httpx.Response(200, json={"open_wx_pay_media_id": "image"})
 
     with mock_account(WorkClient, handler) as c:
-        assert c.miniapppay.upload_image(media=media).open_wx_pay_media_id == "image"
+        assert (
+            MiniAppPayAPI(c).upload_image(media=media).open_wx_pay_media_id == "image"
+        )
 
 
 @pytest.mark.parametrize("media", [b"GIF89a", ("invalid.gif", b"GIF89a")])
@@ -154,4 +161,4 @@ def test_payment_image_rejects_unsupported_formats_before_upload(media):
         WorkClient, lambda _: pytest.fail("unexpected HTTP request")
     ) as c:
         with pytest.raises(ValueError, match="BMP"):
-            c.miniapppay.upload_image(media=media)
+            MiniAppPayAPI(c).upload_image(media=media)

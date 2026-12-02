@@ -12,6 +12,15 @@ from wechat_sdk.work import (
     WorkProviderClient,
     WorkThirdPartyClient,
 )
+from wechat_sdk.work.api.agent import AgentAPI
+from wechat_sdk.work.api.auth import AuthAPI
+from wechat_sdk.work.api.corp_group.corp_group import CorpGroupAPI
+from wechat_sdk.work.api.id_convert.id_convert import IdConvertAPI
+from wechat_sdk.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk.work.api.mini_program import MiniProgramAPI
+from wechat_sdk.work.api.open_hw.open_hw import OpenHwAPI
+from wechat_sdk.work.api.pay_tool import PayToolAPI
+from wechat_sdk.work.api.service.service import ServiceAPI
 from wechat_sdk.work.exceptions import WorkAPIError, WorkNetworkError
 
 
@@ -58,8 +67,8 @@ def test_rejected_hardware_credentials_refresh_only_the_matching_kind(
 
         def call():
             if kind == "model":
-                return hw.openhw.device.get_device_detail(device_sn="sn")
-            return hw.openhw.device.gen_login_qrcode(type=1)
+                return OpenHwAPI(hw).device.get_device_detail(device_sn="sn")
+            return OpenHwAPI(hw).device.gen_login_qrcode(type=1)
 
         with pytest.raises(WorkAPIError) as failed:
             call()
@@ -93,11 +102,11 @@ def test_work_login_code_is_not_replayed_after_a_read_timeout(
                 http_client=http,
                 max_retries=2,
             )
-            api = app.service.miniprogram
+            api = ServiceAPI(app).miniprogram
         else:
             app = WorkClient(http_client=http, max_retries=2)
             app.token_store.set("access_token", "corp")
-            api = app.miniprogram
+            api = MiniProgramAPI(app)
         prefix = "/cgi-bin/service" if third_party else "/cgi-bin"
         with pytest.raises(WorkNetworkError):
             if use_resource:
@@ -127,8 +136,8 @@ def test_invoices_only_use_the_provider_credential():
         update = dict(
             order_id="o", oper_userid="op", invoice_status=2, invoice_note="sent"
         )
-        client.paytool.get_invoice_list(start_time=0, end_time=60)
-        client.paytool.mark_invoice_status(**update)
+        PayToolAPI(client).get_invoice_list(start_time=0, end_time=60)
+        PayToolAPI(client).mark_invoice_status(**update)
         assert [json.loads(req.content) for req in requests] == [
             {"start_time": 0, "end_time": 60},
             update,
@@ -171,9 +180,11 @@ def test_downstream_exchange_keeps_application_tokens_separate(monkeypatch):
         second = parent.for_downstream(corpid="b", agentid=2, business_type=1)
 
         def transfer(client):
-            return client.miniprogram.transfer_session(
-                userid="u", session_key="s"
-            ).userid
+            return (
+                MiniProgramAPI(client)
+                .transfer_session(userid="u", session_key="s")
+                .userid
+            )
 
         with pytest.raises(ValueError, match="downstream"):
             transfer(parent)
@@ -201,7 +212,7 @@ def test_downstream_exchange_rejects_a_success_response_missing_the_token():
         parent = WorkClient(http_client=http)
         parent.token_store.set("access_token", "parent")
         with pytest.raises(ValidationError):
-            parent.corpgroup.corp.gettoken(corpid="child", agentid=7)
+            CorpGroupAPI(parent).corp.gettoken(corpid="child", agentid=7)
 
 
 def test_roles_are_checked_before_contacting_wecom():
@@ -215,10 +226,10 @@ def test_roles_are_checked_before_contacting_wecom():
         app = WorkClient(http_client=http)
         for client in (suite, custom):
             with pytest.raises(ValueError, match="does not support"):
-                client.meeting.rooms.list(limit=10)
+                MeetingAPI(client).rooms.list(limit=10)
             with pytest.raises(ValueError, match="does not support"):
-                client.auth.get_tfa_info(code="code")
+                AuthAPI(client).get_tfa_info(code="code")
             with pytest.raises(ValueError, match="does not support"):
-                client.agent.set(agentid=1)
+                AgentAPI(client).set(agentid=1)
         with pytest.raises(ValueError, match="does not support"):
-            app.idconvert.open_kfid(open_kfid_list=["kf"])
+            IdConvertAPI(app).open_kfid(open_kfid_list=["kf"])

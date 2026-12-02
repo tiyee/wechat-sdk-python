@@ -7,19 +7,14 @@ import httpx
 from .._account_client import AccountTokenSession
 from ..core import MemoryTokenStore, TokenStore
 from ..core.crypto import EncryptionConfig, _APIEncryptionMixin
-from ..core.session import _cached_access_token
 from .api._api import StoreAPI
-from .api.league_head_supplier import LeagueHeadSupplier
-from .api.shop import Shop
-from .api.supplier import Supplier
-from .api.talent import Talent
 from .exceptions import StoreAPIError, StoreNetworkError, StoreSystemError
 from .response_decoder import ResponseDecoder
 from .result_processor import ResultProcessor
 
 
 class StoreClient(_APIEncryptionMixin, AccountTokenSession):
-    """Four role directories using the calling account's credentials and transport."""
+    """Credentials and HTTP transport for a WeChat Store account."""
 
     response_decoder: ResponseDecoder
     api_class = StoreAPI
@@ -51,23 +46,8 @@ class StoreClient(_APIEncryptionMixin, AccountTokenSession):
         )
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
-        self.shop = Shop(self)
-        self.talent = Talent(self)
-        self.league_head_supplier = LeagueHeadSupplier(self)
-        self.supplier = Supplier(self)
 
-    def get_access_token(self) -> str:
-        """接口英文名：getStableAccessToken
+    def _fetch_access_token(self):
+        from .api._account import StableAccountAPI
 
-        该接口用于获取当前账号可用的全局 access_token，并按有效期复用凭据。
-
-        :returns: 当前账号的 access_token 字符串。缓存失效时客户端会重新获取。
-        :rtype: str
-        """
-        with self._token_lock:
-            return _cached_access_token(
-                self,
-                lambda: self.shop.api_mgnt.common.get_stable_access_token(
-                    force_refresh=False
-                ),
-            )
+        return StableAccountAPI(self).get_stable_access_token(force_refresh=False)

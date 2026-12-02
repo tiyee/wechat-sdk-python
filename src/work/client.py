@@ -4,7 +4,6 @@ import base64
 import hashlib
 import hmac
 import secrets
-from functools import partial
 from time import time
 from typing import Callable, Optional, Union
 
@@ -51,12 +50,17 @@ class WorkClient(WorkSession):
             max_retries=max_retries,
         )
 
+    def _fetch_corp_token(self):
+        from .api.cgi_bin import CgiBinAPI
+
+        return CgiBinAPI(self).get_token()
+
     def _token_source(self, kind):
         if kind == "corp":
             return (
                 self._require_credential("app_id"),
                 self._require_credential("secret_id"),
-            ), self.cgi_bin.get_token
+            ), self._fetch_corp_token
         if kind == "downstream":
             raise ValueError(
                 "Bind the downstream application with for_downstream(corp_id=..., agent_id=...)"
@@ -96,11 +100,14 @@ class _DownstreamClient(WorkClient):
         )
         self.role = upstream.role
         self._target = (corp_id, agent_id, business_type)
-        self._fetch_downstream = partial(
-            upstream.corp_group.corp.get_token,
-            corp_id=corp_id,
-            agent_id=agent_id,
-            business_type=business_type,
+        self._upstream = upstream
+
+    def _fetch_downstream(self):
+        from .api.corp_group.corp import CorpAPI
+
+        corp_id, agent_id, business_type = self._target
+        return CorpAPI(self._upstream).get_token(
+            corp_id=corp_id, agent_id=agent_id, business_type=business_type
         )
 
     def _token_source(self, kind):
@@ -164,15 +171,25 @@ class WorkThirdPartyClient(WorkSession):
             "permanent_code": self._require_credential("permanent_code"),
         }
 
+    def _fetch_suite_token(self):
+        from .api.service import ServiceAPI
+
+        return ServiceAPI(self).get_suite_token()
+
+    def _fetch_corp_token(self):
+        from .api.service import ServiceAPI
+
+        return ServiceAPI(self).get_corp_token()
+
     def _token_source(self, kind):
         suite = (self.suite_id, self.suite_secret)
         if kind == "suite":
-            return suite, self.service.get_suite_token
+            return suite, self._fetch_suite_token
         if kind == "corp":
             return (
                 *suite,
                 *self._corp_authorization().values(),
-            ), self.service.get_corp_token
+            ), self._fetch_corp_token
         return super()._token_source(kind)
 
     def get_access_token(self) -> str:
@@ -224,9 +241,14 @@ class WorkProviderClient(WorkSession):
     def corpid(self, value):
         self.corp_id = value
 
+    def _fetch_provider_token(self):
+        from .api.service import ServiceAPI
+
+        return ServiceAPI(self).get_provider_token()
+
     def _token_source(self, kind):
         if kind == "provider":
-            return (self.corp_id, self.provider_secret), self.service.get_provider_token
+            return (self.corp_id, self.provider_secret), self._fetch_provider_token
         return super()._token_source(kind)
 
     def _sign_order(self, fields):
@@ -289,9 +311,14 @@ class WorkBotClient(WorkSession):
             "signature": signature,
         }
 
+    def _fetch_bot_token(self):
+        from .api.ai_bot import AiBotAPI
+
+        return AiBotAPI(self).get_token()
+
     def _token_source(self, kind):
         if kind == "bot":
-            return (self.bot_id, self.secret_id), self.ai_bot.get_token
+            return (self.bot_id, self.secret_id), self._fetch_bot_token
         return super()._token_source(kind)
 
 
@@ -331,13 +358,23 @@ class WorkHardwareClient(WorkSession):
             "device_secret": self._require_credential("device_secret"),
         }
 
+    def _fetch_model_token(self):
+        from .api.open_hw import OpenHwAPI
+
+        return OpenHwAPI(self).get_model_token()
+
+    def _fetch_device_token(self):
+        from .api.open_hw import OpenHwAPI
+
+        return OpenHwAPI(self).get_device_token()
+
     def _token_source(self, kind):
         identity = (self.model_id, self.model_secret)
         if kind == "model":
-            return identity, self.open_hw.get_model_token
+            return identity, self._fetch_model_token
         if kind == "device":
             return (
                 *identity,
                 *self._device_credentials().values(),
-            ), self.open_hw.get_device_token
+            ), self._fetch_device_token
         return super()._token_source(kind)

@@ -14,17 +14,23 @@ python -m pip install wechat-sdk-python
 
 ## 快速开始
 
-以小程序登录为例。将小程序的 AppID 和 AppSecret 分别写入环境变量 `WECHAT_APP_ID` 和 `WECHAT_APP_SECRET`，将前端 `wx.login()` 返回的一次性凭证写入 `WECHAT_LOGIN_CODE`。
+Client 管理账号凭据和 HTTP 连接。调用业务接口时，从对应模块导入 API 类，将该账号的 Client 传给构造函数，再通过 API 实例调用方法。同一账号的多个 API 实例可以共用一个 Client。
+
+例如，旧版通过 `client.user_login` 调用小程序登录的代码，升级后从 `wechat_sdk.miniapp.api.user_login` 导入 `UserLoginAPI`，用 `UserLoginAPI(client)` 获取登录接口实例。
+
+下面的示例从环境变量 `WECHAT_APP_ID` 和 `WECHAT_APP_SECRET` 读取小程序凭据，从 `WECHAT_LOGIN_CODE` 读取前端 `wx.login()` 返回的一次性凭证。
 
 ```python
 from os import environ
 
 from wechat_sdk.miniapp import MiniAppClient
+from wechat_sdk.miniapp.api.user_login import UserLoginAPI
 
 with MiniAppClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
 ) as client:
-    session = client.user_login.code_to_session(environ["WECHAT_LOGIN_CODE"])
+    login = UserLoginAPI(client)
+    session = login.code_to_session(environ["WECHAT_LOGIN_CODE"])
     open_id = session.open_id
     session_key = session.session_key
 ```
@@ -71,9 +77,10 @@ with OfficialAccountClient(
 from os import environ
 
 from wechat_sdk.work import WorkClient
+from wechat_sdk.work.api.message import MessageAPI
 
 with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as client:
-    result = client.message.send(
+    result = MessageAPI(client).send(
         agent_id=int(environ["AGENT_ID"]),
         to_user=environ["USERID"],
         msg_type="text",
@@ -92,12 +99,14 @@ with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as cl
 
 ```python
 from wechat_sdk.pay import PayV3Client
+from wechat_sdk.pay.api.partner.transactions.jsapi import JsapiAPI
+from wechat_sdk.pay.frontend import PayFrontend
 
 
 def create_miniapp_payment(
     client: PayV3Client, *, sub_mch_id, sub_app_id, sub_open_id, order_no, notify_url
 ):
-    order = client.partner_transactions.jsapi.prepay(
+    order = JsapiAPI(client).prepay(
         sub_mch_id=sub_mch_id,
         sub_app_id=sub_app_id,
         payer={"sub_openid": sub_open_id},
@@ -106,22 +115,46 @@ def create_miniapp_payment(
         amount={"total": 125},
         notify_url=notify_url,
     )
-    return client.frontend.payment(
+    return PayFrontend(client).payment(
         channel="miniapp", prepay_id=order.prepay_id, sub_app_id=sub_app_id
     )
 ```
 
-下表中的 `orders` 表示 `client.partner_transactions`。
+各支付渠道从 `wechat_sdk.pay.api.partner.transactions` 下对应的模块导入。
 
-| 场景 | 服务端调用 | 返回值或处理方式 |
-| --- | --- | --- |
-| 公众号、小程序下单 | `orders.jsapi.prepay(...)` | 返回 `prepay_id`。在服务商自己的应用内调起时，传 `payer={"sp_openid": sp_open_id}`，使用服务商 AppID 生成调起签名 |
-| App 下单 | `orders.app.prepay(...)` | 返回 `prepay_id`。子商户 App 调起时，向 `client.frontend.payment` 同时传入下单时的 `sub_app_id` 和 `sub_mch_id` |
-| H5、Native 下单 | `orders.h5.prepay(...)`、`orders.native.prepay(...)` | H5 跳转至 `h5_url`，Native 用 `code_url` 生成二维码 |
-| 查单 | `orders.get_order(sub_mch_id=sub_mch_id, out_trade_no=order_no)` | 读取 `trade_state`。也可用微信支付订单号 `transaction_id` 查询，两种单号任选一种 |
-| 关单 | `orders.close_order(sub_mch_id=sub_mch_id, out_trade_no=order_no)` | 关闭尚未支付的订单 |
+| 支付渠道 | 模块 | 下单方法 | 如何使用结果 |
+| --- | --- | --- | --- |
+| 公众号、小程序 | `jsapi` | `JsapiAPI(client).prepay(...)` | 用 `prepay_id` 生成调起参数。在服务商自己的应用内支付时，下单传 `payer={"sp_openid": sp_open_id}`，调起签名使用服务商 AppID |
+| App | `app` | `AppAPI(client).prepay(...)` | 用 `prepay_id` 生成调起参数。子商户 App 调起时，向 `PayFrontend(client).payment` 同时传入下单时的 `sub_app_id` 和 `sub_mch_id` |
+| H5 | `h5` | `H5API(client).prepay(...)` | 跳转到返回的 `h5_url` |
+| Native | `native` | `NativeAPI(client).prepay(...)` | 用返回的 `code_url` 生成收款二维码 |
 
-在 `notify_url` 对应的服务端处理器中，调用 `event = client.notifications.parse(headers, raw_body, scenario="partner_payment")`。其中 `headers` 和 `raw_body` 分别为原始请求头和请求体字节，客户端需配置服务商的 32 字节 `api_v3_key`。验签解密后，从 `event.plaintext` 读取交易信息，核对原订单的子商户号、订单号、金额和币种。按通知 ID 幂等入账，事务提交后调用 `client.notifications.acknowledge()` 应答。[服务商接入示例](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/pay.md#服务商代子商户收款)
+### 查单与关单
+
+四种渠道都使用 `OrderAPI`。查询时传入原订单的子商户号，以及商户订单号 `out_trade_no` 或微信支付订单号 `transaction_id`，两种订单号任选其一。
+
+```python
+from wechat_sdk.pay.api.partner.transactions.order import OrderAPI
+
+orders = OrderAPI(client)
+order = orders.get_order(sub_mch_id=sub_mch_id, out_trade_no=order_no)
+print(order.trade_state)
+```
+
+业务取消一笔尚未支付的订单时，调用 `orders.close_order(sub_mch_id=sub_mch_id, out_trade_no=order_no)`。使用聚合入口 `PartnerTransactionsAPI(client)` 时，可通过其 `.order` 属性调用这两个方法。
+
+### 支付通知
+
+在 `notify_url` 对应的服务端处理器中，将原始请求头 `headers` 和请求体字节 `raw_body` 传给 `Notifications` 实例。客户端需配置服务商的 32 字节 `api_v3_key`。
+
+```python
+from wechat_sdk.pay.notifications import Notifications
+
+notifications = Notifications(client)
+event = notifications.parse(headers, raw_body, scenario="partner_payment")
+```
+
+验签解密后，从 `event.plaintext` 读取交易信息，核对原订单的子商户号、订单号、金额和币种。按通知 ID 幂等入账，事务提交后调用 `notifications.acknowledge()` 应答。[服务商接入示例](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/pay.md#服务商代子商户收款)
 
 ## 使用文档
 
@@ -138,6 +171,6 @@ def create_miniapp_payment(
 
 ## 回调
 
-- 小程序接收事件推送后，可用 `client.callback.reply` 生成应答。[回调配置](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#小程序事件回调) · [推送事件清单](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/miniapp-api.md#推送事件)
+- 小程序在创建 `MiniAppClient` 时传入 `callback_token` 即可启用回调处理器。处理器通过 `client.callback.receive(...)` 校验并解析推送，通过 `client.callback.reply(...)` 生成应答。[回调配置](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#小程序事件回调) · [推送事件清单](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/miniapp-api.md#推送事件)
 - 公众号可在收到用户消息的同一次 HTTP 请求中被动回复。[消息回调接入与联调](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/official-account-callback.md)
 - 微信支付回调需要验证通知签名并解密通知资源。[支付通知处理示例](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/pay.md#接收入站通知)

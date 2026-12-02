@@ -9,26 +9,6 @@ from .._account_client import AccountTokenSession
 from ..core import MemoryTokenStore, TokenStore
 from ..core._callback import DEFAULT_CALLBACK_MAX_SKEW_SECONDS
 from ..core.crypto import _APIEncryptionMixin
-from ..core.session import _cached_access_token
-from .api.api_manage import APIManageAPI
-from .api.base import BaseAPI
-from .api.custom_menu import CustomMenuAPI
-from .api.customer import Customer
-from .api.draft_box import DraftBox
-from .api.invoice import Invoice
-from .api.leaving import LeavingAPI
-from .api.material import Material
-from .api.medical_assistant import MedicalAssistantAPI
-from .api.non_tax_pay import NonTaxPayAPI
-from .api.notify import Notify
-from .api.one_code import OneCodeAPI
-from .api.open_poc import OpenPoc
-from .api.public import PublicAPI
-from .api.qr_code import QrCode
-from .api.stores import Stores
-from .api.user_manage import UserManage
-from .api.we_data import WeData
-from .api.web_dev import WebDev
 from .base_api import OfficialAccountAPI
 from .callback import Callback, CallbackMode
 from .exceptions import (
@@ -92,38 +72,11 @@ class OfficialAccountClient(_APIEncryptionMixin, AccountTokenSession):
         )
         self.response_decoder = ResponseDecoder(self)
         self.result_processor = ResultProcessor(self)
-        self.api_manage = APIManageAPI(self)
-        self.base = BaseAPI(self)
-        self.customer = Customer(self)
-        self.custom_menu = CustomMenuAPI(self)
-        self.draft_box = DraftBox(self)
-        self.invoice = Invoice(self)
-        self.leaving = LeavingAPI(self)
-        self.material = Material(self)
-        self.medical_assistant = MedicalAssistantAPI(self)
-        self.non_tax_pay = NonTaxPayAPI(self)
-        self.notify = Notify(self)
-        self.one_code = OneCodeAPI(self)
-        self.open_poc = OpenPoc(self)
-        self.public = PublicAPI(self)
-        self.qr_code = QrCode(self)
-        self.stores = Stores(self)
-        self.user_manage = UserManage(self)
-        self.web_dev = WebDev(self)
-        self.we_data = WeData(self)
 
-    def get_access_token(self) -> str:
-        """接口英文名：getStableAccessToken
+    def _fetch_access_token(self):
+        from .api.base import BaseAPI
 
-        该接口用于获取当前账号可用的全局 access_token，并按有效期复用凭据。
-
-        :returns: 当前账号的 access_token 字符串。缓存失效时客户端会重新获取。
-        :rtype: str
-        """
-        with self._token_lock:
-            return _cached_access_token(
-                self, lambda: self.base.get_stable_access_token(force_refresh=False)
-            )
+        return BaseAPI(self).get_stable_access_token(force_refresh=False)
 
     def _oauth_token_key(self, open_id: str) -> str:
         app_id = self._require_credential("app_id")

@@ -9,6 +9,7 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
 from wechat_sdk.pay.aipay import PayAPIError, X402Client, X402Credential
 from wechat_sdk.pay.aipay.exceptions import X402APIError, X402SystemError
+from wechat_sdk.pay.aipay.x402 import PreorderAPI
 
 
 def test_x402_signs_path_query_with_client_and_call_parameters():
@@ -97,15 +98,15 @@ def test_x402_uses_developer_key_and_exact_bytes(monkeypatch):
         with X402Client(
             credential=X402Credential("dev", "key", private_key), http_client=http
         ) as aipay:
-            assert aipay.preorder.prepay(payment_required=required).model_dump(
+            assert PreorderAPI(aipay).prepay(payment_required=required).model_dump(
                 exclude_unset=True
             ) == {"payment_code": "once"}
             for code in ["SIGN_ERROR", "PARAM_ERROR"]:
                 with pytest.raises(PayAPIError, match=code) as caught:
-                    aipay.preorder.prepay(payment_required=required)
+                    PreorderAPI(aipay).prepay(payment_required=required)
                 assert isinstance(caught.value, X402APIError)
             with pytest.raises(X402SystemError, match="SYSTEM_ERROR"):
-                aipay.preorder.prepay(payment_required=required)
+                PreorderAPI(aipay).prepay(payment_required=required)
 
 
 @pytest.mark.parametrize(
@@ -123,5 +124,5 @@ def test_x402_error_precedes_prepay_model_validation(error, code):
             credential=X402Credential("dev", "key", key), http_client=http
         )
         with pytest.raises(X402APIError) as caught:
-            client.preorder.prepay(payment_required={})
+            PreorderAPI(client).prepay(payment_required={})
         assert (caught.value.errcode, caught.value.errmsg) == (code, "denied")

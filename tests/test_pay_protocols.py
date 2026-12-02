@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import httpx
 import pytest
+from account_contracts import bind_route
 from cryptography.hazmat.primitives import hashes, padding
 from cryptography.hazmat.primitives.asymmetric import padding as asymmetric_padding
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -19,12 +20,21 @@ from wechat_sdk.pay import (
     PayClient,
     PayV2Client,
 )
+from wechat_sdk.pay.frontend import PayFrontend
 from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
+from wechat_sdk.pay.v2.api.download_bill import DownloadBillAPI
+from wechat_sdk.pay.v2.api.micro_pay import MicroPayAPI
+from wechat_sdk.pay.v2.api.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
+    MmPayMktTransfersAPI,
+)
+from wechat_sdk.pay.v2.api.order_query import OrderQueryAPI
+from wechat_sdk.pay.v2.api.sec_api import SecApiAPI
 from wechat_sdk.pay.v2.exceptions import (
     PayV2APIError,
     PayV2NetworkError,
     PayV2SystemError,
 )
+from wechat_sdk.pay.v2.frontend import PayV2Frontend
 
 V2_KEY = "0123456789abcdef0123456789abcdef"
 
@@ -319,7 +329,7 @@ def test_v2_contract(entry, path, cert, params, omitted):
             http_client=plain,
             cert_http_client=mtls,
         ) as client:
-            method = attrgetter(entry)(client)
+            method = bind_route(client, entry)
             assert method.__doc__.splitlines()[0] == "接口英文名：" + (
                 "get_wxpayface_authinfo"
                 if entry.startswith("face.")
@@ -391,9 +401,9 @@ def test_v2_unknown_payment_queries_original_order_and_errors():
             appid="wx", mchid="123", api_key=V2_KEY, http_client=http
         ) as client:
             with pytest.raises(PayV2NetworkError):
-                client.micro_pay.pay(**V2_CASES[0][3])
+                MicroPayAPI(client).pay(**V2_CASES[0][3])
             assert (
-                client.order_query.get_order(
+                OrderQueryAPI(client).get_order(
                     out_trade_no="order001",
                     response_decoder=lambda response: read_xml(response.content)[
                         "trade_state"
@@ -403,16 +413,16 @@ def test_v2_unknown_payment_queries_original_order_and_errors():
                 == "success"
             )
             with pytest.raises(WeChatAPIError, match="ORDERNOTEXIST"):
-                client.order_query.get_order(out_trade_no="missing")
+                OrderQueryAPI(client).get_order(out_trade_no="missing")
             with pytest.raises(PayCryptoError):
-                client.order_query.get_order(
+                OrderQueryAPI(client).get_order(
                     out_trade_no="order001",
                     response_decoder=lambda _: pytest.fail(
                         "decoder ran before signature verification"
                     ),
                 )
             with pytest.raises(PayV2APIError, match="20002") as caught:
-                client.download_bill.download(bill_date="20260101")
+                DownloadBillAPI(client).download(bill_date="20260101")
             assert caught.value.status_code == 400
             assert caught.value.client is client
             assert caught.value.request is caught.value.response.request
@@ -421,7 +431,7 @@ def test_v2_unknown_payment_queries_original_order_and_errors():
                 == caught.value.errcode
             )
             with pytest.raises(ValueError, match="TLS certificate"):
-                client.sec_api.reverse(out_trade_no="order001")
+                SecApiAPI(client).reverse(out_trade_no="order001")
     assert paths[:2] == ["/pay/micropay", "/pay/orderquery"]
 
 
@@ -438,7 +448,7 @@ def test_v2_signed_system_error():
     ) as http:
         client = PayV2Client(appid="wx", mchid="123", api_key=V2_KEY, http_client=http)
         with pytest.raises(PayV2SystemError) as caught:
-            client.order_query.get_order(out_trade_no="order001")
+            OrderQueryAPI(client).get_order(out_trade_no="order001")
         assert (caught.value.code, caught.value.retryable) == ("SYSTEMERROR", False)
 
 
@@ -454,7 +464,7 @@ def test_v2_signed_result_with_errcode():
     with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as http:
         client = PayV2Client(appid="wx", mchid="123", api_key=V2_KEY, http_client=http)
         with pytest.raises(PayV2APIError) as caught:
-            client.order_query.get_order(out_trade_no="order001")
+            OrderQueryAPI(client).get_order(out_trade_no="order001")
         assert (caught.value.errcode, caught.value.errmsg) == (42, "denied")
 
 
@@ -527,7 +537,7 @@ def make_frontend(private_key):
             platforms=[PlatformCredential("B1", private_key.public_key())],
         )
         clients.append(client)
-        return client.frontend
+        return PayFrontend(client)
 
     yield create
     for client in clients:
@@ -589,7 +599,7 @@ def test_frontend_business_views(make_frontend):
 
 def test_v2_frontend_signatures():
     with PayV2Client(appid="wx", mchid="123", api_key=V2_KEY) as client:
-        frontend = client.frontend
+        frontend = PayV2Frontend(client)
         for channel in ("app", "jsapi", "miniapp", "miniapp_legacy"):
             view = frontend.score_detail(
                 channel=channel, service_id="s", out_order_no="o"
@@ -726,15 +736,16 @@ def test_wecom_pay_uses_certificate_and_both_signatures(
             secret_id="work-secret",
             cert_http_client=cert_http,
         ) as client:
-            resource = attrgetter(method)(client.mm_pay_mkt_transfers)
-            assert resource == attrgetter(wire_method)(client.mmpaymkttransfers)
+            transfers = MmPayMktTransfersAPI(client)
+            resource = attrgetter(method)(transfers)
+            assert resource == attrgetter(wire_method)(transfers)
             result = resource(**values)
             assert result.result_code == "SUCCESS"
             if "mch_billno" in response:
                 assert result.mch_bill_no == result.mch_billno == response["mch_billno"]
     with PayV2Client(appid="corp", mchid="merchant", api_key=V2_KEY) as client:
         with pytest.raises(ValueError, match="certificate"):
-            attrgetter(method)(client.mm_pay_mkt_transfers)(**values)
+            attrgetter(method)(MmPayMktTransfersAPI(client))(**values)
 
 
 WORK_REDPACK = dict(
@@ -819,7 +830,7 @@ WORK_EMPLOYEE_PAYMENT = dict(
 def test_wecom_pay_rejects_inconsistent_fields_before_signing(method, values, field):
     with PayV2Client(appid="corp", mchid="merchant", api_key=V2_KEY) as client:
         with pytest.raises(ValueError, match=field):
-            attrgetter(method)(client.mmpaymkttransfers)(**values)
+            attrgetter(method)(MmPayMktTransfersAPI(client))(**values)
 
 
 @pytest.mark.parametrize(
@@ -901,6 +912,6 @@ def test_wecom_pay_signs_valid_conditional_fields_as_supplied(method, values):
             cert_http_client=http,
         ) as client:
             assert (
-                attrgetter(method)(client.mmpaymkttransfers)(**values).result_code
+                attrgetter(method)(MmPayMktTransfersAPI(client))(**values).result_code
                 == "SUCCESS"
             )

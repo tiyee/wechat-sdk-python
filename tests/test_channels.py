@@ -4,15 +4,21 @@ import inspect
 import json
 import re
 from contextlib import contextmanager
-from operator import attrgetter
+from importlib import import_module
 from pathlib import Path
+from pkgutil import walk_packages
 
 import httpx
 import pytest
-from account_contracts import mock_account
+from account_contracts import bind_route, mock_account
 from pydantic import ValidationError
 
-from wechat_sdk.channels import ChannelsClient
+from wechat_sdk.channels import ChannelsClient, api
+from wechat_sdk.channels.api.basic import BasicAPI
+from wechat_sdk.channels.api.leads import LeadsAPI
+from wechat_sdk.channels.api.live_dashboard import LiveDashboardAPI
+from wechat_sdk.channels.api.local_life import LocalLife
+from wechat_sdk.channels.api.window_product import WindowProductAPI
 from wechat_sdk.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
 
 TESTS = Path(__file__).parent
@@ -37,17 +43,18 @@ def test_inventory():
             contracts[f"{group}.{name}"] = official, verb, path, url
 
     with ChannelsClient() as client:
-        groups = {
-            name: resource
-            for name, resource in vars(client).items()
-            if isinstance(resource, BaseWeChatAPI)
-        }
-        groups.update(
-            (f"local_life.{name}", resource)
-            for name, resource in vars(client.local_life).items()
-        )
-        for group, resource in groups.items():
-            assert type(resource).__module__ == f"wechat_sdk.channels.api.{group}"
+        groups = {}
+        for info in walk_packages(api.__path__, api.__name__ + "."):
+            name = info.name.removeprefix(api.__name__ + ".")
+            if info.ispkg or name.startswith("_"):
+                continue
+            for _, resource in inspect.getmembers(
+                import_module(info.name), inspect.isclass
+            ):
+                if resource.__module__ == info.name and issubclass(
+                    resource, BaseWeChatAPI
+                ):
+                    groups[name] = resource(client)
         methods = {
             f"{group}.{name}": inspect.getdoc(method)
             for group, resource in groups.items()
@@ -103,7 +110,7 @@ def test_request_and_business_error(route):
         for credential in ("appid", "grant_type", "secret", "appsecret"):
             args.pop(credential, None)
     with mock_account(ChannelsClient, handle, max_retries=2) as client:
-        call = attrgetter(method)(client)
+        call = bind_route(client, method)
         assert call(**args).model_dump(exclude_unset=True) == success
         with pytest.raises(WeChatAPIError) as exc:
             call(**args)
@@ -154,13 +161,13 @@ def test_live_dashboard_and_leads_pagination():
         (details, session, {"last_buffer": "cursor+/="}),
         (details, {**session, "last_buffer": "cursor+/="}, {"user_data": []}),
     ) as client:
-        live = client.live_dashboard.get_live_list(ds=20240520).live_items[0]
-        assert client.live_dashboard.get_live_data(export_id=live.export_id).model_dump(
-            exclude_unset=True
-        ) == {"live_dashboard_data": {}}
-        records = client.leads.get_leads_request_id(leads_component_id="C")
+        live = LiveDashboardAPI(client).get_live_list(ds=20240520).live_items[0]
+        assert LiveDashboardAPI(client).get_live_data(
+            export_id=live.export_id
+        ).model_dump(exclude_unset=True) == {"live_dashboard_data": {}}
+        records = LeadsAPI(client).get_leads_request_id(leads_component_id="C")
         request_id = records.item[0].request_id
-        get = client.leads.get_leads_info_by_request_id
+        get = LeadsAPI(client).get_leads_info_by_request_id
         first = get(request_id=request_id, version=1)
         assert (
             get(
@@ -204,8 +211,8 @@ def test_product_lifecycle():
         ("/channels/ec/product/delisting", pid, {}),
         (get, {**pid, "data_type": 1}, {"online_data": {"online_status": 11}}),
     ) as client:
-        shop = client.local_life.shop
-        voucher = client.local_life.voucher
+        shop = LocalLife(client).shop
+        voucher = LocalLife(client).voucher
         item = shop.add_local_product(**product).data
         product_id = item.product_id
         sku_id = item.sku_ids[0]
@@ -248,12 +255,12 @@ def test_voucher_status_before_retry_and_reversal():
         (consume, redemption, {"errcode": 0}),
         ("/channels/ec/voucher/revoke", reversal, {"errcode": 0}),
     ) as client:
-        api = client.local_life.useing
+        api = LocalLife(client).useing
         with pytest.raises(WeChatTransportError):
             api.consume_voucher(**redemption)
         assert api.get_voucher(encrypted_code="qr").voucher.status == 1
         api.consume_voucher(**redemption)
-        client.local_life.cancel.withdraw_consume(**reversal)
+        LocalLife(client).cancel.withdraw_consume(**reversal)
 
 
 def test_bill_and_funds_cursors():
@@ -266,7 +273,7 @@ def test_bill_and_funds_cursors():
         (flows, {"page_size": 1}, {"next_key": "f2"}),
         (flows, {"page_size": 1, "next_key": "f2"}, {"flow_ids": []}),
     ) as client:
-        api = client.local_life.funds
+        api = LocalLife(client).funds
         page = api.get_voucher_bill_list(**bill, page_ctx="")
         assert api.get_voucher_bill_list(**bill, page_ctx=page.page_ctx).bill_list == []
         page = api.get_funds_flow_list(page_size=1)
@@ -302,7 +309,7 @@ def test_encrypted_basic_request_requires_signed_response(method, args):
         with pytest.raises(
             WeChatTransportError, match="Invalid encrypted WeChat response"
         ):
-            getattr(client.basic, method)(**args)
+            getattr(BasicAPI(client), method)(**args)
 
 
 @pytest.mark.parametrize(
@@ -318,7 +325,7 @@ def test_window_list_normalizes_documented_products(products):
     with mock_account(
         ChannelsClient, lambda _: httpx.Response(200, json={"products": products})
     ) as client:
-        result = client.window_product.get_window_product_list(page_size=2)
+        result = WindowProductAPI(client).get_window_product_list(page_size=2)
         expected = products if isinstance(products, list) else [products]
         assert result.model_dump(exclude_unset=True)["products"] == expected
 
@@ -328,4 +335,4 @@ def test_window_list_rejects_malformed_products():
         ChannelsClient, lambda _: httpx.Response(200, json={"products": "invalid"})
     ) as client:
         with pytest.raises(ValidationError, match="products"):
-            client.window_product.get_window_product_list(page_size=2)
+            WindowProductAPI(client).get_window_product_list(page_size=2)

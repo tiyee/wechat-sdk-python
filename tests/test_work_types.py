@@ -1,14 +1,20 @@
 import json
 from inspect import signature
-from operator import attrgetter
 from typing import get_args, get_type_hints
 
 import httpx
 import pytest
+from account_contracts import bind_route
 from pydantic import ValidationError
 
 from wechat_sdk.work import WorkClient
+from wechat_sdk.work.api.auth import AuthAPI
 from wechat_sdk.work.api.check_in import CheckInAPI
+from wechat_sdk.work.api.exmail.exmail import ExmailAPI
+from wechat_sdk.work.api.external_contact.external_contact import ExternalContactAPI
+from wechat_sdk.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk.work.api.message import MessageAPI
+from wechat_sdk.work.api.user import UserAPI
 from wechat_sdk.work.models.check_in import (
     GetCheckInOptionResponse,
     GetcheckinoptionResponse,
@@ -31,7 +37,7 @@ from wechat_sdk.work.models.check_in import (
 )
 def test_documented_branch_keywords_are_in_the_public_request_type(method, fields):
     with WorkClient() as client:
-        (body_type,) = get_args(get_type_hints(attrgetter(method)(client))["fields"])
+        (body_type,) = get_args(get_type_hints(bind_route(client, method))["fields"])
         assert fields <= set(get_type_hints(body_type))
 
 
@@ -64,7 +70,7 @@ def test_documented_branch_keywords_are_in_the_public_request_type(method, field
 )
 def test_success_variants_are_declared_in_the_public_response_model(method, response):
     with WorkClient() as client:
-        model = get_type_hints(attrgetter(method)(client))["return"]
+        model = get_type_hints(bind_route(client, method))["return"]
         parsed = model.model_validate(response)
         wire_names = {field.alias or name for name, field in model.model_fields.items()}
         assert response.keys() <= wire_names
@@ -73,7 +79,10 @@ def test_success_variants_are_declared_in_the_public_response_model(method, resp
 
 def test_mail_search_fuzzy_takes_a_numeric_flag():
     with WorkClient() as client:
-        for method in (client.exmail.group.search, client.exmail.publicmail.search):
+        for method in (
+            ExmailAPI(client).group.search,
+            ExmailAPI(client).publicmail.search,
+        ):
             assert signature(method).parameters["fuzzy"].annotation is int
 
 
@@ -111,7 +120,7 @@ def test_legacy_keywords_only_send_the_canonical_wire_field(
 
     with httpx.Client(transport=httpx.MockTransport(respond)) as http:
         app = WorkClient(app_id="corp", secret_id="secret", http_client=http)
-        call = attrgetter(method)(app)
+        call = bind_route(app, method)
         for keys in ({old: value}, {new: value}, {old: value, new: value}):
             call(**required, **keys)
         with pytest.raises(ValueError, match="must match"):
@@ -132,16 +141,18 @@ def test_message_keywords_and_response_attributes_use_python_names():
         app = WorkClient(http_client=http)
         app.token_store.set("access_token", "test")
         content = {"content": "hello", "to_user": "nested key"}
-        result = app.message.send(
+        result = MessageAPI(app).send(
             to_user="member", to_party="1", msg_type="text", agent_id=7, text=content
         )
         assert result.msg_id == result.msgid == "42"
         assert result.invalid_user == "unknown"
         assert result.model_dump(exclude_unset=True) == payload
-        app.message.recall(msg_id=result.msg_id)
-        app.external_contact.message.send(to_party=[1], msg_type="text", text=content)
+        MessageAPI(app).recall(msg_id=result.msg_id)
+        ExternalContactAPI(app).message.send(
+            to_party=[1], msg_type="text", text=content
+        )
         with pytest.raises(ValueError, match="touser"):
-            app.message.send(to_user="member", touser="other")
+            MessageAPI(app).send(to_user="member", touser="other")
 
     assert requests == [
         {
@@ -166,13 +177,15 @@ def test_user_info_method_and_user_id_keyword_keep_the_official_routes():
     with httpx.Client(transport=httpx.MockTransport(respond)) as http:
         app = WorkClient(http_client=http)
         app.token_store.set("access_token", "token")
-        assert app.auth.get_user_info(code="code").user_id == "member"
-        assert app.auth.getuserinfo == app.auth.get_user_info
-        assert "user_id" in signature(app.user.get).parameters
-        app.user.get(user_id="member")
-        app.user.get(userid="member")
+        auth = AuthAPI(app)
+        assert auth.get_user_info(code="code").user_id == "member"
+        assert auth.getuserinfo == auth.get_user_info
+        users = UserAPI(app)
+        assert "user_id" in signature(users.get).parameters
+        users.get(user_id="member")
+        users.get(userid="member")
         with pytest.raises(TypeError):
-            app.user.get(user_id="member", userid="other")
+            users.get(user_id="member", userid="other")
 
     assert requests == [
         ("/cgi-bin/auth/getuserinfo", {"code": "code", "access_token": "token"}),
@@ -193,8 +206,8 @@ def test_check_in_imports_match_the_client_resource_and_response_type():
     with httpx.Client(transport=httpx.MockTransport(respond)) as http:
         app = WorkClient(http_client=http)
         app.token_store.set("access_token", "token")
-        assert isinstance(app.check_in, CheckInAPI)
-        result = app.check_in.get_check_in_option(
+        assert isinstance(CheckInAPI(app), CheckInAPI)
+        result = CheckInAPI(app).get_check_in_option(
             datetime=1700000000, user_id_list=["a"]
         )
         assert isinstance(result, GetCheckInOptionResponse)
@@ -219,14 +232,14 @@ def test_message_and_room_fields_validate_before_sending_and_keep_extensions():
             {"agentid": "7", "msgtype": "text", "touser": "a", "text": {}},
         ):
             with pytest.raises(ValidationError):
-                app.message.send(**body)
+                MessageAPI(app).send(**body)
         for rooms, flag in (("room", False), (["room"], "false"), ([1], False)):
             with pytest.raises(ValidationError):
-                app.meeting.rooms.book(
+                MeetingAPI(app).rooms.book(
                     meeting_id="m", meeting_room_id_list=rooms, subject_visible=flag
                 )
         details = {"futureName": [None, 0, False]}
-        app.meeting.rooms.book(
+        MeetingAPI(app).rooms.book(
             meetingid="m",
             meeting_room_id_list=["room"],
             subject_visible=False,

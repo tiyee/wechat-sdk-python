@@ -4,13 +4,39 @@ import json
 from contextlib import contextmanager
 from email.parser import BytesParser
 from email.policy import default
+from functools import lru_cache
+from importlib import import_module
 from inspect import getdoc, signature
 from io import BytesIO
 from operator import attrgetter
+from pkgutil import iter_modules
 
 import httpx
 
 from wechat_sdk.core import MemoryTokenStore
+
+
+@lru_cache(maxsize=None)
+def _group_modules(package):
+    return {
+        info.name.replace("_", ""): info.name
+        for info in iter_modules(import_module(package).__path__)
+    }
+
+
+def bind_route(client, route):
+    """Bind a dotted route from an API inventory to its explicit resource class."""
+    group, _, member = route.partition(".")
+    package = type(client).__module__.rpartition(".")[0] + ".api"
+    key = group.replace("_", "")
+    module = import_module(package + "." + _group_modules(package)[key])
+    resource_class = next(
+        cls
+        for name, cls in vars(module).items()
+        if name.removesuffix("API").lower() == key and isinstance(cls, type)
+    )
+    resource = resource_class(client)
+    return attrgetter(member)(resource) if member else resource
 
 
 def response_data(result):
@@ -146,7 +172,7 @@ def check_route(
     config = account_credentials(entry, kwargs)
     with mock_account(client_type, handler, **config) as client:
         group, name = entry.rsplit(".", 1)
-        api = attrgetter(group)(client)
+        api = bind_route(client, group)
         assert api.client is client
         method = getattr(api, name)
         doc_url = f"https://developers.weixin.qq.com/doc/{account}/api/{document}"

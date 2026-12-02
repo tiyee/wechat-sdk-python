@@ -1,0 +1,67 @@
+"""Check resource loading in an interpreter unaffected by pytest collection."""
+
+import subprocess
+import sys
+
+
+def test_client_startup_and_explicit_resource_imports():
+    subprocess.run([sys.executable, __file__], check=True)
+
+
+def check_imports():
+    import httpx
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    from wechat_sdk.channels import ChannelsClient
+    from wechat_sdk.core import BaseWeChatAPI
+    from wechat_sdk.miniapp import MiniAppClient
+    from wechat_sdk.official_account import OfficialAccountClient
+    from wechat_sdk.pay import PayV2Client, PayV3Client
+    from wechat_sdk.pay.aipay import X402Client, X402Credential
+    from wechat_sdk.pay.sign import MerchantCredential, PlatformCredential
+    from wechat_sdk.store import StoreClient
+    from wechat_sdk.work import WorkClient
+
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    with httpx.Client(transport=httpx.MockTransport(lambda _: None)) as http:
+        miniapp = MiniAppClient(http_client=http)
+        store = StoreClient(http_client=http)
+        pay = PayV3Client(
+            merchant=MerchantCredential("123", "A1", key),
+            platforms=[PlatformCredential("B1", key.public_key())],
+            http_client=http,
+        )
+        clients = (
+            miniapp,
+            store,
+            pay,
+            OfficialAccountClient(http_client=http),
+            ChannelsClient(http_client=http),
+            WorkClient(http_client=http),
+            PayV2Client(app_id="wx", mch_id="123", api_key="key", http_client=http),
+            X402Client(credential=X402Credential("dev", "id", key), http_client=http),
+        )
+        for client in clients:
+            assert not any(isinstance(v, BaseWeChatAPI) for v in vars(client).values())
+        assert not hasattr(store, "shop")
+        loaded = {name for name in sys.modules if name.startswith("wechat_sdk.")}
+        assert not {m for m in loaded if ".api." in m and not m.endswith("._api")}
+        assert loaded.isdisjoint(
+            {
+                "wechat_sdk.pay.frontend",
+                "wechat_sdk.pay.v2.frontend",
+                "wechat_sdk.pay.notifications",
+                "wechat_sdk.pay.aipay.x402",
+            }
+        )
+
+        from wechat_sdk.miniapp.api.user_login import UserLoginAPI
+        from wechat_sdk.pay.api import BillAPI
+
+        assert UserLoginAPI(miniapp).client is miniapp
+        assert BillAPI(pay).client is pay
+        assert "wechat_sdk.pay.api.transactions" not in sys.modules
+
+
+if __name__ == "__main__":
+    check_imports()

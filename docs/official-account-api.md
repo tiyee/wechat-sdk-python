@@ -1,6 +1,6 @@
 # 公众号接口映射
 
-订阅号和服务号均使用 `OfficialAccountClient`。表中的方法名接在客户端实例之后，例如 `client.custom_menu.create_custom_menu(...)`。点击官方英文名可查看对应账号的参数和权限要求。
+订阅号和服务号均使用 `OfficialAccountClient`。表中按 API 模块列出方法。导入对应资源类并传入 Client，例如 `CustomMenuAPI(client).create_custom_menu(...)`。点击官方英文名可查看对应账号的参数和权限要求。
 
 按中文名称浏览订阅号接口时，可查阅[分类索引](subscription-api-index.md)或[官方页面地址清单](微信订阅消息API文档地址清单.md)。
 

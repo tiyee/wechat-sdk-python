@@ -5,16 +5,19 @@ import json
 import re
 from collections import Counter
 from io import BytesIO
-from operator import attrgetter
 from pathlib import Path
 
 import httpx
 import pytest
-from account_contracts import PNG, mock_account, parts, response_data
+from account_contracts import PNG, bind_route, mock_account, parts, response_data
 from pydantic import ValidationError
 
 from wechat_sdk.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
 from wechat_sdk.store import StoreClient
+from wechat_sdk.store.api.league_head_supplier import LeagueHeadSupplier
+from wechat_sdk.store.api.shop import Shop
+from wechat_sdk.store.api.supplier import Supplier
+from wechat_sdk.store.api.talent import Talent
 from wechat_sdk.store.exceptions import StoreAPIError, StoreSystemError
 
 TESTS = Path(__file__).parent
@@ -31,7 +34,7 @@ def test_video_upload_validates_query_before_sending_file(partnum):
         StoreClient, lambda _: pytest.fail("unexpected HTTP request")
     ) as client:
         with pytest.raises(ValidationError, match="partnum"):
-            client.shop.api_mgnt.resource.video_upload_part(
+            Shop(client).api_mgnt.resource.video_upload_part(
                 video_upload_key="key", partnum=partnum, media=b"video"
             )
 
@@ -61,7 +64,9 @@ def test_inventory_matches_public_methods_and_contracts():
 
     with StoreClient() as client:
         methods = dict(
-            item for role in ROLE_COUNTS for item in walk(role, getattr(client, role))
+            item
+            for role in ROLE_COUNTS
+            for item in walk(role, bind_route(client, role))
         )
     assert Counter(name.split(".")[0] for name in methods) == ROLE_COUNTS
     assert len({name.rsplit(".", 1)[0] for name in methods}) == 76
@@ -117,7 +122,7 @@ def test_store_request(route):
         args.pop("appid", None)
     args = {k: BytesIO(PNG) if v == "@file" else v for k, v in args.items()}
     with mock_account(StoreClient, handler) as client:
-        assert response_data(attrgetter(route["method"])(client)(**args)) == response
+        assert response_data(bind_route(client, route["method"])(**args)) == response
     assert len(requests) == 1
 
 
@@ -145,7 +150,7 @@ def test_talent_commission_and_window():
         return httpx.Response(200, json=next(responses))
 
     with mock_account(StoreClient, handler) as client:
-        orders = client.talent.order
+        orders = Talent(client).order
         page = orders.get_order_list(page_size=1, create_time_gt=1, create_time_lt=100)
         orders.get_order_list(page_size=1, next_key=page.next_key)
         order = page.order_list[0]
@@ -164,7 +169,7 @@ def test_talent_commission_and_window():
         with pytest.raises(WeChatAPIError) as exc:
             orders.get_order_detail(**order.model_dump(exclude_unset=True))
         assert exc.value.code == 10001
-        window = client.talent.window
+        window = Talent(client).window
         product_id = window.get_product_list(page_size=1).products[0].product_id
         assert (
             window.get_product_detail(product_id=str(product_id)).product.product_id
@@ -209,7 +214,7 @@ def test_url_uploads(method, query, body):
         return httpx.Response(200, json={"media_id": "media"})
 
     with mock_account(StoreClient, handler) as client:
-        assert attrgetter(method)(client)(**query, **body).media_id == "media"
+        assert bind_route(client, method)(**query, **body).media_id == "media"
 
 
 def test_media_download_and_error():
@@ -225,7 +230,7 @@ def test_media_download_and_error():
         )
 
     with mock_account(StoreClient, handler) as client:
-        get = client.shop.api_mgnt.resource.get_data_by_media_id
+        get = Shop(client).api_mgnt.resource.get_data_by_media_id
         assert get(media_id="media") == PNG
         with pytest.raises(StoreAPIError) as exc:
             get(media_id="bad")
@@ -252,7 +257,7 @@ def test_download_url_is_checked_before_returning(url):
 
     with mock_account(StoreClient, handler) as client:
         with pytest.raises(WeChatTransportError, match="download URL"):
-            client.shop.mini_and_store.basic.get_download_url(
+            Shop(client).mini_and_store.basic.get_download_url(
                 openid="buyer", order_id="O1"
             )
 
@@ -277,7 +282,7 @@ def test_write_and_token_issuance_are_sent_once(method, kwargs):
 
     with mock_account(StoreClient, fail, max_retries=3) as client:
         with pytest.raises(WeChatTransportError):
-            attrgetter(method)(client)(**kwargs)
+            bind_route(client, method)(**kwargs)
     assert len(calls) == 1
 
 
@@ -297,15 +302,15 @@ def test_merchant_assigns_order_and_supplier_fulfils_with_own_token():
         merchant.token_store.set("access_token", "shop-token")
         supplier.token_store.set("access_token", "supplier-token")
         items = [{"spu_id": "P1", "sku_id": "S1", "product_cnt": 1}]
-        merchant.shop.supplier.order.dropship_assign(
+        Shop(merchant).supplier.order.dropship_assign(
             order_id="O1", supplier_appid="supplier-id", dropship_product_list=items
         )
-        orders = supplier.supplier.dropship.dropship_order
+        orders = Supplier(supplier).dropship.dropship_order
         order_id = orders.dropship_list(
             shop_appid="shop-id", status=0
         ).ds_order_id_list[0]
         orders.dropship_get(ds_order_id=order_id)
-        shipping = supplier.supplier.delivery.shipping
+        shipping = Supplier(supplier).delivery.shipping
         package = {
             "delivery_id": "YD",
             "waybill_id": "W1",
@@ -386,7 +391,7 @@ def test_product_upload_category_and_stock(tmp_path):
         return httpx.Response(200, json={"data": {"normal_stock_num": 3}})
 
     with mock_account(StoreClient, handler) as client:
-        shop = client.shop
+        shop = Shop(client)
         for source in (path, image, PNG):
             uploaded = shop.api_mgnt.resource.img_upload_v2(
                 upload_type=0, scene_type=0, media=source
@@ -420,7 +425,7 @@ def test_shop_coupon_creation_and_lookup():
         return httpx.Response(200, json={"coupon": {"coupon_id": "C1", "status": 2}})
 
     with mock_account(StoreClient, handler) as client:
-        coupon = client.shop.coupon
+        coupon = Shop(client).coupon
         result = coupon.create_coupon(
             type=2,
             name="店铺券",
@@ -453,7 +458,7 @@ def test_agency_promotes_cooperative_product_for_a_talent():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(StoreClient, handler, app_id="agency") as client:
-        agency = client.league_head_supplier
+        agency = LeagueHeadSupplier(client)
         item = agency.open_talent.get_shop.get_cooperative_item_list(
             commission_type=1, page_size=1
         ).list[0]
@@ -515,7 +520,7 @@ def test_role_uses_its_accounts_credentials_for_quota(group):
     with mock_account(
         StoreClient, handler, app_id=role, secret_id=f"{role}-secret"
     ) as client:
-        api = attrgetter(group)(client)
+        api = bind_route(client, group)
         client.token_store.set("access_token", api.get_access_token().access_token)
         assert api.get_api_quota(cgi_path="/cgi-bin/token").quota.daily_limit == 2000
         api.clear_quota()
@@ -558,7 +563,7 @@ def test_store_quota_encryption_and_unsigned_response():
         StoreClient(encryption=platform_config) as platform,
         mock_account(StoreClient, handler, encryption=config) as client,
     ):
-        assert client.shop.api_mgnt.common.get_api_quota(
+        assert Shop(client).api_mgnt.common.get_api_quota(
             cgi_path="/cgi-bin/token"
         ).model_dump(exclude_unset=True) == {"quota": {"daily_limit": 123}}
     with mock_account(
@@ -567,7 +572,7 @@ def test_store_quota_encryption_and_unsigned_response():
         encryption=config,
     ) as client:
         with pytest.raises(WeChatTransportError):
-            client.talent.basics.clear_quota()
+            Talent(client).basics.clear_quota()
 
 
 @pytest.mark.parametrize(
@@ -590,7 +595,7 @@ def test_media_links_are_bound_to_their_resource(method, args, response):
         StoreClient, lambda _: httpx.Response(200, json=response)
     ) as client:
         with pytest.raises(WeChatTransportError, match="download URL"):
-            attrgetter(method)(client)(**args)
+            bind_route(client, method)(**args)
 
 
 def test_custom_file_upload_preserves_filename_and_mime_type():
@@ -608,7 +613,7 @@ def test_custom_file_upload_preserves_filename_and_mime_type():
 
     with mock_account(StoreClient, handler) as client:
         with BytesIO(b"CAD data") as stream:
-            result = client.shop.mini_and_store.basic.upload_ec(
+            result = Shop(client).mini_and_store.basic.upload_ec(
                 upload_type=0,
                 openid="buyer",
                 file=("drawing.dwg", stream, "application/acad"),
@@ -627,7 +632,7 @@ def test_talent_product_pagination_and_list_to_detail():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(StoreClient, handler) as client:
-        window = client.talent.window
+        window = Talent(client).window
         for kwargs in (
             {"page_size": 1, "page_index": 1, "last_buffer": "cursor"},
             {"page_size": 500, "page_index": 21},
@@ -654,7 +659,7 @@ def test_blindbox_multiple_items_on_wire():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(StoreClient, handler) as client:
-        client.shop.channels_shop_order.set_blind_box_item(
+        Shop(client).channels_shop_order.set_blind_box_item(
             order_id="order", item_list=items
         )
 
@@ -673,7 +678,7 @@ def test_order_list_ids_can_be_used_in_all_three_numeric_update_requests():
         )
 
     with mock_account(StoreClient, respond) as client:
-        api = client.shop.channels_shop_order
+        api = Shop(client).channels_shop_order
         page = api.get_order_list(
             update_time_range={"start_time": 0, "end_time": 604800}
         )
@@ -704,7 +709,7 @@ def test_shop_order_list_validates_time_ranges(ranges):
         StoreClient, lambda _: pytest.fail("unexpected request")
     ) as client:
         with pytest.raises(ValidationError):
-            client.shop.channels_shop_order.get_order_list(**ranges)
+            Shop(client).channels_shop_order.get_order_list(**ranges)
 
 
 def test_shop_and_supplier_share_category_models_and_keep_original_imports():
