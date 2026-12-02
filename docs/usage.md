@@ -8,7 +8,6 @@
 | 公众号（订阅号、服务号） | `from wechat_sdk.official_account import OfficialAccountClient` |
 | 微信小店 | `from wechat_sdk.store import StoreClient` |
 | 视频号 | `from wechat_sdk.channels import ChannelsClient` |
-| 微信开放平台（通用 HTTP 请求） | `from wechat_sdk.open_platform import OpenPlatformClient` |
 | 企业微信 | `from wechat_sdk.work import WorkClient, WorkCustomizedClient, WorkThirdPartyClient, WorkProviderClient` |
 | 微信支付 | `from wechat_sdk.pay import PayV2Client, PayV3Client` |
 | x402 支付 | `from wechat_sdk.pay.aipay import X402Client` |
@@ -16,8 +15,6 @@
 每个客户端对应一个调用账号。业务 API 从对应模块导入，构造时传入该账号的 Client。小程序、公众号、视频号和微信小店使用该账号的 `app_id` 和 `secret_id` 初始化。首次调用需要全局凭据的接口时，客户端自动获取并缓存 `access_token`，在临近到期时续取。需要读取当前凭据时，调用 `client.get_access_token()`。
 
 调用 `client.invalidate_access_token()` 可立即清除该账号的全局凭据缓存。下一次需要凭据时，客户端按正常流程向微信获取 token。微信对 SDK 附加的 token 返回 `40001`、`40014` 或 `42001` 时，SDK 会作废与本次请求匹配的缓存，并将原始错误交给调用方，由业务决定是否重试。该操作只清理配置的 TokenStore，微信仍可能返回相同的有效 token。
-
-开放平台使用 `OpenPlatformClient.request()`。由接入方接收并保存 `component_verify_ticket`，向微信换取并维护 `component_access_token` 及授权方凭据。第三方平台接口需要 `component_access_token` 时，使用 `params={"component_access_token": token}` 并传 `inject_access_token=False`。代公众号或小程序调用时，可将对应账号的授权方 token 提供给该业务客户端。
 
 通过 `token_store.set("access_token", token)` 注入外部凭据时，每个账号应使用独立的存储命名空间。仅依赖外部供证的应用需要在失效后写入新 token。跨进程共享自定义存储时，可实现 `discard_if_equal(key, value)` 原子比较并删除旧值，避免延迟到达的错误响应清除新凭据。仅实现 `get` 和 `set` 的存储也可使用，SDK 会比对当前值并写入空字符串表示失效。
 

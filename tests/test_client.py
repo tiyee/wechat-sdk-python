@@ -5,36 +5,18 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-from wechat_sdk import WeChatAPIError, WeChatTransportError
+from wechat_sdk import WeChatTransportError
 from wechat_sdk.core import MemoryTokenStore
 from wechat_sdk.official_account import OfficialAccountClient
 from wechat_sdk.official_account.api.api_manage import APIManageAPI
 from wechat_sdk.official_account.api.base import BaseAPI
 from wechat_sdk.official_account.api.custom_menu import CustomMenuAPI
-from wechat_sdk.open_platform import OpenPlatformClient
 
 
 def make_client(handler):
     return httpx.Client(
         base_url="https://api.weixin.qq.com/", transport=httpx.MockTransport(handler)
     )
-
-
-def test_request_passes_parameters_and_returns_json():
-    def handler(request):
-        assert request.url.path == "/example"
-        assert request.url.params["access_token"] == "test-token"
-        return httpx.Response(200, json={"errcode": 0, "value": "ok"})
-
-    with make_client(handler) as http_client:
-        with OpenPlatformClient(http_client=http_client) as client:
-            assert client.request(
-                "GET", "/example", params={"access_token": "test-token"}
-            ) == {
-                "errcode": 0,
-                "value": "ok",
-            }
-        assert not http_client.is_closed
 
 
 @pytest.mark.parametrize("code", [0, "0"])
@@ -47,43 +29,6 @@ def test_success_preserves_original_errcode(code):
             )
             == payload
         )
-
-
-@pytest.mark.parametrize(
-    ("wire_code", "expected"),
-    [(40001, 40001), ("40001", 40001), ("-1", -1), ("INVALID", "INVALID")],
-)
-def test_api_error_exposes_code_and_message(wire_code, expected):
-    with make_client(
-        lambda request: httpx.Response(
-            200, json={"errcode": wire_code, "errmsg": "bad token"}
-        )
-    ) as http_client:
-        with pytest.raises(WeChatAPIError) as exc:
-            OpenPlatformClient(http_client=http_client).request("GET", "/example")
-    assert exc.value.code == expected
-    assert exc.value.message == "bad token"
-
-
-@pytest.mark.parametrize(
-    "response",
-    [
-        httpx.Response(500),
-        httpx.Response(200, text="invalid"),
-        httpx.Response(200, json=[]),
-    ],
-)
-def test_invalid_responses_raise_transport_error(response):
-    with make_client(lambda request: response) as http_client:
-        with pytest.raises(WeChatTransportError):
-            OpenPlatformClient(http_client=http_client).request("GET", "/example")
-
-
-def test_owned_client_is_closed():
-    client = OpenPlatformClient()
-    with client:
-        pass
-    assert client._client.is_closed
 
 
 @pytest.mark.parametrize("failure", ["HTTP 503", "ReadTimeout"])
@@ -230,72 +175,3 @@ def test_api_class_selects_the_domain_and_rejects_url_overrides():
             with pytest.raises(ValueError):
                 client.request("GET", path)
     assert seen == ["https://custom.test/cgi-bin/getcallbackip?access_token=stored"]
-
-
-def test_request_passes_response_and_context_to_result_handler():
-    class RecordingClient(OpenPlatformClient):
-        def _handle_result(
-            self, res, method=None, url=None, result_processor=None, **kwargs
-        ):
-            seen.append((res, method, url.path, result_processor))
-            return super()._handle_result(res, method, url, result_processor, **kwargs)
-
-    seen = []
-    response = httpx.Response(200, json={"value": 42})
-    with make_client(lambda _: response) as http:
-        client = RecordingClient(http_client=http)
-
-        def processor(data):
-            return data["value"]
-
-        assert client.request("GET", "/example", result_processor=processor) == 42
-    assert seen == [(response, "GET", "/example", processor)]
-
-
-def test_result_processor_only_receives_successful_download_after_retry():
-    attempts = []
-    received = []
-    responses = iter(
-        [
-            httpx.Response(503),
-            httpx.Response(200, content=b"file"),
-            httpx.Response(200, json={"errcode": 40001}),
-        ]
-    )
-
-    def respond(request):
-        attempts.append(request)
-        return next(responses)
-
-    with make_client(respond) as http:
-        client = OpenPlatformClient(http_client=http, max_retries=2)
-        assert (
-            client.request(
-                "GET", "/file", allow_binary=True, result_processor=received.append
-            )
-            is None
-        )
-        with pytest.raises(WeChatAPIError):
-            client.request(
-                "GET", "/file", allow_binary=True, result_processor=received.append
-            )
-    assert received == [b"file"]
-    assert len(attempts) == 3
-
-
-def test_processor_exception_does_not_replay_successful_request():
-    from wechat_sdk import WeChatNetworkError
-
-    calls = []
-    error = WeChatNetworkError("processor failed")
-
-    def fail(data):
-        calls.append(data)
-        raise error
-
-    with make_client(lambda _: httpx.Response(200, json={})) as http:
-        client = OpenPlatformClient(http_client=http, max_retries=2)
-        with pytest.raises(WeChatNetworkError) as caught:
-            client.request("GET", "/example", result_processor=fail)
-    assert caught.value is error
-    assert calls == [{}]

@@ -45,7 +45,6 @@ jobs:
           from wechat_sdk.miniapp.api.virtual_payment.orders import OrdersAPI
           from wechat_sdk.miniapp.models.virtual_payment.orders import CurrencyPayRequest
           from wechat_sdk.official_account import OfficialAccountClient
-          from wechat_sdk.open_platform import OpenPlatformClient
           from wechat_sdk.pay import PayV2Client, PayV3Client
           from wechat_sdk.pay.aipay import X402Client
           from wechat_sdk.store import StoreClient

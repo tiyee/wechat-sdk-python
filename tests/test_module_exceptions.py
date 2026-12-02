@@ -29,12 +29,6 @@ from wechat_sdk.official_account.exceptions import (
     OfficialAccountSystemError,
     OfficialAccountTransportError,
 )
-from wechat_sdk.open_platform import OpenPlatformClient
-from wechat_sdk.open_platform.exceptions import (
-    OpenPlatformAPIError,
-    OpenPlatformSystemError,
-    OpenPlatformTransportError,
-)
 from wechat_sdk.store import StoreClient
 from wechat_sdk.store.exceptions import (
     StoreAPIError,
@@ -58,12 +52,6 @@ from wechat_sdk.work.exceptions import WorkAPIError, WorkSystemError, WorkTransp
         (ChannelsClient, ChannelsAPIError, ChannelsTransportError, ChannelsSystemError),
         (StoreClient, StoreAPIError, StoreTransportError, StoreSystemError),
         (WorkClient, WorkAPIError, WorkTransportError, WorkSystemError),
-        (
-            OpenPlatformClient,
-            OpenPlatformAPIError,
-            OpenPlatformTransportError,
-            OpenPlatformSystemError,
-        ),
     ],
 )
 def test_module_errors_preserve_business_and_http_details(
@@ -232,55 +220,6 @@ def test_only_network_failures_consume_the_retry_budget(outcome, error, expected
         with pytest.raises(error):
             client.request("GET", "/example", inject_access_token=False)
     assert len(calls) == expected_calls
-
-
-def test_client_exception_supports_explicit_http_context():
-    with OpenPlatformClient() as client:
-        request = httpx.Request(
-            "POST", "https://example.test/?access_token=private-token"
-        )
-        response = httpx.Response(400, request=request)
-        error = ClientException(
-            err_code=42,
-            err_msg="invalid argument",
-            client=client,
-            request=request,
-            response=response,
-        )
-        assert (
-            (error.errcode, error.errmsg)
-            == (error.err_code, error.err_msg)
-            == (error.code, error.message)
-            == (42, "invalid argument")
-        )
-        assert ClientException(errcode=42, errmsg="invalid argument").code == 42
-        assert error.client is client
-        assert error.request is request
-        assert error.response is response
-        assert error.status_code == 400
-        assert "private-token" not in str(error)
-
-
-def test_network_exception_keeps_final_request_without_a_response():
-    sent = []
-
-    def timeout(request):
-        sent.append(request)
-        raise httpx.ReadTimeout("response lost", request=request)
-
-    with httpx.Client(transport=httpx.MockTransport(timeout)) as http:
-        client = OpenPlatformClient(http_client=http, max_retries=1)
-        with pytest.raises(WeChatNetworkError) as caught:
-            client.request("GET", "/example")
-    assert len(sent) == 2
-    assert caught.value.client is client
-    assert caught.value.request is sent[-1]
-    assert (
-        caught.value.response
-        is caught.value.status_code
-        is caught.value.errcode
-        is None
-    )
 
 
 def test_standalone_error_response_without_request():

@@ -167,7 +167,7 @@ event = notifications.parse(headers, raw_body, scenario="partner_payment")
 | 企业微信 | [自建、代开发、第三方及服务商配置](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#企业微信) | [服务端接口和权限](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/work-api.md) |
 | 微信支付与 x402 | [Native 下单](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#微信支付) · [服务商收款](#微信支付-v3-服务商收款) · [支付接入示例](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/pay.md) | [支付接口与普通商户产品目录](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/pay-api.md) |
 
-开放平台提供通用 HTTP 客户端，第三方平台票据及授权方凭据由接入方维护。各业务的导入方式见[客户端列表](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#选择客户端)。接入时可查阅[返回值与异常](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#返回值与异常)、[凭据与通信加密](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#凭据与通信加密)及[调用尚未封装的接口](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#调用尚未封装的接口)。
+各业务的导入方式见[客户端列表](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#选择客户端)。接入时可查阅[返回值与异常](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#返回值与异常)、[凭据与通信加密](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#凭据与通信加密)及[调用尚未封装的接口](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#调用尚未封装的接口)。
 
 ## 回调
 
