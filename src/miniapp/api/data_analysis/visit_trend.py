@@ -1,7 +1,7 @@
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.data_analysis.visit_trend import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.data_analysis.visit_trend import (
     GetDailyVisitTrendRequest,
     GetDailyVisitTrendResponse,
     GetMonthlyVisitTrendRequest,

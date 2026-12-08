@@ -3,18 +3,22 @@ from typing import Any, Callable, Optional, Union, overload
 
 import httpx
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import fields
-from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource, xml_positive_int
-from wechat_sdk.pay.v2.models.mm_pay_mkt_transfers import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ...._resource import fields
+from ..._resource import (
+    DecodedT,
+    ResultT,
+    V2Resource,
+    xml_positive_int,
+)
+from ...models.mm_pay_mkt_transfers import (
     GetHbInfoResponse,
     SendRedPackResponse,
 )
-from wechat_sdk.pay.v2.models.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
+from ...models.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
     WorkRedPackQueryResponse,
 )
-
 from .promotion import PromotionAPI
 
 
@@ -243,11 +247,17 @@ class MmPayMktTransfersAPI(V2Resource):
 
         该接口用于向企业成员发放企业红包。
 
+        :param mch_bill_no: 商户生成的红包订单号，用于标识本次发放。
         :type mch_bill_no: str
+        :param re_open_id: 领取红包的员工在应用下的 OpenID。
         :type re_open_id: str
+        :param total_amount: 本次红包的金额，单位为分。
         :type total_amount: Union[int, str]
+        :param wishing: 向领取红包的员工展示的祝福语。
         :type wishing: str
+        :param act_name: 此次发放款项的项目名称。
         :type act_name: str
+        :param remark: 发放红包的备注信息。
         :type remark: str
         :param sender_name: 个人名义发放时使用的发送者名称，与 agent_id 互斥。
         :type sender_name: Optional[str]
@@ -255,6 +265,7 @@ class MmPayMktTransfersAPI(V2Resource):
         :type agent_id: Optional[Union[int, str]]
         :param scene_id: 红包场景，金额低于 100 分或高于 20000 分时必填。
         :type scene_id: Optional[str]
+        :param options: 按微信支付 V2 协议字段名传入的其他业务参数。
         :type options: Union[int, str]
         :returns: SendRedPackResponse 对象，包含商户订单号、收款人和金额。
         :rtype: SendRedPackResponse
@@ -298,6 +309,7 @@ class MmPayMktTransfersAPI(V2Resource):
 
         该接口用于查询企业红包订单的领取状态。
 
+        :param mch_bill_no: 商户生成的红包订单号，用于标识本次发放。
         :type mch_bill_no: str
         :returns: WorkRedPackQueryResponse 对象，包含红包单号和状态。
         :rtype: WorkRedPackQueryResponse

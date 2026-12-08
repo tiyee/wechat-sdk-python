@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.city_service.medical_assistant import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.city_service.medical_assistant import (
     CityServiceSendChannelMsgRequest,
     StatusResponse,
 )
@@ -24,7 +24,7 @@ class MedicalAssistantAPI(MiniAppAPI):
     ) -> StatusResponse:
         """接口英文名：cityservice_sendchannelmsg
 
-        该接口用于消息推送接口。
+        该接口用于根据就医业务状态向指定用户推送就医助手消息。
 
         :param status: 消息子状态(如：1501001-预约挂号成功通知)。
         :type status: int

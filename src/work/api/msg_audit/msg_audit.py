@@ -1,10 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.msg_audit.group_chat import GroupChatAPI
-from wechat_sdk.work.models.msg_audit.msg_audit import (
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.msg_audit.msg_audit import (
     CheckRoomAgreeBody,
     CheckRoomAgreeResponse,
     CheckSingleAgreeBody,
@@ -13,6 +11,8 @@ from wechat_sdk.work.models.msg_audit.msg_audit import (
     GetPermitUserListResponse,
     GetRobotInfoResponse,
 )
+from .. import WorkAPI
+from .group_chat import GroupChatAPI
 
 
 class MsgAuditAPI(WorkAPI):
@@ -88,6 +88,7 @@ class MsgAuditAPI(WorkAPI):
 
         该接口用于获取会话内容。
 
+        :param robot_id: 会话存档记录中要查询的机器人 ID。
         :type robot_id: str
         :returns: GetRobotInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetRobotInfoResponse

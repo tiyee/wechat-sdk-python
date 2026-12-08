@@ -1,14 +1,14 @@
 # Generated from src/work/api/pstn_cc.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.pstn_cc import (
+from ...core.responses import response_parser
+from ..models.pstn_cc import (
     CallBody,
     CallResponse,
     GetStatesBody,
     GetStatesResponse,
 )
+from . import WorkAPI
 
 
 class PstnCcAPI(WorkAPI):

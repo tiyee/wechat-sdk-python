@@ -1,12 +1,11 @@
 from typing import TYPE_CHECKING
 
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-
+from ...base_api import MiniAppAPI
 from .safety_control_capability import SafetyControlCapabilityAPI
 from .sec_check import SecCheckAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.miniapp.client import MiniAppClient
+    from ...client import MiniAppClient
 
 
 class SecCenterAPI(MiniAppAPI):

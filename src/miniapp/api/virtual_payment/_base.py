@@ -1,4 +1,4 @@
-from wechat_sdk.miniapp.base_api import MiniAppAPI
+from ...base_api import MiniAppAPI
 
 
 class VirtualPaymentGroupAPI(MiniAppAPI):

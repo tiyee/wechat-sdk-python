@@ -1,12 +1,10 @@
 # Generated from src/work/api/oa/meeting_room/meeting_room.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.oa.meeting_room.book_info import BookInfoAPI
-from wechat_sdk.work.models.oa.meeting_room.meeting_room import (
+from .....core.models import StatusResponse
+from .....core.responses import response_parser
+from ...._field_names import wire_body
+from ....models.oa.meeting_room.meeting_room import (
     AddBody,
     AddResponse,
     BookBody,
@@ -23,6 +21,8 @@ from wechat_sdk.work.models.oa.meeting_room.meeting_room import (
     ListBody,
     ListResponse,
 )
+from ... import WorkAPI
+from .book_info import BookInfoAPI
 
 
 class MeetingRoomAPI(WorkAPI):

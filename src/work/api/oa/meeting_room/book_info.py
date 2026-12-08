@@ -1,8 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.oa.meeting_room.book_info import GetBody, GetResponse
+from .....core.responses import response_parser
+from ....models.oa.meeting_room.book_info import GetBody, GetResponse
+from ... import WorkAPI
 
 
 class BookInfoAPI(WorkAPI):

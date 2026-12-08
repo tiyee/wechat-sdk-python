@@ -1,11 +1,11 @@
 # Generated from src/work/api/chat_data.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import Upload, WorkAPI
-from wechat_sdk.work.models.chat_data import (
+from ...core.models import JSONValue, StatusResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.chat_data import (
     AsyncProgramResultBody,
     AsyncProgramResultResponse,
     AsyncProgramTaskBody,
@@ -28,7 +28,8 @@ from wechat_sdk.work.models.chat_data import (
     SyncCallProgramBody,
     SyncCallProgramResponse,
 )
-from wechat_sdk.work.models.multipart import MediaUploadResponse
+from ..models.multipart import MediaUploadResponse
+from . import Upload, WorkAPI
 
 
 class ChatDataAPI(WorkAPI):
@@ -325,12 +326,17 @@ class ChatDataAPI(WorkAPI):
             result_processor=response_parser(SyncCallProgramResponse),
         )
 
-    async def upload_media(self, *, type: str, media: Upload) -> MediaUploadResponse:
+    @renamed_keywords(type="media_type")
+    async def upload_media(
+        self, *, media_type: str, media: Upload
+    ) -> MediaUploadResponse:
         """接口英文名：upload_media
 
         该接口用于上传临时文件到专区。
 
-        :type type: str
+        :param media_type: 上传素材的类型，按此接口支持的微信素材类型填写。
+        :type media_type: str
+        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
         :type media: Upload
         :returns: MediaUploadResponse 对象，保留微信返回的业务字段。
         :rtype: MediaUploadResponse
@@ -339,7 +345,7 @@ class ChatDataAPI(WorkAPI):
         """
         return await self._upload(
             "/cgi-bin/chatdata/upload_media",
-            params={"type": type},
+            params={"type": media_type},
             media=media,
             result_processor=response_parser(MediaUploadResponse),
         )

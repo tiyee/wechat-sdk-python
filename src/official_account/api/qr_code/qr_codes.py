@@ -2,15 +2,13 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.qr_code.qr_codes import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.qr_code.qr_codes import (
     CreateQRCodeRequest,
     CreateQrCodeResponse,
 )
-
-from ....core.request import JSON
-from ...base_api import OfficialAccountAPI
 
 
 class QRCodesAPI(OfficialAccountAPI):

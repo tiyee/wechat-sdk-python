@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.external_contact.moment_strategy import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.external_contact.moment_strategy import (
     CreateBody,
     CreateResponse,
     DelBody,
@@ -16,6 +15,7 @@ from wechat_sdk.work.models.external_contact.moment_strategy import (
     ListBody,
     ListResponse,
 )
+from .. import WorkAPI
 
 
 class MomentStrategyAPI(WorkAPI):

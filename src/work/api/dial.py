@@ -1,9 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.dial import GetDialRecordBody, GetDialRecordResponse
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.dial import GetDialRecordBody, GetDialRecordResponse
+from . import WorkAPI
 
 
 class DialAPI(WorkAPI):

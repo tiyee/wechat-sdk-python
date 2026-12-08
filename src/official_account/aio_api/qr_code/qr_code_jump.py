@@ -3,10 +3,9 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.qr_code.qr_code_jump import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.qr_code.qr_code_jump import (
     QrCodeJumpAddRequest,
     QrCodeJumpDeleteRequest,
     QrCodeJumpGetRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.official_account.models.qr_code.qr_code_jump import (
     QrCodeJumpPublishRequest,
     StatusResponse,
 )
+from .._base import OfficialAccountAPI
 
 
 class QRCodeJumpAPI(OfficialAccountAPI):

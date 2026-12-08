@@ -1,11 +1,10 @@
 # Generated from src/work/api/license.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.license import (
+from ...core.models import StatusResponse
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.license import (
     ActiveAccountBody,
     ActiveAccountByTypeBody,
     BatchActiveAccountBody,
@@ -54,6 +53,7 @@ from wechat_sdk.work.models.license import (
     SupportPolicyQueryBody,
     SupportPolicyQueryResponse,
 )
+from . import WorkAPI
 
 
 class LicenseAPI(WorkAPI):

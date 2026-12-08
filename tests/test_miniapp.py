@@ -19,25 +19,25 @@ from account_contracts import (
 )
 from pydantic import ValidationError
 
-from wechat_sdk.core import WeChatAPIError, WeChatTransportError
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.api.b2b import B2BAPI
-from wechat_sdk.miniapp.api.charge import ChargeAPI
-from wechat_sdk.miniapp.api.cloud_base import CloudBaseAPI
-from wechat_sdk.miniapp.api.img_ocr import ImgOcrAPI
-from wechat_sdk.miniapp.api.immediate_delivery import ImmediateDeliveryAPI
-from wechat_sdk.miniapp.api.kf_mgnt import KfMgntAPI
-from wechat_sdk.miniapp.api.mini_drama import MiniDramaAPI
-from wechat_sdk.miniapp.api.mp_message_management import MpMessageManagementAPI
-from wechat_sdk.miniapp.api.open_api_mgnt import OpenApiMgntAPI
-from wechat_sdk.miniapp.api.plugin_management import PluginManagementAPI
-from wechat_sdk.miniapp.api.qr_code_link import QrCodeLinkAPI
-from wechat_sdk.miniapp.api.sec_center import SecCenterAPI
-from wechat_sdk.miniapp.api.user_info import UserInfoAPI
-from wechat_sdk.miniapp.api.user_login import UserLoginAPI
-from wechat_sdk.miniapp.api.virtual_payment import VirtualPaymentAPI
-from wechat_sdk.miniapp.api.wx_service_market import WxServiceMarketAPI
-from wechat_sdk.miniapp.events import Callback, parse_event
+from wechat_sdk_python.core import WeChatAPIError, WeChatTransportError
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.api.b2b import B2BAPI
+from wechat_sdk_python.miniapp.api.charge import ChargeAPI
+from wechat_sdk_python.miniapp.api.cloud_base import CloudBaseAPI
+from wechat_sdk_python.miniapp.api.img_ocr import ImgOcrAPI
+from wechat_sdk_python.miniapp.api.immediate_delivery import ImmediateDeliveryAPI
+from wechat_sdk_python.miniapp.api.kf_mgnt import KfMgntAPI
+from wechat_sdk_python.miniapp.api.mini_drama import MiniDramaAPI
+from wechat_sdk_python.miniapp.api.mp_message_management import MpMessageManagementAPI
+from wechat_sdk_python.miniapp.api.open_api_mgnt import OpenApiMgntAPI
+from wechat_sdk_python.miniapp.api.plugin_management import PluginManagementAPI
+from wechat_sdk_python.miniapp.api.qr_code_link import QrCodeLinkAPI
+from wechat_sdk_python.miniapp.api.sec_center import SecCenterAPI
+from wechat_sdk_python.miniapp.api.user_info import UserInfoAPI
+from wechat_sdk_python.miniapp.api.user_login import UserLoginAPI
+from wechat_sdk_python.miniapp.api.virtual_payment import VirtualPaymentAPI
+from wechat_sdk_python.miniapp.api.wx_service_market import WxServiceMarketAPI
+from wechat_sdk_python.miniapp.events import Callback, parse_event
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SERVER = "https://developers.weixin.qq.com/miniprogram/dev/server/"
@@ -591,7 +591,7 @@ def test_media_details_require_media_info_in_business_response():
 
 
 def test_pre_add_order_fees_preserve_distinct_wire_fields():
-    from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_business import (
+    from wechat_sdk_python.miniapp.models.immediate_delivery.deliver_by_business import (
         PreAddOrderResponse,
     )
 
@@ -623,7 +623,9 @@ def test_ocr_accepts_remote_image_without_an_upload(operation):
 
 def test_media_check_callback_correlates_with_submitted_task(monkeypatch):
     timestamp = "1700000000"
-    monkeypatch.setattr("wechat_sdk.core._callback.time.time", lambda: int(timestamp))
+    monkeypatch.setattr(
+        "wechat_sdk_python.core._callback.time.time", lambda: int(timestamp)
+    )
     payload = {
         "Event": "wxa_media_check",
         "trace_id": "task-id",
@@ -684,8 +686,8 @@ def test_authorize_drama_requires_recipient_and_preserves_array():
 
 
 def test_bind_transfer_account_preserves_legacy_python_name_and_wire_spelling():
-    from wechat_sdk.miniapp.api.virtual_payment import VirtualPaymentAPI
-    from wechat_sdk.miniapp.models.virtual_payment import (
+    from wechat_sdk_python.miniapp.api.virtual_payment import VirtualPaymentAPI
+    from wechat_sdk_python.miniapp.models.virtual_payment import (
         BindTransferAccountRequest,
         BindTransferAccoutRequest,
     )

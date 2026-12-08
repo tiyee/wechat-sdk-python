@@ -6,13 +6,12 @@ from typing import Callable, Mapping, Optional
 
 import httpx
 
-from wechat_sdk.core.responses import ResultT
-
 from .._account_client import AccountTokenSession
 from ..core import MemoryTokenStore, TokenStore
 from ..core._callback import DEFAULT_CALLBACK_MAX_SKEW_SECONDS
 from ..core.crypto import APIEncryption, EncryptionConfig, _APIEncryptionMixin
 from ..core.request import JSON, RequestParser, parse_body
+from ..core.responses import ResultT
 from .base_api import MiniAppAPI
 from .events import Callback
 from .exceptions import MiniAppAPIError, MiniAppNetworkError, MiniAppSystemError
@@ -77,8 +76,25 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
             token_store=token_store if token_store is not None else MemoryTokenStore(),
             max_retries=max_retries,
         )
-        self.response_decoder = ResponseDecoder(self)
-        self.result_processor = ResultProcessor(self)
+        self.response_decoder = ResponseDecoder()
+        self.result_processor = ResultProcessor(self.system_error)
+
+    def _check_response_error(self, path, data, status, *, managed_token=None):
+        super()._check_response_error(path, data, status, managed_token=managed_token)
+        if path.startswith("/cgi-bin/express/local/"):
+            self._check_error_code(
+                data.get("resultcode", 0),
+                data.get("resultmsg", ""),
+                status,
+            )
+        elif path == "/cityservice/getmsgrelation":
+            self._check_error_code(
+                data.get("err_code", 0), data.get("err_msg", ""), status
+            )
+        elif path.startswith("/marketing/"):
+            message = data.get("errmsg") or data.get("message", "")
+            for field in ("ret", "code"):
+                self._check_error_code(data.get(field, 0), message, status)
 
     @staticmethod
     def _session_signature(session_key: Optional[str], signature: Optional[str]) -> str:

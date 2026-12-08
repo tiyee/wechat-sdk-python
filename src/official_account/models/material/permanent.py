@@ -2,9 +2,9 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.core.models.account import MediaTypeParams as MediaTypeParams
+from ....core.models import BaseRequest, BaseResponse, JSONNumber
+from ....core.models import StatusResponse as StatusResponse
+from ....core.models.account import MediaTypeParams as MediaTypeParams
 
 
 class AddMaterialDescription(BaseRequest):

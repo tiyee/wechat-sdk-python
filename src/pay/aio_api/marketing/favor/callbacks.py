@@ -1,10 +1,10 @@
 # Generated from src/pay/api/marketing/favor/callbacks.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.marketing.favor.callbacks import (
+from .....core.request import parse_query, validate_request
+from .....core.responses import response_parser
+from ...._resource import PayResource
+from ....models.marketing.favor.callbacks import (
     GetCallbackParams,
     GetCallbackResponse,
     UpdateCallbackRequest,

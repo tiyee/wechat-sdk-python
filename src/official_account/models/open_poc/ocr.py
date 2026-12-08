@@ -2,10 +2,10 @@ from typing import Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.core.models.account import ImageUrlParams as ImageUrlParams
-from wechat_sdk.official_account.models.open_poc._shared import (
+from ....core.models import BaseRequest, BaseResponse
+from ....core.models import StatusResponse as StatusResponse
+from ....core.models.account import ImageUrlParams as ImageUrlParams
+from ._shared import (
     ImgAiCropImgSize,
     ImgQrCodeCodeResultsPos,
 )

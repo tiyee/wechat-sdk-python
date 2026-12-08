@@ -3,10 +3,9 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.city_service.basic import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.city_service.basic import (
     CheckRealNameInfoRequest,
     CheckRealNameInfoResponse,
     CityServiceSendMsgDataRequest,
@@ -16,6 +15,7 @@ from wechat_sdk.miniapp.models.city_service.basic import (
     TransportCodeGetBusinessViewRequest,
     TransportCodeGetBusinessViewResponse,
 )
+from .._base import MiniAppAPI
 
 
 class BasicAPI(MiniAppAPI):

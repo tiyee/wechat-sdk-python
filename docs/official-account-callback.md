@@ -29,10 +29,10 @@ from os import environ
 
 from flask import Flask, Response, request
 
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.events import SubscribeEvent
-from wechat_sdk.official_account.messages import TextMessage
-from wechat_sdk.official_account.replies import TextReply
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.events import SubscribeEvent
+from wechat_sdk_python.official_account.messages import TextMessage
+from wechat_sdk_python.official_account.replies import TextReply
 
 app = Flask(__name__)
 client = OfficialAccountClient(
@@ -139,7 +139,7 @@ with app.test_client() as http:
 | 菜单点击或菜单发图 | `MenuEvent`、`MenuPictureEvent` | 用 `event` 区分 `CLICK`、`VIEW` 等操作。菜单发图的 `send_pics_info.pic_list.item` 是列表，每项含 `pic_md5_sum`。 |
 | 收到 SDK 尚未建模的事件 | `EventMessage` | 从 `event` 取得平台原始事件名，用 `model_dump(exclude_unset=True)` 读取附加字段。 |
 
-普通消息类从 `wechat_sdk.official_account.messages` 导入，事件类从 `wechat_sdk.official_account.events` 导入。图片、语音、视频和音乐回复可以引用已上传的素材。图文回复的数量取决于来信场景，文本消息最多回复一篇图文。人工客服和平台 AI 可接收用户消息转接，AI 回复需要账号已开通并完成文章学习。[各类回复构造示例](usage.md#接收用户消息与被动回复) · [微信被动回复说明](https://developers.weixin.qq.com/doc/service/guide/product/message/Passive_user_reply_message.html)
+普通消息类从 `wechat_sdk_python.official_account.messages` 导入，事件类从 `wechat_sdk_python.official_account.events` 导入。图片、语音、视频和音乐回复可以引用已上传的素材。图文回复的数量取决于来信场景，文本消息最多回复一篇图文。人工客服和平台 AI 可接收用户消息转接，AI 回复需要账号已开通并完成文章学习。[各类回复构造示例](usage.md#接收用户消息与被动回复) · [微信被动回复说明](https://developers.weixin.qq.com/doc/service/guide/product/message/Passive_user_reply_message.html)
 
 ## 常见问题
 

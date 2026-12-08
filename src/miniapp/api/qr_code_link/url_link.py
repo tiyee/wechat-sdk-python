@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.qr_code_link.url_link import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.qr_code_link.url_link import (
     GenerateUrlLinkRequest,
     GenerateUrlLinkResponse,
     QueryUrlLinkRequest,
@@ -47,7 +47,7 @@ class UrlLinkAPI(MiniAppAPI):
             - resource_appid（str，第三方批量代云开发时必填，表示创建该 env 的 appid （小程序/第三方平台））
 
         :type cloud_base: Optional[JSON]
-        :param env_version: 默认值"release"。
+        :param env_version: 链接打开的小程序版本，默认为正式版 release。
         :type env_version: Optional[str]
         :returns: GenerateUrlLinkResponse 对象中的 url_link 表示生成的小程序 URL Link。
         :rtype: GenerateUrlLinkResponse

@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/hardware_device.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.hardware_device import (
+from ...core.request import JSON, renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.hardware_device import (
     ActiveLicenseDeviceRequest,
     ActiveLicenseDeviceResponse,
     AddIotGroupDeviceRequest,
@@ -24,6 +23,7 @@ from wechat_sdk.miniapp.models.hardware_device import (
     SendHardwareDeviceMessageRequest,
     StatusResponse,
 )
+from ._base import MiniAppAPI
 
 
 class HardwareDeviceAPI(MiniAppAPI):

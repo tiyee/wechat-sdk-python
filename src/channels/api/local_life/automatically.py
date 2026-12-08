@@ -1,10 +1,10 @@
-from wechat_sdk.channels.api._api import ChannelsAPI
-from wechat_sdk.channels.models.local_life.automatically import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.local_life.automatically import (
     GetAfterSaleOrderRequest,
     GetAfterSaleOrderResponse,
 )
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
+from .._api import ChannelsAPI
 
 
 class AutomaticallyAPI(ChannelsAPI):

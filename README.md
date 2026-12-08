@@ -16,15 +16,15 @@ python -m pip install wechat-sdk-python
 
 Client 管理账号凭据和 HTTP 连接。调用业务接口时，从对应模块导入 API 类，将该账号的 Client 传给构造函数，再通过 API 实例调用方法。同一账号的多个 API 实例可以共用一个 Client。
 
-例如，旧版通过 `client.user_login` 调用小程序登录的代码，升级后从 `wechat_sdk.miniapp.api.user_login` 导入 `UserLoginAPI`，用 `UserLoginAPI(client)` 获取登录接口实例。
+例如，旧版通过 `client.user_login` 调用小程序登录的代码，升级后从 `wechat_sdk_python.miniapp.api.user_login` 导入 `UserLoginAPI`，用 `UserLoginAPI(client)` 获取登录接口实例。
 
 下面的示例从环境变量 `WECHAT_APP_ID` 和 `WECHAT_APP_SECRET` 读取小程序凭据，从 `WECHAT_LOGIN_CODE` 读取前端 `wx.login()` 返回的一次性凭证。
 
 ```python
 from os import environ
 
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.api.user_login import UserLoginAPI
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.api.user_login import UserLoginAPI
 
 with MiniAppClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
@@ -43,8 +43,8 @@ with MiniAppClient(
 import asyncio
 from os import environ
 
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.aio_api.user_login import UserLoginAPI
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.aio_api.user_login import UserLoginAPI
 
 
 async def login(js_code: str):
@@ -65,9 +65,9 @@ if __name__ == "__main__":
 
 | 支付协议 | Client | 异步资源入口 |
 | --- | --- | --- |
-| 微信支付 V2 | `PayV2Client` | `wechat_sdk.pay.v2.aio_api`，涉及商户双向 TLS 的接口可单独配置 `async_cert_http_client` |
-| 微信支付 V3 | `PayV3Client` | `wechat_sdk.pay.aio_api`，服务商交易接口位于其 `partner.transactions` 子包 |
-| x402 | `X402Client` | 从 `wechat_sdk.pay.aipay.aio_api.x402` 导入 `PreorderAPI` |
+| 微信支付 V2 | `PayV2Client` | `wechat_sdk_python.pay.v2.aio_api`，涉及商户双向 TLS 的接口可单独配置 `async_cert_http_client` |
+| 微信支付 V3 | `PayV3Client` | `wechat_sdk_python.pay.aio_api`，服务商交易接口位于其 `partner.transactions` 子包 |
+| x402 | `X402Client` | 从 `wechat_sdk_python.pay.aipay.aio_api.x402` 导入 `PreorderAPI` |
 
 ## 调用尚未封装的接口
 
@@ -80,9 +80,9 @@ from os import environ
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account import OfficialAccountClient
+from wechat_sdk_python.core.models import BaseResponse
+from wechat_sdk_python.core.responses import response_parser
+from wechat_sdk_python.official_account import OfficialAccountClient
 
 
 class UserTagsResponse(BaseResponse):
@@ -123,8 +123,8 @@ async def get_user_tags(client: OfficialAccountClient, open_id: str) -> list[int
 ```python
 from os import environ
 
-from wechat_sdk.work import WorkClient
-from wechat_sdk.work.api.message import MessageAPI
+from wechat_sdk_python.work import WorkClient
+from wechat_sdk_python.work.api.message import MessageAPI
 
 with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as client:
     result = MessageAPI(client).send(
@@ -145,9 +145,9 @@ with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as cl
 以下服务端函数为子商户的小程序创建一笔 1.25 元的订单。`order_no` 是业务系统已保存的商户订单号，`sub_open_id` 是付款用户在该小程序 `sub_app_id` 下的 OpenID。将函数返回的参数交给小程序调用 `wx.requestPayment`。
 
 ```python
-from wechat_sdk.pay import PayV3Client
-from wechat_sdk.pay.api.partner.transactions.jsapi import JsapiAPI
-from wechat_sdk.pay.frontend import PayFrontend
+from wechat_sdk_python.pay import PayV3Client
+from wechat_sdk_python.pay.api.partner.transactions.jsapi import JsapiAPI
+from wechat_sdk_python.pay.frontend import PayFrontend
 
 
 def create_miniapp_payment(
@@ -167,7 +167,7 @@ def create_miniapp_payment(
     )
 ```
 
-各支付渠道从 `wechat_sdk.pay.api.partner.transactions` 下对应的模块导入。异步下单时，从 `wechat_sdk.pay.aio_api.partner.transactions.jsapi` 导入 `JsapiAPI`，在协程中调用 `await JsapiAPI(client).prepay(...)`。取得 `prepay_id` 后，仍用 `PayFrontend(client).payment(...)` 在本地生成调起参数。
+各支付渠道从 `wechat_sdk_python.pay.api.partner.transactions` 下对应的模块导入。异步下单时，从 `wechat_sdk_python.pay.aio_api.partner.transactions.jsapi` 导入 `JsapiAPI`，在协程中调用 `await JsapiAPI(client).prepay(...)`。取得 `prepay_id` 后，仍用 `PayFrontend(client).payment(...)` 在本地生成调起参数。
 
 | 支付渠道 | 模块 | 下单方法 | 如何使用结果 |
 | --- | --- | --- | --- |
@@ -181,7 +181,7 @@ def create_miniapp_payment(
 四种渠道都使用 `OrderAPI`。查询时传入原订单的子商户号，以及商户订单号 `out_trade_no` 或微信支付订单号 `transaction_id`，两种订单号任选其一。
 
 ```python
-from wechat_sdk.pay.api.partner.transactions.order import OrderAPI
+from wechat_sdk_python.pay.api.partner.transactions.order import OrderAPI
 
 orders = OrderAPI(client)
 order = orders.get_order(sub_mch_id=sub_mch_id, out_trade_no=order_no)
@@ -195,7 +195,7 @@ print(order.trade_state)
 在 `notify_url` 对应的服务端处理器中，将原始请求头 `headers` 和请求体字节 `raw_body` 传给 `Notifications` 实例。客户端需配置服务商的 32 字节 `api_v3_key`。
 
 ```python
-from wechat_sdk.pay.notifications import Notifications
+from wechat_sdk_python.pay.notifications import Notifications
 
 notifications = Notifications(client)
 event = notifications.parse(headers, raw_body, scenario="partner_payment")

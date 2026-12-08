@@ -5,8 +5,8 @@ import json
 import httpx
 import pytest
 
-from wechat_sdk.work import WorkProviderClient
-from wechat_sdk.work.api.pay_tool import PayToolAPI
+from wechat_sdk_python.work import WorkProviderClient
+from wechat_sdk_python.work.api.pay_tool import PayToolAPI
 
 
 def test_open_order_signs_wire_names_for_python_and_legacy_fields():

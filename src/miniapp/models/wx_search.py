@@ -2,8 +2,8 @@ from typing import List
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ...core.models import BaseRequest, JSONObject
+from ...core.models import StatusResponse as StatusResponse
 
 
 class SubmitPagesRequest(BaseRequest):

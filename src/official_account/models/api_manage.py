@@ -1,9 +1,9 @@
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.core.models.account import ApiQuotaResponse as ApiQuotaResponse
-from wechat_sdk.core.models.account import RidInfoResponse as RidInfoResponse
+from ...core.models import BaseRequest
+from ...core.models import StatusResponse as StatusResponse
+from ...core.models.account import ApiQuotaResponse as ApiQuotaResponse
+from ...core.models.account import RidInfoResponse as RidInfoResponse
 
 
 class ClearApiQuotaRequest(BaseRequest):

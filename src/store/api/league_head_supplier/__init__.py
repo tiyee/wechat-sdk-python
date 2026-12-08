@@ -10,7 +10,7 @@ from .sharer import Sharer
 from .shop import ShopAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ...client import StoreClient
 
 
 class LeagueHeadSupplier:

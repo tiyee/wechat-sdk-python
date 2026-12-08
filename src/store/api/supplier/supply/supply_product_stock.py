@@ -1,4 +1,4 @@
-from wechat_sdk.store.api._stock import ProductStockAPI
+from ..._stock import ProductStockAPI
 
 
 class SupplyProductStockAPI(ProductStockAPI):

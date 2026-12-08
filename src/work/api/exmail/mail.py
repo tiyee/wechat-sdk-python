@@ -1,8 +1,11 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.exmail.mail import GetNewCountBody, GetNewCountResponse
+from ....core.responses import response_parser
+from ...models.exmail.mail import (
+    GetNewCountBody,
+    GetNewCountResponse,
+)
+from .. import WorkAPI
 
 
 class MailAPI(WorkAPI):

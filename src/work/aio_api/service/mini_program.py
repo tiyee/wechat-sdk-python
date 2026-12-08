@@ -1,7 +1,7 @@
 # Generated from src/work/api/service/mini_program.py by tools/generate_aio_api.py.
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.service.mini_program import JsCodeToSessionResponse
+from ....core.responses import response_parser
+from ...models.service.mini_program import JsCodeToSessionResponse
+from .. import WorkAPI
 
 
 class MiniProgramAPI(WorkAPI):
@@ -10,6 +10,7 @@ class MiniProgramAPI(WorkAPI):
 
         该接口用于用小程序临时登录码换取用户身份和会话密钥。
 
+        :param js_code: 小程序登录时取得的临时登录凭证。
         :type js_code: str
         :returns: JsCodeToSessionResponse 对象，保留微信返回的业务字段。
         :rtype: JsCodeToSessionResponse

@@ -13,11 +13,10 @@ from .exceptions import PayCryptoError, PaySystemError
 
 
 class ResponseDecoder(JSONResponseDecoder):
-    def json(self, response):
+    @staticmethod
+    def json(response):
         return (
-            {}
-            if response.status_code == 204
-            else json_object(response, self.client.system_error)
+            {} if response.status_code == 204 else json_object(response, PaySystemError)
         )
 
     @staticmethod

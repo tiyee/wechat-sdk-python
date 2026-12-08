@@ -13,7 +13,7 @@ from pkgutil import iter_modules
 
 import httpx
 
-from wechat_sdk.core import MemoryTokenStore
+from wechat_sdk_python.core import MemoryTokenStore
 
 
 @lru_cache(maxsize=None)

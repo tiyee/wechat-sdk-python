@@ -1,13 +1,13 @@
 # Generated from src/miniapp/api/qr_code_link/short_link.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.qr_code_link.short_link import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.qr_code_link.short_link import (
     GenerateShortLinkRequest,
     GenerateShortLinkResponse,
 )
+from .._base import MiniAppAPI
 
 
 class ShortLinkAPI(MiniAppAPI):
@@ -27,7 +27,7 @@ class ShortLinkAPI(MiniAppAPI):
         :type page_url: str
         :param page_title: 短链标题，可自定义，不能包含违法信息，超过20字符会用... 截断代替。
         :type page_title: Optional[str]
-        :param is_permanent: 默认值false。
+        :param is_permanent: 是否生成永久短链，默认 False，生成有效期为 30 天的短链。
         :type is_permanent: Optional[bool]
         :returns: GenerateShortLinkResponse 对象中的 link 表示生成的小程序 Short Link。
         :rtype: GenerateShortLinkResponse

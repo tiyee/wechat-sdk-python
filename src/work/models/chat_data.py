@@ -3,9 +3,11 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from wechat_sdk.core.models import JSONObject, JSONValue
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.work.models.multipart import MediaUploadResponse as MediaUploadResponse
+from ...core.models import JSONObject, JSONValue
+from ...core.models import StatusResponse as StatusResponse
+from .multipart import (
+    MediaUploadResponse as MediaUploadResponse,
+)
 
 
 class AsyncProgramResultBody(TypedDict, total=False):

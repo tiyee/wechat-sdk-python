@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/kf_mgnt/kf_management.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.kf_mgnt.kf_management import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.kf_mgnt.kf_management import (
     GetBusinessRequest,
     GetBusinessResponse,
     ListBusinessRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.miniapp.models.kf_mgnt.kf_management import (
     StatusResponse,
     UpdateBusinessRequest,
 )
+from .._base import MiniAppAPI
 
 
 class KfManagementAPI(MiniAppAPI):

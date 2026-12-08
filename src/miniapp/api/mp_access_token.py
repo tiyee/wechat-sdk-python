@@ -1,10 +1,10 @@
-from wechat_sdk.core.request import (
+from ...core.request import (
     parse_query,
     validate_request,
 )
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.mp_access_token import (
+from ...core.responses import response_parser
+from ..base_api import MiniAppAPI
+from ..models.mp_access_token import (
     AccessTokenParams,
     AccessTokenResponse,
     StableAccessTokenBody,

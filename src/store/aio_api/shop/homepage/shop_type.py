@@ -1,12 +1,12 @@
 # Generated from src/store/api/shop/homepage/shop_type.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.homepage.shop_type import (
+from .....core.request import JSON, validate_request
+from .....core.responses import response_parser
+from ....models.shop.homepage.shop_type import (
     GetClassificationProductListRequest,
     GetClassificationProductListResponse,
     GetClassificationTreeResponse,
 )
+from ..._api import StoreAPI
 
 
 class ShopTypeAPI(StoreAPI):

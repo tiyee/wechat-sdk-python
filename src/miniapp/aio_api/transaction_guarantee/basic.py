@@ -1,12 +1,12 @@
 # Generated from src/miniapp/api/transaction_guarantee/basic.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.transaction_guarantee.basic import (
+from ....core.request import parse_query, validate_request
+from ....core.responses import response_parser
+from ...models.transaction_guarantee.basic import (
     GetGuaranteeStatusResponse,
     GetPenaltyListParams,
     GetPenaltyListResponse,
 )
+from .._base import MiniAppAPI
 
 
 class BasicAPI(MiniAppAPI):

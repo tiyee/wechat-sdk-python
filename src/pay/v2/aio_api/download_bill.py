@@ -3,9 +3,9 @@ from typing import Any, Callable, Union, overload
 
 import httpx
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.pay._resource import fields
-from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
+from ....core.request import validate_request
+from ..._resource import fields
+from .._resource import DecodedT, ResultT, V2Resource
 
 
 class DownloadBillAPI(V2Resource):

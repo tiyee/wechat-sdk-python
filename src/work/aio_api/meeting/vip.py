@@ -1,10 +1,9 @@
 # Generated from src/work/api/meeting/vip.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.meeting.vip import (
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.meeting.vip import (
     BatchAddJobResultBody,
     BatchAddJobResultResponse,
     BatchDelJobResultBody,
@@ -16,6 +15,7 @@ from wechat_sdk.work.models.meeting.vip import (
     SubmitBatchDelJobBody,
     SubmitBatchDelJobResponse,
 )
+from .. import WorkAPI
 
 
 class VipAPI(WorkAPI):
@@ -94,13 +94,13 @@ class VipAPI(WorkAPI):
     ) -> SubmitBatchAddJobResponse:
         """接口英文名：submit_batch_add_job
 
-        该接口用于分配高级功能账号。
+        该接口用于提交批量分配会议高级功能账号的任务。
 
         代开发应用、第三方应用暂不支持此接口。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SubmitBatchAddJobBody]
-        :returns: SubmitBatchAddJobResponse 对象，保留微信返回的业务字段。
+        :returns: SubmitBatchAddJobResponse 对象，job_id 标识已受理的任务。用 batch_add_job_result 查询处理结果。
         :rtype: SubmitBatchAddJobResponse
 
         https://developer.work.weixin.qq.com/document/path/99508
@@ -118,13 +118,13 @@ class VipAPI(WorkAPI):
     ) -> SubmitBatchDelJobResponse:
         """接口英文名：submit_batch_del_job
 
-        该接口用于取消高级功能账号。
+        该接口用于提交批量取消会议高级功能账号的任务。
 
         代开发应用、第三方应用暂不支持此接口。
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SubmitBatchDelJobBody]
-        :returns: SubmitBatchDelJobResponse 对象，保留微信返回的业务字段。
+        :returns: SubmitBatchDelJobResponse 对象，job_id 标识已受理的任务。用 batch_del_job_result 查询处理结果。
         :rtype: SubmitBatchDelJobResponse
 
         https://developer.work.weixin.qq.com/document/path/99509

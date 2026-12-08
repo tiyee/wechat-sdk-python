@@ -3,15 +3,13 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.medical_assistant import (
+from ...core.request import JSON, validate_request
+from ...core.responses import response_parser
+from ..models.medical_assistant import (
     CityServiceSendChannelMsgRequest,
     StatusResponse,
 )
-
-from ...core.request import JSON
+from ._base import OfficialAccountAPI
 
 
 class MedicalAssistantAPI(OfficialAccountAPI):

@@ -1,15 +1,15 @@
 # Generated from src/work/api/oa/vacation.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.oa.vacation import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.oa.vacation import (
     GetCorpConfResponse,
     GetUserVacationQuotaBody,
     GetUserVacationQuotaResponse,
     SetOneUserQuotaBody,
 )
+from .. import WorkAPI
 
 
 class VacationAPI(WorkAPI):

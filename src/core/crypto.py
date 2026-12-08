@@ -11,7 +11,6 @@ from typing import (
     Dict,
     Mapping,
     Optional,
-    Protocol,
     Tuple,
     TypedDict,
     Union,
@@ -179,16 +178,11 @@ def _open(
     )
 
 
-class _EncryptedResponseDecoder(Protocol):
-    def encrypted(self, response: httpx.Response) -> Dict[str, Any]: ...
-
-
 class _APIEncryptionMixin:
     """Client methods for WeChat service communication encryption."""
 
     if TYPE_CHECKING:
         system_error: type[WeChatSystemError]
-        response_decoder: _EncryptedResponseDecoder
 
     encryption: Optional[APIEncryption] = None
 
@@ -232,6 +226,7 @@ class _APIEncryptionMixin:
         check_unsigned_gateway(self, response, "wechatmp-")
         return _open(self.encryption, response, self.system_error, allow_image=True)
 
+    @renamed_keywords(json="json_body")
     def _encryptable_request(
         self,
         method: str,
@@ -240,23 +235,28 @@ class _APIEncryptionMixin:
         *,
         asynchronous=False,
         params: Optional[Dict[str, Any]] = None,
-        json: Optional[Dict[str, Any]] = None,
+        json_body: Optional[Dict[str, Any]] = None,
         request_parser: Optional[RequestParser] = None,
         **options: Any,
     ):
-        if request_parser is not None:
-            json = parse_body(json, request_parser)
+        request_body = (
+            parse_body(json_body, request_parser)
+            if request_parser is not None
+            else json_body
+        )
         client = cast("AccountTokenSession", self)
         request = client.arequest if asynchronous else client.request
         if self.encryption is None:
-            return request(method, path, api=api, params=params, json=json, **options)
+            return request(
+                method, path, api=api, params=params, json=request_body, **options
+            )
         content, headers = self.encrypt_request(
-            api._url(path), {**(params or {}), **(json or {})}
+            api._url(path), {**(params or {}), **(request_body or {})}
         )
         options["response_decoder"] = (
             self._decrypt_image_response
             if options.get("allow_binary")
-            else self.response_decoder.encrypted
+            else self.decrypt_response
         )
         return request(
             "POST", path, api=api, headers=headers, content=content, **options

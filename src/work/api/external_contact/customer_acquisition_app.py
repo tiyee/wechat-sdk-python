@@ -1,8 +1,8 @@
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.external_contact.customer_acquisition_app import (
+from ....core.responses import response_parser
+from ...models.external_contact.customer_acquisition_app import (
     GetPermitResponse,
 )
+from .. import WorkAPI
 
 
 class CustomerAcquisitionAppAPI(WorkAPI):

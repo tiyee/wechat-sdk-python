@@ -16,15 +16,14 @@ import httpx
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import ResultT
-from wechat_sdk.pay.v2.models.client import DecryptRefundNotificationResponse
-
 from ..._transport import (
     ClientSession,
+    raise_api_error,
     raise_http_error,
 )
-from ..result_processor import PAY_SYSTEM_CODES
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import ResultT
+from .._session import PAY_SYSTEM_CODES
 from ._resource import V2Resource
 from .exceptions import (
     PayV2APIError,
@@ -32,6 +31,7 @@ from .exceptions import (
     PayV2NetworkError,
     PayV2SystemError,
 )
+from .models.client import DecryptRefundNotificationResponse
 from .response_decoder import ResponseDecoder, _xml_fields
 from .result_processor import ResultProcessor
 
@@ -152,8 +152,8 @@ class PayV2Client(ClientSession):
             async_http_client=async_http_client,
             timeout=timeout,
         )
-        self.response_decoder = ResponseDecoder(self)
-        self.result_processor = ResultProcessor(self)
+        self.response_decoder = ResponseDecoder()
+        self.result_processor = ResultProcessor(self.system_error)
 
     @overload
     def request(
@@ -169,6 +169,7 @@ class PayV2Client(ClientSession):
         self, method: str, path: str, *, result_processor: None = None, **options: Any
     ) -> Any: ...
 
+    @renamed_keywords(json="json_body")
     def request(
         self,
         method: str,
@@ -176,12 +177,12 @@ class PayV2Client(ClientSession):
         *,
         api=None,
         data: Optional[Mapping[str, Any]] = None,
-        json: Optional[Mapping[str, Any]] = None,
+        json_body: Optional[Mapping[str, Any]] = None,
         require_cert: bool = False,
         response_decoder=None,
         result_processor=None,
     ):
-        """Send the business fields from data (or json) as signed V2 XML.
+        """Send the business fields from data or json_body (also accepted as json) as signed V2 XML.
 
         Known certificate endpoints use merchant TLS automatically. Set
         require_cert for an additional endpoint that requires a certificate.
@@ -194,10 +195,11 @@ class PayV2Client(ClientSession):
             response_decoder=response_decoder,
             result_processor=result_processor,
             data=data,
-            json=json,
+            json_body=json_body,
             require_cert=require_cert,
         )
 
+    @renamed_keywords(json="json_body")
     async def _arequest(self, method, path, **options):
         self._ensure_open()
         return await self._payment_request(True, method, path, **options)
@@ -210,16 +212,16 @@ class PayV2Client(ClientSession):
         *,
         api=None,
         data: Optional[Mapping[str, Any]] = None,
-        json: Optional[Mapping[str, Any]] = None,
+        json_body: Optional[Mapping[str, Any]] = None,
         require_cert: bool = False,
         response_decoder=None,
         result_processor=None,
     ):
         if method.upper() != "POST":
             raise ValueError("WeChat Pay V2 XML requests require POST")
-        if data is not None and json is not None:
-            raise ValueError("Provide V2 business fields in either data or json")
-        values = data if json is None else json
+        if data is not None and json_body is not None:
+            raise ValueError("Provide V2 business fields in either data or json_body")
+        values = data if json_body is None else json_body
         if values is not None and not isinstance(values, Mapping):
             raise TypeError("V2 business fields must be a mapping")
         if api is None and path == _FACE:
@@ -267,13 +269,13 @@ class PayV2Client(ClientSession):
                 self._async_cert_client = self._new_async_pool(
                     verify=self._cert_context
                 )
-            http = (
+            http_client = (
                 self._async_cert_client if asynchronous else None
             ) or self._cert_client
-            if http is None:
+            if http_client is None:
                 raise ValueError("This V2 endpoint requires a merchant TLS certificate")
         else:
-            http = self._async_client if asynchronous else self._client
+            http_client = self._async_client if asynchronous else self._client
         params = {k: v for k, v in values.items() if v is not None}
         for name in ("detail", "scene_info", "trades", "attach"):
             if isinstance(params.get(name), (dict, list)):
@@ -338,12 +340,40 @@ class PayV2Client(ClientSession):
         return self._exchange(
             asynchronous,
             handle_response,
-            http.post,
+            http_client.post,
             url,
             content=_encode(params),
             headers={"Content-Type": "text/xml; charset=utf-8"},
             follow_redirects=False,
         )
+
+    def _check_return_code(self, data, response):
+        status = response.status_code
+        if not data.get("return_code"):
+            if not response.is_success:
+                raise_http_error(self, status)
+            raise PayV2SystemError(
+                f"WeChat Pay V2 returned HTTP {status} without a return_code",
+                status_code=status,
+            )
+        if data["return_code"] != "SUCCESS":
+            raise_api_error(
+                self,
+                data.get("error_code") or data.get("err_code") or data["return_code"],
+                data.get("return_msg", ""),
+                status,
+            )
+
+    def _check_result_code(self, data, status, *, require_result):
+        if require_result and not data.get("result_code"):
+            raise PayV2SystemError("Missing V2 result_code", status_code=status)
+        if data.get("result_code", "SUCCESS") != "SUCCESS":
+            raise_api_error(
+                self,
+                data.get("err_code", "FAIL"),
+                data.get("err_code_des", ""),
+                status,
+            )
 
     def _parse_response(self, response, path, *, algorithm, response_decoder=None):
         status = response.status_code
@@ -366,7 +396,7 @@ class PayV2Client(ClientSession):
                 exc.status_code = status
                 raise
             data = {}
-        self.result_processor.check_return_code(data, response)
+        self._check_return_code(data, response)
         if path not in _UNSIGNED or "sign" in data:
             signature = data.get("sign")
             if (
@@ -385,10 +415,8 @@ class PayV2Client(ClientSession):
             or data.get(app_key, self.app_id) != self.app_id
         ):
             raise PayV2CryptoError("Unexpected V2 response merchant or app")
-        self.result_processor.check_result_code(
-            data, status, require_result=path != _FACE
-        )
-        self.result_processor.check_errcode(data, status)
+        self._check_result_code(data, status, require_result=path != _FACE)
+        self._check_errcode(data, status)
         if not response.is_success:
             raise_http_error(self, status)
         if response_decoder is not None and response_decoder not in (

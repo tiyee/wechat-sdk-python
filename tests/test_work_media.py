@@ -4,12 +4,12 @@ import httpx
 import pytest
 from account_contracts import mock_account
 
-from wechat_sdk.work import WorkBotClient, WorkClient
-from wechat_sdk.work.api.ai_bot.ai_bot import AiBotAPI
-from wechat_sdk.work.api.media.media import MediaAPI
-from wechat_sdk.work.api.mini_app_pay import MiniAppPayAPI
-from wechat_sdk.work.exceptions import WorkAPIError, WorkSystemError
-from wechat_sdk.work.models.media.media import MediaDownload
+from wechat_sdk_python.work import WorkBotClient, WorkClient
+from wechat_sdk_python.work.api.ai_bot.ai_bot import AiBotAPI
+from wechat_sdk_python.work.api.media.media import MediaAPI
+from wechat_sdk_python.work.api.mini_app_pay import MiniAppPayAPI
+from wechat_sdk_python.work.exceptions import WorkAPIError, WorkSystemError
+from wechat_sdk_python.work.models.media.media import MediaDownload
 
 
 @pytest.mark.parametrize(

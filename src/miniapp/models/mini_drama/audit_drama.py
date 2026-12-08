@@ -2,7 +2,7 @@ from typing import Annotated, List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -11,7 +11,7 @@ from wechat_sdk.core.models import (
     RequestFields,
     RequestObject,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class DramaCopyright(RequestFields, total=False):

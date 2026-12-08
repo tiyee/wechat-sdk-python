@@ -1,10 +1,12 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource
-from wechat_sdk.pay.models.transactions.app import AppPrepayRequest, AppPrepayResponse
-
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ..._resource import JSON, PayResource
+from ...models.transactions.app import (
+    AppPrepayRequest,
+    AppPrepayResponse,
+)
 from .requests import OrderAmount, OrderDetail
 
 

@@ -4,7 +4,7 @@ from .common import CommonAPI
 from .resource import ResourceAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class ApiMgnt:

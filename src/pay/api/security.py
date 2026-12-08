@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.security import EchoRequest, EchoResponse
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from .._resource import PayResource
+from ..models.security import EchoRequest, EchoResponse
 
 
 class SecurityAPI(PayResource):
@@ -23,7 +23,7 @@ class SecurityAPI(PayResource):
         :type notify_url: Optional[str]
         :param echo_message: 回显信息。
         :type echo_message: str
-        :param encrypted_echo_message: 平台证书或微信支付公钥加密测试字段。
+        :param encrypted_echo_message: 待加密的回显原文，由 Client 使用微信支付平台公钥或证书公钥加密。
         :type encrypted_echo_message: Optional[str]
         :returns: EchoResponse 对象，包含 echo_message、encrypted_echo_message。
         :rtype: EchoResponse

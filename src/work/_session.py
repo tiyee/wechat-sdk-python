@@ -19,7 +19,6 @@ from .._transport import (
     send_with_retries,
 )
 from ..core import MemoryTokenStore
-from ..core.response_decoder import decode_body
 from ..core.responses import ResultT
 from .api import WorkAPI
 from .exceptions import WorkAPIError, WorkNetworkError, WorkSystemError
@@ -58,8 +57,8 @@ class WorkSession(ClientSession):
             token_store=token_store if token_store is not None else MemoryTokenStore(),
             **options,
         )
-        self.response_decoder = ResponseDecoder(self)
-        self.result_processor = ResultProcessor(self)
+        self.response_decoder = ResponseDecoder()
+        self.result_processor = ResultProcessor(self.system_error)
         self._token_lock = RLock()
         self._refresh_locks = {kind: RefreshLock() for kind in TOKEN_PARAMS}
 
@@ -253,7 +252,7 @@ class WorkSession(ClientSession):
 
     def _prepare_request(
         self,
-        http,
+        http_client,
         api,
         path,
         options,
@@ -274,14 +273,14 @@ class WorkSession(ClientSession):
         if not raw:
             # Resource signatures represent omitted optional query fields as None.
             query = {k: v for k, v in (query or {}).items() if v is not None}
-            if set(TOKEN_PARAMS.values()).intersection(http.params.keys()):
+            if set(TOKEN_PARAMS.values()).intersection(http_client.params.keys()):
                 raise ValueError(
                     "Configure WeCom credentials on the SDK client, not on the HTTP client"
                 )
         params = url.params.merge(query or {})
         if inject_access_token and kind:
             name = token_param or TOKEN_PARAMS[kind]
-            supplied = name in params or name in http.params
+            supplied = name in params or name in http_client.params
             if supplied and not raw:
                 raise ValueError(f"Configure {name} on the WeCom client")
             # An unconfigured low-level WorkClient.request historically sends no token.
@@ -319,9 +318,9 @@ class WorkSession(ClientSession):
         )
 
     def _parse_response(self, response: httpx.Response, path, **options):
-        data = decode_body(self, response, **options)
+        data = self._decode_body(response, **options)
         if isinstance(data, dict):
-            self.result_processor.check_error(path, data, response.status_code)
+            self._check_errcode(data, response.status_code)
         if not response.is_success:
             raise_http_error(self, response.status_code)
         if isinstance(data, dict) or (

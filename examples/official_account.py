@@ -4,17 +4,19 @@ from typing import Any, Dict, Iterator, Optional
 
 import httpx
 
-from wechat_sdk.core import MemoryTokenStore
-from wechat_sdk.core.models import AccessTokenResponse
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.api.base import BaseAPI
-from wechat_sdk.official_account.api.draft_box.draft_manage import DraftManageAPI
-from wechat_sdk.official_account.api.notify.template import TemplateAPI
-from wechat_sdk.official_account.api.public import PublicAPI
-from wechat_sdk.official_account.api.user_manage.user_info import UserInfoAPI
-from wechat_sdk.official_account.api.we_data.news import NewsAPI
-from wechat_sdk.official_account.models.public import FreePublishGetResponse
-from wechat_sdk.official_account.models.we_data.news import GetArticleReadResponse
+from wechat_sdk_python.core import MemoryTokenStore
+from wechat_sdk_python.core.models import AccessTokenResponse
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.api.base import BaseAPI
+from wechat_sdk_python.official_account.api.draft_box.draft_manage import DraftManageAPI
+from wechat_sdk_python.official_account.api.notify.template import TemplateAPI
+from wechat_sdk_python.official_account.api.public import PublicAPI
+from wechat_sdk_python.official_account.api.user_manage.user_info import UserInfoAPI
+from wechat_sdk_python.official_account.api.we_data.news import NewsAPI
+from wechat_sdk_python.official_account.models.public import FreePublishGetResponse
+from wechat_sdk_python.official_account.models.we_data.news import (
+    GetArticleReadResponse,
+)
 
 
 def get_credentials(app_id: str, secret: str) -> AccessTokenResponse:

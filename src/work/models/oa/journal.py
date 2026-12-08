@@ -3,7 +3,7 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from wechat_sdk.core.models import JSONObject, StatusResponse
+from ....core.models import JSONObject, StatusResponse
 
 
 class DownloadWeDriveFileBody(TypedDict, total=False):

@@ -3,14 +3,14 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.qr_code_link.qr_code import (
+from ....core.request import JSON, validate_request
+from ...models.qr_code_link.qr_code import (
     CreateQRCodeRequest,
     GetQRCodeRequest,
     GetUnlimitedQRCodeRequest,
     default_line_color,
 )
+from .._base import MiniAppAPI
 
 
 class QrCodeAPI(MiniAppAPI):
@@ -65,11 +65,11 @@ class QrCodeAPI(MiniAppAPI):
         :type path: str
         :param width: 二维码的宽度，单位 px。
         :type width: Optional[int]
-        :param auto_color: 默认值false。
+        :param auto_color: 是否自动配置小程序码的线条颜色，默认为 False。
         :type auto_color: Optional[bool]
-        :param line_color: 默认值{"r":0,"g":0,"b":0}。
+        :param line_color: 小程序码的线条颜色，用 r、g、b 指定三个颜色分量，默认均为 0（黑色）。
         :type line_color: Optional[JSON]
-        :param is_hyaline: 默认值false。
+        :param is_hyaline: 是否生成透明底色的小程序码，默认为 False。
         :type is_hyaline: Optional[bool]
         :param env_version: 要打开的小程序版本。
         :type env_version: Optional[str]
@@ -116,7 +116,7 @@ class QrCodeAPI(MiniAppAPI):
 
         :param scene: 最大32个可见字符。
         :type scene: str
-        :param page: 默认是主页。
+        :param page: 扫码打开的小程序页面路径，省略时打开主页。
         :type page: Optional[str]
         :param check_path: 默认是true，检查page 是否存在，为 true 时 page 必须是已经发布的小程序存在的页面（否则报错）。
         :type check_path: Optional[bool]
@@ -126,7 +126,7 @@ class QrCodeAPI(MiniAppAPI):
         :type width: Optional[int]
         :param auto_color: 自动配置线条颜色，如果颜色依然是黑色，则说明不建议配置主色调，默认 false。
         :type auto_color: Optional[bool]
-        :param line_color: 默认是{"r":0,"g":0,"b":0}。
+        :param line_color: 小程序码的线条颜色，用 r、g、b 指定三个颜色分量，默认均为 0（黑色）。
         :type line_color: Optional[JSON]
         :param is_hyaline: 默认是false，是否需要透明底色，为 true 时，生成透明底色的小程序。
         :type is_hyaline: Optional[bool]

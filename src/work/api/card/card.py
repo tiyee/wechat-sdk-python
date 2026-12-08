@@ -1,5 +1,5 @@
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.card.invoice.invoice import InvoiceAPI
+from .. import WorkAPI
+from .invoice.invoice import InvoiceAPI
 
 
 class CardAPI(WorkAPI):

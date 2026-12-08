@@ -4,13 +4,13 @@ from typing import List, Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
     RequestObject,
 )
-from wechat_sdk.store.models._shared import CategoryApplicationInfo
+from ._shared import CategoryApplicationInfo
 
 
 class Category(BaseResponse):

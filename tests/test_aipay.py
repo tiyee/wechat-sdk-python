@@ -7,9 +7,9 @@ import pytest
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
-from wechat_sdk.pay.aipay import PayAPIError, X402Client, X402Credential
-from wechat_sdk.pay.aipay.exceptions import X402APIError, X402SystemError
-from wechat_sdk.pay.aipay.x402 import PreorderAPI
+from wechat_sdk_python.pay.aipay import PayAPIError, X402Client, X402Credential
+from wechat_sdk_python.pay.aipay.exceptions import X402APIError, X402SystemError
+from wechat_sdk_python.pay.aipay.x402 import PreorderAPI
 
 
 def test_x402_signs_path_query_with_client_and_call_parameters():
@@ -51,9 +51,9 @@ def test_x402_signs_path_query_with_client_and_call_parameters():
 
 def test_x402_uses_developer_key_and_exact_bytes(monkeypatch):
     private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    monkeypatch.setattr("wechat_sdk.pay.utils._payment.time.time", lambda: 123)
+    monkeypatch.setattr("wechat_sdk_python.pay.utils._payment.time.time", lambda: 123)
     monkeypatch.setattr(
-        "wechat_sdk.pay.utils._payment.secrets.token_hex", lambda n: "testnonce"
+        "wechat_sdk_python.pay.utils._payment.secrets.token_hex", lambda n: "testnonce"
     )
     required = {
         "skill_info": {"skill_id": "test", "skill_version": "1"},

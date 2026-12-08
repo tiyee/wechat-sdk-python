@@ -1,14 +1,14 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.doc_data import (
+from ...core.models import JSONValue
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.doc_data import (
     GetAuthInfoResponse,
     GetAuthUserListBody,
     GetAuthUserListResponse,
 )
+from . import WorkAPI
 
 
 class DocDataAPI(WorkAPI):

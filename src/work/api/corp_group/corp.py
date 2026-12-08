@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import AccessTokenResponse, JSONValue, StatusResponse
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.corp_group.corp import (
+from ....core.models import AccessTokenResponse, JSONValue, StatusResponse
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.corp_group.corp import (
     GetChainCorpInfoBody,
     GetChainCorpInfoListBody,
     GetChainCorpInfoListResponse,
@@ -18,6 +17,7 @@ from wechat_sdk.work.models.corp_group.corp import (
     ListAppShareInfoResponse,
     RemoveCorpBody,
 )
+from .. import WorkAPI
 
 
 class CorpAPI(WorkAPI):
@@ -141,6 +141,7 @@ class CorpAPI(WorkAPI):
         :type agent_id: int
         :param business_type: 0 表示企业互联或局校互联，1 表示上下游企业。
         :type business_type: int
+        :param fields: 传给微信的额外请求体字段，键使用协议字段名。
         :type fields: JSONValue
         :returns: AccessTokenResponse 对象，包含 access_token 和有效秒数。
         :rtype: AccessTokenResponse

@@ -1,8 +1,9 @@
 # Generated from src/channels/api/local_life/useing.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.channels.aio_api._api import ChannelsAPI
-from wechat_sdk.channels.models.local_life.useing import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.local_life.useing import (
     ConsumeVoucherRequest,
     ConsumeVoucherResponse,
     FindVoucherRequest,
@@ -10,8 +11,7 @@ from wechat_sdk.channels.models.local_life.useing import (
     GetVoucherRequest,
     GetVoucherResponse,
 )
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
+from .._api import ChannelsAPI
 
 
 class UseingAPI(ChannelsAPI):

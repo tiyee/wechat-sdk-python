@@ -1,19 +1,20 @@
 # Generated from src/store/api/supplier/dropship/dropship_relation.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.supplier.dropship.dropship_relation import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.supplier.dropship.dropship_relation import (
     AcceptInvitationRequest,
     GetEcListRequest,
     GetEcListResponse,
     RejectInvitationRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class DropshipRelationAPI(StoreAPI):
+    @renamed_keywords(type="relation_status")
     @validate_request
     async def get_ec_list(
         self,
@@ -21,7 +22,7 @@ class DropshipRelationAPI(StoreAPI):
         offset: int,
         limit: int,
         is_filter_type: Optional[bool] = None,
-        type: Optional[int] = None,
+        relation_status: Optional[int] = None,
     ) -> GetEcListResponse:
         """接口英文名：get_ec_list
 
@@ -33,8 +34,8 @@ class DropshipRelationAPI(StoreAPI):
         :type limit: int
         :param is_filter_type: 是否开启状态筛选。
         :type is_filter_type: Optional[bool]
-        :param type: 筛选类型，当 is_filter_type 为 true 时生效。枚举值： 1: 已关联 (FilterTypeBind) 2: 待审核 (FilterTypeAuditing) 3: 已取消/历史记录 (FilterTypeCancel)。
-        :type type: Optional[int]
+        :param relation_status: 筛选类型，当 is_filter_type 为 true 时生效。枚举值： 1: 已关联 (FilterTypeBind) 2: 待审核 (FilterTypeAuditing) 3: 已取消/历史记录 (FilterTypeCancel)。
+        :type relation_status: Optional[int]
         :returns: GetEcListResponse 对象，包含 list、total_count。
         :rtype: GetEcListResponse
 
@@ -44,7 +45,10 @@ class DropshipRelationAPI(StoreAPI):
             "POST",
             "/channels/ec/supplier/relation/get_ec_list",
             json=GetEcListRequest(
-                offset=offset, limit=limit, is_filter_type=is_filter_type, type=type
+                offset=offset,
+                limit=limit,
+                is_filter_type=is_filter_type,
+                type=relation_status,
             ).to_payload(),
             result_processor=response_parser(GetEcListResponse),
         )

@@ -2,7 +2,7 @@ from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from . import (
     BaseRequest,
     BaseResponse,
     JSONNumber,

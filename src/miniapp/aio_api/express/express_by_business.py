@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/express/express_by_business.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.express.express_by_business import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.express.express_by_business import (
     AddOrderRequest,
     AddOrderResponse,
     BatchGetOrderRequest,
@@ -25,15 +24,18 @@ from wechat_sdk.miniapp.models.express.express_by_business import (
     TestUpdateOrderRequest,
     UpdatePrinterRequest,
 )
+from .._base import MiniAppAPI, _legacy_positionals
 
 
 class ExpressByBusinessAPI(MiniAppAPI):
+    @_legacy_positionals("service")
     @renamed_keywords(openid="open_id", tagid="tag_id", wx_appid="wx_app_id")
     @validate_request
     async def add_order(
         self,
         order_id: str,
-        open_id: str,
+        open_id: Optional[str] = None,
+        *,
         delivery_id: str,
         biz_id: str,
         add_source: int,
@@ -43,7 +45,6 @@ class ExpressByBusinessAPI(MiniAppAPI):
         shop: JSON,
         insured: JSON,
         service: JSON,
-        *,
         custom_remark: Optional[str] = None,
         tag_id: Optional[int] = None,
         wx_app_id: Optional[str] = None,
@@ -56,8 +57,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
 
         :param order_id: 订单ID，须保证全局唯一，不超过512字节。
         :type order_id: str
-        :param open_id: 用户openid，当add_source=2时无需填写（不发送物流服务通知）。
-        :type open_id: str
+        :param open_id: 用户的 OpenID。App 或 H5 订单（add_source=2）可省略，此时微信不发送物流服务通知。其他来源必须提供。
+        :type open_id: Optional[str]
         :param delivery_id: 快递公司ID，参见getAllDelivery。
         :type delivery_id: str
         :param biz_id: 快递客户编码或者现付编码。
@@ -99,7 +100,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             - space_x（数值，货物长度，比如20.0，单位是厘米(cm)）
             - space_y（数值，货物宽度，比如15.0，单位是厘米(cm)）
             - space_z（数值，货物高度，比如10.0，单位是厘米(cm)）
-            - detail_list（对象列表，货物总重量，单位是千克(kg)）
+            - detail_list（对象列表，每项的 name 为商品名，count 为该商品的数量）
 
         :type cargo: JSON
         :param shop: 商品信息，会展示到物流服务通知和电子面单中。
@@ -194,10 +195,11 @@ class ExpressByBusinessAPI(MiniAppAPI):
             result_processor=response_parser(BatchGetOrderResponse),
         )
 
+    @renamed_keywords(type="bind_action")
     @validate_request
     async def bind_account(
         self,
-        type: str,
+        bind_action: str,
         biz_id: str,
         delivery_id: str,
         *,
@@ -208,8 +210,8 @@ class ExpressByBusinessAPI(MiniAppAPI):
 
         该接口用于绑定/解绑物流账号。
 
-        :param type: bind表示绑定，unbind表示解除绑定。
-        :type type: str
+        :param bind_action: bind表示绑定，unbind表示解除绑定。
+        :type bind_action: str
         :param biz_id: 快递公司客户编码。
         :type biz_id: str
         :param delivery_id: 快递公司ID。
@@ -230,7 +232,7 @@ class ExpressByBusinessAPI(MiniAppAPI):
             "POST",
             "/cgi-bin/express/business/account/bind",
             json=BindAccountRequest(
-                type=type,
+                type=bind_action,
                 biz_id=biz_id,
                 delivery_id=delivery_id,
                 password=password,

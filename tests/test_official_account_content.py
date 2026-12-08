@@ -7,16 +7,16 @@ import httpx
 import pytest
 from account_contracts import PNG, bind_route, check_route, mock_account, parts
 
-from wechat_sdk import WeChatAPIError, WeChatTransportError
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.api.base import BaseAPI
-from wechat_sdk.official_account.api.customer import Customer
-from wechat_sdk.official_account.api.draft_box import DraftBox
-from wechat_sdk.official_account.api.material import Material
-from wechat_sdk.official_account.api.notify import Notify
-from wechat_sdk.official_account.api.open_poc import OpenPoc
-from wechat_sdk.official_account.api.public import PublicAPI
-from wechat_sdk.official_account.api.user_manage import UserManage
+from wechat_sdk_python import WeChatAPIError, WeChatTransportError
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.api.base import BaseAPI
+from wechat_sdk_python.official_account.api.customer import Customer
+from wechat_sdk_python.official_account.api.draft_box import DraftBox
+from wechat_sdk_python.official_account.api.material import Material
+from wechat_sdk_python.official_account.api.notify import Notify
+from wechat_sdk_python.official_account.api.open_poc import OpenPoc
+from wechat_sdk_python.official_account.api.public import PublicAPI
+from wechat_sdk_python.official_account.api.user_manage import UserManage
 
 ROUTES = [
     line.split("\t")
@@ -111,7 +111,7 @@ def test_article_image(entry, tmp_path):
 
 
 def test_upload_cleanup_on_failure(tmp_path, monkeypatch):
-    from wechat_sdk.core import request as request_module
+    from wechat_sdk_python.core import request as request_module
 
     file = tmp_path / "cover.png"
     file.write_bytes(PNG)

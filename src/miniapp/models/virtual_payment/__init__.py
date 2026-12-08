@@ -1,7 +1,6 @@
 """小程序虚拟支付模型，沿用原模块的公开导入路径。"""
 
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-
+from ....core.models import StatusResponse as StatusResponse
 from .bills import CreateFundsBillRequest as CreateFundsBillRequest
 from .bills import CreateFundsBillResponse as CreateFundsBillResponse
 from .bills import DownloadAdverFundsOrderRequest as DownloadAdverFundsOrderRequest

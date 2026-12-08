@@ -1,9 +1,9 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.novel.auth import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.novel.auth import (
     AddBookAuthByAppIdRequest,
     AddBookAuthByAppIdResponse,
     AddBookAuthRequest,
@@ -128,13 +128,14 @@ class AuthAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(type="query_type")
     @validate_request
     def query_book_auth(
         self,
         offset: int,
         count: int,
         *,
-        type: Optional[int] = None,
+        query_type: Optional[int] = None,
         is_sum: Optional[bool] = None,
         book_id: Optional[str] = None,
     ) -> QueryBookAuthResponse:
@@ -146,8 +147,8 @@ class AuthAPI(MiniAppAPI):
         :type offset: int
         :param count: 获取记录的数量, 上限一次 30 条，用于翻页。
         :type count: int
-        :param type: 填 0 或者不设置: 查授权列表, 填 1: 查被授权列表（查看被授权关系列表时必填）。
-        :type type: Optional[int]
+        :param query_type: 填 0 或者不设置: 查授权列表, 填 1: 查被授权列表（查看被授权关系列表时必填）。
+        :type query_type: Optional[int]
         :param is_sum: 填 true，返回总数，填 false 不返回（查看被授权关系列表时无需填写）。
         :type is_sum: Optional[bool]
         :param book_id: 过滤出等于该 book_id 的授权结果（查看被授权关系列表时无需填写）。
@@ -164,18 +165,22 @@ class AuthAPI(MiniAppAPI):
             "POST",
             "/wxa/book/querybookauth",
             json=QueryBookAuthRequest(
-                type=type, offset=offset, count=count, is_sum=is_sum, book_id=book_id
+                type=query_type,
+                offset=offset,
+                count=count,
+                is_sum=is_sum,
+                book_id=book_id,
             ).to_payload(),
             result_processor=response_parser(QueryBookAuthResponse),
         )
 
-    @renamed_keywords(grantor_appid="grantor_app_id")
+    @renamed_keywords(type="query_type", grantor_appid="grantor_app_id")
     @validate_request
     def query_book_auth_v2(
         self,
         count: int,
         *,
-        type: Optional[int] = None,
+        query_type: Optional[int] = None,
         cursor: Optional[str] = None,
         grantor_app_id: Optional[str] = None,
         book_ids: Optional[List[Any]] = None,
@@ -186,8 +191,8 @@ class AuthAPI(MiniAppAPI):
 
         :param count: 获取记录的数量, 上限一次 100 条，用于分页。
         :type count: int
-        :param type: 填 0 或者不设置: 查授权列表, 填 1: 查被授权列表。
-        :type type: Optional[int]
+        :param query_type: 填 0 或者不设置: 查授权列表, 填 1: 查被授权列表。
+        :type query_type: Optional[int]
         :param cursor: 分页游标。
         :type cursor: Optional[str]
         :param grantor_app_id: 用于查询指定授权方授权给当前账户的小说列表，当查询指定授权方所授权的小说列表时需要传。
@@ -206,7 +211,7 @@ class AuthAPI(MiniAppAPI):
             "POST",
             "/wxa/book/querybookauthv2",
             json=QueryBookAuthV2Request(
-                type=type,
+                type=query_type,
                 count=count,
                 cursor=cursor,
                 grantor_appid=grantor_app_id,

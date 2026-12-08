@@ -1,13 +1,13 @@
 # Generated from src/store/api/shop/funds/qr_code.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.funds.qr_code import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.funds.qr_code import (
     EcCheckQrCodeRequest,
     EcCheckQrCodeResponse,
     EcGetQrCodeRequest,
     EcGetQrCodeResponse,
 )
+from ..._api import StoreAPI
 
 
 class QrCodeAPI(StoreAPI):

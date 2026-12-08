@@ -1,10 +1,9 @@
 # Generated from src/work/api/report/resident.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.report.resident import (
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.report.resident import (
     CategoryStatisticBody,
     CategoryStatisticResponse,
     GetCorpStatusBody,
@@ -17,6 +16,7 @@ from wechat_sdk.work.models.report.resident import (
     GetUserStatusBody,
     GetUserStatusResponse,
 )
+from .. import WorkAPI
 
 
 class ResidentAPI(WorkAPI):

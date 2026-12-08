@@ -1,8 +1,8 @@
 # Generated from src/pay/api/marketing/favor/media.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.marketing.favor.media import UploadImageResponse
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ...._resource import PayResource
+from ....models.marketing.favor.media import UploadImageResponse
 
 
 class MediaAPI(PayResource):

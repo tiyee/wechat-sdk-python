@@ -1,5 +1,4 @@
-from wechat_sdk.pay._resource import PayResource
-
+from ...._resource import PayResource
 from .activities import ActivitiesAPI
 from .unique_threshold_activity import UniqueThresholdActivityAPI
 

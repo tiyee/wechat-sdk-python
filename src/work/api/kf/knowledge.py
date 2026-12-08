@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.kf.knowledge import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.kf.knowledge import (
     AddGroupBody,
     AddIntentBody,
     AddIntentResponse,
@@ -17,6 +16,7 @@ from wechat_sdk.work.models.kf.knowledge import (
     ModGroupBody,
     ModIntentBody,
 )
+from .. import WorkAPI
 
 
 class KnowledgeAPI(WorkAPI):

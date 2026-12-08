@@ -1,15 +1,15 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.league_head_supplier.balance import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.league_head_supplier.balance import (
     GetBalanceResponse,
     GetFundsFlowDetailRequest,
     GetFundsFlowDetailResponse,
     GetFundsFlowListRequest,
     GetFundsFlowListResponse,
 )
+from .._api import StoreAPI
 
 
 class BalanceAPI(StoreAPI):

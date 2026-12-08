@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/supplier/order.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.supplier.order import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.supplier.order import (
     DropshipAssignRequest,
     DropshipCancelRequest,
     DropShipGetRequest,
@@ -15,6 +14,7 @@ from wechat_sdk.store.models.shop.supplier.order import (
     DropShipSearchResponse,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class OrderAPI(StoreAPI):

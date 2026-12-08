@@ -3,17 +3,17 @@ from inspect import signature
 import httpx
 import pytest
 
-from wechat_sdk.core import (
+from wechat_sdk_python.core import (
     BaseWeChatAPI,
     BaseWeChatClient,
     MemoryTokenStore,
 )
-from wechat_sdk.work.client import WorkClient
+from wechat_sdk_python.work.client import WorkClient
 
 
 def test_memory_token_store_expiry_preserves_renewals_and_permanent_values(monkeypatch):
     now = 100
-    monkeypatch.setattr("wechat_sdk.core.session.time", lambda: now)
+    monkeypatch.setattr("wechat_sdk_python.core.session.time", lambda: now)
     store = MemoryTokenStore()
     store.set_with_expiry("expired", "old", 101)
     store.set_with_expiry("renewed", "old", 101)

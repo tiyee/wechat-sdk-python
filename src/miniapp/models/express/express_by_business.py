@@ -1,8 +1,8 @@
 from typing import Annotated, List, Optional, Union
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -11,7 +11,7 @@ from wechat_sdk.core.models import (
     RequestObject,
     max_utf8_bytes,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class WaybillAddress(RequestFields, total=False):
@@ -175,7 +175,8 @@ class AddOrderRequest(BaseRequest):
     order_id: Annotated[str, max_utf8_bytes(512)] = Field(
         description="订单ID，须保证全局唯一，不超过512字节。"
     )
-    open_id: str = Field(
+    open_id: Optional[str] = Field(
+        None,
         alias="openid",
         description="用户openid，当add_source=2时无需填写（不发送物流服务通知）。",
     )
@@ -212,6 +213,12 @@ class AddOrderRequest(BaseRequest):
         0,
         description="分单策略，【0：线下网点签约，1：总部签约结算】，不传默认线下网点签约。",
     )
+
+    @model_validator(mode="after")
+    def _require_open_id(self):
+        if self.add_source != 2 and self.open_id is None:
+            raise ValueError("open_id is required unless add_source is 2")
+        return self
 
 
 class BatchGetOrderRequest(BaseRequest):

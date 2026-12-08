@@ -3,7 +3,7 @@ from typing import Annotated, List, Optional
 
 from pydantic import AfterValidator, Field
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -12,7 +12,7 @@ from wechat_sdk.core.models import (
     RequestObject,
     max_utf8_bytes,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class DeliveryContact(RequestFields, total=False):

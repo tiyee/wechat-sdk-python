@@ -1,15 +1,15 @@
 # Generated from src/work/api/oa/approval.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.oa.approval import (
+from ....core.models import JSONValue, StatusResponse
+from ....core.responses import response_parser
+from ...models.oa.approval import (
     CopyTemplateResponse,
     CreateTemplateBody,
     CreateTemplateResponse,
     UpdateTemplateBody,
 )
+from .. import WorkAPI
 
 
 class ApprovalAPI(WorkAPI):
@@ -20,6 +20,7 @@ class ApprovalAPI(WorkAPI):
 
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
+
         自建应用、代开发应用暂不支持此接口。
 
         :returns: CopyTemplateResponse 对象，保留微信返回的业务字段。

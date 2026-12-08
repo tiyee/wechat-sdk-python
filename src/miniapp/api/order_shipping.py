@@ -1,9 +1,9 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.order_shipping import (
+from ...core.request import JSON, renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..base_api import MiniAppAPI
+from ..models.order_shipping import (
     FamousBrandApplyRequest,
     GetFamousBrandApplyStatusResponse,
     GetOrderListRequest,
@@ -270,11 +270,12 @@ class OrderShippingAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(type="order_type")
     @validate_request
     def op_special_order(
         self,
         order_id: str,
-        type: int,
+        order_type: int,
         *,
         delay_to: Optional[int] = None,
     ) -> StatusResponse:
@@ -284,8 +285,8 @@ class OrderShippingAPI(MiniAppAPI):
 
         :param order_id: 需要特殊发货报备的订单号，可传入微信支付单号或商户单号。
         :type order_id: str
-        :param type: 特殊发货报备类型，1为预售商品订单，2为测试订单。
-        :type type: int
+        :param order_type: 特殊发货报备类型，1为预售商品订单，2为测试订单。
+        :type order_type: int
         :param delay_to: 预计发货时间的unix时间戳，type为1时必填，type为2可省略。
         :type delay_to: Optional[int]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
@@ -300,7 +301,7 @@ class OrderShippingAPI(MiniAppAPI):
             "POST",
             "/wxa/sec/order/opspecialorder",
             json=OpSpecialOrderRequest(
-                order_id=order_id, type=type, delay_to=delay_to
+                order_id=order_id, type=order_type, delay_to=delay_to
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

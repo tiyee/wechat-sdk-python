@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/mini_drama/audit_drama.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.mini_drama.audit_drama import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.mini_drama.audit_drama import (
     AuditDramaRequest,
     AuditDramaResponse,
     GetDramaLatestAuditInfoRequest,
@@ -18,14 +17,16 @@ from wechat_sdk.miniapp.models.mini_drama.audit_drama import (
     SubmitModifyDramaBasicInfoReqRequest,
     SubmitReplaceMediasRequest,
 )
+from .._base import MiniAppAPI
 
 
 class AuditDramaAPI(MiniAppAPI):
+    @renamed_keywords(copyright="copyright_info")
     @validate_request
     async def audit_drama(
         self,
         description: str,
-        copyright: JSON,
+        copyright_info: JSON,
         *,
         drama_id: Optional[int] = None,
         name: Optional[str] = None,
@@ -55,9 +56,9 @@ class AuditDramaAPI(MiniAppAPI):
 
         该接口用于提交小程序短剧的剧目资料、剧集和资质材料供微信审核，支持首次提审和驳回后重新提审。
 
-        :param description: 剧目简介，最多 200 个字符。此 SDK 调用首次提审和重新提审均需传入 description 和 copyright。
+        :param description: 剧目简介，最多 200 个字符。此 SDK 调用首次提审和重新提审均需传入 description 和 copyright_info。
         :type description: str
-        :param copyright: 版权申报对象，包含以下字段。
+        :param copyright_info: 版权申报对象，包含以下字段。
 
             - copyright_role（int）：1 为制作方，2 为版权方或授权播出方。
             - apply_for_copyright_protection（int）：申请版权保护，现行规则固定为 1。
@@ -67,7 +68,7 @@ class AuditDramaAPI(MiniAppAPI):
               漫剧和数字真人剧须提交至少四张不同剧集的后期制作展示图，并按官方清单补充一种权属或创作证明。
             - purchase_or_broadcast_authorization_certificate（list[str]）：版权采买或播出授权证明，
               最多 4 个临时素材 ID。按材料验证时由相应权利方提供，按授权关系验证时可省略。
-        :type copyright: JSON
+        :type copyright_info: JSON
         :param drama_id: 首次提审时省略。重新提审时传上一次返回的 drama_id，以更新同一剧目。
         :type drama_id: Optional[int]
         :param name: 首次提审必填的剧名；重新提审时仅在改名时传入。
@@ -129,12 +130,21 @@ class AuditDramaAPI(MiniAppAPI):
 
         例如，首次提审返回剧目 ID 后，重审时可沿用原简介和版权材料，只替换被驳回的一集::
 
-            AuditDramaAPI(client).audit_drama(
-                description=description,
-                copyright=copyright_info,
-                drama_id=first_result.drama_id,
-                replace_media_list=[{"old": 20001, "new": 20021}],
-            )
+            from wechat_sdk_python.miniapp.api.mini_drama.audit_drama import AuditDramaAPI
+
+            changes = {
+                "description": description,
+                "copyright_info": copyright_info,
+                "drama_id": first_result.drama_id,
+                "replace_media_list": [{"old": 20001, "new": 20021}],
+            }
+            result = AuditDramaAPI(client).audit_drama(**changes)
+
+        在异步函数内用同一组参数重审::
+
+            from wechat_sdk_python.miniapp.aio_api.mini_drama.audit_drama import AuditDramaAPI
+
+            result = await AuditDramaAPI(client).audit_drama(**changes)
 
         适用账号：以微信实际开通的业务权限为准。
         调用凭据：access_token 或 authorizer_access_token。
@@ -164,7 +174,7 @@ class AuditDramaAPI(MiniAppAPI):
                 actor_list=actor_list,
                 other_material_material_id=other_material_material_id,
                 replace_media_list=replace_media_list,
-                copyright=copyright,
+                copyright=copyright_info,
                 drama_type=drama_type,
                 content_declared=content_declared,
                 ai_software_ownership_proof=ai_software_ownership_proof,
@@ -302,6 +312,7 @@ class AuditDramaAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(copyright="copyright_info")
     @validate_request
     async def submit_modify_drama_basic_info_req(
         self,
@@ -320,7 +331,7 @@ class AuditDramaAPI(MiniAppAPI):
         cost_commitment_letter_material_id: Optional[str] = None,
         other_material_material_id: Optional[str] = None,
         producer: Optional[str] = None,
-        copyright: Optional[JSON] = None,
+        copyright_info: Optional[JSON] = None,
     ) -> StatusResponse:
         """接口英文名：submitModifyDramaBasicInfoReq
 
@@ -357,12 +368,12 @@ class AuditDramaAPI(MiniAppAPI):
         :type other_material_material_id: Optional[str]
         :param producer: 申请版权保护时必填的制作方名称。
         :type producer: Optional[str]
-        :param copyright: 版权保护申报对象。存量剧目原先未申请版权保护的，提交修改时也须补齐验证资料。
+        :param copyright_info: 版权保护申报对象。存量剧目原先未申请版权保护的，提交修改时也须补齐验证资料。
             copyright_role（int）填 1 表示制作方、2 表示授权播出方或版权方；
             apply_for_copyright_protection（int）填 1；copyright_verification（str）填 "1" 按材料或 "2" 按授权关系验证。
             proof_of_production（list[str]）传制作证明的临时素材 ID，最多 10 个；
             purchase_or_broadcast_authorization_certificate（list[str]）可传最多 4 个采买或播出授权证明的临时素材 ID。
-        :type copyright: Optional[JSON]
+        :type copyright_info: Optional[JSON]
         :returns: StatusResponse 对象。errcode（Optional[Union[int, str]]）为 0 表示成功，errmsg（Optional[str]）为状态说明。
             成功表示修改申请已受理。可等候审核通知，或用 getdramalatestauditinfo 查询 audit_type=3 的结果。
         :rtype: StatusResponse
@@ -390,7 +401,7 @@ class AuditDramaAPI(MiniAppAPI):
                 cost_commitment_letter_material_id=cost_commitment_letter_material_id,
                 other_material_material_id=other_material_material_id,
                 producer=producer,
-                copyright=copyright,
+                copyright=copyright_info,
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

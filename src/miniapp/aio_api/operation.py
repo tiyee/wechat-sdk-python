@@ -1,10 +1,13 @@
 # Generated from src/miniapp/api/operation.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.operation import (
+from ...core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ...core.responses import response_parser
+from ..models.operation import (
     GetDomainInfoRequest,
     GetDomainInfoResponse,
     GetFeedbackMediaParams,
@@ -22,6 +25,7 @@ from wechat_sdk.miniapp.models.operation import (
     RealTimeLogSearchParams,
     RealTimeLogSearchResponse,
 )
+from ._base import MiniAppAPI
 
 
 class OperationAPI(MiniAppAPI):
@@ -51,13 +55,14 @@ class OperationAPI(MiniAppAPI):
             result_processor=response_parser(GetDomainInfoResponse),
         )
 
+    @renamed_keywords(type="feedback_type")
     @validate_request
     async def get_feedback(
         self,
         page: int,
         num: int,
         *,
-        type: Optional[int] = None,
+        feedback_type: Optional[int] = None,
     ) -> GetFeedbackResponse:
         """接口英文名：getFeedback
 
@@ -67,8 +72,8 @@ class OperationAPI(MiniAppAPI):
         :type page: int
         :param num: 分页拉取的数据数量。
         :type num: int
-        :param type: 反馈类型，默认拉取全部类型，详细定义见下面。
-        :type type: Optional[int]
+        :param feedback_type: 反馈类型，默认拉取全部类型，详细定义见下面。
+        :type feedback_type: Optional[int]
         :returns: GetFeedbackResponse 对象，包含 list、total_num。
         :rtype: GetFeedbackResponse
 
@@ -81,7 +86,7 @@ class OperationAPI(MiniAppAPI):
             "GET",
             "/wxaapi/feedback/list",
             params=parse_query(
-                GetFeedbackParams, {"type": type, "page": page, "num": num}
+                GetFeedbackParams, {"type": feedback_type, "page": page, "num": num}
             ),
             result_processor=response_parser(GetFeedbackResponse),
         )
@@ -386,6 +391,7 @@ class OperationAPI(MiniAppAPI):
         )
 
     @renamed_keywords(
+        id="user_id",
         traceId="trace_id",
         filterMsg="filter_msg",
         begintime="begin_time",
@@ -402,7 +408,7 @@ class OperationAPI(MiniAppAPI):
         limit: Optional[int] = 20,
         trace_id: Optional[str] = None,
         url: Optional[str] = None,
-        id: Optional[str] = None,
+        user_id: Optional[str] = None,
         filter_msg: Optional[str] = None,
         level: Optional[int] = None,
     ) -> RealTimeLogSearchResponse:
@@ -424,8 +430,8 @@ class OperationAPI(MiniAppAPI):
         :type trace_id: Optional[str]
         :param url: 小程序页面路径，例如pages/index/index。
         :type url: Optional[str]
-        :param id: 用户微信号或者OpenId。
-        :type id: Optional[str]
+        :param user_id: 用户微信号或者OpenId。
+        :type user_id: Optional[str]
         :param filter_msg: 开发者通过setFileterMsg/addFilterMsg指定的 filterMsg 字段。
         :type filter_msg: Optional[str]
         :param level: 日志等级。
@@ -451,7 +457,7 @@ class OperationAPI(MiniAppAPI):
                     "limit": limit,
                     "traceId": trace_id,
                     "url": url,
-                    "id": id,
+                    "id": user_id,
                     "filterMsg": filter_msg,
                     "level": level,
                 },

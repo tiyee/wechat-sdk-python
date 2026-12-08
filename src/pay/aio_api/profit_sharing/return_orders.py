@@ -1,10 +1,14 @@
 # Generated from src/pay/api/profit_sharing/return_orders.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, segment
-from wechat_sdk.pay.models.profit_sharing.return_orders import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ..._resource import PayResource, segment
+from ...models.profit_sharing.return_orders import (
     CreateReturnOrderRequest,
     CreateReturnOrderResponse,
     GetReturnOrderParams,

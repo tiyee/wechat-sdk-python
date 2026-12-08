@@ -1,7 +1,6 @@
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.wxa_member.wxa import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.wxa_member.wxa import (
     StatusResponse,
     V3WxaAddUserInfoRequest,
     V3WxaDelUserInfoRequest,
@@ -12,6 +11,7 @@ from wechat_sdk.store.models.shop.wxa_member.wxa import (
     V3WxaGetUserListResponse,
     V3WxaUpdateUserInfoRequest,
 )
+from ..._api import StoreAPI
 
 
 class WxaAPI(StoreAPI):

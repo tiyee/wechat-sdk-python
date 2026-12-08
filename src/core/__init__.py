@@ -1,7 +1,5 @@
 """Shared transport, errors, and credential storage."""
 
-from wechat_sdk.core.models import BaseResponse
-
 from .api import BaseWeChatAPI
 from .client import BaseWeChatClient
 from .exceptions import (
@@ -13,6 +11,7 @@ from .exceptions import (
     WeChatSystemError,
     WeChatTransportError,
 )
+from .models import BaseResponse
 from .request import request_parser
 from .responses import account_response_parser, response_parser
 from .session import MemoryTokenStore, TokenStore

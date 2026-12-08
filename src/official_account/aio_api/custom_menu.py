@@ -1,10 +1,9 @@
 # Generated from src/official_account/api/custom_menu.py by tools/generate_aio_api.py.
 """微信公众号 custom_menu 接口。"""
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.custom_menu import (
+from ...core.request import JSON, renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.custom_menu import (
     AddConditionalMenuRequest,
     AddConditionalMenuResponse,
     CreateCustomMenuRequest,
@@ -15,8 +14,7 @@ from wechat_sdk.official_account.models.custom_menu import (
     TryMatchMenuRequest,
     TryMatchMenuResponse,
 )
-
-from ...core.request import JSON
+from ._base import OfficialAccountAPI
 
 
 class CustomMenuAPI(OfficialAccountAPI):

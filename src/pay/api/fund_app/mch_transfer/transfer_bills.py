@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource, one_id, segment
-from wechat_sdk.pay.models.fund_app.mch_transfer.transfer_bills import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ...._resource import JSON, PayResource, one_id, segment
+from ....models.fund_app.mch_transfer.transfer_bills import (
     CancelResponse,
     CreateTransferRequest,
     CreateTransferResponse,
@@ -42,7 +42,7 @@ class TransferBillsAPI(PayResource):
         :type transfer_scene_id: str
         :param open_id: 收款用户OpenID。
         :type open_id: str
-        :param user_name: 收款用户姓名。
+        :param user_name: 收款用户姓名。传入明文，由 Client 加密后发送。
         :type user_name: Optional[str]
         :param transfer_amount: 转账金额。
         :type transfer_amount: int
@@ -165,7 +165,7 @@ class TransferBillsAPI(PayResource):
         :type transfer_scene_id: str
         :param open_id: 收款用户OpenID。
         :type open_id: str
-        :param user_name: 收款用户姓名。
+        :param user_name: 收款用户姓名。传入明文，由 Client 加密后发送。
         :type user_name: Optional[str]
         :param transfer_amount: 转账金额。
         :type transfer_amount: int
@@ -238,7 +238,7 @@ class TransferBillsAPI(PayResource):
         :type out_bill_no: str
         :param transfer_scene_id: 转账场景ID。
         :type transfer_scene_id: str
-        :param user_name: 收款用户姓名。
+        :param user_name: 收款用户姓名。传入明文，由 Client 加密后发送。
         :type user_name: Optional[str]
         :param transfer_amount: 转账金额。
         :type transfer_amount: int

@@ -1,10 +1,9 @@
 # Generated from src/official_account/api/invoice/reimburser.py by tools/generate_aio_api.py.
 """微信公众号 invoice/reimburser 接口。"""
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.invoice.reimburser import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.invoice.reimburser import (
     InvoiceBxGetInvoiceRequest,
     InvoiceBxGetInvoiceResponse,
     InvoiceBxUpdataInvoiceStatusRequest,
@@ -13,8 +12,7 @@ from wechat_sdk.official_account.models.invoice.reimburser import (
     InvoiceReimburseUpdateStatusBatchRequest,
     StatusResponse,
 )
-
-from ....core.request import JSON
+from .._base import OfficialAccountAPI
 
 
 class ReimburserAPI(OfficialAccountAPI):

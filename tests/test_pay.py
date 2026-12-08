@@ -10,14 +10,18 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.x509.oid import NameOID
 
-from wechat_sdk.pay.api.transactions import TransactionsAPI
-from wechat_sdk.pay.client import PayClient
-from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
-from wechat_sdk.pay.v2.api.micro_pay import MicroPayAPI
+from wechat_sdk_python.pay.api.transactions import TransactionsAPI
+from wechat_sdk_python.pay.client import PayClient
+from wechat_sdk_python.pay.sign import (
+    MerchantCredential,
+    PayCryptoError,
+    PlatformCredential,
+)
+from wechat_sdk_python.pay.v2.api.micro_pay import MicroPayAPI
 
 
-@pytest.fixture(scope="module")
-def keys():
+@pytest.fixture(scope="module", name="keys")
+def keys_fixture():
     return (
         rsa.generate_private_key(public_exponent=65537, key_size=2048),
         rsa.generate_private_key(public_exponent=65537, key_size=2048),
@@ -180,12 +184,12 @@ def test_request_signs_exact_bytes_and_verifies_response(
 
 
 def test_payment_resources_require_their_protocol_client(keys):
-    from wechat_sdk.pay import PayV2Client, PayV3Client
-    from wechat_sdk.pay.api.certificates import CertificatesAPI
-    from wechat_sdk.pay.frontend import PayFrontend
-    from wechat_sdk.pay.notifications import Notifications
-    from wechat_sdk.pay.v2.api.sec_api import SecApiAPI
-    from wechat_sdk.pay.v2.frontend import PayV2Frontend
+    from wechat_sdk_python.pay import PayV2Client, PayV3Client
+    from wechat_sdk_python.pay.api.certificates import CertificatesAPI
+    from wechat_sdk_python.pay.frontend import PayFrontend
+    from wechat_sdk_python.pay.notifications import Notifications
+    from wechat_sdk_python.pay.v2.api.sec_api import SecApiAPI
+    from wechat_sdk_python.pay.v2.frontend import PayV2Frontend
 
     merchant_key, platform_key = keys
     assert PayClient is PayV3Client

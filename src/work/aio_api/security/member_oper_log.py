@@ -1,9 +1,12 @@
 # Generated from src/work/api/security/member_oper_log.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.security.member_oper_log import ListBody, ListResponse
+from ....core.responses import response_parser
+from ...models.security.member_oper_log import (
+    ListBody,
+    ListResponse,
+)
+from .. import WorkAPI
 
 
 class MemberOperLogAPI(WorkAPI):

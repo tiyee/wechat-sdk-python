@@ -1,16 +1,16 @@
 # Generated from src/work/api/advanced_feature.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.advanced_feature import (
+from ...core.models import StatusResponse
+from ...core.responses import response_parser
+from ..models.advanced_feature import (
     GetApplyIdListBody,
     GetApplyIdListResponse,
     GetApprovalInfoBody,
     GetApprovalInfoResponse,
     SetApprovalDetailBody,
 )
+from . import WorkAPI
 
 
 class AdvancedFeatureAPI(WorkAPI):

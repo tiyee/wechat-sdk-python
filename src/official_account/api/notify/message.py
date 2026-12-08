@@ -2,10 +2,11 @@
 
 from typing import Optional
 
-from wechat_sdk.core.models import EmptyRequest
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.notify.message import (
+from ....core.models import EmptyRequest
+from ....core.request import JSON, File, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.notify.message import (
     DeleteMassMsgRequest,
     GetSpeedResponse,
     MassMsgGetRequest,
@@ -21,9 +22,6 @@ from wechat_sdk.official_account.models.notify.message import (
     UploadNewsMsgRequest,
     UploadNewsMsgResponse,
 )
-
-from ....core.request import JSON, File
-from ...base_api import OfficialAccountAPI
 
 
 class MessageAPI(OfficialAccountAPI):
@@ -208,6 +206,7 @@ class MessageAPI(OfficialAccountAPI):
         )
 
     @renamed_keywords(
+        filter="recipient_filter",
         msgtype="msg_type",
         mpnews="mp_news",
         mpvideo="mp_video",
@@ -217,7 +216,7 @@ class MessageAPI(OfficialAccountAPI):
     @validate_request
     def send_all(
         self,
-        filter: JSON,
+        recipient_filter: JSON,
         msg_type: str,
         *,
         mp_news: Optional[JSON] = None,
@@ -233,12 +232,12 @@ class MessageAPI(OfficialAccountAPI):
 
         该接口用于向指定标签下的用户或全部关注者群发消息。
 
-        :param filter: 用于设定图文消息的接收者。
+        :param recipient_filter: 用于设定图文消息的接收者。
 
             - is_to_all（str）
             - tag_id（str）
 
-        :type filter: JSON
+        :type recipient_filter: JSON
         :param msg_type: 群发的消息类型，图文消息为mpnews，文本消息为text，语音为voice，音乐为music，图片为image，视频为mpvideo，卡券为wxcard。
         :type msg_type: str
         :param mp_news: 图文消息。
@@ -292,7 +291,7 @@ class MessageAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/message/mass/sendall",
             json=SendAllRequest(
-                filter=filter,
+                filter=recipient_filter,
                 msg_type=msg_type,
                 mp_news=mp_news,
                 text=text,

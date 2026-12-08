@@ -1,11 +1,10 @@
 # Generated from src/work/api/check_in.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.check_in import (
+from ...core.models import JSONValue, StatusResponse
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.check_in import (
     AddCheckInOptionBody,
     AddCheckInRecordBody,
     AddCheckInUserFaceBody,
@@ -26,6 +25,7 @@ from wechat_sdk.work.models.check_in import (
     SetCheckInScheduleListBody,
     UpdateCheckInOptionBody,
 )
+from . import WorkAPI
 
 
 class CheckInAPI(WorkAPI):

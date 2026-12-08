@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.league_head_supplier.sharer.get_shop import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.league_head_supplier.sharer.get_shop import (
     GetProductPromotionLinkInfoRequest,
     GetProductPromotionLinkInfoResponse,
     GetProductPromotionQrCodeInfoRequest,
@@ -21,6 +20,7 @@ from wechat_sdk.store.models.league_head_supplier.sharer.get_shop import (
     SetSharerProductCommissionInfoRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class GetShopAPI(StoreAPI):

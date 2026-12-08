@@ -3,17 +3,17 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.exmail.group import (
+from ....core.models import StatusResponse
+from ....core.request import renamed_keywords
+from ....core.responses import response_parser
+from ...models.exmail.group import (
     CreateBody,
     DeleteBody,
     GetResponse,
     SearchResponse,
     UpdateBody,
 )
+from .. import WorkAPI
 
 
 class GroupAPI(WorkAPI):
@@ -61,6 +61,7 @@ class GroupAPI(WorkAPI):
 
         该接口用于获取邮件群组详情。
 
+        :param group_id: 邮件群组的邮箱地址，用作群组 ID。
         :type group_id: str
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -82,7 +83,9 @@ class GroupAPI(WorkAPI):
 
         该接口用于模糊搜索邮件群组。
 
+        :param fuzzy: 搜索模式，1 表示模糊搜索，0 表示获取全部。
         :type fuzzy: int
+        :param group_id: 模糊搜索邮件群组时用于匹配邮箱地址的搜索词。
         :type group_id: Optional[str]
         :returns: SearchResponse 对象，保留微信返回的业务字段。
         :rtype: SearchResponse

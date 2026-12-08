@@ -1,5 +1,5 @@
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.card.invoice.reimburse import ReimburseAPI
+from ... import WorkAPI
+from .reimburse import ReimburseAPI
 
 
 class InvoiceAPI(WorkAPI):

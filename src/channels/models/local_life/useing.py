@@ -2,12 +2,17 @@ from typing import Annotated, List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.channels.models.local_life._shared import (
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONValue,
+    max_utf8_bytes,
+)
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import (
     WithdrawConsumeFailVoucherList,
     WithdrawConsumeVoucherList,
 )
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONValue, max_utf8_bytes
-from wechat_sdk.core.models import StatusResponse as StatusResponse
 
 
 class GetVoucherVoucher(BaseResponse):

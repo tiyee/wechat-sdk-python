@@ -1,8 +1,8 @@
 # Generated from src/store/api/shop/wxa_member/shop.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.wxa_member.shop import V3GetWxaInfoResponse
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ....models.shop.wxa_member.shop import V3GetWxaInfoResponse
+from ..._api import StoreAPI
 
 
 class ShopAPI(StoreAPI):

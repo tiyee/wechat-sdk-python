@@ -1,8 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.msg_audit.group_chat import GetBody, GetResponse
+from ....core.responses import response_parser
+from ...models.msg_audit.group_chat import GetBody, GetResponse
+from .. import WorkAPI
 
 
 class GroupChatAPI(WorkAPI):

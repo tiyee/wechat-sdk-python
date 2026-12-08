@@ -1,14 +1,14 @@
 # Generated from src/work/api/service/batch.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.service.batch import (
+from ....core.request import renamed_keywords
+from ....core.responses import response_parser
+from ...models.service.batch import (
     GetResultResponse,
     UserIdToOpenUserIdBody,
     UserIdToOpenUserIdResponse,
 )
+from .. import WorkAPI
 
 
 class BatchAPI(WorkAPI):
@@ -18,6 +18,7 @@ class BatchAPI(WorkAPI):
 
         该接口用于获取异步任务结果。
 
+        :param job_id: 提交任务时接口返回的任务 ID。
         :type job_id: str
         :returns: GetResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetResultResponse

@@ -1,10 +1,13 @@
 # Generated from src/miniapp/api/user_info/basic_info.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.user_info.basic_info import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.user_info.basic_info import (
     CheckEncryptedDataRequest,
     CheckEncryptedDataResponse,
     GetPaidUnionIdParams,
@@ -12,6 +15,7 @@ from wechat_sdk.miniapp.models.user_info.basic_info import (
     GetPluginOpenPidRequest,
     GetPluginOpenPidResponse,
 )
+from .._base import MiniAppAPI
 
 
 class BasicInfoAPI(MiniAppAPI):

@@ -4,9 +4,8 @@ import secrets
 import time
 from typing import Literal, Optional
 
-from wechat_sdk.pay.launch_types import Coupon, CouponLaunch, ScoreParams
-
 from .._frontend import _query, _score_view
+from ..launch_types import Coupon, CouponLaunch, ScoreParams
 from ._resource import V2Resource
 
 
@@ -95,7 +94,7 @@ class PayV2Frontend(V2Resource):
 
         :param stock_id: 微信支付券批次ID。
         :type stock_id: str
-        :param out_request_no: 发券凭证， 可包含英文字母，数字，｜，_，*，-等内容，不允许出现其他不合法符号，需在单个批次单个用户下确保唯一性。
+        :param out_request_no: 发券凭证， 可包含英文字母、数字、竖线、下划线、星号和连字符，不允许出现其他不合法符号，需在单个批次单个用户下确保唯一性。
         :type out_request_no: str
         :param open_id: 目标发券的用户OpenID。
         :type open_id: str

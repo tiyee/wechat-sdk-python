@@ -1,5 +1,5 @@
 # Generated from src/store/api/shop/channels_shop_delivery/merchant.py by tools/generate_aio_api.py.
-from wechat_sdk.store.aio_api._freight import FreightAPI
+from ..._freight import FreightAPI
 
 
 class MerchantAPI(FreightAPI):

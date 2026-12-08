@@ -1,9 +1,8 @@
 # Generated from src/work/api/we_doc/spreadsheet.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.we_doc.spreadsheet import (
+from ....core.responses import response_parser
+from ...models.we_doc.spreadsheet import (
     BatchUpdateBody,
     BatchUpdateResponse,
     GetSheetPropertiesBody,
@@ -11,6 +10,7 @@ from wechat_sdk.work.models.we_doc.spreadsheet import (
     GetSheetRangeDataBody,
     GetSheetRangeDataResponse,
 )
+from .. import WorkAPI
 
 
 class SpreadsheetAPI(WorkAPI):

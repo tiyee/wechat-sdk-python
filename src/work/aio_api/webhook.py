@@ -1,11 +1,12 @@
 # Generated from src/work/api/webhook.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import Upload, WorkAPI
-from wechat_sdk.work.models.multipart import MediaUploadResponse
-from wechat_sdk.work.models.webhook import SendBody
+from ...core.models import StatusResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from ..models.multipart import MediaUploadResponse
+from ..models.webhook import SendBody
+from . import Upload, WorkAPI
 
 
 class WebhookAPI(WorkAPI):
@@ -14,6 +15,7 @@ class WebhookAPI(WorkAPI):
 
         该接口用于通过群机器人 Webhook 发送消息。
 
+        :param key: Webhook 地址中的 key，用于标识目标群机器人。
         :type key: str
         :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SendBody]
@@ -31,15 +33,19 @@ class WebhookAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(type="media_type")
     async def upload_media(
-        self, *, key: str, type: str, media: Upload
+        self, *, key: str, media_type: str, media: Upload
     ) -> MediaUploadResponse:
         """接口英文名：upload_media
 
         该接口用于为群机器人上传临时文件或语音素材。
 
+        :param key: Webhook 地址中的 key，用于标识目标群机器人。
         :type key: str
-        :type type: str
+        :param media_type: 上传素材的类型，按此接口支持的微信素材类型填写。
+        :type media_type: str
+        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
         :type media: Upload
         :returns: MediaUploadResponse 对象，保留微信返回的业务字段。
         :rtype: MediaUploadResponse
@@ -48,7 +54,7 @@ class WebhookAPI(WorkAPI):
         """
         return await self._upload(
             "/cgi-bin/webhook/upload_media",
-            params={"key": key, "type": type},
+            params={"key": key, "type": media_type},
             media=media,
             credential=None,
             result_processor=response_parser(MediaUploadResponse),

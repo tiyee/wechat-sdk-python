@@ -1,14 +1,14 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.talent.order import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.talent.order import (
     GetOrderDetailRequest,
     GetOrderDetailResponse,
     GetOrderListRequest,
     GetOrderListResponse,
 )
+from .._api import StoreAPI
 
 
 class OrderAPI(StoreAPI):

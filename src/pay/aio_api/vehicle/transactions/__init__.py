@@ -1,10 +1,9 @@
 # Generated from src/pay/api/vehicle/transactions/__init__.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON as JSON
-from wechat_sdk.pay._resource import PayResource, segment
-from wechat_sdk.pay.models.vehicle.transactions import GetOrderResponse
-
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ...._resource import JSON as JSON
+from ...._resource import PayResource, segment
+from ....models.vehicle.transactions import GetOrderResponse
 from .parking import ParkingAPI
 
 

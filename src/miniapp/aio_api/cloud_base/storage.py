@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/cloud_base/storage.py by tools/generate_aio_api.py.
 from typing import Any, List
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.cloud_base.storage import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.cloud_base.storage import (
     DeleteTcbCloudFileRequest,
     DeleteTcbCloudFileResponse,
     GetDownloadTcbFileLinkRequest,
@@ -12,6 +11,7 @@ from wechat_sdk.miniapp.models.cloud_base.storage import (
     GetUploadTcbFileLinkRequest,
     GetUploadTcbFileLinkResponse,
 )
+from .._base import MiniAppAPI
 
 
 class StorageAPI(MiniAppAPI):

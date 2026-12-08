@@ -2,8 +2,8 @@ from typing import Optional
 
 from pydantic import ConfigDict, Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ...core.models import BaseRequest, BaseResponse, JSONObject
+from ...core.models import StatusResponse as StatusResponse
 
 
 class InvokeServiceResponse(BaseResponse):

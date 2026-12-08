@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI, _legacy_positionals
-from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_business import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI, _legacy_positionals
+from ...models.immediate_delivery.deliver_by_business import (
     AbnormalConfirmRequest,
     AbnormalConfirmResponse,
     AddLocalOrderRequest,
@@ -56,9 +56,9 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type shop_order_id: str
         :param waybill_id: 配送单id。
         :type waybill_id: str
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串，见注意事项。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
-        :param shop_no: 商家门店编号，在配送公司登记，闪送必填，值为店铺id。
+        :param shop_no: 商家门店编号，在配送公司登记，闪送必填，值为店铺id。 SDK 要求所有配送公司均显式传入此参数。
         :type shop_no: str
         :param remark: 备注。
         :type remark: Optional[str]
@@ -175,9 +175,9 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type shop: JSON
         :param delivery_token: 预下单接口返回的参数，配送公司可保证在一段时间内运费不变。
         :type delivery_token: str
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串，见注意事项。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
-        :param shop_no: 商家门店编号，在配送公司登记，如果只有一个门店，美团闪送必填, 值为店铺id。
+        :param shop_no: 商家门店编号，在配送公司登记，如果只有一个门店，美团闪送必填, 值为店铺id。 SDK 要求所有配送公司均显式传入此参数。
         :type shop_no: str
         :param sender: 发件人信息，顺丰同城急送必须填写，美团配送、达达、闪送，若传了shop_no的值可不填该字段。
 
@@ -252,9 +252,9 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type tips: int
         :param remark: 备注。
         :type remark: str
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串说明。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
-        :param shop_no: 商家门店编号，在配送公司登记，如果只有一个门店，闪送shop_no必填，值为店铺id。
+        :param shop_no: 商家门店编号，在配送公司登记，如果只有一个门店，闪送shop_no必填，值为店铺id。 SDK 要求所有配送公司均显式传入此参数。
         :type shop_no: str
         :returns: AddTipsResponse 对象，包含 result_code、result_msg。
         :rtype: AddTipsResponse
@@ -332,9 +332,9 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type cancel_reason_id: int
         :param cancel_reason: 取消原因。
         :type cancel_reason: str
-        :param shop_no: 商家门店编号，如果只有一个门店，闪送shop_no必填，值为店铺id。
+        :param shop_no: 商家门店编号，如果只有一个门店，闪送shop_no必填，值为店铺id。 SDK 要求所有配送公司均显式传入此参数。
         :type shop_no: str
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串，见注意事项。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
         :param waybill_id: 配送单id（顺丰同城必填）。
         :type waybill_id: Optional[str]
@@ -422,7 +422,7 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串，见注意事项。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
         :param shop_no: 商家门店编号， 在配送公司登记，如果只有一个门店，可以不填。
         :type shop_no: Optional[str]
@@ -600,9 +600,9 @@ class DeliverByBusinessAPI(MiniAppAPI):
             - wxa_appid（str）
 
         :type shop: JSON
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串说明。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
-        :param shop_no: 商家门店编号，在配送公司登记，美团、闪送必填。
+        :param shop_no: 商家门店编号，在配送公司登记，美团、闪送必填。 SDK 要求所有配送公司均显式传入此参数。
         :type shop_no: str
         :param sub_biz_id: 子商户id，区分小程序内部多个子商户。
         :type sub_biz_id: str
@@ -674,9 +674,9 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type delivery_id: str
         :param waybill_id: 配送单id。
         :type waybill_id: str
-        :param shop_no: 商家门店编号，在配送公司登记，闪送shop_no必填，值为店铺id。
+        :param shop_no: 商家门店编号，在配送公司登记，闪送shop_no必填，值为店铺id。 SDK 要求所有配送公司均显式传入此参数。
         :type shop_no: str
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串说明。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
         :param cancel_reason_id: 取消原因Id。
         :type cancel_reason_id: Optional[int]
@@ -728,11 +728,11 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type shop_id: str
         :param shop_order_id: 唯一标识订单的 ID，由商户生成。
         :type shop_order_id: str
-        :param order_status: 配送状态，详见下文。
+        :param order_status: 要模拟的配送状态，例如 202 为取货成功、302 为配送成功。各运力支持的状态见官方页面“注意事项”。
         :type order_status: int
         :param action_time: 状态变更时间点，Unix秒级时间戳。
         :type action_time: int
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串说明。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
         :param action_msg: 附加信息。
         :type action_msg: Optional[str]
@@ -849,9 +849,9 @@ class DeliverByBusinessAPI(MiniAppAPI):
         :type shop: JSON
         :param delivery_token: 预下单接口返回的参数，配送公司可保证在一段时间内运费不变。
         :type delivery_token: str
-        :param delivery_sign: 用配送公司提供的appSecret加密的校验串说明。 省略时由 Client 使用 shopid 对应的配送密钥计算。
+        :param delivery_sign: 配送签名。顺序拼接 shop_id、shop_order_id 和配送密钥，对 UTF-8 字节计算 SHA-1 并取十六进制摘要。省略时由 Client 计算。
         :type delivery_sign: Optional[str]
-        :param shop_no: 商家门店编号，在配送公司登记，如果只有一个门店，美团闪送必填, 值为店铺id。
+        :param shop_no: 商家门店编号，在配送公司登记，如果只有一个门店，美团闪送必填, 值为店铺id。 SDK 要求所有配送公司均显式传入此参数。
         :type shop_no: str
         :param sender: 发件人信息，顺丰同城急送必须填写，美团配送、达达、闪送，若传了shop_no的值可不填该字段。
 

@@ -2,12 +2,19 @@ from typing import List, Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.core.models.account import (
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    JSONObject,
+)
+from ....core.models import StatusResponse as StatusResponse
+from ....core.models.account import (
     TemplateKeywordsParams as TemplateKeywordsParams,
 )
-from wechat_sdk.core.models.account import TemplateTitlesParams as TemplateTitlesParams
+from ....core.models.account import (
+    TemplateTitlesParams as TemplateTitlesParams,
+)
 
 
 class AddWxaNewTemplateResponse(BaseResponse):

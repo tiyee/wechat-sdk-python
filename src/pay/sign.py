@@ -12,8 +12,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from wechat_sdk.core.request import renamed_keywords
-
+from ..core.request import renamed_keywords
 from .exceptions import PayCryptoError as PayCryptoError
 
 PathLike = Union[str, Path]

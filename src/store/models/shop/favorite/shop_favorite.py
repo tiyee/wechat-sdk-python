@@ -1,7 +1,7 @@
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseResponse, JSONNumber
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from .....core.models import BaseResponse, JSONNumber
+from .....core.models import StatusResponse as StatusResponse
 
 
 class GetFavoritesCountResponse(BaseResponse):

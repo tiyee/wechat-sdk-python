@@ -1,6 +1,6 @@
 # 微信支付接口映射
 
-表中的方法按资源分组。普通商户从 `wechat_sdk.pay.api.transactions.native` 导入 `NativeAPI`，调用 `NativeAPI(client).prepay(...)` 创建 Native 订单，其中 `client` 为 `PayV3Client`。支付 V2 资源传入 `PayV2Client`。“—”表示本地处理，例如解析回调或生成前端调起参数。[支付接入示例](pay.md)
+表中的方法按资源分组。普通商户从 `wechat_sdk_python.pay.api.transactions.native` 导入 `NativeAPI`，调用 `NativeAPI(client).prepay(...)` 创建 Native 订单，其中 `client` 为 `PayV3Client`。支付 V2 资源传入 `PayV2Client`。“—”表示本地处理，例如解析回调或生成前端调起参数。[支付接入示例](pay.md)
 
 ## PayV3Client
 

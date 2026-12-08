@@ -2,8 +2,8 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
-from wechat_sdk.pay.models.transactions.requests import OrderAmount, OrderDetail
+from ....core.models import BaseRequest, BaseResponse, JSONObject
+from .requests import OrderAmount, OrderDetail
 
 
 class H5PrepayResponse(BaseResponse):

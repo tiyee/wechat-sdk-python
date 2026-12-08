@@ -3,10 +3,14 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.open_poc.ocr import (
+from ....core.request import (
+    File,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.open_poc.ocr import (
     BankCardOcrResponse,
     BizLicenseOcrResponse,
     CommOcrResponse,
@@ -17,8 +21,7 @@ from wechat_sdk.official_account.models.open_poc.ocr import (
     ImageUrlParams,
     MenuOcrResponse,
 )
-
-from ....core.request import File
+from .._base import OfficialAccountAPI
 
 
 class OCRAPI(OfficialAccountAPI):
@@ -182,12 +185,13 @@ class OCRAPI(OfficialAccountAPI):
             result_processor=response_parser(DrivingOcrResponse),
         )
 
+    @renamed_keywords(type="business_type")
     @validate_request
     async def id_card_ocr(
         self,
         *,
         img_url: Optional[str] = None,
-        type: Optional[str] = None,
+        business_type: Optional[str] = None,
         img: Optional[File] = None,
     ) -> IdCardOcrResponse:
         """接口英文名：idcardOcr
@@ -196,8 +200,8 @@ class OCRAPI(OfficialAccountAPI):
 
         :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
         :type img_url: Optional[str]
-        :param type: 业务类型。
-        :type type: Optional[str]
+        :param business_type: 业务类型。
+        :type business_type: Optional[str]
         :param img: form-data 中媒体文件标识，有filename、filelength、content-type等信息，传这个则不用传 img_url。
         :type img: Optional[File]
         :returns: IdCardOcrResponse 对象，包含 type、name、id、valid_date 等字段。
@@ -213,7 +217,9 @@ class OCRAPI(OfficialAccountAPI):
         return await self._image_request(
             "/cv/ocr/idcard",
             img,
-            params=parse_query(IdCardOcrParams, {"img_url": img_url, "type": type}),
+            params=parse_query(
+                IdCardOcrParams, {"img_url": img_url, "type": business_type}
+            ),
             result_processor=response_parser(IdCardOcrResponse),
         )
 

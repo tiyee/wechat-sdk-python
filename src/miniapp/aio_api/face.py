@@ -1,13 +1,13 @@
 # Generated from src/miniapp/api/face.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.face import (
+from ...core.request import JSON, renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.face import (
     GetVerifyIdRequest,
     GetVerifyIdResponse,
     QueryVerifyInfoRequest,
     QueryVerifyInfoResponse,
 )
+from ._base import MiniAppAPI
 
 
 class FaceAPI(MiniAppAPI):

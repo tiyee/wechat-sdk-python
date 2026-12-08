@@ -3,8 +3,8 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from wechat_sdk.core.models import JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import JSONObject
+from ....core.models import StatusResponse as StatusResponse
 
 
 class BookBody(TypedDict, total=False):

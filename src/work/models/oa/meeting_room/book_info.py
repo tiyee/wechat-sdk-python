@@ -3,7 +3,7 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
+from .....core.models import JSONValue, StatusResponse
 
 
 class GetBody(TypedDict, total=False):

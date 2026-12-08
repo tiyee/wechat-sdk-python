@@ -1,6 +1,5 @@
 # Generated from src/pay/api/offline_face/__init__.py by tools/generate_aio_api.py.
-from wechat_sdk.pay._resource import PayResource
-
+from ..._resource import PayResource
 from .auth_info import AuthInfoAPI
 from .contracts import ContractsAPI
 from .face_collections import FaceCollectionsAPI

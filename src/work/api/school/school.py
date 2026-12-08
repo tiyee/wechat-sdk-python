@@ -1,14 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.school.agent import AgentAPI
-from wechat_sdk.work.api.school.department import DepartmentAPI
-from wechat_sdk.work.api.school.living import LivingAPI
-from wechat_sdk.work.api.school.user import UserAPI
-from wechat_sdk.work.models.school.school import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.school.school import (
     GetChatCreateModeResponse,
     GetPaymentResultBody,
     GetPaymentResultResponse,
@@ -24,6 +19,11 @@ from wechat_sdk.work.models.school.school import (
     SetUpgradeInfoBody,
     SetUpgradeInfoResponse,
 )
+from .. import WorkAPI
+from .agent import AgentAPI
+from .department import DepartmentAPI
+from .living import LivingAPI
+from .user import UserAPI
 
 
 class SchoolAPI(WorkAPI):
@@ -111,6 +111,7 @@ class SchoolAPI(WorkAPI):
 
         该接口用于获取家校访问用户身份。
 
+        :param code: 用户完成网页授权后取得的临时授权码。
         :type code: str
         :returns: GetUserInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserInfoResponse

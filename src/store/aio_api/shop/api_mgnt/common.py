@@ -1,11 +1,11 @@
 # Generated from src/store/api/shop/api_mgnt/common.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._account import StableAccountAPI
-from wechat_sdk.store.models.shop.api_mgnt.common import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ....models.shop.api_mgnt.common import (
     GetRidInfoRequest,
     RidInfoResponse,
 )
+from ..._account import StableAccountAPI
 
 
 class CommonAPI(StableAccountAPI):

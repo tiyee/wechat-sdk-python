@@ -1,14 +1,13 @@
 from typing import TYPE_CHECKING
 
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-
+from ...base_api import MiniAppAPI
 from .qr_code import QrCodeAPI
 from .short_link import ShortLinkAPI
 from .url_link import UrlLinkAPI
 from .url_scheme import UrlSchemeAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.miniapp.client import MiniAppClient
+    from ...client import MiniAppClient
 
 
 class QrCodeLinkAPI(MiniAppAPI):

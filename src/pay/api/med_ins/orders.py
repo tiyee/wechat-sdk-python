@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource, one_id, segment
-from wechat_sdk.pay.models.med_ins.orders import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ..._resource import JSON, PayResource, one_id, segment
+from ...models.med_ins.orders import (
     CreateOrderRequest,
     CreateOrderResponse,
     GetOrderResponse,
@@ -57,7 +57,7 @@ class OrdersAPI(PayResource):
         :type order_type: str
         :param open_id: 用户在appid下的唯一标识。
         :type open_id: str
-        :param payer: 支付人身份信息。
+        :param payer: 支付人身份信息。其中 name、id_digest 填加密前的值，由 Client 加密后发送。
 
             - name（str，真实姓名）
             - id_digest（str，个人身份ID摘要）
@@ -66,7 +66,7 @@ class OrdersAPI(PayResource):
         :type payer: JSON
         :param pay_for_relatives: 是否代亲属支付。
         :type pay_for_relatives: Optional[bool]
-        :param relative: 亲属身份信息。
+        :param relative: 亲属身份信息。其中 name、id_digest 填加密前的值，由 Client 加密后发送。
 
             - name（str，真实姓名）
             - id_digest（str，个人身份ID摘要）

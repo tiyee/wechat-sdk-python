@@ -1,13 +1,13 @@
 # Generated from src/miniapp/api/novel/preview.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.novel.preview import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...models.novel.preview import (
     GetPreviewSettingRequest,
     GetPreviewSettingResponse,
     SetPreviewSettingRequest,
     StatusResponse,
 )
+from .._base import MiniAppAPI
 
 
 class PreviewAPI(MiniAppAPI):

@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/nearby_poi.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.nearby_poi import (
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from ..models.nearby_poi import (
     AddNearbyPoiRequest,
     AddNearbyPoiResponse,
     DeleteNearbyPoiRequest,
@@ -13,6 +12,7 @@ from wechat_sdk.miniapp.models.nearby_poi import (
     SetShowStatusRequest,
     StatusResponse,
 )
+from ._base import MiniAppAPI
 
 
 class NearbyPoiAPI(MiniAppAPI):
@@ -45,7 +45,7 @@ class NearbyPoiAPI(MiniAppAPI):
         :param service_infos: 服务标签的 JSON 字符串。对象的 ``service_infos`` 字段是数组，
             例如 ``'{"service_infos":[{"id":"1","type":"1","name":"外卖","appid":"wx123","path":"pages/order"}]}'``。
             每项填写标签 ID、类型、名称、提供服务的小程序 AppID 和对应服务页面路径。
-            标准服务还可填写 ``desc``（字符串，最多 10 个字符）。
+            标准服务还可用 desc 填写最多 10 个字符的文字说明。
         :type service_infos: str
         :param store_name: 所选腾讯地图地点的门店名称，须与地图记录一致。
         :type store_name: str

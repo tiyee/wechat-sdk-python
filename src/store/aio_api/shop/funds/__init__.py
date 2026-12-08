@@ -6,7 +6,7 @@ from .funds import FundsAPI
 from .qr_code import QrCodeAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class Funds:

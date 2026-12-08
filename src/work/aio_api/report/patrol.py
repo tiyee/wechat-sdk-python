@@ -1,10 +1,9 @@
 # Generated from src/work/api/report/patrol.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.report.patrol import (
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.report.patrol import (
     CategoryStatisticBody,
     CategoryStatisticResponse,
     GetCorpStatusBody,
@@ -17,6 +16,7 @@ from wechat_sdk.work.models.report.patrol import (
     GetUserStatusBody,
     GetUserStatusResponse,
 )
+from .. import WorkAPI
 
 
 class PatrolAPI(WorkAPI):

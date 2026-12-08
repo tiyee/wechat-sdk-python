@@ -1,5 +1,4 @@
-from wechat_sdk.pay._resource import PayResource
-
+from ...._resource import PayResource
 from .callbacks import CallbacksAPI
 from .coupon_stocks import CouponStocksAPI
 from .media import MediaAPI

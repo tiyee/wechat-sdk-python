@@ -8,7 +8,7 @@ from pydantic.fields import FieldInfo
 from pydantic_core import PydanticCustomError
 from typing_extensions import Required
 
-from wechat_sdk.core.models import JSONObject
+from ..core.models import JSONObject
 
 
 @lru_cache(maxsize=None)

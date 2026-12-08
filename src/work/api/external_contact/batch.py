@@ -1,11 +1,11 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.external_contact.batch import (
+from ....core.responses import response_parser
+from ...models.external_contact.batch import (
     GetByUserBody,
     GetByUserResponse,
 )
+from .. import WorkAPI
 
 
 class BatchAPI(WorkAPI):

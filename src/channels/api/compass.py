@@ -1,5 +1,6 @@
-from wechat_sdk.channels.api._api import ChannelsAPI
-from wechat_sdk.channels.models.compass import (
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.compass import (
     GetFinderOverallRequest,
     GetFinderOverallResponse,
     GetFinderProductDataRequest,
@@ -9,8 +10,7 @@ from wechat_sdk.channels.models.compass import (
     GetFinderSaleProfileDataRequest,
     GetFinderSaleProfileDataResponse,
 )
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
+from ._api import ChannelsAPI
 
 
 class CompassAPI(ChannelsAPI):
@@ -74,9 +74,10 @@ class CompassAPI(ChannelsAPI):
             result_processor=response_parser(GetFinderProductListResponse),
         )
 
+    @renamed_keywords(type="user_type")
     @validate_request
     def get_finder_sale_profile_data(
-        self, *, ds: str, type: int
+        self, *, ds: str, user_type: int
     ) -> GetFinderSaleProfileDataResponse:
         """接口英文名：getfindersaleprofiledata
 
@@ -84,8 +85,8 @@ class CompassAPI(ChannelsAPI):
 
         :param ds: 日期，格式YYYYMMDD。
         :type ds: str
-        :param type: 用户类型，详情请参考下文。
-        :type type: int
+        :param user_type: 用户类型，1 商品曝光、2 商品点击、3 购买、4 首购、5 复购、6 直播观看。
+        :type user_type: int
         :returns: GetFinderSaleProfileDataResponse 对象，业务结果位于 data，其中的字段有 field_list。
         :rtype: GetFinderSaleProfileDataResponse
 
@@ -94,6 +95,6 @@ class CompassAPI(ChannelsAPI):
         return self._request(
             "POST",
             "/channels/ec/compass/finder/sale/profile/data/get",
-            json=GetFinderSaleProfileDataRequest(ds=ds, type=type).to_payload(),
+            json=GetFinderSaleProfileDataRequest(ds=ds, type=user_type).to_payload(),
             result_processor=response_parser(GetFinderSaleProfileDataResponse),
         )

@@ -1,7 +1,7 @@
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, segment
-from wechat_sdk.pay.models.profit_sharing.orders import (
+from ....core.request import parse_query, validate_request
+from ....core.responses import response_parser
+from ..._resource import PayResource, segment
+from ...models.profit_sharing.orders import (
     CreateOrderRequest,
     CreateOrderResponse,
     GetOrderParams,
@@ -29,7 +29,7 @@ class OrdersAPI(PayResource):
         :type transaction_id: str
         :param out_order_no: 商户分账单号。
         :type out_order_no: str
-        :param receivers: 分账接收方列表。
+        :param receivers: 分账接收方列表。每个接收方的 name 填加密前的值，由 Client 加密后发送。
             每个元素使用以下字段。
 
             - type（str，分账接收方类型）

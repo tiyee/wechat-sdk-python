@@ -3,10 +3,9 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.public import (
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from ..models.public import (
     FreePublishBatchGetRequest,
     FreePublishBatchGetResponse,
     FreePublishDeleteRequest,
@@ -18,6 +17,7 @@ from wechat_sdk.official_account.models.public import (
     FreePublishSubmitResponse,
     StatusResponse,
 )
+from ._base import OfficialAccountAPI
 
 
 class PublicAPI(OfficialAccountAPI):

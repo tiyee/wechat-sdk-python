@@ -2,8 +2,10 @@
 
 from ...core.response_decoder import JSONResponseDecoder
 from ..response_decoder import json_object
+from .exceptions import X402SystemError
 
 
 class ResponseDecoder(JSONResponseDecoder):
-    def json(self, response):
-        return json_object(response, self.client.system_error)
+    @staticmethod
+    def json(response):
+        return json_object(response, X402SystemError)

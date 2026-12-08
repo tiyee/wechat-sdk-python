@@ -1,7 +1,6 @@
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.vip import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.shop.vip import (
     GetUserInfoRequest,
     GetUserInfoResponse,
     GetUserListRequest,
@@ -11,6 +10,7 @@ from wechat_sdk.store.models.shop.vip import (
     GetVipUserScoreRequest,
     GetVipUserScoreResponse,
 )
+from .._api import StoreAPI
 
 
 class VipAPI(StoreAPI):

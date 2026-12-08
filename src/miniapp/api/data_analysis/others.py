@@ -1,9 +1,9 @@
 from typing import List
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.data_analysis.others import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.data_analysis.others import (
     GetDailySummaryRequest,
     GetDailySummaryResponse,
     GetPerformanceDataRequest,
@@ -49,9 +49,10 @@ class OthersAPI(MiniAppAPI):
             result_processor=response_parser(GetDailySummaryResponse),
         )
 
+    @renamed_keywords(time="time_range")
     @validate_request
     def get_performance_data(
-        self, module: int, time: JSON, params: List[JSON]
+        self, module: int, time_range: JSON, params: List[JSON]
     ) -> GetPerformanceDataResponse:
         """接口英文名：getPerformanceData
 
@@ -59,12 +60,12 @@ class OthersAPI(MiniAppAPI):
 
         :param module: 查询数据的类型。
         :type module: int
-        :param time: 开始和结束日期的时间戳，时间跨度不能超过30天。
+        :param time_range: 开始和结束日期的时间戳，时间跨度不能超过30天。
 
             - begin_timestamp（数值，开始日期时间戳）
             - end_timestamp（数值，结束日期时间戳）
 
-        :type time: JSON
+        :type time_range: JSON
         :param params: 查询条件，比如机型，网络类型等等。
             每个元素使用以下字段。
 
@@ -85,7 +86,7 @@ class OthersAPI(MiniAppAPI):
             "POST",
             "/wxa/business/performance/boot",
             json=GetPerformanceDataRequest(
-                module=module, time=time, params=params
+                module=module, time=time_range, params=params
             ).to_payload(),
             result_processor=response_parser(GetPerformanceDataResponse),
         )

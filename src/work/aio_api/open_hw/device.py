@@ -1,11 +1,10 @@
 # Generated from src/work/api/open_hw/device.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.open_hw.device import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.open_hw.device import (
     GenIdDynamicQrCodeBody,
     GenIdDynamicQrCodeResponse,
     GenLoginQrCodeBody,
@@ -35,6 +34,7 @@ from wechat_sdk.work.models.open_hw.device import (
     ReportTemperatureDataResponse,
     SetPrinterJobTransResultBody,
 )
+from .. import WorkAPI
 
 
 class DeviceAPI(WorkAPI):

@@ -1,4 +1,4 @@
-from wechat_sdk.store.api._address import DeliveryAddressAPI
+from ..._address import DeliveryAddressAPI
 
 
 class AddressAPI(DeliveryAddressAPI):

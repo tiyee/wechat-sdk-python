@@ -1,7 +1,7 @@
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse
-from wechat_sdk.core.models import EmptyResponse as EmptyResponse
+from ....core.models import BaseRequest, BaseResponse
+from ....core.models import EmptyResponse as EmptyResponse
 
 
 class CreateCallbackResponse(BaseResponse):

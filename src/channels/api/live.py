@@ -1,11 +1,11 @@
-from wechat_sdk.channels.api._api import ChannelsAPI
-from wechat_sdk.channels.models.live import (
+from ...core.models import EmptyRequest
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from ..models.live import (
     GetFinderLiveNoticeRecordListResponse,
     GetFinderLiveRecordListResponse,
 )
-from wechat_sdk.core.models import EmptyRequest
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
+from ._api import ChannelsAPI
 
 
 class LiveAPI(ChannelsAPI):

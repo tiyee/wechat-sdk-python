@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.profit_sharing.receivers import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ..._resource import PayResource
+from ...models.profit_sharing.receivers import (
     AddRequest,
     AddResponse,
     DeleteRequest,
@@ -12,11 +12,12 @@ from wechat_sdk.pay.models.profit_sharing.receivers import (
 
 
 class ReceiversAPI(PayResource):
+    @renamed_keywords(type="receiver_type")
     @validate_request
     def add(
         self,
         *,
-        type: str,
+        receiver_type: str,
         account: str,
         name: Optional[str] = None,
         relation_type: str,
@@ -26,11 +27,11 @@ class ReceiversAPI(PayResource):
 
         该接口用于添加分账接收方。
 
-        :param type: 接收方类型。
-        :type type: str
+        :param receiver_type: 接收方类型。
+        :type receiver_type: str
         :param account: 接收方账号。
         :type account: str
-        :param name: 分账接收方全称。
+        :param name: 分账接收方全称。传入明文，由 Client 加密后发送。
         :type name: Optional[str]
         :param relation_type: 与分账方的关系类型。
         :type relation_type: str
@@ -46,7 +47,7 @@ class ReceiversAPI(PayResource):
             self._url("/v3/profitsharing/receivers/add"),
             AddRequest(
                 appid=self.client._require_credential("app_id"),
-                type=type,
+                type=receiver_type,
                 account=account,
                 name=name,
                 relation_type=relation_type,
@@ -56,14 +57,15 @@ class ReceiversAPI(PayResource):
             result_processor=response_parser(AddResponse),
         )
 
+    @renamed_keywords(type="receiver_type")
     @validate_request
-    def delete(self, *, type: str, account: str) -> DeleteResponse:
+    def delete(self, *, receiver_type: str, account: str) -> DeleteResponse:
         """接口英文名：POST /v3/profitsharing/receivers/delete
 
         该接口用于删除分账接收方。
 
-        :param type: 接收方类型。
-        :type type: str
+        :param receiver_type: 接收方类型。
+        :type receiver_type: str
         :param account: 接收方账号。
         :type account: str
         :returns: DeleteResponse 对象，包含 type、account。
@@ -76,7 +78,7 @@ class ReceiversAPI(PayResource):
             "/v3/profitsharing/receivers/delete",
             json=DeleteRequest(
                 appid=self.client._require_credential("app_id"),
-                type=type,
+                type=receiver_type,
                 account=account,
             ).to_payload(),
             result_processor=response_parser(DeleteResponse),

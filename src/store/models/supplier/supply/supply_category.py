@@ -2,14 +2,14 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from .....core.models import (
     BaseResponse,
     JSONNumber,
     JSONValue,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.store.models import category
-from wechat_sdk.store.models.supplier.supply._shared import (
+from .....core.models import StatusResponse as StatusResponse
+from ... import category
+from ._shared import (
     GetCategoryDetailAttrProductRequirement,
     GetCategoryDetailAttrSizeChart,
 )

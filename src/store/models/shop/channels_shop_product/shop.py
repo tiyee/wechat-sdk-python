@@ -2,7 +2,7 @@ from typing import List, Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -10,10 +10,10 @@ from wechat_sdk.core.models import (
     JSONValue,
     RequestObject,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.core.models.account import ProductQualification
-from wechat_sdk.store.models._shared import ProductSkuFields
-from wechat_sdk.store.models.shop.channels_shop_product._shared import (
+from .....core.models import StatusResponse as StatusResponse
+from .....core.models.account import ProductQualification
+from ..._shared import ProductSkuFields
+from ._shared import (
     GetGiftProductProductAttrs,
 )
 

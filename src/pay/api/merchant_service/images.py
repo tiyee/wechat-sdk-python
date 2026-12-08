@@ -1,7 +1,7 @@
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, segment
-from wechat_sdk.pay.models.merchant_service.images import UploadResponse
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ..._resource import PayResource, segment
+from ...models.merchant_service.images import UploadResponse
 
 
 class ImagesAPI(PayResource):

@@ -1,5 +1,5 @@
 # Generated from src/miniapp/api/virtual_payment/_base.py by tools/generate_aio_api.py.
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
+from .._base import MiniAppAPI
 
 
 class VirtualPaymentGroupAPI(MiniAppAPI):

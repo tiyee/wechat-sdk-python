@@ -1,9 +1,9 @@
 from typing import Optional, Union
 
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay.v2._resource import V2Resource, xml_positive_int
-from wechat_sdk.pay.v2.models.mm_pay_mkt_transfers.promotion import (
+from .....core.request import renamed_keywords
+from .....core.responses import response_parser
+from ..._resource import V2Resource, xml_positive_int
+from ...models.mm_pay_mkt_transfers.promotion import (
     EmployeePaymentQueryResponse,
     EmployeePaymentResponse,
 )
@@ -31,13 +31,21 @@ class PromotionAPI(V2Resource):
 
         该接口用于向员工微信零钱付款。
 
+        :param partner_trade_no: 商户生成的员工付款订单号。
         :type partner_trade_no: str
+        :param open_id: 收款员工在应用下的 OpenID。
         :type open_id: str
+        :param amount: 向员工支付的金额，单位为分。
         :type amount: Union[int, str]
+        :param desc: 本次付款的说明。
         :type desc: str
+        :param check_name: 收款人姓名校验方式，FORCE_CHECK 要求校验，NO_CHECK 跳过校验。
         :type check_name: str
+        :param sp_bill_create_ip: 发起付款请求的机器 IP 地址。
         :type sp_bill_create_ip: str
+        :param ww_msg_type: 员工收到的付款消息类型，NORMAL_MSG 为普通付款，APPROVAL_MSG 为审批付款。
         :type ww_msg_type: str
+        :param act_name: 此次发放款项的项目名称。
         :type act_name: str
         :param re_user_name: 收款人真实姓名，FORCE_CHECK 时必填。
         :type re_user_name: Optional[str]
@@ -45,6 +53,7 @@ class PromotionAPI(V2Resource):
         :type approval_number: Optional[str]
         :param approval_type: 审批付款时填 1。
         :type approval_type: Optional[Union[int, str]]
+        :param options: 按微信支付 V2 协议字段名传入的其他业务参数。
         :type options: Union[int, str]
         :returns: EmployeePaymentResponse 对象，包含付款单号和付款时间。
         :rtype: EmployeePaymentResponse
@@ -94,6 +103,7 @@ class PromotionAPI(V2Resource):
 
         该接口用于查询给员工付款的订单状态。
 
+        :param partner_trade_no: 商户生成的员工付款订单号。
         :type partner_trade_no: str
         :returns: EmployeePaymentQueryResponse 对象，包含单号和付款状态。
         :rtype: EmployeePaymentQueryResponse

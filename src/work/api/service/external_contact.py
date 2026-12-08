@@ -1,14 +1,14 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.service.external_contact import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.service.external_contact import (
     FinishExternalUserIdMigrationBody,
     UnionIdToExternalUserId3rdBody,
     UnionIdToExternalUserId3rdResponse,
 )
+from .. import WorkAPI
 
 
 class ExternalContactAPI(WorkAPI):

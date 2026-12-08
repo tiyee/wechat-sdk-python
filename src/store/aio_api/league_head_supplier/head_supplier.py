@@ -1,10 +1,9 @@
 # Generated from src/store/api/league_head_supplier/head_supplier.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.league_head_supplier.head_supplier import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.league_head_supplier.head_supplier import (
     GetShopListRequest,
     GetShopListResponse,
     GetShopLockTimeRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.store.models.league_head_supplier.head_supplier import (
     StatusResponse,
     UpdateHsRelationRequest,
 )
+from .._api import StoreAPI
 
 
 class HeadSupplierAPI(StoreAPI):

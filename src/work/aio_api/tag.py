@@ -1,11 +1,10 @@
 # Generated from src/work/api/tag.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.tag import (
+from ...core.models import StatusResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from ..models.tag import (
     AddTagUsersBody,
     CreateBody,
     CreateResponse,
@@ -15,6 +14,7 @@ from wechat_sdk.work.models.tag import (
     TagUsersResponse,
     UpdateBody,
 )
+from . import WorkAPI
 
 
 class TagAPI(WorkAPI):
@@ -64,6 +64,7 @@ class TagAPI(WorkAPI):
 
         该接口用于删除标签。
 
+        :param tag_id: 待操作的通讯录标签 ID。
         :type tag_id: int
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -105,6 +106,7 @@ class TagAPI(WorkAPI):
 
         该接口用于获取标签成员。
 
+        :param tag_id: 待操作的通讯录标签 ID。
         :type tag_id: int
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse

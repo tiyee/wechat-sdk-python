@@ -1,7 +1,6 @@
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models._address import (
+from ...core.request import JSON, validate_request
+from ...core.responses import response_parser
+from ..models._address import (
     AddAddressRequest,
     AddAddressResponse,
     DeleteAddressRequest,
@@ -12,6 +11,7 @@ from wechat_sdk.store.models._address import (
     StatusResponse,
     UpdateAddressRequest,
 )
+from ._api import StoreAPI
 
 
 class DeliveryAddressAPI(StoreAPI):
@@ -28,12 +28,14 @@ class DeliveryAddressAPI(StoreAPI):
             - address_info（对象，地区信息）
             - landline（str，座机）
             - send_addr（bool，是否为发货地址）
-            - default_send（bool，是否为收货地址）
-            - recv_addr（bool，是否为默认发货地址）
+            - default_send（bool，官方新增和更新表标为收货地址，查询表标为默认发货地址）
+            - recv_addr（bool，官方新增和更新表标为默认发货地址，查询表标为收货地址）
             - default_recv（bool，是否为默认收货地址）
             - create_time（数值，创建时间戳（秒））
             - update_time（数值，更新时间戳（秒））
             - address_type（对象，线下配送地址类型）
+
+            SDK 按原字段名发送两个标志。读写定义有出入，回填查询结果前请核实目标地址的实际用途。
 
         :type address_detail: JSON
         :returns: AddAddressResponse 对象中的 address_id 表示新的地址id。
@@ -106,12 +108,14 @@ class DeliveryAddressAPI(StoreAPI):
             - address_info（对象，地区信息）
             - landline（str，座机）
             - send_addr（bool，是否为发货地址）
-            - default_send（bool，是否为收货地址）
-            - recv_addr（bool，是否为默认发货地址）
+            - default_send（bool，官方新增和更新表标为收货地址，查询表标为默认发货地址）
+            - recv_addr（bool，官方新增和更新表标为默认发货地址，查询表标为收货地址）
             - default_recv（bool，是否为默认收货地址）
             - create_time（数值，创建时间戳（秒））
             - update_time（数值，更新时间戳（秒））
             - address_type（对象，线下配送地址类型）
+
+            SDK 按原字段名发送两个标志。读写定义有出入，回填查询结果前请核实目标地址的实际用途。
 
         :type address_detail: JSON
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。

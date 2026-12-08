@@ -6,7 +6,7 @@ from .order import OrderAPI
 from .relation import RelationAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class Supplier:

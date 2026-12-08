@@ -7,11 +7,11 @@ import time
 from contextlib import closing
 from typing import Mapping
 
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.callback import Callback
-from wechat_sdk.official_account.events import SubscribeEvent
-from wechat_sdk.official_account.messages import Message, TextMessage
-from wechat_sdk.official_account.replies import TextReply
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.callback import Callback
+from wechat_sdk_python.official_account.events import SubscribeEvent
+from wechat_sdk_python.official_account.messages import Message, TextMessage
+from wechat_sdk_python.official_account.replies import TextReply
 
 
 def handle_get(callback: Callback, query: Mapping[str, str]) -> bytes:
@@ -80,7 +80,7 @@ def handle_post(
     return callback.ack()
 
 
-if __name__ == "__main__":
+def main() -> None:
     token, timestamp, nonce = "demo-token", str(int(time.time())), "123"
     signature = hashlib.sha1(
         "".join(sorted((token, timestamp, nonce))).encode()
@@ -107,3 +107,7 @@ if __name__ == "__main__":
         for body in (text, follow, unfollow, unfollow):
             print(handle_post(client.callback, query, body, db).decode())
         print("入队条数", db.execute("SELECT COUNT(*) FROM inbox").fetchone()[0])
+
+
+if __name__ == "__main__":
+    main()

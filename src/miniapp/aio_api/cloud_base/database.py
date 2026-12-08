@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/cloud_base/database.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.cloud_base.database import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...models.cloud_base.database import (
     AddDatabaseCollectionRequest,
     AddDatabaseItemRequest,
     AddDatabaseItemResponse,
@@ -30,6 +29,7 @@ from wechat_sdk.miniapp.models.cloud_base.database import (
     UpdateDatabaseRecordRequest,
     UpdateDatabaseRecordResponse,
 )
+from .._base import MiniAppAPI
 
 
 class DatabaseAPI(MiniAppAPI):

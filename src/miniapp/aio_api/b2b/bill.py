@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/b2b/bill.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI, _legacy_positionals
-from wechat_sdk.miniapp.models.b2b.bill import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.b2b.bill import (
     AddProfitSharingAccountRequest,
     CloseB2BOrderRequest,
     CreateProfitSharingOrderRequest,
@@ -52,6 +51,7 @@ from wechat_sdk.miniapp.models.b2b.bill import (
     UpdateWqfChargeFeeRequest,
     UpdateWqfChargeFeeResponse,
 )
+from .._base import MiniAppAPI, _legacy_positionals
 
 
 class BillAPI(MiniAppAPI):
@@ -1038,7 +1038,7 @@ class BillAPI(MiniAppAPI):
         :type id_doc_info: Optional[JSON]
         :param business_addition_desc: 补充说明。
         :type business_addition_desc: Optional[str]
-        :param business_addition_pics: 补充材料 材料图片id可通过上传商户图片API获取获取。
+        :param business_addition_pics: 补充材料的图片 ID，可通过上传商户图片接口获取。
         :type business_addition_pics: Optional[str]
         :param launch_poll_task: 是否启动轮询任务。
         :type launch_poll_task: Optional[bool]

@@ -15,26 +15,30 @@ from cryptography.hazmat.primitives.asymmetric import padding as asymmetric_padd
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-from wechat_sdk.core import WeChatAPIError
-from wechat_sdk.pay import (
+from wechat_sdk_python.core import WeChatAPIError
+from wechat_sdk_python.pay import (
     PayClient,
     PayV2Client,
 )
-from wechat_sdk.pay.frontend import PayFrontend
-from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
-from wechat_sdk.pay.v2.api.download_bill import DownloadBillAPI
-from wechat_sdk.pay.v2.api.micro_pay import MicroPayAPI
-from wechat_sdk.pay.v2.api.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
+from wechat_sdk_python.pay.frontend import PayFrontend
+from wechat_sdk_python.pay.sign import (
+    MerchantCredential,
+    PayCryptoError,
+    PlatformCredential,
+)
+from wechat_sdk_python.pay.v2.api.download_bill import DownloadBillAPI
+from wechat_sdk_python.pay.v2.api.micro_pay import MicroPayAPI
+from wechat_sdk_python.pay.v2.api.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
     MmPayMktTransfersAPI,
 )
-from wechat_sdk.pay.v2.api.order_query import OrderQueryAPI
-from wechat_sdk.pay.v2.api.sec_api import SecApiAPI
-from wechat_sdk.pay.v2.exceptions import (
+from wechat_sdk_python.pay.v2.api.order_query import OrderQueryAPI
+from wechat_sdk_python.pay.v2.api.sec_api import SecApiAPI
+from wechat_sdk_python.pay.v2.exceptions import (
     PayV2APIError,
     PayV2NetworkError,
     PayV2SystemError,
 )
-from wechat_sdk.pay.v2.frontend import PayV2Frontend
+from wechat_sdk_python.pay.v2.frontend import PayV2Frontend
 
 V2_KEY = "0123456789abcdef0123456789abcdef"
 
@@ -75,7 +79,7 @@ V2_RESPONSES = json.loads(
         ("/pay/custom-endpoint", {"require_cert": True}, True),
     ],
 )
-@pytest.mark.parametrize("body_key", ["data", "json"])
+@pytest.mark.parametrize("body_key", ["data", "json_body", "json"])
 def test_v2_direct_request_signs_xml_and_selects_tls_pool(
     path, options, certificate, body_key
 ):
@@ -509,8 +513,8 @@ def test_v2_refund_notification():
             client.decrypt_refund_notification(xml({**envelope, "mch_id": "456"}))
 
 
-@pytest.fixture(scope="module")
-def private_key():
+@pytest.fixture(scope="module", name="private_key")
+def private_key_fixture():
     return rsa.generate_private_key(public_exponent=65537, key_size=2048)
 
 
@@ -526,8 +530,8 @@ def test_pay_credentials_accept_canonical_and_legacy_names(private_key):
             assert client.mch_id == client.mchid == "123"
 
 
-@pytest.fixture
-def make_frontend(private_key):
+@pytest.fixture(name="make_frontend")
+def make_frontend_fixture(private_key):
     clients = []
 
     def create(app_id):

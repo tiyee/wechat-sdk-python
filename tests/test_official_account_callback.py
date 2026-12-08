@@ -9,7 +9,12 @@ from account_contracts import mock_account
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from pydantic import ValidationError
 
-from wechat_sdk.official_account import OfficialAccountClient, events, messages, replies
+from wechat_sdk_python.official_account import (
+    OfficialAccountClient,
+    events,
+    messages,
+    replies,
+)
 
 TS = "1714112445"
 NONCE = "123"
@@ -54,8 +59,8 @@ def callback_clock(monkeypatch):
     monkeypatch.setattr(time, "time", lambda: int(TS))
 
 
-@pytest.fixture(scope="module")
-def callback():
+@pytest.fixture(scope="module", name="callback")
+def callback_fixture():
     with client() as account:
         yield account.callback
 

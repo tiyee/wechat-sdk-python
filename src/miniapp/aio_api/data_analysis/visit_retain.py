@@ -1,8 +1,7 @@
 # Generated from src/miniapp/api/data_analysis/visit_retain.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.data_analysis.visit_retain import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.data_analysis.visit_retain import (
     GetDailyRetainRequest,
     GetDailyRetainResponse,
     GetMonthlyRetainRequest,
@@ -10,6 +9,7 @@ from wechat_sdk.miniapp.models.data_analysis.visit_retain import (
     GetWeeklyRetainRequest,
     GetWeeklyRetainResponse,
 )
+from .._base import MiniAppAPI
 
 
 class VisitRetainAPI(MiniAppAPI):

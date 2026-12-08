@@ -1,8 +1,7 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.meeting.enroll import (
+from ....core.responses import response_parser
+from ...models.meeting.enroll import (
     ApproveBody,
     ApproveResponse,
     DeleteBody,
@@ -18,6 +17,7 @@ from wechat_sdk.work.models.meeting.enroll import (
     SetConfigBody,
     SetConfigResponse,
 )
+from .. import WorkAPI
 
 
 class EnrollAPI(WorkAPI):

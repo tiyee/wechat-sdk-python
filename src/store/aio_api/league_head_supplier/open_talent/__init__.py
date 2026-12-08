@@ -5,7 +5,7 @@ from .get_shop import GetShopAPI
 from .window import WindowAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class OpenTalent:

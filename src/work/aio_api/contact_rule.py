@@ -1,10 +1,9 @@
 # Generated from src/work/api/contact_rule.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.contact_rule import (
+from ...core.models import JSONValue, StatusResponse
+from ...core.responses import response_parser
+from ..models.contact_rule import (
     CreateBody,
     CreateResponse,
     DeleteBody,
@@ -12,6 +11,7 @@ from wechat_sdk.work.models.contact_rule import (
     UpdateBody,
     UpdateResponse,
 )
+from . import WorkAPI
 
 
 class ContactRuleAPI(WorkAPI):

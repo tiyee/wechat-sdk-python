@@ -1,8 +1,7 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.meeting.phone import (
+from ....core.responses import response_parser
+from ...models.meeting.phone import (
     CallOutBody,
     CallOutResponse,
     GetCallOutStatusBody,
@@ -10,6 +9,7 @@ from wechat_sdk.work.models.meeting.phone import (
     GetTmpOpenIdBody,
     GetTmpOpenIdResponse,
 )
+from .. import WorkAPI
 
 
 class PhoneAPI(WorkAPI):

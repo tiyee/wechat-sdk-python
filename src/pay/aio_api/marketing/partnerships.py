@@ -1,10 +1,10 @@
 # Generated from src/pay/api/marketing/partnerships.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource
-from wechat_sdk.pay.models.marketing.partnerships import (
+from ....core.request import parse_query, validate_request
+from ....core.responses import response_parser
+from ..._resource import JSON, PayResource
+from ...models.marketing.partnerships import (
     BuildRequest,
     BuildResponse,
     GetPartnershipsParams,

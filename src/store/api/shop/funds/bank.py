@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.funds.bank import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ....models.shop.funds.bank import (
     EcGetBankByNumRequest,
     EcGetBankByNumResponse,
     EcGetBankListRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.store.models.shop.funds.bank import (
     EcGetSubBranchRequest,
     EcGetSubBranchResponse,
 )
+from ..._api import StoreAPI
 
 
 class BankAPI(StoreAPI):

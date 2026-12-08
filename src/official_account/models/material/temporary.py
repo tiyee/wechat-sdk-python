@@ -2,10 +2,10 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseResponse
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.core.models.account import MediaIdParams as MediaIdParams
-from wechat_sdk.core.models.account import MediaTypeParams as MediaTypeParams
+from ....core.models import BaseResponse
+from ....core.models import StatusResponse as StatusResponse
+from ....core.models.account import MediaIdParams as MediaIdParams
+from ....core.models.account import MediaTypeParams as MediaTypeParams
 
 
 class GetMediaResponse(BaseResponse):

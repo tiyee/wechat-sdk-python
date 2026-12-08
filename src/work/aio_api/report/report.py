@@ -1,8 +1,8 @@
 # Generated from src/work/api/report/report.py by tools/generate_aio_api.py.
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.report.grid import GridAPI
-from wechat_sdk.work.aio_api.report.patrol import PatrolAPI
-from wechat_sdk.work.aio_api.report.resident import ResidentAPI
+from .. import WorkAPI
+from .grid import GridAPI
+from .patrol import PatrolAPI
+from .resident import ResidentAPI
 
 
 class ReportAPI(WorkAPI):

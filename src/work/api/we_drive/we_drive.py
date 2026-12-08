@@ -1,10 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.we_drive.vip import VipAPI
-from wechat_sdk.work.models.we_drive.we_drive import (
+from ....core.models import JSONValue, StatusResponse
+from ....core.responses import response_parser
+from ...models.we_drive.we_drive import (
     FileAclAddBody,
     FileAclDelBody,
     FileCreateBody,
@@ -49,6 +47,8 @@ from wechat_sdk.work.models.we_drive.we_drive import (
     SpaceShareBody,
     SpaceShareResponse,
 )
+from .. import WorkAPI
+from .vip import VipAPI
 
 
 class WeDriveAPI(WorkAPI):

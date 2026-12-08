@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 from .shop_favorite import ShopFavoriteAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class Favorite:

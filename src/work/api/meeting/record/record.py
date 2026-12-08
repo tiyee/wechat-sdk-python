@@ -1,10 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.meeting.record.transcript import TranscriptAPI
-from wechat_sdk.work.models.meeting.record.record import (
+from .....core.models import StatusResponse
+from .....core.responses import response_parser
+from ....models.meeting.record.record import (
     DeleteBody,
     DeleteFileBody,
     GetFileBody,
@@ -17,6 +15,8 @@ from wechat_sdk.work.models.meeting.record.record import (
     ListResponse,
     UpdateSharingConfigBody,
 )
+from ... import WorkAPI
+from .transcript import TranscriptAPI
 
 
 class RecordAPI(WorkAPI):

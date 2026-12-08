@@ -1,8 +1,7 @@
 # Generated from src/miniapp/api/open_api_mgnt.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.open_api_mgnt import (
+from ...core.request import parse_query, validate_request
+from ...core.responses import response_parser
+from ..models.open_api_mgnt import (
     ApiQuotaResponse,
     CallbackCheckRequest,
     CallbackCheckResponse,
@@ -15,6 +14,7 @@ from wechat_sdk.miniapp.models.open_api_mgnt import (
     ServerIPResponse,
     StatusResponse,
 )
+from ._base import MiniAppAPI
 
 
 class OpenApiMgntAPI(MiniAppAPI):

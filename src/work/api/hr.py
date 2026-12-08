@@ -1,14 +1,14 @@
 from typing import Optional
 
-from wechat_sdk.core.models import JSONObject
-from wechat_sdk.core.request import fields, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.hr import (
+from ...core.models import JSONObject
+from ...core.request import fields, renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.hr import (
     GetStaffInfoResponse,
     StaffFieldsResponse,
     UpdateStaffInfoResponse,
 )
+from . import WorkAPI
 
 
 class HrAPI(WorkAPI):
@@ -46,9 +46,11 @@ class HrAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
+        :param user_id: 企业通讯录中的成员 UserID。
         :type user_id: str
         :param get_all: 取得全部字段时传 True，否则需提供 field_ids。
         :type get_all: Optional[bool]
+        :param field_ids: 要读取的员工花名册字段标识列表，按接口的字段对象格式传入。
         :type field_ids: Optional[list[JSONObject]]
         :returns: GetStaffInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetStaffInfoResponse
@@ -83,9 +85,13 @@ class HrAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
+        :param user_id: 企业通讯录中的成员 UserID。
         :type user_id: str
+        :param update_items: 要更新的员工花名册字段及其新值。
         :type update_items: Optional[list[JSONObject]]
+        :param remove_items: 要从员工花名册中整组删除的可重复字段记录。
         :type remove_items: Optional[list[JSONObject]]
+        :param insert_items: 要在员工花名册的可重复字段组中新增的字段组及其值。
         :type insert_items: Optional[list[JSONObject]]
         :returns: UpdateStaffInfoResponse 对象，保留微信返回的业务字段。
         :rtype: UpdateStaffInfoResponse

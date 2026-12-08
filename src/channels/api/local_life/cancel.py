@@ -1,12 +1,12 @@
 from typing import List, Optional
 
-from wechat_sdk.channels.api._api import ChannelsAPI
-from wechat_sdk.channels.models.local_life.cancel import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...models.local_life.cancel import (
     WithdrawConsumeRequest,
     WithdrawConsumeResponse,
 )
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
+from .._api import ChannelsAPI
 
 
 class CancelAPI(ChannelsAPI):

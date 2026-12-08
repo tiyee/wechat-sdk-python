@@ -1,12 +1,11 @@
 """微信公众号 notify/auto_replies 接口。"""
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.notify.auto_replies import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.notify.auto_replies import (
     GetCurrentAutoReplyInfoResponse,
 )
-
-from ...base_api import OfficialAccountAPI
 
 
 class AutoRepliesAPI(OfficialAccountAPI):

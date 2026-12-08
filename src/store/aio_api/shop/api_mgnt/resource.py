@@ -1,18 +1,17 @@
 # Generated from src/store/api/shop/api_mgnt/resource.py by tools/generate_aio_api.py.
 from typing import Callable, List, Optional
 
-from wechat_sdk.core.request import (
+from .....core.request import (
     JSON,
     parse_query,
     renamed_keywords,
     validate_request,
 )
-from wechat_sdk.core.responses import (
+from .....core.responses import (
     ResultT,
     response_parser,
 )
-from wechat_sdk.store.aio_api._api import StoreAPI, Upload
-from wechat_sdk.store.models.shop.api_mgnt.resource import (
+from ....models.shop.api_mgnt.resource import (
     ImgUploadParams,
     ImgUploadResponse,
     ImgUploadV2Params,
@@ -29,6 +28,7 @@ from wechat_sdk.store.models.shop.api_mgnt.resource import (
     VideoUploadPartParams,
     VideoUploadPartResponse,
 )
+from ..._api import StoreAPI, Upload
 
 
 class ResourceAPI(StoreAPI):

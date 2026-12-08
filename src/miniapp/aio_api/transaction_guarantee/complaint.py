@@ -1,10 +1,13 @@
 # Generated from src/miniapp/api/transaction_guarantee/complaint.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.transaction_guarantee.complaint import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.transaction_guarantee.complaint import (
     BusiAppealRequest,
     GetOrderDetailParams,
     GetOrderDetailResponse,
@@ -13,6 +16,7 @@ from wechat_sdk.miniapp.models.transaction_guarantee.complaint import (
     SubmitRefundRequest,
     SupplyProofRequest,
 )
+from .._base import MiniAppAPI
 
 
 class ComplaintAPI(MiniAppAPI):
@@ -150,9 +154,9 @@ class ComplaintAPI(MiniAppAPI):
 
         :param complaint_order_id: 单号。
         :type complaint_order_id: int
-        :param accept_return: 确认是否收货（退货状态下必填）。
+        :param accept_return: 退货状态下表示是否已收货。SDK 在所有状态均要求显式传入。
         :type accept_return: int
-        :param return_id: 退货单号，需要通过查询投诉单详情接口获取（退货状态下必填）。
+        :param return_id: 退货状态下使用从投诉单详情获取的退货单号。SDK 在所有状态均要求显式传入。
         :type return_id: int
         :param content: 回应的内容（图片数组mediaIdList跟内容content二选一）。
         :type content: Optional[str]

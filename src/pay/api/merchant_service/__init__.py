@@ -1,5 +1,4 @@
-from wechat_sdk.pay._resource import PayResource
-
+from ..._resource import PayResource
 from .complaint_notifications import ComplaintNotificationsAPI
 from .complaints_v2 import ComplaintsV2API
 from .images import ImagesAPI

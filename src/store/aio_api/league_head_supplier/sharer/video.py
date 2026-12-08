@@ -1,10 +1,9 @@
 # Generated from src/store/api/league_head_supplier/sharer/video.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.league_head_supplier.sharer.video import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.league_head_supplier.sharer.video import (
     GetFeedListRequest,
     GetFeedListResponse,
     GetFeedPromotionInfoRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.store.models.league_head_supplier.sharer.video import (
     GetShopFeedPromotionInfoRequest,
     GetShopFeedPromotionInfoResponse,
 )
+from ..._api import StoreAPI
 
 
 class VideoAPI(StoreAPI):

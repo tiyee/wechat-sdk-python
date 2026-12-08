@@ -1,11 +1,10 @@
 # Generated from src/official_account/api/invoice/platform.py by tools/generate_aio_api.py.
 """微信公众号 invoice/platform 接口。"""
 
-from wechat_sdk.core.models import EmptyRequest
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.invoice.platform import (
+from ....core.models import EmptyRequest
+from ....core.request import JSON, File, open_media, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.invoice.platform import (
     InsertInvoiceRequest,
     InsertInvoiceResponse,
     InvoiceKpUpdataInvoiceStatusRequest,
@@ -17,8 +16,7 @@ from wechat_sdk.official_account.models.invoice.platform import (
     SetInvoiceUrlResponse,
     StatusResponse,
 )
-
-from ....core.request import JSON, File, open_media
+from .._base import OfficialAccountAPI
 
 
 class InvoicePlatformAPI(OfficialAccountAPI):

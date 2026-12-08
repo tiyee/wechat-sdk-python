@@ -1,7 +1,7 @@
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.report.grid import GridAPI
-from wechat_sdk.work.api.report.patrol import PatrolAPI
-from wechat_sdk.work.api.report.resident import ResidentAPI
+from .. import WorkAPI
+from .grid import GridAPI
+from .patrol import PatrolAPI
+from .resident import ResidentAPI
 
 
 class ReportAPI(WorkAPI):

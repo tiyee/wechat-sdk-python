@@ -1,12 +1,12 @@
 # Generated from src/work/api/external_contact/batch.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.external_contact.batch import (
+from ....core.responses import response_parser
+from ...models.external_contact.batch import (
     GetByUserBody,
     GetByUserResponse,
 )
+from .. import WorkAPI
 
 
 class BatchAPI(WorkAPI):

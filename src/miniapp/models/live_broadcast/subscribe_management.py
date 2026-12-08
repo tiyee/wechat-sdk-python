@@ -2,8 +2,8 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONValue
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import BaseRequest, BaseResponse, JSONValue
+from ....core.models import StatusResponse as StatusResponse
 
 
 class GetFollowersResponse(BaseResponse):

@@ -1,10 +1,13 @@
 # Generated from src/store/api/shop/mini_and_store/basic.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI, Upload
-from wechat_sdk.store.models.shop.mini_and_store.basic import (
+from .....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from .....core.responses import response_parser
+from ....models.shop.mini_and_store.basic import (
     GetDownloadUrlRequest,
     GetDownloadUrlResponse,
     UploadEcFileParams,
@@ -12,6 +15,7 @@ from wechat_sdk.store.models.shop.mini_and_store.basic import (
     UploadEcResponse,
     UploadEcUrlParams,
 )
+from ..._api import StoreAPI, Upload
 
 
 class BasicAPI(StoreAPI):

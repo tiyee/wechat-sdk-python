@@ -1,4 +1,4 @@
-from wechat_sdk.work.api import WorkAPI
+from .. import WorkAPI
 
 
 class GetAPI(WorkAPI):
@@ -7,6 +7,7 @@ class GetAPI(WorkAPI):
 
         该接口用于获取高清语音素材。
 
+        :param media_id: 微信为待下载素材分配的媒体 ID。
         :type media_id: str
         :returns: 下载文件的原始字节。
         :rtype: bytes

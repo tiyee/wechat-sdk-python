@@ -3,9 +3,9 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from wechat_sdk.core.models import AccessTokenResponse as AccessTokenResponse
-from wechat_sdk.core.models import JSONValue
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import AccessTokenResponse as AccessTokenResponse
+from ....core.models import JSONValue
+from ....core.models import StatusResponse as StatusResponse
 
 
 class GetChainCorpInfoBody(TypedDict, total=False):

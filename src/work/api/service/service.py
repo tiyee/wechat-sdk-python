@@ -2,24 +2,14 @@ from typing import Union
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import AccessTokenResponse, JSONValue, StatusResponse
-from wechat_sdk.core.responses import media_response_parser, response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.service.auth import AuthAPI
-from wechat_sdk.work.api.service.batch import BatchAPI
-from wechat_sdk.work.api.service.contact import ContactAPI
-from wechat_sdk.work.api.service.customer_acquisition import CustomerAcquisitionAPI
-from wechat_sdk.work.api.service.external_contact import ExternalContactAPI
-from wechat_sdk.work.api.service.media import MediaAPI
-from wechat_sdk.work.api.service.mini_program import MiniProgramAPI
-from wechat_sdk.work.api.service.school import SchoolAPI
-from wechat_sdk.work.api.service.v2 import V2API
-from wechat_sdk.work.models.credentials import (
+from ....core.models import AccessTokenResponse, JSONValue, StatusResponse
+from ....core.responses import media_response_parser, response_parser
+from ..._field_names import wire_body
+from ...models.credentials import (
     ProviderTokenResponse,
     SuiteTokenResponse,
 )
-from wechat_sdk.work.models.service.service import (
+from ...models.service.service import (
     AddDeviceBody,
     AddDeviceResponse,
     BatchAuthBody,
@@ -59,6 +49,18 @@ from wechat_sdk.work.models.service.service import (
     SetSchoolConfigBody,
     SetSessionInfoBody,
 )
+from .. import WorkAPI
+from .auth import AuthAPI
+from .batch import BatchAPI
+from .contact import ContactAPI
+from .customer_acquisition import (
+    CustomerAcquisitionAPI,
+)
+from .external_contact import ExternalContactAPI
+from .media import MediaAPI
+from .mini_program import MiniProgramAPI
+from .school import SchoolAPI
+from .v2 import V2API
 
 
 class ServiceAPI(WorkAPI):
@@ -439,6 +441,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取企业永久授权码。
 
+        :param auth_code: 企业完成授权后供服务商换取永久授权码的临时授权码。
         :type auth_code: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
@@ -563,6 +566,7 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取访问用户身份。
 
+        :param code: 用户完成网页授权后取得的临时授权码。
         :type code: str
         :returns: GetUserInfo3rdResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserInfo3rdResponse

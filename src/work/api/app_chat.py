@@ -1,16 +1,16 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.app_chat import (
+from ...core.models import StatusResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from ..models.app_chat import (
     CreateBody,
     CreateResponse,
     GetResponse,
     SendBody,
     UpdateBody,
 )
+from . import WorkAPI
 
 
 class AppChatAPI(WorkAPI):
@@ -39,6 +39,7 @@ class AppChatAPI(WorkAPI):
 
         该接口用于获取群聊会话。
 
+        :param chat_id: 要查询的群聊 ID。
         :type chat_id: str
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse

@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.league_head_supplier.open_talent.window import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.league_head_supplier.open_talent.window import (
     AddWindowRequest,
     GetAllWindowRequest,
     GetAllWindowResponse,
@@ -16,6 +15,7 @@ from wechat_sdk.store.models.league_head_supplier.open_talent.window import (
     RemoveWindowRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class WindowAPI(StoreAPI):

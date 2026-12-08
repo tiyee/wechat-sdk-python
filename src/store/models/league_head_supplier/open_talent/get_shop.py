@@ -1,15 +1,15 @@
 from typing import List, Optional, Union
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import (
+from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
     JSONObject,
     JSONValue,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from .....core.models import StatusResponse as StatusResponse
 
 
 class GetCooperativeItemListList(BaseResponse):
@@ -228,13 +228,22 @@ class AddCooperativeItemRequest(BaseRequest):
     hidden_flag: Optional[int] = Field(None, description="是否在机构主页隐藏。")
 
 
-class AddSecondHeadSupplierItemRequest(BaseRequest):
-    cooperative_item_id: int = Field(
-        description="cooperative_item_id和head_supplier_item_link必填其一。"
+class _SecondHeadSupplierItemRequest(BaseRequest):
+    cooperative_item_id: Optional[int] = Field(
+        None, description="机构合作计划 ID，同时提供商品链接时优先使用此 ID。"
     )
-    head_supplier_item_link: str = Field(
-        description="cooperative_item_id和head_supplier_item_link必填其一。"
+    head_supplier_item_link: Optional[str] = Field(
+        None, description="机构推广商品链接，未提供合作计划 ID 时必填。"
     )
+
+    @model_validator(mode="after")
+    def _require_item_identifier(self):
+        if self.cooperative_item_id is None and self.head_supplier_item_link is None:
+            raise ValueError("Provide cooperative_item_id or head_supplier_item_link")
+        return self
+
+
+class AddSecondHeadSupplierItemRequest(_SecondHeadSupplierItemRequest):
     plan_type: int = Field(
         description="给帮卖机构设置的计划类型，1：定向计划 2：公开计划 （请注意，设置定向计划之前要先设置公开计划！！）。"
     )
@@ -271,15 +280,9 @@ class GetSecondHeadSupplierItemListRequest(BaseRequest):
     offset: int = Field(description="翻页参数，页起始位置。")
 
 
-class UpdateSecondHeadSupplierItemRequest(BaseRequest):
+class UpdateSecondHeadSupplierItemRequest(_SecondHeadSupplierItemRequest):
     plan_type: int = Field(description="要拉取的计划类型。1：定向计划 2：公开计划。")
     update_type: int = Field(description="1：更新佣金率 2：结束推广。")
-    cooperative_item_id: int = Field(
-        description="cooperative_item_id和head_supplier_item_link必填其一。"
-    )
-    head_supplier_item_link: str = Field(
-        description="cooperative_item_id和head_supplier_item_link必填其一。"
-    )
     service_ratio: Optional[int] = Field(
         None, description="更新的情况必填，单位是百万分之N，如10000是1%。"
     )

@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource, segment
-from wechat_sdk.pay.models.offline_face_mch.organizations import (
+from ....core.request import parse_query, validate_request
+from ....core.responses import response_parser
+from ..._resource import JSON, PayResource, segment
+from ...models.offline_face_mch.organizations import (
     EmptyResponse,
     GetOrganizationsParams,
     GetOrganizationsResponse,
@@ -88,7 +88,7 @@ class OrganizationsAPI(PayResource):
         :type organization_id: str
         :param out_user_id: 商户侧的用户标识。
         :type out_user_id: str
-        :param user_name: 姓名。
+        :param user_name: 姓名。传入明文，由 Client 加密后发送。
         :type user_name: str
         :param user_type: 用户类型。
         :type user_type: str
@@ -98,7 +98,7 @@ class OrganizationsAPI(PayResource):
         :type staff_info: Optional[JSON]
         :param status: 状态。
         :type status: Optional[str]
-        :param phone: 手机号。
+        :param phone: 手机号。传入明文，由 Client 加密后发送。
         :type phone: Optional[str]
         :returns: EmptyResponse 对象。微信支付成功响应没有包体。
         :rtype: EmptyResponse

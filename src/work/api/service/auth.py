@@ -1,12 +1,12 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.service.auth import (
+from ....core.responses import response_parser
+from ...models.service.auth import (
     GetUserDetail3rdBody,
     GetUserDetail3rdResponse,
     GetUserInfo3rdResponse,
 )
+from .. import WorkAPI
 
 
 class AuthAPI(WorkAPI):
@@ -37,6 +37,7 @@ class AuthAPI(WorkAPI):
 
         该接口用于获取访问用户身份。
 
+        :param code: 用户完成网页授权后取得的临时授权码。
         :type code: str
         :returns: GetUserInfo3rdResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserInfo3rdResponse

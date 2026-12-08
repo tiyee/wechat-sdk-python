@@ -1,10 +1,9 @@
 # Generated from src/work/api/meeting/real_control.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.meeting.real_control import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.meeting.real_control import (
     CloseScreenShareBody,
     DismissBody,
     KickOutUsersBody,
@@ -15,6 +14,7 @@ from wechat_sdk.work.models.meeting.real_control import (
     SetNicknamesBody,
     SwitchUserVideoBody,
 )
+from .. import WorkAPI
 
 
 class RealControlAPI(WorkAPI):

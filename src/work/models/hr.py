@@ -2,7 +2,7 @@ from typing import Optional
 
 from pydantic import AliasChoices, Field
 
-from wechat_sdk.core.models import BaseResponse, JSONObject, StatusResponse
+from ...core.models import BaseResponse, JSONObject, StatusResponse
 
 
 class StaffFieldOption(BaseResponse):

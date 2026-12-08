@@ -1,8 +1,8 @@
 # Generated from src/pay/api/profit_sharing/transactions.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, segment
-from wechat_sdk.pay.models.profit_sharing.transactions import GetAmountsResponse
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ..._resource import PayResource, segment
+from ...models.profit_sharing.transactions import GetAmountsResponse
 
 
 class TransactionsAPI(PayResource):

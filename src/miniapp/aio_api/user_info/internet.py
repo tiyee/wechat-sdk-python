@@ -1,13 +1,17 @@
 # Generated from src/miniapp/api/user_info/internet.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.user_info.internet import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.user_info.internet import (
     GetUserEncryptKeyResponse,
     SessionSignatureParams,
 )
+from .._base import MiniAppAPI
 
 
 class InternetAPI(MiniAppAPI):

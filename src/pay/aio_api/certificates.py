@@ -1,8 +1,8 @@
 # Generated from src/pay/api/certificates.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.certificates import GetCertificatesResponse
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from .._resource import PayResource
+from ..models.certificates import GetCertificatesResponse
 
 
 class CertificatesAPI(PayResource):

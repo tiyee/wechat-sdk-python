@@ -1,5 +1,4 @@
-from wechat_sdk.pay.v2._resource import V2Resource
-
+from ..._resource import V2Resource
 from .customs import CustomsAPI
 from .new_customs import NewCustomsAPI
 

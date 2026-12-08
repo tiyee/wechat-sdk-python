@@ -1,15 +1,15 @@
 # Generated from src/miniapp/api/mp_access_token.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import (
+from ...core.request import (
     parse_query,
     validate_request,
 )
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.mp_access_token import (
+from ...core.responses import response_parser
+from ..models.mp_access_token import (
     AccessTokenParams,
     AccessTokenResponse,
     StableAccessTokenBody,
 )
+from ._base import MiniAppAPI
 
 
 class MpAccessTokenAPI(MiniAppAPI):

@@ -1,5 +1,5 @@
 # Generated from src/store/api/shop/channels_shop_product/stock.py by tools/generate_aio_api.py.
-from wechat_sdk.store.aio_api._stock import ProductStockAPI
+from ..._stock import ProductStockAPI
 
 
 class StockAPI(ProductStockAPI):

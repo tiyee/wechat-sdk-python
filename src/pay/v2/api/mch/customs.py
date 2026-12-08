@@ -2,11 +2,11 @@ from typing import Any, Callable, Optional, Union, overload
 
 import httpx
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import fields
-from wechat_sdk.pay.v2._resource import DecodedT, ResultT, V2Resource
-from wechat_sdk.pay.v2.models.mch.customs import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ...._resource import fields
+from ..._resource import DecodedT, ResultT, V2Resource
+from ...models.mch.customs import (
     CustomDeclareOrderResponse,
     CustomDeclareQueryResponse,
 )

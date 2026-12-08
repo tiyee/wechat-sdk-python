@@ -1,10 +1,9 @@
 # Generated from src/work/api/exmail/app.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.exmail.app import (
+from ....core.models import JSONValue, StatusResponse
+from ....core.responses import response_parser
+from ...models.exmail.app import (
     ComposeSendBody,
     GetEmailAliasResponse,
     GetMailListBody,
@@ -13,6 +12,7 @@ from wechat_sdk.work.models.exmail.app import (
     ReadMailResponse,
     UpdateEmailAliasBody,
 )
+from .. import WorkAPI
 
 
 class AppAPI(WorkAPI):

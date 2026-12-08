@@ -1,6 +1,6 @@
 # Generated from src/work/api/card/card.py by tools/generate_aio_api.py.
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.card.invoice.invoice import InvoiceAPI
+from .. import WorkAPI
+from .invoice.invoice import InvoiceAPI
 
 
 class CardAPI(WorkAPI):

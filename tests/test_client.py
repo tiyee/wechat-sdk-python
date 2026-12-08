@@ -5,12 +5,12 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-from wechat_sdk import WeChatTransportError
-from wechat_sdk.core import MemoryTokenStore
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.api.api_manage import APIManageAPI
-from wechat_sdk.official_account.api.base import BaseAPI
-from wechat_sdk.official_account.api.custom_menu import CustomMenuAPI
+from wechat_sdk_python import WeChatTransportError
+from wechat_sdk_python.core import MemoryTokenStore
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.api.api_manage import APIManageAPI
+from wechat_sdk_python.official_account.api.base import BaseAPI
+from wechat_sdk_python.official_account.api.custom_menu import CustomMenuAPI
 
 
 def make_client(handler):
@@ -153,7 +153,7 @@ def test_account_credentials_stay_with_each_client_on_a_shared_transport():
 
 
 def test_api_class_selects_the_domain_and_rejects_url_overrides():
-    from wechat_sdk.official_account.api.base import BaseAPI
+    from wechat_sdk_python.official_account.api.base import BaseAPI
 
     class CustomAPI(BaseAPI):
         BASE_URL = "https://custom.test"

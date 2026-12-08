@@ -1,14 +1,14 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import (
+from ....core.request import (
     JSON,
     parse_query,
     renamed_keywords,
     validate_request,
 )
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.live_broadcast.commodity_management import (
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.live_broadcast.commodity_management import (
     AddGoodsRequest,
     AddGoodsResponse,
     DeleteGoodsInfoRequest,

@@ -1,8 +1,8 @@
 # Generated from src/miniapp/api/kf_mgnt/kf_message.py by tools/generate_aio_api.py.
 from typing import Optional, Union
 
-from wechat_sdk.core.api import WECHAT_MEDIA_HOSTS
-from wechat_sdk.core.request import (
+from ....core.api import WECHAT_MEDIA_HOSTS
+from ....core.request import (
     JSON,
     File,
     fields,
@@ -10,12 +10,11 @@ from wechat_sdk.core.request import (
     renamed_keywords,
     validate_request,
 )
-from wechat_sdk.core.responses import (
+from ....core.responses import (
     media_response_parser,
     response_parser,
 )
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.kf_mgnt.kf_message import (
+from ...models.kf_mgnt.kf_message import (
     AddKfAccountRequest,
     CustomerServiceAdminParams,
     CustomerServiceListParams,
@@ -30,6 +29,7 @@ from wechat_sdk.miniapp.models.kf_mgnt.kf_message import (
     TypingRequest,
     UploadTempMediaResponse,
 )
+from .._base import MiniAppAPI
 
 
 class KfMessageAPI(MiniAppAPI):
@@ -435,16 +435,17 @@ class KfMessageAPI(MiniAppAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(type="media_type")
     @validate_request
     async def upload_temp_media(
-        self, type: str, media: File
+        self, media_type: str, media: File
     ) -> UploadTempMediaResponse:
         """接口英文名：uploadTempMedia
 
         该接口用于新增临时素材。
 
-        :param type: 媒体文件类型，分别有图片（image）、语音（voice）、视频（video）和缩略图（thumb）。
-        :type type: str
+        :param media_type: 媒体文件类型，分别有图片（image）、语音（voice）、视频（video）和缩略图（thumb）。
+        :type media_type: str
         :param media: form-data 中媒体文件标识，有filename、filelength、content-type等信息。
         :type media: File
         :returns: UploadTempMediaResponse 对象，包含 type、media_id、created_at。
@@ -459,6 +460,6 @@ class KfMessageAPI(MiniAppAPI):
             "/cgi-bin/media/upload",
             fields(media=media),
             fields(),
-            parse_query(MediaTypeParams, {"type": type}),
+            parse_query(MediaTypeParams, {"type": media_type}),
             result_processor=response_parser(UploadTempMediaResponse),
         )

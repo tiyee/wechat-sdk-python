@@ -1,10 +1,11 @@
 """HTTP session lifetime and failure handling shared by module clients."""
 
 import asyncio
+import json
 from collections.abc import AsyncIterable, Iterable
 from contextlib import AsyncExitStack
 from inspect import iscoroutinefunction
-from typing import Callable, NoReturn, TypeVar
+from typing import Any, Callable, NoReturn, Optional, TypeVar
 
 import httpx
 
@@ -15,6 +16,7 @@ from .core.exceptions import (
     WeChatSystemError,
     _original_request,
 )
+from .core.response_decoder import decode_media
 
 ClientT = TypeVar("ClientT", bound="ClientSession")
 GATEWAY_STATUSES = (502, 503, 504)
@@ -96,19 +98,55 @@ class ClientSession(BaseWeChatClient):
                     if kwargs.get("managed_token") is not None
                     else {}
                 )
-                self.result_processor.check_file_error(
-                    data, res.status_code, **token_options
-                )
-            processor = (
-                self.result_processor.identity
-                if result_processor is None
-                else result_processor
-            )
-            return processor(data)
+                self._check_file_error(data, res.status_code, **token_options)
+            return data if result_processor is None else result_processor(data)
         except ClientException as exc:
             if exc.client is None:
                 exc._set_context(self, None, res)
             raise
+
+    def _decode_body(
+        self,
+        response: httpx.Response,
+        *,
+        allow_binary: bool = False,
+        allow_csv: bool = False,
+        response_decoder: Optional[Callable[[httpx.Response], Any]] = None,
+    ) -> Any:
+        try:
+            if response_decoder is not None:
+                return response_decoder(response)
+            if response.is_success and (allow_binary or allow_csv):
+                return decode_media(self.system_error, response, allow_csv)
+            return self.response_decoder.json(response)
+        except ValueError:
+            return None
+
+    def _check_file_error(self, content: bytes, status: int, **options) -> None:
+        """下载接口有时会用文件的 Content-Type 返回 JSON 错误。"""
+        if not content.removeprefix(b"\xef\xbb\xbf").lstrip().startswith(b"{"):
+            return
+        try:
+            data = json.loads(content)
+        except ValueError:
+            return
+        self._check_errcode(data, status, **options)
+
+    def _check_errcode(self, data, status):
+        """顶层 errcode 非空且非零时，抛出当前模块的微信异常。"""
+        code = data.get("errcode")
+        if code is None or (isinstance(code, str) and not code.strip()):
+            return
+        self._check_error_code(code, data.get("errmsg", ""), status)
+
+    def _check_error_code(self, code, message, status: int) -> None:
+        if isinstance(code, str):
+            try:
+                code = int(code)
+            except ValueError:
+                pass  # Preserve nonnumeric API codes on the exception.
+        if code != 0:
+            raise_api_error(self, code, message, status)
 
     def _exchange(self, asynchronous, handle_response, send, *args, **kwargs):
         if asynchronous:

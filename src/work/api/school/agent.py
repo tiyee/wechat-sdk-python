@@ -1,7 +1,7 @@
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.school.agent import GetAllowScopeResponse
+from ....core.request import renamed_keywords
+from ....core.responses import response_parser
+from ...models.school.agent import GetAllowScopeResponse
+from .. import WorkAPI
 
 
 class AgentAPI(WorkAPI):
@@ -11,6 +11,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于获取可使用的家长范围。
 
+        :param agent_id: 目标企业应用的 AgentID。
         :type agent_id: int
         :returns: GetAllowScopeResponse 对象，保留微信返回的业务字段。
         :rtype: GetAllowScopeResponse

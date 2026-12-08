@@ -4,7 +4,7 @@ from .dropship_order import DropshipOrderAPI
 from .dropship_relation import DropshipRelationAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class Dropship:

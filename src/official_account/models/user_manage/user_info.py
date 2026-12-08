@@ -2,7 +2,7 @@ from typing import Annotated, List, Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -11,8 +11,8 @@ from wechat_sdk.core.models import (
     RequestObject,
     max_utf8_bytes,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.official_account.models.user_manage._shared import GetTagFansData
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import GetTagFansData
 
 
 class UserInfoLookup(RequestFields, total=False):

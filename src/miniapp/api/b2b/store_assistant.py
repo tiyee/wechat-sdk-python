@@ -1,9 +1,9 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.b2b.store_assistant import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.b2b.store_assistant import (
     BatchCreateRetailRequest,
     BatchCreateRetailResponse,
     GetRetailInfoRequest,
@@ -137,7 +137,7 @@ class StoreAssistantAPI(MiniAppAPI):
     ) -> StatusResponse:
         """接口英文名：retailBusinessApply
 
-        该接口用于开通流程。
+        该接口用于提交小程序 B2B 门店助手功能的开通申请。
 
         :param goods_type_list: 主营商品类型。
         :type goods_type_list: List[Any]

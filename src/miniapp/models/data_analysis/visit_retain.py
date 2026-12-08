@@ -2,14 +2,14 @@ from typing import Annotated, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     CompactDateString,
     JSONNumber,
     date_span,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class GetDailyRetainVisitUvNew(BaseResponse):

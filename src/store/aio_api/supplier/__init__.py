@@ -8,7 +8,7 @@ from .dropship import Dropship
 from .supply import Supply
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ...client import StoreClient
 
 
 class Supplier:

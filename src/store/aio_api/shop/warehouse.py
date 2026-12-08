@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/warehouse.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.warehouse import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...models.shop.warehouse import (
     AddCoverLocationsRequest,
     CreateWarehouseRequest,
     DelCoverLocationsRequest,
@@ -23,6 +22,7 @@ from wechat_sdk.store.models.shop.warehouse import (
     UpdateWarehouseDetailRequest,
     UpdateWarehouseStockRequest,
 )
+from .._api import StoreAPI
 
 
 class WarehouseAPI(StoreAPI):

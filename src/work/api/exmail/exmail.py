@@ -1,11 +1,11 @@
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.exmail.account import AccountAPI
-from wechat_sdk.work.api.exmail.app import AppAPI
-from wechat_sdk.work.api.exmail.group import GroupAPI
-from wechat_sdk.work.api.exmail.mail import MailAPI
-from wechat_sdk.work.api.exmail.public_mail import PublicMailAPI
-from wechat_sdk.work.api.exmail.user_option import UserOptionAPI
-from wechat_sdk.work.api.exmail.vip import VipAPI
+from .. import WorkAPI
+from .account import AccountAPI
+from .app import AppAPI
+from .group import GroupAPI
+from .mail import MailAPI
+from .public_mail import PublicMailAPI
+from .user_option import UserOptionAPI
+from .vip import VipAPI
 
 
 class ExmailAPI(WorkAPI):

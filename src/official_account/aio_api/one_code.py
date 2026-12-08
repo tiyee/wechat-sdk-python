@@ -3,10 +3,9 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.one_code import (
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.one_code import (
     IntpMarketCodeApplyCodeDownloadRequest,
     IntpMarketCodeApplyCodeDownloadResponse,
     IntpMarketCodeApplyCodeQueryRequest,
@@ -20,6 +19,7 @@ from wechat_sdk.official_account.models.one_code import (
     IntpMarketCodeTicketToCodeResponse,
     StatusResponse,
 )
+from ._base import OfficialAccountAPI
 
 
 class OneCodeAPI(OfficialAccountAPI):

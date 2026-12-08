@@ -1,11 +1,11 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.meeting.statistics import (
+from ....core.responses import response_parser
+from ...models.meeting.statistics import (
     GetStartListBody,
     GetStartListResponse,
 )
+from .. import WorkAPI
 
 
 class StatisticsAPI(WorkAPI):

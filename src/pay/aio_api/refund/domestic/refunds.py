@@ -1,10 +1,10 @@
 # Generated from src/pay/api/refund/domestic/refunds.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource, segment
-from wechat_sdk.pay.models.refund.domestic.refunds import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ...._resource import JSON, PayResource, segment
+from ....models.refund.domestic.refunds import (
     ApplyAbnormalRefundRequest,
     ApplyAbnormalRefundResponse,
     CreateRefundRequest,
@@ -102,13 +102,14 @@ class RefundsAPI(PayResource):
             result_processor=response_parser(GetRefundResponse),
         )
 
+    @renamed_keywords(type="refund_method")
     @validate_request
     async def apply_abnormal_refund(
         self,
         *,
         refund_id: str,
         out_refund_no: str,
-        type: str,
+        refund_method: str,
         bank_type: Optional[str] = None,
         bank_account: Optional[str] = None,
         real_name: Optional[str] = None,
@@ -121,13 +122,13 @@ class RefundsAPI(PayResource):
         :type refund_id: str
         :param out_refund_no: 商户退款单号。
         :type out_refund_no: str
-        :param type: 异常退款处理方式。
-        :type type: str
+        :param refund_method: 异常退款处理方式。
+        :type refund_method: str
         :param bank_type: 开户银行。
         :type bank_type: Optional[str]
-        :param bank_account: 收款银行卡号。
+        :param bank_account: 收款银行卡号。传入明文，由 Client 加密后发送。
         :type bank_account: Optional[str]
-        :param real_name: 收款用户姓名。
+        :param real_name: 收款用户姓名。传入明文，由 Client 加密后发送。
         :type real_name: Optional[str]
         :returns: ApplyAbnormalRefundResponse 对象，包含 refund_id、out_refund_no、transaction_id、out_trade_no 等字段。
         :rtype: ApplyAbnormalRefundResponse
@@ -141,7 +142,7 @@ class RefundsAPI(PayResource):
             ),
             ApplyAbnormalRefundRequest(
                 out_refund_no=out_refund_no,
-                type=type,
+                type=refund_method,
                 bank_type=bank_type,
                 bank_account=bank_account,
                 real_name=real_name,

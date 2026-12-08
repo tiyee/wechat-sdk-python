@@ -1,7 +1,7 @@
 from pydantic import Field
 from typing_extensions import TypedDict
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
+from ...core.models import JSONValue, StatusResponse
 
 
 class GetDialRecordBody(TypedDict, total=False):

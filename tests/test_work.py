@@ -12,8 +12,8 @@ from account_contracts import bind_route
 from pydantic import ValidationError
 from typing_extensions import Required
 
-from wechat_sdk.core import MemoryTokenStore
-from wechat_sdk.work import (
+from wechat_sdk_python.core import MemoryTokenStore
+from wechat_sdk_python.work import (
     WorkBotClient,
     WorkClient,
     WorkCustomizedClient,
@@ -21,22 +21,24 @@ from wechat_sdk.work import (
     WorkProviderClient,
     WorkThirdPartyClient,
 )
-from wechat_sdk.work.api.agent import AgentAPI
-from wechat_sdk.work.api.ai_bot.ai_bot import AiBotAPI
-from wechat_sdk.work.api.batch import BatchAPI
-from wechat_sdk.work.api.exmail.exmail import ExmailAPI
-from wechat_sdk.work.api.external_contact.external_contact import ExternalContactAPI
-from wechat_sdk.work.api.hr import HrAPI
-from wechat_sdk.work.api.license import LicenseAPI
-from wechat_sdk.work.api.media.media import MediaAPI
-from wechat_sdk.work.api.meeting.meeting import MeetingAPI
-from wechat_sdk.work.api.message import MessageAPI
-from wechat_sdk.work.api.oa.oa import OaAPI
-from wechat_sdk.work.api.pay_tool import PayToolAPI
-from wechat_sdk.work.api.user import UserAPI
-from wechat_sdk.work.api.we_doc.we_doc import WeDocAPI
-from wechat_sdk.work.api.we_drive.we_drive import WeDriveAPI
-from wechat_sdk.work.exceptions import WorkAPIError, WorkSystemError
+from wechat_sdk_python.work.api.agent import AgentAPI
+from wechat_sdk_python.work.api.ai_bot.ai_bot import AiBotAPI
+from wechat_sdk_python.work.api.batch import BatchAPI
+from wechat_sdk_python.work.api.exmail.exmail import ExmailAPI
+from wechat_sdk_python.work.api.external_contact.external_contact import (
+    ExternalContactAPI,
+)
+from wechat_sdk_python.work.api.hr import HrAPI
+from wechat_sdk_python.work.api.license import LicenseAPI
+from wechat_sdk_python.work.api.media.media import MediaAPI
+from wechat_sdk_python.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk_python.work.api.message import MessageAPI
+from wechat_sdk_python.work.api.oa.oa import OaAPI
+from wechat_sdk_python.work.api.pay_tool import PayToolAPI
+from wechat_sdk_python.work.api.user import UserAPI
+from wechat_sdk_python.work.api.we_doc.we_doc import WeDocAPI
+from wechat_sdk_python.work.api.we_drive.we_drive import WeDriveAPI
+from wechat_sdk_python.work.exceptions import WorkAPIError, WorkSystemError
 
 ROUTES = re.findall(
     r"^\| `([\w.]+)` \| `(GET|POST) (/cgi-bin/[^ ]+)` \| ([^|]+?) \| ([^|]+?) \|",
@@ -254,7 +256,7 @@ def test_every_documented_route_dispatches_with_its_identity():
 def test_third_party_exchanges_and_cache_are_scoped_to_suite_and_tenant(monkeypatch):
     calls = []
     now = [1000]
-    monkeypatch.setattr("wechat_sdk.work._session.time", lambda: now[0])
+    monkeypatch.setattr("wechat_sdk_python.work._session.time", lambda: now[0])
     current_ticket = ["ticket-a"]
 
     def handler(req):

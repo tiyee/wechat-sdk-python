@@ -1,9 +1,8 @@
 # Generated from src/work/api/meeting/phone.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.meeting.phone import (
+from ....core.responses import response_parser
+from ...models.meeting.phone import (
     CallOutBody,
     CallOutResponse,
     GetCallOutStatusBody,
@@ -11,6 +10,7 @@ from wechat_sdk.work.models.meeting.phone import (
     GetTmpOpenIdBody,
     GetTmpOpenIdResponse,
 )
+from .. import WorkAPI
 
 
 class PhoneAPI(WorkAPI):

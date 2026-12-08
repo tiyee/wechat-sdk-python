@@ -1,8 +1,8 @@
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from wechat_sdk.core.models import JSONObject, JSONValue
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import JSONObject, JSONValue
+from ....core.models import StatusResponse as StatusResponse
 
 
 class CreateLinkBody(TypedDict, total=False):

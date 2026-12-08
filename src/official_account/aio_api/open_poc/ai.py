@@ -3,11 +3,15 @@
 
 from typing import Annotated, Optional
 
-from wechat_sdk.core.models import max_utf8_bytes
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.open_poc.ai import (
+from ....core.models import max_utf8_bytes
+from ....core.request import (
+    File,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.open_poc.ai import (
     AddVoiceToRecoForTextParams,
     QueryRecoResultForTextParams,
     QueryRecoResultForTextResponse,
@@ -15,15 +19,15 @@ from wechat_sdk.official_account.models.open_poc.ai import (
     TranslateContentParams,
     TranslateContentResponse,
 )
-
-from ....core.request import File
+from .._base import OfficialAccountAPI
 
 
 class AIAPI(OfficialAccountAPI):
+    @renamed_keywords(format="audio_format")
     @validate_request
     async def add_voice_to_reco_for_text(
         self,
-        format: str,
+        audio_format: str,
         voice_id: str,
         media: File,
         *,
@@ -33,8 +37,8 @@ class AIAPI(OfficialAccountAPI):
 
         该接口用于上传语音文件并提交语音转文字识别任务。
 
-        :param format: 文件格式（只支持mp3，16k，单声道，最大1M）。
-        :type format: str
+        :param audio_format: 文件格式（只支持mp3，16k，单声道，最大1M）。
+        :type audio_format: str
         :param voice_id: 语音唯一标识。
         :type voice_id: str
         :param media: 语音内容。
@@ -57,7 +61,7 @@ class AIAPI(OfficialAccountAPI):
             maximum_bytes=1024 * 1024,
             params=parse_query(
                 AddVoiceToRecoForTextParams,
-                {"format": format, "voice_id": voice_id, "lang": lang},
+                {"format": audio_format, "voice_id": voice_id, "lang": lang},
             ),
             result_processor=response_parser(StatusResponse),
         )

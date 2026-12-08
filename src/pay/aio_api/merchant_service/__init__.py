@@ -1,6 +1,5 @@
 # Generated from src/pay/api/merchant_service/__init__.py by tools/generate_aio_api.py.
-from wechat_sdk.pay._resource import PayResource
-
+from ..._resource import PayResource
 from .complaint_notifications import ComplaintNotificationsAPI
 from .complaints_v2 import ComplaintsV2API
 from .images import ImagesAPI

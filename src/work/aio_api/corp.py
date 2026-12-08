@@ -3,11 +3,10 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.corp import (
+from ...core.models import JSONValue
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.corp import (
     ApplyMassCallTicketResponse,
     GetApprovalDataBody,
     GetApprovalDataResponse,
@@ -18,6 +17,7 @@ from wechat_sdk.work.models.corp import (
     OpenCorpIdToCorpIdBody,
     OpenCorpIdToCorpIdResponse,
 )
+from . import WorkAPI
 
 
 class CorpAPI(WorkAPI):
@@ -45,6 +45,7 @@ class CorpAPI(WorkAPI):
 
         该接口用于获取加入企业二维码。
 
+        :param size_type: 加入企业二维码的尺寸档位。1、2、3、4 分别对应边长 171、399、741、2052 像素的正方形图片。
         :type size_type: Optional[int]
         :returns: GetJoinQrCodeResponse 对象，保留微信返回的业务字段。
         :rtype: GetJoinQrCodeResponse
@@ -67,6 +68,7 @@ class CorpAPI(WorkAPI):
 
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
+
         自建应用暂不支持此接口。
 
         :returns: GetOpenIdMigrationResponse 对象，保留微信返回的业务字段。
@@ -135,6 +137,7 @@ class CorpAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[OpenCorpIdToCorpIdBody]
+
         代开发应用、第三方应用暂不支持此接口。
 
         :returns: OpenCorpIdToCorpIdResponse 对象，保留微信返回的业务字段。

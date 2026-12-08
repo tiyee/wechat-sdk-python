@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/channels_shop_order.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional, Union
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.channels_shop_order import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.shop.channels_shop_order import (
     AcceptOrderAddressModifyApplyRequest,
     ApplyRealNumberRequest,
     ApplyVirtualNumberAgainRequest,
@@ -48,6 +47,7 @@ from wechat_sdk.store.models.shop.channels_shop_order import (
     SubmitDeliveryNegotiationRequest,
     SubmitFreshInspectInfoRequest,
 )
+from .._api import StoreAPI
 
 
 class ChannelsShopOrderAPI(StoreAPI):
@@ -79,7 +79,7 @@ class ChannelsShopOrderAPI(StoreAPI):
             - end_time（数值，秒级时间戳（距离start_time不可超过7天））
 
         :type update_time_range: Optional[JSON]
-        :param status: 订单状态，具体枚举值请参考下文。
+        :param status: 订单状态，10 待付款、12 礼物待收下、13 一起买待成团、20 待发货、21 部分发货、30 待收货、100 完成、250 取消。
         :type status: Optional[int]
         :param open_id: 买家身份标识，可通过 订单下单通知、订单通知：合作帐号小程序 获取。
         :type open_id: Optional[str]

@@ -1,15 +1,14 @@
 # Generated from src/miniapp/api/live_broadcast/__init__.py by tools/generate_aio_api.py.
 from typing import TYPE_CHECKING
 
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-
+from .._base import MiniAppAPI
 from .commodity_management import CommodityManagementAPI
 from .role_management import RoleManagementAPI
 from .studio_management import StudioManagementAPI
 from .subscribe_management import SubscribeManagementAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.miniapp.client import MiniAppClient
+    from ...client import MiniAppClient
 
 
 class LiveBroadcastAPI(MiniAppAPI):

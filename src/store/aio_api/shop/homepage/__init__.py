@@ -7,7 +7,7 @@ from .shop_type import ShopTypeAPI
 from .store_window import StoreWindowAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class Homepage:

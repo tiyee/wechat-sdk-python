@@ -2,10 +2,14 @@ from typing import Annotated, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.user_login import (
+from ...core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ...core.responses import response_parser
+from ..base_api import MiniAppAPI
+from ..models.user_login import (
     Code2SessionParams,
     Code2SessionResponse,
     ResetUserSessionKeyResponse,

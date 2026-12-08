@@ -11,24 +11,28 @@ import httpx
 import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-import wechat_sdk
-from wechat_sdk.channels import ChannelsClient
-from wechat_sdk.core import MemoryTokenStore
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.pay import PayV2Client, PayV3Client
-from wechat_sdk.pay.aio_api import TransactionsAPI
-from wechat_sdk.pay.aipay import X402Client, X402Credential
-from wechat_sdk.pay.aipay.aio_api.x402 import PreorderAPI
-from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
-from wechat_sdk.pay.v2.aio_api import SecApiAPI
-from wechat_sdk.store import StoreClient
-from wechat_sdk.work import WorkClient, WorkThirdPartyClient
-from wechat_sdk.work.aio_api.media import MediaAPI
+import wechat_sdk_python
+from wechat_sdk_python.channels import ChannelsClient
+from wechat_sdk_python.core import MemoryTokenStore
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.pay import PayV2Client, PayV3Client
+from wechat_sdk_python.pay.aio_api import TransactionsAPI
+from wechat_sdk_python.pay.aipay import X402Client, X402Credential
+from wechat_sdk_python.pay.aipay.aio_api.x402 import PreorderAPI
+from wechat_sdk_python.pay.sign import (
+    MerchantCredential,
+    PayCryptoError,
+    PlatformCredential,
+)
+from wechat_sdk_python.pay.v2.aio_api import SecApiAPI
+from wechat_sdk_python.store import StoreClient
+from wechat_sdk_python.work import WorkClient, WorkThirdPartyClient
+from wechat_sdk_python.work.aio_api.media import MediaAPI
 
 
 def test_async_resources_match_the_sync_declarations():
-    root = Path(wechat_sdk.__file__).parent
+    root = Path(wechat_sdk_python.__file__).parent
     sources = [
         (path, api.parent / "aio_api" / path.relative_to(api))
         for api in root.rglob("api")
@@ -37,7 +41,7 @@ def test_async_resources_match_the_sync_declarations():
     sources.append((root / "pay/aipay/x402.py", root / "pay/aipay/aio_api/x402.py"))
     for original, mirror in sources:
         module = ".".join(
-            ("wechat_sdk", *mirror.relative_to(root).with_suffix("").parts)
+            ("wechat_sdk_python", *mirror.relative_to(root).with_suffix("").parts)
         )
         async_module = import_module(module.removesuffix(".__init__"))
         tree = ast.parse(mirror.read_text(encoding="utf-8"))
@@ -126,6 +130,7 @@ def test_async_work_nested_credentials_and_streaming_upload():
                     200, json={"access_token": "corp", "expires_in": 7200}
                 )
             assert request.url.params["access_token"] == "corp"
+            assert request.url.params["type"] == "file"
             body = await request.aread()
             assert b"filelength=7" in body and b"payload" in body
             return httpx.Response(200, json={"media_id": "uploaded"})
@@ -140,7 +145,7 @@ def test_async_work_nested_credentials_and_streaming_upload():
                 async_http_client=http,
             ) as client:
                 result = await MediaAPI(client).upload(
-                    type="file", media=("log.txt", BytesIO(b"payload"))
+                    media_type="file", media=("log.txt", BytesIO(b"payload"))
                 )
                 assert result.media_id == "uploaded"
             assert paths == [
@@ -165,6 +170,7 @@ def test_async_payments_use_protocol_specific_transports_and_checks():
 
         async def tls(request):
             assert request.url.path == "/secapi/pay/reverse"
+            assert b"<out_trade_no>order</out_trade_no>" in request.content
             assert b"<sign>" in request.content
             return httpx.Response(
                 200, content=b"<xml><return_code>SUCCESS</return_code></xml>"
@@ -183,6 +189,13 @@ def test_async_payments_use_protocol_specific_transports_and_checks():
             ) as client:
                 with pytest.raises(PayCryptoError, match="signature"):
                     await SecApiAPI(client).reverse(out_trade_no="order")
+                for body_key in ("json_body", "json"):
+                    with pytest.raises(PayCryptoError, match="signature"):
+                        await client.arequest(
+                            "POST",
+                            "/secapi/pay/reverse",
+                            **{body_key: {"out_trade_no": "order"}},
+                        )
                 with pytest.raises(TypeError, match="PayV3Client"):
                     TransactionsAPI(client)
             async with PayV3Client(

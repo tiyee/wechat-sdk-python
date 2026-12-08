@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.league_head_supplier.open_talent.get_shop import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.league_head_supplier.open_talent.get_shop import (
     AddCooperativeItemRequest,
     AddCooperativeItemResponse,
     AddSecondHeadSupplierItemRequest,
@@ -22,6 +21,7 @@ from wechat_sdk.store.models.league_head_supplier.open_talent.get_shop import (
     StatusResponse,
     UpdateSecondHeadSupplierItemRequest,
 )
+from ..._api import StoreAPI
 
 
 class GetShopAPI(StoreAPI):
@@ -270,8 +270,8 @@ class GetShopAPI(StoreAPI):
     def add_second_head_supplier_item(
         self,
         *,
-        cooperative_item_id: int,
-        head_supplier_item_link: str,
+        cooperative_item_id: Optional[int] = None,
+        head_supplier_item_link: Optional[str] = None,
         plan_type: int,
         service_ratio: int,
         to_head_supplier_app_id: Optional[str] = None,
@@ -282,10 +282,10 @@ class GetShopAPI(StoreAPI):
 
         该接口用于机构给帮卖机构供货。
 
-        :param cooperative_item_id: cooperative_item_id和head_supplier_item_link必填其一。
-        :type cooperative_item_id: int
-        :param head_supplier_item_link: cooperative_item_id和head_supplier_item_link必填其一。
-        :type head_supplier_item_link: str
+        :param cooperative_item_id: 机构合作计划 ID，与商品链接至少提供一项。两项均传时微信优先使用此 ID。
+        :type cooperative_item_id: Optional[int]
+        :param head_supplier_item_link: 机构推广商品链接，省略合作计划 ID 时必须提供。
+        :type head_supplier_item_link: Optional[str]
         :param plan_type: 给帮卖机构设置的计划类型，1：定向计划 2：公开计划 （请注意，设置定向计划之前要先设置公开计划！！）。
         :type plan_type: int
         :param service_ratio: 商品帮卖服务费率，百万分之N，例如10000表示1%，数值需要能被1000整除。
@@ -374,8 +374,8 @@ class GetShopAPI(StoreAPI):
         *,
         plan_type: int,
         update_type: int,
-        cooperative_item_id: int,
-        head_supplier_item_link: str,
+        cooperative_item_id: Optional[int] = None,
+        head_supplier_item_link: Optional[str] = None,
         service_ratio: Optional[int] = None,
         to_head_supplier_app_id: Optional[str] = None,
     ) -> StatusResponse:
@@ -387,10 +387,10 @@ class GetShopAPI(StoreAPI):
         :type plan_type: int
         :param update_type: 1：更新佣金率 2：结束推广。
         :type update_type: int
-        :param cooperative_item_id: cooperative_item_id和head_supplier_item_link必填其一。
-        :type cooperative_item_id: int
-        :param head_supplier_item_link: cooperative_item_id和head_supplier_item_link必填其一。
-        :type head_supplier_item_link: str
+        :param cooperative_item_id: 机构合作计划 ID，与商品链接至少提供一项。两项均传时微信优先使用此 ID。
+        :type cooperative_item_id: Optional[int]
+        :param head_supplier_item_link: 机构推广商品链接，省略合作计划 ID 时必须提供。
+        :type head_supplier_item_link: Optional[str]
         :param service_ratio: 更新的情况必填，单位是百万分之N，如10000是1%。
         :type service_ratio: Optional[int]
         :param to_head_supplier_app_id: 定向计划的情况必填，定向到的机构appid。

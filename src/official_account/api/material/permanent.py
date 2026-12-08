@@ -2,13 +2,21 @@
 
 from typing import Optional, Union
 
-from wechat_sdk.core.api import WECHAT_MEDIA_HOSTS
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
+from ....core.api import WECHAT_MEDIA_HOSTS
+from ....core.request import (
+    JSON,
+    File,
+    fields,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import (
     media_response_parser,
     response_parser,
 )
-from wechat_sdk.official_account.models.material.permanent import (
+from ...base_api import OfficialAccountAPI
+from ...models.material.permanent import (
     AddMaterialDescription,
     AddMaterialResponse,
     BatchGetMaterialRequest,
@@ -22,18 +30,16 @@ from wechat_sdk.official_account.models.material.permanent import (
     UploadImageResponse,
 )
 
-from ....core.request import JSON, File, fields
-from ...base_api import OfficialAccountAPI
-
 
 class PermanentAPI(OfficialAccountAPI):
     DOWNLOAD_HOSTS = WECHAT_MEDIA_HOSTS
     DOWNLOAD_SUBDOMAINS = ("wxapp.tc.qq.com",)
 
+    @renamed_keywords(type="media_type")
     @validate_request
     def add_material(
         self,
-        type: str,
+        media_type: str,
         media: File,
         *,
         description: Optional[JSON] = None,
@@ -42,8 +48,8 @@ class PermanentAPI(OfficialAccountAPI):
 
         该接口用于上传图片、语音或视频等文件，获得可重复使用的永久素材 ID。
 
-        :param type: 媒体类型，图片（image）、语音（voice）、视频（video）和缩略图（thumb）。
-        :type type: str
+        :param media_type: 媒体类型，图片（image）、语音（voice）、视频（video）和缩略图（thumb）。
+        :type media_type: str
         :param media: 媒体文件标识。
         :type media: File
         :param description: 素材描述信息，上传视频素材时需要。
@@ -66,7 +72,7 @@ class PermanentAPI(OfficialAccountAPI):
             "/cgi-bin/material/add_material",
             "media",
             media,
-            params=parse_query(MediaTypeParams, {"type": type}),
+            params=parse_query(MediaTypeParams, {"type": media_type}),
             data=fields(
                 description=AddMaterialDescription(**description).model_dump_json()
                 if description is not None
@@ -75,16 +81,17 @@ class PermanentAPI(OfficialAccountAPI):
             result_processor=response_parser(AddMaterialResponse),
         )
 
+    @renamed_keywords(type="media_type")
     @validate_request
     def batch_get_material(
-        self, type: str, offset: int, count: int
+        self, media_type: str, offset: int, count: int
     ) -> BatchGetMaterialResponse:
         """接口英文名：batchGetMaterial
 
         该接口用于按素材类型分页查询永久素材列表。
 
-        :param type: 素材的类型，图片（image）、视频（video）、语音 （voice）、图文（news）。
-        :type type: str
+        :param media_type: 素材的类型，图片（image）、视频（video）、语音 （voice）、图文（news）。
+        :type media_type: str
         :param offset: 从全部素材的该偏移位置开始返回，0表示从第一个素材 返回。
         :type offset: int
         :param count: 返回素材的数量，取值在1到20之间。
@@ -102,7 +109,7 @@ class PermanentAPI(OfficialAccountAPI):
             "POST",
             "/cgi-bin/material/batchget_material",
             json=BatchGetMaterialRequest(
-                type=type, offset=offset, count=count
+                type=media_type, offset=offset, count=count
             ).to_payload(),
             result_processor=response_parser(BatchGetMaterialResponse),
         )

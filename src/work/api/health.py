@@ -1,9 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.health import (
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.health import (
     GetHealthReportStatBody,
     GetHealthReportStatResponse,
     GetReportAnswerBody,
@@ -13,6 +12,7 @@ from wechat_sdk.work.models.health import (
     GetReportJobInfoBody,
     GetReportJobInfoResponse,
 )
+from . import WorkAPI
 
 
 class HealthAPI(WorkAPI):

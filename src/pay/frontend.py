@@ -4,8 +4,10 @@ import secrets
 import time
 from typing import Literal, Optional, overload
 
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.pay.launch_types import (
+from ..core.request import renamed_keywords
+from ._frontend import _query, _score_view
+from ._resource import PayResource
+from .launch_types import (
     AppPayment,
     AppPaymentBase,
     IOSPayment,
@@ -17,9 +19,6 @@ from wechat_sdk.pay.launch_types import (
     TransferParams,
     WebPayment,
 )
-
-from ._frontend import _query, _score_view
-from ._resource import PayResource
 
 
 class PayFrontend(PayResource):

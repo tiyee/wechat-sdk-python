@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.platform_kf import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.shop.platform_kf import (
     GetMchTicketDetailRequest,
     GetMchTicketDetailResponse,
     GetMchTicketListRequest,
@@ -12,6 +11,7 @@ from wechat_sdk.store.models.shop.platform_kf import (
     OperateMchTicketRequest,
     StatusResponse,
 )
+from .._api import StoreAPI
 
 
 class PlatformKfAPI(StoreAPI):

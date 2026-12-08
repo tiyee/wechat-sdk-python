@@ -1,6 +1,6 @@
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import BaseRequest, BaseResponse, JSONObject
 
 
 class X402PrepayResponse(BaseResponse):

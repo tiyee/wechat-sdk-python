@@ -4,15 +4,14 @@
 from contextlib import nullcontext
 from typing import TYPE_CHECKING, Any, Callable, Optional, Tuple, Union
 
-from wechat_sdk.core.api import trusted_download_url
-from wechat_sdk.core.responses import (
+from ...core import BaseWeChatAPI
+from ...core.api import trusted_download_url
+from ...core.request import JSON, BinaryStream, File, open_media
+from ...core.responses import (
     ResponseT,
     ResultT,
     response_parser,
 )
-
-from ...core import BaseWeChatAPI
-from ...core.request import JSON, BinaryStream, File, open_media
 from ..exceptions import StoreSystemError
 
 if TYPE_CHECKING:

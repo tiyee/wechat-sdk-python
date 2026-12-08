@@ -2,8 +2,8 @@ from typing import Optional
 
 from pydantic import Field, ValidationInfo, field_validator
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse
-from wechat_sdk.core.models import EmptyResponse as EmptyResponse
+from ....core.models import BaseRequest, BaseResponse
+from ....core.models import EmptyResponse as EmptyResponse
 
 
 class GetOrderParams(BaseRequest):

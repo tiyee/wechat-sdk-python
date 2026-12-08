@@ -1,8 +1,9 @@
 # Generated from src/channels/api/window_product.py by tools/generate_aio_api.py.
 from typing import Optional, Union
 
-from wechat_sdk.channels.aio_api._api import ChannelsAPI
-from wechat_sdk.channels.models.window_product import (
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.window_product import (
     AddWindowProductRequest,
     GetWindowProductListRequest,
     GetWindowProductListResponse,
@@ -11,8 +12,7 @@ from wechat_sdk.channels.models.window_product import (
     OffWindowProductRequest,
     StatusResponse,
 )
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
+from ._api import ChannelsAPI
 
 
 class WindowProductAPI(ChannelsAPI):
@@ -62,7 +62,7 @@ class WindowProductAPI(ChannelsAPI):
 
         :param product_id: 橱窗商品ID。
         :type product_id: str
-        :param app_id: 商品来源店铺的appid，need_cps_product为true时可留空, 否则必填。
+        :param app_id: 商品来源店铺的appid，调用时须显式传入；need_cps_product 为 True 时可传空字符串。
         :type app_id: str
         :param need_cps_product: 是否查询带货商品。
         :type need_cps_product: Optional[bool]

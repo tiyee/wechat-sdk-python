@@ -1,15 +1,18 @@
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.ticket import GetResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from ..models.ticket import GetResponse
+from . import WorkAPI
 
 
 class TicketAPI(WorkAPI):
-    def get(self, *, type: str) -> GetResponse:
+    @renamed_keywords(type="ticket_type")
+    def get(self, *, ticket_type: str) -> GetResponse:
         """接口英文名：get
 
         该接口用于按类型获取应用 JS-SDK 或微信卡券签名票据。
 
-        :type type: str
+        :param ticket_type: agent_config 用于应用 JS-SDK 签名，wx_card 用于卡券签名。
+        :type ticket_type: str
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
 
@@ -18,6 +21,6 @@ class TicketAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/ticket/get",
-            params={"type": type},
+            params={"type": ticket_type},
             result_processor=response_parser(GetResponse),
         )

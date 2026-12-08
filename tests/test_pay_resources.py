@@ -17,29 +17,33 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from pydantic import ValidationError
 
-from wechat_sdk.core import WeChatTransportError
-from wechat_sdk.pay import PayAPIError, PayClient
-from wechat_sdk.pay.api.bill import BillAPI
-from wechat_sdk.pay.api.certificates import CertificatesAPI
-from wechat_sdk.pay.api.fund_app import FundAppAPI
-from wechat_sdk.pay.api.marketing import MarketingAPI
-from wechat_sdk.pay.api.merchant_service import MerchantServiceAPI
-from wechat_sdk.pay.api.offline_face_mch import OfflineFaceMchAPI
-from wechat_sdk.pay.api.partner.transactions import PartnerTransactionsAPI
-from wechat_sdk.pay.api.partner.transactions.app import AppAPI
-from wechat_sdk.pay.api.partner.transactions.h5 import H5API
-from wechat_sdk.pay.api.partner.transactions.jsapi import JsapiAPI
-from wechat_sdk.pay.api.partner.transactions.native import NativeAPI
-from wechat_sdk.pay.api.partner.transactions.order import OrderAPI
-from wechat_sdk.pay.api.pay_score import PayScoreAPI
-from wechat_sdk.pay.api.profit_sharing import ProfitSharingAPI
-from wechat_sdk.pay.api.refund import RefundAPI
-from wechat_sdk.pay.api.transactions import TransactionsAPI
-from wechat_sdk.pay.exceptions import PayNetworkError, PaySystemError
-from wechat_sdk.pay.models.certificates import GetCertificatesData
-from wechat_sdk.pay.models.smart_guide.guides import UpdateGuideRequest
-from wechat_sdk.pay.notifications import Notifications
-from wechat_sdk.pay.sign import MerchantCredential, PayCryptoError, PlatformCredential
+from wechat_sdk_python.core import WeChatTransportError
+from wechat_sdk_python.pay import PayAPIError, PayClient
+from wechat_sdk_python.pay.api.bill import BillAPI
+from wechat_sdk_python.pay.api.certificates import CertificatesAPI
+from wechat_sdk_python.pay.api.fund_app import FundAppAPI
+from wechat_sdk_python.pay.api.marketing import MarketingAPI
+from wechat_sdk_python.pay.api.merchant_service import MerchantServiceAPI
+from wechat_sdk_python.pay.api.offline_face_mch import OfflineFaceMchAPI
+from wechat_sdk_python.pay.api.partner.transactions import PartnerTransactionsAPI
+from wechat_sdk_python.pay.api.partner.transactions.app import AppAPI
+from wechat_sdk_python.pay.api.partner.transactions.h5 import H5API
+from wechat_sdk_python.pay.api.partner.transactions.jsapi import JsapiAPI
+from wechat_sdk_python.pay.api.partner.transactions.native import NativeAPI
+from wechat_sdk_python.pay.api.partner.transactions.order import OrderAPI
+from wechat_sdk_python.pay.api.pay_score import PayScoreAPI
+from wechat_sdk_python.pay.api.profit_sharing import ProfitSharingAPI
+from wechat_sdk_python.pay.api.refund import RefundAPI
+from wechat_sdk_python.pay.api.transactions import TransactionsAPI
+from wechat_sdk_python.pay.exceptions import PayNetworkError, PaySystemError
+from wechat_sdk_python.pay.models.certificates import GetCertificatesData
+from wechat_sdk_python.pay.models.smart_guide.guides import UpdateGuideRequest
+from wechat_sdk_python.pay.notifications import Notifications
+from wechat_sdk_python.pay.sign import (
+    MerchantCredential,
+    PayCryptoError,
+    PlatformCredential,
+)
 
 ROUTES = [
     json.loads(line)
@@ -50,8 +54,8 @@ ROUTES = [
 API_KEY = b"a" * 32
 
 
-@pytest.fixture(scope="module")
-def credentials():
+@pytest.fixture(scope="module", name="credentials")
+def credentials_fixture():
     def key():
         return rsa.generate_private_key(public_exponent=65537, key_size=2048)
 
@@ -93,7 +97,7 @@ def make_client(credentials, http, *, app_id="wx"):
     [("app", AppAPI), ("h5", H5API), ("jsapi", JsapiAPI), ("native", NativeAPI)],
 )
 def test_partner_prepay_resource_imports(credentials, channel, resource):
-    from wechat_sdk.pay.api.partner_transactions import (
+    from wechat_sdk_python.pay.api.partner_transactions import (
         PartnerTransactionsAPI as LegacyPartnerTransactionsAPI,
     )
 

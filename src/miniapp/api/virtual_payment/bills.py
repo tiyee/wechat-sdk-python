@@ -1,8 +1,13 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.models.virtual_payment.bills import (
+from ....core.request import (
+    JSON,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.virtual_payment.bills import (
     CreateFundsBillRequest,
     CreateFundsBillResponse,
     DownloadAdverFundsOrderRequest,
@@ -22,8 +27,9 @@ from wechat_sdk.miniapp.models.virtual_payment.bills import (
     StartDownloadOrderRequest,
     StartDownloadOrderResponse,
 )
-from wechat_sdk.miniapp.models.virtual_payment.signatures import PaymentSignatureParams
-
+from ...models.virtual_payment.signatures import (
+    PaymentSignatureParams,
+)
 from ._base import VirtualPaymentGroupAPI
 
 
@@ -194,13 +200,14 @@ class BillsAPI(VirtualPaymentGroupAPI):
             ),
         )
 
+    @renamed_keywords(filter="filter_criteria")
     @validate_request
     def query_adver_funds(
         self,
         *,
         page: Optional[int] = None,
         page_size: Optional[int] = None,
-        filter: Optional[JSON] = None,
+        filter_criteria: Optional[JSON] = None,
         env: Optional[int] = None,
     ) -> QueryAdverFundsResponse:
         """接口英文名：query_adver_funds
@@ -211,13 +218,13 @@ class BillsAPI(VirtualPaymentGroupAPI):
         :type page: Optional[int]
         :param page_size: 每页记录数量。
         :type page_size: Optional[int]
-        :param filter: 查询过滤条件。
+        :param filter_criteria: 查询过滤条件。
 
             - settle_begin（数值，查询结算周期开始时间，unix秒级时间戳）
             - settle_end（数值，查询结算周期结束时间，unix秒级时间戳）
             - fund_type（数值，(可选)广告金发放原因， 0:通用赠送，1:广告激励，2:定向激励）
 
-        :type filter: Optional[JSON]
+        :type filter_criteria: Optional[JSON]
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: Optional[int]
         :returns: QueryAdverFundsResponse 对象，包含 adver_funds_list、total_page。
@@ -232,7 +239,7 @@ class BillsAPI(VirtualPaymentGroupAPI):
             "POST",
             "/xpay/query_adver_funds",
             json=QueryAdverFundsRequest(
-                page=page, page_size=page_size, filter=filter, env=env
+                page=page, page_size=page_size, filter=filter_criteria, env=env
             ).to_payload(),
             result_processor=response_parser(QueryAdverFundsResponse),
         )
@@ -272,9 +279,10 @@ class BillsAPI(VirtualPaymentGroupAPI):
             ),
         )
 
+    @renamed_keywords(filter="filter_criteria")
     @validate_request
     def query_funds_bill(
-        self, page: int, page_size: int, filter: JSON, env: int
+        self, page: int, page_size: int, filter_criteria: JSON, env: int
     ) -> QueryFundsBillResponse:
         """接口英文名：query_funds_bill
 
@@ -284,14 +292,14 @@ class BillsAPI(VirtualPaymentGroupAPI):
         :type page: int
         :param page_size: 每页记录数量。
         :type page_size: int
-        :param filter: 查询过滤条件。
+        :param filter_criteria: 查询过滤条件。
 
             - oper_time_begin（数值，查询充值开始时间，unix秒级时间戳）
             - oper_time_end（数值，查询充值结束时间，unix秒级时间戳）
             - bill_id（str，(可选)广告金充值单 ID）
             - request_id（str）
 
-        :type filter: JSON
+        :type filter_criteria: JSON
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: int
         :returns: QueryFundsBillResponse 对象，包含 bill_list、total_page。
@@ -306,14 +314,15 @@ class BillsAPI(VirtualPaymentGroupAPI):
             "POST",
             "/xpay/query_funds_bill",
             json=QueryFundsBillRequest(
-                page=page, page_size=page_size, filter=filter, env=env
+                page=page, page_size=page_size, filter=filter_criteria, env=env
             ).to_payload(),
             result_processor=response_parser(QueryFundsBillResponse),
         )
 
+    @renamed_keywords(filter="filter_criteria")
     @validate_request
     def query_recover_bill(
-        self, page: int, page_size: int, filter: JSON, env: int
+        self, page: int, page_size: int, filter_criteria: JSON, env: int
     ) -> QueryRecoverBillResponse:
         """接口英文名：query_recover_bill
 
@@ -323,13 +332,13 @@ class BillsAPI(VirtualPaymentGroupAPI):
         :type page: int
         :param page_size: 每页记录数量。
         :type page_size: int
-        :param filter: 查询过滤条件。
+        :param filter_criteria: 查询过滤条件。
 
             - recover_time_begin（数值，查询回收开始时间，unix秒级时间戳）
             - recover_time_end（数值，查询回收结束时间，unix秒级时间戳）
             - bill_id（str，(可选)广告金回收单 ID）
 
-        :type filter: JSON
+        :type filter_criteria: JSON
         :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
         :type env: int
         :returns: QueryRecoverBillResponse 对象，包含 bill_list、total_page。
@@ -344,7 +353,7 @@ class BillsAPI(VirtualPaymentGroupAPI):
             "POST",
             "/xpay/query_recover_bill",
             json=QueryRecoverBillRequest(
-                page=page, page_size=page_size, filter=filter, env=env
+                page=page, page_size=page_size, filter=filter_criteria, env=env
             ).to_payload(),
             result_processor=response_parser(QueryRecoverBillResponse),
         )

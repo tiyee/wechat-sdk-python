@@ -9,7 +9,7 @@ from .live import LiveAPI
 from .video import VideoAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class Sharer:

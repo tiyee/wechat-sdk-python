@@ -1,10 +1,9 @@
 # Generated from src/work/api/card/invoice/reimburse.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.card.invoice.reimburse import (
+from .....core.models import StatusResponse
+from .....core.responses import response_parser
+from ....models.card.invoice.reimburse import (
     GetInvoiceInfoBatchBody,
     GetInvoiceInfoBatchResponse,
     GetInvoiceInfoBody,
@@ -12,6 +11,7 @@ from wechat_sdk.work.models.card.invoice.reimburse import (
     UpdateInvoiceStatusBody,
     UpdateStatusBatchBody,
 )
+from ... import WorkAPI
 
 
 class ReimburseAPI(WorkAPI):

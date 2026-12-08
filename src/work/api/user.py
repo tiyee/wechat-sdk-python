@@ -2,12 +2,11 @@ from typing import List
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.user import (
+from ...core.models import JSONValue, StatusResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.user import (
     CheckMemberAuthBody,
     CheckMemberAuthResponse,
     ConvertToOpenIdResponse,
@@ -31,6 +30,7 @@ from wechat_sdk.work.models.user import (
     TfaSuccBody,
     UpdateBody,
 )
+from . import WorkAPI
 
 
 class UserAPI(WorkAPI):
@@ -40,6 +40,7 @@ class UserAPI(WorkAPI):
 
         该接口用于登录二次验证。
 
+        :param user_id: 企业通讯录中的成员 UserID。
         :type user_id: str
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -62,6 +63,7 @@ class UserAPI(WorkAPI):
 
         该接口用于批量删除成员。
 
+        :param user_id_list: 要从企业通讯录中删除的成员 UserID 列表。
         :type user_id_list: List[str]
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
@@ -106,6 +108,7 @@ class UserAPI(WorkAPI):
 
         该接口用于userid转openid。
 
+        :param user_id: 企业通讯录中的成员 UserID。
         :type user_id: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
@@ -129,6 +132,7 @@ class UserAPI(WorkAPI):
 
         该接口用于openid转userid。
 
+        :param open_id: 要转换为企业成员 UserID 的 OpenID。
         :type open_id: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue
@@ -152,7 +156,9 @@ class UserAPI(WorkAPI):
 
         该接口用于创建成员。
 
+        :param user_id: 企业通讯录中的成员 UserID。
         :type user_id: str
+        :param name: 成员姓名。
         :type name: str
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
@@ -174,6 +180,7 @@ class UserAPI(WorkAPI):
 
         该接口用于删除成员。
 
+        :param user_id: 企业通讯录中的成员 UserID。
         :type user_id: str
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -194,6 +201,7 @@ class UserAPI(WorkAPI):
 
         该接口用于读取成员。
 
+        :param user_id: 企业通讯录中的成员 UserID。
         :type user_id: str
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -252,6 +260,7 @@ class UserAPI(WorkAPI):
 
         该接口用于通过授权码获取企业成员身份。
 
+        :param code: 用户完成网页授权后取得的临时授权码。
         :type code: str
         :returns: GetUserInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetUserInfoResponse
@@ -271,6 +280,7 @@ class UserAPI(WorkAPI):
 
         该接口用于获取部门成员详情。
 
+        :param department_id: 用于限定查询范围的部门 ID。
         :type department_id: int
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
@@ -350,6 +360,7 @@ class UserAPI(WorkAPI):
 
         该接口用于获取部门成员。
 
+        :param department_id: 用于限定查询范围的部门 ID。
         :type department_id: int
         :returns: SimpleListResponse 对象，保留微信返回的业务字段。
         :rtype: SimpleListResponse
@@ -388,6 +399,7 @@ class UserAPI(WorkAPI):
 
         该接口用于更新成员。
 
+        :param user_id: 企业通讯录中的成员 UserID。
         :type user_id: str
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]

@@ -2,9 +2,9 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.miniapp.models.qr_code_link._shared import QueryUrlLinkQuotaInfo
+from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import QueryUrlLinkQuotaInfo
 
 
 class GenerateUrlLinkResponse(BaseResponse):

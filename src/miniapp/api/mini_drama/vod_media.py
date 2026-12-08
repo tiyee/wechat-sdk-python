@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.mini_drama.vod_media import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.mini_drama.vod_media import (
     DeleteMediaRequest,
     GetMediaLinkRequest,
     GetMediaLinkResponse,

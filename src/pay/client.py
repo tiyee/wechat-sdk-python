@@ -10,15 +10,15 @@ from typing import Any, Callable, Mapping, Optional, Sequence, overload
 
 import httpx
 
-from wechat_sdk.core.request import RequestParser, parse_body, renamed_keywords
-from wechat_sdk.core.responses import ResultT
-
-from .._transport import ClientSession, check_unsigned_gateway
+from .._transport import check_unsigned_gateway
+from ..core.request import RequestParser, parse_body, renamed_keywords
+from ..core.responses import ResultT
 from ._resource import PayResource
+from ._session import PAY_SYSTEM_CODES, PayJSONSession
 from .exceptions import PayAPIError, PayNetworkError, PaySystemError
 from .models.merchant_service.images import UploadImageMetadata
 from .response_decoder import ResponseDecoder
-from .result_processor import PAY_SYSTEM_CODES, ResultProcessor
+from .result_processor import ResultProcessor
 from .sign import (
     MerchantCredential,
     PayCryptoError,
@@ -28,7 +28,7 @@ from .sign import (
 from .utils._payment import build_payment_request, signature_input
 
 
-class PayV3Client(ClientSession):
+class PayV3Client(PayJSONSession):
     """Sign API v3 requests and verify WeChat Pay responses.
 
     Supply the current encryption key first, followed by other trusted keys
@@ -79,8 +79,8 @@ class PayV3Client(ClientSession):
             http_client=http_client,
             async_http_client=async_http_client,
         )
-        self.response_decoder = ResponseDecoder(self)
-        self.result_processor = ResultProcessor(self)
+        self.response_decoder = ResponseDecoder()
+        self.result_processor = ResultProcessor(self.system_error)
 
     def sign(self, message: bytes) -> str:
         return self.merchant.sign(message)
@@ -104,7 +104,7 @@ class PayV3Client(ClientSession):
             timestamp = headers["Wechatpay-Timestamp"]
             nonce = headers["Wechatpay-Nonce"]
             signature = headers["Wechatpay-Signature"]
-            platform = self.platforms[serial]
+            platform_credential = self.platforms[serial]
         except KeyError as exc:
             raise PayCryptoError(
                 "Missing signature header or unknown platform credential"
@@ -121,7 +121,7 @@ class PayV3Client(ClientSession):
             raise PayCryptoError(
                 "Payment signature timestamp outside the five-minute window"
             )
-        platform.verify(
+        platform_credential.verify(
             timestamp.encode("ascii")
             + b"\n"
             + nonce.encode("ascii")
@@ -211,9 +211,9 @@ class PayV3Client(ClientSession):
         headers.setdefault("Wechatpay-Serial", self._encryption_platform.identifier)
         if "files" not in kwargs:
             headers.setdefault("Content-Type", "application/json")
-        http = self._async_client if asynchronous else self._client
+        http_client = self._async_client if asynchronous else self._client
         request = build_payment_request(
-            http,
+            http_client,
             method.upper(),
             url,
             preserve_url=preserve_url,
@@ -236,7 +236,11 @@ class PayV3Client(ClientSession):
             response_decoder=response_decoder,
         )
         return self._exchange(
-            asynchronous, handle_response, http.send, request, follow_redirects=False
+            asynchronous,
+            handle_response,
+            http_client.send,
+            request,
+            follow_redirects=False,
         )
 
     def _parse_response(
@@ -249,7 +253,7 @@ class PayV3Client(ClientSession):
             or "Wechatpay-Signature" in response.headers
         ):
             self.verify_signature(response.headers, response.content)
-        return self.result_processor.parse_response(response, response_decoder)
+        return self._parse_payment_response(response, response_decoder)
 
     def _download(
         self,

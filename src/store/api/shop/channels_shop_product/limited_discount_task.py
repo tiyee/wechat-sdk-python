@@ -1,9 +1,8 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.channels_shop_product.limited_discount_task import (
+from .....core.request import JSON, validate_request
+from .....core.responses import response_parser
+from ....models.shop.channels_shop_product.limited_discount_task import (
     AddLimitedDiscountTaskRequest,
     AddLimitedDiscountTaskResponse,
     DeleteLimitedDiscountTaskRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.store.models.shop.channels_shop_product.limited_discount_task im
     UpdateLimitedDiscountTaskRequest,
     UpdateLimitedDiscountTaskResponse,
 )
+from ..._api import StoreAPI
 
 
 class LimitedDiscountTaskAPI(StoreAPI):

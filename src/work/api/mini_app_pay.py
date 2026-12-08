@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._media import payment_image
-from wechat_sdk.work.api import Upload, WorkAPI
-from wechat_sdk.work.models.mini_app_pay import (
+from ...core.models import StatusResponse
+from ...core.responses import response_parser
+from .._media import payment_image
+from ..models.mini_app_pay import (
     ApplyMchBody,
     ApplyMchResponse,
     CloseOrderBody,
@@ -24,6 +23,7 @@ from wechat_sdk.work.models.mini_app_pay import (
     RefundResponse,
     UploadImageResponse,
 )
+from . import Upload, WorkAPI
 
 
 class MiniAppPayAPI(WorkAPI):
@@ -220,6 +220,7 @@ class MiniAppPayAPI(WorkAPI):
 
         代开发应用、第三方应用暂不支持此接口。
 
+        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
         :type media: Upload
         :returns: UploadImageResponse 对象，保留微信返回的业务字段。
         :rtype: UploadImageResponse

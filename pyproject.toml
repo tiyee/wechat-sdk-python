@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wechat-sdk-python"
-version = "1.1.0"
+version = "1.1.1"
 description = "Sync and async Python SDK for WeChat, WeCom and WeChat Pay APIs"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -43,7 +43,8 @@ Issues = "https://github.com/tiyee/wechat-sdk-python/issues"
 dev = ["pytest>=8", "ruff>=0.11,<1"]
 
 [tool.setuptools.package-dir]
-wechat_sdk = "src"
+wechat_sdk = "wechat_sdk"
+wechat_sdk_python = "src"
 
 [tool.ruff]
 target-version = "py39"
@@ -53,7 +54,7 @@ line-length = 88
 testpaths = ["tests"]
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I"]
+select = ["A001", "A002", "E4", "E7", "E9", "F", "I"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["wechat_sdk"]
+known-first-party = ["wechat_sdk_python"]

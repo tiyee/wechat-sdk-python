@@ -2,7 +2,7 @@ from typing import List, Optional
 
 from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import (
+from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -10,8 +10,8 @@ from wechat_sdk.core.models import (
     JSONValue,
     check_timestamp_span,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.store.models.shop.channels_shop_after_sale._shared import (
+from .....core.models import StatusResponse as StatusResponse
+from ._shared import (
     GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture,
     GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo,
     GetAfterSaleOrderAfterSaleOrderVirtualTelNumInfo,

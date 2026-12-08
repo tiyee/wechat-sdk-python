@@ -1,7 +1,7 @@
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.offline_face.repayment_url import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ..._resource import PayResource
+from ...models.offline_face.repayment_url import (
     CreateUrlRequest,
     CreateUrlResponse,
 )

@@ -2,12 +2,12 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.miniapp.models.weixin_express._shared import (
+from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import (
     GetDeliveryListResponse as GetDeliveryListResponse,
 )
-from wechat_sdk.miniapp.models.weixin_express._shared import (
+from ._shared import (
     QueryFollowTraceDeliveryInfo,
     QueryFollowTraceShopInfo,
     QueryFollowTraceWaybillInfo,

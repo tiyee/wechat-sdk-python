@@ -1,11 +1,11 @@
 # Generated from src/miniapp/api/student.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.student import (
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.student import (
     QuickCheckStudentIdentityRequest,
     QuickCheckStudentIdentityResponse,
 )
+from ._base import MiniAppAPI
 
 
 class StudentAPI(MiniAppAPI):

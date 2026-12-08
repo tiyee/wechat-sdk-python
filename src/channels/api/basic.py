@@ -1,7 +1,11 @@
 from typing import Optional
 
-from wechat_sdk.channels.api._api import ChannelsAPI
-from wechat_sdk.channels.models.basic import (
+from ...core.request import (
+    parse_query,
+    validate_request,
+)
+from ...core.responses import response_parser
+from ..models.basic import (
     AccessTokenParams,
     AccessTokenResponse,
     ApiQuotaResponse,
@@ -17,11 +21,7 @@ from wechat_sdk.channels.models.basic import (
     StableAccessTokenBody,
     StatusResponse,
 )
-from wechat_sdk.core.request import (
-    parse_query,
-    validate_request,
-)
-from wechat_sdk.core.responses import response_parser
+from ._api import ChannelsAPI
 
 
 class BasicAPI(ChannelsAPI):

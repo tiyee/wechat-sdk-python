@@ -1,15 +1,14 @@
 """微信公众号 we_data/user 接口。"""
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.we_data.user import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.we_data.user import (
     GetUserCumulateRequest,
     GetUserCumulateResponse,
     GetUserSummaryRequest,
     GetUserSummaryResponse,
 )
-
-from ...base_api import OfficialAccountAPI
 
 
 class UserAPI(OfficialAccountAPI):

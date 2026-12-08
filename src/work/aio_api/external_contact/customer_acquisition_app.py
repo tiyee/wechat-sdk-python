@@ -1,9 +1,9 @@
 # Generated from src/work/api/external_contact/customer_acquisition_app.py by tools/generate_aio_api.py.
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.external_contact.customer_acquisition_app import (
+from ....core.responses import response_parser
+from ...models.external_contact.customer_acquisition_app import (
     GetPermitResponse,
 )
+from .. import WorkAPI
 
 
 class CustomerAcquisitionAppAPI(WorkAPI):

@@ -1,14 +1,14 @@
 # Generated from src/miniapp/api/labor_use.py by tools/generate_aio_api.py.
 from typing import Any, List
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.labor_use import (
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.labor_use import (
     SendEmployeeRelationMsgRequest,
     StatusResponse,
     UnbindUserB2CAuthInfoRequest,
 )
+from ._base import MiniAppAPI
 
 
 class LaborUseAPI(MiniAppAPI):

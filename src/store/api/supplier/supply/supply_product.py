@@ -1,9 +1,8 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.supplier.supply.supply_product import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.supplier.supply.supply_product import (
     AddSupplyProductRequest,
     AddSupplyProductResponse,
     CancelAuditSupplyProductRequest,
@@ -25,6 +24,7 @@ from wechat_sdk.store.models.supplier.supply.supply_product import (
     UpdateSupplyProductRequest,
     UpdateSupplyProductResponse,
 )
+from ..._api import StoreAPI
 
 
 class SupplyProductAPI(StoreAPI):

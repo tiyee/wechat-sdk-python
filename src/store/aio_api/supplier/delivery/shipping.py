@@ -1,14 +1,14 @@
 # Generated from src/store/api/supplier/delivery/shipping.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.supplier.delivery.shipping import (
+from .....core.request import JSON, validate_request
+from .....core.responses import response_parser
+from ....models.supplier.delivery.shipping import (
     DeliverySendRequest,
     DeliveryUpdateRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class ShippingAPI(StoreAPI):

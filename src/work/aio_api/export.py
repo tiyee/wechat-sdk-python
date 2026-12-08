@@ -1,10 +1,9 @@
 # Generated from src/work/api/export.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.export import (
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from ..models.export import (
     DepartmentBody,
     DepartmentResponse,
     GetResultResponse,
@@ -15,6 +14,7 @@ from wechat_sdk.work.models.export import (
     UserBody,
     UserResponse,
 )
+from . import WorkAPI
 
 
 class ExportAPI(WorkAPI):
@@ -43,6 +43,7 @@ class ExportAPI(WorkAPI):
 
         该接口用于获取导出结果。
 
+        :param job_id: 提交任务时接口返回的任务 ID。
         :type job_id: str
         :returns: GetResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetResultResponse

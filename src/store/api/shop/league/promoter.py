@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.league.promoter import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.league.promoter import (
     GetPromoterListRequest,
     GetPromoterListResponse,
     GetPromoterRequest,
@@ -13,6 +12,7 @@ from wechat_sdk.store.models.shop.league.promoter import (
     StatusResponse,
     UpdateTalentRequest,
 )
+from ..._api import StoreAPI
 
 
 class PromoterAPI(StoreAPI):

@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.city_service.elder_medical import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.city_service.elder_medical import (
     CityServiceGetMedRealNameRequest,
     CityServiceGetMedRealNameResponse,
     CityServiceGetMsgRelationRequest,
@@ -198,13 +198,13 @@ class ElderMedicalAPI(MiniAppAPI):
     ) -> SetHopsNoticeResponse:
         """接口英文名：sethopsnotice
 
-        该接口用于添加公告草稿。
+        该接口用于新建就医公告草稿，或按 notice_id 覆盖指定草稿。
 
         :param app_id: 业务方公众号的appid。
         :type app_id: str
         :param notice_type: 公告类型。
         :type notice_type: int
-        :param notice_content: 公告内容，长度限制3000个字符，支持富文本，图片用标签的方式嵌入富文本内，具体可看下文。
+        :param notice_content: 公告内容，长度限制3000个字符，支持富文本，图片用 img 标签嵌入，src 指定图片地址。
         :type notice_content: str
         :param notice_id: 公告ID，不传notice_id则新增一条草稿，传notice_id不新增，会覆盖指定草稿的内容。
         :type notice_id: Optional[int]

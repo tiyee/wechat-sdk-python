@@ -1,16 +1,16 @@
 from typing import Optional
 
-from wechat_sdk.channels.api._api import ChannelsAPI
-from wechat_sdk.channels.models.leads_live import (
+from ...core.models import EmptyRequest
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from ..models.leads_live import (
     GetFinderAttrByAppIDResponse,
     GetFinderLiveDataListRequest,
     GetFinderLiveDataListResponse,
     GetFinderLiveLeadsDataRequest,
     GetFinderLiveLeadsDataResponse,
 )
-from wechat_sdk.core.models import EmptyRequest
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
+from ._api import ChannelsAPI
 
 
 class LeadsLiveAPI(ChannelsAPI):
@@ -76,7 +76,7 @@ class LeadsLiveAPI(ChannelsAPI):
         :type start_time: int
         :param end_time: 查询范围的结束时间（与用户留资时间对比）。
         :type end_time: int
-        :param source_type: 来源类型，枚举值详情请参考下文。
+        :param source_type: 留资来源类型，0 表示直播。
         :type source_type: Optional[int]
         :returns: GetFinderLiveLeadsDataResponse 对象中的 item 表示留资详情。
         :rtype: GetFinderLiveLeadsDataResponse

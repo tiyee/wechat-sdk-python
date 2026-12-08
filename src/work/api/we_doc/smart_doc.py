@@ -1,9 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.we_doc.smart_doc import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.we_doc.smart_doc import (
     AddBlocksBody,
     AddBlocksResponse,
     AddPageBody,
@@ -34,6 +33,7 @@ from wechat_sdk.work.models.we_doc.smart_doc import (
     UpdateSmartSheetBody,
     UpdateSmartSheetResponse,
 )
+from .. import WorkAPI
 
 
 class SmartDocAPI(WorkAPI):

@@ -1,10 +1,9 @@
 # Generated from src/work/api/external_pay.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.external_pay import (
+from ...core.models import StatusResponse
+from ...core.responses import response_parser
+from ..models.external_pay import (
     GetBillListBody,
     GetBillListResponse,
     GetFundFlowBody,
@@ -15,6 +14,7 @@ from wechat_sdk.work.models.external_pay import (
     GetPaymentInfoResponse,
     SetMchUseScopeBody,
 )
+from . import WorkAPI
 
 
 class ExternalPayAPI(WorkAPI):

@@ -2,9 +2,9 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.miniapp.models.mini_drama._shared import AuthorizeCopyrightResult
+from ....core.models import BaseRequest, BaseResponse
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import AuthorizeCopyrightResult
 
 
 class AuthorizeCopyrightResponse(BaseResponse):

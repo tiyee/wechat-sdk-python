@@ -1,5 +1,5 @@
 # Generated from src/store/api/supplier/basics.py by tools/generate_aio_api.py.
-from wechat_sdk.store.aio_api._account import AccountAPI
+from .._account import AccountAPI
 
 
 class BasicsAPI(AccountAPI):

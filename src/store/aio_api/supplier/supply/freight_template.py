@@ -1,5 +1,5 @@
 # Generated from src/store/api/supplier/supply/freight_template.py by tools/generate_aio_api.py.
-from wechat_sdk.store.aio_api._freight import FreightAPI
+from ..._freight import FreightAPI
 
 
 class FreightTemplateAPI(FreightAPI):

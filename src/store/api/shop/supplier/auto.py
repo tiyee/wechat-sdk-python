@@ -1,9 +1,8 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.supplier.auto import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.supplier.auto import (
     GetDistributionResponse,
     GetProductDefaultDistributionRequest,
     GetProductDefaultDistributionResponse,
@@ -13,6 +12,7 @@ from wechat_sdk.store.models.shop.supplier.auto import (
     SetProductDistributionRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class AutoAPI(StoreAPI):
@@ -71,13 +71,16 @@ class AutoAPI(StoreAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(list="distribution_settings")
     @validate_request
-    def set_product_distribution(self, *, list: List[JSON]) -> StatusResponse:
+    def set_product_distribution(
+        self, *, distribution_settings: List[JSON]
+    ) -> StatusResponse:
         """接口英文名：set_product_distribution
 
         该接口用于设置按商品自动分配。
 
-        :param list: 设置列表。
+        :param distribution_settings: 设置列表。
             每个元素使用以下字段。
 
             - supplier_appid（str，供货商appid）
@@ -85,7 +88,7 @@ class AutoAPI(StoreAPI):
             - is_distribute（bool）
             - apply_to_gift（bool）
 
-        :type list: List[JSON]
+        :type distribution_settings: List[JSON]
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -94,7 +97,7 @@ class AutoAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/supplier/relation/set_product_distribute",
-            json=SetProductDistributionRequest(list=list).to_payload(),
+            json=SetProductDistributionRequest(list=distribution_settings).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 

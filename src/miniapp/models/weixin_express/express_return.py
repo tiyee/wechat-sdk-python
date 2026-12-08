@@ -2,9 +2,14 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject, RequestObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.miniapp.models.express.express_by_business import WaybillAddress
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONObject,
+    RequestObject,
+)
+from ....core.models import StatusResponse as StatusResponse
+from ..express.express_by_business import WaybillAddress
 
 
 class AddReturnIdResponse(BaseResponse):

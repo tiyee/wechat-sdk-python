@@ -1,14 +1,14 @@
 # Generated from src/store/api/shop/homepage/background.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.homepage.background import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ....models.shop.homepage.background import (
     CancelBackgroundApplyRequest,
     GetBackgroundResponse,
     StatusResponse,
     SubmitBackgroundApplyRequest,
     SubmitBackgroundApplyResponse,
 )
+from ..._api import StoreAPI
 
 
 class BackgroundAPI(StoreAPI):

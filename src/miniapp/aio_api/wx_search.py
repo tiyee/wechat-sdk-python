@@ -1,10 +1,13 @@
 # Generated from src/miniapp/api/wx_search.py by tools/generate_aio_api.py.
 from typing import List
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.wx_search import StatusResponse, SubmitPagesRequest
+from ...core.request import JSON, validate_request
+from ...core.responses import response_parser
+from ..models.wx_search import (
+    StatusResponse,
+    SubmitPagesRequest,
+)
+from ._base import MiniAppAPI
 
 
 class WxSearchAPI(MiniAppAPI):

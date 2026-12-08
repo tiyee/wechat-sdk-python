@@ -1,4 +1,4 @@
-from wechat_sdk.store.api._freight import FreightAPI
+from ..._freight import FreightAPI
 
 
 class MerchantAPI(FreightAPI):

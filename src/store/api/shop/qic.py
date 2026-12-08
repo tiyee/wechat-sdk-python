@@ -1,9 +1,8 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.qic import (
+from ....core.request import JSON, parse_query, validate_request
+from ....core.responses import response_parser
+from ...models.shop.qic import (
     GetInspectConfigResponse,
     GetInspectSubmitConfigParams,
     GetInspectSubmitConfigResponse,
@@ -13,6 +12,7 @@ from wechat_sdk.store.models.shop.qic import (
     StatusResponse,
     SubmitInspectInfoRequest,
 )
+from .._api import StoreAPI
 
 
 class QicAPI(StoreAPI):

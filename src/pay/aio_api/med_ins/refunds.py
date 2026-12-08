@@ -1,8 +1,8 @@
 # Generated from src/pay/api/med_ins/refunds.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.med_ins.refunds import (
+from ....core.request import parse_query, validate_request
+from ....core.responses import response_parser
+from ..._resource import PayResource
+from ...models.med_ins.refunds import (
     EmptyResponse,
     NotifyRefundBody,
     NotifyRefundParams,

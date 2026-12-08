@@ -1,5 +1,4 @@
-from wechat_sdk.pay._resource import PayResource
-
+from ..._resource import PayResource
 from .parkings import ParkingsAPI
 from .points import PointsAPI
 from .user_authorizations import UserAuthorizationsAPI

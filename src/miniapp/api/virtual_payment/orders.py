@@ -1,9 +1,13 @@
 from typing import Any, Optional
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.models.virtual_payment.orders import (
+from ....core.models import StatusResponse
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.virtual_payment.orders import (
     CancelCurrencyPayRequest,
     CancelCurrencyPayResponse,
     CurrencyPayRequest,
@@ -20,11 +24,10 @@ from wechat_sdk.miniapp.models.virtual_payment.orders import (
     RefundOrderRequest,
     RefundOrderResponse,
 )
-from wechat_sdk.miniapp.models.virtual_payment.signatures import (
+from ...models.virtual_payment.signatures import (
     PaymentSignatureParams,
     UserPaymentSignatureParams,
 )
-
 from ._base import VirtualPaymentGroupAPI
 
 

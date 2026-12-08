@@ -7,20 +7,26 @@ import pytest
 from account_contracts import bind_route, mock_account
 from pydantic import ValidationError
 
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.api.mini_drama import MiniDramaAPI
-from wechat_sdk.miniapp.api.transaction_guarantee import TransactionGuaranteeAPI
-from wechat_sdk.miniapp.models.mini_drama.audit_drama import AuditDramaRequest
-from wechat_sdk.miniapp.models.novel.business import ListBookRequest
-from wechat_sdk.miniapp.models.qr_code_link.qr_code import GetUnlimitedQRCodeRequest
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.api.open_poc import OpenPoc
-from wechat_sdk.official_account.models.user_manage.user_info import UpdateRemarkRequest
-from wechat_sdk.store.models.shop.channels_shop_order import (
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.api.mini_drama import MiniDramaAPI
+from wechat_sdk_python.miniapp.api.transaction_guarantee import TransactionGuaranteeAPI
+from wechat_sdk_python.miniapp.models.mini_drama.audit_drama import AuditDramaRequest
+from wechat_sdk_python.miniapp.models.novel.business import ListBookRequest
+from wechat_sdk_python.miniapp.models.qr_code_link.qr_code import (
+    GetUnlimitedQRCodeRequest,
+)
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.api.open_poc import OpenPoc
+from wechat_sdk_python.official_account.models.user_manage.user_info import (
+    UpdateRemarkRequest,
+)
+from wechat_sdk_python.store.models.shop.channels_shop_order import (
     PullShopUserBookingListRequest,
 )
-from wechat_sdk.store.models.shop.league.item import BatchAddHeadSupplierItemRequest
-from wechat_sdk.store.models.shop.platform_kf import GetMchTicketListRequest
+from wechat_sdk_python.store.models.shop.league.item import (
+    BatchAddHeadSupplierItemRequest,
+)
+from wechat_sdk_python.store.models.shop.platform_kf import GetMchTicketListRequest
 
 
 @pytest.mark.parametrize(

@@ -2,7 +2,7 @@ from typing import Annotated, Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import (
     JSONValue,
     text_width,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class CreateCouponData(BaseResponse):

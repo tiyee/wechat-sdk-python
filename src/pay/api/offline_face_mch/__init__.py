@@ -1,5 +1,4 @@
-from wechat_sdk.pay._resource import PayResource
-
+from ..._resource import PayResource
 from .organizations import OrganizationsAPI
 from .tokens import TokensAPI
 

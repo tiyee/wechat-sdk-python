@@ -1,11 +1,11 @@
 # Generated from src/work/api/service/v2.py by tools/generate_aio_api.py.
-from wechat_sdk.core.models import JSONValue
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.service.v2 import (
+from ....core.models import JSONValue
+from ....core.responses import response_parser
+from ...models.service.v2 import (
     GetAuthInfoResponse,
     GetPermanentCodeResponse,
 )
+from .. import WorkAPI
 
 
 class V2API(WorkAPI):
@@ -35,6 +35,7 @@ class V2API(WorkAPI):
 
         该接口用于用临时授权码换取企业永久授权码及授权信息。
 
+        :param auth_code: 企业完成授权后供服务商换取永久授权码的临时授权码。
         :type auth_code: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue

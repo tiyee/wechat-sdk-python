@@ -2,8 +2,8 @@ from typing import Annotated, Optional
 
 from pydantic import Field, TypeAdapter, field_validator
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, RequestFields
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ...core.models import BaseRequest, BaseResponse, RequestFields
+from ...core.models import StatusResponse as StatusResponse
 
 
 class AddNearbyPoiData(BaseResponse):

@@ -2,7 +2,7 @@ from typing import Annotated, List, Literal, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -10,7 +10,7 @@ from wechat_sdk.core.models import (
     RequestObject,
     text_width,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class LiveGoods(RequestFields, total=False):

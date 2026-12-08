@@ -3,13 +3,15 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from wechat_sdk.core.models import AccessTokenResponse as AccessTokenResponse
-from wechat_sdk.core.models import JSONObject, JSONValue
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.work.models.credentials import (
+from ....core.models import AccessTokenResponse as AccessTokenResponse
+from ....core.models import JSONObject, JSONValue
+from ....core.models import StatusResponse as StatusResponse
+from ..credentials import (
     ProviderTokenResponse as ProviderTokenResponse,
 )
-from wechat_sdk.work.models.credentials import SuiteTokenResponse as SuiteTokenResponse
+from ..credentials import (
+    SuiteTokenResponse as SuiteTokenResponse,
+)
 
 
 class AddDeviceBody(TypedDict, total=False):

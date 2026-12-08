@@ -3,7 +3,7 @@ from typing import Any, Optional
 
 from pydantic import Field, field_serializer
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import BaseRequest, BaseResponse, JSONObject
 
 
 class GetPartnershipsParams(BaseRequest):

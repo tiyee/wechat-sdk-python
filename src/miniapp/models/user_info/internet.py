@@ -2,9 +2,9 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseResponse, JSONNumber
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.core.models.account import (
+from ....core.models import BaseResponse, JSONNumber
+from ....core.models import StatusResponse as StatusResponse
+from ....core.models.account import (
     SessionSignatureParams as SessionSignatureParams,
 )
 

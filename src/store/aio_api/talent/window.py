@@ -1,15 +1,15 @@
 # Generated from src/store/api/talent/window.py by tools/generate_aio_api.py.
 from typing import Optional, Union
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.talent.window import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.talent.window import (
     GetProductDetailRequest,
     GetProductDetailResponse,
     GetProductListRequest,
     GetProductListResponse,
 )
+from .._api import StoreAPI
 
 
 class WindowAPI(StoreAPI):

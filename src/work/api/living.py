@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.living import (
+from ...core.models import StatusResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from ..models.living import (
     CancelBody,
     CreateBody,
     CreateResponse,
@@ -22,6 +21,7 @@ from wechat_sdk.work.models.living import (
     GetWatchStatResponse,
     ModifyBody,
 )
+from . import WorkAPI
 
 
 class LivingAPI(WorkAPI):
@@ -111,6 +111,7 @@ class LivingAPI(WorkAPI):
 
         该接口用于获取直播详情。
 
+        :param living_id: 待查询直播的 ID。
         :type living_id: str
         :returns: GetLivingInfoResponse 对象，保留微信返回的业务字段。
         :rtype: GetLivingInfoResponse

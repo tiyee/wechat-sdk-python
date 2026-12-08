@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.external_contact.customer_acquisition import (
+from ....core.models import JSONValue, StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.external_contact.customer_acquisition import (
     CreateLinkBody,
     CreateLinkResponse,
     CreateOnceKeyBody,
@@ -23,6 +22,7 @@ from wechat_sdk.work.models.external_contact.customer_acquisition import (
     StatisticResponse,
     UpdateLinkBody,
 )
+from .. import WorkAPI
 
 
 class CustomerAcquisitionAPI(WorkAPI):

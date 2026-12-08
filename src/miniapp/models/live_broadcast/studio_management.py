@@ -2,7 +2,7 @@ from typing import Annotated, List, Optional
 
 from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -11,7 +11,7 @@ from wechat_sdk.core.models import (
     check_timestamp_span,
     text_width,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class LiveRoomParams(BaseRequest):

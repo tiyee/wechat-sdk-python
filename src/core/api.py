@@ -14,8 +14,8 @@ from typing import (
 
 import httpx
 
-from wechat_sdk.core.request import RequestParser, parse_body
-from wechat_sdk.core.responses import ResultT
+from .request import RequestParser, parse_body
+from .responses import ResultT
 
 if TYPE_CHECKING:
     from .client import BaseWeChatClient

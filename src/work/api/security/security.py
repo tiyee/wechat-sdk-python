@@ -1,18 +1,18 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.security.admin_oper_log import AdminOperLogAPI
-from wechat_sdk.work.api.security.member_oper_log import MemberOperLogAPI
-from wechat_sdk.work.api.security.trust_device import TrustDeviceAPI
-from wechat_sdk.work.api.security.vip import VipAPI
-from wechat_sdk.work.models.security.security import (
+from ....core.responses import response_parser
+from ...models.security.security import (
     GetFileOperRecordBody,
     GetFileOperRecordResponse,
     GetScreenOperRecordBody,
     GetScreenOperRecordResponse,
     GetServerDomainIpResponse,
 )
+from .. import WorkAPI
+from .admin_oper_log import AdminOperLogAPI
+from .member_oper_log import MemberOperLogAPI
+from .trust_device import TrustDeviceAPI
+from .vip import VipAPI
 
 
 class SecurityAPI(WorkAPI):

@@ -2,21 +2,24 @@
 
 from typing import Union
 
-from wechat_sdk.core.api import WECHAT_MEDIA_HOSTS
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import (
+from ....core.api import WECHAT_MEDIA_HOSTS
+from ....core.request import (
+    File,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import (
     media_response_parser,
     response_parser,
 )
-from wechat_sdk.official_account.models.material.temporary import (
+from ...base_api import OfficialAccountAPI
+from ...models.material.temporary import (
     GetMediaResponse,
     MediaIdParams,
     MediaTypeParams,
     UploadTempMediaResponse,
 )
-
-from ....core.request import File
-from ...base_api import OfficialAccountAPI
 
 
 class TemporaryAPI(OfficialAccountAPI):
@@ -79,14 +82,17 @@ class TemporaryAPI(OfficialAccountAPI):
             ),
         )
 
+    @renamed_keywords(type="media_type")
     @validate_request
-    def upload_temp_media(self, type: str, media: File) -> UploadTempMediaResponse:
+    def upload_temp_media(
+        self, media_type: str, media: File
+    ) -> UploadTempMediaResponse:
         """接口英文名：uploadTempMedia
 
         该接口用于上传临时多媒体素材并获取素材 ID。
 
-        :param type: 媒体文件类型，分别有图片（image）、语音（voice）、视频（video）和缩略图（thumb）。
-        :type type: str
+        :param media_type: 媒体文件类型，分别有图片（image）、语音（voice）、视频（video）和缩略图（thumb）。
+        :type media_type: str
         :param media: form-data 中媒体文件标识，有filename、filelength、content-type等信息。
         :type media: File
         :returns: UploadTempMediaResponse 对象，包含 type、media_id、created_at。
@@ -102,6 +108,6 @@ class TemporaryAPI(OfficialAccountAPI):
             "/cgi-bin/media/upload",
             "media",
             media,
-            params=parse_query(MediaTypeParams, {"type": type}),
+            params=parse_query(MediaTypeParams, {"type": media_type}),
             result_processor=response_parser(UploadTempMediaResponse),
         )

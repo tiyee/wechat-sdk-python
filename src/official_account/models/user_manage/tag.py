@@ -2,9 +2,14 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.official_account.models.user_manage._shared import GetTagFansData
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    JSONObject,
+)
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import GetTagFansData
 
 
 class CreateTagTag(BaseResponse):

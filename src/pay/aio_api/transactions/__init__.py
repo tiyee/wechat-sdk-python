@@ -2,19 +2,18 @@
 from functools import partial
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON as JSON
-from wechat_sdk.pay._resource import PayResource, one_id, segment
-from wechat_sdk.pay._resource import fields as fields
-from wechat_sdk.pay._resource import query as query
-from wechat_sdk.pay.models.transactions import (
+from ....core.request import parse_query, validate_request
+from ....core.responses import response_parser
+from ..._resource import JSON as JSON
+from ..._resource import PayResource, one_id, segment
+from ..._resource import fields as fields
+from ..._resource import query as query
+from ...models.transactions import (
     CloseOrderRequest,
     EmptyResponse,
     GetOrderParams,
     GetOrderResponse,
 )
-
 from .app import AppAPI
 from .h5 import H5API
 from .jsapi import JsapiAPI

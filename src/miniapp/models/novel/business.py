@@ -2,14 +2,14 @@ from typing import List, Optional, Union
 
 from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
     JSONObject,
     JSONValue,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class BatchCreateChapterResponse(BaseResponse):

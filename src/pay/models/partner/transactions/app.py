@@ -1,4 +1,4 @@
-from wechat_sdk.pay.models.partner_transactions import (
+from ...partner_transactions import (
     AppPrepayResponse,
     PartnerPrepayRequest,
 )

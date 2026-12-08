@@ -1,13 +1,13 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI, Upload
-from wechat_sdk.store.models.shop.kf import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...models.shop.kf import (
     CosUploadResponse,
     SendMsgRequest,
     SendMsgResponse,
 )
+from .._api import StoreAPI, Upload
 
 
 class KfAPI(StoreAPI):

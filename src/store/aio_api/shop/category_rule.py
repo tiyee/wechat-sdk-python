@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/category_rule.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.category_rule import (
+from ....core.request import parse_query, validate_request
+from ....core.responses import response_parser
+from ...models.shop.category_rule import (
     GetCategoryProductRuleRequest,
     GetCategoryProductRuleResponse,
     GetCategoryRuleParams,
@@ -14,6 +13,7 @@ from wechat_sdk.store.models.shop.category_rule import (
     GetDeliveryMethodCategoryRuleRequest,
     GetDeliveryMethodCategoryRuleResponse,
 )
+from .._api import StoreAPI
 
 
 class CategoryRuleAPI(StoreAPI):

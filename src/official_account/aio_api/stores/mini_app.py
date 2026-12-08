@@ -3,10 +3,9 @@
 
 from typing import Optional, Union
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.stores.mini_app import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.stores.mini_app import (
     AddEntityShopRequest,
     AddEntityShopResponse,
     ApplyWxaStoreRequest,
@@ -28,6 +27,7 @@ from wechat_sdk.official_account.models.stores.mini_app import (
     PoiListSearchResponse,
     StatusResponse,
 )
+from .._base import OfficialAccountAPI
 
 
 class MiniAppAPI(OfficialAccountAPI):
@@ -157,7 +157,7 @@ class MiniAppAPI(OfficialAccountAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    @renamed_keywords(districtid="district_id")
+    @renamed_keywords(license="business_license_url", districtid="district_id")
     @validate_request
     async def create_new_poi_id(
         self,
@@ -171,7 +171,7 @@ class MiniAppAPI(OfficialAccountAPI):
         category: str,
         telephone: str,
         photo: str,
-        license: str,
+        business_license_url: str,
         introduct: str,
         district_id: str,
         poi_id: str,
@@ -200,8 +200,8 @@ class MiniAppAPI(OfficialAccountAPI):
         :type telephone: str
         :param photo: 门店图片url。
         :type photo: str
-        :param license: 营业执照url。
-        :type license: str
+        :param business_license_url: 营业执照url。
+        :type business_license_url: str
         :param introduct: 介绍。
         :type introduct: str
         :param district_id: 腾讯地图拉取省市区信息接口返回的id。
@@ -231,7 +231,7 @@ class MiniAppAPI(OfficialAccountAPI):
                 category=category,
                 telephone=telephone,
                 photo=photo,
-                license=license,
+                license=business_license_url,
                 introduct=introduct,
                 districtid=district_id,
                 poi_id=poi_id,

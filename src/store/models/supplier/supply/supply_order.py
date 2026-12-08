@@ -2,15 +2,15 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
     JSONObject,
     JSONValue,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.store.models.supplier.supply._shared import (
+from .....core.models import StatusResponse as StatusResponse
+from ._shared import (
     SupplyOrderGetSupplyOrderSupplyOrderDetailProductInfosSkuAttrs,
 )
 

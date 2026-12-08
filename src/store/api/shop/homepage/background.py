@@ -1,13 +1,13 @@
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.homepage.background import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ....models.shop.homepage.background import (
     CancelBackgroundApplyRequest,
     GetBackgroundResponse,
     StatusResponse,
     SubmitBackgroundApplyRequest,
     SubmitBackgroundApplyResponse,
 )
+from ..._api import StoreAPI
 
 
 class BackgroundAPI(StoreAPI):

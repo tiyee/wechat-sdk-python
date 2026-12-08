@@ -1,14 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.we_doc.document import DocumentAPI
-from wechat_sdk.work.api.we_doc.smart_doc import SmartDocAPI
-from wechat_sdk.work.api.we_doc.smart_sheet.smart_sheet import SmartSheetAPI
-from wechat_sdk.work.api.we_doc.spreadsheet import SpreadsheetAPI
-from wechat_sdk.work.api.we_doc.vip import VipAPI
-from wechat_sdk.work.models.we_doc.we_doc import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.we_doc.we_doc import (
     CreateDocBody,
     CreateDocResponse,
     CreateFormBody,
@@ -41,6 +35,12 @@ from wechat_sdk.work.models.we_doc.we_doc import (
     ModifyFormBody,
     RenameDocBody,
 )
+from .. import WorkAPI
+from .document import DocumentAPI
+from .smart_doc import SmartDocAPI
+from .smart_sheet.smart_sheet import SmartSheetAPI
+from .spreadsheet import SpreadsheetAPI
+from .vip import VipAPI
 
 
 class WeDocAPI(WorkAPI):

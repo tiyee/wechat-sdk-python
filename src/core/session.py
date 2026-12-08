@@ -16,7 +16,7 @@ from typing import (
 
 import httpx
 
-from wechat_sdk.core.models import AccessTokenResponse
+from .models import AccessTokenResponse
 
 if TYPE_CHECKING:
     from .._transport import ClientSession
@@ -113,12 +113,16 @@ def _store_access_token(client, data: AccessTokenResponse, now: float) -> None:
     )
 
 
-def _token_params(url: httpx.URL, options: dict, http, inject: bool):
+def _token_params(url: httpx.URL, options: dict, http_client, inject: bool):
     """Merge parameters and return them only when an SDK token should be injected."""
     params = url.params.merge(options.get("params") or {})
     if url.query:
         options["params"] = params
-    if inject and "access_token" not in params and "access_token" not in http.params:
+    if (
+        inject
+        and "access_token" not in params
+        and "access_token" not in http_client.params
+    ):
         return params
     return None
 

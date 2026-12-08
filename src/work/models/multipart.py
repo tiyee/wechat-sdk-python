@@ -2,7 +2,7 @@ from typing import Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import StatusResponse
+from ...core.models import StatusResponse
 
 
 class MediaUploadResponse(StatusResponse):

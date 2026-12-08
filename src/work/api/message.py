@@ -2,16 +2,16 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.message import (
+from ...core.models import StatusResponse
+from ...core.responses import response_parser
+from ..models.message import (
     RecallBody,
     SendBody,
     SendResponse,
     UpdateTemplateCardBody,
     UpdateTemplateCardResponse,
 )
+from . import WorkAPI
 
 
 class MessageAPI(WorkAPI):
@@ -41,6 +41,7 @@ class MessageAPI(WorkAPI):
 
         该接口用于向指定成员、部门或标签发送应用消息。
 
+        :param debug: 传 1 开启接口调试，可从错误响应获取额外的排查信息。
         :type debug: Optional[int]
         :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SendBody]

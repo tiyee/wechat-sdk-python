@@ -1,15 +1,15 @@
 # Generated from src/miniapp/api/live_broadcast/subscribe_management.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.live_broadcast.subscribe_management import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.live_broadcast.subscribe_management import (
     GetFollowersRequest,
     GetFollowersResponse,
     PushMessageRequest,
     PushMessageResponse,
 )
+from .._base import MiniAppAPI
 
 
 class SubscribeManagementAPI(MiniAppAPI):

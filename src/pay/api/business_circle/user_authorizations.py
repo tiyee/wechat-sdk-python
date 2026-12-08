@@ -1,7 +1,11 @@
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, segment
-from wechat_sdk.pay.models.business_circle.user_authorizations import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ..._resource import PayResource, segment
+from ...models.business_circle.user_authorizations import (
     GetAuthorizationParams,
     GetAuthorizationResponse,
 )

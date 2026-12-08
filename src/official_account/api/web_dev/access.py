@@ -2,9 +2,14 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.web_dev.access import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.web_dev.access import (
     SnsAccessTokenParams,
     SnsAccessTokenResponse,
     SnsAuthParams,
@@ -14,8 +19,6 @@ from wechat_sdk.official_account.models.web_dev.access import (
     SnsUserInfoResponse,
     StatusResponse,
 )
-
-from ...base_api import OfficialAccountAPI
 
 
 class AccessAPI(OfficialAccountAPI):
@@ -35,7 +38,7 @@ class AccessAPI(OfficialAccountAPI):
         官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsaccesstoken.html
         官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsaccesstoken.md
         """
-        return self._request(
+        result = self._request(
             "GET",
             "/sns/oauth2/access_token",
             params=parse_query(
@@ -48,10 +51,12 @@ class AccessAPI(OfficialAccountAPI):
                 },
             ),
             inject_access_token=False,
-            result_processor=self.client.result_processor.oauth_response_parser(
-                SnsAccessTokenResponse
-            ),
+            result_processor=response_parser(SnsAccessTokenResponse),
         )
+        self.client._store_oauth_token(
+            result.open_id, result.access_token, result.expires_in
+        )
+        return result
 
     @renamed_keywords(openid="open_id")
     @validate_request
@@ -97,7 +102,7 @@ class AccessAPI(OfficialAccountAPI):
         官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsrefreshtoken.html
         官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsrefreshtoken.md
         """
-        return self._request(
+        result = self._request(
             "GET",
             "/sns/oauth2/refresh_token",
             params=parse_query(
@@ -109,10 +114,12 @@ class AccessAPI(OfficialAccountAPI):
                 },
             ),
             inject_access_token=False,
-            result_processor=self.client.result_processor.oauth_response_parser(
-                SnsRefreshTokenResponse
-            ),
+            result_processor=response_parser(SnsRefreshTokenResponse),
         )
+        self.client._store_oauth_token(
+            result.open_id, result.access_token, result.expires_in
+        )
+        return result
 
     @renamed_keywords(openid="open_id")
     @validate_request

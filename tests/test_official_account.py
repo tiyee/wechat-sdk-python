@@ -8,15 +8,15 @@ import httpx
 import pytest
 from account_contracts import bind_route, check_route, mock_account
 
-from wechat_sdk import WeChatAPIError, WeChatTransportError
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.api.base import BaseAPI
-from wechat_sdk.official_account.api.non_tax_pay import NonTaxPayAPI
-from wechat_sdk.official_account.api.notify import Notify
-from wechat_sdk.official_account.api.one_code import OneCodeAPI
-from wechat_sdk.official_account.api.qr_code import QrCode
-from wechat_sdk.official_account.api.user_manage import UserManage
-from wechat_sdk.official_account.api.web_dev import WebDev
+from wechat_sdk_python import WeChatAPIError, WeChatTransportError
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.api.base import BaseAPI
+from wechat_sdk_python.official_account.api.non_tax_pay import NonTaxPayAPI
+from wechat_sdk_python.official_account.api.notify import Notify
+from wechat_sdk_python.official_account.api.one_code import OneCodeAPI
+from wechat_sdk_python.official_account.api.qr_code import QrCode
+from wechat_sdk_python.official_account.api.user_manage import UserManage
+from wechat_sdk_python.official_account.api.web_dev import WebDev
 
 mock_client = partial(mock_account, OfficialAccountClient)
 ROUTES = [
@@ -345,7 +345,7 @@ def test_followers_next_openid():
 
 
 def test_oauth_user_token_is_scoped_to_app_and_openid():
-    from wechat_sdk.core import MemoryTokenStore
+    from wechat_sdk_python.core import MemoryTokenStore
 
     store = MemoryTokenStore()
     store.set("access_token", "account-token")
@@ -406,15 +406,17 @@ def test_ordinary_access_token_read_timeout_is_not_retried():
 
 @pytest.mark.parametrize("use_ttl_store", [False, True])
 def test_oauth_expiry_and_refresh_across_instances(monkeypatch, use_ttl_store):
-    from wechat_sdk.core import MemoryTokenStore
+    from wechat_sdk_python.core import MemoryTokenStore
 
     class SimpleStore(dict):
         set = dict.__setitem__
 
     store = MemoryTokenStore() if use_ttl_store else SimpleStore()
     clock = [10000]
-    monkeypatch.setattr("wechat_sdk.official_account.client.time", lambda: clock[0])
-    monkeypatch.setattr("wechat_sdk.core.session.time", lambda: clock[0])
+    monkeypatch.setattr(
+        "wechat_sdk_python.official_account.client.time", lambda: clock[0]
+    )
+    monkeypatch.setattr("wechat_sdk_python.core.session.time", lambda: clock[0])
     used_tokens = []
 
     def handle(request):
@@ -456,7 +458,7 @@ def test_oauth_expiry_and_refresh_across_instances(monkeypatch, use_ttl_store):
 
 def test_expired_oauth_read_cannot_overwrite_a_concurrent_refresh(monkeypatch):
     key = "oauth_access_token:app:user"
-    monkeypatch.setattr("wechat_sdk.official_account.client.time", lambda: 1000)
+    monkeypatch.setattr("wechat_sdk_python.official_account.client.time", lambda: 1000)
 
     class ReplicatedStore(dict):
         # A reader may still see the previous value while the write store is current.

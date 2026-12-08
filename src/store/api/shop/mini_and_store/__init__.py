@@ -4,7 +4,7 @@ from .basic import BasicAPI
 from .cooperation_gift import CooperationGiftAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class MiniAndStore:

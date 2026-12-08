@@ -5,7 +5,7 @@ from .item import ItemAPI
 from .promoter import PromoterAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class League:

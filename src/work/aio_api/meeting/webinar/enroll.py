@@ -1,9 +1,8 @@
 # Generated from src/work/api/meeting/webinar/enroll.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.meeting.webinar.enroll import (
+from .....core.responses import response_parser
+from ....models.meeting.webinar.enroll import (
     ApproveBody,
     ApproveResponse,
     DeleteBody,
@@ -19,6 +18,7 @@ from wechat_sdk.work.models.meeting.webinar.enroll import (
     SetConfigBody,
     SetConfigResponse,
 )
+from ... import WorkAPI
 
 
 class EnrollAPI(WorkAPI):

@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.school.user import (
+from ....core.models import StatusResponse
+from ....core.request import renamed_keywords
+from ....core.responses import response_parser
+from ...models.school.user import (
     BatchCreateParentBody,
     BatchCreateParentResponse,
     BatchCreateStudentBody,
@@ -29,6 +28,7 @@ from wechat_sdk.work.models.school.user import (
     UpdateParentBody,
     UpdateStudentBody,
 )
+from .. import WorkAPI
 
 
 class UserAPI(WorkAPI):
@@ -202,6 +202,7 @@ class UserAPI(WorkAPI):
 
         该接口用于删除家长。
 
+        :param user_id: 待删除家长的 UserID。
         :type user_id: str
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -222,6 +223,7 @@ class UserAPI(WorkAPI):
 
         该接口用于删除学生。
 
+        :param user_id: 待删除学生的 UserID。
         :type user_id: str
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -242,6 +244,7 @@ class UserAPI(WorkAPI):
 
         该接口用于读取学生或家长。
 
+        :param user_id: 要查询的学生或家长的 UserID。
         :type user_id: str
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -302,6 +305,7 @@ class UserAPI(WorkAPI):
 
         该接口用于获取部门学生详情。
 
+        :param department_id: 用于限定查询范围的部门 ID。
         :type department_id: int
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
@@ -320,6 +324,7 @@ class UserAPI(WorkAPI):
 
         该接口用于获取部门家长详情。
 
+        :param department_id: 用于限定查询范围的部门 ID。
         :type department_id: int
         :returns: ListParentResponse 对象，保留微信返回的业务字段。
         :rtype: ListParentResponse

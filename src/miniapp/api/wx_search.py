@@ -1,9 +1,12 @@
 from typing import List
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.wx_search import StatusResponse, SubmitPagesRequest
+from ...core.request import JSON, validate_request
+from ...core.responses import response_parser
+from ..base_api import MiniAppAPI
+from ..models.wx_search import (
+    StatusResponse,
+    SubmitPagesRequest,
+)
 
 
 class WxSearchAPI(MiniAppAPI):

@@ -1,10 +1,9 @@
 # Generated from src/store/api/league_head_supplier/shop.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.league_head_supplier.shop import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.league_head_supplier.shop import (
     GetProductDetailRequest,
     GetProductDetailResponse,
     GetSubscribeProductRequest,
@@ -15,6 +14,7 @@ from wechat_sdk.store.models.league_head_supplier.shop import (
     SubscribeProductRequest,
     UnsubscribeProductRequest,
 )
+from .._api import StoreAPI
 
 
 class ShopAPI(StoreAPI):
@@ -45,12 +45,13 @@ class ShopAPI(StoreAPI):
             result_processor=response_parser(GetProductDetailResponse),
         )
 
+    @renamed_keywords(filter="filter_criteria")
     @validate_request
     async def get_subscribe_product(
         self,
         *,
         page_size: int,
-        filter: Optional[JSON] = None,
+        filter_criteria: Optional[JSON] = None,
         next_key: Optional[str] = None,
         need_total_num: Optional[bool] = None,
     ) -> GetSubscribeProductResponse:
@@ -60,13 +61,13 @@ class ShopAPI(StoreAPI):
 
         :param page_size: 每页数量(不超过1000)。
         :type page_size: int
-        :param filter: 筛选条件。
+        :param filter_criteria: 筛选条件。
 
             - product_id（数值，商品id）
             - product_name（str，商品名称）
             - appid（str，店铺AppID）
 
-        :type filter: Optional[JSON]
+        :type filter_criteria: Optional[JSON]
         :param next_key: 翻页参数，从第二页开始传，来源于上一页的返回值。
         :type next_key: Optional[str]
         :param need_total_num: 否需要返回符合条件的记录总数。
@@ -80,7 +81,7 @@ class ShopAPI(StoreAPI):
             "POST",
             "/channels/ec/league/headsupplier/subscription/getsubscribe",
             json=GetSubscribeProductRequest(
-                filter=filter,
+                filter=filter_criteria,
                 page_size=page_size,
                 next_key=next_key,
                 need_total_num=need_total_num,

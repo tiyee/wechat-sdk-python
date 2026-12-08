@@ -2,23 +2,9 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.meeting.advanced_layout import AdvancedLayoutAPI
-from wechat_sdk.work.api.meeting.enroll import EnrollAPI
-from wechat_sdk.work.api.meeting.layout import LayoutAPI
-from wechat_sdk.work.api.meeting.mra import MraAPI
-from wechat_sdk.work.api.meeting.phone import PhoneAPI
-from wechat_sdk.work.api.meeting.poll import PollAPI
-from wechat_sdk.work.api.meeting.real_control import RealControlAPI
-from wechat_sdk.work.api.meeting.record.record import RecordAPI
-from wechat_sdk.work.api.meeting.rooms import RoomsAPI
-from wechat_sdk.work.api.meeting.statistics import StatisticsAPI
-from wechat_sdk.work.api.meeting.vip import VipAPI
-from wechat_sdk.work.api.meeting.waiting_room import WaitingRoomAPI
-from wechat_sdk.work.api.meeting.webinar.webinar import WebinarAPI
-from wechat_sdk.work.models.meeting.meeting import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.meeting.meeting import (
     CancelBody,
     CheckDeviceInMeetingBody,
     CheckDeviceInMeetingResponse,
@@ -47,6 +33,20 @@ from wechat_sdk.work.models.meeting.meeting import (
     UpdateBody,
     UpdateResponse,
 )
+from .. import WorkAPI
+from .advanced_layout import AdvancedLayoutAPI
+from .enroll import EnrollAPI
+from .layout import LayoutAPI
+from .mra import MraAPI
+from .phone import PhoneAPI
+from .poll import PollAPI
+from .real_control import RealControlAPI
+from .record.record import RecordAPI
+from .rooms import RoomsAPI
+from .statistics import StatisticsAPI
+from .vip import VipAPI
+from .waiting_room import WaitingRoomAPI
+from .webinar.webinar import WebinarAPI
 
 
 class MeetingAPI(WorkAPI):

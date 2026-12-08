@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/weixin_express/freight.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.weixin_express.freight import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.weixin_express.freight import (
     InsuranceFreightApplyPayRequest,
     InsuranceFreightApplyPayResponse,
     InsuranceFreightClaimRequest,
@@ -23,6 +22,7 @@ from wechat_sdk.miniapp.models.weixin_express.freight import (
     InsuranceFreightUpdateNotifyFundsRequest,
     StatusResponse,
 )
+from .._base import MiniAppAPI
 
 
 class FreightAPI(MiniAppAPI):

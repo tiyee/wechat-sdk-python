@@ -2,8 +2,8 @@ from typing import Optional, Union
 
 from pydantic import Field, field_validator
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ...core.models import BaseRequest, BaseResponse, JSONNumber
+from ...core.models import StatusResponse as StatusResponse
 
 
 class GetWindowProductProductPagePath(BaseResponse):

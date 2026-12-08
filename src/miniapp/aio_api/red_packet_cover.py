@@ -1,11 +1,11 @@
 # Generated from src/miniapp/api/red_packet_cover.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.red_packet_cover import (
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..models.red_packet_cover import (
     GetRedPacketCoverUrlRequest,
     GetRedPacketCoverUrlResponse,
 )
+from ._base import MiniAppAPI
 
 
 class RedPacketCoverAPI(MiniAppAPI):

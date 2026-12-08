@@ -1,4 +1,4 @@
-from wechat_sdk.store.api._account import StableAccountAPI
+from .._account import StableAccountAPI
 
 
 class BasicAPI(StableAccountAPI):

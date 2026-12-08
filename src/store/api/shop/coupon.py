@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.coupon import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.shop.coupon import (
     CreateCouponRequest,
     CreateCouponResponse,
     GetCouponListRequest,
@@ -19,14 +18,16 @@ from wechat_sdk.store.models.shop.coupon import (
     UpdateCouponResponse,
     UpdateCouponStatusRequest,
 )
+from .._api import StoreAPI
 
 
 class CouponAPI(StoreAPI):
+    @renamed_keywords(type="coupon_type")
     @validate_request
     def create_coupon(
         self,
         *,
-        type: int,
+        coupon_type: int,
         name: str,
         promote_info: JSON,
         receive_info: JSON,
@@ -39,8 +40,8 @@ class CouponAPI(StoreAPI):
 
         该接口用于创建优惠券。
 
-        :param type: 优惠券类型。
-        :type type: int
+        :param coupon_type: 优惠券类型。
+        :type coupon_type: int
         :param name: 优惠券名称，最长 10 个中文字符。
         :type name: str
         :param promote_info: 推广信息。
@@ -91,7 +92,7 @@ class CouponAPI(StoreAPI):
             "POST",
             "/channels/ec/coupon/create",
             json=CreateCouponRequest(
-                type=type,
+                type=coupon_type,
                 name=name,
                 promote_info=promote_info,
                 discount_info=discount_info,
@@ -223,12 +224,13 @@ class CouponAPI(StoreAPI):
             result_processor=response_parser(GetUserCouponListResponse),
         )
 
+    @renamed_keywords(type="coupon_type")
     @validate_request
     def update_coupon(
         self,
         *,
         coupon_id: str,
-        type: int,
+        coupon_type: int,
         name: str,
         promote_info: JSON,
         receive_info: JSON,
@@ -242,8 +244,8 @@ class CouponAPI(StoreAPI):
 
         :param coupon_id: 优惠券 ID。
         :type coupon_id: str
-        :param type: 优惠券类型。
-        :type type: int
+        :param coupon_type: 优惠券类型。
+        :type coupon_type: int
         :param name: 优惠券名称，最长 10 个中文字符。
         :type name: str
         :param promote_info: 推广信息。
@@ -290,7 +292,7 @@ class CouponAPI(StoreAPI):
             "/channels/ec/coupon/update",
             json=UpdateCouponRequest(
                 coupon_id=coupon_id,
-                type=type,
+                type=coupon_type,
                 name=name,
                 promote_info=promote_info,
                 discount_info=discount_info,

@@ -3,15 +3,16 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.school.department import (
+from ....core.models import StatusResponse
+from ....core.request import renamed_keywords
+from ....core.responses import response_parser
+from ...models.school.department import (
     CreateBody,
     CreateResponse,
     ListResponse,
     UpdateBody,
 )
+from .. import WorkAPI
 
 
 class DepartmentAPI(WorkAPI):
@@ -34,12 +35,14 @@ class DepartmentAPI(WorkAPI):
             result_processor=response_parser(CreateResponse),
         )
 
-    async def delete(self, *, id: Optional[int] = None) -> StatusResponse:
+    @renamed_keywords(id="department_id")
+    async def delete(self, *, department_id: Optional[int] = None) -> StatusResponse:
         """接口英文名：delete
 
         该接口用于删除部门。
 
-        :type id: Optional[int]
+        :param department_id: 要操作的通讯录部门 ID。
+        :type department_id: Optional[int]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -48,17 +51,19 @@ class DepartmentAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/school/department/delete",
-            params={"id": id},
+            params={"id": department_id},
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
 
-    async def list(self, *, id: Optional[int] = None) -> ListResponse:
+    @renamed_keywords(id="department_id")
+    async def list(self, *, department_id: Optional[int] = None) -> ListResponse:
         """接口英文名：list
 
         该接口用于获取部门列表。
 
-        :type id: Optional[int]
+        :param department_id: 用于限定查询范围的部门 ID。
+        :type department_id: Optional[int]
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse
 
@@ -67,7 +72,7 @@ class DepartmentAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/school/department/list",
-            params={"id": id},
+            params={"id": department_id},
             result_processor=response_parser(ListResponse),
         )
 

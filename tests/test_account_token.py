@@ -7,13 +7,17 @@ import pytest
 from account_contracts import bind_route
 from pydantic import ValidationError
 
-from wechat_sdk.channels import ChannelsClient
-from wechat_sdk.core import MemoryTokenStore, WeChatAPIError, WeChatTransportError
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.api.base import BaseAPI
-from wechat_sdk.official_account.api.web_dev import WebDev
-from wechat_sdk.store import StoreClient
+from wechat_sdk_python.channels import ChannelsClient
+from wechat_sdk_python.core import (
+    MemoryTokenStore,
+    WeChatAPIError,
+    WeChatTransportError,
+)
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.api.base import BaseAPI
+from wechat_sdk_python.official_account.api.web_dev import WebDev
+from wechat_sdk_python.store import StoreClient
 
 
 @pytest.mark.parametrize(
@@ -29,7 +33,7 @@ def test_business_requests_fetch_reuse_and_renew(client_type, method, monkeypatc
     now = 1000
     issued = []
     seen = []
-    monkeypatch.setattr("wechat_sdk.core.session.time", lambda: now)
+    monkeypatch.setattr("wechat_sdk_python.core.session.time", lambda: now)
 
     def handler(request):
         if request.url.path == "/cgi-bin/stable_token":

@@ -7,7 +7,7 @@ from .supply_product import SupplyProductAPI
 from .supply_product_stock import SupplyProductStockAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class Supply:

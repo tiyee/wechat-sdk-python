@@ -2,10 +2,9 @@ from typing import Literal, Optional, Union, overload
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import Upload, WorkAPI
-from wechat_sdk.work.api.media.get import GetAPI
-from wechat_sdk.work.models.media.media import (
+from ....core.request import renamed_keywords
+from ....core.responses import response_parser
+from ...models.media.media import (
     GetUploadByUrlResultBody,
     GetUploadByUrlResultResponse,
     MediaDownload,
@@ -13,7 +12,9 @@ from wechat_sdk.work.models.media.media import (
     UploadByUrlResponse,
     UploadImgResponse,
 )
-from wechat_sdk.work.models.multipart import MediaUploadResponse
+from ...models.multipart import MediaUploadResponse
+from .. import Upload, WorkAPI
+from .get import GetAPI
 
 
 class MediaDownloadAPI(GetAPI):
@@ -51,7 +52,9 @@ class MediaDownloadAPI(GetAPI):
 
         该接口用于下载指定的临时素材。
 
+        :param media_id: 微信为待下载素材分配的媒体 ID。
         :type media_id: str
+        :param byte_range: 要下载的字节范围，按 HTTP Range 请求头格式填写，例如 bytes=0-1023。
         :type byte_range: Optional[str]
         :param with_metadata: 传 True 时同时返回 HTTP 状态码与响应头，可读取 Content-Range。
         :type with_metadata: bool
@@ -103,12 +106,15 @@ class MediaAPI(WorkAPI):
             result_processor=response_parser(GetUploadByUrlResultResponse),
         )
 
-    def upload(self, *, type: str, media: Upload) -> MediaUploadResponse:
+    @renamed_keywords(type="media_type")
+    def upload(self, *, media_type: str, media: Upload) -> MediaUploadResponse:
         """接口英文名：upload
 
         该接口用于上传临时素材。
 
-        :type type: str
+        :param media_type: 上传素材的类型，按此接口支持的微信素材类型填写。
+        :type media_type: str
+        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
         :type media: Upload
         :returns: MediaUploadResponse 对象，保留微信返回的业务字段。
         :rtype: MediaUploadResponse
@@ -117,7 +123,7 @@ class MediaAPI(WorkAPI):
         """
         return self._upload(
             "/cgi-bin/media/upload",
-            params={"type": type},
+            params={"type": media_type},
             media=media,
             result_processor=response_parser(MediaUploadResponse),
         )
@@ -129,8 +135,11 @@ class MediaAPI(WorkAPI):
 
         该接口用于上传附件资源。
 
+        :param media_type: 上传素材的类型，按此接口支持的微信素材类型填写。
         :type media_type: str
+        :param attachment_type: 附件用途，1 表示客户朋友圈，2 表示商品图册。
         :type attachment_type: int
+        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
         :type media: Upload
         :returns: MediaUploadResponse 对象，保留微信返回的业务字段。
         :rtype: MediaUploadResponse
@@ -168,6 +177,7 @@ class MediaAPI(WorkAPI):
 
         该接口用于上传图片。
 
+        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
         :type media: Upload
         :returns: UploadImgResponse 对象，保留微信返回的业务字段。
         :rtype: UploadImgResponse

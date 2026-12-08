@@ -8,7 +8,7 @@ from .shop import ShopAPI
 from .stock import StockAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class ChannelsShopProduct:

@@ -1,18 +1,23 @@
 # Generated from src/miniapp/api/virtual_payment/subscriptions.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.models.virtual_payment.signatures import PaymentSignatureParams
-from wechat_sdk.miniapp.models.virtual_payment.subscriptions import (
+from ....core.models import StatusResponse
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.virtual_payment.signatures import (
+    PaymentSignatureParams,
+)
+from ...models.virtual_payment.subscriptions import (
     CancelSubscribeContractRequest,
     QuerySubscribeContractRequest,
     QuerySubscribeContractResponse,
     SendSubscribePrePaymentRequest,
     SubmitSubscribePayOrderRequest,
 )
-
 from ._base import VirtualPaymentGroupAPI
 
 

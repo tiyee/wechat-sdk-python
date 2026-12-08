@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.external_contact.group_welcome_template import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.external_contact.group_welcome_template import (
     AddBody,
     AddResponse,
     DelBody,
@@ -12,6 +11,7 @@ from wechat_sdk.work.models.external_contact.group_welcome_template import (
     GetBody,
     GetResponse,
 )
+from .. import WorkAPI
 
 
 class GroupWelcomeTemplateAPI(WorkAPI):

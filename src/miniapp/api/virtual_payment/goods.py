@@ -1,9 +1,9 @@
 from typing import List, Optional
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import JSON, parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.models.virtual_payment.goods import (
+from ....core.models import StatusResponse
+from ....core.request import JSON, parse_query, validate_request
+from ....core.responses import response_parser
+from ...models.virtual_payment.goods import (
     QueryPublishGoodsRequest,
     QueryPublishGoodsResponse,
     QueryUploadGoodsRequest,
@@ -11,8 +11,9 @@ from wechat_sdk.miniapp.models.virtual_payment.goods import (
     StartPublishGoodsRequest,
     StartUploadGoodsRequest,
 )
-from wechat_sdk.miniapp.models.virtual_payment.signatures import PaymentSignatureParams
-
+from ...models.virtual_payment.signatures import (
+    PaymentSignatureParams,
+)
 from ._base import VirtualPaymentGroupAPI
 
 

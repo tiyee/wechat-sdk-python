@@ -1,7 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.channels.api._api import ChannelsAPI
-from wechat_sdk.channels.models.leads import (
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from ..models.leads import (
     GetLeadsComponentIdRequest,
     GetLeadsComponentIdResponse,
     GetLeadsComponentPromoteRecordRequest,
@@ -13,8 +14,7 @@ from wechat_sdk.channels.models.leads import (
     GetLeadsRequestIdRequest,
     GetLeadsRequestIdResponse,
 )
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
+from ._api import ChannelsAPI
 
 
 class LeadsAPI(ChannelsAPI):

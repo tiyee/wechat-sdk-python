@@ -1,8 +1,9 @@
 """微信公众号 we_data/mess 接口。"""
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.we_data.mess import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.we_data.mess import (
     GetUpstreamMsgDistMonthRequest,
     GetUpstreamMsgDistMonthResponse,
     GetUpstreamMsgDistRequest,
@@ -18,8 +19,6 @@ from wechat_sdk.official_account.models.we_data.mess import (
     GetUpstreamMsgWeekRequest,
     GetUpstreamMsgWeekResponse,
 )
-
-from ...base_api import OfficialAccountAPI
 
 
 class MessAPI(OfficialAccountAPI):

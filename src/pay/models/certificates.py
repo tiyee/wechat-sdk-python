@@ -2,7 +2,7 @@ from typing import Optional
 
 from pydantic import AwareDatetime, Field
 
-from wechat_sdk.core.models import BaseResponse
+from ...core.models import BaseResponse
 
 
 class GetCertificatesDataEncryptCertificate(BaseResponse):

@@ -1,10 +1,9 @@
 # Generated from src/work/api/exmail/vip.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.exmail.vip import (
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.exmail.vip import (
     BatchAddBody,
     BatchAddResponse,
     BatchDelBody,
@@ -12,6 +11,7 @@ from wechat_sdk.work.models.exmail.vip import (
     ListBody,
     ListResponse,
 )
+from .. import WorkAPI
 
 
 class VipAPI(WorkAPI):

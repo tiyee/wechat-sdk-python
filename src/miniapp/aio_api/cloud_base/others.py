@@ -1,15 +1,14 @@
 # Generated from src/miniapp/api/cloud_base/others.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import (
+from ....core.request import (
     JSON,
     parse_query,
     renamed_keywords,
     validate_request,
 )
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.cloud_base.others import (
+from ....core.responses import response_parser
+from ...models.cloud_base.others import (
     CloudBaseReportAPIRequest,
     CreateSendSmsTaskRequest,
     CreateSendSmsTaskResponse,
@@ -30,6 +29,7 @@ from wechat_sdk.miniapp.models.cloud_base.others import (
     GetOpenDataResponse,
     StatusResponse,
 )
+from .._base import MiniAppAPI
 
 
 class OthersAPI(MiniAppAPI):
@@ -47,7 +47,7 @@ class OthersAPI(MiniAppAPI):
     ) -> StatusResponse:
         """接口英文名：cloudbaseReportAPI
 
-        该接口用于云开发上报接口。
+        该接口用于上报云开发活动的短信发送任务或 H5 页面打开事件。
 
         :param report_action: 上报动作，目前支持（sendSmsTask：发送短信；openH5：H5 打开）。
         :type report_action: str

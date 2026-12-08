@@ -1,15 +1,15 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.kf.servicer import (
+from ....core.request import renamed_keywords
+from ....core.responses import response_parser
+from ...models.kf.servicer import (
     AddBody,
     AddResponse,
     DelBody,
     DelResponse,
     ListResponse,
 )
+from .. import WorkAPI
 
 
 class ServicerAPI(WorkAPI):
@@ -57,6 +57,7 @@ class ServicerAPI(WorkAPI):
 
         该接口用于获取接待人员列表。
 
+        :param open_kf_id: 要查询接待人员的微信客服账号 ID。
         :type open_kf_id: str
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse

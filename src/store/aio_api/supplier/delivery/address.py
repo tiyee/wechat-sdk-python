@@ -1,5 +1,5 @@
 # Generated from src/store/api/supplier/delivery/address.py by tools/generate_aio_api.py.
-from wechat_sdk.store.aio_api._address import DeliveryAddressAPI
+from ..._address import DeliveryAddressAPI
 
 
 class AddressAPI(DeliveryAddressAPI):

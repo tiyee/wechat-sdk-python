@@ -2,7 +2,7 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import JSONObject, JSONValue, StatusResponse
+from ....core.models import JSONObject, JSONValue, StatusResponse
 
 
 class GetUserInfo3rdResponse(StatusResponse):

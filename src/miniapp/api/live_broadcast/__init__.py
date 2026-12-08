@@ -1,14 +1,13 @@
 from typing import TYPE_CHECKING
 
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-
+from ...base_api import MiniAppAPI
 from .commodity_management import CommodityManagementAPI
 from .role_management import RoleManagementAPI
 from .studio_management import StudioManagementAPI
 from .subscribe_management import SubscribeManagementAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.miniapp.client import MiniAppClient
+    from ...client import MiniAppClient
 
 
 class LiveBroadcastAPI(MiniAppAPI):

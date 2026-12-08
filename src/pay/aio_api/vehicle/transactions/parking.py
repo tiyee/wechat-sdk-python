@@ -1,10 +1,10 @@
 # Generated from src/pay/api/vehicle/transactions/parking.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource
-from wechat_sdk.pay.models.vehicle.transactions.parking import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ...._resource import JSON, PayResource
+from ....models.vehicle.transactions.parking import (
     DeductRequest,
     DeductResponse,
 )

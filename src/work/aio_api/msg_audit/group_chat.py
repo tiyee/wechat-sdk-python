@@ -1,9 +1,9 @@
 # Generated from src/work/api/msg_audit/group_chat.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.msg_audit.group_chat import GetBody, GetResponse
+from ....core.responses import response_parser
+from ...models.msg_audit.group_chat import GetBody, GetResponse
+from .. import WorkAPI
 
 
 class GroupChatAPI(WorkAPI):

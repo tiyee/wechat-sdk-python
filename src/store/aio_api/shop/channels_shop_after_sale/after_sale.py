@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/channels_shop_after_sale/after_sale.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.channels_shop_after_sale.after_sale import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.channels_shop_after_sale.after_sale import (
     AcceptApplyRequest,
     AcceptExchangeReshipRequest,
     ApplyVirtualTelNumRequest,
@@ -32,6 +31,7 @@ from wechat_sdk.store.models.shop.channels_shop_after_sale.after_sale import (
     StatusResponse,
     UploadRefundCertificateRequest,
 )
+from ..._api import StoreAPI
 
 
 class AfterSaleAPI(StoreAPI):
@@ -148,6 +148,7 @@ class AfterSaleAPI(StoreAPI):
             result_processor=response_parser(ApplyVirtualTelNumResponse),
         )
 
+    @renamed_keywords(type="after_sale_type")
     @validate_request
     async def gen_after_sale_order(
         self,
@@ -157,7 +158,7 @@ class AfterSaleAPI(StoreAPI):
         product_id: str,
         sku_id: str,
         reason: str,
-        type: str,
+        after_sale_type: str,
         count: Optional[int] = None,
         amount: Optional[int] = None,
         address_id: Optional[str] = None,
@@ -179,8 +180,8 @@ class AfterSaleAPI(StoreAPI):
         :type sku_id: str
         :param reason: 售后原因。
         :type reason: str
-        :param type: 售后类型，REFUND：仅退款。
-        :type type: str
+        :param after_sale_type: 售后类型，REFUND：仅退款。
+        :type after_sale_type: str
         :param count: 发起售后数量，换货场景仅支持填1。
         :type count: Optional[int]
         :param amount: 售后退款金额，单位分，非换货场景必填。
@@ -219,7 +220,7 @@ class AfterSaleAPI(StoreAPI):
                 count=count,
                 amount=amount,
                 reason=reason,
-                type=type,
+                type=after_sale_type,
                 address_id=address_id,
                 desc=desc,
                 exchange_sku_info=exchange_sku_info,
@@ -270,12 +271,13 @@ class AfterSaleAPI(StoreAPI):
             result_processor=response_parser(GetAfterSaleListResponse),
         )
 
+    @renamed_keywords(type="after_sale_type")
     @validate_request
     async def merchant_update_after_sale(
         self,
         *,
         after_sale_order_id: str,
-        type: int,
+        after_sale_type: int,
         merchant_update_desc: str,
         update_reason_type: int,
         merchant_update_type: int,
@@ -292,8 +294,8 @@ class AfterSaleAPI(StoreAPI):
 
         :param after_sale_order_id: 售后单号。
         :type after_sale_order_id: str
-        :param type: 协商修改后的售后类型。1：退款；2：退货退款；3：换货；4：补寄。
-        :type type: int
+        :param after_sale_type: 协商修改后的售后类型。1：退款；2：退货退款；3：换货；4：补寄。
+        :type after_sale_type: int
         :param merchant_update_desc: 协商描述。
         :type merchant_update_desc: str
         :param update_reason_type: 协商原因，详见注意事项“update_reason_type协商原因”。
@@ -329,7 +331,7 @@ class AfterSaleAPI(StoreAPI):
             "/channels/ec/aftersale/merchantupdateaftersale",
             json=MerchantUpdateAfterSaleRequest(
                 after_sale_order_id=after_sale_order_id,
-                type=type,
+                type=after_sale_type,
                 amount=amount,
                 merchant_update_desc=merchant_update_desc,
                 update_reason_type=update_reason_type,

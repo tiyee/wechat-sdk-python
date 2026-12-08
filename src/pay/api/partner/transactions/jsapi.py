@@ -1,14 +1,14 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource
-from wechat_sdk.pay.models.partner.transactions.jsapi import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ...._resource import JSON, PayResource
+from ....models.partner.transactions.jsapi import (
     JSAPIPrepayResponse,
     PartnerJSAPIPrepayRequest,
     PartnerPayer,
 )
-from wechat_sdk.pay.models.transactions.requests import OrderAmount, OrderDetail
+from ....models.transactions.requests import OrderAmount, OrderDetail
 
 
 class JsapiAPI(PayResource):

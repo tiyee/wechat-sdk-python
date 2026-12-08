@@ -1,11 +1,10 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.agent import (
+from ...core.models import JSONValue, StatusResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.agent import (
     BatchSetWorkbenchDataBody,
     DeleteBody,
     GetAdminListResponse,
@@ -28,6 +27,7 @@ from wechat_sdk.work.models.agent import (
     SetWorkbenchDataBody,
     SetWorkbenchTemplateBody,
 )
+from . import WorkAPI
 
 
 class AgentAPI(WorkAPI):
@@ -98,6 +98,7 @@ class AgentAPI(WorkAPI):
 
         该接口用于获取指定的应用详情。
 
+        :param agent_id: 目标企业应用的 AgentID。
         :type agent_id: int
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -141,6 +142,7 @@ class AgentAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetAppMigrateFlagBody]
+
         自建应用、第三方应用暂不支持此接口。
 
         :returns: GetAppMigrateFlagResponse 对象，保留微信返回的业务字段。
@@ -326,6 +328,7 @@ class AgentAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[SetAppMigrateFlagBody]
+
         自建应用、第三方应用暂不支持此接口。
 
         :returns: StatusResponse 对象，保留微信返回的业务字段。

@@ -1,10 +1,10 @@
 # Generated from src/pay/api/marketing/pay_gift_activity/unique_threshold_activity.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource
-from wechat_sdk.pay.models.marketing.pay_gift_activity.unique_threshold_activity import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ...._resource import JSON, PayResource
+from ....models.marketing.pay_gift_activity.unique_threshold_activity import (
     CreateActivityRequest,
     CreateActivityResponse,
 )

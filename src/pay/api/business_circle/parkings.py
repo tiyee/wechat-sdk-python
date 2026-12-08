@@ -1,13 +1,18 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.business_circle.parkings import EmptyResponse, SyncRequest
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ..._resource import PayResource
+from ...models.business_circle.parkings import (
+    EmptyResponse,
+    SyncRequest,
+)
 
 
 class ParkingsAPI(PayResource):
-    @renamed_keywords(sub_mchid="sub_mch_id", brandid="brand_id", openid="open_id")
+    @renamed_keywords(
+        time="event_time", sub_mchid="sub_mch_id", brandid="brand_id", openid="open_id"
+    )
     @validate_request
     def sync(
         self,
@@ -17,7 +22,7 @@ class ParkingsAPI(PayResource):
         open_id: str,
         plate_number: str,
         state: str,
-        time: str,
+        event_time: str,
     ) -> EmptyResponse:
         """接口英文名：POST /v3/businesscircle/parkings
 
@@ -33,8 +38,8 @@ class ParkingsAPI(PayResource):
         :type plate_number: str
         :param state: 状态。
         :type state: str
-        :param time: 时间。
-        :type time: str
+        :param event_time: 时间。
+        :type event_time: str
         :returns: EmptyResponse 对象。微信支付成功响应没有包体。
         :rtype: EmptyResponse
 
@@ -50,7 +55,7 @@ class ParkingsAPI(PayResource):
                 openid=open_id,
                 plate_number=plate_number,
                 state=state,
-                time=time,
+                time=event_time,
             ).to_payload(),
             result_processor=response_parser(EmptyResponse),
         )

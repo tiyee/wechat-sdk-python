@@ -28,7 +28,7 @@ from .wecom import WeComAPI
 from .wxa_member import WxaMember
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ...client import StoreClient
 
 
 class Shop:

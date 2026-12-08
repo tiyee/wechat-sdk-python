@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.express.express_by_provider import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.express.express_by_provider import (
     GetContactRequest,
     GetContactResponse,
     PreviewTemplateRequest,
@@ -100,16 +100,17 @@ class ExpressByProviderAPI(MiniAppAPI):
             result_processor=response_parser(PreviewTemplateResponse),
         )
 
+    @renamed_keywords(type="bill_type")
     @validate_request
-    def scatter_get_bill(self, date: str, type: str) -> StatusResponse:
+    def scatter_get_bill(self, date: str, bill_type: str) -> StatusResponse:
         """接口英文名：scatter_get_bill
 
         该接口用于对账单下载。
 
         :param date: 下载对账单的时间，格式为YYYYMMDD。
         :type date: str
-        :param type: 下载对账单的类型 ALL-所以账单 SUCCESS-成功支付账单 REFUND-退款账单。
-        :type type: str
+        :param bill_type: 下载对账单的类型 ALL-所以账单 SUCCESS-成功支付账单 REFUND-退款账单。
+        :type bill_type: str
         :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
         :rtype: StatusResponse
 
@@ -121,7 +122,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         return self._request(
             "POST",
             "/cgi-bin/express/delivery/single_waybill/get_bill",
-            json=ScatterGetBillRequest(date=date, type=type).to_payload(),
+            json=ScatterGetBillRequest(date=date, type=bill_type).to_payload(),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -295,7 +296,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         :type token: str
         :param action_time: 轨迹变化Unix时间戳。
         :type action_time: int
-        :param action_type: 轨迹变化类型，与普通单保持一致，参见附录action_type定义。
+        :param action_type: 轨迹变化类型，例如 100001 表示揽件成功。完整枚举见本接口官方页面的 Body.action_type 表。
         :type action_type: int
         :param action_msg: 轨迹变化具体信息说明，展示在快递轨迹详情页中。
         :type action_msg: str
@@ -394,7 +395,7 @@ class ExpressByProviderAPI(MiniAppAPI):
         :type waybill_id: str
         :param action_time: 轨迹变化 Unix 时间戳。
         :type action_time: int
-        :param action_type: 轨迹变化类型，详情见下文。
+        :param action_type: 轨迹变化类型，例如 200001 表示更新运输轨迹。完整枚举见本接口官方页面的“action_type 轨迹变化类型的合法值”。
         :type action_type: int
         :param action_msg: 轨迹变化具体信息说明，展示在快递轨迹详情页中。
         :type action_msg: str

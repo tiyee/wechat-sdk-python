@@ -1,18 +1,18 @@
 # Generated from src/work/api/pay_tool.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.pay_tool import (
+from ...core.models import JSONValue, StatusResponse
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.pay_tool import (
     GetInvoiceListResponse,
     GetOrderDetailResponse,
     GetOrderListResponse,
     OpenOrderBody,
     OpenOrderResponse,
 )
+from . import WorkAPI
 
 
 class PayToolAPI(WorkAPI):

@@ -2,15 +2,15 @@ from typing import List, Optional, Union
 
 from pydantic import AliasChoices, Field
 
-from wechat_sdk.core.models import (
+from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
     JSONObject,
     RequestObject,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.store.models._shared import WaybillTemplateInfo
+from .....core.models import StatusResponse as StatusResponse
+from ..._shared import WaybillTemplateInfo
 
 
 class EWaybillGetTemplateConfigConfigCustomConfig(BaseResponse):

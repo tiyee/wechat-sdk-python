@@ -2,8 +2,8 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
-from wechat_sdk.pay.models.vehicle.transactions._shared import (
+from .....core.models import BaseRequest, BaseResponse, JSONObject
+from ._shared import (
     GetOrderParkingInfo,
     GetOrderPayer,
     GetOrderPromotionDetail,

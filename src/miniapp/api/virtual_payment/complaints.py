@@ -1,9 +1,13 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.models import EmptyRequest, StatusResponse
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.models.virtual_payment.complaints import (
+from ....core.models import EmptyRequest, StatusResponse
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.virtual_payment.complaints import (
     CompleteComplaintRequest,
     GetComplaintDetailRequest,
     GetComplaintDetailResponse,
@@ -18,8 +22,9 @@ from wechat_sdk.miniapp.models.virtual_payment.complaints import (
     UploadVpFileRequest,
     UploadVpFileResponse,
 )
-from wechat_sdk.miniapp.models.virtual_payment.signatures import PaymentSignatureParams
-
+from ...models.virtual_payment.signatures import (
+    PaymentSignatureParams,
+)
 from ._base import VirtualPaymentGroupAPI
 
 

@@ -2,15 +2,15 @@ from typing import Annotated, Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONObject,
     RequestFields,
     RequestObject,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.miniapp.models.qr_code_link._shared import QueryUrlLinkQuotaInfo
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import QueryUrlLinkQuotaInfo
 
 
 class SchemeDestination(RequestFields, total=False):

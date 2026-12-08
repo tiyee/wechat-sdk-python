@@ -1,10 +1,10 @@
 # Generated from src/pay/api/offline_face/auth_info.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource
-from wechat_sdk.pay.models.offline_face.auth_info import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ..._resource import PayResource
+from ...models.offline_face.auth_info import (
     GetAuthInfoRequest,
     GetAuthInfoResponse,
 )

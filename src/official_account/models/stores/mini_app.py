@@ -2,14 +2,14 @@ from typing import Annotated, List, Optional, Union
 
 from pydantic import AliasChoices, Field
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
     JSONValue,
     text_width,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import StatusResponse as StatusResponse
 
 
 class AddEntityShopData(BaseResponse):

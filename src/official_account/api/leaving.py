@@ -2,9 +2,10 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.leaving import (
+from ...core.request import renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..base_api import OfficialAccountAPI
+from ..models.leaving import (
     CloseCommentRequest,
     DelCommentRequest,
     DelReplyCommentRequest,
@@ -16,8 +17,6 @@ from wechat_sdk.official_account.models.leaving import (
     StatusResponse,
     UnelectCommentRequest,
 )
-
-from ..base_api import OfficialAccountAPI
 
 
 class LeavingAPI(OfficialAccountAPI):
@@ -160,13 +159,14 @@ class LeavingAPI(OfficialAccountAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(type="comment_type")
     @validate_request
     def list_comment(
         self,
         msg_data_id: int,
         begin: int,
         count: int,
-        type: int,
+        comment_type: int,
         *,
         index: Optional[int] = 0,
     ) -> ListCommentResponse:
@@ -180,8 +180,8 @@ class LeavingAPI(OfficialAccountAPI):
         :type begin: int
         :param count: 获取数目（>=50会被拒绝）。
         :type count: int
-        :param type: type=0 普通评论&精选评论 type=1 普通评论 type=2 精选评论。
-        :type type: int
+        :param comment_type: 0 表示全部评论，1 表示普通评论，2 表示精选评论。
+        :type comment_type: int
         :param index: 多图文时，用来指定第几篇图文，从0开始，不带默认返回该msg_data_id的第一篇图文。
         :type index: Optional[int]
         :returns: ListCommentResponse 对象，包含 comment、total。
@@ -201,7 +201,7 @@ class LeavingAPI(OfficialAccountAPI):
                 index=index,
                 begin=begin,
                 count=count,
-                type=type,
+                type=comment_type,
             ).to_payload(),
             result_processor=response_parser(ListCommentResponse),
         )

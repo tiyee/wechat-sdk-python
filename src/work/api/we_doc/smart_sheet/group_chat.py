@@ -1,15 +1,15 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.we_doc.smart_sheet.group_chat import (
+from .....core.models import StatusResponse
+from .....core.responses import response_parser
+from ....models.we_doc.smart_sheet.group_chat import (
     GetBody,
     GetResponse,
     ListBody,
     ListResponse,
     UpdateBody,
 )
+from ... import WorkAPI
 
 
 class GroupChatAPI(WorkAPI):
@@ -20,6 +20,7 @@ class GroupChatAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetBody]
+
         代开发应用、第三方应用暂不支持此接口。
 
         :returns: GetResponse 对象，保留微信返回的业务字段。
@@ -42,6 +43,7 @@ class GroupChatAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ListBody]
+
         代开发应用、第三方应用暂不支持此接口。
 
         :returns: ListResponse 对象，保留微信返回的业务字段。
@@ -64,6 +66,7 @@ class GroupChatAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UpdateBody]
+
         代开发应用、第三方应用暂不支持此接口。
 
         :returns: StatusResponse 对象，保留微信返回的业务字段。

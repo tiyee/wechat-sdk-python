@@ -1,11 +1,11 @@
 # Generated from src/work/api/menu.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.menu import CreateBody
+from ...core.models import StatusResponse
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from ..models.menu import CreateBody
+from . import WorkAPI
 
 
 class MenuAPI(WorkAPI):
@@ -17,6 +17,7 @@ class MenuAPI(WorkAPI):
 
         该接口用于创建菜单。
 
+        :param agent_id: 目标企业应用的 AgentID。
         :type agent_id: int
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[CreateBody]
@@ -39,6 +40,7 @@ class MenuAPI(WorkAPI):
 
         该接口用于删除菜单。
 
+        :param agent_id: 目标企业应用的 AgentID。
         :type agent_id: int
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
@@ -59,6 +61,7 @@ class MenuAPI(WorkAPI):
 
         该接口用于获取菜单。
 
+        :param agent_id: 目标企业应用的 AgentID。
         :type agent_id: int
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse

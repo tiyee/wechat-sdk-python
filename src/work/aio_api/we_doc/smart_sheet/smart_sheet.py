@@ -1,12 +1,9 @@
 # Generated from src/work/api/we_doc/smart_sheet/smart_sheet.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.we_doc.smart_sheet.content_priv import ContentPrivAPI
-from wechat_sdk.work.aio_api.we_doc.smart_sheet.group_chat import GroupChatAPI
-from wechat_sdk.work.models.we_doc.smart_sheet.smart_sheet import (
+from .....core.models import JSONValue, StatusResponse
+from .....core.responses import response_parser
+from ....models.we_doc.smart_sheet.smart_sheet import (
     AddFieldGroupBody,
     AddFieldGroupResponse,
     AddFieldsBody,
@@ -43,6 +40,9 @@ from wechat_sdk.work.models.we_doc.smart_sheet.smart_sheet import (
     UpdateViewResponse,
     WebhookResponse,
 )
+from ... import WorkAPI
+from .content_priv import ContentPrivAPI
+from .group_chat import GroupChatAPI
 
 
 class SmartSheetAPI(WorkAPI):
@@ -450,6 +450,7 @@ class SmartSheetAPI(WorkAPI):
 
         该接口用于通过 Webhook 添加或更新智能表格记录。
 
+        :param key: 目标智能表格 Webhook 地址中的 key。
         :type key: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
         :type fields: JSONValue

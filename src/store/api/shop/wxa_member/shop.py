@@ -1,7 +1,7 @@
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.wxa_member.shop import V3GetWxaInfoResponse
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ....models.shop.wxa_member.shop import V3GetWxaInfoResponse
+from ..._api import StoreAPI
 
 
 class ShopAPI(StoreAPI):

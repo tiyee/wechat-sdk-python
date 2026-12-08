@@ -13,13 +13,13 @@ import pytest
 from account_contracts import bind_route, mock_account
 from pydantic import ValidationError
 
-from wechat_sdk.channels import ChannelsClient, api
-from wechat_sdk.channels.api.basic import BasicAPI
-from wechat_sdk.channels.api.leads import LeadsAPI
-from wechat_sdk.channels.api.live_dashboard import LiveDashboardAPI
-from wechat_sdk.channels.api.local_life import LocalLife
-from wechat_sdk.channels.api.window_product import WindowProductAPI
-from wechat_sdk.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
+from wechat_sdk_python.channels import ChannelsClient, api
+from wechat_sdk_python.channels.api.basic import BasicAPI
+from wechat_sdk_python.channels.api.leads import LeadsAPI
+from wechat_sdk_python.channels.api.live_dashboard import LiveDashboardAPI
+from wechat_sdk_python.channels.api.local_life import LocalLife
+from wechat_sdk_python.channels.api.window_product import WindowProductAPI
+from wechat_sdk_python.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
 
 TESTS = Path(__file__).parent
 ROUTES = [
@@ -255,11 +255,11 @@ def test_voucher_status_before_retry_and_reversal():
         (consume, redemption, {"errcode": 0}),
         ("/channels/ec/voucher/revoke", reversal, {"errcode": 0}),
     ) as client:
-        api = LocalLife(client).useing
+        voucher_api = LocalLife(client).useing
         with pytest.raises(WeChatTransportError):
-            api.consume_voucher(**redemption)
-        assert api.get_voucher(encrypted_code="qr").voucher.status == 1
-        api.consume_voucher(**redemption)
+            voucher_api.consume_voucher(**redemption)
+        assert voucher_api.get_voucher(encrypted_code="qr").voucher.status == 1
+        voucher_api.consume_voucher(**redemption)
         LocalLife(client).cancel.withdraw_consume(**reversal)
 
 
@@ -273,12 +273,16 @@ def test_bill_and_funds_cursors():
         (flows, {"page_size": 1}, {"next_key": "f2"}),
         (flows, {"page_size": 1, "next_key": "f2"}, {"flow_ids": []}),
     ) as client:
-        api = LocalLife(client).funds
-        page = api.get_voucher_bill_list(**bill, page_ctx="")
-        assert api.get_voucher_bill_list(**bill, page_ctx=page.page_ctx).bill_list == []
-        page = api.get_funds_flow_list(page_size=1)
+        funds_api = LocalLife(client).funds
+        page = funds_api.get_voucher_bill_list(**bill, page_ctx="")
         assert (
-            api.get_funds_flow_list(page_size=1, next_key=page.next_key).flow_ids == []
+            funds_api.get_voucher_bill_list(**bill, page_ctx=page.page_ctx).bill_list
+            == []
+        )
+        page = funds_api.get_funds_flow_list(page_size=1)
+        assert (
+            funds_api.get_funds_flow_list(page_size=1, next_key=page.next_key).flow_ids
+            == []
         )
 
 
@@ -293,7 +297,7 @@ def test_bill_and_funds_cursors():
 def test_encrypted_basic_request_requires_signed_response(method, args):
     from cryptography.hazmat.primitives.asymmetric import rsa
 
-    from wechat_sdk.channels import APIEncryption
+    from wechat_sdk_python.channels import APIEncryption
 
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     config = APIEncryption("app", "serial", b"x" * 32, key, {})

@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/funds/funds.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.funds.funds import (
+from .....core.request import JSON, validate_request
+from .....core.responses import response_parser
+from ....models.shop.funds.funds import (
     GetBalanceResponse,
     GetBankAcctResponse,
     GetFundsFlowDetailRequest,
@@ -22,6 +21,7 @@ from wechat_sdk.store.models.shop.funds.funds import (
     SubmitWithdrawRequest,
     SubmitWithdrawResponse,
 )
+from ..._api import StoreAPI
 
 
 class FundsAPI(StoreAPI):

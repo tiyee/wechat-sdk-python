@@ -1,8 +1,9 @@
 """微信公众号 api_manage 接口。"""
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.api_manage import (
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from ..base_api import OfficialAccountAPI
+from ..models.api_manage import (
     ApiQuotaResponse,
     ClearApiQuotaRequest,
     ClearQuotaByAppSecretRequest,
@@ -12,8 +13,6 @@ from wechat_sdk.official_account.models.api_manage import (
     RidInfoResponse,
     StatusResponse,
 )
-
-from ..base_api import OfficialAccountAPI
 
 
 class APIManageAPI(OfficialAccountAPI):

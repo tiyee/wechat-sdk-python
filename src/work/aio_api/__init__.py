@@ -3,9 +3,8 @@
 
 from typing import Any, Callable
 
-from wechat_sdk.core.api import BaseWeChatAPI, trusted_download_url
-from wechat_sdk.core.responses import ResultT
-
+from ...core.api import BaseWeChatAPI, trusted_download_url
+from ...core.responses import ResultT
 from .._field_names import wire_body
 from .._media import Upload as Upload
 from .._media import multipart_media

@@ -1,13 +1,13 @@
-"""企业微信结果处理：检查 errcode，默认返回完整结果。"""
+"""企业微信素材下载结果转换。"""
 
-from ..core.result_processor import AccountResultProcessor
+from ..core.result_processor import ResultProcessor as BaseResultProcessor
 from .models.media.media import MediaDownload
 
 
-class ResultProcessor(AccountResultProcessor):
+class ResultProcessor(BaseResultProcessor):
     def media_download(self, data: object) -> MediaDownload:
         if not isinstance(data, MediaDownload):
-            raise self.client.system_error("Expected a WeCom media download")
+            raise self.system_error("Expected a WeCom media download")
         return data
 
     def media_content(self, data: object) -> bytes:

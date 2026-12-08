@@ -3,17 +3,17 @@ import secrets
 import time
 from typing import Any, Callable, List, Optional
 
-from wechat_sdk.core.request import (
+from ...core.request import (
     JSON,
     parse_query,
+    renamed_keywords,
     validate_request,
 )
-from wechat_sdk.core.responses import (
+from ...core.responses import (
     ResultT,
     response_parser,
 )
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.ad import (
+from ..models.ad import (
     AddUserActionRequest,
     AddUserActionSetRequest,
     AdvertisingRequestParams,
@@ -21,14 +21,16 @@ from wechat_sdk.miniapp.models.ad import (
     GetUserActionSetReportsParams,
     GetUserActionSetsParams,
 )
-from wechat_sdk.miniapp.security import _json
+from ..security import _json
+from ._base import MiniAppAPI
 
 
 class AdAPI(MiniAppAPI):
+    @renamed_keywords(type="business_type")
     @validate_request
     async def add_user_action_set(
         self,
-        type: str,
+        business_type: str,
         name: str,
         *,
         account_id: Optional[int] = None,
@@ -42,8 +44,8 @@ class AdAPI(MiniAppAPI):
 
         该接口用于创建广告行为数据源。
 
-        :param type: 业务类型。
-        :type type: str
+        :param business_type: 业务类型。
+        :type business_type: str
         :param name: 广告数据源名称。
         :type name: str
         :param account_id: 广告账号 ID。
@@ -73,7 +75,7 @@ class AdAPI(MiniAppAPI):
                 {"version": version, "timestamp": timestamp, "nonce": nonce},
             ),
             json=AddUserActionSetRequest(
-                type=type,
+                type=business_type,
                 name=name,
                 description=description,
                 wechat_app_id=wechat_app_id,
@@ -82,6 +84,7 @@ class AdAPI(MiniAppAPI):
             result_processor=response_parser(AdvertisingResponse),
         )
 
+    @renamed_keywords(type="business_types")
     @validate_request
     async def get_user_action_sets(
         self,
@@ -92,7 +95,7 @@ class AdAPI(MiniAppAPI):
         nonce: Optional[str] = None,
         user_action_set_id: Optional[int] = None,
         wechat_app_id: Optional[str] = None,
-        type: Optional[List[str]] = None,
+        business_types: Optional[List[str]] = None,
         name: Optional[str] = None,
         page: Optional[int] = None,
         page_size: Optional[int] = None,
@@ -114,8 +117,8 @@ class AdAPI(MiniAppAPI):
         :type user_action_set_id: Optional[int]
         :param wechat_app_id: 关联的微信应用 AppID。
         :type wechat_app_id: Optional[str]
-        :param type: 业务类型。
-        :type type: Optional[List[str]]
+        :param business_types: 业务类型。
+        :type business_types: Optional[List[str]]
         :param name: 广告数据源名称。
         :type name: Optional[str]
         :param page: 分页页码。
@@ -143,7 +146,7 @@ class AdAPI(MiniAppAPI):
                     "user_action_set_id": user_action_set_id,
                     "account_id": account_id,
                     "wechat_app_id": wechat_app_id,
-                    "type": type,
+                    "type": business_types,
                     "name": name,
                     "page": page,
                     "page_size": page_size,

@@ -1,13 +1,13 @@
 # Generated from src/miniapp/api/user_info/phone_number.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.user_info.phone_number import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.user_info.phone_number import (
     GetPhoneNumberRequest,
     GetPhoneNumberResponse,
 )
+from .._base import MiniAppAPI
 
 
 class PhoneNumberAPI(MiniAppAPI):

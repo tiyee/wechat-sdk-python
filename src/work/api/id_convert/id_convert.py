@@ -1,10 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.api.id_convert.batch import BatchAPI
-from wechat_sdk.work.models.id_convert.id_convert import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.id_convert.id_convert import (
     ApplyToUpgradeChatIdBody,
     ChatIdBody,
     ChatIdResponse,
@@ -16,6 +14,8 @@ from wechat_sdk.work.models.id_convert.id_convert import (
     OpenKfIdResponse,
     UnionIdToExternalUserIdBody,
 )
+from .. import WorkAPI
+from .batch import BatchAPI
 
 
 class IdConvertAPI(WorkAPI):
@@ -32,6 +32,7 @@ class IdConvertAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ApplyToUpgradeChatIdBody]
+
         自建应用、第三方应用暂不支持此接口。
 
         :returns: StatusResponse 对象，保留微信返回的业务字段。
@@ -54,6 +55,7 @@ class IdConvertAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ChatIdBody]
+
         自建应用、第三方应用暂不支持此接口。
 
         :returns: ChatIdResponse 对象，保留微信返回的业务字段。

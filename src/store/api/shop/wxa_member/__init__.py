@@ -4,7 +4,7 @@ from .shop import ShopAPI
 from .wxa import WxaAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class WxaMember:

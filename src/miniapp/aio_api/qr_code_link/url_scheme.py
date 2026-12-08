@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/qr_code_link/url_scheme.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.qr_code_link.url_scheme import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...models.qr_code_link.url_scheme import (
     GenerateNFCSchemeRequest,
     GenerateNfcSchemeResponse,
     GenerateSchemeRequest,
@@ -12,6 +11,7 @@ from wechat_sdk.miniapp.models.qr_code_link.url_scheme import (
     QuerySchemeRequest,
     QuerySchemeResponse,
 )
+from .._base import MiniAppAPI
 
 
 class UrlSchemeAPI(MiniAppAPI):

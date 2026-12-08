@@ -46,8 +46,8 @@ class ChannelsClient(_APIEncryptionMixin, AccountTokenSession):
             token_store=token_store if token_store is not None else MemoryTokenStore(),
             max_retries=max_retries,
         )
-        self.response_decoder = ResponseDecoder(self)
-        self.result_processor = ResultProcessor(self)
+        self.response_decoder = ResponseDecoder()
+        self.result_processor = ResultProcessor(self.system_error)
 
     def _fetch_access_token(self, *, asynchronous=False):
         if asynchronous:

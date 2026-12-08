@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/channels_shop_product/gift.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.channels_shop_product.gift import (
+from .....core.request import JSON, validate_request
+from .....core.responses import response_parser
+from ....models.shop.channels_shop_product.gift import (
     AddGiftProductRequest,
     AddGiftProductResponse,
     GetGiftProductListRequest,
@@ -18,6 +17,7 @@ from wechat_sdk.store.models.shop.channels_shop_product.gift import (
     UpdateGiftProductResponse,
     UpdateGiftStockRequest,
 )
+from ..._api import StoreAPI
 
 
 class GiftAPI(StoreAPI):
@@ -260,7 +260,7 @@ class GiftAPI(StoreAPI):
 
         :param page_size: 每页数量（默认 10 ，不超过 30 ）。
         :type page_size: int
-        :param status: 商品状态，不填默认拉全部商品（不包含回收站）。0=初始值，5=获取上架商品，6=回收站（只有当传入status==6才会返回回收站中的商品，其他情况不返回），11=获取所有下架商品（包含自主下架和违规下架），对应枚举值为11、13、14、15、20 ，请参考下文。
+        :param status: 商品状态，不填默认拉全部商品（不包含回收站）。0=初始值，5=获取上架商品，6=回收站（只有当传入status==6才会返回回收站中的商品，其他情况不返回），11=获取所有下架商品（包含自主下架和违规下架），对应枚举值为11、13、14、15、20。
         :type status: Optional[int]
         :param next_key: 由上次请求返回，记录翻页的上下文。
         :type next_key: Optional[str]

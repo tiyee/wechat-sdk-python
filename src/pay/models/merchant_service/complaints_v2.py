@@ -3,14 +3,14 @@ from typing import List, Optional
 
 from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     ISODateString,
     JSONObject,
     JSONValue,
 )
-from wechat_sdk.core.models import EmptyResponse as EmptyResponse
+from ....core.models import EmptyResponse as EmptyResponse
 
 
 class GetComplaintsParams(BaseRequest):

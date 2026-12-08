@@ -1,13 +1,12 @@
 from typing import TYPE_CHECKING
 
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-
+from ...base_api import MiniAppAPI
 from .basic import BasicAPI
 from .comment import CommentAPI
 from .complaint import ComplaintAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.miniapp.client import MiniAppClient
+    from ...client import MiniAppClient
 
 
 class TransactionGuaranteeAPI(MiniAppAPI):

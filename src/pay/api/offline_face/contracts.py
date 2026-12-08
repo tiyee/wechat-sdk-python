@@ -1,9 +1,13 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource, segment
-from wechat_sdk.pay.models.offline_face.contracts import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ..._resource import JSON, PayResource, segment
+from ...models.offline_face.contracts import (
     GetContractParams,
     GetContractResponse,
     PresignRequest,
@@ -28,9 +32,9 @@ class ContractsAPI(PayResource):
 
         :param business_name: 业务类型。
         :type business_name: str
-        :param face_pay_user: 刷脸用户信息。
+        :param face_pay_user: 刷脸用户信息。其中 identification_name、phone、identification.identification_number 填加密前的值，由 Client 加密后发送。
         :type face_pay_user: JSON
-        :param limit_bank_card: 签约指定银行卡。
+        :param limit_bank_card: 签约指定银行卡。其中 bank_card_number、identification_name、identification.identification_number、phone 填加密前的值，由 Client 加密后发送。
         :type limit_bank_card: Optional[JSON]
         :param contract_mode: 签约模式。
         :type contract_mode: Optional[str]

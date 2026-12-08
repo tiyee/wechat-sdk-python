@@ -139,7 +139,7 @@ class BaseRequest(_AliasedFields):
     )
 
     def to_payload(self) -> JSONObject:
-        """按微信协议字段名导出 JSON 请求体，略去未提供的可选项。"""
+        """按微信协议字段名导出 JSON 请求体，保留非空默认值，省略值为 None 的字段。"""
         return self.model_dump(mode="json", by_alias=True, exclude_none=True)
 
 

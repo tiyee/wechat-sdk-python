@@ -1,5 +1,5 @@
-"""微信小店结果处理：检查 errcode，默认返回完整结果。"""
+"""微信小店响应结果转换。"""
 
-from ..core.result_processor import AccountResultProcessor as ResultProcessor
+from ..core.result_processor import ResultProcessor
 
 __all__ = ["ResultProcessor"]

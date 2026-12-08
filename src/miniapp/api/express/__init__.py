@@ -1,12 +1,11 @@
 from typing import TYPE_CHECKING
 
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-
+from ...base_api import MiniAppAPI
 from .express_by_business import ExpressByBusinessAPI
 from .express_by_provider import ExpressByProviderAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.miniapp.client import MiniAppClient
+    from ...client import MiniAppClient
 
 
 class ExpressAPI(MiniAppAPI):

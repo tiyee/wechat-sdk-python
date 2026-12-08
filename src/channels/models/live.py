@@ -2,8 +2,8 @@ from typing import Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseResponse
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ...core.models import BaseResponse
+from ...core.models import StatusResponse as StatusResponse
 
 
 class GetFinderLiveRecordListLiveList(BaseResponse):

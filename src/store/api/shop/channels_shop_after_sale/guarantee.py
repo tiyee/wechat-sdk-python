@@ -1,9 +1,8 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.channels_shop_after_sale.guarantee import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.channels_shop_after_sale.guarantee import (
     GetGuaranteeOrderRequest,
     GetGuaranteeOrderResponse,
     MerchantAcceptGuaranteeRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.store.models.shop.channels_shop_after_sale.guarantee import (
     SearchGuaranteeOrderResponse,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class GuaranteeAPI(StoreAPI):
@@ -187,6 +187,7 @@ class GuaranteeAPI(StoreAPI):
             result_processor=response_parser(StatusResponse),
         )
 
+    @renamed_keywords(type="guarantee_type")
     @validate_request
     def search_guarantee_order(
         self,
@@ -194,7 +195,7 @@ class GuaranteeAPI(StoreAPI):
         limit: int,
         guarantee_order_id_list: Optional[List[int]] = None,
         order_id_list: Optional[List[int]] = None,
-        type: Optional[int] = None,
+        guarantee_type: Optional[int] = None,
         begin_time: Optional[int] = None,
         end_time: Optional[int] = None,
         status_list: Optional[str] = None,
@@ -210,8 +211,8 @@ class GuaranteeAPI(StoreAPI):
         :type guarantee_order_id_list: Optional[List[int]]
         :param order_id_list: 订单号。
         :type order_id_list: Optional[List[int]]
-        :param type: 想要获取的保障单类型；0-全部类型，1-假一赔三，2-坏损包退。
-        :type type: Optional[int]
+        :param guarantee_type: 想要获取的保障单类型；0-全部类型，1-假一赔三，2-坏损包退。
+        :type guarantee_type: Optional[int]
         :param begin_time: 保障单申请的开始时间戳。
         :type begin_time: Optional[int]
         :param end_time: 保障单申请的结束时间戳。
@@ -231,7 +232,7 @@ class GuaranteeAPI(StoreAPI):
             json=SearchGuaranteeOrderRequest(
                 guarantee_order_id_list=guarantee_order_id_list,
                 order_id_list=order_id_list,
-                type=type,
+                type=guarantee_type,
                 begin_time=begin_time,
                 end_time=end_time,
                 status_list=status_list,

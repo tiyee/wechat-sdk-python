@@ -2,9 +2,10 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.non_tax_pay import (
+from ...core.request import JSON, renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..base_api import OfficialAccountAPI
+from ..models.non_tax_pay import (
     NonTaxDownloadBillRequest,
     NonTaxGetOrderListRequest,
     NonTaxGetOrderListResponse,
@@ -23,9 +24,6 @@ from wechat_sdk.official_account.models.non_tax_pay import (
     NonTaxUnifiedOrderResponse,
     StatusResponse,
 )
-
-from ...core.request import JSON
-from ..base_api import OfficialAccountAPI
 
 
 class NonTaxPayAPI(OfficialAccountAPI):

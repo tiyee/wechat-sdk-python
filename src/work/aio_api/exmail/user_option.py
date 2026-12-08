@@ -1,10 +1,14 @@
 # Generated from src/work/api/exmail/user_option.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.exmail.user_option import GetBody, GetResponse, UpdateBody
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.exmail.user_option import (
+    GetBody,
+    GetResponse,
+    UpdateBody,
+)
+from .. import WorkAPI
 
 
 class UserOptionAPI(WorkAPI):

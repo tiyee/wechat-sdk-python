@@ -1,9 +1,13 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, segment
-from wechat_sdk.pay.models.marketing.favor.users.coupons import (
+from ......core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ......core.responses import response_parser
+from ....._resource import PayResource, segment
+from .....models.marketing.favor.users.coupons import (
     CreateCouponRequest,
     CreateCouponResponse,
     GetCouponParams,

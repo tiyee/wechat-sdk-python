@@ -6,9 +6,8 @@ from typing import Any, Callable, Optional, Type, overload
 
 import httpx
 
-from wechat_sdk.core.responses import ResultT
-
 from .api import BaseWeChatAPI
+from .responses import ResultT
 from .session import TokenStore
 
 

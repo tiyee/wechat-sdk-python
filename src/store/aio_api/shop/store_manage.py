@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/store_manage.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.store_manage import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.shop.store_manage import (
     GetShopH5UrlRequest,
     GetShopH5UrlResponse,
     GetShopQrCodeRequest,
@@ -13,6 +12,7 @@ from wechat_sdk.store.models.shop.store_manage import (
     GetShopTagLinkResponse,
     MmecApiBasicInfoResponse,
 )
+from .._api import StoreAPI
 
 
 class StoreManageAPI(StoreAPI):

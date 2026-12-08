@@ -1,6 +1,6 @@
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
+from ...core.models import StatusResponse
+from ...core.responses import response_parser
+from . import WorkAPI
 
 
 class SyncAPI(WorkAPI):

@@ -14,9 +14,9 @@
 | 转账收款或免确认授权 | 转账或授权返回待用户确认的 `package_info` | JSAPI 使用 `frontend.transfer(channel="jsapi", ...)`。Android、iOS 和鸿蒙使用 `channel="app"` 的 `businessType` 和 `query` |
 
 ```python
-from wechat_sdk.pay.api.refund.domestic.refunds import RefundsAPI
-from wechat_sdk.pay.api.transactions.jsapi import JsapiAPI
-from wechat_sdk.pay.frontend import PayFrontend
+from wechat_sdk_python.pay.api.refund.domestic.refunds import RefundsAPI
+from wechat_sdk_python.pay.api.transactions.jsapi import JsapiAPI
+from wechat_sdk_python.pay.frontend import PayFrontend
 
 # 小程序和 JSAPI 的 OpenID 均取自本次下单的 appid。
 prepay = JsapiAPI(client).prepay(
@@ -46,9 +46,9 @@ refund = refunds.get_refund(out_refund_no=refund_no)
 用服务商的 AppID、商户号和私钥创建 `PayV3Client`。同一个 Client 可以服务多个子商户，每笔下单、查单和关单都传入该笔订单的 `sub_mch_id`。以下示例在子商户的小程序内收款。
 
 ```python
-from wechat_sdk.pay.api.partner.transactions.jsapi import JsapiAPI
-from wechat_sdk.pay.api.partner.transactions.order import OrderAPI
-from wechat_sdk.pay.frontend import PayFrontend
+from wechat_sdk_python.pay.api.partner.transactions.jsapi import JsapiAPI
+from wechat_sdk_python.pay.api.partner.transactions.order import OrderAPI
+from wechat_sdk_python.pay.frontend import PayFrontend
 
 prepay = JsapiAPI(client).prepay(
     sub_mch_id=sub_mch_id,
@@ -74,9 +74,9 @@ order = orders.get_order(sub_mch_id=sub_mch_id, out_trade_no=order_no)
 ## 账单、电子回单和图片
 
 ```python
-from wechat_sdk.pay.api.bill import BillAPI
-from wechat_sdk.pay.api.fund_app.mch_transfer.elec_sign import ElecSignAPI
-from wechat_sdk.pay.api.merchant_service.images import ImagesAPI
+from wechat_sdk_python.pay.api.bill import BillAPI
+from wechat_sdk_python.pay.api.fund_app.mch_transfer.elec_sign import ElecSignAPI
+from wechat_sdk_python.pay.api.merchant_service.images import ImagesAPI
 
 bills = BillAPI(client)
 bill = bills.get_trade_bill(bill_date="2026-11-20", tar_type="GZIP")
@@ -110,7 +110,7 @@ V3 客户端按 `Wechatpay-Serial` 选择可信凭据，校验同步应答和回
 构造 `PayClient` 时传入商户配置的 32 字节 `api_v3_key`。回调处理器按自己的 URL 指定 `scenario`，传入原始请求头和原始请求体。解析结果保留通知 ID、事件类型和加密资源，解密后的业务对象在 `plaintext` 中。
 
 ```python
-from wechat_sdk.pay.notifications import Notifications
+from wechat_sdk_python.pay.notifications import Notifications
 
 notifications = Notifications(client)
 event = notifications.parse(headers, raw_body, scenario="payment")
@@ -147,8 +147,8 @@ response = notifications.acknowledge()  # 在事务成功提交后向微信返�
 ```python
 import time
 
-from wechat_sdk.pay.aipay import X402Client, X402Credential
-from wechat_sdk.pay.aipay.x402 import PreorderAPI
+from wechat_sdk_python.pay.aipay import X402Client, X402Credential
+from wechat_sdk_python.pay.aipay.x402 import PreorderAPI
 
 with X402Client(
     credential=X402Credential(developer_id, pub_key_id, developer_private_key)
@@ -173,9 +173,9 @@ with X402Client(
 ## V2、刷脸与医保一码付
 
 ```python
-from wechat_sdk.pay import PayV2Client
-from wechat_sdk.pay.v2.api.face import FaceAPI
-from wechat_sdk.pay.v2.api.micro_pay import MicroPayAPI
+from wechat_sdk_python.pay import PayV2Client
+from wechat_sdk_python.pay.v2.api.face import FaceAPI
+from wechat_sdk_python.pay.v2.api.micro_pay import MicroPayAPI
 
 with PayV2Client(
     app_id=app_id,

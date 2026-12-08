@@ -1,5 +1,5 @@
 # Generated from src/store/api/league_head_supplier/basic.py by tools/generate_aio_api.py.
-from wechat_sdk.store.aio_api._account import StableAccountAPI
+from .._account import StableAccountAPI
 
 
 class BasicAPI(StableAccountAPI):

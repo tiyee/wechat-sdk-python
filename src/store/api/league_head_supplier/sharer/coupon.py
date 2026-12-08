@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.league_head_supplier.sharer.coupon import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.league_head_supplier.sharer.coupon import (
     GetCouponToHeadSupplierRequest,
     GetCouponToHeadSupplierResponse,
     GetPromoteCooperativeCouponListRequest,
@@ -21,6 +20,7 @@ from wechat_sdk.store.models.league_head_supplier.sharer.coupon import (
     SetCouponToHeadSupplierRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class CouponAPI(StoreAPI):

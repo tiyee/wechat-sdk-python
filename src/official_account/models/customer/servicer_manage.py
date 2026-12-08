@@ -2,12 +2,12 @@ from typing import Optional, Union
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.core.models.account import (
+from ....core.models import BaseRequest, BaseResponse, JSONNumber
+from ....core.models import StatusResponse as StatusResponse
+from ....core.models.account import (
     CustomerServiceAccountParams as CustomerServiceAccountParams,
 )
-from wechat_sdk.core.models.account import (
+from ....core.models.account import (
     CustomerServiceListParams as CustomerServiceListParams,
 )
 

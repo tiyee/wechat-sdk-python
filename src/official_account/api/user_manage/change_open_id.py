@@ -2,14 +2,13 @@
 
 from typing import Union
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.user_manage.change_open_id import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.user_manage.change_open_id import (
     ChangeOpenIDRequest,
     ChangeOpenIDResponse,
 )
-
-from ...base_api import OfficialAccountAPI
 
 
 class ChangeOpenIDAPI(OfficialAccountAPI):

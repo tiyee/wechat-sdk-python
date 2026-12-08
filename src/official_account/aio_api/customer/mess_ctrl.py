@@ -1,10 +1,13 @@
 # Generated from src/official_account/api/customer/mess_ctrl.py by tools/generate_aio_api.py.
 """微信公众号 customer/mess_ctrl 接口。"""
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.customer.mess_ctrl import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.customer.mess_ctrl import (
     CloseSessionRequest,
     CreateKfSessionRequest,
     CustomerServiceAccountParams,
@@ -14,6 +17,7 @@ from wechat_sdk.official_account.models.customer.mess_ctrl import (
     GetWaitCaseResponse,
     StatusResponse,
 )
+from .._base import OfficialAccountAPI
 
 
 class MessCtrlAPI(OfficialAccountAPI):

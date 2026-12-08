@@ -3,7 +3,7 @@ from typing import Optional
 
 from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,

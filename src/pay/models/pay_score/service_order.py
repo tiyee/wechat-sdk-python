@@ -2,7 +2,12 @@ from typing import List, Optional
 
 from pydantic import Field, field_validator
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject, JSONValue
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONObject,
+    JSONValue,
+)
 
 
 class GetOrderParams(BaseRequest):

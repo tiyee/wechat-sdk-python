@@ -5,17 +5,16 @@ from functools import wraps
 from inspect import iscoroutinefunction, signature
 from typing import TYPE_CHECKING, Any, Callable, Dict
 
-from wechat_sdk.core.responses import ResultT
-
 from ..core import BaseWeChatAPI
 from ..core.request import JSON, File, open_media
+from ..core.responses import ResultT
 
 if TYPE_CHECKING:
     from .client import MiniAppClient as MiniAppClient
 
 
 def _legacy_positionals(last: str):
-    """保留旧调用的位置参数顺序，同时允许省略前面的签名参数。"""
+    """按原顺序接收旧的位置参数，允许新调用用关键字跳过可选参数。"""
 
     def decorate(method):
         params = signature(method).parameters

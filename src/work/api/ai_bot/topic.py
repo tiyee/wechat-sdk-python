@@ -1,10 +1,9 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.ai_bot.topic import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.ai_bot.topic import (
     EditBody,
     GetChatRecordBody,
     GetChatRecordResponse,
@@ -27,6 +26,7 @@ from wechat_sdk.work.models.ai_bot.topic import (
     SendReplyBody,
     SendReplyResponse,
 )
+from .. import WorkAPI
 
 
 class TopicAPI(WorkAPI):

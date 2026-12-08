@@ -6,10 +6,9 @@ from typing import Mapping
 
 import httpx
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.pay.models.notifications import PaymentNotification
-
+from ..core.request import validate_request
 from ._resource import PayResource
+from .models.notifications import PaymentNotification
 from .sign import PayCryptoError
 from .sign import decrypt_resource as decrypt_resource
 

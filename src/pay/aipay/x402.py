@@ -1,11 +1,13 @@
 """SkillHub x402 preorder resource."""
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay.aipay.models.x402 import X402PrepayRequest, X402PrepayResponse
-
+from ...core.request import validate_request
+from ...core.responses import response_parser
 from .client import X402API, X402Client
 from .client import X402Credential as X402Credential
+from .models.x402 import (
+    X402PrepayRequest,
+    X402PrepayResponse,
+)
 
 
 class PreorderAPI(X402API):

@@ -26,8 +26,8 @@ def _decode(body: bytes) -> JSON:
     return data
 
 
-def _encode(data: JSON, xml: bool) -> bytes:
-    if xml:
+def _encode(data: JSON, as_xml: bool) -> bytes:
+    if as_xml:
         return encode_xml(data)
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
 

@@ -1,6 +1,6 @@
 from pydantic import Field
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
+from ....core.models import JSONValue, StatusResponse
 
 
 class GetAllowScopeResponse(StatusResponse):

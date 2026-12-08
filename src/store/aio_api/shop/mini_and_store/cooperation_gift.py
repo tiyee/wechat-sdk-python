@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/mini_and_store/cooperation_gift.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.mini_and_store.cooperation_gift import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.mini_and_store.cooperation_gift import (
     CreatePresentOrderRequest,
     CreatePresentOrderResponse,
     GetActivityRequest,
@@ -21,10 +20,11 @@ from wechat_sdk.store.models.shop.mini_and_store.cooperation_gift import (
     SetPresentWishMessageRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class CooperationGiftAPI(StoreAPI):
-    @renamed_keywords(shop_appid="shop_app_id")
+    @renamed_keywords(type="activity_type", shop_appid="shop_app_id")
     @validate_request
     async def list_present_activity(
         self,
@@ -33,7 +33,7 @@ class CooperationGiftAPI(StoreAPI):
         limit: int,
         shop_app_id: Optional[str] = None,
         status: Optional[int] = None,
-        type: Optional[int] = 0,
+        activity_type: Optional[int] = 0,
     ) -> ListPresentActivityResponse:
         """接口英文名：list_present_activity
 
@@ -47,8 +47,8 @@ class CooperationGiftAPI(StoreAPI):
         :type shop_app_id: Optional[str]
         :param status: 活动状态：1 未开始，2 进行中，4 已开奖，5 失效。
         :type status: Optional[int]
-        :param type: 类型：0 小店授权，1 自购，2 全部，默认为0。
-        :type type: Optional[int]
+        :param activity_type: 类型：0 小店授权，1 自购，2 全部，默认为0。
+        :type activity_type: Optional[int]
         :returns: ListPresentActivityResponse 对象，包含 list、total_num。
         :rtype: ListPresentActivityResponse
 
@@ -62,7 +62,7 @@ class CooperationGiftAPI(StoreAPI):
                 limit=limit,
                 shop_appid=shop_app_id,
                 status=status,
-                type=type,
+                type=activity_type,
             ).to_payload(),
             result_processor=response_parser(ListPresentActivityResponse),
         )

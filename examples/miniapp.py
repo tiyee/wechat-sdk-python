@@ -5,17 +5,19 @@ from io import BytesIO
 
 import httpx
 
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.api.cloud_base.database import DatabaseAPI
-from wechat_sdk.miniapp.api.express.express_by_business import ExpressByBusinessAPI
-from wechat_sdk.miniapp.api.mini_drama.vod_file_upload import VodFileUploadAPI
-from wechat_sdk.miniapp.api.mp_message_management.subscribe_message import (
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.api.cloud_base.database import DatabaseAPI
+from wechat_sdk_python.miniapp.api.express.express_by_business import (
+    ExpressByBusinessAPI,
+)
+from wechat_sdk_python.miniapp.api.mini_drama.vod_file_upload import VodFileUploadAPI
+from wechat_sdk_python.miniapp.api.mp_message_management.subscribe_message import (
     SubscribeMessageAPI,
 )
-from wechat_sdk.miniapp.api.student import StudentAPI
-from wechat_sdk.miniapp.api.user_login import UserLoginAPI
-from wechat_sdk.miniapp.api.virtual_payment import VirtualPaymentAPI
-from wechat_sdk.miniapp.events import Event, parse_event
+from wechat_sdk_python.miniapp.api.student import StudentAPI
+from wechat_sdk_python.miniapp.api.user_login import UserLoginAPI
+from wechat_sdk_python.miniapp.api.virtual_payment import VirtualPaymentAPI
+from wechat_sdk_python.miniapp.events import Event, parse_event
 
 
 def add_waybill_reply(event: Event, orders: dict) -> bytes:

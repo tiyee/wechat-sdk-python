@@ -7,15 +7,17 @@ import pytest
 from account_contracts import bind_route
 from pydantic import ValidationError
 
-from wechat_sdk.work import WorkClient
-from wechat_sdk.work.api.auth import AuthAPI
-from wechat_sdk.work.api.check_in import CheckInAPI
-from wechat_sdk.work.api.exmail.exmail import ExmailAPI
-from wechat_sdk.work.api.external_contact.external_contact import ExternalContactAPI
-from wechat_sdk.work.api.meeting.meeting import MeetingAPI
-from wechat_sdk.work.api.message import MessageAPI
-from wechat_sdk.work.api.user import UserAPI
-from wechat_sdk.work.models.check_in import (
+from wechat_sdk_python.work import WorkClient
+from wechat_sdk_python.work.api.auth import AuthAPI
+from wechat_sdk_python.work.api.check_in import CheckInAPI
+from wechat_sdk_python.work.api.exmail.exmail import ExmailAPI
+from wechat_sdk_python.work.api.external_contact.external_contact import (
+    ExternalContactAPI,
+)
+from wechat_sdk_python.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk_python.work.api.message import MessageAPI
+from wechat_sdk_python.work.api.user import UserAPI
+from wechat_sdk_python.work.models.check_in import (
     GetCheckInOptionResponse,
     GetcheckinoptionResponse,
 )

@@ -1,10 +1,9 @@
 # Generated from src/store/api/_stock.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models._stock import (
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from ..models._stock import (
     BatchGetStockRequest,
     BatchGetStockResponse,
     GetStockFlowRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.store.models._stock import (
     StatusResponse,
     UpdateStockRequest,
 )
+from ._api import StoreAPI
 
 
 class ProductStockAPI(StoreAPI):

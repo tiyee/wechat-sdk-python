@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/channels_shop_category.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.channels_shop_category import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...models.shop.channels_shop_category import (
     AddCategoryRequest,
     AddCategoryResponse,
     CancelAuditCategoryRequest,
@@ -21,6 +20,7 @@ from wechat_sdk.store.models.shop.channels_shop_category import (
     GetCategoryRelationListResponse,
     StatusResponse,
 )
+from .._api import StoreAPI
 
 
 class ChannelsShopCategoryAPI(StoreAPI):

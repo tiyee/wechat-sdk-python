@@ -2,9 +2,10 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.invoice.name import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.invoice.name import (
     InvoiceBizGetSelectTitleUrlRequest,
     InvoiceBizGetSelectTitleUrlResponse,
     InvoiceBizGetUserTitleUrlRequest,
@@ -12,8 +13,6 @@ from wechat_sdk.official_account.models.invoice.name import (
     InvoiceScanTitleRequest,
     InvoiceScanTitleResponse,
 )
-
-from ...base_api import OfficialAccountAPI
 
 
 class NameAPI(OfficialAccountAPI):

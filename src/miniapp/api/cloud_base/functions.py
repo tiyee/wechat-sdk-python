@@ -1,7 +1,7 @@
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.cloud_base.functions import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.cloud_base.functions import (
     AddDelayedFunctionTaskRequest,
     InvokeCloudFunctionRequest,
     InvokeCloudFunctionResponse,

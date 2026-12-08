@@ -2,9 +2,9 @@ from typing import Optional
 
 from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
-from wechat_sdk.core.models import EmptyResponse as EmptyResponse
-from wechat_sdk.pay._resource import one_id
+from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import EmptyResponse as EmptyResponse
+from ..._resource import one_id
 
 
 class GetOrganizationsParams(BaseRequest):

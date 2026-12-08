@@ -1,12 +1,12 @@
 # Generated from src/work/api/corp_group/batch.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.corp_group.batch import (
+from ....core.responses import response_parser
+from ...models.corp_group.batch import (
     ExternalUserIdToPendingIdBody,
     ExternalUserIdToPendingIdResponse,
 )
+from .. import WorkAPI
 
 
 class BatchAPI(WorkAPI):

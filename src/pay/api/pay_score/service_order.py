@@ -1,9 +1,13 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource, one_id, segment
-from wechat_sdk.pay.models.pay_score.service_order import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ..._resource import JSON, PayResource, one_id, segment
+from ...models.pay_score.service_order import (
     CancelRequest,
     CancelResponse,
     CompleteRequest,
@@ -356,9 +360,10 @@ class ServiceOrderAPI(PayResource):
             result_processor=response_parser(UpdateAmountResponse),
         )
 
+    @renamed_keywords(type="scene_type")
     @validate_request
     def sync(
-        self, *, out_order_no: str, service_id: str, type: str, detail: JSON
+        self, *, out_order_no: str, service_id: str, scene_type: str, detail: JSON
     ) -> SyncResponse:
         """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/sync
 
@@ -368,8 +373,8 @@ class ServiceOrderAPI(PayResource):
         :type out_order_no: str
         :param service_id: 服务ID。
         :type service_id: str
-        :param type: 场景类型。
-        :type type: str
+        :param scene_type: 场景类型。
+        :type scene_type: str
         :param detail: 内容信息详情。
 
             - paid_time（str，收款成功时间）
@@ -386,7 +391,7 @@ class ServiceOrderAPI(PayResource):
             json=SyncRequest(
                 appid=self.client._require_credential("app_id"),
                 service_id=service_id,
-                type=type,
+                type=scene_type,
                 detail=detail,
             ).to_payload(),
             result_processor=response_parser(SyncResponse),

@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/league/item.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.league.item import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.league.item import (
     BatchAddHeadSupplierItemRequest,
     BatchAddHeadSupplierItemResponse,
     BatchAddItemRequest,
@@ -20,16 +19,19 @@ from wechat_sdk.store.models.shop.league.item import (
     UpdItemRequest,
     UpdItemResponse,
 )
+from ..._api import StoreAPI
 
 
 class ItemAPI(StoreAPI):
-    @renamed_keywords(talent_appids="talent_app_ids")
+    @renamed_keywords(
+        type="promotion_type", list="products", talent_appids="talent_app_ids"
+    )
     @validate_request
     async def batch_add_item(
         self,
         *,
-        type: int,
-        list: List[JSON],
+        promotion_type: int,
+        products: List[JSON],
         begin_time: Optional[int] = None,
         end_time: Optional[int] = None,
         is_forerver: Optional[bool] = None,
@@ -40,15 +42,15 @@ class ItemAPI(StoreAPI):
 
         该接口用于批量新增联盟商品。
 
-        :param type: 获取商品推广类别。
-        :type type: int
-        :param list: 商品列表。
+        :param promotion_type: 获取商品推广类别。
+        :type promotion_type: int
+        :param products: 商品列表。
             每个元素使用以下字段。
 
             - product_id（数值，商品id，不可重复数量不超过20）
             - ratio（数值）
 
-        :type list: List[JSON]
+        :type products: List[JSON]
         :param begin_time: 推广开始时间戳。
         :type begin_time: Optional[int]
         :param end_time: 推广结束时间戳。
@@ -68,8 +70,8 @@ class ItemAPI(StoreAPI):
             "POST",
             "/channels/ec/league/item/batchadd",
             json=BatchAddItemRequest(
-                type=type,
-                list=list,
+                type=promotion_type,
+                list=products,
                 begin_time=begin_time,
                 end_time=end_time,
                 is_forerver=is_forerver,
@@ -79,16 +81,21 @@ class ItemAPI(StoreAPI):
             result_processor=response_parser(BatchAddItemResponse),
         )
 
+    @renamed_keywords(type="promotion_type")
     @validate_request
     async def get_item(
-        self, *, type: int, product_id: int, promotion_plan_id: Optional[int] = None
+        self,
+        *,
+        promotion_type: int,
+        product_id: int,
+        promotion_plan_id: Optional[int] = None,
     ) -> GetItemResponse:
         """接口英文名：getitem
 
         该接口用于获取联盟推广计划详情。
 
-        :param type: 获取商品推广类别。
-        :type type: int
+        :param promotion_type: 获取商品推广类别。
+        :type promotion_type: int
         :param product_id: 商品id。
         :type product_id: int
         :param promotion_plan_id: 推广计划id。
@@ -102,18 +109,20 @@ class ItemAPI(StoreAPI):
             "POST",
             "/channels/ec/league/item/get",
             json=GetItemRequest(
-                type=type, product_id=product_id, promotion_plan_id=promotion_plan_id
+                type=promotion_type,
+                product_id=product_id,
+                promotion_plan_id=promotion_plan_id,
             ).to_payload(),
             result_processor=response_parser(GetItemResponse),
         )
 
-    @renamed_keywords(headsupplier_appid="head_supplier_app_id")
+    @renamed_keywords(list="products", headsupplier_appid="head_supplier_app_id")
     @validate_request
     async def batch_add_head_supplier_item(
         self,
         *,
         head_supplier_app_id: str,
-        list: List[JSON],
+        products: List[JSON],
         begin_time: Optional[int] = None,
         end_time: Optional[int] = None,
         is_forerver: Optional[bool] = None,
@@ -124,7 +133,7 @@ class ItemAPI(StoreAPI):
 
         :param head_supplier_app_id: 机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。
         :type head_supplier_app_id: str
-        :param list: 商品列表。
+        :param products: 商品列表。
             每个元素使用以下字段。
 
             - product_id（数值，商品id，不可重复数量不超过20）
@@ -132,7 +141,7 @@ class ItemAPI(StoreAPI):
             - service_ratio（数值）
             - commission_type（数值，机构计划类型）
 
-        :type list: List[JSON]
+        :type products: List[JSON]
         :param begin_time: 推广开始时间戳。
         :type begin_time: Optional[int]
         :param end_time: 推广结束时间戳。
@@ -149,7 +158,7 @@ class ItemAPI(StoreAPI):
             "/channels/ec/league/item/headsupplier/batchadd",
             json=BatchAddHeadSupplierItemRequest(
                 headsupplier_appid=head_supplier_app_id,
-                list=list,
+                list=products,
                 begin_time=begin_time,
                 end_time=end_time,
                 is_forerver=is_forerver,
@@ -157,6 +166,7 @@ class ItemAPI(StoreAPI):
             result_processor=response_parser(BatchAddHeadSupplierItemResponse),
         )
 
+    @renamed_keywords(type="business_type")
     @validate_request
     async def get_item_list(
         self,
@@ -165,7 +175,7 @@ class ItemAPI(StoreAPI):
         page_index: Optional[int] = 1,
         product_id: Optional[int] = None,
         need_total_num: Optional[bool] = None,
-        type: Optional[int] = None,
+        business_type: Optional[int] = None,
     ) -> GetItemListResponse:
         """接口英文名：getitemlist
 
@@ -179,8 +189,8 @@ class ItemAPI(StoreAPI):
         :type product_id: Optional[int]
         :param need_total_num: 是否需要返回满足筛选条件的商品总数（填last_buffer后该值无效）。
         :type need_total_num: Optional[bool]
-        :param type: 业务类型。
-        :type type: Optional[int]
+        :param business_type: 业务类型。
+        :type business_type: Optional[int]
         :returns: GetItemListResponse 对象，包含 items、has_more、total_num。
         :rtype: GetItemListResponse
 
@@ -194,16 +204,17 @@ class ItemAPI(StoreAPI):
                 page_index=page_index,
                 product_id=product_id,
                 need_total_num=need_total_num,
-                type=type,
+                type=business_type,
             ).to_payload(),
             result_processor=response_parser(GetItemListResponse),
         )
 
+    @renamed_keywords(type="promotion_type")
     @validate_request
     async def upd_item(
         self,
         *,
-        type: int,
+        promotion_type: int,
         product_id: int,
         promotion_plan_id: int,
         operate_type: int,
@@ -214,8 +225,8 @@ class ItemAPI(StoreAPI):
 
         该接口用于更新联盟推广计划信息。
 
-        :param type: 获取商品推广类别。
-        :type type: int
+        :param promotion_type: 获取商品推广类别。
+        :type promotion_type: int
         :param product_id: 商品id，可从获取联盟商品推广列表接口中获取。
         :type product_id: int
         :param promotion_plan_id: 推广计划id。
@@ -242,7 +253,7 @@ class ItemAPI(StoreAPI):
             "POST",
             "/channels/ec/league/item/upd",
             json=UpdItemRequest(
-                type=type,
+                type=promotion_type,
                 product_id=product_id,
                 promotion_plan_id=promotion_plan_id,
                 operate_type=operate_type,

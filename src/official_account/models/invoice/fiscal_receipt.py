@@ -2,21 +2,21 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.official_account.models.invoice.auth import (
+from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import StatusResponse as StatusResponse
+from .auth import (
     GetTicketResponse as GetTicketResponse,
 )
-from wechat_sdk.official_account.models.invoice.auth import (
+from .auth import (
     InvoiceBizGetAuthDataResponse as InvoiceBizGetAuthDataResponse,
 )
-from wechat_sdk.official_account.models.invoice.platform import (
+from .platform import (
     InvoicePlatformGetPdfResponse as InvoicePlatformGetPdfResponse,
 )
-from wechat_sdk.official_account.models.invoice.platform import (
+from .platform import (
     InvoicePlatformSetPdfResponse as InvoicePlatformSetPdfResponse,
 )
-from wechat_sdk.official_account.models.invoice.platform import (
+from .platform import (
     SetInvoiceUrlResponse as SetInvoiceUrlResponse,
 )
 

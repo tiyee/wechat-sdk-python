@@ -1,13 +1,13 @@
 # Generated from src/miniapp/api/immediate_delivery/deliver_by_provider.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.immediate_delivery.deliver_by_provider import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.immediate_delivery.deliver_by_provider import (
     UpdateOrderRequest,
     UpdateOrderResponse,
 )
+from .._base import MiniAppAPI
 
 
 class DeliverByProviderAPI(MiniAppAPI):

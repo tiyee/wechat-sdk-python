@@ -3,7 +3,7 @@ from typing import Annotated, List, Optional, Union
 from pydantic import BeforeValidator, Field, model_validator
 from typing_extensions import Required
 
-from wechat_sdk.core.models import (
+from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
@@ -13,8 +13,8 @@ from wechat_sdk.core.models import (
     RequestObject,
     check_timestamp_span,
 )
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.store.models.shop._shared import (
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import (
     GetOrderOrderOrderDetailGreetingCardInfo,
     GetOrderOrderOrderDetailProductInfosCustomInfo,
     GetOrderOrderOrderDetailProductInfosSkuAttrs,

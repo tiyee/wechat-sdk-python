@@ -1,15 +1,14 @@
 """微信公众号 qr_code/shorten 接口。"""
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.qr_code.shorten import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.qr_code.shorten import (
     FetchShortenRequest,
     FetchShortenResponse,
     GenShortKeyRequest,
     GenShortKeyResponse,
 )
-
-from ...base_api import OfficialAccountAPI
 
 
 class ShortenAPI(OfficialAccountAPI):

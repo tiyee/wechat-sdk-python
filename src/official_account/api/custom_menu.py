@@ -1,8 +1,9 @@
 """微信公众号 custom_menu 接口。"""
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.custom_menu import (
+from ...core.request import JSON, renamed_keywords, validate_request
+from ...core.responses import response_parser
+from ..base_api import OfficialAccountAPI
+from ..models.custom_menu import (
     AddConditionalMenuRequest,
     AddConditionalMenuResponse,
     CreateCustomMenuRequest,
@@ -13,9 +14,6 @@ from wechat_sdk.official_account.models.custom_menu import (
     TryMatchMenuRequest,
     TryMatchMenuResponse,
 )
-
-from ...core.request import JSON
-from ..base_api import OfficialAccountAPI
 
 
 class CustomMenuAPI(OfficialAccountAPI):

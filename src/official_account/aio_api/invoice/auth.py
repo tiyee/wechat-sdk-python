@@ -3,10 +3,14 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.invoice.auth import (
+from ....core.request import (
+    JSON,
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ...models.invoice.auth import (
     GetTicketParams,
     GetTicketResponse,
     InvoiceBizGetAuthDataRequest,
@@ -19,19 +23,19 @@ from wechat_sdk.official_account.models.invoice.auth import (
     InvoiceBizSetAttrResponse,
     StatusResponse,
 )
-
-from ....core.request import JSON
+from .._base import OfficialAccountAPI
 
 
 class InvoiceAuthAPI(OfficialAccountAPI):
+    @renamed_keywords(type="ticket_type")
     @validate_request
-    async def get_ticket(self, *, type: str = "wx_card") -> GetTicketResponse:
+    async def get_ticket(self, *, ticket_type: str = "wx_card") -> GetTicketResponse:
         """接口英文名：getTicket
 
         该接口用于获取微信卡券签名所需的临时票据，用于发票授权。
 
-        :param type: ticket 类型，jsapi 为 js-sdk 凭证。
-        :type type: str
+        :param ticket_type: ticket 类型，jsapi 为 js-sdk 凭证。
+        :type ticket_type: str
         :returns: GetTicketResponse 对象，包含 ticket、expires_in。
         :rtype: GetTicketResponse
 
@@ -44,7 +48,7 @@ class InvoiceAuthAPI(OfficialAccountAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/ticket/getticket",
-            params=parse_query(GetTicketParams, {"type": type}),
+            params=parse_query(GetTicketParams, {"type": ticket_type}),
             result_processor=response_parser(GetTicketResponse),
         )
 
@@ -121,7 +125,7 @@ class InvoiceAuthAPI(OfficialAccountAPI):
 
 
 class AuthAPI(InvoiceAuthAPI):
-    @renamed_keywords(s_pappid="sp_app_id")
+    @renamed_keywords(type="authorization_type", s_pappid="sp_app_id")
     @validate_request
     async def invoice_biz_get_auth_url(
         self,
@@ -131,7 +135,7 @@ class AuthAPI(InvoiceAuthAPI):
         timestamp: int,
         source: str,
         ticket: str,
-        type: int,
+        authorization_type: int,
         *,
         redirect_url: Optional[str] = None,
     ) -> InvoiceBizGetAuthUrlResponse:
@@ -151,8 +155,8 @@ class AuthAPI(InvoiceAuthAPI):
         :type source: str
         :param ticket: 授权页ticket。
         :type ticket: str
-        :param type: 授权类型，0：开票授权，1：填写字段开票授权，2：领票授权。
-        :type type: int
+        :param authorization_type: 授权类型，0：开票授权，1：填写字段开票授权，2：领票授权。
+        :type authorization_type: int
         :param redirect_url: 授权成功后跳转页面。
         :type redirect_url: Optional[str]
         :returns: InvoiceBizGetAuthUrlResponse 对象中的 auth_url 表示授权链接。
@@ -173,7 +177,7 @@ class AuthAPI(InvoiceAuthAPI):
                 source=source,
                 redirect_url=redirect_url,
                 ticket=ticket,
-                type=type,
+                type=authorization_type,
             ).to_payload(),
             result_processor=response_parser(InvoiceBizGetAuthUrlResponse),
         )

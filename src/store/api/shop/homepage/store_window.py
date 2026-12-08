@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.homepage.store_window import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ....models.shop.homepage.store_window import (
     GetStoreWindowProductListRequest,
     GetStoreWindowProductListResponse,
     HideStoreWindowProductRequest,
@@ -11,6 +10,7 @@ from wechat_sdk.store.models.shop.homepage.store_window import (
     SetTopStoreWindowProductRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class StoreWindowAPI(StoreAPI):

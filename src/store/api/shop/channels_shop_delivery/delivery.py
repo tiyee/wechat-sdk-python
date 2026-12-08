@@ -1,15 +1,15 @@
 from typing import List
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.channels_shop_delivery.delivery import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.channels_shop_delivery.delivery import (
     DeliveryCompensationRequest,
     GetDeliveryCompanyListNewRequest,
     GetDeliveryCompanyListNewResponse,
     SendDeliveryRequest,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class DeliveryAPI(StoreAPI):

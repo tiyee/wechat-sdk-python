@@ -1,5 +1,4 @@
-from wechat_sdk.pay.v2._resource import V2Resource
-
+from ..._resource import V2Resource
 from .auth_code_to_open_id import AuthCodeToOpenIdAPI
 
 

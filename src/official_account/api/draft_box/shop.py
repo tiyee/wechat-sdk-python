@@ -1,13 +1,12 @@
 """微信公众号 draft_box/shop 接口。"""
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.draft_box.shop import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.draft_box.shop import (
     EcsGetProductCardInfoRequest,
     EcsGetProductCardInfoResponse,
 )
-
-from ...base_api import OfficialAccountAPI
 
 
 class ShopAPI(OfficialAccountAPI):

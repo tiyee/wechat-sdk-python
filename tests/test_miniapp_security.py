@@ -13,20 +13,20 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from wechat_sdk.core import WeChatAPIError
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.api.qr_code_link import QrCodeLinkAPI
-from wechat_sdk.miniapp.api.user_info import UserInfoAPI
-from wechat_sdk.miniapp.events import Callback
-from wechat_sdk.miniapp.exceptions import MiniAppNetworkError, MiniAppSystemError
+from wechat_sdk_python.core import WeChatAPIError
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.api.qr_code_link import QrCodeLinkAPI
+from wechat_sdk_python.miniapp.api.user_info import UserInfoAPI
+from wechat_sdk_python.miniapp.events import Callback
+from wechat_sdk_python.miniapp.exceptions import MiniAppNetworkError, MiniAppSystemError
 
 
 def b64(value):
     return base64.b64encode(value).decode()
 
 
-@pytest.fixture(scope="module")
-def keys():
+@pytest.fixture(scope="module", name="keys")
+def keys_fixture():
     return [
         rsa.generate_private_key(public_exponent=65537, key_size=2048) for _ in range(2)
     ]

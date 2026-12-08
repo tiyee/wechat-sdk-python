@@ -1,15 +1,8 @@
 # Generated from src/work/api/oa/oa.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.oa.approval import ApprovalAPI
-from wechat_sdk.work.aio_api.oa.calendar import CalendarAPI
-from wechat_sdk.work.aio_api.oa.journal import JournalAPI
-from wechat_sdk.work.aio_api.oa.meeting_room.meeting_room import MeetingRoomAPI
-from wechat_sdk.work.aio_api.oa.schedule import ScheduleAPI
-from wechat_sdk.work.aio_api.oa.vacation import VacationAPI
-from wechat_sdk.work.models.oa.oa import (
+from ....core.responses import response_parser
+from ...models.oa.oa import (
     ApplyEventBody,
     ApplyEventResponse,
     GetApprovalDetailBody,
@@ -19,6 +12,13 @@ from wechat_sdk.work.models.oa.oa import (
     GetTemplateDetailBody,
     GetTemplateDetailResponse,
 )
+from .. import WorkAPI
+from .approval import ApprovalAPI
+from .calendar import CalendarAPI
+from .journal import JournalAPI
+from .meeting_room.meeting_room import MeetingRoomAPI
+from .schedule import ScheduleAPI
+from .vacation import VacationAPI
 
 
 class OaAPI(WorkAPI):

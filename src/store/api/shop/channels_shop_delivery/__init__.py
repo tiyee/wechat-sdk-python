@@ -6,7 +6,7 @@ from .e_waybill import EWaybillAPI
 from .merchant import MerchantAPI
 
 if TYPE_CHECKING:
-    from wechat_sdk.store.client import StoreClient
+    from ....client import StoreClient
 
 
 class ChannelsShopDelivery:

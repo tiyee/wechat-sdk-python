@@ -1,10 +1,9 @@
 # Generated from src/store/api/supplier/delivery/electronic.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.supplier.delivery.electronic import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.supplier.delivery.electronic import (
     EWaybillAddSubOrderRequest,
     EWaybillAddSubOrderResponse,
     EWaybillBatchPrintOrderRequest,
@@ -37,6 +36,7 @@ from wechat_sdk.store.models.supplier.delivery.electronic import (
     GetPrintContentSupplierResponse,
     StatusResponse,
 )
+from ..._api import StoreAPI
 
 
 class ElectronicAPI(StoreAPI):

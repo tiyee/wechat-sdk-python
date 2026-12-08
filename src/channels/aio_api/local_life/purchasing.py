@@ -1,11 +1,11 @@
 # Generated from src/channels/api/local_life/purchasing.py by tools/generate_aio_api.py.
-from wechat_sdk.channels.aio_api._api import ChannelsAPI
-from wechat_sdk.channels.models.local_life.purchasing import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.local_life.purchasing import (
     GetOrderRequest,
     GetOrderResponse,
 )
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
+from .._api import ChannelsAPI
 
 
 class PurchasingAPI(ChannelsAPI):

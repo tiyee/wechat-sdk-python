@@ -1,9 +1,13 @@
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import JSON, PayResource, segment
-from wechat_sdk.pay.models.merchant_service.complaints_v2 import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ..._resource import JSON, PayResource, segment
+from ...models.merchant_service.complaints_v2 import (
     CompleteRequest,
     EmptyResponse,
     GetComplaintResponse,

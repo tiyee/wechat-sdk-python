@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/channels_shop_product/shop.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.channels_shop_product.shop import (
+from .....core.request import JSON, renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ....models.shop.channels_shop_product.shop import (
     AddProductRequest,
     AddProductResponse,
     AddProductThirdPartySourceRequest,
@@ -48,6 +47,7 @@ from wechat_sdk.store.models.shop.channels_shop_product.shop import (
     UpdateProductRequest,
     UpdateProductResponse,
 )
+from ..._api import StoreAPI
 
 
 class ShopAPI(StoreAPI):

@@ -1,8 +1,7 @@
 # Generated from src/miniapp/api/data_analysis/visit_trend.py by tools/generate_aio_api.py.
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.data_analysis.visit_trend import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.data_analysis.visit_trend import (
     GetDailyVisitTrendRequest,
     GetDailyVisitTrendResponse,
     GetMonthlyVisitTrendRequest,
@@ -10,6 +9,7 @@ from wechat_sdk.miniapp.models.data_analysis.visit_trend import (
     GetWeeklyVisitTrendRequest,
     GetWeeklyVisitTrendResponse,
 )
+from .._base import MiniAppAPI
 
 
 class VisitTrendAPI(MiniAppAPI):

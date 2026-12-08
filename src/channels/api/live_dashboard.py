@@ -1,12 +1,12 @@
-from wechat_sdk.channels.api._api import ChannelsAPI
-from wechat_sdk.channels.models.live_dashboard import (
+from ...core.request import validate_request
+from ...core.responses import response_parser
+from ..models.live_dashboard import (
     GetLiveDataRequest,
     GetLiveDataResponse,
     GetLiveListRequest,
     GetLiveListResponse,
 )
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
+from ._api import ChannelsAPI
 
 
 class LiveDashboardAPI(ChannelsAPI):

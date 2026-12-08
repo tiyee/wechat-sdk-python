@@ -1,9 +1,9 @@
 from typing import List, Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.weixin_express.freight import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.weixin_express.freight import (
     InsuranceFreightApplyPayRequest,
     InsuranceFreightApplyPayResponse,
     InsuranceFreightClaimRequest,

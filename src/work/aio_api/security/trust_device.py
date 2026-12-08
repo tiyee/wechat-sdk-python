@@ -1,10 +1,9 @@
 # Generated from src/work/api/security/trust_device.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.security.trust_device import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.security.trust_device import (
     ApproveBody,
     ApproveResponse,
     DeleteBody,
@@ -17,6 +16,7 @@ from wechat_sdk.work.models.security.trust_device import (
     RejectBody,
     RejectResponse,
 )
+from .. import WorkAPI
 
 
 class TrustDeviceAPI(WorkAPI):

@@ -1,15 +1,15 @@
 # Generated from src/miniapp/api/sec_center/sec_check.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.sec_center.sec_check import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.sec_center.sec_check import (
     MediaCheckAsyncRequest,
     MediaCheckAsyncResponse,
     MsgSecCheckRequest,
     MsgSecCheckResponse,
 )
+from .._base import MiniAppAPI
 
 
 class SecCheckAPI(MiniAppAPI):

@@ -1,15 +1,18 @@
 # Generated from src/work/api/open_hw/open_hw.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.open_hw.device import DeviceAPI
-from wechat_sdk.work.aio_api.open_hw.model import ModelAPI
-from wechat_sdk.work.models.credentials import DeviceTokenResponse, ModelTokenResponse
-from wechat_sdk.work.models.open_hw.open_hw import (
+from ....core.responses import response_parser
+from ...models.credentials import (
+    DeviceTokenResponse,
+    ModelTokenResponse,
+)
+from ...models.open_hw.open_hw import (
     GetDeviceSecretBody,
     GetDeviceSecretResponse,
 )
+from .. import WorkAPI
+from .device import DeviceAPI
+from .model import ModelAPI
 
 
 class OpenHwAPI(WorkAPI):

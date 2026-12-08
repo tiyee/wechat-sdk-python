@@ -1,16 +1,10 @@
 # Generated from src/work/api/kf/kf.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.kf.account import AccountAPI
-from wechat_sdk.work.aio_api.kf.customer import CustomerAPI
-from wechat_sdk.work.aio_api.kf.knowledge import KnowledgeAPI
-from wechat_sdk.work.aio_api.kf.service_state import ServiceStateAPI
-from wechat_sdk.work.aio_api.kf.servicer import ServicerAPI
-from wechat_sdk.work.models.kf.kf import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.kf.kf import (
     AddContactWayBody,
     AddContactWayResponse,
     GetCorpStatisticBody,
@@ -27,6 +21,12 @@ from wechat_sdk.work.models.kf.kf import (
     SyncMsgBody,
     SyncMsgResponse,
 )
+from .. import WorkAPI
+from .account import AccountAPI
+from .customer import CustomerAPI
+from .knowledge import KnowledgeAPI
+from .service_state import ServiceStateAPI
+from .servicer import ServicerAPI
 
 
 class KfAPI(WorkAPI):

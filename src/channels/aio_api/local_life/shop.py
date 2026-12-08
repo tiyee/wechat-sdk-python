@@ -1,8 +1,9 @@
 # Generated from src/channels/api/local_life/shop.py by tools/generate_aio_api.py.
 from typing import List, Optional, Union
 
-from wechat_sdk.channels.aio_api._api import ChannelsAPI
-from wechat_sdk.channels.models.local_life.shop import (
+from ....core.request import JSON, validate_request
+from ....core.responses import response_parser
+from ...models.local_life.shop import (
     AddLocalProductRequest,
     AddLocalProductResponse,
     CancelAuditProductRequest,
@@ -17,8 +18,7 @@ from wechat_sdk.channels.models.local_life.shop import (
     UpdateLocalAuditFreeRequest,
     UpdateLocalProductRequest,
 )
-from wechat_sdk.core.request import JSON, validate_request
-from wechat_sdk.core.responses import response_parser
+from .._api import ChannelsAPI
 
 
 class ShopAPI(ChannelsAPI):

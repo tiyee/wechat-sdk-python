@@ -12,13 +12,13 @@ import pytest
 from account_contracts import PNG, bind_route, mock_account, parts, response_data
 from pydantic import ValidationError
 
-from wechat_sdk.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
-from wechat_sdk.store import StoreClient
-from wechat_sdk.store.api.league_head_supplier import LeagueHeadSupplier
-from wechat_sdk.store.api.shop import Shop
-from wechat_sdk.store.api.supplier import Supplier
-from wechat_sdk.store.api.talent import Talent
-from wechat_sdk.store.exceptions import StoreAPIError, StoreSystemError
+from wechat_sdk_python.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
+from wechat_sdk_python.store import StoreClient
+from wechat_sdk_python.store.api.league_head_supplier import LeagueHeadSupplier
+from wechat_sdk_python.store.api.shop import Shop
+from wechat_sdk_python.store.api.supplier import Supplier
+from wechat_sdk_python.store.api.talent import Talent
+from wechat_sdk_python.store.exceptions import StoreAPIError, StoreSystemError
 
 TESTS = Path(__file__).parent
 ROUTES = [
@@ -54,7 +54,7 @@ def test_inventory_matches_public_methods_and_contracts():
 
     def walk(prefix, group):
         if isinstance(group, BaseWeChatAPI):
-            assert type(group).__module__ == f"wechat_sdk.store.api.{prefix}"
+            assert type(group).__module__ == f"wechat_sdk_python.store.api.{prefix}"
             for name, method in inspect.getmembers(group, inspect.ismethod):
                 if not name.startswith("_") and name == method.__name__:
                     yield f"{prefix}.{name}", inspect.getdoc(method)
@@ -529,7 +529,7 @@ def test_role_uses_its_accounts_credentials_for_quota(group):
 def test_store_quota_encryption_and_unsigned_response():
     from cryptography.hazmat.primitives.asymmetric import rsa
 
-    from wechat_sdk.store import APIEncryption
+    from wechat_sdk_python.store import APIEncryption
 
     app_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     platform_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -713,9 +713,11 @@ def test_shop_order_list_validates_time_ranges(ranges):
 
 
 def test_shop_and_supplier_share_category_models_and_keep_original_imports():
-    from wechat_sdk.store.models import category
-    from wechat_sdk.store.models.shop import channels_shop_category as shop
-    from wechat_sdk.store.models.supplier.supply import supply_category as supplier
+    from wechat_sdk_python.store.models import category
+    from wechat_sdk_python.store.models.shop import channels_shop_category as shop
+    from wechat_sdk_python.store.models.supplier.supply import (
+        supply_category as supplier,
+    )
 
     for role in (shop, supplier):
         assert role.GetAllCategoryResponse is category.GetAllCategoryResponse

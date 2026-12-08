@@ -1,10 +1,10 @@
 # Generated from src/pay/api/fund_app/mch_transfer/elec_sign.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, one_id, segment
-from wechat_sdk.pay.models.fund_app.mch_transfer.elec_sign import (
+from .....core.request import validate_request
+from .....core.responses import response_parser
+from ...._resource import PayResource, one_id, segment
+from ....models.fund_app.mch_transfer.elec_sign import (
     CreateReceiptRequest,
     CreateReceiptResponse,
     GetReceiptResponse,

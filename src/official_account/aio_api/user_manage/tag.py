@@ -3,10 +3,9 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.user_manage.tag import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.user_manage.tag import (
     BatchTaggingRequest,
     BatchUntaggingRequest,
     CreateTagRequest,
@@ -20,8 +19,7 @@ from wechat_sdk.official_account.models.user_manage.tag import (
     StatusResponse,
     UpdateTagRequest,
 )
-
-from ....core.request import JSON
+from .._base import OfficialAccountAPI
 
 
 class TagAPI(OfficialAccountAPI):

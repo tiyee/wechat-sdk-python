@@ -1,14 +1,14 @@
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import (
+from ....core.request import (
     JSON,
     parse_query,
     renamed_keywords,
     validate_request,
 )
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.cloud_base.others import (
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.cloud_base.others import (
     CloudBaseReportAPIRequest,
     CreateSendSmsTaskRequest,
     CreateSendSmsTaskResponse,
@@ -46,7 +46,7 @@ class OthersAPI(MiniAppAPI):
     ) -> StatusResponse:
         """接口英文名：cloudbaseReportAPI
 
-        该接口用于云开发上报接口。
+        该接口用于上报云开发活动的短信发送任务或 H5 页面打开事件。
 
         :param report_action: 上报动作，目前支持（sendSmsTask：发送短信；openH5：H5 打开）。
         :type report_action: str

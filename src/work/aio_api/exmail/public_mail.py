@@ -3,10 +3,9 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.exmail.public_mail import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.exmail.public_mail import (
     CreateBody,
     CreateResponse,
     DeleteAuthCodeBody,
@@ -19,6 +18,7 @@ from wechat_sdk.work.models.exmail.public_mail import (
     UpdateBody,
     UpdateResponse,
 )
+from .. import WorkAPI
 
 
 class PublicMailAPI(WorkAPI):
@@ -128,7 +128,9 @@ class PublicMailAPI(WorkAPI):
 
         该接口用于模糊搜索公共邮箱。
 
+        :param fuzzy: 搜索模式，1 表示模糊搜索，0 表示获取全部。
         :type fuzzy: int
+        :param email: 用于匹配公共邮箱的邮件地址。
         :type email: Optional[str]
         :returns: SearchResponse 对象，保留微信返回的业务字段。
         :rtype: SearchResponse

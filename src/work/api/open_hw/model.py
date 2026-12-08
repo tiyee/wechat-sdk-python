@@ -1,13 +1,13 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.open_hw.model import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.open_hw.model import (
     RegisterSnBody,
     RegisterSnResponse,
     UnregisterSnBody,
 )
+from .. import WorkAPI
 
 
 class ModelAPI(WorkAPI):

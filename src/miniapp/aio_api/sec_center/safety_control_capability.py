@@ -1,13 +1,13 @@
 # Generated from src/miniapp/api/sec_center/safety_control_capability.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.sec_center.safety_control_capability import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.sec_center.safety_control_capability import (
     GetUserRiskRankRequest,
     GetUserRiskRankResponse,
 )
+from .._base import MiniAppAPI
 
 
 class SafetyControlCapabilityAPI(MiniAppAPI):
@@ -42,7 +42,7 @@ class SafetyControlCapabilityAPI(MiniAppAPI):
         :type email_address: Optional[str]
         :param extended_info: 额外补充信息。
         :type extended_info: Optional[str]
-        :param is_test: 默认值false。
+        :param is_test: 是否进行测试调用，默认 False，按正式调用处理。
         :type is_test: Optional[bool]
         :param bank_card_no: 银行卡号。
         :type bank_card_no: Optional[str]

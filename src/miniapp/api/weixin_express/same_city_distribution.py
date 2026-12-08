@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.base_api import MiniAppAPI
-from wechat_sdk.miniapp.models.weixin_express.same_city_distribution import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...base_api import MiniAppAPI
+from ...models.weixin_express.same_city_distribution import (
     IntracityAddOrderRequest,
     IntracityAddOrderResponse,
     IntracityBalanceQueryRequest,
@@ -345,9 +345,9 @@ class SameCityDistributionAPI(MiniAppAPI):
     ) -> StatusResponse:
         """接口英文名：intracity_mocknotify
 
-        该接口用于模拟回调接口。
+        该接口用于模拟同城配送订单的状态变更通知。
 
-        :param order_status: 订单状态，详见其他说明订单状态列表。
+        :param order_status: 模拟通知中的同城配送订单状态，取值见本接口官方页面的“订单状态列表”。
         :type order_status: int
         :param wx_order_id: 微信订单号，可以单独使用wx_order_id。
         :type wx_order_id: Optional[str]

@@ -2,10 +2,10 @@ from typing import List, Optional, Union
 
 from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber
-from wechat_sdk.core.models import StatusResponse as StatusResponse
-from wechat_sdk.miniapp.models.mini_drama._shared import AuthorizeCopyrightResult
-from wechat_sdk.miniapp.models.mini_drama._shared import (
+from ....core.models import BaseRequest, BaseResponse, JSONNumber
+from ....core.models import StatusResponse as StatusResponse
+from ._shared import AuthorizeCopyrightResult
+from ._shared import (
     GetAuthorizedObjectsResponse as GetAuthorizedObjectsResponse,
 )
 

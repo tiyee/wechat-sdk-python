@@ -2,8 +2,13 @@ from typing import Optional
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, JSONNumber, JSONObject
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from .....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    JSONObject,
+)
+from .....core.models import StatusResponse as StatusResponse
 
 
 class GetClassificationTreeTreeLevel1Level2(BaseResponse):

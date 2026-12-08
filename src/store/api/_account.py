@@ -1,12 +1,11 @@
 from typing import Optional
 
-from wechat_sdk.core.request import (
+from ...core.request import (
     parse_query,
     validate_request,
 )
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models._account import (
+from ...core.responses import response_parser
+from ..models._account import (
     AccessTokenParams,
     AccessTokenResponse,
     ApiQuotaResponse,
@@ -20,6 +19,7 @@ from wechat_sdk.store.models._account import (
     StableAccessTokenBody,
     StatusResponse,
 )
+from ._api import StoreAPI
 
 
 class AccountAPI(StoreAPI):

@@ -1,10 +1,9 @@
 # Generated from src/official_account/api/we_data/news.py by tools/generate_aio_api.py.
 """微信公众号 we_data/news 接口。"""
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI
-from wechat_sdk.official_account.models.we_data.news import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.we_data.news import (
     GetArticleReadRequest,
     GetArticleReadResponse,
     GetArticleShareRequest,
@@ -26,6 +25,7 @@ from wechat_sdk.official_account.models.we_data.news import (
     GetUserShareRequest,
     GetUserShareResponse,
 )
+from .._base import OfficialAccountAPI
 
 
 class NewsAPI(OfficialAccountAPI):

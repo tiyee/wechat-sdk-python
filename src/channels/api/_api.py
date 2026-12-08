@@ -2,9 +2,8 @@
 
 from typing import TYPE_CHECKING, Any, Callable
 
-from wechat_sdk.core.responses import ResultT
-
 from ...core import BaseWeChatAPI
+from ...core.responses import ResultT
 
 if TYPE_CHECKING:
     from ..client import ChannelsClient as ChannelsClient

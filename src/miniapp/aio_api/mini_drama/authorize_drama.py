@@ -1,10 +1,9 @@
 # Generated from src/miniapp/api/mini_drama/authorize_drama.py by tools/generate_aio_api.py.
 from typing import List, Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.mini_drama.authorize_drama import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.mini_drama.authorize_drama import (
     AuthorizeDramaRequest,
     AuthorizeDramaResponse,
     DeauthorizeDramaRequest,
@@ -14,6 +13,7 @@ from wechat_sdk.miniapp.models.mini_drama.authorize_drama import (
     GetAuthorizeObjectsRequest,
     GetAuthorizeObjectsResponse,
 )
+from .._base import MiniAppAPI
 
 
 class AuthorizeDramaAPI(MiniAppAPI):

@@ -1,10 +1,9 @@
 # Generated from src/store/api/shop/supply.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import JSON, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.aio_api._api import StoreAPI
-from wechat_sdk.store.models.shop.supply import (
+from ....core.request import JSON, renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.shop.supply import (
     SupplyOrderGetRequest,
     SupplyOrderGetResponse,
     SupplyOrderListRequest,
@@ -12,6 +11,7 @@ from wechat_sdk.store.models.shop.supply import (
     SupplyOrderSearchRequest,
     SupplyOrderSearchResponse,
 )
+from .._api import StoreAPI
 
 
 class SupplyAPI(StoreAPI):
@@ -37,7 +37,7 @@ class SupplyAPI(StoreAPI):
             - end_time（数值，秒级时间戳（距离start_time不可超过7天））
 
         :type create_time_range: Optional[JSON]
-        :param status: 供货单状态，具体枚举值请参考下文。
+        :param status: 供货单状态，100 待发货、199 部分发货、200 已发货、300 已取消、400 已完成。
         :type status: Optional[int]
         :param supplier_app_id: 供货商appid。
         :type supplier_app_id: Optional[str]
@@ -107,7 +107,7 @@ class SupplyAPI(StoreAPI):
 
             - order_id（数值，订单号，非必填，可根据订单号反查供货单）
             - supplier_appid（str，供货商appid）
-            - status（数值，供货单状态，具体枚举值请参考下文）
+            - status（数值，供货单状态，100 待发货、199 部分发货、200 已发货、300 已取消、400 已完成）
             - create_time_range（对象，供货单创建时间范围）
             - waybill_id（str，运单号）
             - order_create_time_range（对象，订单下单时间范围）

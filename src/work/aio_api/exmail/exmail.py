@@ -1,12 +1,12 @@
 # Generated from src/work/api/exmail/exmail.py by tools/generate_aio_api.py.
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.exmail.account import AccountAPI
-from wechat_sdk.work.aio_api.exmail.app import AppAPI
-from wechat_sdk.work.aio_api.exmail.group import GroupAPI
-from wechat_sdk.work.aio_api.exmail.mail import MailAPI
-from wechat_sdk.work.aio_api.exmail.public_mail import PublicMailAPI
-from wechat_sdk.work.aio_api.exmail.user_option import UserOptionAPI
-from wechat_sdk.work.aio_api.exmail.vip import VipAPI
+from .. import WorkAPI
+from .account import AccountAPI
+from .app import AppAPI
+from .group import GroupAPI
+from .mail import MailAPI
+from .public_mail import PublicMailAPI
+from .user_option import UserOptionAPI
+from .vip import VipAPI
 
 
 class ExmailAPI(WorkAPI):

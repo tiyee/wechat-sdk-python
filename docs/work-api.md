@@ -2,7 +2,7 @@
 
 下表收录官方快照可见正文中的 828 个企业微信主域名 HTTP 路由。SDK 方法名和已声明的关键字参数使用蛇形命名。JSON 请求体的顶层字段以关键字参数传入，SDK 将它们转为对应接口的协议字段名，文件上传通过 `media=` 传入字节、文件对象或含文件名的元组。返回对象保留上游扩展字段，可用 `model_dump(exclude_unset=True)` 读取完整回包。[身份配置与调用示例](usage.md#企业微信)
 
-表中以 API 分组标识方法。例如，从 `wechat_sdk.work.api.message` 导入 `MessageAPI`，使用 `MessageAPI(client).send(...)` 调用 `message.send`。
+表中以 API 分组标识方法。例如，从 `wechat_sdk_python.work.api.message` 导入 `MessageAPI`，使用 `MessageAPI(client).send(...)` 调用 `message.send`。
 
 请求模型中标注为 `Required` 的 JSON 字段若缺失或为 `None`，SDK 会在发送前报告字段位置。已声明的 JSON 字段按其类型校验，嵌套字典和未声明的扩展字段保留调用方提供的协议拼写。发送应用消息须提交应用 ID、消息类型、对应消息内容以及成员、部门或标签中的至少一种接收对象。
 

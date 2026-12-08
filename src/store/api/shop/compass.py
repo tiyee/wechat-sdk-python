@@ -1,9 +1,8 @@
 from typing import Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.store.api._api import StoreAPI
-from wechat_sdk.store.models.shop.compass import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.shop.compass import (
     GetShopFinderAuthorizationListResponse,
     GetShopFinderListRequest,
     GetShopFinderListResponse,
@@ -24,6 +23,7 @@ from wechat_sdk.store.models.shop.compass import (
     GetShopSaleProfileDataRequest,
     GetShopSaleProfileDataResponse,
 )
+from .._api import StoreAPI
 
 
 class CompassAPI(StoreAPI):
@@ -254,9 +254,10 @@ class CompassAPI(StoreAPI):
             result_processor=response_parser(GetShopProductListResponse),
         )
 
+    @renamed_keywords(type="user_type")
     @validate_request
     def get_shop_sale_profile_data(
-        self, *, ds: str, type: int
+        self, *, ds: str, user_type: int
     ) -> GetShopSaleProfileDataResponse:
         """接口英文名：getshopsaleprofiledata
 
@@ -264,8 +265,8 @@ class CompassAPI(StoreAPI):
 
         :param ds: 日期，格式YYYYMMDD。
         :type ds: str
-        :param type: 用户类型。
-        :type type: int
+        :param user_type: 用户类型。
+        :type user_type: int
         :returns: GetShopSaleProfileDataResponse 对象，业务结果位于 data，其中的字段有 field_list。
         :rtype: GetShopSaleProfileDataResponse
 
@@ -274,6 +275,6 @@ class CompassAPI(StoreAPI):
         return self._request(
             "POST",
             "/channels/ec/compass/shop/sale/profile/data/get",
-            json=GetShopSaleProfileDataRequest(ds=ds, type=type).to_payload(),
+            json=GetShopSaleProfileDataRequest(ds=ds, type=user_type).to_payload(),
             result_processor=response_parser(GetShopSaleProfileDataResponse),
         )

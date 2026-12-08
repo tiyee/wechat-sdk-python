@@ -1,15 +1,15 @@
 # Generated from src/miniapp/api/b2b/notify.py by tools/generate_aio_api.py.
 from typing import Any, List, Optional
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.b2b.notify import (
+from ....core.request import renamed_keywords, validate_request
+from ....core.responses import response_parser
+from ...models.b2b.notify import (
     GetRetailMessageListRequest,
     GetRetailMessageListResponse,
     RetailNotifyBusinessRequest,
     StatusResponse,
 )
+from .._base import MiniAppAPI
 
 
 class NotifyAPI(MiniAppAPI):
@@ -51,10 +51,11 @@ class NotifyAPI(MiniAppAPI):
             result_processor=response_parser(GetRetailMessageListResponse),
         )
 
+    @renamed_keywords(type="notification_type")
     @validate_request
     async def retail_notify_business(
         self,
-        type: int,
+        notification_type: int,
         to_user_list: List[Any],
         *,
         content: Optional[str] = None,
@@ -63,8 +64,8 @@ class NotifyAPI(MiniAppAPI):
 
         该接口用于模板消息列表及下发。
 
-        :param type: 枚举值参考B2b门店助手模板消息汇总列表。
-        :type type: int
+        :param notification_type: 枚举值参考B2b门店助手模板消息汇总列表。
+        :type notification_type: int
         :param to_user_list: 门店负责人openid列表，最多一次发送200个openid。
         :type to_user_list: List[Any]
         :param content: 消息内容，为json格式的字符串，不同类型对应的字符串示例见模板列表。
@@ -81,7 +82,7 @@ class NotifyAPI(MiniAppAPI):
             "POST",
             "/wxa/business/retailnotifybusiness",
             json=RetailNotifyBusinessRequest(
-                type=type, to_user_list=to_user_list, content=content
+                type=notification_type, to_user_list=to_user_list, content=content
             ).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

@@ -1,9 +1,8 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.meeting.advanced_layout import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.meeting.advanced_layout import (
     AddBody,
     AddResponse,
     ApplyBody,
@@ -14,6 +13,7 @@ from wechat_sdk.work.models.meeting.advanced_layout import (
     ListResponse,
     UpdateBody,
 )
+from .. import WorkAPI
 
 
 class AdvancedLayoutAPI(WorkAPI):

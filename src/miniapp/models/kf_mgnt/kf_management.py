@@ -2,8 +2,8 @@ from typing import Annotated, List, Optional, Union
 
 from pydantic import Field, model_validator
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse, text_width
-from wechat_sdk.core.models import StatusResponse as StatusResponse
+from ....core.models import BaseRequest, BaseResponse, text_width
+from ....core.models import StatusResponse as StatusResponse
 
 
 class GetBusinessBusinessInfo(BaseResponse):

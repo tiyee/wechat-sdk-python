@@ -1,11 +1,10 @@
 # Generated from src/work/api/batch.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.batch import (
+from ...core.request import renamed_keywords
+from ...core.responses import response_parser
+from .._field_names import wire_body
+from ..models.batch import (
     GetResultResponse,
     InviteBody,
     InviteResponse,
@@ -20,6 +19,7 @@ from wechat_sdk.work.models.batch import (
     UserIdToOpenUserIdBody,
     UserIdToOpenUserIdResponse,
 )
+from . import WorkAPI
 
 
 class BatchAPI(WorkAPI):
@@ -29,6 +29,7 @@ class BatchAPI(WorkAPI):
 
         该接口用于获取异步任务结果。
 
+        :param job_id: 提交任务时接口返回的任务 ID。
         :type job_id: str
         :returns: GetResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetResultResponse
@@ -70,6 +71,7 @@ class BatchAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[OpenUserIdToUserIdBody]
+
         代开发应用、第三方应用暂不支持此接口。
 
         :returns: OpenUserIdToUserIdResponse 对象，保留微信返回的业务字段。
@@ -155,6 +157,7 @@ class BatchAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[UserIdToOpenUserIdBody]
+
         自建应用暂不支持此接口。
 
         :returns: UserIdToOpenUserIdResponse 对象，保留微信返回的业务字段。

@@ -1,11 +1,9 @@
 # Generated from src/work/api/ai_bot/ai_bot.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import StatusResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.ai_bot.topic import TopicAPI
-from wechat_sdk.work.models.ai_bot.ai_bot import (
+from ....core.models import StatusResponse
+from ....core.responses import response_parser
+from ...models.ai_bot.ai_bot import (
     GetCompatSyncResponse,
     ResponseBody,
     SetCompatSyncBody,
@@ -15,7 +13,9 @@ from wechat_sdk.work.models.ai_bot.ai_bot import (
     UploadMediaInitBody,
     UploadMediaInitResponse,
 )
-from wechat_sdk.work.models.credentials import BotTokenResponse
+from ...models.credentials import BotTokenResponse
+from .. import WorkAPI
+from .topic import TopicAPI
 
 
 class AiBotAPI(WorkAPI):
@@ -66,6 +66,7 @@ class AiBotAPI(WorkAPI):
 
         该接口用于使用响应码主动回复机器人消息。
 
+        :param response_code: 机器人收到消息时取得的响应码，用于回复该消息。
         :type response_code: str
         :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[ResponseBody]

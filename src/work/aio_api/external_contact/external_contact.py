@@ -3,29 +3,11 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.core.request import renamed_keywords
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work._field_names import wire_body
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.aio_api.external_contact.batch import BatchAPI
-from wechat_sdk.work.aio_api.external_contact.customer_acquisition import (
-    CustomerAcquisitionAPI,
-)
-from wechat_sdk.work.aio_api.external_contact.customer_acquisition_app import (
-    CustomerAcquisitionAppAPI,
-)
-from wechat_sdk.work.aio_api.external_contact.customer_strategy import (
-    CustomerStrategyAPI,
-)
-from wechat_sdk.work.aio_api.external_contact.group_chat import GroupChatAPI
-from wechat_sdk.work.aio_api.external_contact.group_welcome_template import (
-    GroupWelcomeTemplateAPI,
-)
-from wechat_sdk.work.aio_api.external_contact.message import MessageAPI
-from wechat_sdk.work.aio_api.external_contact.moment_strategy import MomentStrategyAPI
-from wechat_sdk.work.aio_api.external_contact.resigned import ResignedAPI
-from wechat_sdk.work.models.external_contact.external_contact import (
+from ....core.models import JSONValue, StatusResponse
+from ....core.request import renamed_keywords
+from ....core.responses import response_parser
+from ..._field_names import wire_body
+from ...models.external_contact.external_contact import (
     AddContactWayBody,
     AddContactWayResponse,
     AddCorpTagBody,
@@ -135,6 +117,26 @@ from wechat_sdk.work.models.external_contact.external_contact import (
     UpdatePendingSubsciberBody,
     UpdateProductAlbumBody,
 )
+from .. import WorkAPI
+from .batch import BatchAPI
+from .customer_acquisition import (
+    CustomerAcquisitionAPI,
+)
+from .customer_acquisition_app import (
+    CustomerAcquisitionAppAPI,
+)
+from .customer_strategy import (
+    CustomerStrategyAPI,
+)
+from .group_chat import GroupChatAPI
+from .group_welcome_template import (
+    GroupWelcomeTemplateAPI,
+)
+from .message import MessageAPI
+from .moment_strategy import (
+    MomentStrategyAPI,
+)
+from .resigned import ResignedAPI
 
 
 class ExternalContactAPI(WorkAPI):
@@ -747,6 +749,7 @@ class ExternalContactAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[FromServiceExternalUserIdBody]
+
         代开发应用、第三方应用暂不支持此接口。
 
         :returns: FromServiceExternalUserIdResponse 对象，保留微信返回的业务字段。
@@ -770,7 +773,9 @@ class ExternalContactAPI(WorkAPI):
 
         该接口用于获取客户详情。
 
+        :param external_user_id: 要查询的外部联系人 ID。
         :type external_user_id: str
+        :param cursor: 翻页游标，首次查询可省略，续页传上次返回的 next_cursor。
         :type cursor: Optional[str]
         :returns: GetResponse 对象，保留微信返回的业务字段。
         :rtype: GetResponse
@@ -1055,6 +1060,7 @@ class ExternalContactAPI(WorkAPI):
 
         该接口用于获取任务创建结果。
 
+        :param job_id: 提交任务时接口返回的任务 ID。
         :type job_id: str
         :returns: GetMomentTaskResultResponse 对象，保留微信返回的业务字段。
         :rtype: GetMomentTaskResultResponse
@@ -1077,6 +1083,7 @@ class ExternalContactAPI(WorkAPI):
 
         :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
         :type fields: Unpack[GetNewExternalUserIdBody]
+
         自建应用暂不支持此接口。
 
         :returns: GetNewExternalUserIdResponse 对象，保留微信返回的业务字段。
@@ -1256,6 +1263,7 @@ class ExternalContactAPI(WorkAPI):
 
         该接口用于获取客户列表。
 
+        :param user_id: 要获取客户列表的企业成员 UserID。
         :type user_id: str
         :returns: ListResponse 对象，保留微信返回的业务字段。
         :rtype: ListResponse

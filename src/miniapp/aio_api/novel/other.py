@@ -1,13 +1,13 @@
 # Generated from src/miniapp/api/novel/other.py by tools/generate_aio_api.py.
 from typing import Any, List
 
-from wechat_sdk.core.request import validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.novel.other import (
+from ....core.request import validate_request
+from ....core.responses import response_parser
+from ...models.novel.other import (
     NovelReaderSetRecmdNovelRequest,
     StatusResponse,
 )
+from .._base import MiniAppAPI
 
 
 class OtherAPI(MiniAppAPI):

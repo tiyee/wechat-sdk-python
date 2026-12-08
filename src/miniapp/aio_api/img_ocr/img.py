@@ -1,15 +1,15 @@
 # Generated from src/miniapp/api/img_ocr/img.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import File, fields, parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp.aio_api._base import MiniAppAPI
-from wechat_sdk.miniapp.models.img_ocr.img import (
+from ....core.request import File, fields, parse_query, validate_request
+from ....core.responses import response_parser
+from ...models.img_ocr.img import (
     ImageUrlParams,
     ImgAiCropResponse,
     ImgQrCodeResponse,
     ImgSuperResolutionResponse,
 )
+from .._base import MiniAppAPI
 
 
 class ImgAPI(MiniAppAPI):

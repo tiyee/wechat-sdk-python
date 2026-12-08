@@ -5,23 +5,23 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-from wechat_sdk.work import (
+from wechat_sdk_python.work import (
     WorkClient,
     WorkCustomizedClient,
     WorkHardwareClient,
     WorkProviderClient,
     WorkThirdPartyClient,
 )
-from wechat_sdk.work.api.agent import AgentAPI
-from wechat_sdk.work.api.auth import AuthAPI
-from wechat_sdk.work.api.corp_group.corp_group import CorpGroupAPI
-from wechat_sdk.work.api.id_convert.id_convert import IdConvertAPI
-from wechat_sdk.work.api.meeting.meeting import MeetingAPI
-from wechat_sdk.work.api.mini_program import MiniProgramAPI
-from wechat_sdk.work.api.open_hw.open_hw import OpenHwAPI
-from wechat_sdk.work.api.pay_tool import PayToolAPI
-from wechat_sdk.work.api.service.service import ServiceAPI
-from wechat_sdk.work.exceptions import WorkAPIError, WorkNetworkError
+from wechat_sdk_python.work.api.agent import AgentAPI
+from wechat_sdk_python.work.api.auth import AuthAPI
+from wechat_sdk_python.work.api.corp_group.corp_group import CorpGroupAPI
+from wechat_sdk_python.work.api.id_convert.id_convert import IdConvertAPI
+from wechat_sdk_python.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk_python.work.api.mini_program import MiniProgramAPI
+from wechat_sdk_python.work.api.open_hw.open_hw import OpenHwAPI
+from wechat_sdk_python.work.api.pay_tool import PayToolAPI
+from wechat_sdk_python.work.api.service.service import ServiceAPI
+from wechat_sdk_python.work.exceptions import WorkAPIError, WorkNetworkError
 
 
 @pytest.mark.parametrize(
@@ -149,7 +149,7 @@ def test_invoices_only_use_the_provider_credential():
 
 def test_downstream_exchange_keeps_application_tokens_separate(monkeypatch):
     now = [1000]
-    monkeypatch.setattr("wechat_sdk.work._session.time", lambda: now[0])
+    monkeypatch.setattr("wechat_sdk_python.work._session.time", lambda: now[0])
     exchanges = Counter()
 
     def handle(req):

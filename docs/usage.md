@@ -4,13 +4,13 @@
 
 | 微信业务 | 导入方式 |
 | --- | --- |
-| 小程序 | `from wechat_sdk.miniapp import MiniAppClient` |
-| 公众号（订阅号、服务号） | `from wechat_sdk.official_account import OfficialAccountClient` |
-| 微信小店 | `from wechat_sdk.store import StoreClient` |
-| 视频号 | `from wechat_sdk.channels import ChannelsClient` |
-| 企业微信 | `from wechat_sdk.work import WorkClient, WorkCustomizedClient, WorkThirdPartyClient, WorkProviderClient` |
-| 微信支付 | `from wechat_sdk.pay import PayV2Client, PayV3Client` |
-| x402 支付 | `from wechat_sdk.pay.aipay import X402Client` |
+| 小程序 | `from wechat_sdk_python.miniapp import MiniAppClient` |
+| 公众号（订阅号、服务号） | `from wechat_sdk_python.official_account import OfficialAccountClient` |
+| 微信小店 | `from wechat_sdk_python.store import StoreClient` |
+| 视频号 | `from wechat_sdk_python.channels import ChannelsClient` |
+| 企业微信 | `from wechat_sdk_python.work import WorkClient, WorkCustomizedClient, WorkThirdPartyClient, WorkProviderClient` |
+| 微信支付 | `from wechat_sdk_python.pay import PayV2Client, PayV3Client` |
+| x402 支付 | `from wechat_sdk_python.pay.aipay import X402Client` |
 
 每个客户端对应一个调用账号。业务 API 从对应模块导入，构造时传入该账号的 Client。小程序、公众号、视频号和微信小店使用该账号的 `app_id` 和 `secret_id` 初始化。首次调用需要全局凭据的接口时，客户端自动获取并缓存 `access_token`，在临近到期时续取。需要读取当前凭据时，调用 `client.get_access_token()`。
 
@@ -18,9 +18,9 @@
 
 通过 `token_store.set("access_token", token)` 注入外部凭据时，每个账号应使用独立的存储命名空间。仅依赖外部供证的应用需要在失效后写入新 token。跨进程共享自定义存储时，可实现 `discard_if_equal(key, value)` 原子比较并删除旧值，避免延迟到达的错误响应清除新凭据。仅实现 `get` 和 `set` 的存储也可使用，SDK 会比对当前值并写入空字符串表示失效。
 
-旧版调用 `client.notify.template.send_template_message(...)` 的代码，需要从 `wechat_sdk.official_account.api.notify.template` 导入 `TemplateAPI`，再调用 `TemplateAPI(client).send_template_message(...)`。同一账号可以在多个 API 实例间复用连接池和凭据缓存。直接导入模型类的代码也需要使用新的大驼峰类名。接口文档首行保留微信官方英文名。企业微信应用消息使用 `to_user`、`msg_type` 等 Python 关键字，SDK 将它们序列化为 `touser`、`msgtype`。旧版关键字仍可使用。直接调用 `client.request()` 或传入嵌套字典时，使用微信协议字段名。
+旧版调用 `client.notify.template.send_template_message(...)` 的代码，需要从 `wechat_sdk_python.official_account.api.notify.template` 导入 `TemplateAPI`，再调用 `TemplateAPI(client).send_template_message(...)`。同一账号可以在多个 API 实例间复用连接池和凭据缓存。直接导入模型类的代码也需要使用新的大驼峰类名。接口文档首行保留微信官方英文名。企业微信应用消息使用 `to_user`、`msg_type` 等 Python 关键字，SDK 将它们序列化为 `touser`、`msgtype`。旧版关键字仍可使用。直接调用 `client.request()` 或传入嵌套字典时，使用微信协议字段名。
 
-直接从 `api` 或 `models` 导入的代码也需要更新模块路径。例如，视频号直播看板使用 `from wechat_sdk.channels.api.live_dashboard import LiveDashboardAPI`，小店会员模型使用 `from wechat_sdk.store.models.shop.wxa_member.shop import V3GetWxaInfoResponse`。
+直接从 `api` 或 `models` 导入的代码也需要更新模块路径。例如，视频号直播看板使用 `from wechat_sdk_python.channels.api.live_dashboard import LiveDashboardAPI`，小店会员模型使用 `from wechat_sdk_python.store.models.shop.wxa_member.shop import V3GetWxaInfoResponse`。
 
 ## 企业微信
 
@@ -38,10 +38,10 @@
 ```python
 from os import environ
 
-from wechat_sdk.work import WorkClient, WorkProviderClient, WorkThirdPartyClient
-from wechat_sdk.work.api.hr import HrAPI
-from wechat_sdk.work.api.license import LicenseAPI
-from wechat_sdk.work.api.user import UserAPI
+from wechat_sdk_python.work import WorkClient, WorkProviderClient, WorkThirdPartyClient
+from wechat_sdk_python.work.api.hr import HrAPI
+from wechat_sdk_python.work.api.license import LicenseAPI
+from wechat_sdk_python.work.api.user import UserAPI
 
 with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as app:
     member = UserAPI(app).get(user_id="zhangsan")
@@ -71,7 +71,7 @@ with WorkProviderClient(
 上游企业调用共享应用时，先用目标企业的 `corp_id` 和应用 `agent_id` 取得绑定该应用的 Client。`business_type=1` 表示上下游企业，默认值 0 表示企业互联或局校互联。派生 Client 按需获取并续取独立的下游凭据，可在上游 Client 的连接关闭前复用。
 
 ```python
-from wechat_sdk.work.api.mini_program import MiniProgramAPI
+from wechat_sdk_python.work.api.mini_program import MiniProgramAPI
 
 with WorkClient(app_id=upstream_corp_id, secret_id=app_secret) as upstream:
     downstream = upstream.for_downstream(
@@ -89,7 +89,7 @@ with WorkClient(app_id=upstream_corp_id, secret_id=app_secret) as upstream:
 `media.get(media_id=...)` 默认返回文件字节。分块下载时可传 `with_metadata=True`，获得响应状态、响应头和本次内容。HTTP 206 的 `Content-Range` 包含本片末字节位置和文件总长度，末位置加一等于总长度时即为最后一片。
 
 ```python
-from wechat_sdk.work.api.media.media import MediaAPI
+from wechat_sdk_python.work.api.media.media import MediaAPI
 
 part = MediaAPI(app).get(
     media_id=media_id, byte_range="bytes=0-65535", with_metadata=True
@@ -112,9 +112,9 @@ from os import environ
 
 from pydantic import Field
 
-from wechat_sdk.core.models import BaseRequest, BaseResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account import OfficialAccountClient
+from wechat_sdk_python.core.models import BaseRequest, BaseResponse
+from wechat_sdk_python.core.responses import response_parser
+from wechat_sdk_python.official_account import OfficialAccountClient
 
 
 class UserTagsRequest(BaseRequest):
@@ -147,8 +147,8 @@ with OfficialAccountClient(
 ```python
 from os import environ
 
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.api.user_login import UserLoginAPI
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.api.user_login import UserLoginAPI
 
 with MiniAppClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
@@ -187,9 +187,9 @@ with MiniAppClient(
 ```python
 from os import environ
 
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.messages import TextMessage
-from wechat_sdk.official_account.replies import TextReply
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.messages import TextMessage
+from wechat_sdk_python.official_account.replies import TextReply
 
 client = OfficialAccountClient(
     callback_token=environ["WECHAT_CALLBACK_TOKEN"],
@@ -237,7 +237,7 @@ GET 成功时以 HTTP 200 原样写回返回的字节。POST 传入原始请求�
 
 `incoming.message` 通过蛇形属性访问微信推送的字段。普通消息通过 `official_account.messages` 下的文本、图片、语音、视频、小视频、地理位置和链接类型分派。事件类型位于 `official_account.events`。扫码关注属于 `ScanSubscribeEvent`（也是 `SubscribeEvent`），通过 `.scene` 取得去掉 `qrscene_` 前缀的值。已关注用户扫码属于 `ScanEvent`，场景值在 `event_key`。菜单图片通过 `send_pics_info.pic_list.item` 读取，一张图也返回列表。未知事件可读取 `EventMessage.event`，通过 `model_dump(exclude_unset=True)` 取得推送字段。[普通消息](https://developers.weixin.qq.com/doc/service/guide/product/message/Receiving_standard_messages.html) · [事件推送](https://developers.weixin.qq.com/doc/service/guide/product/message/Receiving_event_pushes.html) · [菜单事件](https://developers.weixin.qq.com/doc/service/guide/product/menu/Custom_Menu_Push_Events.html)
 
-从 `wechat_sdk.official_account.replies` 导入回复类型，构造后传给 `callback.reply(incoming, reply)`。
+从 `wechat_sdk_python.official_account.replies` 导入回复类型，构造后传给 `callback.reply(incoming, reply)`。
 
 | 回复内容 | 构造示例 |
 | --- | --- |
@@ -261,8 +261,8 @@ GET 成功时以 HTTP 200 原样写回返回的字节。POST 传入原始请求�
 ```python
 from os import environ
 
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.api.notify.template import TemplateAPI
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.api.notify.template import TemplateAPI
 
 with OfficialAccountClient(
     app_id=environ["WECHAT_APP_ID"], secret_id=environ["WECHAT_APP_SECRET"]
@@ -290,8 +290,8 @@ with OfficialAccountClient(
 ```python
 from os import environ
 
-from wechat_sdk.store import StoreClient
-from wechat_sdk.store.api.talent.order import OrderAPI
+from wechat_sdk_python.store import StoreClient
+from wechat_sdk_python.store.api.talent.order import OrderAPI
 
 with StoreClient(
     app_id=environ["WECHAT_TALENT_APP_ID"],
@@ -316,9 +316,9 @@ with StoreClient(
 ```python
 from os import environ
 
-from wechat_sdk.pay import PayV3Client
-from wechat_sdk.pay.api.transactions import TransactionsAPI
-from wechat_sdk.pay.sign import MerchantCredential, PlatformCredential
+from wechat_sdk_python.pay import PayV3Client
+from wechat_sdk_python.pay.api.transactions import TransactionsAPI
+from wechat_sdk_python.pay.sign import MerchantCredential, PlatformCredential
 
 merchant = MerchantCredential.from_pem_files(
     "1230000109", "apiclient_cert.pem", "apiclient_key.pem"
@@ -343,7 +343,7 @@ with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as cli
 
 结构化响应可通过属性读取，也可用 `result.model_dump(exclude_unset=True)` 导出微信实际返回的字段。声明返回 `StatusResponse` 的操作接口在成功时返回该对象。下载小程序码、素材等文件时可直接读取返回的 `bytes`。
 
-微信拒绝业务请求时，客户端直接抛出当前模块的异常，即使 HTTP 状态为 200。比如小程序登录失败可捕获 `wechat_sdk.miniapp.exceptions.MiniAppAPIError`，支付 V3 请求失败可捕获 `wechat_sdk.pay.exceptions.PayAPIError`。两者都提供 `err_code`、`err_msg` 和原始 HTTP 响应 `response`。可从 `wechat_sdk` 导入以下异常类型，或用 `ClientException` 统一捕获客户端异常。
+微信拒绝业务请求时，客户端直接抛出当前模块的异常，即使 HTTP 状态为 200。比如小程序登录失败可捕获 `wechat_sdk_python.miniapp.exceptions.MiniAppAPIError`，支付 V3 请求失败可捕获 `wechat_sdk_python.pay.exceptions.PayAPIError`。两者都提供 `err_code`、`err_msg` 和原始 HTTP 响应 `response`。可从 `wechat_sdk_python` 导入以下异常类型，或用 `ClientException` 统一捕获客户端异常。
 
 | 异常 | 调用方可用的信息和处理方式 |
 | --- | --- |
@@ -360,7 +360,7 @@ with PayV3Client(app_id="wx...", merchant=merchant, platforms=[platform]) as cli
 小程序、视频号和微信小店在创建业务 Client 时可通过 `encryption` 配置服务通信加密。下例中的 `aes_key` 为 Base64 解码后的 32 字节密钥，`app_private_key` 和 `platform_public_key` 为 RSA 密钥对象。
 
 ```python
-from wechat_sdk.miniapp.api.user_info.phone_number import PhoneNumberAPI
+from wechat_sdk_python.miniapp.api.user_info.phone_number import PhoneNumberAPI
 
 with MiniAppClient(
     app_id=app_id,

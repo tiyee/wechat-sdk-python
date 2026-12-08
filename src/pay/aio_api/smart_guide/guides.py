@@ -1,10 +1,14 @@
 # Generated from src/pay/api/smart_guide/guides.py by tools/generate_aio_api.py.
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, segment
-from wechat_sdk.pay.models.smart_guide.guides import (
+from ....core.request import (
+    parse_query,
+    renamed_keywords,
+    validate_request,
+)
+from ....core.responses import response_parser
+from ..._resource import PayResource, segment
+from ...models.smart_guide.guides import (
     AssignRequest,
     CreateGuideRequest,
     CreateGuideResponse,
@@ -36,7 +40,7 @@ class GuidesAPI(PayResource):
         :type store_id: int
         :param user_id: 企业微信的员工ID。
         :type user_id: Optional[str]
-        :param mobile: 手机号码。
+        :param mobile: 手机号码。传入明文，由 Client 加密后发送。
         :type mobile: Optional[str]
         :param work_id: 工号。
         :type work_id: Optional[str]
@@ -92,9 +96,9 @@ class GuidesAPI(PayResource):
         :type store_id: int
         :param user_id: 企业微信的员工ID。
         :type user_id: str
-        :param name: 企业微信的员工姓名。
+        :param name: 企业微信的员工姓名。传入明文，由 Client 加密后发送。
         :type name: str
-        :param mobile: 手机号码。
+        :param mobile: 手机号码。传入明文，由 Client 加密后发送。
         :type mobile: str
         :param qr_code: 员工个人二维码URL。
         :type qr_code: str
@@ -143,9 +147,9 @@ class GuidesAPI(PayResource):
 
         :param guide_id: 服务人员ID。
         :type guide_id: str
-        :param name: 服务人员姓名。
+        :param name: 服务人员姓名。传入明文，由 Client 加密后发送。
         :type name: Optional[str]
-        :param mobile: 服务人员手机号码。
+        :param mobile: 服务人员手机号码。传入明文，由 Client 加密后发送。
         :type mobile: Optional[str]
         :param qr_code: 服务人员二维码URL。
         :type qr_code: Optional[str]

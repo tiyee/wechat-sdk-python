@@ -2,9 +2,10 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.base import (
+from ...core.request import parse_query, validate_request
+from ...core.responses import response_parser
+from ..base_api import OfficialAccountAPI
+from ..models.base import (
     AccessTokenParams,
     AccessTokenResponse,
     CallbackCheckRequest,
@@ -12,8 +13,6 @@ from wechat_sdk.official_account.models.base import (
     ServerIPResponse,
     StableAccessTokenBody,
 )
-
-from ..base_api import OfficialAccountAPI
 
 
 class BaseAPI(OfficialAccountAPI):

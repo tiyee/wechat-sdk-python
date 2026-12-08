@@ -1,11 +1,13 @@
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from wechat_sdk.core.models import JSONValue, StatusResponse
-from wechat_sdk.work.models.credentials import (
+from ....core.models import JSONValue, StatusResponse
+from ..credentials import (
     DeviceTokenResponse as DeviceTokenResponse,
 )
-from wechat_sdk.work.models.credentials import ModelTokenResponse as ModelTokenResponse
+from ..credentials import (
+    ModelTokenResponse as ModelTokenResponse,
+)
 
 
 class GetDeviceSecretBody(TypedDict, total=False):

@@ -1,9 +1,8 @@
 # Generated from src/work/api/service/contact.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.service.contact import (
+from ....core.responses import response_parser
+from ...models.service.contact import (
     BatchSearchBody,
     BatchSearchResponse,
     IdTranslateBody,
@@ -13,6 +12,7 @@ from wechat_sdk.work.models.service.contact import (
     SortBody,
     SortResponse,
 )
+from .. import WorkAPI
 
 
 class ContactAPI(WorkAPI):

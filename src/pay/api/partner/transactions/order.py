@@ -1,9 +1,9 @@
 from typing import Optional
 
-from wechat_sdk.core.request import renamed_keywords, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.pay._resource import PayResource, one_id, segment
-from wechat_sdk.pay.models.partner.transactions.order import (
+from .....core.request import renamed_keywords, validate_request
+from .....core.responses import response_parser
+from ...._resource import PayResource, one_id, segment
+from ....models.partner.transactions.order import (
     EmptyResponse,
     PartnerMerchants,
     PartnerOrderResponse,

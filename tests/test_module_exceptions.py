@@ -1,42 +1,46 @@
 import httpx
 import pytest
 
-from wechat_sdk import (
+from wechat_sdk_python import (
     ClientException,
     WeChatBusinessError,
     WeChatNetworkError,
     WeChatSystemError,
     WeChatTransportError,
 )
-from wechat_sdk.channels import ChannelsClient
-from wechat_sdk.channels.exceptions import (
+from wechat_sdk_python.channels import ChannelsClient
+from wechat_sdk_python.channels.exceptions import (
     ChannelsAPIError,
     ChannelsSystemError,
     ChannelsTransportError,
 )
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.api.ad import AdAPI
-from wechat_sdk.miniapp.api.city_service import CityServiceAPI
-from wechat_sdk.miniapp.api.immediate_delivery import ImmediateDeliveryAPI
-from wechat_sdk.miniapp.exceptions import (
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.api.ad import AdAPI
+from wechat_sdk_python.miniapp.api.city_service import CityServiceAPI
+from wechat_sdk_python.miniapp.api.immediate_delivery import ImmediateDeliveryAPI
+from wechat_sdk_python.miniapp.exceptions import (
     MiniAppAPIError,
     MiniAppSystemError,
     MiniAppTransportError,
 )
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.exceptions import (
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.exceptions import (
     OfficialAccountAPIError,
     OfficialAccountSystemError,
     OfficialAccountTransportError,
 )
-from wechat_sdk.store import StoreClient
-from wechat_sdk.store.exceptions import (
+from wechat_sdk_python.store import StoreClient
+from wechat_sdk_python.store.exceptions import (
     StoreAPIError,
     StoreSystemError,
     StoreTransportError,
 )
-from wechat_sdk.work.client import WorkClient
-from wechat_sdk.work.exceptions import WorkAPIError, WorkSystemError, WorkTransportError
+from wechat_sdk_python.work.client import WorkClient
+from wechat_sdk_python.work.exceptions import (
+    WorkAPIError,
+    WorkSystemError,
+    WorkTransportError,
+)
 
 
 @pytest.mark.parametrize(

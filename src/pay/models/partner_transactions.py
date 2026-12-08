@@ -3,30 +3,32 @@ from typing import Annotated, Optional
 from pydantic import Field, model_validator, with_config
 from typing_extensions import TypedDict
 
-from wechat_sdk.core.models import (
+from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONObject,
 )
-from wechat_sdk.core.models import (
+from ...core.models import (
     EmptyResponse as EmptyResponse,
 )
-from wechat_sdk.pay.models.transactions import (
+from .transactions import (
     GetOrderAmount,
     GetOrderPromotionDetail,
     GetOrderSceneInfo,
 )
-from wechat_sdk.pay.models.transactions.app import (
+from .transactions.app import (
     AppPrepayResponse as AppPrepayResponse,
 )
-from wechat_sdk.pay.models.transactions.h5 import H5PrepayResponse as H5PrepayResponse
-from wechat_sdk.pay.models.transactions.jsapi import (
+from .transactions.h5 import (
+    H5PrepayResponse as H5PrepayResponse,
+)
+from .transactions.jsapi import (
     JSAPIPrepayResponse as JSAPIPrepayResponse,
 )
-from wechat_sdk.pay.models.transactions.native import (
+from .transactions.native import (
     NativePrepayResponse as NativePrepayResponse,
 )
-from wechat_sdk.pay.models.transactions.requests import (
+from .transactions.requests import (
     ORDER_CONFIG,
     OrderAmount,
     OrderDetail,

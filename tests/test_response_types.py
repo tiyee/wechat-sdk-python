@@ -13,39 +13,41 @@ from account_contracts import mock_account
 from pydantic import BaseModel, TypeAdapter, ValidationError
 from typing_extensions import get_type_hints
 
-import wechat_sdk
-from wechat_sdk.channels.api.live_dashboard import LiveDashboardAPI
-from wechat_sdk.core.models import (
+import wechat_sdk_python
+from wechat_sdk_python.channels.api.live_dashboard import LiveDashboardAPI
+from wechat_sdk_python.core.models import (
     AccessTokenResponse,
     BaseResponse,
     EmptyResponse,
     StatusResponse,
 )
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.miniapp import MiniAppClient
-from wechat_sdk.miniapp.api.ad import AdAPI
-from wechat_sdk.miniapp.api.user_login import UserLoginAPI
-from wechat_sdk.miniapp.models.ad import AdvertisingResponse
-from wechat_sdk.miniapp.models.user_login import Code2SessionResponse
-from wechat_sdk.official_account import OfficialAccountClient
-from wechat_sdk.official_account.api.base import BaseAPI
-from wechat_sdk.official_account.api.material.temporary import TemporaryAPI
-from wechat_sdk.official_account.api.web_dev import WebDev
-from wechat_sdk.official_account.models.custom_menu import (
+from wechat_sdk_python.core.responses import response_parser
+from wechat_sdk_python.miniapp import MiniAppClient
+from wechat_sdk_python.miniapp.api.ad import AdAPI
+from wechat_sdk_python.miniapp.api.user_login import UserLoginAPI
+from wechat_sdk_python.miniapp.models.ad import AdvertisingResponse
+from wechat_sdk_python.miniapp.models.user_login import Code2SessionResponse
+from wechat_sdk_python.official_account import OfficialAccountClient
+from wechat_sdk_python.official_account.api.base import BaseAPI
+from wechat_sdk_python.official_account.api.material.temporary import TemporaryAPI
+from wechat_sdk_python.official_account.api.web_dev import WebDev
+from wechat_sdk_python.official_account.models.custom_menu import (
     GetMenuMenuButton,
     GetMenuMenuButtonSubButton,
 )
-from wechat_sdk.pay.api.transactions import TransactionsAPI
-from wechat_sdk.pay.api.transactions.requests import GoodsDetail
-from wechat_sdk.pay.models.merchant_service.complaints_v2 import GetComplaintsParams
-from wechat_sdk.pay.v2.models.order_query import GetOrderResponse
-from wechat_sdk.store import StoreClient
-from wechat_sdk.store.api.shop import Shop
-from wechat_sdk.store.exceptions import StoreSystemError
+from wechat_sdk_python.pay.api.transactions import TransactionsAPI
+from wechat_sdk_python.pay.api.transactions.requests import GoodsDetail
+from wechat_sdk_python.pay.models.merchant_service.complaints_v2 import (
+    GetComplaintsParams,
+)
+from wechat_sdk_python.pay.v2.models.order_query import GetOrderResponse
+from wechat_sdk_python.store import StoreClient
+from wechat_sdk_python.store.api.shop import Shop
+from wechat_sdk_python.store.exceptions import StoreSystemError
 
 
 def test_endpoint_docstrings_match_the_declared_types():
-    for path in Path(wechat_sdk.__file__).parent.rglob("*.py"):
+    for path in Path(wechat_sdk_python.__file__).parent.rglob("*.py"):
         source = path.read_text(encoding="utf-8")
         if "接口英文名：" not in source:
             continue
@@ -75,6 +77,14 @@ def test_endpoint_docstrings_match_the_declared_types():
                 if line.startswith((":type ", ":rtype:"))
             }
             assert documented == expected, (path, method.name)
+            descriptions = {
+                line.partition(": ")[0]
+                for line in doc.splitlines()
+                if line.startswith(":param ") and line.partition(": ")[2].strip()
+            }
+            assert descriptions == {
+                f":param {arg.arg}" for arg in parameters if arg and arg.arg != "self"
+            }, (path, method.name)
 
 
 def test_login_required_fields_and_extra_data():
@@ -136,7 +146,7 @@ def test_status_only_reply_cannot_bypass_oauth_or_download_url_validation(monkey
 
 
 def test_all_model_fields_publish_descriptions_in_json_schema():
-    for info in walk_packages(wechat_sdk.__path__, "wechat_sdk."):
+    for info in walk_packages(wechat_sdk_python.__path__, "wechat_sdk_python."):
         if "models" not in info.name.split("."):
             continue
         for _, model in getmembers(import_module(info.name), isclass):
@@ -236,7 +246,7 @@ def test_login_reply_is_validated_after_wechat_error_check():
 
 
 def test_each_resource_exports_its_response_models_at_the_matching_path():
-    for info in walk_packages(wechat_sdk.__path__, "wechat_sdk."):
+    for info in walk_packages(wechat_sdk_python.__path__, "wechat_sdk_python."):
         path = info.name.split(".")
         group = next(
             (i for i, name in enumerate(path) if name in {"api", "aio_api", "models"}),

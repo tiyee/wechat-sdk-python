@@ -1,15 +1,15 @@
 from typing_extensions import Unpack
 
-from wechat_sdk.core.models import AccessTokenResponse
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.api import WorkAPI
-from wechat_sdk.work.models.cgi_bin import (
+from ...core.models import AccessTokenResponse
+from ...core.responses import response_parser
+from ..models.cgi_bin import (
     GetApiDomainIpResponse,
     GetCallbackIpResponse,
     GetJsApiTicketResponse,
     GetLaunchCodeBody,
     GetLaunchCodeResponse,
 )
+from . import WorkAPI
 
 
 class CgiBinAPI(WorkAPI):

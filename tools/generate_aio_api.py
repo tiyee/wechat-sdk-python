@@ -1,8 +1,8 @@
 """Regenerate the asyncio resources with `uv run python tools/generate_aio_api.py`."""
 
 import ast
-import re
 import subprocess
+from os.path import commonpath
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +33,21 @@ CLIENT_CALLS = {
 }
 
 
-def render(source, destination):
+def module_path(path):
+    return path.parent if path.name == "__init__.py" else path.with_suffix("")
+
+
+def mirrored_import(node, source, destination, async_modules):
+    # Resolve against the original package before moving the resource.
+    parent = source.parents[node.level - 1]
+    target = parent.joinpath(*node.module.split(".")) if node.module else parent
+    target = async_modules.get(target, target)
+    shared = commonpath((destination.parent, target))
+    level = len(destination.parent.relative_to(shared).parts) + 1
+    return "." * level + ".".join(target.relative_to(shared).parts)
+
+
+def render(source, destination, async_modules):
     content = source.read_text(encoding="utf-8")
     # AST positions are UTF-8 byte offsets, including in Chinese source files.
     data = content.encode()
@@ -48,6 +62,14 @@ def render(source, destination):
         edits.append((pos, pos, value.encode()))
 
     tree = ast.parse(content)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.level:
+            original = "." * node.level + (node.module or "")
+            replacement = mirrored_import(node, source, destination, async_modules)
+            if replacement != original:
+                start = offsets[node.lineno - 1] + node.col_offset + len("from ")
+                edits.append((start, start + len(original), replacement.encode()))
+
     for cls in (n for n in tree.body if isinstance(n, ast.ClassDef)):
         methods = [n for n in cls.body if isinstance(n, ast.FunctionDef)]
         asynchronous = set()
@@ -90,23 +112,6 @@ def render(source, destination):
     for start, end, value in sorted(edits, reverse=True):
         data = data[:start] + value + data[end:]
     content = data.decode()
-    content = re.sub(
-        r"(from wechat_sdk\.(?:channels|miniapp|official_account|pay(?:\.v2)?|store|work))\.api\b",
-        r"\1.aio_api",
-        content,
-    )
-    content = content.replace(
-        "from wechat_sdk.miniapp.base_api import",
-        "from wechat_sdk.miniapp.aio_api._base import",
-    )
-    content = re.sub(
-        r"from (\.+)base_api import OfficialAccountAPI",
-        "from wechat_sdk.official_account.aio_api._base import OfficialAccountAPI",
-        content,
-    )
-    if "api" not in source.relative_to(SRC).parts:
-        # Product base modules and x402 move one level deeper into aio_api.
-        content = re.sub(r"^(\s*from )(\.+)", r"\1.\2", content, flags=re.M)
     header = (
         f"# Generated from {source.relative_to(ROOT)} by tools/generate_aio_api.py.\n"
     )
@@ -115,14 +120,21 @@ def render(source, destination):
 
 
 def main():
-    roots = sorted(SRC.rglob("api"))
-    for api in roots:
-        for path in sorted(api.rglob("*.py")):
-            render(path, api.parent / "aio_api" / path.relative_to(api))
+    resources = {}
+    for api in sorted(SRC.rglob("api")):
+        for source in sorted(api.rglob("*.py")):
+            resources[source] = api.parent / "aio_api" / source.relative_to(api)
     for product in ("miniapp", "official_account"):
-        render(SRC / product / "base_api.py", SRC / product / "aio_api/_base.py")
+        resources[SRC / product / "base_api.py"] = SRC / product / "aio_api/_base.py"
     aipay = SRC / "pay/aipay"
-    render(aipay / "x402.py", aipay / "aio_api/x402.py")
+    resources[aipay / "x402.py"] = aipay / "aio_api/x402.py"
+
+    async_modules = {
+        module_path(source): module_path(destination)
+        for source, destination in resources.items()
+    }
+    for source, destination in resources.items():
+        render(source, destination, async_modules)
     (aipay / "aio_api/__init__.py").write_text(
         '"""Asynchronous x402 payment resources."""\n'
     )

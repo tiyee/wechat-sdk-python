@@ -1,14 +1,14 @@
 # Generated from src/work/api/meeting/waiting_room.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.work.aio_api import WorkAPI
-from wechat_sdk.work.models.meeting.waiting_room import (
+from ....core.responses import response_parser
+from ...models.meeting.waiting_room import (
     GetCurrentUserListBody,
     GetCurrentUserListResponse,
     GetUserListBody,
     GetUserListResponse,
 )
+from .. import WorkAPI
 
 
 class WaitingRoomAPI(WorkAPI):

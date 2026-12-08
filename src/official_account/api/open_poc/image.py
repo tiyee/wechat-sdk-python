@@ -2,16 +2,14 @@
 
 from typing import Optional
 
-from wechat_sdk.core.request import parse_query, validate_request
-from wechat_sdk.core.responses import response_parser
-from wechat_sdk.official_account.models.open_poc.image import (
+from ....core.request import File, parse_query, validate_request
+from ....core.responses import response_parser
+from ...base_api import OfficialAccountAPI
+from ...models.open_poc.image import (
     ImageUrlParams,
     ImgAiCropResponse,
     ImgQrCodeResponse,
 )
-
-from ....core.request import File
-from ...base_api import OfficialAccountAPI
 
 
 class ImageAPI(OfficialAccountAPI):
