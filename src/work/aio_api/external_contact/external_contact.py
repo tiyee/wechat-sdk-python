@@ -118,40 +118,9 @@ from ...models.external_contact.external_contact import (
     UpdateProductAlbumBody,
 )
 from .. import WorkAPI
-from .batch import BatchAPI
-from .customer_acquisition import (
-    CustomerAcquisitionAPI,
-)
-from .customer_acquisition_app import (
-    CustomerAcquisitionAppAPI,
-)
-from .customer_strategy import (
-    CustomerStrategyAPI,
-)
-from .group_chat import GroupChatAPI
-from .group_welcome_template import (
-    GroupWelcomeTemplateAPI,
-)
-from .message import MessageAPI
-from .moment_strategy import (
-    MomentStrategyAPI,
-)
-from .resigned import ResignedAPI
 
 
 class ExternalContactAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.batch = BatchAPI(client)
-        self.customer_acquisition = CustomerAcquisitionAPI(client)
-        self.customer_acquisition_app = CustomerAcquisitionAppAPI(client)
-        self.customer_strategy = CustomerStrategyAPI(client)
-        self.group_welcome_template = GroupWelcomeTemplateAPI(client)
-        self.group_chat = self.groupchat = GroupChatAPI(client)
-        self.message = MessageAPI(client)
-        self.moment_strategy = MomentStrategyAPI(client)
-        self.resigned = ResignedAPI(client)
-
     async def add_contact_way(
         self, **fields: Unpack[AddContactWayBody]
     ) -> AddContactWayResponse:

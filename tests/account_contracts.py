@@ -8,12 +8,11 @@ from functools import lru_cache
 from importlib import import_module
 from inspect import getdoc, signature
 from io import BytesIO
-from operator import attrgetter
 from pkgutil import iter_modules
 
 import httpx
 
-from wechat_sdk_python.core import MemoryTokenStore
+from wechat_sdk_python.core import BaseWeChatAPI, MemoryTokenStore
 
 
 @lru_cache(maxsize=None)
@@ -24,19 +23,38 @@ def _group_modules(package):
     }
 
 
-def bind_route(client, route):
-    """Bind a dotted route from an API inventory to its explicit resource class."""
-    group, _, member = route.partition(".")
+def bind_resource(client, group):
+    """Resolve an inventory group to the independently imported resource."""
     package = type(client).__module__.rpartition(".")[0] + ".api"
-    key = group.replace("_", "")
-    module = import_module(package + "." + _group_modules(package)[key])
-    resource_class = next(
+    group = {
+        "invoice.reimbursement": "invoice.reimburser",
+        "web_dev.js_sdk": "web_dev.js",
+    }.get(group, group)
+    if group.split(".")[0] == "partner_transactions":
+        group = group.replace("partner_transactions", "partner.transactions", 1)
+    for segment in group.split("."):
+        module_name = _group_modules(package)[segment.replace("_", "")]
+        package += "." + module_name
+    module = import_module(package)
+    for name, cls in vars(module).items():
+        if name.removesuffix("API").lower() == segment.replace("_", "") and isinstance(
+            cls, type
+        ):
+            return cls(client)
+    resources = {
         cls
-        for name, cls in vars(module).items()
-        if name.removesuffix("API").lower() == key and isinstance(cls, type)
-    )
-    resource = resource_class(client)
-    return attrgetter(member)(resource) if member else resource
+        for cls in vars(module).values()
+        if isinstance(cls, type)
+        and cls.__module__ == package
+        and issubclass(cls, BaseWeChatAPI)
+    }
+    (resource_class,) = resources
+    return resource_class(client)
+
+
+def bind_route(client, route):
+    group, name = route.rsplit(".", 1)
+    return getattr(bind_resource(client, group), name)
 
 
 def response_data(result):
@@ -172,7 +190,7 @@ def check_route(
     config = account_credentials(entry, kwargs)
     with mock_account(client_type, handler, **config) as client:
         group, name = entry.rsplit(".", 1)
-        api = bind_route(client, group)
+        api = bind_resource(client, group)
         assert api.client is client
         method = getattr(api, name)
         doc_url = f"https://developers.weixin.qq.com/doc/{account}/api/{document}"

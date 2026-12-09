@@ -11,16 +11,9 @@ from ...models.open_hw.open_hw import (
     GetDeviceSecretResponse,
 )
 from .. import WorkAPI
-from .device import DeviceAPI
-from .model import ModelAPI
 
 
 class OpenHwAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.device = DeviceAPI(client)
-        self.model = ModelAPI(client)
-
     async def get_device_secret(
         self, **fields: Unpack[GetDeviceSecretBody]
     ) -> GetDeviceSecretResponse:

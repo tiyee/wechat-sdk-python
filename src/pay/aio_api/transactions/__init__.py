@@ -14,19 +14,9 @@ from ...models.transactions import (
     GetOrderParams,
     GetOrderResponse,
 )
-from .app import AppAPI
-from .h5 import H5API
-from .jsapi import JsapiAPI
-from .native import NativeAPI
 
 
 class TransactionsAPI(PayResource):
-    def _init_children(self) -> None:
-        self.app = AppAPI(self.client)
-        self.h5 = H5API(self.client)
-        self.jsapi = JsapiAPI(self.client)
-        self.native = NativeAPI(self.client)
-
     @validate_request
     async def get_order(
         self,

@@ -48,14 +48,9 @@ from ...models.we_drive.we_drive import (
     SpaceShareResponse,
 )
 from .. import WorkAPI
-from .vip import VipAPI
 
 
 class WeDriveAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.vip = VipAPI(client)
-
     def file_acl_add(self, **fields: Unpack[FileAclAddBody]) -> StatusResponse:
         """接口英文名：file_acl_add
 

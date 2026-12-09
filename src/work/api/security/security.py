@@ -9,20 +9,9 @@ from ...models.security.security import (
     GetServerDomainIpResponse,
 )
 from .. import WorkAPI
-from .admin_oper_log import AdminOperLogAPI
-from .member_oper_log import MemberOperLogAPI
-from .trust_device import TrustDeviceAPI
-from .vip import VipAPI
 
 
 class SecurityAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.admin_oper_log = AdminOperLogAPI(client)
-        self.member_oper_log = MemberOperLogAPI(client)
-        self.trust_device = self.trustdevice = TrustDeviceAPI(client)
-        self.vip = VipAPI(client)
-
     def get_file_oper_record(
         self, **fields: Unpack[GetFileOperRecordBody]
     ) -> GetFileOperRecordResponse:

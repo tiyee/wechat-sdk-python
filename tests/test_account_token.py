@@ -16,7 +16,7 @@ from wechat_sdk_python.core import (
 from wechat_sdk_python.miniapp import MiniAppClient
 from wechat_sdk_python.official_account import OfficialAccountClient
 from wechat_sdk_python.official_account.api.base import BaseAPI
-from wechat_sdk_python.official_account.api.web_dev import WebDev
+from wechat_sdk_python.official_account.api.web_dev.access import AccessAPI
 from wechat_sdk_python.store import StoreClient
 
 
@@ -87,7 +87,7 @@ def test_business_methods_use_client_token_and_oauth_skips_it():
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         client = OfficialAccountClient(app_id="a", secret_id="s", http_client=http)
-        WebDev(client).access.sns_access_token("code")
+        AccessAPI(client).sns_access_token("code")
         client.token_store.set("access_token", "external")
         BaseAPI(client).get_callback_ip()
         with pytest.raises(ValidationError):

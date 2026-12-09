@@ -15,14 +15,9 @@ from ....models.meeting.webinar.webinar import (
     UpdateWarmUpBody,
 )
 from ... import WorkAPI
-from .enroll import EnrollAPI
 
 
 class WebinarAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.enroll = EnrollAPI(client)
-
     def cancel(self, **fields: Unpack[CancelBody]) -> StatusResponse:
         """接口英文名：cancel
 

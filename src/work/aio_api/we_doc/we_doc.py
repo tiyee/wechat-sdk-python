@@ -37,22 +37,9 @@ from ...models.we_doc.we_doc import (
     RenameDocBody,
 )
 from .. import WorkAPI
-from .document import DocumentAPI
-from .smart_doc import SmartDocAPI
-from .smart_sheet.smart_sheet import SmartSheetAPI
-from .spreadsheet import SpreadsheetAPI
-from .vip import VipAPI
 
 
 class WeDocAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.document = DocumentAPI(client)
-        self.smart_doc = self.smartdoc = SmartDocAPI(client)
-        self.smart_sheet = self.smartsheet = SmartSheetAPI(client)
-        self.spreadsheet = SpreadsheetAPI(client)
-        self.vip = VipAPI(client)
-
     async def create_doc(self, **fields: Unpack[CreateDocBody]) -> CreateDocResponse:
         """接口英文名：create_doc
 

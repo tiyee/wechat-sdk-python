@@ -8,13 +8,9 @@ from ...._resource import JSON as JSON
 from ...._resource import fields
 from ..._resource import DecodedT, ResultT, V2Resource
 from ...models.sec_api import ReverseResponse
-from .refund import RefundAPI
 
 
 class SecApiAPI(V2Resource):
-    def _init_children(self) -> None:
-        self.refund = RefundAPI(self.client)
-
     @overload
     def reverse(
         self,

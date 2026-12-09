@@ -16,8 +16,10 @@ from wechat_sdk_python.channels.exceptions import (
 )
 from wechat_sdk_python.miniapp import MiniAppClient
 from wechat_sdk_python.miniapp.api.ad import AdAPI
-from wechat_sdk_python.miniapp.api.city_service import CityServiceAPI
-from wechat_sdk_python.miniapp.api.immediate_delivery import ImmediateDeliveryAPI
+from wechat_sdk_python.miniapp.api.city_service.elder_medical import ElderMedicalAPI
+from wechat_sdk_python.miniapp.api.immediate_delivery.deliver_by_business import (
+    DeliverByBusinessAPI,
+)
 from wechat_sdk_python.miniapp.exceptions import (
     MiniAppAPIError,
     MiniAppSystemError,
@@ -118,15 +120,11 @@ def test_module_errors_preserve_business_and_http_details(
     "method, payload",
     [
         (
-            lambda c: CityServiceAPI(c).elder_medical.city_service_get_msg_relation(
-                "1", "user"
-            ),
+            lambda c: ElderMedicalAPI(c).city_service_get_msg_relation("1", "user"),
             {"err_code": "42", "err_msg": "denied"},
         ),
         (
-            lambda c: ImmediateDeliveryAPI(
-                c
-            ).deliver_by_business.get_all_imme_delivery(),
+            lambda c: DeliverByBusinessAPI(c).get_all_imme_delivery(),
             {"errcode": 0, "resultcode": 42, "resultmsg": "denied"},
         ),
         (lambda c: AdAPI(c).get_user_action_sets(), {"ret": 42, "message": "denied"}),

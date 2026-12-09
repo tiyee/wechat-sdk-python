@@ -11,6 +11,7 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.x509.oid import NameOID
 
 from wechat_sdk_python.pay.api.transactions import TransactionsAPI
+from wechat_sdk_python.pay.api.transactions.native import NativeAPI
 from wechat_sdk_python.pay.client import PayClient
 from wechat_sdk_python.pay.sign import (
     MerchantCredential,
@@ -201,7 +202,7 @@ def test_payment_resources_require_their_protocol_client(keys):
         ) as v3,
     ):
         assert MicroPayAPI(v2).client is v2
-        assert TransactionsAPI(v3).native.client is v3
+        assert NativeAPI(v3).client is v3
         for resource in (SecApiAPI, MicroPayAPI, PayV2Frontend):
             with pytest.raises(TypeError, match="requires PayV2Client"):
                 resource(v3)
@@ -209,4 +210,4 @@ def test_payment_resources_require_their_protocol_client(keys):
             with pytest.raises(TypeError, match="requires PayV3Client"):
                 resource(v2)
         with pytest.raises(AttributeError):
-            TransactionsAPI(v3).native.client = v2
+            NativeAPI(v3).client = v2

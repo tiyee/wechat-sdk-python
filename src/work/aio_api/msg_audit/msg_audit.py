@@ -13,14 +13,9 @@ from ...models.msg_audit.msg_audit import (
     GetRobotInfoResponse,
 )
 from .. import WorkAPI
-from .group_chat import GroupChatAPI
 
 
 class MsgAuditAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.group_chat = self.groupchat = GroupChatAPI(client)
-
     async def check_room_agree(
         self, **fields: Unpack[CheckRoomAgreeBody]
     ) -> CheckRoomAgreeResponse:

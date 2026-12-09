@@ -51,32 +51,9 @@ from ...models.service.service import (
     SetSessionInfoBody,
 )
 from .. import WorkAPI
-from .auth import AuthAPI
-from .batch import BatchAPI
-from .contact import ContactAPI
-from .customer_acquisition import (
-    CustomerAcquisitionAPI,
-)
-from .external_contact import ExternalContactAPI
-from .media import MediaAPI
-from .mini_program import MiniProgramAPI
-from .school import SchoolAPI
-from .v2 import V2API
 
 
 class ServiceAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.auth = AuthAPI(client)
-        self.batch = BatchAPI(client)
-        self.contact = ContactAPI(client)
-        self.customer_acquisition = CustomerAcquisitionAPI(client)
-        self.external_contact = self.externalcontact = ExternalContactAPI(client)
-        self.media = MediaAPI(client)
-        self.mini_program = self.miniprogram = MiniProgramAPI(client)
-        self.school = SchoolAPI(client)
-        self.v2 = V2API(client)
-
     async def add_device(self, **fields: Unpack[AddDeviceBody]) -> AddDeviceResponse:
         """接口英文名：add_device
 

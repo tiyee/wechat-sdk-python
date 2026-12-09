@@ -4,6 +4,8 @@
 
 表中以 API 分组标识方法。例如，从 `wechat_sdk_python.work.api.message` 导入 `MessageAPI`，使用 `MessageAPI(client).send(...)` 调用 `message.send`。
 
+频道分组 `ai_bot.topic` 独立使用。从 `wechat_sdk_python.work.api.ai_bot.topic` 导入 `TopicAPI` 后，可调用 `TopicAPI(bot).search(keyword_list=["关键词"])`。异步调用从 `wechat_sdk_python.work.aio_api.ai_bot.topic` 导入同名类，使用 `await TopicAPI(bot).search(...)`。
+
 请求模型中标注为 `Required` 的 JSON 字段若缺失或为 `None`，SDK 会在发送前报告字段位置。已声明的 JSON 字段按其类型校验，嵌套字典和未声明的扩展字段保留调用方提供的协议拼写。发送应用消息须提交应用 ID、消息类型、对应消息内容以及成员、部门或标签中的至少一种接收对象。
 
 “企业”指企业级 `access_token`。自建和代开发应用使用本企业应用凭据，第三方应用使用授权企业凭据。“下游企业”使用上游 Client 通过 `for_downstream` 绑定的目标应用凭据。服务商级凭据用于标注“服务商”的路由。“明确不支持”列列出 SDK 按快照拦截的应用类型。其余权限取决于应用类别、管理员授权、可见范围及对应接口的官方说明。

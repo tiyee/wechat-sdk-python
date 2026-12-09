@@ -3,7 +3,6 @@ import hashlib
 import hmac
 import json
 import xml.etree.ElementTree as ET
-from operator import attrgetter
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -28,9 +27,6 @@ from wechat_sdk_python.pay.sign import (
 )
 from wechat_sdk_python.pay.v2.api.download_bill import DownloadBillAPI
 from wechat_sdk_python.pay.v2.api.micro_pay import MicroPayAPI
-from wechat_sdk_python.pay.v2.api.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
-    MmPayMktTransfersAPI,
-)
 from wechat_sdk_python.pay.v2.api.order_query import OrderQueryAPI
 from wechat_sdk_python.pay.v2.api.sec_api import SecApiAPI
 from wechat_sdk_python.pay.v2.exceptions import (
@@ -740,16 +736,18 @@ def test_wecom_pay_uses_certificate_and_both_signatures(
             secret_id="work-secret",
             cert_http_client=cert_http,
         ) as client:
-            transfers = MmPayMktTransfersAPI(client)
-            resource = attrgetter(method)(transfers)
-            assert resource == attrgetter(wire_method)(transfers)
+            resource = bind_route(client, f"mm_pay_mkt_transfers.{method}")
+            assert (
+                resource.__func__
+                is bind_route(client, f"mm_pay_mkt_transfers.{wire_method}").__func__
+            )
             result = resource(**values)
             assert result.result_code == "SUCCESS"
             if "mch_billno" in response:
                 assert result.mch_bill_no == result.mch_billno == response["mch_billno"]
     with PayV2Client(appid="corp", mchid="merchant", api_key=V2_KEY) as client:
         with pytest.raises(ValueError, match="certificate"):
-            attrgetter(method)(MmPayMktTransfersAPI(client))(**values)
+            bind_route(client, f"mm_pay_mkt_transfers.{method}")(**values)
 
 
 WORK_REDPACK = dict(
@@ -834,7 +832,7 @@ WORK_EMPLOYEE_PAYMENT = dict(
 def test_wecom_pay_rejects_inconsistent_fields_before_signing(method, values, field):
     with PayV2Client(appid="corp", mchid="merchant", api_key=V2_KEY) as client:
         with pytest.raises(ValueError, match=field):
-            attrgetter(method)(MmPayMktTransfersAPI(client))(**values)
+            bind_route(client, f"mm_pay_mkt_transfers.{method}")(**values)
 
 
 @pytest.mark.parametrize(
@@ -916,6 +914,8 @@ def test_wecom_pay_signs_valid_conditional_fields_as_supplied(method, values):
             cert_http_client=http,
         ) as client:
             assert (
-                attrgetter(method)(MmPayMktTransfersAPI(client))(**values).result_code
+                bind_route(client, f"mm_pay_mkt_transfers.{method}")(
+                    **values
+                ).result_code
                 == "SUCCESS"
             )

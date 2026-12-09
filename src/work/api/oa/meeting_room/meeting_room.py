@@ -21,14 +21,9 @@ from ....models.oa.meeting_room.meeting_room import (
     ListResponse,
 )
 from ... import WorkAPI
-from .book_info import BookInfoAPI
 
 
 class MeetingRoomAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.book_info = self.bookinfo = BookInfoAPI(client)
-
     def add(self, **fields: Unpack[AddBody]) -> AddResponse:
         """接口英文名：add
 

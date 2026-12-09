@@ -21,20 +21,25 @@ from wechat_sdk_python.core import WeChatTransportError
 from wechat_sdk_python.pay import PayAPIError, PayClient
 from wechat_sdk_python.pay.api.bill import BillAPI
 from wechat_sdk_python.pay.api.certificates import CertificatesAPI
-from wechat_sdk_python.pay.api.fund_app import FundAppAPI
-from wechat_sdk_python.pay.api.marketing import MarketingAPI
-from wechat_sdk_python.pay.api.merchant_service import MerchantServiceAPI
-from wechat_sdk_python.pay.api.offline_face_mch import OfflineFaceMchAPI
+from wechat_sdk_python.pay.api.fund_app.mch_transfer.elec_sign import ElecSignAPI
+from wechat_sdk_python.pay.api.marketing.favor.stocks import StocksAPI
+from wechat_sdk_python.pay.api.merchant_service.images import ImagesAPI
+from wechat_sdk_python.pay.api.offline_face_mch.organizations import OrganizationsAPI
 from wechat_sdk_python.pay.api.partner.transactions import PartnerTransactionsAPI
 from wechat_sdk_python.pay.api.partner.transactions.app import AppAPI
 from wechat_sdk_python.pay.api.partner.transactions.h5 import H5API
 from wechat_sdk_python.pay.api.partner.transactions.jsapi import JsapiAPI
 from wechat_sdk_python.pay.api.partner.transactions.native import NativeAPI
 from wechat_sdk_python.pay.api.partner.transactions.order import OrderAPI
-from wechat_sdk_python.pay.api.pay_score import PayScoreAPI
-from wechat_sdk_python.pay.api.profit_sharing import ProfitSharingAPI
-from wechat_sdk_python.pay.api.refund import RefundAPI
+from wechat_sdk_python.pay.api.pay_score.service_order import ServiceOrderAPI
+from wechat_sdk_python.pay.api.profit_sharing.orders import OrdersAPI
 from wechat_sdk_python.pay.api.transactions import TransactionsAPI
+from wechat_sdk_python.pay.api.transactions.jsapi import (
+    JsapiAPI as TransactionsJsapiAPI,
+)
+from wechat_sdk_python.pay.api.transactions.native import (
+    NativeAPI as TransactionsNativeAPI,
+)
 from wechat_sdk_python.pay.exceptions import PayNetworkError, PaySystemError
 from wechat_sdk_python.pay.models.certificates import GetCertificatesData
 from wechat_sdk_python.pay.models.smart_guide.guides import UpdateGuideRequest
@@ -105,9 +110,9 @@ def test_partner_prepay_resource_imports(credentials, channel, resource):
     with httpx.Client() as http:
         client = make_client(credentials, http)
         direct = resource(client)
-        grouped = getattr(PartnerTransactionsAPI(client), channel)
-        assert grouped.prepay.__func__ is direct.prepay.__func__
-        assert grouped.client is direct.client is client
+        assert direct.client is client
+        assert direct.__class__.__module__.endswith(".partner.transactions." + channel)
+        assert not hasattr(PartnerTransactionsAPI(client), channel)
 
 
 @pytest.mark.parametrize("offset", [-301, -300, 0, 300, 301])
@@ -357,8 +362,10 @@ def test_resource_contract(case, credentials):
         }:
             method_name = name.rsplit(".", 1)[1]
             args["sub_mch_id"] = args.pop("sub_mchid")
-            for orders in (OrderAPI(client), PartnerTransactionsAPI(client).order):
-                assert response_data(getattr(orders, method_name)(**args)) == expected
+            assert (
+                response_data(getattr(OrderAPI(client), method_name)(**args))
+                == expected
+            )
 
 
 def test_smart_guide_request_preserves_qr_code_wire_name():
@@ -449,9 +456,8 @@ def test_native_timeout_then_query_original_order(credentials):
 
     with httpx.Client(transport=httpx.MockTransport(respond)) as http:
         client = make_client(credentials, http)
-        assert isinstance(RefundAPI(client), RefundAPI)
         with pytest.raises(PayNetworkError, match="ReadTimeout"):
-            TransactionsAPI(client).native.prepay(
+            TransactionsNativeAPI(client).prepay(
                 description="商品",
                 amount={"total": 123},
                 out_trade_no="A|B",
@@ -508,7 +514,7 @@ def test_signed_error_missing_signature_download_hash_and_host(credentials):
                     download_url=url, hash_type="SHA1", hash_value="00"
                 )
         with pytest.raises(PayCryptoError, match="hash mismatch"):
-            FundAppAPI(client).mch_transfer.elec_sign.download(
+            ElecSignAPI(client).download(
                 download_url="https://api.mch.weixin.qq.com/receipt?token=x",
                 hash_type="SHA256",
                 hash_value="00",
@@ -896,7 +902,7 @@ def test_gzip_bill_and_receipt_lifecycle(credentials):
             )
             == bill
         )
-        api = FundAppAPI(client).mch_transfer.elec_sign
+        api = ElecSignAPI(client)
         api.create_receipt(out_bill_no="bill01")
         assert (
             api.get_receipt(out_bill_no="bill01").model_dump(exclude_unset=True)
@@ -955,7 +961,7 @@ def test_selected_encryption_key_matches_serial_without_mutating_input(
             ],
             http_client=http,
         )
-        ProfitSharingAPI(client).orders.create_order(
+        OrdersAPI(client).create_order(
             transaction_id="wx1",
             out_order_no="p1",
             receivers=receivers,
@@ -1018,7 +1024,7 @@ def test_pay_image_intercepts_json_error(credentials, payload, code):
     with httpx.Client(transport=httpx.MockTransport(lambda _: response)) as http:
         client = make_client(credentials, http)
         with pytest.raises(PayAPIError) as caught:
-            MerchantServiceAPI(client).images.get_image(media_id="missing")
+            ImagesAPI(client).get_image(media_id="missing")
         assert (caught.value.errcode, caught.value.errmsg) == (code, "denied")
 
 
@@ -1040,7 +1046,7 @@ def test_organization_query_rejects_invalid_identifiers_before_signing(
     ) as http:
         client = make_client(credentials, http)
         with pytest.raises(ValidationError, match="exactly one nonempty identifier"):
-            OfflineFaceMchAPI(client).organizations.get_organizations(**identifiers)
+            OrganizationsAPI(client).get_organizations(**identifiers)
 
 
 @pytest.mark.parametrize(
@@ -1073,7 +1079,7 @@ def test_jsapi_prepay_rejects_invalid_fields_before_http(
     ) as http:
         client = make_client(credentials, http)
         with pytest.raises(ValidationError) as caught:
-            TransactionsAPI(client).jsapi.prepay(**fields)
+            TransactionsJsapiAPI(client).prepay(**fields)
         assert location in [error["loc"] for error in caught.value.errors()]
 
 
@@ -1102,7 +1108,7 @@ def test_favor_flow_rejects_untrusted_signed_download_url(credentials, entry):
         return signed(json.dumps(payload).encode(), credentials[1])
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
-        call = getattr(MarketingAPI(make_client(credentials, http)).favor.stocks, entry)
+        call = getattr(StocksAPI(make_client(credentials, http)), entry)
         with pytest.raises(PaySystemError, match="download URL"):
             call(stock_id="stock")
 
@@ -1122,7 +1128,7 @@ def test_payscore_single_post_payment_becomes_list(credentials, method):
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         call = getattr(
-            PayScoreAPI(make_client(credentials, http, app_id=app_id)).service_order,
+            ServiceOrderAPI(make_client(credentials, http, app_id=app_id)),
             method,
         )
         result = call(**args)
@@ -1142,9 +1148,9 @@ def test_partner_jsapi_payer_validation(credentials, payer, sub_appid):
     with httpx.Client(
         transport=httpx.MockTransport(lambda req: pytest.fail("sent invalid payer"))
     ) as http:
-        api = PartnerTransactionsAPI(make_client(credentials, http))
+        client = make_client(credentials, http)
         with pytest.raises(ValueError):
-            api.jsapi.prepay(
+            JsapiAPI(client).prepay(
                 sub_mchid="456",
                 sub_appid=sub_appid,
                 payer=payer,

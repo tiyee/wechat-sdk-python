@@ -7,27 +7,23 @@ if TYPE_CHECKING:
     from .download_bill import DownloadBillAPI as DownloadBillAPI
     from .download_fund_flow import DownloadFundFlowAPI as DownloadFundFlowAPI
     from .face import FaceAPI as FaceAPI
-    from .mch import MchAPI as MchAPI
     from .micro_pay import MicroPayAPI as MicroPayAPI
     from .mm_pay_mkt_transfers import MmPayMktTransfersAPI as MmPayMktTransfersAPI
     from .order_query import OrderQueryAPI as OrderQueryAPI
     from .pay_itil import PayItilAPI as PayItilAPI
     from .refund_query import RefundQueryAPI as RefundQueryAPI
     from .sec_api import SecApiAPI as SecApiAPI
-    from .tools import ToolsAPI as ToolsAPI
 
 _MODULES = {
     "DownloadBillAPI": ".download_bill",
     "DownloadFundFlowAPI": ".download_fund_flow",
     "FaceAPI": ".face",
-    "MchAPI": ".mch",
     "MicroPayAPI": ".micro_pay",
     "MmPayMktTransfersAPI": ".mm_pay_mkt_transfers",
     "OrderQueryAPI": ".order_query",
     "PayItilAPI": ".pay_itil",
     "RefundQueryAPI": ".refund_query",
     "SecApiAPI": ".sec_api",
-    "ToolsAPI": ".tools",
 }
 
 __all__ = list(_MODULES)

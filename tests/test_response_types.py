@@ -30,7 +30,7 @@ from wechat_sdk_python.miniapp.models.user_login import Code2SessionResponse
 from wechat_sdk_python.official_account import OfficialAccountClient
 from wechat_sdk_python.official_account.api.base import BaseAPI
 from wechat_sdk_python.official_account.api.material.temporary import TemporaryAPI
-from wechat_sdk_python.official_account.api.web_dev import WebDev
+from wechat_sdk_python.official_account.api.web_dev.access import AccessAPI
 from wechat_sdk_python.official_account.models.custom_menu import (
     GetMenuMenuButton,
     GetMenuMenuButtonSubButton,
@@ -42,7 +42,7 @@ from wechat_sdk_python.pay.models.merchant_service.complaints_v2 import (
 )
 from wechat_sdk_python.pay.v2.models.order_query import GetOrderResponse
 from wechat_sdk_python.store import StoreClient
-from wechat_sdk_python.store.api.shop import Shop
+from wechat_sdk_python.store.api.shop.mini_and_store.basic import BasicAPI
 from wechat_sdk_python.store.exceptions import StoreSystemError
 
 
@@ -137,12 +137,10 @@ def test_status_only_reply_cannot_bypass_oauth_or_download_url_validation(monkey
             lambda *_: pytest.fail("unexpected OAuth token"),
         )
         with pytest.raises(ValidationError, match="access_token"):
-            WebDev(client).access.sns_access_token("code")
+            AccessAPI(client).sns_access_token("code")
     with mock_account(StoreClient, status_reply) as client:
         with pytest.raises(StoreSystemError, match="download URL"):
-            Shop(client).mini_and_store.basic.get_download_url(
-                openid="buyer", order_id="O1"
-            )
+            BasicAPI(client).get_download_url(openid="buyer", order_id="O1")
 
 
 def test_all_model_fields_publish_descriptions_in_json_schema():

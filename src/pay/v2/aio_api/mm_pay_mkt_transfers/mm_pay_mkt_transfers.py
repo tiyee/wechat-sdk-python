@@ -19,7 +19,6 @@ from ...models.mm_pay_mkt_transfers import (
 from ...models.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
     WorkRedPackQueryResponse,
 )
-from .promotion import PromotionAPI
 
 
 class MmPayMktTransfersAPI(V2Resource):
@@ -222,9 +221,6 @@ class MmPayMktTransfersAPI(V2Resource):
             asynchronous=True,
             default_processor=response_parser(GetHbInfoResponse),
         )
-
-    def _init_children(self):
-        self.promotion = PromotionAPI(self.client)
 
     @renamed_keywords(
         mch_billno="mch_bill_no", re_openid="re_open_id", agentid="agent_id"

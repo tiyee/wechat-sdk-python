@@ -5,7 +5,8 @@ import pytest
 from account_contracts import mock_account
 
 from wechat_sdk_python.work import WorkBotClient, WorkClient
-from wechat_sdk_python.work.api.ai_bot.ai_bot import AiBotAPI
+from wechat_sdk_python.work.api.ai_bot.topic import TopicAPI
+from wechat_sdk_python.work.api.media.get import GetAPI
 from wechat_sdk_python.work.api.media.media import MediaAPI
 from wechat_sdk_python.work.api.mini_app_pay import MiniAppPayAPI
 from wechat_sdk_python.work.exceptions import WorkAPIError, WorkSystemError
@@ -50,9 +51,10 @@ def test_chat_record_checks_nested_attachment_urls_and_preserves_message_text(
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         bot = WorkBotClient(bot_id="bot", secret_id="secret", http_client=http)
         fields = {"topic_id": "t", "post_id": "p", "chat_record_id": "r"}
+        topic = TopicAPI(bot)
         with pytest.raises(WorkSystemError, match="download URL"):
-            AiBotAPI(bot).topic.get_chat_record(**fields)
-        result = AiBotAPI(bot).topic.get_chat_record(**fields)
+            topic.get_chat_record(**fields)
+        result = topic.get_chat_record(**fields)
         assert result.merged_msg == reply(trusted)["merged_msg"]
 
 
@@ -77,7 +79,7 @@ def test_media_preserves_json_attachments_but_checks_wecom_error_responses(entry
         ]
     )
     with mock_account(WorkClient, lambda _: next(replies)) as c:
-        method = MediaAPI(c).get.jssdk if entry == "jssdk" else MediaAPI(c).get
+        method = GetAPI(c).jssdk if entry == "jssdk" else MediaAPI(c).get
         assert method(media_id="m") == content
         for _ in range(2):
             with pytest.raises(WorkAPIError) as error:

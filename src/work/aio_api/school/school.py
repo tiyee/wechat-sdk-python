@@ -21,20 +21,9 @@ from ...models.school.school import (
     SetUpgradeInfoResponse,
 )
 from .. import WorkAPI
-from .agent import AgentAPI
-from .department import DepartmentAPI
-from .living import LivingAPI
-from .user import UserAPI
 
 
 class SchoolAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.agent = AgentAPI(client)
-        self.department = DepartmentAPI(client)
-        self.living = LivingAPI(client)
-        self.user = UserAPI(client)
-
     async def get_chat_create_mode(self) -> GetChatCreateModeResponse:
         """接口英文名：get_chat_create_mode
 

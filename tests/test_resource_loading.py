@@ -2,6 +2,9 @@
 
 import subprocess
 import sys
+from importlib import import_module
+from inspect import getmembers, isclass, signature
+from pkgutil import walk_packages
 
 
 def test_client_startup_and_explicit_resource_imports():
@@ -61,6 +64,27 @@ def check_imports():
         assert UserLoginAPI(miniapp).client is miniapp
         assert BillAPI(pay).client is pay
         assert "wechat_sdk_python.pay.api.transactions" not in sys.modules
+
+        for client in clients:
+            if isinstance(client, X402Client):
+                continue
+            product = type(client).__module__.rpartition(".")[0]
+            for mode in ("api", "aio_api"):
+                check_resource_bindings(client, import_module(f"{product}.{mode}"))
+
+
+def check_resource_bindings(client, package):
+    for info in walk_packages(package.__path__, package.__name__ + "."):
+        for _, cls in getmembers(import_module(info.name), isclass):
+            if cls.__module__ != info.name:
+                continue
+            if tuple(signature(cls.__init__).parameters) != ("self", "client"):
+                continue
+            resource = cls(client)
+            for name, value in vars(resource).items():
+                assert not type(value).__module__.startswith(package.__name__ + "."), (
+                    f"{info.name}.{cls.__name__}.{name} holds a child resource"
+                )
 
 
 if __name__ == "__main__":

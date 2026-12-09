@@ -6,17 +6,18 @@ from pathlib import Path
 
 import httpx
 import pytest
-from account_contracts import bind_route, check_route, mock_account
+from account_contracts import bind_resource, bind_route, check_route, mock_account
 
 from wechat_sdk_python import WeChatAPIError, WeChatTransportError
 from wechat_sdk_python.official_account import OfficialAccountClient
 from wechat_sdk_python.official_account.api.base import BaseAPI
 from wechat_sdk_python.official_account.api.non_tax_pay import NonTaxPayAPI
-from wechat_sdk_python.official_account.api.notify import Notify
+from wechat_sdk_python.official_account.api.notify.message import MessageAPI
+from wechat_sdk_python.official_account.api.notify.template import TemplateAPI
 from wechat_sdk_python.official_account.api.one_code import OneCodeAPI
-from wechat_sdk_python.official_account.api.qr_code import QrCode
-from wechat_sdk_python.official_account.api.user_manage import UserManage
-from wechat_sdk_python.official_account.api.web_dev import WebDev
+from wechat_sdk_python.official_account.api.qr_code.qr_codes import QRCodesAPI
+from wechat_sdk_python.official_account.api.user_manage.user_info import UserInfoAPI
+from wechat_sdk_python.official_account.api.web_dev.access import AccessAPI
 
 mock_client = partial(mock_account, OfficialAccountClient)
 ROUTES = [
@@ -40,7 +41,7 @@ def test_public_index():
             f"{group}.{name}"
             for group in groups
             for name, method in inspect.getmembers(
-                bind_route(client, group), inspect.ismethod
+                bind_resource(client, group), inspect.ismethod
             )
             if not name.startswith("_") and name == method.__name__
         }
@@ -86,7 +87,7 @@ def test_stable_token_and_template_message():
         return httpx.Response(200, json={"errcode": 0, "msgid": 12345})
 
     with mock_client(handler, stored_token=None) as client:
-        result = Notify(client).template.send_template_message("user", "template", data)
+        result = TemplateAPI(client).send_template_message("user", "template", data)
         assert result.msgid == 12345
     assert calls == [
         (
@@ -116,7 +117,7 @@ def test_template_error():
         )
     ) as client:
         with pytest.raises(WeChatAPIError) as error:
-            Notify(client).template.send_template_message("user", "template", {})
+            TemplateAPI(client).send_template_message("user", "template", {})
     assert error.value.code == 40037
 
 
@@ -182,7 +183,7 @@ def test_oauth_flow_with_global_token():
         return httpx.Response(200, json=responses[request.url.path])
 
     with mock_client(handler) as client:
-        oauth = WebDev(client).access
+        oauth = AccessAPI(client)
         token = oauth.sns_access_token("code")
         oauth.sns_refresh_token(token.refresh_token)
         oauth.sns_auth(token.openid)
@@ -216,7 +217,7 @@ def test_oauth_exchange_timeout_is_redacted_and_never_retried():
 
     with mock_client(handler, max_retries=2, secret_id=credentials["secret"]) as client:
         with pytest.raises(WeChatTransportError) as error:
-            WebDev(client).access.sns_access_token(credentials["code"])
+            AccessAPI(client).sns_access_token(credentials["code"])
     trace = "".join(
         traceback.format_exception(
             type(error.value), error.value, error.value.__traceback__
@@ -285,10 +286,10 @@ def test_mass_send_and_check_status():
         )
 
     with mock_client(handler) as client:
-        msg = Notify(client).message.mass_send(
+        msg = MessageAPI(client).mass_send(
             ["u1", "u2"], "text", text={"content": "公告"}
         )
-        status = Notify(client).message.mass_msg_get(str(msg.msg_id))
+        status = MessageAPI(client).mass_msg_get(str(msg.msg_id))
         assert status.msg_status == "SEND_SUCCESS"
     assert calls == [
         (
@@ -314,10 +315,8 @@ def test_permanent_qr_omits_expiry():
 
     with mock_client(handler) as client:
         assert (
-            QrCode(client)
-            .qr_codes.create_qr_code(
-                "QR_LIMIT_STR_SCENE", {"scene": {"scene_str": "store"}}
-            )
+            QRCodesAPI(client)
+            .create_qr_code("QR_LIMIT_STR_SCENE", {"scene": {"scene_str": "store"}})
             .ticket
             == "permanent"
         )
@@ -334,8 +333,8 @@ def test_followers_next_openid():
         )
 
     with mock_client(handler) as client:
-        first = UserManage(client).user_info.get_fans()
-        last = UserManage(client).user_info.get_fans(next_openid=first.next_openid)
+        first = UserInfoAPI(client).get_fans()
+        last = UserInfoAPI(client).get_fans(next_openid=first.next_openid)
     assert first.data.openid + last.data.openid == ["u1", "u2"]
     assert last.next_openid == ""
     assert queries == [
@@ -368,19 +367,19 @@ def test_oauth_user_token_is_scoped_to_app_and_openid():
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         for app in ("a", "b"):
-            oauth = WebDev(
+            oauth = AccessAPI(
                 OfficialAccountClient(
                     app_id=app, secret_id="s", http_client=http, token_store=store
                 )
-            ).access
+            )
             with pytest.raises(ValueError, match="OpenID"):
                 oauth.sns_user_info("first")
             for user in ("first", "second"):
                 oauth.sns_access_token(user)
         for app in ("a", "b"):
-            oauth = WebDev(
+            oauth = AccessAPI(
                 OfficialAccountClient(app_id=app, http_client=http, token_store=store)
-            ).access
+            )
             for user in ("first", "second"):
                 oauth.sns_user_info(user)
     assert seen == [
@@ -443,16 +442,16 @@ def test_oauth_expiry_and_refresh_across_instances(monkeypatch, use_ttl_store):
         reader = OfficialAccountClient(
             app_id="app", http_client=http, token_store=store
         )
-        WebDev(issuer).access.sns_access_token("code")
+        AccessAPI(issuer).sns_access_token("code")
         clock[0] += 9
-        WebDev(reader).access.sns_user_info("user")
+        AccessAPI(reader).sns_user_info("user")
         clock[0] += 1
         with pytest.raises(ValueError, match="OpenID"):
-            WebDev(reader).access.sns_user_info("user")
-        WebDev(issuer).access.sns_refresh_token("refresh")
-        WebDev(reader).access.sns_user_info("user")
+            AccessAPI(reader).sns_user_info("user")
+        AccessAPI(issuer).sns_refresh_token("refresh")
+        AccessAPI(reader).sns_user_info("user")
         store.set("oauth_access_token:app:old", "legacy")
-        WebDev(reader).access.sns_user_info("old")
+        AccessAPI(reader).sns_user_info("old")
     assert used_tokens == ["first", "fresh", "legacy"]
 
 
@@ -495,8 +494,8 @@ def test_expired_oauth_read_cannot_overwrite_a_concurrent_refresh(monkeypatch):
         reader = OfficialAccountClient(
             app_id="app", http_client=http, token_store=store
         )
-        WebDev(writer).access.sns_refresh_token("refresh")
+        AccessAPI(writer).sns_refresh_token("refresh")
         with pytest.raises(ValueError, match="OpenID"):
-            WebDev(reader).access.sns_user_info("user")
+            AccessAPI(reader).sns_user_info("user")
         store.snapshot = None
-        assert WebDev(reader).access.sns_user_info("user").open_id == "user"
+        assert AccessAPI(reader).sns_user_info("user").open_id == "user"

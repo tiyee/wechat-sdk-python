@@ -40,16 +40,9 @@ from ....models.we_doc.smart_sheet.smart_sheet import (
     WebhookResponse,
 )
 from ... import WorkAPI
-from .content_priv import ContentPrivAPI
-from .group_chat import GroupChatAPI
 
 
 class SmartSheetAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.content_priv = ContentPrivAPI(client)
-        self.group_chat = self.groupchat = GroupChatAPI(client)
-
     def add_field_group(
         self, **fields: Unpack[AddFieldGroupBody]
     ) -> AddFieldGroupResponse:

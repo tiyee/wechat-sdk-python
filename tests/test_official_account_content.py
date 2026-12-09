@@ -10,13 +10,17 @@ from account_contracts import PNG, bind_route, check_route, mock_account, parts
 from wechat_sdk_python import WeChatAPIError, WeChatTransportError
 from wechat_sdk_python.official_account import OfficialAccountClient
 from wechat_sdk_python.official_account.api.base import BaseAPI
-from wechat_sdk_python.official_account.api.customer import Customer
-from wechat_sdk_python.official_account.api.draft_box import DraftBox
-from wechat_sdk_python.official_account.api.material import Material
-from wechat_sdk_python.official_account.api.notify import Notify
-from wechat_sdk_python.official_account.api.open_poc import OpenPoc
+from wechat_sdk_python.official_account.api.customer.servicer_manage import (
+    ServicerManageAPI,
+)
+from wechat_sdk_python.official_account.api.draft_box.draft_manage import DraftManageAPI
+from wechat_sdk_python.official_account.api.material.permanent import PermanentAPI
+from wechat_sdk_python.official_account.api.notify.message import MessageAPI
+from wechat_sdk_python.official_account.api.open_poc.ai import AIAPI
+from wechat_sdk_python.official_account.api.open_poc.image import ImageAPI
+from wechat_sdk_python.official_account.api.open_poc.ocr import OCRAPI
 from wechat_sdk_python.official_account.api.public import PublicAPI
-from wechat_sdk_python.official_account.api.user_manage import UserManage
+from wechat_sdk_python.official_account.api.user_manage.user_info import UserInfoAPI
 
 ROUTES = [
     line.split("\t")
@@ -67,8 +71,8 @@ def test_token_requests_and_account_injection():
         BaseAPI(client).get_access_token()
         BaseAPI(client).get_stable_access_token(force_refresh=False)
         BaseAPI(client).get_stable_access_token(force_refresh=True)
-        UserManage(client).user_info.get_fans(next_openid="cursor")
-        UserManage(client).user_info.get_fans()
+        UserInfoAPI(client).get_fans(next_openid="cursor")
+        UserInfoAPI(client).get_fans()
     credentials = {
         "appid": "app",
         "secret": "secret",
@@ -125,11 +129,11 @@ def test_upload_cleanup_on_failure(tmp_path, monkeypatch):
     monkeypatch.setattr(request_module, "open", tracked_open, raising=False)
     with mock_client(lambda request: httpx.Response(503), max_retries=1) as client:
         with pytest.raises(WeChatTransportError):
-            Notify(client).message.upload_image(file)
+            MessageAPI(client).upload_image(file)
         assert len(opened) == 1 and opened[0].closed
         with file.open("rb") as stream:
             with pytest.raises(WeChatTransportError):
-                Notify(client).message.upload_image(stream)
+                MessageAPI(client).upload_image(stream)
             assert not stream.closed
 
 
@@ -142,23 +146,19 @@ def test_media_fields_and_string_success_code():
 
     with mock_client(handler) as client:
         desc = {"title": "标题", "introduction": "说明"}
-        Material(client).permanent.add_material(
-            "video", BytesIO(b"video"), description=desc
-        )
-        Customer(client).servicer_manage.upload_kf_head_img(
-            "user@account", BytesIO(PNG)
-        )
-        response = OpenPoc(client).ai.add_voice_to_reco_for_text(
+        PermanentAPI(client).add_material("video", BytesIO(b"video"), description=desc)
+        ServicerManageAPI(client).upload_kf_head_img("user@account", BytesIO(PNG))
+        response = AIAPI(client).add_voice_to_reco_for_text(
             "mp3", "audio-id", BytesIO(b"audio")
         )
         assert response.model_dump(exclude_unset=True) == {
             "errcode": "0",
             "errmsg": "ok",
         }
-        assert OpenPoc(client).ocr.bank_card_ocr(img=BytesIO(PNG)).model_dump(
+        assert OCRAPI(client).bank_card_ocr(img=BytesIO(PNG)).model_dump(
             exclude_unset=True
         ) == response.model_dump(exclude_unset=True)
-        OpenPoc(client).image.img_ai_crop(
+        ImageAPI(client).img_ai_crop(
             img_url="https://example.org/test.png", ratios="1,2.35"
         )
     video = parts(requests[0])
@@ -268,8 +268,8 @@ def test_create_draft_and_check_publication():
         return httpx.Response(200, json=result)
 
     with mock_client(handler) as client:
-        cover = Material(client).permanent.add_material("image", BytesIO(PNG))
-        draft = DraftBox(client).draft_manage.draft_add(
+        cover = PermanentAPI(client).add_material("image", BytesIO(PNG))
+        draft = DraftManageAPI(client).draft_add(
             [dict(articles[0], thumb_media_id=cover.media_id)]
         )
         job = PublicAPI(client).free_publish_submit(draft.media_id)

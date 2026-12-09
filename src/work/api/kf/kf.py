@@ -21,22 +21,9 @@ from ...models.kf.kf import (
     SyncMsgResponse,
 )
 from .. import WorkAPI
-from .account import AccountAPI
-from .customer import CustomerAPI
-from .knowledge import KnowledgeAPI
-from .service_state import ServiceStateAPI
-from .servicer import ServicerAPI
 
 
 class KfAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.account = AccountAPI(client)
-        self.customer = CustomerAPI(client)
-        self.knowledge = KnowledgeAPI(client)
-        self.service_state = ServiceStateAPI(client)
-        self.servicer = ServicerAPI(client)
-
     def add_contact_way(
         self, **fields: Unpack[AddContactWayBody]
     ) -> AddContactWayResponse:

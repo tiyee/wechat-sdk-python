@@ -10,11 +10,12 @@ from pydantic import ValidationError
 from wechat_sdk_python.work import WorkClient
 from wechat_sdk_python.work.api.auth import AuthAPI
 from wechat_sdk_python.work.api.check_in import CheckInAPI
-from wechat_sdk_python.work.api.exmail.exmail import ExmailAPI
-from wechat_sdk_python.work.api.external_contact.external_contact import (
-    ExternalContactAPI,
+from wechat_sdk_python.work.api.exmail.group import GroupAPI
+from wechat_sdk_python.work.api.exmail.public_mail import PublicMailAPI
+from wechat_sdk_python.work.api.external_contact.message import (
+    MessageAPI as ExternalContactMessageAPI,
 )
-from wechat_sdk_python.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk_python.work.api.meeting.rooms import RoomsAPI
 from wechat_sdk_python.work.api.message import MessageAPI
 from wechat_sdk_python.work.api.user import UserAPI
 from wechat_sdk_python.work.models.check_in import (
@@ -82,8 +83,8 @@ def test_success_variants_are_declared_in_the_public_response_model(method, resp
 def test_mail_search_fuzzy_takes_a_numeric_flag():
     with WorkClient() as client:
         for method in (
-            ExmailAPI(client).group.search,
-            ExmailAPI(client).publicmail.search,
+            GroupAPI(client).search,
+            PublicMailAPI(client).search,
         ):
             assert signature(method).parameters["fuzzy"].annotation is int
 
@@ -150,9 +151,7 @@ def test_message_keywords_and_response_attributes_use_python_names():
         assert result.invalid_user == "unknown"
         assert result.model_dump(exclude_unset=True) == payload
         MessageAPI(app).recall(msg_id=result.msg_id)
-        ExternalContactAPI(app).message.send(
-            to_party=[1], msg_type="text", text=content
-        )
+        ExternalContactMessageAPI(app).send(to_party=[1], msg_type="text", text=content)
         with pytest.raises(ValueError, match="touser"):
             MessageAPI(app).send(to_user="member", touser="other")
 
@@ -237,11 +236,11 @@ def test_message_and_room_fields_validate_before_sending_and_keep_extensions():
                 MessageAPI(app).send(**body)
         for rooms, flag in (("room", False), (["room"], "false"), ([1], False)):
             with pytest.raises(ValidationError):
-                MeetingAPI(app).rooms.book(
+                RoomsAPI(app).book(
                     meeting_id="m", meeting_room_id_list=rooms, subject_visible=flag
                 )
         details = {"futureName": [None, 0, False]}
-        MeetingAPI(app).rooms.book(
+        RoomsAPI(app).book(
             meetingid="m",
             meeting_room_id_list=["room"],
             subject_visible=False,

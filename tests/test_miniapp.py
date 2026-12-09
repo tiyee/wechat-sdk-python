@@ -21,19 +21,25 @@ from pydantic import ValidationError
 
 from wechat_sdk_python.core import WeChatAPIError, WeChatTransportError
 from wechat_sdk_python.miniapp import MiniAppClient
-from wechat_sdk_python.miniapp.api.b2b import B2BAPI
+from wechat_sdk_python.miniapp.api.b2b.bill import BillAPI
 from wechat_sdk_python.miniapp.api.charge import ChargeAPI
-from wechat_sdk_python.miniapp.api.cloud_base import CloudBaseAPI
-from wechat_sdk_python.miniapp.api.img_ocr import ImgOcrAPI
-from wechat_sdk_python.miniapp.api.immediate_delivery import ImmediateDeliveryAPI
-from wechat_sdk_python.miniapp.api.kf_mgnt import KfMgntAPI
-from wechat_sdk_python.miniapp.api.mini_drama import MiniDramaAPI
-from wechat_sdk_python.miniapp.api.mp_message_management import MpMessageManagementAPI
+from wechat_sdk_python.miniapp.api.cloud_base.storage import StorageAPI
+from wechat_sdk_python.miniapp.api.img_ocr.ocr import OcrAPI
+from wechat_sdk_python.miniapp.api.immediate_delivery.deliver_by_business import (
+    DeliverByBusinessAPI,
+)
+from wechat_sdk_python.miniapp.api.kf_mgnt.kf_management import KfManagementAPI
+from wechat_sdk_python.miniapp.api.mini_drama.authorize_drama import AuthorizeDramaAPI
+from wechat_sdk_python.miniapp.api.mini_drama.vod_media import VodMediaAPI
+from wechat_sdk_python.miniapp.api.mp_message_management.subscribe_message import (
+    SubscribeMessageAPI,
+)
 from wechat_sdk_python.miniapp.api.open_api_mgnt import OpenApiMgntAPI
 from wechat_sdk_python.miniapp.api.plugin_management import PluginManagementAPI
-from wechat_sdk_python.miniapp.api.qr_code_link import QrCodeLinkAPI
-from wechat_sdk_python.miniapp.api.sec_center import SecCenterAPI
-from wechat_sdk_python.miniapp.api.user_info import UserInfoAPI
+from wechat_sdk_python.miniapp.api.qr_code_link.qr_code import QrCodeAPI
+from wechat_sdk_python.miniapp.api.sec_center.sec_check import SecCheckAPI
+from wechat_sdk_python.miniapp.api.user_info.internet import InternetAPI
+from wechat_sdk_python.miniapp.api.user_info.phone_number import PhoneNumberAPI
 from wechat_sdk_python.miniapp.api.user_login import UserLoginAPI
 from wechat_sdk_python.miniapp.api.virtual_payment import VirtualPaymentAPI
 from wechat_sdk_python.miniapp.api.wx_service_market import WxServiceMarketAPI
@@ -92,7 +98,7 @@ def test_session_key_query_validates_the_signature_method_before_http():
         MiniAppClient, lambda _: pytest.fail("unexpected HTTP request")
     ) as client:
         with pytest.raises(ValidationError, match="sig_method"):
-            UserInfoAPI(client).internet.get_user_encrypt_key(
+            InternetAPI(client).get_user_encrypt_key(
                 "user", "signature", sig_method="md5"
             )
 
@@ -268,9 +274,7 @@ def test_stable_token_used_for_phone():
 
     with mock_account(MiniAppClient, handler, stored_token=None) as client:
         assert (
-            UserInfoAPI(client)
-            .phone_number.get_phone_number("phone-code")
-            .phone_info.phoneNumber
+            PhoneNumberAPI(client).get_phone_number("phone-code").phone_info.phoneNumber
             == "test"
         )
 
@@ -341,7 +345,7 @@ def test_download_json_error():
         ),
     ) as client:
         with pytest.raises(WeChatAPIError) as caught:
-            QrCodeLinkAPI(client).qr_code.get_unlimited_qr_code("scene")
+            QrCodeAPI(client).get_unlimited_qr_code("scene")
         assert caught.value.code == 40001
 
 
@@ -386,7 +390,7 @@ def test_subscribe_message_api_error():
 
     with mock_account(MiniAppClient, response) as client:
         with pytest.raises(WeChatAPIError) as error:
-            MpMessageManagementAPI(client).subscribe_message.send_message(
+            SubscribeMessageAPI(client).send_message(
                 "template", "user", {"thing1": {"value": "包裹已发货"}}
             )
     assert error.value.code == 43101
@@ -407,7 +411,7 @@ def test_b2b_and_delivery_client_signatures_and_legacy_arguments():
         b2b_app_key="12345",
         delivery_secrets={"test_shop_id": "test_app_secrect"},
     ) as client:
-        bills = B2BAPI(client).bill
+        bills = BillAPI(client)
         bills.get_order(out_trade_no="订单1234")
         sent = requests[-1]
         assert (
@@ -419,7 +423,7 @@ def test_b2b_and_delivery_client_signatures_and_legacy_arguments():
         assert json.loads(sent.content)["out_trade_no"] == "订单1234"
         bills.del_profit_sharing_account("old", "MERCHANT_ID", "123")
         assert requests[-1].url.params["pay_sig"] == "old"
-        delivery = ImmediateDeliveryAPI(client).deliver_by_business
+        delivery = DeliverByBusinessAPI(client)
         delivery.abnormal_confirm(
             "test_shop_id", "test_shop_order_id", "w", shop_no="s"
         )
@@ -480,7 +484,7 @@ def test_query_identifiers_and_plugin_action_before_http():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(MiniAppClient, handler) as client:
-        query = KfMgntAPI(client).kf_management.get_business
+        query = KfManagementAPI(client).get_business
         for kwargs in (
             {},
             {"business_id": "id", "account_name": "name"},
@@ -504,7 +508,7 @@ def test_media_details_reject_non_json_success():
         MiniAppClient, lambda _: httpx.Response(200, content=b"binary")
     ) as client:
         with pytest.raises(WeChatTransportError):
-            MiniDramaAPI(client).vod_media.get_media(12)
+            VodMediaAPI(client).get_media(12)
 
 
 @pytest.mark.parametrize(
@@ -526,7 +530,7 @@ def test_cloud_download_validates_every_returned_file(url):
         MiniAppClient, lambda _: httpx.Response(200, json={"file_list": links})
     ) as client:
         with pytest.raises(WeChatTransportError, match="download URL"):
-            CloudBaseAPI(client).storage.get_download_tcb_file_link(
+            StorageAPI(client).get_download_tcb_file_link(
                 env="env", file_list=[{"fileid": "f"}]
             )
 
@@ -587,7 +591,7 @@ def test_media_details_require_media_info_in_business_response():
         MiniAppClient, lambda _: httpx.Response(200, json={"unrelated": 1})
     ) as client:
         with pytest.raises(ValidationError, match="media_info"):
-            MiniDramaAPI(client).vod_media.get_media(12)
+            VodMediaAPI(client).get_media(12)
 
 
 def test_pre_add_order_fees_preserve_distinct_wire_fields():
@@ -615,7 +619,7 @@ def test_ocr_accepts_remote_image_without_an_upload(operation):
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(MiniAppClient, handler) as client:
-        operation = getattr(ImgOcrAPI(client).ocr, operation)
+        operation = getattr(OcrAPI(client), operation)
         operation(img_url=image_url)
         with pytest.raises(ValueError, match="img_url"):
             operation()
@@ -636,7 +640,7 @@ def test_media_check_callback_correlates_with_submitted_task(monkeypatch):
         lambda _: httpx.Response(200, json={"trace_id": "task-id"}),
         callback_token="test-token",
     ) as client:
-        task = SecCenterAPI(client).sec_check.media_check_async(
+        task = SecCheckAPI(client).media_check_async(
             "https://example.org/photo.jpg", 2, 2, 1, "user"
         )
         nonce = "nonce"
@@ -662,7 +666,7 @@ def test_b2b_order_requires_exactly_one_identifier(params):
         MiniAppClient, lambda _: pytest.fail("unexpected HTTP"), mch_id="shop"
     ) as client:
         with pytest.raises(ValidationError, match="二选一"):
-            B2BAPI(client).bill.get_order(**params)
+            BillAPI(client).get_order(**params)
 
 
 def test_authorize_drama_requires_recipient_and_preserves_array():
@@ -674,7 +678,7 @@ def test_authorize_drama_requires_recipient_and_preserves_array():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(MiniAppClient, handle) as client:
-        authorize = MiniDramaAPI(client).authorize_drama.authorize_drama
+        authorize = AuthorizeDramaAPI(client).authorize_drama
         with pytest.raises(ValidationError):
             authorize([10, 11])
         with pytest.raises(ValidationError):

@@ -34,38 +34,9 @@ from ...models.meeting.meeting import (
     UpdateResponse,
 )
 from .. import WorkAPI
-from .advanced_layout import AdvancedLayoutAPI
-from .enroll import EnrollAPI
-from .layout import LayoutAPI
-from .mra import MraAPI
-from .phone import PhoneAPI
-from .poll import PollAPI
-from .real_control import RealControlAPI
-from .record.record import RecordAPI
-from .rooms import RoomsAPI
-from .statistics import StatisticsAPI
-from .vip import VipAPI
-from .waiting_room import WaitingRoomAPI
-from .webinar.webinar import WebinarAPI
 
 
 class MeetingAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.advanced_layout = AdvancedLayoutAPI(client)
-        self.enroll = EnrollAPI(client)
-        self.layout = LayoutAPI(client)
-        self.mra = MraAPI(client)
-        self.phone = PhoneAPI(client)
-        self.poll = PollAPI(client)
-        self.real_control = self.realcontrol = RealControlAPI(client)
-        self.record = RecordAPI(client)
-        self.rooms = RoomsAPI(client)
-        self.statistics = StatisticsAPI(client)
-        self.vip = VipAPI(client)
-        self.waiting_room = self.waitingroom = WaitingRoomAPI(client)
-        self.webinar = WebinarAPI(client)
-
     def cancel(self, **fields: Unpack[CancelBody]) -> StatusResponse:
         """接口英文名：cancel
 

@@ -9,19 +9,9 @@ from ...models.combine_transactions import (
     EmptyResponse,
     GetOrderResponse,
 )
-from .app import AppAPI
-from .h5 import H5API
-from .jsapi import JsapiAPI
-from .native import NativeAPI
 
 
 class CombineTransactionsAPI(PayResource):
-    def _init_children(self) -> None:
-        self.app = AppAPI(self.client)
-        self.h5 = H5API(self.client)
-        self.jsapi = JsapiAPI(self.client)
-        self.native = NativeAPI(self.client)
-
     @validate_request
     async def get_order(self, *, combine_out_trade_no: str) -> GetOrderResponse:
         """接口英文名：GET /v3/combine-transactions/out-trade-no/{combine_out_trade_no}

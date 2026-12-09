@@ -16,14 +16,9 @@ from ...models.id_convert.id_convert import (
     UnionIdToExternalUserIdBody,
 )
 from .. import WorkAPI
-from .batch import BatchAPI
 
 
 class IdConvertAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.batch = BatchAPI(client)
-
     async def apply_to_upgrade_chat_id(
         self, **fields: Unpack[ApplyToUpgradeChatIdBody]
     ) -> StatusResponse:

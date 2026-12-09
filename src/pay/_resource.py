@@ -17,13 +17,6 @@ JSON = Dict[str, Any]
 class MerchantAPI(BaseWeChatAPI[ApiClientT]):
     BASE_URL = "https://api.mch.weixin.qq.com/"
 
-    def __init__(self, client: ApiClientT) -> None:
-        super().__init__(client)
-        self._init_children()
-
-    def _init_children(self) -> None:
-        """Groups bind their nested resources to the same client."""
-
 
 class PayResource(MerchantAPI["PayV3Client"]):
     DOWNLOAD_HOSTS = {"api.mch.weixin.qq.com", "api2.mch.weixin.qq.com"}

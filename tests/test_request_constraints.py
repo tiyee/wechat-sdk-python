@@ -4,19 +4,21 @@ from io import BytesIO
 
 import httpx
 import pytest
-from account_contracts import bind_route, mock_account
+from account_contracts import bind_resource, mock_account
 from pydantic import ValidationError
 
 from wechat_sdk_python.miniapp import MiniAppClient
-from wechat_sdk_python.miniapp.api.mini_drama import MiniDramaAPI
-from wechat_sdk_python.miniapp.api.transaction_guarantee import TransactionGuaranteeAPI
+from wechat_sdk_python.miniapp.api.mini_drama.authorize_copyright import (
+    AuthorizeCopyrightAPI,
+)
+from wechat_sdk_python.miniapp.api.transaction_guarantee.comment import CommentAPI
 from wechat_sdk_python.miniapp.models.mini_drama.audit_drama import AuditDramaRequest
 from wechat_sdk_python.miniapp.models.novel.business import ListBookRequest
 from wechat_sdk_python.miniapp.models.qr_code_link.qr_code import (
     GetUnlimitedQRCodeRequest,
 )
 from wechat_sdk_python.official_account import OfficialAccountClient
-from wechat_sdk_python.official_account.api.open_poc import OpenPoc
+from wechat_sdk_python.official_account.api.open_poc.ai import AIAPI
 from wechat_sdk_python.official_account.models.user_manage.user_info import (
     UpdateRemarkRequest,
 )
@@ -57,7 +59,7 @@ def test_custom_message_keywords_use_original_wire_fields(client_type, resource)
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(client_type, handle) as client:
-        send = bind_route(client, resource).send_custom_message
+        send = bind_resource(client, resource).send_custom_message
         assert {"to_user", "msg_type", "wx_card"} <= signature(send).parameters.keys()
         send(to_user="recipient", msg_type="wxcard", wx_card={"card_id": "card"})
         send(touser="recipient", msgtype="wxcard", wxcard={"card_id": "card"})
@@ -73,9 +75,7 @@ def test_copyright_pagination_defaults_and_limits_before_http():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(MiniAppClient, record) as client:
-        query = MiniDramaAPI(
-            client
-        ).authorize_copyright.get_copyright_authorization_list
+        query = AuthorizeCopyrightAPI(client).get_copyright_authorization_list
         query()
         query(authorization_type=1, limit=1000)
         query(limit=None)
@@ -142,7 +142,7 @@ def test_voice_upload_accepts_one_mib_and_rejects_one_byte_over():
         return httpx.Response(200, json={"errcode": 0})
 
     with mock_account(OfficialAccountClient, record) as client:
-        upload = OpenPoc(client).ai.add_voice_to_reco_for_text
+        upload = AIAPI(client).add_voice_to_reco_for_text
         upload("mp3", "id", BytesIO(b"a" * (1024 * 1024)))
         stream = BytesIO(b"a" * (1024 * 1024 + 1))
         with pytest.raises(ValueError, match="1048576"):
@@ -161,7 +161,7 @@ def test_miniapp_comment_uses_snake_case_for_query_and_nested_response():
         return httpx.Response(200, json=payload)
 
     with mock_account(MiniAppClient, respond) as client:
-        get = TransactionGuaranteeAPI(client).comment.get_comment_info
+        get = CommentAPI(client).get_comment_info
         for params in ({"comment_id": "c"}, {"commentId": "c"}):
             result = get(**params)
             assert result.process_info.action_list[0].update_time == 7

@@ -17,14 +17,9 @@ from ....models.meeting.record.record import (
     UpdateSharingConfigBody,
 )
 from ... import WorkAPI
-from .transcript import TranscriptAPI
 
 
 class RecordAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.transcript = TranscriptAPI(client)
-
     async def delete(self, **fields: Unpack[DeleteBody]) -> StatusResponse:
         """接口英文名：delete
 

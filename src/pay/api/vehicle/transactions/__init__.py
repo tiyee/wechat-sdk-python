@@ -3,13 +3,9 @@ from .....core.responses import response_parser
 from ...._resource import JSON as JSON
 from ...._resource import PayResource, segment
 from ....models.vehicle.transactions import GetOrderResponse
-from .parking import ParkingAPI
 
 
 class TransactionsAPI(PayResource):
-    def _init_children(self) -> None:
-        self.parking = ParkingAPI(self.client)
-
     @validate_request
     def get_order(self, *, out_trade_no: str) -> GetOrderResponse:
         """接口英文名：GET /v3/vehicle/transactions/out-trade-no/{out_trade_no}

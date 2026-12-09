@@ -15,14 +15,9 @@ from ...models.ai_bot.ai_bot import (
 )
 from ...models.credentials import BotTokenResponse
 from .. import WorkAPI
-from .topic import TopicAPI
 
 
 class AiBotAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.topic = TopicAPI(client)
-
     async def get_compat_sync(self) -> GetCompatSyncResponse:
         """接口英文名：get_compat_sync
 

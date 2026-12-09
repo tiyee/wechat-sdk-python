@@ -12,7 +12,7 @@
 | 微信支付 | `from wechat_sdk_python.pay import PayV2Client, PayV3Client` |
 | x402 支付 | `from wechat_sdk_python.pay.aipay import X402Client` |
 
-每个客户端对应一个调用账号。业务 API 从对应模块导入，构造时传入该账号的 Client。小程序、公众号、视频号和微信小店使用该账号的 `app_id` 和 `secret_id` 初始化。首次调用需要全局凭据的接口时，客户端自动获取并缓存 `access_token`，在临近到期时续取。需要读取当前凭据时，调用 `client.get_access_token()`。
+每个客户端对应一个调用账号。业务 API 从具体资源模块导入，构造时传入该账号的 Client。原来使用 `TransactionsAPI(client).jsapi.prepay(...)` 的调用方，需从 `wechat_sdk_python.pay.api.transactions.jsapi` 导入 `JsapiAPI`，调用 `JsapiAPI(client).prepay(...)`。异步资源从对应的 `aio_api` 模块导入。小程序、公众号、视频号和微信小店使用该账号的 `app_id` 和 `secret_id` 初始化。首次调用需要全局凭据的接口时，客户端自动获取并缓存 `access_token`，在临近到期时续取。需要读取当前凭据时，调用 `client.get_access_token()`。
 
 调用 `client.invalidate_access_token()` 可立即清除该账号的全局凭据缓存。下一次需要凭据时，客户端按正常流程向微信获取 token。微信对 SDK 附加的 token 返回 `40001`、`40014` 或 `42001` 时，SDK 会作废与本次请求匹配的缓存，并将原始错误交给调用方，由业务决定是否重试。该操作只清理配置的 TokenStore，微信仍可能返回相同的有效 token。
 
@@ -24,7 +24,7 @@
 
 ## 企业微信
 
-先按凭据来源选择 Client，再调用与请求地址对应的方法。比如 `/cgi-bin/user/get` 对应 `UserAPI(client).get(user_id=...)`，`/cgi-bin/kf/account/list` 对应 `AccountAPI(client).list(...)`。路径直接位于 `/cgi-bin/` 下时使用 `CgiBinAPI(client)`。路径末段是 Python 关键字时追加下划线，如 `AccountAPI(client).del_()`。同一段同时代表接口和子路径时保留两种调用方式，例如 `MediaAPI(client).get(media_id=...)` 和 `MediaAPI(client).get.js_sdk(media_id=...)`。[接口和权限清单](work-api.md)
+先按凭据来源选择 Client，再调用与请求地址对应的方法。比如 `/cgi-bin/user/get` 对应 `UserAPI(client).get(user_id=...)`，`/cgi-bin/kf/account/list` 对应 `AccountAPI(client).list(...)`。路径直接位于 `/cgi-bin/` 下时使用 `CgiBinAPI(client)`。路径末段是 Python 关键字时追加下划线，如 `AccountAPI(client).del_()`。普通临时素材使用 `MediaAPI(client).get(media_id=...)` 下载。高清语音素材从 `wechat_sdk_python.work.api.media.get` 导入 `GetAPI`，调用 `GetAPI(client).js_sdk(media_id=...)`。[接口和权限清单](work-api.md)
 
 | 调用身份 | Client | 配置 |
 | --- | --- | --- |

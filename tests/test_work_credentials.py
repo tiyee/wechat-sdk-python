@@ -14,13 +14,15 @@ from wechat_sdk_python.work import (
 )
 from wechat_sdk_python.work.api.agent import AgentAPI
 from wechat_sdk_python.work.api.auth import AuthAPI
-from wechat_sdk_python.work.api.corp_group.corp_group import CorpGroupAPI
+from wechat_sdk_python.work.api.corp_group.corp import CorpAPI
 from wechat_sdk_python.work.api.id_convert.id_convert import IdConvertAPI
-from wechat_sdk_python.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk_python.work.api.meeting.rooms import RoomsAPI
 from wechat_sdk_python.work.api.mini_program import MiniProgramAPI
-from wechat_sdk_python.work.api.open_hw.open_hw import OpenHwAPI
+from wechat_sdk_python.work.api.open_hw.device import DeviceAPI
 from wechat_sdk_python.work.api.pay_tool import PayToolAPI
-from wechat_sdk_python.work.api.service.service import ServiceAPI
+from wechat_sdk_python.work.api.service.mini_program import (
+    MiniProgramAPI as ServiceMiniProgramAPI,
+)
 from wechat_sdk_python.work.exceptions import WorkAPIError, WorkNetworkError
 
 
@@ -67,8 +69,8 @@ def test_rejected_hardware_credentials_refresh_only_the_matching_kind(
 
         def call():
             if kind == "model":
-                return OpenHwAPI(hw).device.get_device_detail(device_sn="sn")
-            return OpenHwAPI(hw).device.gen_login_qrcode(type=1)
+                return DeviceAPI(hw).get_device_detail(device_sn="sn")
+            return DeviceAPI(hw).gen_login_qrcode(type=1)
 
         with pytest.raises(WorkAPIError) as failed:
             call()
@@ -102,7 +104,7 @@ def test_work_login_code_is_not_replayed_after_a_read_timeout(
                 http_client=http,
                 max_retries=2,
             )
-            api = ServiceAPI(app).miniprogram
+            api = ServiceMiniProgramAPI(app)
         else:
             app = WorkClient(http_client=http, max_retries=2)
             app.token_store.set("access_token", "corp")
@@ -212,7 +214,7 @@ def test_downstream_exchange_rejects_a_success_response_missing_the_token():
         parent = WorkClient(http_client=http)
         parent.token_store.set("access_token", "parent")
         with pytest.raises(ValidationError):
-            CorpGroupAPI(parent).corp.gettoken(corpid="child", agentid=7)
+            CorpAPI(parent).gettoken(corpid="child", agentid=7)
 
 
 def test_roles_are_checked_before_contacting_wecom():
@@ -226,7 +228,7 @@ def test_roles_are_checked_before_contacting_wecom():
         app = WorkClient(http_client=http)
         for client in (suite, custom):
             with pytest.raises(ValueError, match="does not support"):
-                MeetingAPI(client).rooms.list(limit=10)
+                RoomsAPI(client).list(limit=10)
             with pytest.raises(ValueError, match="does not support"):
                 AuthAPI(client).get_tfa_info(code="code")
             with pytest.raises(ValueError, match="does not support"):

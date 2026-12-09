@@ -218,10 +218,10 @@
 | `invoice.platform.invoice_platform_get_pdf` | `POST /card/invoice/platform/getpdf` | [invoiceplatformgetpdf](https://developers.weixin.qq.com/doc/service/api/invoice/platform/api_invoiceplatformgetpdf.md) |
 | `invoice.platform.invoice_platform_set_pdf` | `POST /card/invoice/platform/setpdf` | [invoiceplatformsetpdf](https://developers.weixin.qq.com/doc/service/api/invoice/platform/api_invoiceplatformsetpdf.md) |
 | `invoice.platform.set_invoice_url` | `POST /card/invoice/seturl` | [setinvoiceurl](https://developers.weixin.qq.com/doc/service/api/invoice/platform/api_setinvoiceurl.md) |
-| `invoice.reimbursement.invoice_bx_get_invoice` | `POST /card/invoice/reimburse/getinvoiceinfo` | [invoicebxgetinvoice](https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicebxgetinvoice.md) |
-| `invoice.reimbursement.invoice_bx_updata_invoice_status` | `POST /card/invoice/reimburse/updateinvoicestatus` | [invoicebxupdatainvoicestatus](https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicebxupdatainvoicestatus.md) |
-| `invoice.reimbursement.invoice_reimburse_get_invoice_batch` | `POST /card/invoice/reimburse/getinvoicebatch` | [invoicereimbursegetinvoicebatch](https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicereimbursegetinvoicebatch.md) |
-| `invoice.reimbursement.invoice_reimburse_update_status_batch` | `POST /card/invoice/reimburse/updatestatusbatch` | [invoicereimburseupdatestatusbatch](https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicereimburseupdatestatusbatch.md) |
+| `invoice.reimburser.invoice_bx_get_invoice` | `POST /card/invoice/reimburse/getinvoiceinfo` | [invoicebxgetinvoice](https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicebxgetinvoice.md) |
+| `invoice.reimburser.invoice_bx_updata_invoice_status` | `POST /card/invoice/reimburse/updateinvoicestatus` | [invoicebxupdatainvoicestatus](https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicebxupdatainvoicestatus.md) |
+| `invoice.reimburser.invoice_reimburse_get_invoice_batch` | `POST /card/invoice/reimburse/getinvoicebatch` | [invoicereimbursegetinvoicebatch](https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicereimbursegetinvoicebatch.md) |
+| `invoice.reimburser.invoice_reimburse_update_status_batch` | `POST /card/invoice/reimburse/updatestatusbatch` | [invoicereimburseupdatestatusbatch](https://developers.weixin.qq.com/doc/service/api/invoice/reimbursement/api_invoicereimburseupdatestatusbatch.md) |
 | `invoice.reimburser.invoice_bx_get_invoice` | `POST /card/invoice/reimburse/getinvoiceinfo` | [invoicebxgetinvoice](https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicebxgetinvoice.md) |
 | `invoice.reimburser.invoice_bx_updata_invoice_status` | `POST /card/invoice/reimburse/updateinvoicestatus` | [invoicebxupdatainvoicestatus](https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicebxupdatainvoicestatus.md) |
 | `invoice.reimburser.invoice_reimburse_get_invoice_batch` | `POST /card/invoice/reimburse/getinvoicebatch` | [invoicereimbursegetinvoicebatch](https://developers.weixin.qq.com/doc/service/api/invoice/reimburser/api_invoicereimbursegetinvoicebatch.md) |
@@ -341,7 +341,7 @@
 | `web_dev.access.sns_auth` | `GET /sns/auth` | [snsAuth](https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsauth.md) |
 | `web_dev.access.sns_refresh_token` | `GET /sns/oauth2/refresh_token` | [snsRefreshToken](https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsrefreshtoken.md) |
 | `web_dev.access.sns_user_info` | `GET /sns/userinfo` | [snsUserInfo](https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsuserinfo.md) |
-| `web_dev.js_sdk.get_ticket` | `GET /cgi-bin/ticket/getticket` | [getTicket](https://developers.weixin.qq.com/doc/service/api/webdev/jssdk/api_getticket.md) |
+| `web_dev.js.get_ticket` | `GET /cgi-bin/ticket/getticket` | [getTicket](https://developers.weixin.qq.com/doc/service/api/webdev/jssdk/api_getticket.md) |
 | `we_data.api.get_interface_summary` | `POST /datacube/getinterfacesummary` | [getinterfacesummary](https://developers.weixin.qq.com/doc/service/api/wedata/api/api_getinterfacesummary.md) |
 | `we_data.api.get_interface_summary_hour` | `POST /datacube/getinterfacesummaryhour` | [getinterfacesummaryhour](https://developers.weixin.qq.com/doc/service/api/wedata/api/api_getinterfacesummaryhour.md) |
 | `we_data.mess.get_upstream_msg` | `POST /datacube/getupstreammsg` | [getupstreammsg](https://developers.weixin.qq.com/doc/service/api/wedata/mess/api_getupstreammsg.md) |

@@ -22,16 +22,18 @@ from wechat_sdk_python.work import (
     WorkThirdPartyClient,
 )
 from wechat_sdk_python.work.api.agent import AgentAPI
-from wechat_sdk_python.work.api.ai_bot.ai_bot import AiBotAPI
+from wechat_sdk_python.work.api.ai_bot.topic import TopicAPI
 from wechat_sdk_python.work.api.batch import BatchAPI
-from wechat_sdk_python.work.api.exmail.exmail import ExmailAPI
+from wechat_sdk_python.work.api.exmail.account import AccountAPI
 from wechat_sdk_python.work.api.external_contact.external_contact import (
     ExternalContactAPI,
 )
 from wechat_sdk_python.work.api.hr import HrAPI
 from wechat_sdk_python.work.api.license import LicenseAPI
+from wechat_sdk_python.work.api.media.get import GetAPI
 from wechat_sdk_python.work.api.media.media import MediaAPI
 from wechat_sdk_python.work.api.meeting.meeting import MeetingAPI
+from wechat_sdk_python.work.api.meeting.rooms import RoomsAPI
 from wechat_sdk_python.work.api.message import MessageAPI
 from wechat_sdk_python.work.api.oa.oa import OaAPI
 from wechat_sdk_python.work.api.pay_tool import PayToolAPI
@@ -410,7 +412,7 @@ def test_multipart_downloads_json_and_unsafe_url():
         assert MediaAPI(c).get(media_id="m", byte_range="bytes=0-10") == b"hello world"
         assert seen[-1].headers["range"] == "bytes=0-10"
         with pytest.raises(WorkAPIError, match="bad id"):
-            MediaAPI(c).get.jssdk(media_id="m")
+            GetAPI(c).jssdk(media_id="m")
         with pytest.raises(WorkSystemError, match="download URL"):
             WeDriveAPI(c).file_download(fileid="f")
         assert (
@@ -451,7 +453,7 @@ def test_provider_checkout_and_bot_signatures():
         assert cases[0][1] == {"corpid": "sp", "provider_secret": "provider-key"}
         assert cases[-1][1]["sig"] == base64.b64encode(expected).decode()
         bot = WorkBotClient(bot_id="bot-id", secret_id="bot-secret", http_client=http)
-        AiBotAPI(bot).topic.search(keyword_list=["topic"])
+        TopicAPI(bot).search(keyword_list=["topic"])
 
 
 def test_hr_response_and_json_business_fields():
@@ -508,7 +510,7 @@ def test_missing_or_null_required_body_fields_fail_before_credentials():
             ),
         ]:
             with pytest.raises(ValidationError) as error:
-                MeetingAPI(client).rooms.book(**payload)
+                RoomsAPI(client).book(**payload)
             assert [(e["loc"], e["type"]) for e in error.value.errors()] == [
                 ((key,), kind)
             ]
@@ -533,7 +535,7 @@ def test_conditional_and_alternative_fields_follow_the_selected_request():
             ),
             (MeetingAPI(api).get_info, {"meeting_code": "123"}),
             (MeetingAPI(api).create, {"admin_userid": "u", "title": "Meeting"}),
-            (ExmailAPI(api).account.act_email, {"publicemail_id": "public", "type": 1}),
+            (AccountAPI(api).act_email, {"publicemail_id": "public", "type": 1}),
             (AgentAPI(api).replace_group, {"reset": True, "extra": [None, False, 0]}),
             (AgentAPI(api).replace_group, {"reset": False, "grouplist": []}),
             (BatchAPI(api).openuserid_to_userid, {"open_userid_list": ["robot-user"]}),
@@ -572,7 +574,7 @@ def test_conditional_and_alternative_fields_follow_the_selected_request():
             assert sent[-1] == payload
         bad = [
             (MeetingAPI(api).get_info, {}),
-            (ExmailAPI(api).account.act_email, {"type": 1, "publicemail_id": None}),
+            (AccountAPI(api).act_email, {"type": 1, "publicemail_id": None}),
             (AgentAPI(api).replace_group, {"reset": False}),
             (
                 WeDriveAPI(api).file_upload,

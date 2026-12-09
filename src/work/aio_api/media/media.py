@@ -15,10 +15,9 @@ from ...models.media.media import (
 )
 from ...models.multipart import MediaUploadResponse
 from .. import Upload, WorkAPI
-from .get import GetAPI
 
 
-class MediaDownloadAPI(GetAPI):
+class MediaAPI(WorkAPI):
     @overload
     async def get(
         self,
@@ -77,14 +76,6 @@ class MediaDownloadAPI(GetAPI):
                 else self.client.result_processor.media_content
             ),
         )
-
-    __call__ = get
-
-
-class MediaAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.get = MediaDownloadAPI(client)
 
     async def get_upload_by_url_result(
         self, **fields: Unpack[GetUploadByUrlResultBody]

@@ -15,18 +15,9 @@ from ...models.corp_group.corp_group import (
     UnionIdToPendingIdResponse,
 )
 from .. import WorkAPI
-from .batch import BatchAPI
-from .corp import CorpAPI
-from .rule import RuleAPI
 
 
 class CorpGroupAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.batch = BatchAPI(client)
-        self.corp = CorpAPI(client)
-        self.rule = RuleAPI(client)
-
     def get_corp_shared_chain_list(
         self, **fields: Unpack[GetCorpSharedChainListBody]
     ) -> GetCorpSharedChainListResponse:

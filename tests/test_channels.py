@@ -17,7 +17,11 @@ from wechat_sdk_python.channels import ChannelsClient, api
 from wechat_sdk_python.channels.api.basic import BasicAPI
 from wechat_sdk_python.channels.api.leads import LeadsAPI
 from wechat_sdk_python.channels.api.live_dashboard import LiveDashboardAPI
-from wechat_sdk_python.channels.api.local_life import LocalLife
+from wechat_sdk_python.channels.api.local_life.cancel import CancelAPI
+from wechat_sdk_python.channels.api.local_life.funds import FundsAPI
+from wechat_sdk_python.channels.api.local_life.shop import ShopAPI
+from wechat_sdk_python.channels.api.local_life.useing import UseingAPI
+from wechat_sdk_python.channels.api.local_life.voucher import VoucherAPI
 from wechat_sdk_python.channels.api.window_product import WindowProductAPI
 from wechat_sdk_python.core import BaseWeChatAPI, WeChatAPIError, WeChatTransportError
 
@@ -211,8 +215,8 @@ def test_product_lifecycle():
         ("/channels/ec/product/delisting", pid, {}),
         (get, {**pid, "data_type": 1}, {"online_data": {"online_status": 11}}),
     ) as client:
-        shop = LocalLife(client).shop
-        voucher = LocalLife(client).voucher
+        shop = ShopAPI(client)
+        voucher = VoucherAPI(client)
         item = shop.add_local_product(**product).data
         product_id = item.product_id
         sku_id = item.sku_ids[0]
@@ -255,12 +259,12 @@ def test_voucher_status_before_retry_and_reversal():
         (consume, redemption, {"errcode": 0}),
         ("/channels/ec/voucher/revoke", reversal, {"errcode": 0}),
     ) as client:
-        voucher_api = LocalLife(client).useing
+        voucher_api = UseingAPI(client)
         with pytest.raises(WeChatTransportError):
             voucher_api.consume_voucher(**redemption)
         assert voucher_api.get_voucher(encrypted_code="qr").voucher.status == 1
         voucher_api.consume_voucher(**redemption)
-        LocalLife(client).cancel.withdraw_consume(**reversal)
+        CancelAPI(client).withdraw_consume(**reversal)
 
 
 def test_bill_and_funds_cursors():
@@ -273,7 +277,7 @@ def test_bill_and_funds_cursors():
         (flows, {"page_size": 1}, {"next_key": "f2"}),
         (flows, {"page_size": 1, "next_key": "f2"}, {"flow_ids": []}),
     ) as client:
-        funds_api = LocalLife(client).funds
+        funds_api = FundsAPI(client)
         page = funds_api.get_voucher_bill_list(**bill, page_ctx="")
         assert (
             funds_api.get_voucher_bill_list(**bill, page_ctx=page.page_ctx).bill_list

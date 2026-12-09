@@ -9,7 +9,7 @@
 | Native、H5 | `native.prepay(...).code_url`、`h5.prepay(...).h5_url` | 展示二维码或跳转至返回的 H5 地址 |
 | JSAPI、小程序 | `jsapi.prepay(..., payer={"openid": open_id}).prepay_id` | 取 `frontend.payment(...)` 返回的参数，调用 `getBrandWCPayRequest` 或 `wx.requestPayment` |
 | APP | `app.prepay(...).prepay_id` | 用 `frontend.payment(channel="app", ...)` 填充 OpenSDK 请求，iOS 使用 `channel="ios"` |
-| 合单 | `CombineTransactionsAPI(client)` 下的同名渠道返回对应链接或凭据 | 签名使用下单的 `combine_appid` 和合单商户的凭据 |
+| 合单 | 从 `wechat_sdk_python.pay.api.combine_transactions` 的对应渠道模块导入资源类下单 | 签名使用下单的 `combine_appid` 和合单商户的凭据 |
 | 医保混合支付 | `OrdersAPI(client).create_order(...).mix_trade_no` | 调用 `frontend.medical` 生成 `requestMedicalInsurancePay` 参数。有自费部分时同时传入普通订单的 `prepay_id` |
 | 转账收款或免确认授权 | 转账或授权返回待用户确认的 `package_info` | JSAPI 使用 `frontend.transfer(channel="jsapi", ...)`。Android、iOS 和鸿蒙使用 `channel="app"` 的 `businessType` 和 `query` |
 
@@ -136,7 +136,7 @@ response = notifications.acknowledge()  # 在事务成功提交后向微信返�
 
 支付分详情页和发券使用 V2 签名。下文的 `v2` 是通过 `PayV2Client(app_id=app_id, mch_id=mch_id, api_key=api_v2_key)` 创建的客户端。
 
-- 支付分创单返回的 `package` 传给 `frontend.score_confirm(channel=..., package=...)`。打开详情页用 `PayV2Frontend(v2).score_detail(channel=..., service_id=..., out_order_no=...)`。JSAPI 使用 `jsapi`，Android、iOS、鸿蒙使用 `app`，小程序使用 `miniapp`。旧版小程序跳转使用 `miniapp_legacy`。用户返回后，用 `PayScoreAPI(client).service_order.get_order(service_id=..., query_id=...)` 核对订单。
+- 支付分创单返回的 `package` 传给 `frontend.score_confirm(channel=..., package=...)`。打开详情页用 `PayV2Frontend(v2).score_detail(channel=..., service_id=..., out_order_no=...)`。JSAPI 使用 `jsapi`，Android、iOS、鸿蒙使用 `app`，小程序使用 `miniapp`。旧版小程序跳转使用 `miniapp_legacy`。用户返回后，从 `wechat_sdk_python.pay.api.pay_score.service_order` 导入 `ServiceOrderAPI`，用 `ServiceOrderAPI(client).get_order(service_id=..., query_id=...)` 核对订单。
 - 停车开通使用 `frontend.parking(channel=..., open_id=..., plate_number=..., plate_color=...)`。返回后调用 `vehicle.parking.services.find` 查询开通状态。停车入场通知使用 `parking_entry`，离场扣费结果使用 `parking_payment`。垫资还款参数由 `frontend.parking_repayment(channel=..., open_id=...)` 生成。
 - 发券插件使用 `PayV2Frontend(v2).coupon_plugin(coupons=[{"stock_id": stock_id, "out_request_no": request_no}])` 填充 `send-coupon` 组件。H5 使用 `PayV2Frontend(v2).coupon_url(stock_id=..., out_request_no=..., open_id=...)` 生成跳转链接。按发券结果核对每张券的状态，可通过 `marketing.favor.users.coupons.get_coupon` 查询详情。
 

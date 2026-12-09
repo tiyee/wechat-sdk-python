@@ -12,24 +12,9 @@ from ...models.oa.oa import (
     GetTemplateDetailResponse,
 )
 from .. import WorkAPI
-from .approval import ApprovalAPI
-from .calendar import CalendarAPI
-from .journal import JournalAPI
-from .meeting_room.meeting_room import MeetingRoomAPI
-from .schedule import ScheduleAPI
-from .vacation import VacationAPI
 
 
 class OaAPI(WorkAPI):
-    def __init__(self, client):
-        super().__init__(client)
-        self.approval = ApprovalAPI(client)
-        self.calendar = CalendarAPI(client)
-        self.journal = JournalAPI(client)
-        self.meeting_room = self.meetingroom = MeetingRoomAPI(client)
-        self.schedule = ScheduleAPI(client)
-        self.vacation = VacationAPI(client)
-
     def apply_event(self, **fields: Unpack[ApplyEventBody]) -> ApplyEventResponse:
         """接口英文名：applyevent
 
