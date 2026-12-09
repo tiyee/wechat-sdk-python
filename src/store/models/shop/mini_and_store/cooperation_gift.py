@@ -2,8 +2,29 @@ from typing import List, Optional, Union
 
 from pydantic import Field
 
-from .....core.models import BaseRequest, BaseResponse, JSONObject
+from .....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    RequestFields,
+    RequestObject,
+)
 from .....core.models import StatusResponse as StatusResponse
+
+
+class SubOrderListFields(RequestFields, total=False):
+    order_id: Optional[str]
+    openid: Optional[str]
+
+
+class CreateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class UpdateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
 
 
 class ListPresentActivityList(BaseResponse):
@@ -176,7 +197,9 @@ class GetActivityRequest(BaseRequest):
 
 class SetPresentReceiverRequest(BaseRequest):
     present_order_id: str = Field(description="礼物单ID。")
-    sub_order_list: List[JSONObject] = Field(description="礼物单子单列表。")
+    sub_order_list: List[RequestObject[SubOrderListFields]] = Field(
+        description="礼物单子单列表。"
+    )
 
 
 class CreatePresentOrderRequest(BaseRequest):
@@ -192,10 +215,10 @@ class CreatePresentOrderRequest(BaseRequest):
 
 
 class GetPresentListRequest(BaseRequest):
-    create_time_range: Optional[JSONObject] = Field(
+    create_time_range: Optional[RequestObject[CreateTimeRangeFields]] = Field(
         None, description="礼物单创建时间范围，时间范围至少填一个。"
     )
-    update_time_range: Optional[JSONObject] = Field(
+    update_time_range: Optional[RequestObject[UpdateTimeRangeFields]] = Field(
         None, description="礼物单更新时间范围，时间范围至少填一个。"
     )
     shop_app_id: str = Field(alias="shop_appid", description="小店appid。")
@@ -206,10 +229,10 @@ class GetPresentListRequest(BaseRequest):
 
 
 class GetReceiverOrderListRequest(BaseRequest):
-    create_time_range: Optional[JSONObject] = Field(
+    create_time_range: Optional[RequestObject[CreateTimeRangeFields]] = Field(
         None, description="订单创建时间范围，时间范围至少填一个。"
     )
-    update_time_range: Optional[JSONObject] = Field(
+    update_time_range: Optional[RequestObject[UpdateTimeRangeFields]] = Field(
         None, description="订单更新时间范围，时间范围至少填一个。"
     )
     shop_app_id: str = Field(alias="shop_appid", description="小店appid。")

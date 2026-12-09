@@ -1,13 +1,35 @@
-from typing import List, Optional
+from typing import Optional
 
 from pydantic import Field
 
 from ....core.models import (
     BaseRequest,
     BaseResponse,
-    JSONObject,
-    JSONValue,
+    RequestFields,
+    RequestObject,
 )
+
+
+class PayerFields(RequestFields, total=False):
+    name: Optional[str]
+    id_digest: Optional[str]
+    card_type: Optional[str]
+
+
+class RelativeFields(RequestFields, total=False):
+    name: Optional[str]
+    id_digest: Optional[str]
+    card_type: Optional[str]
+
+
+class CashAddDetailFields(RequestFields, total=False):
+    cash_add_fee: Optional[int]
+    cash_add_type: Optional[str]
+
+
+class CashReduceDetailFields(RequestFields, total=False):
+    cash_reduce_fee: Optional[int]
+    cash_reduce_type: Optional[str]
 
 
 class CreateOrderCashAddDetail(BaseResponse):
@@ -163,9 +185,11 @@ class CreateOrderRequest(BaseRequest):
     order_type: str = Field(description="订单类型。")
     app_id: str = Field(alias="appid", description="调用账号的 AppID")
     open_id: str = Field(alias="openid", description="用户在appid下的唯一标识。")
-    payer: JSONObject = Field(description="支付人身份信息。")
+    payer: RequestObject[PayerFields] = Field(description="支付人身份信息。")
     pay_for_relatives: Optional[bool] = Field(None, description="是否代亲属支付。")
-    relative: Optional[JSONObject] = Field(None, description="亲属身份信息。")
+    relative: Optional[RequestObject[RelativeFields]] = Field(
+        None, description="亲属身份信息。"
+    )
     out_trade_no: str = Field(description="商户订单号。")
     serial_no: str = Field(description="医疗机构订单号。")
     pay_order_id: Optional[str] = Field(None, description="医保局返回的支付单ID。")
@@ -191,10 +215,10 @@ class CreateOrderRequest(BaseRequest):
     wechat_pay_cash_fee: Optional[int] = Field(
         None, description="实际需要用户微信支付的金额，单位为分。"
     )
-    cash_add_detail: Optional[List[JSONValue]] = Field(
+    cash_add_detail: Optional[list[RequestObject[CashAddDetailFields]]] = Field(
         None, description="现金补充列表。"
     )
-    cash_reduce_detail: Optional[List[JSONValue]] = Field(
+    cash_reduce_detail: Optional[list[RequestObject[CashReduceDetailFields]]] = Field(
         None, description="现金减免列表。"
     )
     callback_url: str = Field(description="回调通知URL。")

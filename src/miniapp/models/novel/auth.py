@@ -5,10 +5,23 @@ from pydantic import Field
 from ....core.models import (
     BaseRequest,
     BaseResponse,
-    JSONObject,
+    JSONNumber,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class BooksFields(RequestFields, total=False):
+    book_id: Optional[str]
+    grantee_appid: Optional[str]
+    expire_time: Optional[JSONNumber]
+
+
+class InfosFields(RequestFields, total=False):
+    grantee_appid: Optional[str]
+    expire_time: Optional[JSONNumber]
 
 
 class AddBookAuthResults(BaseResponse):
@@ -91,11 +104,11 @@ class QueryBookAuthV2Response(BaseResponse):
 
 
 class AddBookAuthRequest(BaseRequest):
-    books: List[JSONObject] = Field(description="要提交的书籍列表。")
+    books: List[RequestObject[BooksFields]] = Field(description="要提交的书籍列表。")
 
 
 class AddBookAuthByAppIdRequest(BaseRequest):
-    infos: List[JSONObject] = Field(description="被授权账号列表。")
+    infos: List[RequestObject[InfosFields]] = Field(description="被授权账号列表。")
 
 
 class DelBookAuthRequest(BaseRequest):

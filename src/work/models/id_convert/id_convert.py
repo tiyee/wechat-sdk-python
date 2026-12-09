@@ -16,7 +16,7 @@ class ApplyToUpgradeChatIdBody(TypedDict, total=False):
 class ChatIdBody(TypedDict, total=False):
     """客户群 ID 转换的 JSON 业务字段。"""
 
-    chat_id_list: Required[list[JSONValue]]
+    chat_id_list: Required[list[str]]
 
 
 class ChatIdResponse(StatusResponse):
@@ -54,7 +54,7 @@ class ExternalTagIdBody(TypedDict, total=False):
     """客户标签ID的转换的 JSON 业务字段。"""
 
     external_tag_id_list: Required[
-        Annotated[list[JSONValue], Field(alias="external_tagid_list")]
+        Annotated[list[str], Field(alias="external_tagid_list")]
     ]
 
 
@@ -72,7 +72,7 @@ class ExternalTagIdResponse(StatusResponse):
 class OpenKfIdBody(TypedDict, total=False):
     """微信客服ID的转换的 JSON 业务字段。"""
 
-    open_kf_id_list: Required[Annotated[list[JSONValue], Field(alias="open_kfid_list")]]
+    open_kf_id_list: Required[Annotated[list[str], Field(alias="open_kfid_list")]]
 
 
 class OpenKfIdResponse(StatusResponse):
@@ -87,10 +87,10 @@ class OpenKfIdResponse(StatusResponse):
 class UnionIdToExternalUserIdBody(TypedDict, total=False):
     """unionid转换为第三方external_userid的 JSON 业务字段。"""
 
-    union_id: Required[Annotated[JSONValue, Field(alias="unionid")]]
-    open_id: Required[Annotated[JSONValue, Field(alias="openid")]]
-    subject_type: JSONValue
-    mass_call_ticket: JSONValue
+    union_id: Required[Annotated[str, Field(alias="unionid")]]
+    open_id: Required[Annotated[str, Field(alias="openid")]]
+    subject_type: int
+    mass_call_ticket: str
 
 
 ApplyToUpgradeChatidBody = ApplyToUpgradeChatIdBody

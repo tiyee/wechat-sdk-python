@@ -1,6 +1,7 @@
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
+from ...core.request import validate_request
 from ...core.responses import response_parser
 from .._media import payment_image
 from ..models.mini_app_pay import (
@@ -213,6 +214,7 @@ class MiniAppPayAPI(WorkAPI):
             result_processor=response_parser(RefundResponse),
         )
 
+    @validate_request
     def upload_image(self, *, media: Upload) -> UploadImageResponse:
         """接口英文名：upload_image
 

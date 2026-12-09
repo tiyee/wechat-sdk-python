@@ -15,6 +15,14 @@ from ....core.models import (
 from ....core.models import StatusResponse as StatusResponse
 
 
+class ShopFields(RequestFields, total=False):
+    wxa_path: Optional[str]
+    img_url: Optional[str]
+    goods_name: Optional[str]
+    goods_count: Optional[JSONNumber]
+    wxa_appid: Optional[str]
+
+
 class DeliveryContact(RequestFields, total=False):
     name: Optional[Annotated[str, Field(max_length=256)]]
     phone: Optional[Annotated[str, Field(max_length=64)]]
@@ -302,7 +310,9 @@ class AddLocalOrderRequest(BaseRequest):
     receiver: RequestObject[DeliveryContact] = Field(description="收件人信息。")
     cargo: RequestObject[DeliveryCargo] = Field(description="货物信息。")
     order_info: RequestObject[DeliveryOrderInfo] = Field(description="订单信息。")
-    shop: JSONObject = Field(description="商品信息，会展示到物流通知消息中。")
+    shop: RequestObject[ShopFields] = Field(
+        description="商品信息，会展示到物流通知消息中。"
+    )
     delivery_token: str = Field(
         description="预下单接口返回的参数，配送公司可保证在一段时间内运费不变。"
     )
@@ -393,7 +403,9 @@ class PreAddOrderRequest(BaseRequest):
     receiver: RequestObject[DeliveryContact] = Field(description="收件人信息。")
     cargo: RequestObject[DeliveryCargo] = Field(description="货物信息。")
     order_info: RequestObject[DeliveryOrderInfo] = Field(description="订单信息。")
-    shop: JSONObject = Field(description="商品信息，会展示到物流通知消息中。")
+    shop: RequestObject[ShopFields] = Field(
+        description="商品信息，会展示到物流通知消息中。"
+    )
     delivery_sign: str = Field(
         description="用配送公司提供的appSecret加密的校验串说明。"
     )
@@ -443,7 +455,9 @@ class ReorderRequest(BaseRequest):
     receiver: RequestObject[DeliveryContact] = Field(description="收件人信息。")
     cargo: RequestObject[DeliveryCargo] = Field(description="货物信息。")
     order_info: RequestObject[DeliveryOrderInfo] = Field(description="订单信息。")
-    shop: JSONObject = Field(description="商品信息，会展示到物流通知消息中。")
+    shop: RequestObject[ShopFields] = Field(
+        description="商品信息，会展示到物流通知消息中。"
+    )
     delivery_token: str = Field(
         description="预下单接口返回的参数，配送公司可保证在一段时间内运费不变。"
     )

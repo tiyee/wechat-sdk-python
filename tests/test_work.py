@@ -133,9 +133,21 @@ def route_arguments(entry, method):
         "exmail.account.act_email": {"user_id": "member"},
         "hr.get_staff_info": {"get_all": True},
         "hr.update_staff_info": {"remove_items": [{"group_type": 1, "sub_idx": 0}]},
+        "mini_app_pay.create_order": {
+            "amount": {"total": 100, "currency": "CNY"},
+            "payer": {"openid": "payer"},
+        },
+        "mini_app_pay.get_bill": {"bill_date": "2026-12-01"},
+        "mini_app_pay.refund": {
+            "amount": {"refund": 1, "total": 100, "currency": "CNY"}
+        },
         "meeting.get_info": {"meeting_id": "meeting"},
         "meeting.webinar.get": {"meeting_code": "123"},
         "meeting.webinar.list_guest": {"meeting_code": "123"},
+        "external_contact.del_pending_subsciber": {
+            "pending_info": [{"student_name": "学生", "mobile": "13800000000"}]
+        },
+        "we_doc.smart_sheet.webhook": {"add_records": [{"values": {}}]},
         "external_contact.del_corp_tag": {"tag_id": ["tag"]},
         "external_contact.del_strategy_tag": {"tag_id": ["tag"]},
         "external_contact.add_moment_task": {"text": {"content": "moment"}},

@@ -3,6 +3,14 @@ from typing import Optional
 from pydantic import Field
 
 from .....core.models import BaseResponse
+from .._request import V2Request
+
+
+class CustomDeclareRedeclareRequest(V2Request):
+    customs: str = Field(min_length=1, description="海关。")
+    mch_customs_no: Optional[str] = Field(None, description="商户海关备案号。")
+    transaction_id: Optional[str] = Field(None, description="微信支付订单号。")
+    out_trade_no: Optional[str] = Field(None, description="商户订单号。")
 
 
 class CustomDeclareRedeclareResponse(BaseResponse):

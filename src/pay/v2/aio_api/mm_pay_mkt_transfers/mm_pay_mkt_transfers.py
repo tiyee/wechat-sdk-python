@@ -10,13 +10,16 @@ from ..._resource import (
     DecodedT,
     ResultT,
     V2Resource,
-    xml_positive_int,
 )
 from ...models.mm_pay_mkt_transfers import (
     GetHbInfoResponse,
     SendRedPackResponse,
 )
 from ...models.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
+    GetHbInfoRequest,
+    QueryWorkWxRedPackRequest,
+    SendRedPackRequest,
+    SendWorkWxRedPackRequest,
     WorkRedPackQueryResponse,
 )
 
@@ -151,6 +154,7 @@ class MmPayMktTransfersAPI(V2Resource):
                 **options,
             ),
             asynchronous=True,
+            request_model=SendRedPackRequest,
             default_processor=response_parser(SendRedPackResponse),
         )
 
@@ -219,6 +223,7 @@ class MmPayMktTransfersAPI(V2Resource):
             "/mmpaymkttransfers/gethbinfo",
             fields(mch_billno=mch_bill_no, bill_type=bill_type, **options),
             asynchronous=True,
+            request_model=GetHbInfoRequest,
             default_processor=response_parser(GetHbInfoResponse),
         )
 
@@ -272,13 +277,6 @@ class MmPayMktTransfersAPI(V2Resource):
             sender_name = None
         if agent_id == "":
             agent_id = None
-        if sender_name is not None and agent_id is not None:
-            raise ValueError("sender_name and agent_id are mutually exclusive")
-        amount = xml_positive_int(total_amount, "total_amount")
-        if not 100 <= amount <= 20000 and not (
-            isinstance(scene_id, str) and scene_id.strip()
-        ):
-            raise ValueError("scene_id is required outside the 100–20000 fen range")
         return await self._call(
             "/mmpaymkttransfers/sendworkwxredpack",
             dict(
@@ -294,6 +292,7 @@ class MmPayMktTransfersAPI(V2Resource):
                 **options,
             ),
             asynchronous=True,
+            request_model=SendWorkWxRedPackRequest,
             default_processor=response_parser(SendRedPackResponse),
         )
 
@@ -316,6 +315,7 @@ class MmPayMktTransfersAPI(V2Resource):
             "/mmpaymkttransfers/queryworkwxredpack",
             {"mch_billno": mch_bill_no},
             asynchronous=True,
+            request_model=QueryWorkWxRedPackRequest,
             default_processor=response_parser(WorkRedPackQueryResponse),
         )
 

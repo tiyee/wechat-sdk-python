@@ -10,6 +10,7 @@ from ...models.kf.servicer import (
     DelResponse,
     ListResponse,
 )
+from ...models.query import OpenKfIdParams
 from .. import WorkAPI
 
 
@@ -68,6 +69,6 @@ class ServicerAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/kf/servicer/list",
-            params={"open_kfid": open_kf_id},
+            params=OpenKfIdParams(open_kf_id=open_kf_id).to_payload(),
             result_processor=response_parser(ListResponse),
         )

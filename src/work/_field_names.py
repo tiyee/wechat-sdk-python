@@ -8,7 +8,7 @@ from pydantic.fields import FieldInfo
 from pydantic_core import PydanticCustomError
 from typing_extensions import Required
 
-from ..core.models import JSONObject
+from ..core.models import JSONObject, validate_json_object
 
 
 @lru_cache(maxsize=None)
@@ -74,8 +74,8 @@ def wire_body(
         raise ValidationError.from_exception_data(
             schema.__name__, errors, hide_input=True
         )
-    # Validate declared fields, then send the original payload including all extensions.
+    # Top-level aliases are resolved above. Nested dictionaries use protocol keys.
     _body_adapter(schema).validate_python(
-        body, strict=True, by_alias=True, by_name=True
+        body, strict=True, by_alias=True, by_name=False
     )
-    return body
+    return validate_json_object(body)

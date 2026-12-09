@@ -16,8 +16,8 @@ class AddBody(TypedDict, total=False):
     mini_program: Annotated[JSONObject, Field(alias="miniprogram")]
     file: JSONObject
     video: JSONObject
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
-    notify: JSONValue
+    agent_id: Annotated[int, Field(alias="agentid")]
+    notify: int
 
 
 class AddResponse(StatusResponse):
@@ -29,27 +29,27 @@ class AddResponse(StatusResponse):
 class DelBody(TypedDict, total=False):
     """删除入群欢迎语素材的 JSON 业务字段。"""
 
-    template_id: Required[JSONValue]
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
+    template_id: Required[str]
+    agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class EditBody(TypedDict, total=False):
     """编辑入群欢迎语素材的 JSON 业务字段。"""
 
-    template_id: Required[JSONValue]
+    template_id: Required[str]
     text: JSONObject
     image: JSONObject
     link: JSONObject
     mini_program: Annotated[JSONObject, Field(alias="miniprogram")]
     file: JSONObject
     video: JSONObject
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
+    agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class GetBody(TypedDict, total=False):
     """获取入群欢迎语素材的 JSON 业务字段。"""
 
-    template_id: Required[JSONValue]
+    template_id: Required[str]
 
 
 class GetResponse(StatusResponse):

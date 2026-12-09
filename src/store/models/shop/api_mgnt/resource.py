@@ -2,9 +2,20 @@ from typing import List, Literal, Optional
 
 from pydantic import Field
 
-from .....core.models import BaseRequest, BaseResponse, JSONObject
+from .....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    RequestFields,
+    RequestObject,
+)
 from .....core.models import StatusResponse as StatusResponse
 from .....core.models.account import MediaIdParams as MediaIdParams
+
+
+class FinishPartsFields(RequestFields, total=False):
+    partnum: Optional[JSONNumber]
+    part_sha: Optional[str]
 
 
 class ImgUploadParams(BaseRequest):
@@ -106,7 +117,7 @@ class VideoInitUploadRequest(BaseRequest):
 
 class VideoFinishUploadRequest(BaseRequest):
     video_upload_key: str = Field(description="通过video_initupload接口获取。")
-    finish_parts: List[JSONObject] = Field(
+    finish_parts: List[RequestObject[FinishPartsFields]] = Field(
         description="文件分片列表，按分块偏移从小到大排列，并且上传块编号连续。"
     )
 

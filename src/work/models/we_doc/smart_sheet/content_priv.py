@@ -24,7 +24,7 @@ class DeleteRuleBody(TypedDict, total=False):
     """删除智能表格指定成员额外权限的 JSON 业务字段。"""
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
-    rule_id_list: Required[list[JSONValue]]
+    rule_id_list: Required[list[int]]
 
 
 class GetSheetPrivBody(TypedDict, total=False):
@@ -32,7 +32,7 @@ class GetSheetPrivBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     type: Required[int]
-    rule_id_list: list[JSONValue]
+    rule_id_list: list[int]
 
 
 class GetSheetPrivResponse(StatusResponse):
@@ -57,4 +57,4 @@ class UpdateSheetPrivBody(TypedDict, total=False):
     type: Required[int]
     rule_id: int
     name: str
-    priv_list: list[JSONValue]
+    priv_list: list[JSONObject]

@@ -1,5 +1,5 @@
 # Generated from src/miniapp/api/virtual_payment/orders.py by tools/generate_aio_api.py.
-from typing import Any, Optional
+from typing import Optional
 
 from ....core.models import StatusResponse
 from ....core.request import (
@@ -285,7 +285,7 @@ class OrdersAPI(VirtualPaymentGroupAPI):
     @validate_request
     async def query_order_id_by_ios_order(
         self,
-        ios_order_id: Any,
+        ios_order_id: str,
         *,
         pay_sig: Optional[str] = None,
     ) -> QueryOrderIdByIosOrderResponse:
@@ -294,7 +294,7 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         该接口用于查询苹果订单对应单号。
 
         :param ios_order_id: ios 订单侧订单号。
-        :type ios_order_id: Any
+        :type ios_order_id: str
         :param pay_sig: 支付签名。
         :type pay_sig: Optional[str]
         :returns: QueryOrderIdByIosOrderResponse 对象中的 order_info_list 表示查询到的订单列表，可能为空数组。

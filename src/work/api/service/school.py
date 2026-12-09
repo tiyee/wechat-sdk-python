@@ -1,4 +1,5 @@
 from ....core.responses import response_parser
+from ...models.query import CodeParams
 from ...models.service.school import GetUserInfo3rdResponse
 from .. import WorkAPI
 
@@ -19,7 +20,7 @@ class SchoolAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/service/school/getuserinfo3rd",
-            params={"code": code},
+            params=CodeParams(code=code).to_payload(),
             credential="suite",
             allow_retry=False,
             result_processor=response_parser(GetUserInfo3rdResponse),

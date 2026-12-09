@@ -7,6 +7,7 @@ from .....core.responses import response_parser
 from ...._resource import fields
 from ..._resource import DecodedT, ResultT, V2Resource
 from ...models.mch.new_customs import (
+    CustomDeclareRedeclareRequest,
     CustomDeclareRedeclareResponse,
 )
 
@@ -103,5 +104,6 @@ class NewCustomsAPI(V2Resource):
                 out_trade_no=out_trade_no,
                 **options,
             ),
+            request_model=CustomDeclareRedeclareRequest,
             default_processor=response_parser(CustomDeclareRedeclareResponse),
         )

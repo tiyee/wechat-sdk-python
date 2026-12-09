@@ -3,21 +3,21 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONValue
+from ....core.models import JSONObject, JSONValue
 from ....core.models import StatusResponse as StatusResponse
 
 
 class CreateBody(TypedDict, total=False):
     """创建部门的 JSON 业务字段。"""
 
-    name: JSONValue
-    parent_id: Required[Annotated[JSONValue, Field(alias="parentid")]]
-    id: JSONValue
-    type: Required[JSONValue]
-    register_year: JSONValue
-    standard_grade: JSONValue
-    order: JSONValue
-    department_admins: list[JSONValue]
+    name: str
+    parent_id: Required[Annotated[int, Field(alias="parentid")]]
+    id: int
+    type: Required[int]
+    register_year: int
+    standard_grade: int
+    order: int
+    department_admins: list[JSONObject]
 
 
 class CreateResponse(StatusResponse):
@@ -35,11 +35,11 @@ class ListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """更新部门的 JSON 业务字段。"""
 
-    name: JSONValue
-    parent_id: Annotated[JSONValue, Field(alias="parentid")]
-    id: Required[JSONValue]
-    register_year: JSONValue
-    standard_grade: JSONValue
-    order: JSONValue
-    new_id: JSONValue
-    department_admins: list[JSONValue]
+    name: str
+    parent_id: Annotated[int, Field(alias="parentid")]
+    id: Required[int]
+    register_year: int
+    standard_grade: int
+    order: int
+    new_id: int
+    department_admins: list[JSONObject]

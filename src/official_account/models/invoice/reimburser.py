@@ -7,8 +7,15 @@ from ....core.models import (
     BaseResponse,
     JSONNumber,
     JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class InvoiceListFields(RequestFields, total=False):
+    card_id: Optional[str]
+    encrypt_code: Optional[str]
 
 
 class InvoiceBxGetInvoiceUserInfoInfo(BaseResponse):
@@ -106,4 +113,6 @@ class InvoiceReimburseGetInvoiceBatchRequest(BaseRequest):
 class InvoiceReimburseUpdateStatusBatchRequest(BaseRequest):
     open_id: str = Field(alias="openid", description="用户openid。")
     reimburse_status: str = Field(description="发票报销状态。")
-    invoice_list: List[JSONObject] = Field(description="发票列表。")
+    invoice_list: List[RequestObject[InvoiceListFields]] = Field(
+        description="发票列表。"
+    )

@@ -2,9 +2,10 @@
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
-from ...core.request import renamed_keywords
+from ...core.request import renamed_keywords, validate_request
 from ...core.responses import response_parser
 from ..models.multipart import MediaUploadResponse
+from ..models.query import WebhookKeyParams, WebhookUploadParams
 from ..models.webhook import SendBody
 from . import Upload, WorkAPI
 
@@ -27,13 +28,14 @@ class WebhookAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/webhook/send",
-            params={"key": key},
+            params=WebhookKeyParams(key=key).to_payload(),
             json=self._checked_body(SendBody, fields),
             credential=None,
             result_processor=response_parser(StatusResponse),
         )
 
     @renamed_keywords(type="media_type")
+    @validate_request
     async def upload_media(
         self, *, key: str, media_type: str, media: Upload
     ) -> MediaUploadResponse:
@@ -54,7 +56,7 @@ class WebhookAPI(WorkAPI):
         """
         return await self._upload(
             "/cgi-bin/webhook/upload_media",
-            params={"key": key, "type": media_type},
+            params=WebhookUploadParams(key=key, media_type=media_type).to_payload(),
             media=media,
             credential=None,
             result_processor=response_parser(MediaUploadResponse),

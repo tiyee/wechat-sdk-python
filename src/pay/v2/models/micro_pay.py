@@ -3,6 +3,17 @@ from typing import Optional
 from pydantic import Field
 
 from ....core.models import BaseResponse
+from ._request import V2Request, XMLPositiveInteger
+
+
+class PayRequest(V2Request):
+    out_trade_no: str = Field(min_length=1, description="商户订单号。")
+    body: str = Field(min_length=1, description="商品描述。")
+    total_fee: XMLPositiveInteger = Field(description="订单金额。")
+    sp_bill_create_ip: str = Field(
+        alias="spbill_create_ip", min_length=1, description="终端IP。"
+    )
+    auth_code: str = Field(min_length=1, description="付款码。")
 
 
 class PayResponse(BaseResponse):

@@ -9,11 +9,11 @@ from ....core.models import JSONValue, StatusResponse
 class GetBillListBody(TypedDict, total=False):
     """获取代支付流水的 JSON 业务字段。"""
 
-    begin_time: Required[JSONValue]
-    end_time: Required[JSONValue]
-    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
-    cursor: JSONValue
-    limit: JSONValue
+    begin_time: Required[int]
+    end_time: Required[int]
+    auth_corp_id: Required[Annotated[str, Field(alias="auth_corpid")]]
+    cursor: str
+    limit: int
 
 
 class GetBillListResponse(StatusResponse):

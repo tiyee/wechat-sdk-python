@@ -9,8 +9,8 @@ from ...core.models import JSONValue, StatusResponse
 class DepartmentBody(TypedDict, total=False):
     """导出部门的 JSON 业务字段。"""
 
-    encoding_aes_key: Required[Annotated[JSONValue, Field(alias="encoding_aeskey")]]
-    block_size: JSONValue
+    encoding_aes_key: Required[Annotated[str, Field(alias="encoding_aeskey")]]
+    block_size: int
 
 
 class DepartmentResponse(StatusResponse):
@@ -33,8 +33,8 @@ class GetResultResponse(StatusResponse):
 class SimpleUserBody(TypedDict, total=False):
     """导出成员的 JSON 业务字段。"""
 
-    encoding_aes_key: Required[Annotated[JSONValue, Field(alias="encoding_aeskey")]]
-    block_size: JSONValue
+    encoding_aes_key: Required[Annotated[str, Field(alias="encoding_aeskey")]]
+    block_size: int
 
 
 class SimpleUserResponse(StatusResponse):
@@ -48,9 +48,9 @@ class SimpleUserResponse(StatusResponse):
 class TagUserBody(TypedDict, total=False):
     """导出标签成员的 JSON 业务字段。"""
 
-    tag_id: Required[Annotated[JSONValue, Field(alias="tagid")]]
-    encoding_aes_key: Required[Annotated[JSONValue, Field(alias="encoding_aeskey")]]
-    block_size: JSONValue
+    tag_id: Required[Annotated[int, Field(alias="tagid")]]
+    encoding_aes_key: Required[Annotated[str, Field(alias="encoding_aeskey")]]
+    block_size: int
 
 
 class TagUserResponse(StatusResponse):
@@ -64,8 +64,8 @@ class TagUserResponse(StatusResponse):
 class UserBody(TypedDict, total=False):
     """导出成员详情的 JSON 业务字段。"""
 
-    encoding_aes_key: Required[Annotated[JSONValue, Field(alias="encoding_aeskey")]]
-    block_size: JSONValue
+    encoding_aes_key: Required[Annotated[str, Field(alias="encoding_aeskey")]]
+    block_size: int
 
 
 class UserResponse(StatusResponse):

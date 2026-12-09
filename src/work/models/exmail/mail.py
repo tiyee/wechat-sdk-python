@@ -9,7 +9,7 @@ from ....core.models import JSONValue, StatusResponse
 class GetNewCountBody(TypedDict, total=False):
     """获取邮件未读数的 JSON 业务字段。"""
 
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetNewCountResponse(StatusResponse):

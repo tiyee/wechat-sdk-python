@@ -1,3 +1,4 @@
+from ....core.models.account import MediaIdParams
 from .. import WorkAPI
 
 
@@ -17,7 +18,7 @@ class GetAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/media/get/jssdk",
-            params={"media_id": media_id},
+            params=MediaIdParams(media_id=media_id).to_payload(),
             allow_binary=True,
             response_decoder=self.client.response_decoder.media,
             result_processor=self.client.result_processor.media_content,

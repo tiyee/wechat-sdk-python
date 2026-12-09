@@ -3,7 +3,7 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONValue
+from ....core.models import JSONObject, JSONValue
 from ....core.models import StatusResponse as StatusResponse
 
 
@@ -73,13 +73,13 @@ class GetPrinterJobDownloadUrlResponse(StatusResponse):
 class GetPrinterJobListBody(TypedDict, total=False):
     """获取打印任务列表的 JSON 业务字段。"""
 
-    open_user_id: Required[Annotated[JSONValue, Field(alias="open_userid")]]
+    open_user_id: Required[Annotated[str, Field(alias="open_userid")]]
     status: int
-    cursor: JSONValue
+    cursor: str
     limit: int
     begin_time: int
     end_time: int
-    job_id_list: Annotated[list[JSONValue], Field(alias="jobid_list")]
+    job_id_list: Annotated[list[str], Field(alias="jobid_list")]
 
 
 class GetPrinterJobListResponse(StatusResponse):
@@ -94,7 +94,7 @@ class GetPrinterJobListResponse(StatusResponse):
 class GetUserInfoByIdsBody(TypedDict, total=False):
     """获取设备中指定成员的信息的 JSON 业务字段。"""
 
-    user_item: Required[list[JSONValue]]
+    user_item: Required[list[JSONObject]]
 
 
 class GetUserInfoByIdsResponse(StatusResponse):
@@ -135,7 +135,7 @@ class PushScanFileBody(TypedDict, total=False):
 class ReportAccessDataBody(TypedDict, total=False):
     """上报门禁通行记录的 JSON 业务字段。"""
 
-    access_data: Required[list[JSONValue]]
+    access_data: Required[list[JSONObject]]
 
 
 class ReportAccessDataResponse(StatusResponse):
@@ -158,7 +158,7 @@ class ReportBioInfoResultBody(TypedDict, total=False):
 class ReportCheckInDataBody(TypedDict, total=False):
     """上报考勤打卡记录的 JSON 业务字段。"""
 
-    check_in_data: Required[Annotated[list[JSONValue], Field(alias="checkin_data")]]
+    check_in_data: Required[Annotated[list[JSONObject], Field(alias="checkin_data")]]
 
 
 class ReportCheckInDataResponse(StatusResponse):
@@ -213,7 +213,7 @@ class ReportRemoteOpenResultBody(TypedDict, total=False):
 class ReportTemperatureDataBody(TypedDict, total=False):
     """上报体温检测记录的 JSON 业务字段。"""
 
-    temperature_data: Required[list[JSONValue]]
+    temperature_data: Required[list[JSONObject]]
 
 
 class ReportTemperatureDataResponse(StatusResponse):

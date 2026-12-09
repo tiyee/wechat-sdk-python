@@ -6,9 +6,15 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
+
+
+class CreateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
 
 
 class GetClueCommssionClueClueDetailShopInfo(BaseResponse):
@@ -119,7 +125,9 @@ class GetClueListRequest(BaseRequest):
         alias="sharer_appid",
         description="用于查询推客，或者达人平台产生的订单数据。",
     )
-    create_time_range: JSONObject = Field(description="佣金单创建时间范围。")
+    create_time_range: RequestObject[CreateTimeRangeFields] = Field(
+        description="佣金单创建时间范围。"
+    )
     page_size: int = Field(le=100, description="单页数量（不超过100）。")
     next_key: Optional[str] = Field(
         None,

@@ -8,7 +8,7 @@ from ....core.models import StatusResponse as StatusResponse
 class AddRuleBody(TypedDict, total=False):
     """新增对接规则的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
+    chain_id: Required[str]
     rule_info: Required[JSONObject]
 
 
@@ -21,15 +21,15 @@ class AddRuleResponse(StatusResponse):
 class DeleteRuleBody(TypedDict, total=False):
     """删除对接规则的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    rule_id: Required[JSONValue]
+    chain_id: Required[str]
+    rule_id: Required[int]
 
 
 class GetRuleInfoBody(TypedDict, total=False):
     """获取对接规则详情的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    rule_id: Required[JSONValue]
+    chain_id: Required[str]
+    rule_id: Required[int]
 
 
 class GetRuleInfoResponse(StatusResponse):
@@ -41,7 +41,7 @@ class GetRuleInfoResponse(StatusResponse):
 class ListIdsBody(TypedDict, total=False):
     """获取对接规则id列表的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
+    chain_id: Required[str]
 
 
 class ListIdsResponse(StatusResponse):
@@ -53,6 +53,6 @@ class ListIdsResponse(StatusResponse):
 class ModifyRuleBody(TypedDict, total=False):
     """更新对接规则的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    rule_id: Required[JSONValue]
+    chain_id: Required[str]
+    rule_id: Required[int]
     rule_info: Required[JSONObject]

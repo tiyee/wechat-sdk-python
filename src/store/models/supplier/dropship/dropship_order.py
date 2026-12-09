@@ -6,9 +6,45 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
+
+
+class CreateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class PageInfoFields(RequestFields, total=False):
+    offset: Optional[JSONNumber]
+    limit: Optional[JSONNumber]
+    next_key: Optional[str]
+
+
+class UpdateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class OrderCreateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class SearchConditionFields(RequestFields, total=False):
+    order_id: Optional[JSONNumber]
+    shop_appid: Optional[str]
+    status: Optional[JSONNumber]
+    create_time_range: Optional[CreateTimeRangeFields]
+    waybill_id: Optional[str]
+    order_create_time_range: Optional[OrderCreateTimeRangeFields]
+    product_code: Optional[str]
+    spu_name: Optional[str]
+    shop_appname: Optional[str]
+    merchant_notes: Optional[str]
+    update_time_range: Optional[UpdateTimeRangeFields]
 
 
 class DropShipListNextPage(BaseResponse):
@@ -277,7 +313,7 @@ class DropShipSearchResponse(BaseResponse):
 
 
 class DropShipListRequest(BaseRequest):
-    create_time_range: Optional[JSONObject] = Field(
+    create_time_range: Optional[RequestObject[CreateTimeRangeFields]] = Field(
         None, description="代发单创建时间范围。"
     )
     status: Optional[int] = Field(
@@ -286,13 +322,13 @@ class DropShipListRequest(BaseRequest):
     shop_app_id: Optional[str] = Field(
         None, alias="shop_appid", description="商家appid。"
     )
-    page_info: Optional[JSONObject] = Field(
+    page_info: Optional[RequestObject[PageInfoFields]] = Field(
         None, description="分页参数，上一页请求返回。"
     )
     order_id: Optional[str] = Field(
         None, description="订单号，非必填，可通过订单号反查代发单。"
     )
-    update_time_range: Optional[JSONObject] = Field(
+    update_time_range: Optional[RequestObject[UpdateTimeRangeFields]] = Field(
         None, description="代发单更新时间范围。"
     )
 
@@ -302,7 +338,9 @@ class DropShipGetRequest(BaseRequest):
 
 
 class DropShipSearchRequest(BaseRequest):
-    search_condition: JSONObject = Field(description="搜索条件。")
-    page_info: Optional[JSONObject] = Field(
+    search_condition: RequestObject[SearchConditionFields] = Field(
+        description="搜索条件。"
+    )
+    page_info: Optional[RequestObject[PageInfoFields]] = Field(
         None, description="分页参数，上一页请求返回。"
     )

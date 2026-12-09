@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import TypedDict
@@ -10,9 +10,9 @@ from ...core.models import StatusResponse as StatusResponse
 class CreateBody(TypedDict, total=False):
     """创建部门的 JSON 业务字段。"""
 
-    name_en: JSONValue
-    order: JSONValue
-    id: JSONValue
+    name_en: Optional[str]
+    order: Optional[int]
+    id: Optional[int]
 
 
 class CreateResponse(StatusResponse):
@@ -42,10 +42,19 @@ class SimpleListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """更新部门的 JSON 业务字段。"""
 
-    name: JSONValue
-    name_en: JSONValue
-    parent_id: Annotated[JSONValue, Field(alias="parentid")]
-    order: JSONValue
+    name: Optional[str]
+    name_en: Optional[str]
+    parent_id: Annotated[Optional[int], Field(alias="parentid")]
+    order: Optional[int]
 
 
 SimplelistResponse = SimpleListResponse
+
+
+class CreateRequestBody(CreateBody):
+    name: Annotated[str, Field(min_length=1)]
+    parent_id: Annotated[int, Field(alias="parentid")]
+
+
+class UpdateRequestBody(UpdateBody):
+    department_id: Annotated[int, Field(alias="id")]

@@ -10,15 +10,15 @@ from ....core.models import StatusResponse as StatusResponse
 class FinishExternalUserIdMigrationBody(TypedDict, total=False):
     """设置迁移完成的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
 
 
 class UnionIdToExternalUserId3rdBody(TypedDict, total=False):
     """unionid查询external_userid的 JSON 业务字段。"""
 
-    union_id: Annotated[JSONValue, Field(alias="unionid")]
-    open_id: Annotated[JSONValue, Field(alias="openid")]
-    corp_id: Annotated[JSONValue, Field(alias="corpid")]
+    union_id: Annotated[str, Field(alias="unionid")]
+    open_id: Annotated[str, Field(alias="openid")]
+    corp_id: Annotated[str, Field(alias="corpid")]
 
 
 class UnionIdToExternalUserId3rdResponse(StatusResponse):

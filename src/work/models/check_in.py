@@ -10,14 +10,14 @@ from ...core.models import StatusResponse as StatusResponse
 class AddCheckInOptionBody(TypedDict, total=False):
     """创建打卡规则的 JSON 业务字段。"""
 
-    effective_now: JSONValue
+    effective_now: bool
     group: JSONObject
 
 
 class AddCheckInRecordBody(TypedDict, total=False):
     """添加打卡记录的 JSON 业务字段。"""
 
-    records: Required[list[JSONValue]]
+    records: Required[list[JSONObject]]
 
 
 class AddCheckInUserFaceBody(TypedDict, total=False):
@@ -30,16 +30,16 @@ class AddCheckInUserFaceBody(TypedDict, total=False):
 class ClearCheckInOptionArrayFieldBody(TypedDict, total=False):
     """清空打卡规则数组元素的 JSON 业务字段。"""
 
-    group_id: Required[Annotated[JSONValue, Field(alias="groupid")]]
-    clear_field: Required[list[JSONValue]]
-    effective_now: JSONValue
+    group_id: Required[Annotated[int, Field(alias="groupid")]]
+    clear_field: Required[list[int]]
+    effective_now: bool
 
 
 class DelCheckInOptionBody(TypedDict, total=False):
     """删除打卡规则的 JSON 业务字段。"""
 
-    group_id: Required[Annotated[JSONValue, Field(alias="groupid")]]
-    effective_now: JSONValue
+    group_id: Required[Annotated[int, Field(alias="groupid")]]
+    effective_now: bool
 
 
 class GetCheckInDayDataBody(TypedDict, total=False):
@@ -74,11 +74,11 @@ class GetCheckInDataBody(TypedDict, total=False):
     """获取打卡记录数据的 JSON 业务字段。"""
 
     open_check_in_data_type: Required[
-        Annotated[JSONValue, Field(alias="opencheckindatatype")]
+        Annotated[int, Field(alias="opencheckindatatype")]
     ]
-    start_time: Required[Annotated[JSONValue, Field(alias="starttime")]]
-    end_time: Required[Annotated[JSONValue, Field(alias="endtime")]]
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
+    start_time: Required[Annotated[int, Field(alias="starttime")]]
+    end_time: Required[Annotated[int, Field(alias="endtime")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="useridlist")]]
 
 
 class GetCheckInDataResponse(StatusResponse):
@@ -92,8 +92,8 @@ class GetCheckInDataResponse(StatusResponse):
 class GetCheckInOptionBody(TypedDict, total=False):
     """获取员工打卡规则的 JSON 业务字段。"""
 
-    datetime: Required[JSONValue]
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
+    datetime: Required[int]
+    user_id_list: Required[Annotated[list[str], Field(alias="useridlist")]]
 
 
 class GetCheckInOptionResponse(StatusResponse):
@@ -135,15 +135,15 @@ class PunchCorrectionBody(TypedDict, total=False):
 class SetCheckInScheduleListBody(TypedDict, total=False):
     """为打卡人员排班的 JSON 业务字段。"""
 
-    group_id: Required[Annotated[JSONValue, Field(alias="groupid")]]
-    items: Required[list[JSONValue]]
-    year_month: Required[Annotated[JSONValue, Field(alias="yearmonth")]]
+    group_id: Required[Annotated[int, Field(alias="groupid")]]
+    items: Required[list[JSONObject]]
+    year_month: Required[Annotated[int, Field(alias="yearmonth")]]
 
 
 class UpdateCheckInOptionBody(TypedDict, total=False):
     """修改打卡规则的 JSON 业务字段。"""
 
-    effective_now: JSONValue
+    effective_now: bool
     group: JSONObject
 
 

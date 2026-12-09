@@ -7,10 +7,117 @@ from .....core.models import (
     BaseResponse,
     JSONNumber,
     JSONObject,
+    RequestFields,
     RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
 from ..._shared import WaybillTemplateInfo
+
+
+class SenderFields(RequestFields, total=False):
+    name: Optional[str]
+    mobile: Optional[str]
+    province: Optional[str]
+    city: Optional[str]
+    county: Optional[str]
+    street: Optional[str]
+    address: Optional[str]
+
+
+class ReceiverFields(RequestFields, total=False):
+    name: Optional[str]
+    mobile: Optional[str]
+    province: Optional[str]
+    city: Optional[str]
+    county: Optional[str]
+    street: Optional[str]
+    address: Optional[str]
+
+
+class GoodsListFields(RequestFields, total=False):
+    good_name: Optional[str]
+    good_count: Optional[JSONNumber]
+    product_id: Optional[JSONNumber]
+    sku_id: Optional[JSONNumber]
+
+
+class EcOrderListFields(RequestFields, total=False):
+    ec_order_id: Optional[JSONNumber]
+    goods_list: Optional[list[GoodsListFields]]
+    ewaybill_order_code: Optional[str]
+    ewaybill_order_appid: Optional[str]
+
+
+class SnInfoFields(RequestFields, total=False):
+    imei1: Optional[str]
+    imei2: Optional[str]
+    sn_code: Optional[str]
+
+
+class EWaybillCreateOrderEcOrderListGoodsListFields(RequestFields, total=False):
+    good_name: Optional[str]
+    good_count: Optional[JSONNumber]
+    product_id: Optional[JSONNumber]
+    sku_id: Optional[JSONNumber]
+    out_product_id: Optional[str]
+    out_sku_id: Optional[str]
+    out_goods_info: Optional[str]
+    goods_ext: Optional[str]
+    sn_info: Optional[SnInfoFields]
+
+
+class EWaybillCreateOrderEcOrderListFields(RequestFields, total=False):
+    ec_order_id: Optional[JSONNumber]
+    goods_list: Optional[list[EWaybillCreateOrderEcOrderListGoodsListFields]]
+    ewaybill_order_code: Optional[str]
+    ewaybill_order_appid: Optional[str]
+
+
+class ReturnAddressFields(RequestFields, total=False):
+    name: Optional[str]
+    mobile: Optional[str]
+    province: Optional[str]
+    city: Optional[str]
+    county: Optional[str]
+    street: Optional[str]
+    address: Optional[str]
+
+
+class OrderVasListFields(RequestFields, total=False):
+    vas_type: Optional[str]
+    vas_value: Optional[str]
+
+
+class ExtInfoFields(RequestFields, total=False):
+    temperature_range: Optional[JSONNumber]
+    package_weight_g: Optional[JSONNumber]
+    package_space_x: Optional[JSONNumber]
+    package_space_y: Optional[JSONNumber]
+    package_space_z: Optional[JSONNumber]
+    package_volume_ccm: Optional[JSONNumber]
+
+
+class SubpackageListFields(RequestFields, total=False):
+    weight_g: Optional[JSONNumber]
+    space_x: Optional[JSONNumber]
+    space_y: Optional[JSONNumber]
+    space_z: Optional[JSONNumber]
+    package_no: Optional[str]
+
+
+class DeliveryInfoFields(RequestFields, total=False):
+    delivery_type: Optional[JSONNumber]
+    collected_time_begin: Optional[JSONNumber]
+    collected_time_end: Optional[JSONNumber]
+    package_quantity: Optional[JSONNumber]
+    subpackage_list: Optional[list[SubpackageListFields]]
+
+
+class ReqListFields(RequestFields, total=False):
+    ewaybill_order_id: Optional[str]
+    delivery_id: Optional[str]
+    waybill_id: Optional[str]
+    re_print: Optional[JSONNumber]
 
 
 class EWaybillGetTemplateConfigConfigCustomConfig(BaseResponse):
@@ -566,11 +673,13 @@ class EWaybillPreCreateOrderRequest(BaseRequest):
         alias="ewaybill_acct_id",
         description="物流账号客户编码：每绑定一个物流商网点/月结账号分配一个acct_id。",
     )
-    sender: JSONObject = Field(description="寄件人,传明文。")
-    receiver: JSONObject = Field(
+    sender: RequestObject[SenderFields] = Field(description="寄件人,传明文。")
+    receiver: RequestObject[ReceiverFields] = Field(
         description="收件人,传小店订单内获取到的用户信息即可。"
     )
-    ec_order_list: List[JSONObject] = Field(description="订单信息。")
+    ec_order_list: List[RequestObject[EcOrderListFields]] = Field(
+        description="订单信息。"
+    )
     remark: Optional[str] = Field(None, description="备注。")
     shop_id: str = Field(
         description="面单主体ID：每个供货商分配的唯一shop_id（从ewaybill_getacct接口获取）。"
@@ -588,25 +697,31 @@ class EWaybillCreateOrderRequest(BaseRequest):
         alias="ewaybill_acct_id",
         description="物流账号编码：每绑定一个物流商网点/月结账号分配一个acct_id（从ewaybill_getacct接口获取）。",
     )
-    sender: JSONObject = Field(description="寄件人，传明文。")
-    receiver: JSONObject = Field(
+    sender: RequestObject[SenderFields] = Field(description="寄件人，传明文。")
+    receiver: RequestObject[ReceiverFields] = Field(
         description="收件人,传小店订单内的用户收件人的信息文本即可。"
     )
-    ec_order_list: List[JSONObject] = Field(description="订单信息。")
+    ec_order_list: List[RequestObject[EWaybillCreateOrderEcOrderListFields]] = Field(
+        description="订单信息。"
+    )
     remark: Optional[str] = Field(None, description="备注。")
     shop_id: str = Field(description="面单主体ID：每个商家分配的唯一shop_id。")
-    return_address: Optional[JSONObject] = Field(None, description="退货地址。")
+    return_address: Optional[RequestObject[ReturnAddressFields]] = Field(
+        None, description="退货地址。"
+    )
     template_id: Optional[str] = Field(
         None, description="如果需要获取打印报文，则填该字段。"
     )
     order_type: Optional[int] = Field(
         1, description="支持的类型，陆续更新中，枚举值默认为1，加盟型可以不填。"
     )
-    order_vas_list: Optional[List[JSONObject]] = Field(
+    order_vas_list: Optional[List[RequestObject[OrderVasListFields]]] = Field(
         None, description="保价等增值服务。"
     )
-    ext_info: Optional[JSONObject] = Field(None, description="温层等补充字段。")
-    delivery_info: Optional[JSONObject] = Field(
+    ext_info: Optional[RequestObject[ExtInfoFields]] = Field(
+        None, description="温层等补充字段。"
+    )
+    delivery_info: Optional[RequestObject[DeliveryInfoFields]] = Field(
         None, description="预约上门取件、子母件等发货信息字段。"
     )
 
@@ -665,7 +780,7 @@ class EWaybillPrintOrderRequest(BaseRequest):
 
 
 class EWaybillBatchPrintOrderRequest(BaseRequest):
-    req_list: List[JSONObject] = Field(description="订单信息。")
+    req_list: List[RequestObject[ReqListFields]] = Field(description="订单信息。")
 
 
 class GetServiceResultRequest(BaseRequest):

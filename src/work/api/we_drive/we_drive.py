@@ -1,6 +1,6 @@
 from typing_extensions import Unpack
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import JSONValue, StatusResponse, validate_json_object
 from ....core.responses import response_parser
 from ...models.we_drive.we_drive import (
     FileAclAddBody,
@@ -407,7 +407,7 @@ class WeDriveAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/wedrive/mng_capacity",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(MngCapacityResponse),
         )
 
@@ -426,7 +426,7 @@ class WeDriveAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/wedrive/mng_pro_info",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(MngProInfoResponse),
         )
 

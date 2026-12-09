@@ -1,6 +1,7 @@
 # Generated from src/work/api/service/v2.py by tools/generate_aio_api.py.
 from ....core.models import JSONValue
 from ....core.responses import response_parser
+from ...models.service.service import GetPermanentCodeRequestBody
 from ...models.service.v2 import (
     GetAuthInfoResponse,
     GetPermanentCodeResponse,
@@ -47,7 +48,9 @@ class V2API(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/service/v2/get_permanent_code",
-            json={"auth_code": auth_code, **fields},
+            json=self._checked_body(
+                GetPermanentCodeRequestBody, {"auth_code": auth_code, **fields}
+            ),
             credential="suite",
             result_processor=response_parser(GetPermanentCodeResponse),
         )

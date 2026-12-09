@@ -6,9 +6,17 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
+
+
+class ReqFields(RequestFields, total=False):
+    level_1_id: Optional[JSONNumber]
+    level_2_id: Optional[JSONNumber]
+    page_context: Optional[str]
+    page_size: Optional[JSONNumber]
 
 
 class GetClassificationTreeTreeLevel1Level2(BaseResponse):
@@ -49,4 +57,4 @@ class GetClassificationProductListResponse(BaseResponse):
 
 
 class GetClassificationProductListRequest(BaseRequest):
-    req: JSONObject = Field(description="商品分类查询条件。")
+    req: RequestObject[ReqFields] = Field(description="商品分类查询条件。")

@@ -13,6 +13,7 @@ from ..models.export import (
     UserBody,
     UserResponse,
 )
+from ..models.query import JobIdParams
 from . import WorkAPI
 
 
@@ -52,7 +53,7 @@ class ExportAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/export/get_result",
-            params={"jobid": job_id},
+            params=JobIdParams(job_id=job_id).to_payload(),
             result_processor=self._downloads(response_parser(GetResultResponse), "url"),
         )
 

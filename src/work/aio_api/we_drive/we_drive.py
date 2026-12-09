@@ -1,7 +1,7 @@
 # Generated from src/work/api/we_drive/we_drive.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import JSONValue, StatusResponse, validate_json_object
 from ....core.responses import response_parser
 from ...models.we_drive.we_drive import (
     FileAclAddBody,
@@ -412,7 +412,7 @@ class WeDriveAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/wedrive/mng_capacity",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(MngCapacityResponse),
         )
 
@@ -431,7 +431,7 @@ class WeDriveAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/wedrive/mng_pro_info",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(MngProInfoResponse),
         )
 

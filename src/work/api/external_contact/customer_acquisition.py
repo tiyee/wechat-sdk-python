@@ -1,6 +1,6 @@
 from typing_extensions import Unpack
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import JSONValue, StatusResponse, validate_json_object
 from ....core.responses import response_parser
 from ..._field_names import wire_body
 from ...models.external_contact.customer_acquisition import (
@@ -157,7 +157,7 @@ class CustomerAcquisitionAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/customer_acquisition/get_comp_auth_info",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(GetCompAuthInfoResponse),
         )
 

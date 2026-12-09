@@ -5,15 +5,17 @@ from typing_extensions import Unpack
 from ...core.models import StatusResponse
 from ...core.request import renamed_keywords
 from ...core.responses import response_parser
-from .._field_names import wire_body
 from ..models.department import (
     CreateBody,
+    CreateRequestBody,
     CreateResponse,
     GetResponse,
     ListResponse,
     SimpleListResponse,
     UpdateBody,
+    UpdateRequestBody,
 )
+from ..models.query import DepartmentIdParams, OptionalDepartmentIdParams
 from . import WorkAPI
 
 
@@ -40,7 +42,9 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/department/create",
-            json={"name": name, "parentid": parent_id, **wire_body(CreateBody, fields)},
+            json=self._checked_body(
+                CreateRequestBody, {"name": name, "parent_id": parent_id, **fields}
+            ),
             result_processor=response_parser(CreateResponse),
         )
 
@@ -60,7 +64,7 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/department/delete",
-            params={"id": department_id},
+            params=DepartmentIdParams(department_id=department_id).to_payload(),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
@@ -81,7 +85,7 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/department/get",
-            params={"id": department_id},
+            params=DepartmentIdParams(department_id=department_id).to_payload(),
             result_processor=response_parser(GetResponse),
         )
 
@@ -101,7 +105,7 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/department/list",
-            params={"id": department_id},
+            params=OptionalDepartmentIdParams(department_id=department_id).to_payload(),
             result_processor=response_parser(ListResponse),
         )
 
@@ -121,7 +125,7 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/department/simplelist",
-            params={"id": department_id},
+            params=OptionalDepartmentIdParams(department_id=department_id).to_payload(),
             result_processor=response_parser(SimpleListResponse),
         )
 
@@ -145,7 +149,9 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/department/update",
-            json={"id": department_id, **wire_body(UpdateBody, fields)},
+            json=self._checked_body(
+                UpdateRequestBody, {"department_id": department_id, **fields}
+            ),
             result_processor=response_parser(StatusResponse),
         )
 

@@ -7,7 +7,7 @@ from ....core.request import validate_request
 from ....core.responses import response_parser
 from ..._resource import fields
 from .._resource import DecodedT, ResultT, V2Resource
-from ..models.order_query import GetOrderResponse
+from ..models.order_query import GetOrderRequest, GetOrderResponse
 
 
 class OrderQueryAPI(V2Resource):
@@ -83,5 +83,6 @@ class OrderQueryAPI(V2Resource):
             "/pay/orderquery",
             fields(transaction_id=transaction_id, out_trade_no=out_trade_no, **options),
             asynchronous=True,
+            request_model=GetOrderRequest,
             default_processor=response_parser(GetOrderResponse),
         )

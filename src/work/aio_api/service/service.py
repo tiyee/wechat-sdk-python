@@ -7,9 +7,11 @@ from ....core.models import AccessTokenResponse, JSONValue, StatusResponse
 from ....core.responses import media_response_parser, response_parser
 from ..._field_names import wire_body
 from ...models.credentials import (
+    ProviderTokenRequest,
     ProviderTokenResponse,
     SuiteTokenResponse,
 )
+from ...models.query import CodeParams
 from ...models.service.service import (
     AddDeviceBody,
     AddDeviceResponse,
@@ -23,6 +25,7 @@ from ...models.service.service import (
     GetAdminListBody,
     GetAdminListResponse,
     GetAppQrCodeBody,
+    GetAppQrCodeRequestBody,
     GetAuthInfoResponse,
     GetCustomizedAuthUrlBody,
     GetCustomizedAuthUrlResponse,
@@ -34,6 +37,7 @@ from ...models.service.service import (
     GetOrderListBody,
     GetOrderListResponse,
     GetOrderResponse,
+    GetPermanentCodeRequestBody,
     GetPermanentCodeResponse,
     GetPreAuthCodeResponse,
     GetRegisterCodeBody,
@@ -255,10 +259,10 @@ class ServiceAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/service/get_app_qrcode",
-            json={
-                "suite_id": self.client.suite_id,
-                **wire_body(GetAppQrCodeBody, fields),
-            },
+            json=self._checked_body(
+                GetAppQrCodeRequestBody,
+                {"suite_id": self.client._require_credential("suite_id"), **fields},
+            ),
             credential="suite",
             allow_binary=True,
             response_decoder=self.client.response_decoder.download,
@@ -433,7 +437,9 @@ class ServiceAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/service/get_permanent_code",
-            json={"auth_code": auth_code, **fields},
+            json=self._checked_body(
+                GetPermanentCodeRequestBody, {"auth_code": auth_code, **fields}
+            ),
             credential="suite",
             result_processor=response_parser(GetPermanentCodeResponse),
         )
@@ -470,10 +476,10 @@ class ServiceAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/service/get_provider_token",
-            json={
-                "corpid": self.client._require_credential("corp_id"),
-                "provider_secret": self.client._require_credential("provider_secret"),
-            },
+            json=ProviderTokenRequest(
+                corp_id=self.client._require_credential("corp_id"),
+                provider_secret=self.client._require_credential("provider_secret"),
+            ).to_payload(),
             credential=None,
             result_processor=response_parser(ProviderTokenResponse),
         )
@@ -556,7 +562,7 @@ class ServiceAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/service/getuserinfo3rd",
-            params={"code": code},
+            params=CodeParams(code=code).to_payload(),
             credential="suite",
             allow_retry=False,
             result_processor=response_parser(GetUserInfo3rdResponse),

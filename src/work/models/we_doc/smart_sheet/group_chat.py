@@ -10,8 +10,8 @@ from .....core.models import StatusResponse as StatusResponse
 class GetBody(TypedDict, total=False):
     """获取群聊会话的 JSON 业务字段。"""
 
-    doc_id: Required[Annotated[JSONValue, Field(alias="docid")]]
-    chat_id: Required[JSONValue]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
+    chat_id: Required[str]
 
 
 class GetResponse(StatusResponse):
@@ -25,9 +25,9 @@ class GetResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取群聊列表的 JSON 业务字段。"""
 
-    doc_id: Required[Annotated[JSONValue, Field(alias="docid")]]
-    cursor: JSONValue
-    limit: JSONValue
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
+    cursor: str
+    limit: int
 
 
 class ListResponse(StatusResponse):
@@ -41,8 +41,8 @@ class ListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """修改群聊会话的 JSON 业务字段。"""
 
-    doc_id: Required[Annotated[JSONValue, Field(alias="docid")]]
-    chat_id: Required[JSONValue]
-    owner: JSONValue
-    add_user_list: list[JSONValue]
-    del_user_list: list[JSONValue]
+    doc_id: Required[Annotated[str, Field(alias="docid")]]
+    chat_id: Required[str]
+    owner: str
+    add_user_list: list[str]
+    del_user_list: list[str]

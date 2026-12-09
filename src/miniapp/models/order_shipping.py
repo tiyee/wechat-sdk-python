@@ -6,9 +6,65 @@ from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ...core.models import StatusResponse as StatusResponse
+
+
+class AuditInfoFields(RequestFields, total=False):
+    brand_name: Optional[str]
+    brand_type: Optional[JSONNumber]
+    flagship_in_which_ec_platform: Optional[str]
+    ec_platform_proof_list: Optional[list[JSONValue]]
+    other_material_list: Optional[list[JSONValue]]
+    authority_certified_proof_list: Optional[list[JSONValue]]
+
+
+class ApplicationFields(RequestFields, total=False):
+    apply_for: Optional[JSONNumber]
+    audit_info: Optional[AuditInfoFields]
+
+
+class PayTimeRangeFields(RequestFields, total=False):
+    begin_time: Optional[JSONNumber]
+
+
+class MaterialListFields(RequestFields, total=False):
+    type: Optional[JSONNumber]
+    media_id: Optional[str]
+
+
+class OrderKeyFields(RequestFields, total=False):
+    order_number_type: Optional[JSONNumber]
+    transaction_id: Optional[str]
+    mchid: Optional[str]
+    out_trade_no: Optional[str]
+
+
+class ContactFields(RequestFields, total=False):
+    consignor_contact: Optional[str]
+    receiver_contact: Optional[str]
+
+
+class ShippingListFields(RequestFields, total=False):
+    tracking_no: Optional[str]
+    express_company: Optional[str]
+    item_desc: Optional[str]
+    contact: Optional[ContactFields]
+
+
+class SubOrdersFields(RequestFields, total=False):
+    order_key: Optional[OrderKeyFields]
+    logistics_type: Optional[JSONNumber]
+    delivery_mode: Optional[JSONNumber]
+    is_all_delivered: Optional[bool]
+    shipping_list: Optional[list[ShippingListFields]]
+
+
+class PayerFields(RequestFields, total=False):
+    openid: Optional[str]
 
 
 class GetFamousBrandApplyStatusProgress(BaseResponse):
@@ -164,7 +220,9 @@ class IsTradeManagementConfirmationCompletedResponse(BaseResponse):
 
 
 class FamousBrandApplyRequest(BaseRequest):
-    application: JSONObject = Field(alias="Application", description="申请品牌信息。")
+    application: RequestObject[ApplicationFields] = Field(
+        alias="Application", description="申请品牌信息。"
+    )
 
 
 class GetOrderRequest(BaseRequest):
@@ -182,7 +240,9 @@ class GetOrderRequest(BaseRequest):
 
 
 class GetOrderListRequest(BaseRequest):
-    pay_time_range: Optional[JSONObject] = Field(None, description="支付时间所属范围。")
+    pay_time_range: Optional[RequestObject[PayTimeRangeFields]] = Field(
+        None, description="支付时间所属范围。"
+    )
     order_state: Optional[int] = Field(None, description="订单状态枚举：(1) 待发货。")
     open_id: Optional[str] = Field(None, alias="openid", description="支付者openid。")
     last_index: Optional[str] = Field(
@@ -239,25 +299,29 @@ class SetMsgJumpPathRequest(BaseRequest):
 
 class SetWxaTradeTypeCgiRequest(BaseRequest):
     trade_type: int = Field(description="申请变更后的目标交易类型。")
-    material_list: List[JSONObject] = Field(
+    material_list: List[RequestObject[MaterialListFields]] = Field(
         max_length=10, description="申请材料列表，最多10个，其中视频最多3个。"
     )
     reason: str = Field(description="申请理由。")
 
 
 class UploadCombinedShippingInfoRequest(BaseRequest):
-    order_key: JSONObject = Field(
+    order_key: RequestObject[OrderKeyFields] = Field(
         description="合单订单，需要上传物流详情的合单订单，根据订单类型二选一。"
     )
-    sub_orders: Optional[List[JSONObject]] = Field(None, description="子单物流详情。")
+    sub_orders: Optional[List[RequestObject[SubOrdersFields]]] = Field(
+        None, description="子单物流详情。"
+    )
     upload_time: str = Field(
         description="上传时间，用于标识请求的先后顺序 示例值: INLINECODE_2。"
     )
-    payer: JSONObject = Field(description="支付者，支付者信息。")
+    payer: RequestObject[PayerFields] = Field(description="支付者，支付者信息。")
 
 
 class UploadShippingInfoRequest(BaseRequest):
-    order_key: JSONObject = Field(description="订单，需要上传物流信息的订单。")
+    order_key: RequestObject[OrderKeyFields] = Field(
+        description="订单，需要上传物流信息的订单。"
+    )
     logistics_type: int = Field(
         description="物流模式，发货方式枚举值：1、实体物流配送采用快递公司进行实体物流配送形式 2、同城配送 3、虚拟商品，虚拟商品，例如话费充值，点卡等，无实体配送形式 4、用户自提。"
     )
@@ -268,10 +332,10 @@ class UploadShippingInfoRequest(BaseRequest):
         None,
         description="分拆发货模式时必填，用于标识分拆发货模式下是否已全部发货完成，只有全部发货完成的情况下才会向用户推送发货完成通知。",
     )
-    shipping_list: List[JSONObject] = Field(
+    shipping_list: List[RequestObject[ShippingListFields]] = Field(
         description="物流信息列表，发货物流单列表，支持统一发货（单个物流单）和分拆发货（多个物流单）两种模式，多重性: [1, 15]。"
     )
     upload_time: str = Field(
         description="上传时间，用于标识请求的先后顺序 示例值: INLINECODE_2。"
     )
-    payer: JSONObject = Field(description="支付者，支付者信息。")
+    payer: RequestObject[PayerFields] = Field(description="支付者，支付者信息。")

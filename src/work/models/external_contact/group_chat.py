@@ -10,15 +10,15 @@ from ....core.models import StatusResponse as StatusResponse
 class AddJoinWayBody(TypedDict, total=False):
     """配置客户群进群方式的 JSON 业务字段。"""
 
-    scene: Required[JSONValue]
-    remark: JSONValue
-    auto_create_room: JSONValue
-    room_base_name: JSONValue
-    room_base_id: JSONValue
-    chat_id_list: Required[list[JSONValue]]
-    state: JSONValue
-    mark_source: JSONValue
-    room_template_id: JSONValue
+    scene: Required[int]
+    remark: str
+    auto_create_room: int
+    room_base_name: str
+    room_base_id: int
+    chat_id_list: Required[list[str]]
+    state: str
+    mark_source: bool
+    room_template_id: int
 
 
 class AddJoinWayResponse(StatusResponse):
@@ -30,20 +30,20 @@ class AddJoinWayResponse(StatusResponse):
 class DelJoinWayBody(TypedDict, total=False):
     """删除客户群进群方式配置的 JSON 业务字段。"""
 
-    config_id: Required[JSONValue]
+    config_id: Required[str]
 
 
 class GetBody(TypedDict, total=False):
     """获取客户群详情的 JSON 业务字段。"""
 
-    chat_id: Required[JSONValue]
-    need_name: JSONValue
+    chat_id: Required[str]
+    need_name: int
 
 
 class GetJoinWayBody(TypedDict, total=False):
     """获取客户群进群方式配置的 JSON 业务字段。"""
 
-    config_id: Required[JSONValue]
+    config_id: Required[str]
 
 
 class GetJoinWayResponse(StatusResponse):
@@ -55,9 +55,9 @@ class GetJoinWayResponse(StatusResponse):
 class GetNewExternalUserIdBody(TypedDict, total=False):
     """转换客户群成员external_userid的 JSON 业务字段。"""
 
-    chat_id: Required[JSONValue]
+    chat_id: Required[str]
     external_user_id_list: Required[
-        Annotated[list[JSONValue], Field(alias="external_userid_list")]
+        Annotated[list[str], Field(alias="external_userid_list")]
     ]
 
 
@@ -81,8 +81,8 @@ class GetResponse(StatusResponse):
 class GetRoomTemplateListBody(TypedDict, total=False):
     """获取群模板列表的 JSON 业务字段。"""
 
-    cursor: JSONValue
-    limit: JSONValue
+    cursor: str
+    limit: int
 
 
 class GetRoomTemplateListResponse(StatusResponse):
@@ -97,10 +97,10 @@ class GetRoomTemplateListResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取客户群列表的 JSON 业务字段。"""
 
-    status_filter: JSONValue
+    status_filter: int
     owner_filter: JSONObject
-    cursor: JSONValue
-    limit: Required[JSONValue]
+    cursor: str
+    limit: Required[int]
 
 
 class ListResponse(StatusResponse):
@@ -115,8 +115,8 @@ class ListResponse(StatusResponse):
 class OnJobTransferBody(TypedDict, total=False):
     """分配在职成员的客户群的 JSON 业务字段。"""
 
-    chat_id_list: Required[list[JSONValue]]
-    new_owner: Required[JSONValue]
+    chat_id_list: Required[list[str]]
+    new_owner: Required[str]
 
 
 class OnJobTransferResponse(StatusResponse):
@@ -128,20 +128,20 @@ class OnJobTransferResponse(StatusResponse):
 class StatisticBody(TypedDict, total=False):
     """按群主聚合的方式的 JSON 业务字段。"""
 
-    day_begin_time: Required[JSONValue]
-    day_end_time: JSONValue
+    day_begin_time: Required[int]
+    day_end_time: int
     owner_filter: JSONObject
-    order_by: JSONValue
-    order_asc: JSONValue
-    offset: JSONValue
-    limit: JSONValue
+    order_by: int
+    order_asc: int
+    offset: int
+    limit: int
 
 
 class StatisticGroupByDayBody(TypedDict, total=False):
     """按自然日聚合的方式的 JSON 业务字段。"""
 
-    day_begin_time: Required[JSONValue]
-    day_end_time: JSONValue
+    day_begin_time: Required[int]
+    day_end_time: int
     owner_filter: JSONObject
 
 
@@ -162,8 +162,8 @@ class StatisticResponse(StatusResponse):
 class TransferBody(TypedDict, total=False):
     """分配离职成员的客户群的 JSON 业务字段。"""
 
-    chat_id_list: Required[list[JSONValue]]
-    new_owner: Required[JSONValue]
+    chat_id_list: Required[list[str]]
+    new_owner: Required[str]
 
 
 class TransferResponse(StatusResponse):
@@ -175,16 +175,16 @@ class TransferResponse(StatusResponse):
 class UpdateJoinWayBody(TypedDict, total=False):
     """更新客户群进群方式配置的 JSON 业务字段。"""
 
-    config_id: Required[JSONValue]
-    scene: Required[JSONValue]
-    remark: JSONValue
-    auto_create_room: JSONValue
-    room_base_name: JSONValue
-    room_base_id: JSONValue
-    chat_id_list: Required[list[JSONValue]]
-    state: JSONValue
-    mark_source: JSONValue
-    room_template_id: JSONValue
+    config_id: Required[str]
+    scene: Required[int]
+    remark: str
+    auto_create_room: int
+    room_base_name: str
+    room_base_id: int
+    chat_id_list: Required[list[str]]
+    state: str
+    mark_source: bool
+    room_template_id: int
 
 
 GetNewExternalUseridBody = GetNewExternalUserIdBody

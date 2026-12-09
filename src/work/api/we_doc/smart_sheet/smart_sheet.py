@@ -1,7 +1,8 @@
 from typing_extensions import Unpack
 
-from .....core.models import JSONValue, StatusResponse
+from .....core.models import StatusResponse
 from .....core.responses import response_parser
+from ....models.query import WebhookKeyParams
 from ....models.we_doc.smart_sheet.smart_sheet import (
     AddFieldGroupBody,
     AddFieldGroupResponse,
@@ -37,6 +38,7 @@ from ....models.we_doc.smart_sheet.smart_sheet import (
     UpdateSheetBody,
     UpdateViewBody,
     UpdateViewResponse,
+    WebhookBody,
     WebhookResponse,
 )
 from ... import WorkAPI
@@ -433,7 +435,7 @@ class SmartSheetAPI(WorkAPI):
             result_processor=response_parser(UpdateViewResponse),
         )
 
-    def webhook(self, *, key: str, **fields: JSONValue) -> WebhookResponse:
+    def webhook(self, *, key: str, **fields: Unpack[WebhookBody]) -> WebhookResponse:
         """接口英文名：webhook
 
         该接口用于通过 Webhook 添加或更新智能表格记录。
@@ -441,7 +443,7 @@ class SmartSheetAPI(WorkAPI):
         :param key: 目标智能表格 Webhook 地址中的 key。
         :type key: str
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :type fields: Unpack[WebhookBody]
         :returns: WebhookResponse 对象，保留微信返回的业务字段。
         :rtype: WebhookResponse
 
@@ -450,8 +452,10 @@ class SmartSheetAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/wedoc/smartsheet/webhook",
-            params={"key": key},
-            json=fields,
+            params=WebhookKeyParams(key=key).to_payload(),
+            json=self._checked_body(
+                WebhookBody, fields, any_of=("add_records", "update_records")
+            ),
             credential=None,
             result_processor=response_parser(WebhookResponse),
         )

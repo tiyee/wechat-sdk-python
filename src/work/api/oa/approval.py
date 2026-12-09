@@ -1,8 +1,9 @@
 from typing_extensions import Unpack
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import StatusResponse
 from ....core.responses import response_parser
 from ...models.oa.approval import (
+    CopyTemplateBody,
     CopyTemplateResponse,
     CreateTemplateBody,
     CreateTemplateResponse,
@@ -12,13 +13,13 @@ from .. import WorkAPI
 
 
 class ApprovalAPI(WorkAPI):
-    def copy_template(self, **fields: JSONValue) -> CopyTemplateResponse:
+    def copy_template(self, **fields: Unpack[CopyTemplateBody]) -> CopyTemplateResponse:
         """接口英文名：copytemplate
 
         该接口用于复制/更新模板到企业。
 
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :type fields: Unpack[CopyTemplateBody]
 
         自建应用、代开发应用暂不支持此接口。
 
@@ -30,7 +31,7 @@ class ApprovalAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/oa/approval/copytemplate",
-            json=fields,
+            json=self._checked_body(CopyTemplateBody, fields),
             unsupported=("self-built", "customized"),
             result_processor=response_parser(CopyTemplateResponse),
         )

@@ -6,7 +6,6 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
     RequestFields,
     RequestObject,
@@ -17,6 +16,120 @@ from ._shared import (
     GetCategoryDetailAttrSizeChart,
     SupplyOrderGetSupplyOrderSupplyOrderDetailProductInfosSkuAttrs,
 )
+
+
+class HeadVideosFields(RequestFields, total=False):
+    video_url: Optional[str]
+
+
+class CatsFields(RequestFields, total=False):
+    cat_id: Optional[JSONNumber]
+
+
+class ValueDetailListFields(RequestFields, total=False):
+    attr_value_id: Optional[JSONNumber]
+    attr_value_name: Optional[str]
+    percent: Optional[str]
+
+
+class AttrsFields(RequestFields, total=False):
+    attr_key: Optional[str]
+    attr_value: Optional[str]
+    attr_id: Optional[JSONNumber]
+    attr_value_id_list: Optional[list[JSONNumber]]
+    value_detail_list: Optional[list[ValueDetailListFields]]
+    input_form: Optional[JSONNumber]
+
+
+class ProductQuaInfosFields(RequestFields, total=False):
+    qua_id: Optional[JSONNumber]
+    qua_url: Optional[list[JSONValue]]
+
+
+class PriceInfoFields(RequestFields, total=False):
+    cost_price: Optional[JSONNumber]
+    suggest_retail_price: Optional[JSONNumber]
+    lowest_retail_price: Optional[JSONNumber]
+
+
+class SkuAttrsFields(RequestFields, total=False):
+    attr_key: Optional[str]
+    attr_value: Optional[str]
+    attr_id: Optional[JSONNumber]
+    attr_value_id_list: Optional[list[JSONNumber]]
+    input_form: Optional[JSONNumber]
+
+
+class SkusFields(RequestFields, total=False):
+    out_sku_id: Optional[str]
+    thumb_img: Optional[str]
+    price_info: Optional[PriceInfoFields]
+    stock_num: Optional[JSONNumber]
+    sku_code: Optional[str]
+    bar_code: Optional[str]
+    sku_attrs: Optional[list[SkuAttrsFields]]
+
+
+class ExpressInfoFields(RequestFields, total=False):
+    template_id: Optional[JSONNumber]
+    weight: Optional[JSONNumber]
+
+
+class ExtraServiceFields(RequestFields, total=False):
+    seven_day_return: Optional[JSONNumber]
+
+
+class AfterSaleInfoFields(RequestFields, total=False):
+    after_sale_address_id: Optional[JSONNumber]
+
+
+class ValueListFields(RequestFields, total=False):
+    key: Optional[str]
+    value: Optional[str]
+    left: Optional[str]
+    right: Optional[str]
+
+
+class SpecificationListFields(RequestFields, total=False):
+    name: Optional[str]
+    unit: Optional[str]
+    is_range: Optional[bool]
+    value_list: Optional[list[ValueListFields]]
+
+
+class SizeChartFields(RequestFields, total=False):
+    enable: Optional[bool]
+    specification_list: Optional[list[SpecificationListFields]]
+
+
+class StockDiffFields(RequestFields, total=False):
+    diff_type: Optional[JSONNumber]
+    num: Optional[JSONNumber]
+
+
+class UpdateSupplyProductSkusFields(RequestFields, total=False):
+    sku_id: Optional[JSONNumber]
+    thumb_img: Optional[str]
+    price_info: Optional[PriceInfoFields]
+    stock_num: Optional[JSONNumber]
+    stock_diff: Optional[StockDiffFields]
+    sku_code: Optional[str]
+    bar_code: Optional[str]
+    sku_attrs: Optional[list[SkuAttrsFields]]
+
+
+class UpdateSupplyProductAuditFreeSkusFields(RequestFields, total=False):
+    sku_id: Optional[JSONNumber]
+    sku_code: Optional[str]
+    stock_diff: Optional[StockDiffFields]
+    price_info: Optional[PriceInfoFields]
+    is_delete: Optional[JSONNumber]
+    status: Optional[JSONNumber]
+
+
+class ExternalAttributesFields(RequestFields, total=False):
+    key: Optional[str]
+    value: Optional[str]
 
 
 class SupplyProductDescription(RequestFields, total=False):
@@ -514,29 +627,41 @@ class AddSupplyProductRequest(BaseRequest):
         max_length=9,
         description="货品头图，至少3张，最多9张（部分类目至少4张）。",
     )
-    head_videos: Optional[List[JSONObject]] = Field(
+    head_videos: Optional[List[RequestObject[HeadVideosFields]]] = Field(
         None, description="视频头图，目前仅支持一个。"
     )
     desc_info: Optional[RequestObject[SupplyProductDescription]] = Field(
         None, description="货品详情。"
     )
-    cats: List[JSONObject] = Field(description="三级类目信息，必须选到第三级类目。")
-    attrs: Optional[List[JSONObject]] = Field(None, description="货品参数属性。")
+    cats: List[RequestObject[CatsFields]] = Field(
+        description="三级类目信息，必须选到第三级类目。"
+    )
+    attrs: Optional[List[RequestObject[AttrsFields]]] = Field(
+        None, description="货品参数属性。"
+    )
     spu_code: Optional[str] = Field(None, description="货品编码。")
     brand_id: Optional[int] = Field(None, description="品牌ID，无品牌则不填。")
-    product_qua_infos: Optional[List[JSONObject]] = Field(
+    product_qua_infos: Optional[List[RequestObject[ProductQuaInfosFields]]] = Field(
         None, description="货品资质信息。"
     )
-    skus: List[JSONObject] = Field(
+    skus: List[RequestObject[SkusFields]] = Field(
         min_length=1, max_length=500, description="SKU列表，长度最少为1，最大为500。"
     )
     deliver_method: Optional[int] = Field(
         0, description="发货方式。0=快递发货（默认），1=无需快递。"
     )
-    express_info: Optional[JSONObject] = Field(None, description="运费信息。")
-    extra_service: Optional[JSONObject] = Field(None, description="额外的售后服务。")
-    after_sale_info: Optional[JSONObject] = Field(None, description="售后/退货地址。")
-    size_chart: Optional[JSONObject] = Field(None, description="尺码表信息。")
+    express_info: Optional[RequestObject[ExpressInfoFields]] = Field(
+        None, description="运费信息。"
+    )
+    extra_service: Optional[RequestObject[ExtraServiceFields]] = Field(
+        None, description="额外的售后服务。"
+    )
+    after_sale_info: Optional[RequestObject[AfterSaleInfoFields]] = Field(
+        None, description="售后/退货地址。"
+    )
+    size_chart: Optional[RequestObject[SizeChartFields]] = Field(
+        None, description="尺码表信息。"
+    )
     listing: Optional[int] = Field(
         0, description="添加完成后是否立即上架。0=否（默认），1=是。"
     )
@@ -558,29 +683,41 @@ class UpdateSupplyProductRequest(BaseRequest):
         max_length=9,
         description="货品头图，至少3张，最多9张（部分类目至少4张）。",
     )
-    head_videos: Optional[List[JSONObject]] = Field(
+    head_videos: Optional[List[RequestObject[HeadVideosFields]]] = Field(
         None, description="视频头图，目前仅支持一个。"
     )
     desc_info: Optional[RequestObject[SupplyProductDescription]] = Field(
         None, description="货品详情。"
     )
-    cats: List[JSONObject] = Field(description="三级类目信息，必须选到第三级类目。")
-    attrs: Optional[List[JSONObject]] = Field(None, description="货品参数属性。")
+    cats: List[RequestObject[CatsFields]] = Field(
+        description="三级类目信息，必须选到第三级类目。"
+    )
+    attrs: Optional[List[RequestObject[AttrsFields]]] = Field(
+        None, description="货品参数属性。"
+    )
     spu_code: Optional[str] = Field(None, description="货品编码。")
     brand_id: Optional[int] = Field(None, description="品牌ID，无品牌则不填。")
-    product_qua_infos: Optional[List[JSONObject]] = Field(
+    product_qua_infos: Optional[List[RequestObject[ProductQuaInfosFields]]] = Field(
         None, description="货品资质信息。"
     )
-    skus: List[JSONObject] = Field(
+    skus: List[RequestObject[UpdateSupplyProductSkusFields]] = Field(
         min_length=1, max_length=500, description="SKU列表，长度最少为1，最大为500。"
     )
     deliver_method: Optional[int] = Field(
         0, description="发货方式。0=快递发货（默认），1=无需快递。"
     )
-    express_info: Optional[JSONObject] = Field(None, description="运费信息。")
-    extra_service: Optional[JSONObject] = Field(None, description="额外的售后服务。")
-    after_sale_info: Optional[JSONObject] = Field(None, description="售后/退货地址。")
-    size_chart: Optional[JSONObject] = Field(None, description="尺码表信息。")
+    express_info: Optional[RequestObject[ExpressInfoFields]] = Field(
+        None, description="运费信息。"
+    )
+    extra_service: Optional[RequestObject[ExtraServiceFields]] = Field(
+        None, description="额外的售后服务。"
+    )
+    after_sale_info: Optional[RequestObject[AfterSaleInfoFields]] = Field(
+        None, description="售后/退货地址。"
+    )
+    size_chart: Optional[RequestObject[SizeChartFields]] = Field(
+        None, description="尺码表信息。"
+    )
     listing: Optional[int] = Field(
         0, description="更新完成后是否立即上架。0=否（默认），1=是。"
     )
@@ -621,13 +758,21 @@ class CancelAuditSupplyProductRequest(BaseRequest):
 class UpdateSupplyProductAuditFreeRequest(BaseRequest):
     product_id: int = Field(description="货品ID。")
     spu_code: Optional[str] = Field(None, description="货品编码。")
-    skus: List[JSONObject] = Field(description="需要进行更新的sku。")
-    express_info: Optional[JSONObject] = Field(None, description="运费信息。")
-    extra_service: Optional[JSONObject] = Field(None, description="额外服务。")
+    skus: List[RequestObject[UpdateSupplyProductAuditFreeSkusFields]] = Field(
+        description="需要进行更新的sku。"
+    )
+    express_info: Optional[RequestObject[ExpressInfoFields]] = Field(
+        None, description="运费信息。"
+    )
+    extra_service: Optional[RequestObject[ExtraServiceFields]] = Field(
+        None, description="额外服务。"
+    )
     deliver_method: Optional[int] = Field(
         0, description="发货方式：0-快递发货（默认），1-无需快递。"
     )
-    after_sale_info: Optional[JSONObject] = Field(None, description="售后/退货地址。")
+    after_sale_info: Optional[RequestObject[AfterSaleInfoFields]] = Field(
+        None, description="售后/退货地址。"
+    )
 
 
 class ProductClassifyRequest(BaseRequest):
@@ -649,6 +794,6 @@ class ExternalProductMapPingNewRequest(BaseRequest):
     head_imgs: List[JSONValue] = Field(min_length=1, description="主图，至少传一张。")
     detail_imgs: Optional[List[JSONValue]] = Field(None, description="详情图。")
     title: str = Field(description="货品标题。")
-    external_attributes: Optional[List[JSONObject]] = Field(
-        None, description="属性列表。"
+    external_attributes: Optional[List[RequestObject[ExternalAttributesFields]]] = (
+        Field(None, description="属性列表。")
     )

@@ -6,8 +6,9 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
 from ._shared import (
@@ -15,6 +16,47 @@ from ._shared import (
     GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo,
     GetAfterSaleOrderAfterSaleOrderVirtualTelNumInfo,
 )
+
+
+class PictureFields(RequestFields, total=False):
+    c2c_url: Optional[str]
+
+
+class VideoFields(RequestFields, total=False):
+    c2c_url: Optional[str]
+
+
+class MediaFilesFields(RequestFields, total=False):
+    type: Optional[JSONNumber]
+    picture: Optional[PictureFields]
+    video: Optional[VideoFields]
+    video_play_length: Optional[JSONNumber]
+
+
+class MmecApiSyncWorkOrderWorkOrderInfoItemsMediaListPictureFields(
+    RequestFields, total=False
+):
+    tmp_media_id: Optional[str]
+
+
+class MediaListFields(RequestFields, total=False):
+    type: Optional[JSONNumber]
+    picture: Optional[MmecApiSyncWorkOrderWorkOrderInfoItemsMediaListPictureFields]
+
+
+class ItemsFields(RequestFields, total=False):
+    status: Optional[JSONNumber]
+    desc: Optional[str]
+    update_time: Optional[JSONNumber]
+    result_type: Optional[JSONNumber]
+    refund_amount: Optional[JSONNumber]
+    media_list: Optional[list[MediaListFields]]
+
+
+class WorkOrderInfoFields(RequestFields, total=False):
+    version: Optional[JSONNumber]
+    items: Optional[list[ItemsFields]]
+    work_order_id: Optional[str]
 
 
 class GetComplaintOrderHistoryMediaInfos(BaseResponse):
@@ -67,7 +109,7 @@ class AddComplaintMaterialRequest(BaseRequest):
         max_length=20,
         description="图片 media_id 列表（旧字段，推荐使用 INLINECODE_2），所有留言累计图片总数最多 20 张。",
     )
-    media_files: Optional[List[JSONObject]] = Field(
+    media_files: Optional[List[RequestObject[MediaFilesFields]]] = Field(
         None,
         description="留言材料列表，支持图片和视频，每项通过 C2C 链接提交，填写后 INLINECODE_4 不再生效。",
     )
@@ -79,7 +121,7 @@ class AddComplaintProofRequest(BaseRequest):
     media_id_list: Optional[List[JSONValue]] = Field(
         None, description="举证图片 media_id 列表（旧字段，推荐使用 INLINECODE_2）。"
     )
-    media_files: Optional[List[JSONObject]] = Field(
+    media_files: Optional[List[RequestObject[MediaFilesFields]]] = Field(
         None,
         description="举证材料列表，支持图片和视频，每项通过 C2C 链接提交，填写后 INLINECODE_4 不再生效。",
     )
@@ -91,4 +133,6 @@ class GetComplaintOrderRequest(BaseRequest):
 
 class MmecApiSyncWorkOrderRequest(BaseRequest):
     complaint_id: str = Field(description="纠纷单号。")
-    work_order_info: JSONObject = Field(description="工单信息。")
+    work_order_info: RequestObject[WorkOrderInfoFields] = Field(
+        description="工单信息。"
+    )

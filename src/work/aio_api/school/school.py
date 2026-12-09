@@ -4,6 +4,7 @@ from typing_extensions import Unpack
 from ....core.models import StatusResponse
 from ....core.responses import response_parser
 from ..._field_names import wire_body
+from ...models.query import CodeParams
 from ...models.school.school import (
     GetChatCreateModeResponse,
     GetPaymentResultBody,
@@ -111,7 +112,7 @@ class SchoolAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/school/getuserinfo",
-            params={"code": code},
+            params=CodeParams(code=code).to_payload(),
             allow_retry=False,
             result_processor=response_parser(GetUserInfoResponse),
         )

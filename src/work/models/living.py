@@ -10,22 +10,22 @@ from ...core.models import StatusResponse as StatusResponse
 class CancelBody(TypedDict, total=False):
     """取消预约直播的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
 
 
 class CreateBody(TypedDict, total=False):
     """创建预约直播的 JSON 业务字段。"""
 
-    anchor_user_id: Required[Annotated[JSONValue, Field(alias="anchor_userid")]]
-    theme: Required[JSONValue]
-    living_start: Required[JSONValue]
-    living_duration: Required[JSONValue]
-    description: JSONValue
-    type: JSONValue
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
-    remind_time: JSONValue
-    activity_cover_media_id: Annotated[JSONValue, Field(alias="activity_cover_mediaid")]
-    activity_share_media_id: Annotated[JSONValue, Field(alias="activity_share_mediaid")]
+    anchor_user_id: Required[Annotated[str, Field(alias="anchor_userid")]]
+    theme: Required[str]
+    living_start: Required[int]
+    living_duration: Required[int]
+    description: str
+    type: int
+    agent_id: Annotated[int, Field(alias="agentid")]
+    remind_time: int
+    activity_cover_media_id: Annotated[str, Field(alias="activity_cover_mediaid")]
+    activity_share_media_id: Annotated[str, Field(alias="activity_share_mediaid")]
     activity_detail: JSONObject
 
 
@@ -42,14 +42,14 @@ class CreateResponse(StatusResponse):
 class DeleteReplayDataBody(TypedDict, total=False):
     """删除直播回放的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
 
 
 class GetLivingCodeBody(TypedDict, total=False):
     """获取在微信中观看直播及回放的凭证的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
-    open_id: Required[Annotated[JSONValue, Field(alias="openid")]]
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
+    open_id: Required[Annotated[str, Field(alias="openid")]]
 
 
 class GetLivingCodeResponse(StatusResponse):
@@ -69,7 +69,7 @@ class GetLivingInfoResponse(StatusResponse):
 class GetLivingShareInfoBody(TypedDict, total=False):
     """获取跳转小程序商城的直播观众信息的 JSON 业务字段。"""
 
-    ww_share_code: Required[JSONValue]
+    ww_share_code: Required[str]
 
 
 class GetLivingShareInfoResponse(StatusResponse):
@@ -101,9 +101,9 @@ class GetLivingShareInfoResponse(StatusResponse):
 class GetUserAllLivingIdBody(TypedDict, total=False):
     """获取老师直播ID列表的 JSON 业务字段。"""
 
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
-    cursor: JSONValue
-    limit: JSONValue
+    user_id: Required[Annotated[str, Field(alias="userid")]]
+    cursor: str
+    limit: int
 
 
 class GetUserAllLivingIdResponse(StatusResponse):
@@ -121,11 +121,11 @@ class GetUserAllLivingIdResponse(StatusResponse):
 class GetUserLivingIdBody(TypedDict, total=False):
     """获取成员直播ID列表的 JSON 业务字段。"""
 
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
-    begin_time: Required[JSONValue]
-    end_time: Required[JSONValue]
-    next_key: JSONValue
-    limit: JSONValue
+    user_id: Required[Annotated[str, Field(alias="userid")]]
+    begin_time: Required[int]
+    end_time: Required[int]
+    next_key: str
+    limit: int
 
 
 class GetUserLivingIdResponse(StatusResponse):
@@ -144,8 +144,8 @@ class GetUserLivingIdResponse(StatusResponse):
 class GetWatchStatBody(TypedDict, total=False):
     """获取直播观看明细的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
-    next_key: JSONValue
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
+    next_key: str
 
 
 class GetWatchStatResponse(StatusResponse):
@@ -162,13 +162,13 @@ class GetWatchStatResponse(StatusResponse):
 class ModifyBody(TypedDict, total=False):
     """修改预约直播的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
-    theme: JSONValue
-    living_start: JSONValue
-    living_duration: JSONValue
-    description: JSONValue
-    type: JSONValue
-    remind_time: JSONValue
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
+    theme: str
+    living_start: int
+    living_duration: int
+    description: str
+    type: int
+    remind_time: int
 
 
 GetUserAllLivingidBody = GetUserAllLivingIdBody

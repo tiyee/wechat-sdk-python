@@ -13,7 +13,7 @@ from .multipart import (
 class AsyncProgramResultBody(TypedDict, total=False):
     """获取专区程序任务结果的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
 
 
 class AsyncProgramResultResponse(StatusResponse):
@@ -28,8 +28,8 @@ class AsyncProgramResultResponse(StatusResponse):
 class AsyncProgramTaskBody(TypedDict, total=False):
     """创建专区程序调用任务的 JSON 业务字段。"""
 
-    program_id: Required[JSONValue]
-    ability_id: Required[JSONValue]
+    program_id: Required[str]
+    ability_id: Required[str]
     request_data: Required[JSONValue]
 
 
@@ -42,7 +42,7 @@ class AsyncProgramTaskResponse(StatusResponse):
 class CheckDebugModeBody(TypedDict, total=False):
     """获取专区调试模式状态的 JSON 业务字段。"""
 
-    program_id: Required[JSONValue]
+    program_id: Required[str]
 
 
 class CheckDebugModeResponse(StatusResponse):
@@ -56,14 +56,14 @@ class CheckDebugModeResponse(StatusResponse):
 class CloseDebugModeBody(TypedDict, total=False):
     """关闭专区调试模式的 JSON 业务字段。"""
 
-    program_id: Required[JSONValue]
+    program_id: Required[str]
 
 
 class GetAuthUserListBody(TypedDict, total=False):
     """获取会话存档授权成员列表的 JSON 业务字段。"""
 
     cursor: str
-    limit: JSONValue
+    limit: int
 
 
 class GetAuthUserListResponse(StatusResponse):
@@ -85,7 +85,7 @@ class GetCorpAuthInfoResponse(StatusResponse):
 class GetHideSensitiveInfoConfigBody(TypedDict, total=False):
     """获取成员会话组件敏感信息隐藏配置的 JSON 业务字段。"""
 
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetHideSensitiveInfoConfigResponse(StatusResponse):
@@ -109,14 +109,14 @@ class GetLogLevelResponse(StatusResponse):
 class OpenDebugModeBody(TypedDict, total=False):
     """开启专区调试模式的 JSON 业务字段。"""
 
-    program_id: Required[JSONValue]
-    debug_token: Required[JSONValue]
+    program_id: Required[str]
+    debug_token: Required[str]
 
 
 class SetHideSensitiveInfoConfigBody(TypedDict, total=False):
     """设置成员会话组件敏感信息隐藏配置的 JSON 业务字段。"""
 
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
     config: Required[JSONObject]
 
 
@@ -130,22 +130,22 @@ class SetLogLevelBody(TypedDict, total=False):
 class SetPublicKeyBody(TypedDict, total=False):
     """设置公钥的 JSON 业务字段。"""
 
-    public_key: Required[JSONValue]
-    public_key_ver: Required[JSONValue]
+    public_key: Required[str]
+    public_key_ver: Required[int]
 
 
 class SetReceiveCallbackBody(TypedDict, total=False):
     """设置专区接收回调事件的 JSON 业务字段。"""
 
-    program_id: Required[JSONValue]
+    program_id: Required[str]
 
 
 class SyncCallProgramBody(TypedDict, total=False):
     """应用同步调用专区程序的 JSON 业务字段。"""
 
-    program_id: Required[JSONValue]
-    ability_id: Required[JSONValue]
-    notify_id: JSONValue
+    program_id: Required[str]
+    ability_id: Required[str]
+    notify_id: str
     request_data: Required[JSONValue]
 
 

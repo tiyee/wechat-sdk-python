@@ -4,7 +4,7 @@ import secrets
 import time
 from typing import Literal, Optional, overload
 
-from ..core.request import renamed_keywords
+from ..core.request import renamed_keywords, validate_request
 from ._frontend import _query, _score_view
 from ._resource import PayResource
 from .launch_types import (
@@ -59,6 +59,7 @@ class PayFrontend(PayResource):
     ) -> PaymentParams: ...
 
     @renamed_keywords(sub_appid="sub_app_id", sub_mchid="sub_mch_id")
+    @validate_request
     def payment(
         self,
         *,
@@ -131,6 +132,7 @@ class PayFrontend(PayResource):
             result["appId"] = app_id
         return result
 
+    @validate_request
     def medical(
         self, *, channel: str, mix_trade_no: str, prepay_id: Optional[str] = None
     ) -> MedicalPayment:
@@ -159,6 +161,7 @@ class PayFrontend(PayResource):
             result["appid"] = self.client._require_credential("app_id")
         return result
 
+    @validate_request
     def transfer(self, *, channel: str, package_info: str) -> TransferParams:
         """接口英文名：requestMerchantTransfer
 
@@ -185,6 +188,7 @@ class PayFrontend(PayResource):
             raise ValueError("Expected jsapi or app")
         return {"businessType": "requestMerchantTransfer", "query": _query(values)}
 
+    @validate_request
     def score_confirm(self, *, channel: str, package: str) -> ScoreParams:
         """接口英文名：wx.openBusinessView
 
@@ -204,6 +208,7 @@ class PayFrontend(PayResource):
         )
 
     @renamed_keywords(openid="open_id")
+    @validate_request
     def parking(
         self, *, channel: str, open_id: str, plate_number: str, plate_color: str
     ) -> MiniProgramParams:
@@ -240,6 +245,7 @@ class PayFrontend(PayResource):
         )
 
     @renamed_keywords(openid="open_id")
+    @validate_request
     def parking_repayment(self, *, channel: str, open_id: str) -> MiniProgramParams:
         """接口英文名：wx.navigateToMiniProgram
 

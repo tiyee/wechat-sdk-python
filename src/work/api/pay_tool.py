@@ -5,23 +5,27 @@ from ...core.request import renamed_keywords, validate_request
 from ...core.responses import response_parser
 from .._field_names import wire_body
 from ..models.pay_tool import (
+    GetInvoiceListBody,
     GetInvoiceListResponse,
     GetOrderDetailResponse,
+    GetOrderListBody,
     GetOrderListResponse,
+    MarkInvoiceStatusRequestBody,
     OpenOrderBody,
     OpenOrderResponse,
+    OrderIdBody,
 )
 from . import WorkAPI
 
 
 class PayToolAPI(WorkAPI):
-    def close_order(self, **fields: JSONValue) -> StatusResponse:
+    def close_order(self, **fields: Unpack[OrderIdBody]) -> StatusResponse:
         """接口英文名：close_order
 
         该接口用于取消收款订单。
 
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :type fields: Unpack[OrderIdBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -31,18 +35,20 @@ class PayToolAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/paytool/close_order",
-            json=self.client._sign_order(fields),
+            json=self.client._sign_order(self._checked_body(OrderIdBody, fields)),
             credential="provider",
             result_processor=response_parser(StatusResponse),
         )
 
-    def get_invoice_list(self, **fields: JSONValue) -> GetInvoiceListResponse:
+    def get_invoice_list(
+        self, **fields: Unpack[GetInvoiceListBody]
+    ) -> GetInvoiceListResponse:
         """接口英文名：get_invoice_list
 
         该接口用于获取发票列表。
 
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :type fields: Unpack[GetInvoiceListBody]
         :returns: GetInvoiceListResponse 对象，保留微信返回的业务字段。
         :rtype: GetInvoiceListResponse
 
@@ -53,18 +59,18 @@ class PayToolAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/paytool/get_invoice_list",
-            json=fields,
+            json=self._checked_body(GetInvoiceListBody, fields),
             credential="provider",
             result_processor=response_parser(GetInvoiceListResponse),
         )
 
-    def get_order_detail(self, **fields: JSONValue) -> GetOrderDetailResponse:
+    def get_order_detail(self, **fields: Unpack[OrderIdBody]) -> GetOrderDetailResponse:
         """接口英文名：get_order_detail
 
         该接口用于获取收款订单详情。
 
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :type fields: Unpack[OrderIdBody]
         :returns: GetOrderDetailResponse 对象，保留微信返回的业务字段。
         :rtype: GetOrderDetailResponse
 
@@ -74,18 +80,20 @@ class PayToolAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/paytool/get_order_detail",
-            json=self.client._sign_order(fields),
+            json=self.client._sign_order(self._checked_body(OrderIdBody, fields)),
             credential="provider",
             result_processor=response_parser(GetOrderDetailResponse),
         )
 
-    def get_order_list(self, **fields: JSONValue) -> GetOrderListResponse:
+    def get_order_list(
+        self, **fields: Unpack[GetOrderListBody]
+    ) -> GetOrderListResponse:
         """接口英文名：get_order_list
 
         该接口用于获取收款订单列表。
 
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :type fields: Unpack[GetOrderListBody]
         :returns: GetOrderListResponse 对象，保留微信返回的业务字段。
         :rtype: GetOrderListResponse
 
@@ -95,7 +103,7 @@ class PayToolAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/paytool/get_order_list",
-            json=self.client._sign_order(fields),
+            json=self.client._sign_order(self._checked_body(GetOrderListBody, fields)),
             credential="provider",
             result_processor=response_parser(GetOrderListResponse),
         )
@@ -134,13 +142,16 @@ class PayToolAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/paytool/mark_invoice_status",
-            json={
-                "order_id": order_id,
-                "oper_userid": oper_user_id,
-                "invoice_status": invoice_status,
-                "invoice_note": invoice_note,
-                **fields,
-            },
+            json=self._checked_body(
+                MarkInvoiceStatusRequestBody,
+                {
+                    "order_id": order_id,
+                    "oper_user_id": oper_user_id,
+                    "invoice_status": invoice_status,
+                    "invoice_note": invoice_note,
+                    **fields,
+                },
+            ),
             credential="provider",
             result_processor=response_parser(StatusResponse),
         )

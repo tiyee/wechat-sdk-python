@@ -2,7 +2,12 @@ from typing import Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import StatusResponse as StatusResponse
 from ._shared import (
     GetDeliveryListResponse as GetDeliveryListResponse,
@@ -12,6 +17,15 @@ from ._shared import (
     QueryFollowTraceShopInfo,
     QueryFollowTraceWaybillInfo,
 )
+
+
+class DetailListFields(RequestFields, total=False):
+    goods_name: Optional[str]
+    goods_img_url: Optional[str]
+
+
+class GoodsInfoFields(RequestFields, total=False):
+    detail_list: Optional[list[DetailListFields]]
 
 
 class QueryTraceResponse(BaseResponse):
@@ -40,7 +54,7 @@ class TraceWaybillRequest(BaseRequest):
         description="收件人手机号，部分运力需要用户手机号作为查单依据。"
     )
     waybill_id: str = Field(description="运单号。")
-    goods_info: JSONObject = Field(description="商品信息。")
+    goods_info: RequestObject[GoodsInfoFields] = Field(description="商品信息。")
     trans_id: str = Field(
         description="交易单号（微信支付生成的交易单号，一般以420开头）。"
     )
@@ -56,7 +70,7 @@ class TraceWaybillRequest(BaseRequest):
 
 class UpdateWaybillGoodsRequest(BaseRequest):
     waybill_token: str = Field(description="查询id。")
-    goods_info: JSONObject = Field(description="商品信息。")
+    goods_info: RequestObject[GoodsInfoFields] = Field(description="商品信息。")
     open_id: Optional[str] = Field(
         None, alias="openid", description="当前用户的 OpenID。"
     )

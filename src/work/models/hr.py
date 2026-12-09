@@ -1,8 +1,37 @@
-from typing import Optional
+from typing import Annotated, Optional
 
 from pydantic import AliasChoices, Field
+from typing_extensions import Required, TypedDict
 
 from ...core.models import BaseResponse, JSONObject, StatusResponse
+
+
+class StaffFieldId(TypedDict, total=False):
+    field_id: Required[Annotated[int, Field(alias="fieldid")]]
+    sub_idx: int
+
+
+class RemoveStaffGroup(TypedDict):
+    group_type: int
+    sub_idx: int
+
+
+class InsertStaffGroup(TypedDict, total=False):
+    group_type: Required[int]
+    item: list[StaffFieldId]
+
+
+class GetStaffInfoBody(TypedDict, total=False):
+    user_id: Required[Annotated[str, Field(alias="userid", min_length=1)]]
+    get_all: bool
+    field_ids: Annotated[list[StaffFieldId], Field(alias="fieldids")]
+
+
+class UpdateStaffInfoBody(TypedDict, total=False):
+    user_id: Required[Annotated[str, Field(alias="userid", min_length=1)]]
+    update_items: list[StaffFieldId]
+    remove_items: list[RemoveStaffGroup]
+    insert_items: list[InsertStaffGroup]
 
 
 class StaffFieldOption(BaseResponse):

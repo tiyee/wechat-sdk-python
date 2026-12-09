@@ -1,5 +1,6 @@
 from ....core.request import renamed_keywords
 from ....core.responses import response_parser
+from ...models.query import AgentIdParams
 from ...models.school.agent import GetAllowScopeResponse
 from .. import WorkAPI
 
@@ -21,6 +22,6 @@ class AgentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/school/agent/get_allow_scope",
-            params={"agentid": agent_id},
+            params=AgentIdParams(agent_id=agent_id).to_payload(),
             result_processor=response_parser(GetAllowScopeResponse),
         )

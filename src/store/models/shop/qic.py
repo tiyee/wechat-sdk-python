@@ -6,10 +6,40 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class InspectInfoFields(RequestFields, total=False):
+    delivery_id: Optional[str]
+    backup_delivery_id: Optional[str]
+    express_insure: Optional[bool]
+    express_insure_amount: Optional[JSONNumber]
+    express_merge: Optional[bool]
+    inspect_org_id: Optional[str]
+    refund_intercept: Optional[JSONNumber]
+    inspect_org_name: Optional[str]
+    warehouse_name: Optional[str]
+    warehouse_addr: Optional[str]
+    delivery_product_id: Optional[JSONNumber]
+    delivery_insure_id: Optional[str]
+    backup_delivery_product_id: Optional[JSONNumber]
+    backup_delivery_insure_id: Optional[str]
+    backup_express_insure: Optional[bool]
+    backup_express_insure_amount: Optional[JSONNumber]
+    remark: Optional[str]
+    agarwood_inspect_org_id: Optional[str]
+    agarwood_inspect_org_name: Optional[str]
+
+
+class LogisticsInfoFields(RequestFields, total=False):
+    waybill_id: Optional[str]
+    delivery_id: Optional[str]
+    delivery_name: Optional[str]
+    delivery_type: Optional[JSONNumber]
 
 
 class GetInspectSubmitConfigParams(BaseRequest):
@@ -197,9 +227,11 @@ class PrintInspectCodeRequest(BaseRequest):
 
 class SubmitInspectInfoRequest(BaseRequest):
     order_id: str = Field(description="订单id。")
-    inspect_info: JSONObject = Field(description="送检信息。")
+    inspect_info: RequestObject[InspectInfoFields] = Field(description="送检信息。")
 
 
 class RegisterLogisticsRequest(BaseRequest):
     order_id_list: List[JSONValue] = Field(description="订单号列表。")
-    logistics_info: JSONObject = Field(description="快递物流信息。")
+    logistics_info: RequestObject[LogisticsInfoFields] = Field(
+        description="快递物流信息。"
+    )

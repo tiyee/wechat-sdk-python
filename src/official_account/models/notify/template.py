@@ -7,8 +7,15 @@ from ....core.models import (
     BaseResponse,
     JSONNumber,
     JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class MiniProgramFields(RequestFields, total=False):
+    appid: Optional[str]
+    pagepath: Optional[str]
 
 
 class AddTemplateResponse(BaseResponse):
@@ -98,7 +105,7 @@ class SendTemplateMessageRequest(BaseRequest):
         None,
         description="模板跳转链接（海外账号没有跳转能力,url 和 miniprogram 同时不填，无跳转，url 和 miniprogram 同时填写，优先跳转小程序）。",
     )
-    mini_program: Optional[JSONObject] = Field(
+    mini_program: Optional[RequestObject[MiniProgramFields]] = Field(
         None,
         alias="miniprogram",
         description="跳转小程序时填写（url 和 miniprogram 同时不填，无跳转，page 和 miniprogram 同时填写，优先跳转小程序）。",

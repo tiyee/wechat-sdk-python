@@ -9,8 +9,8 @@ from .....core.models import JSONValue, StatusResponse
 class GetBody(TypedDict, total=False):
     """根据会议室预定ID查询预定详情的 JSON 业务字段。"""
 
-    meeting_room_id: Required[Annotated[JSONValue, Field(alias="meetingroom_id")]]
-    booking_id: Required[JSONValue]
+    meeting_room_id: Required[Annotated[int, Field(alias="meetingroom_id")]]
+    booking_id: Required[str]
 
 
 class GetResponse(StatusResponse):

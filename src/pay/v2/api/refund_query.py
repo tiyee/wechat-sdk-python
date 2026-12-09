@@ -6,7 +6,7 @@ from ....core.request import validate_request
 from ....core.responses import response_parser
 from ..._resource import fields
 from .._resource import DecodedT, ResultT, V2Resource
-from ..models.refund_query import GetRefundResponse
+from ..models.refund_query import GetRefundRequest, GetRefundResponse
 
 
 class RefundQueryAPI(V2Resource):
@@ -101,5 +101,6 @@ class RefundQueryAPI(V2Resource):
                 out_trade_no=out_trade_no,
                 **options,
             ),
+            request_model=GetRefundRequest,
             default_processor=response_parser(GetRefundResponse),
         )

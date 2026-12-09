@@ -6,13 +6,17 @@ from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
     RequestFields,
     RequestObject,
     max_utf8_bytes,
 )
 from ...core.models import StatusResponse as StatusResponse
+
+
+class MatchRuleFields(RequestFields, total=False):
+    tag_id: Optional[str]
+    client_platform_type: Optional[str]
 
 
 class SubMenuButton(RequestFields, total=False):
@@ -226,7 +230,7 @@ class AddConditionalMenuRequest(BaseRequest):
     button: List[RequestObject[MenuButton]] = Field(
         min_length=1, max_length=3, description="一级菜单数组(1-3个)。"
     )
-    match_rule: JSONObject = Field(
+    match_rule: RequestObject[MatchRuleFields] = Field(
         alias="matchrule", min_length=1, description="菜单匹配规则(至少一个非空字段)。"
     )
 

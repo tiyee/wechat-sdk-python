@@ -2,8 +2,24 @@ from typing import List, Optional, Union
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import StatusResponse as StatusResponse
+
+
+class MediaPartInfosFields(RequestFields, total=False):
+    part_number: Optional[JSONNumber]
+    etag: Optional[str]
+
+
+class CoverPartInfosFields(RequestFields, total=False):
+    part_number: Optional[JSONNumber]
+    etag: Optional[str]
 
 
 class ApplyUploadResponse(BaseResponse):
@@ -63,12 +79,15 @@ class CommitUploadRequest(BaseRequest):
     upload_id: str = Field(
         description="一次分片上传的唯一标识，由申请分片上传接口返回。"
     )
-    media_part_infos: List[JSONObject] = Field(
+    media_part_infos: List[RequestObject[MediaPartInfosFields]] = Field(
         description="本次分片上传中媒体文件每个分片的信息。"
     )
-    cover_part_infos: Optional[Union[JSONObject, List[JSONObject]]] = Field(
-        None, description="本次分片上传中封面图片文件每个分片的信息。"
-    )
+    cover_part_infos: Optional[
+        Union[
+            RequestObject[CoverPartInfosFields],
+            List[RequestObject[CoverPartInfosFields]],
+        ]
+    ] = Field(None, description="本次分片上传中封面图片文件每个分片的信息。")
 
 
 class GetTaskRequest(BaseRequest):

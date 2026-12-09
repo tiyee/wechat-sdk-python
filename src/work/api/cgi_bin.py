@@ -9,6 +9,7 @@ from ..models.cgi_bin import (
     GetLaunchCodeBody,
     GetLaunchCodeResponse,
 )
+from ..models.query import CorpTokenParams
 from . import WorkAPI
 
 
@@ -96,10 +97,10 @@ class CgiBinAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/gettoken",
-            params={
-                "corpid": self.client._require_credential("app_id"),
-                "corpsecret": self.client._require_credential("secret_id"),
-            },
+            params=CorpTokenParams(
+                corp_id=self.client._require_credential("app_id"),
+                corp_secret=self.client._require_credential("secret_id"),
+            ).to_payload(),
             credential=None,
             allow_retry=False,
             result_processor=response_parser(AccessTokenResponse),

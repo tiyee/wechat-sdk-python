@@ -10,18 +10,18 @@ from ....core.models import StatusResponse as StatusResponse
 class AddBody(TypedDict, total=False):
     """添加网格的 JSON 业务字段。"""
 
-    grid_name: Required[JSONValue]
-    grid_parent_id: Required[JSONValue]
-    grid_admin: Required[list[JSONValue]]
-    grid_member: list[JSONValue]
+    grid_name: Required[str]
+    grid_parent_id: Required[str]
+    grid_admin: Required[list[str]]
+    grid_member: list[str]
 
 
 class AddCataBody(TypedDict, total=False):
     """添加事件类别的 JSON 业务字段。"""
 
-    category_name: Required[JSONValue]
-    level: Required[JSONValue]
-    parent_category_id: JSONValue
+    category_name: Required[str]
+    level: Required[int]
+    parent_category_id: str
 
 
 class AddCataResponse(StatusResponse):
@@ -42,19 +42,19 @@ class AddResponse(StatusResponse):
 class DeleteBody(TypedDict, total=False):
     """删除网格的 JSON 业务字段。"""
 
-    grid_id: Required[JSONValue]
+    grid_id: Required[str]
 
 
 class DeleteCataBody(TypedDict, total=False):
     """删除事件类别的 JSON 业务字段。"""
 
-    category_id: Required[JSONValue]
+    category_id: Required[str]
 
 
 class GetUserGridInfoBody(TypedDict, total=False):
     """获取用户负责及参与的网格列表的 JSON 业务字段。"""
 
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetUserGridInfoResponse(StatusResponse):
@@ -67,7 +67,7 @@ class GetUserGridInfoResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取网格列表的 JSON 业务字段。"""
 
-    grid_id: JSONValue
+    grid_id: str
 
 
 class ListCataResponse(StatusResponse):
@@ -85,20 +85,20 @@ class ListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """编辑网格的 JSON 业务字段。"""
 
-    grid_id: Required[JSONValue]
-    grid_name: Required[JSONValue]
-    grid_parent_id: Required[JSONValue]
-    grid_admin: Required[list[JSONValue]]
-    grid_member: list[JSONValue]
+    grid_id: Required[str]
+    grid_name: Required[str]
+    grid_parent_id: Required[str]
+    grid_admin: Required[list[str]]
+    grid_member: list[str]
 
 
 class UpdateCataBody(TypedDict, total=False):
     """修改事件类别的 JSON 业务字段。"""
 
-    category_id: Required[JSONValue]
-    category_name: Required[JSONValue]
-    level: Required[JSONValue]
-    parent_category_id: JSONValue
+    category_id: Required[str]
+    category_name: Required[str]
+    level: Required[int]
+    parent_category_id: str
 
 
 class UpdateResponse(StatusResponse):

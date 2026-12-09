@@ -1,7 +1,7 @@
 # Generated from src/work/api/doc_data.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from ...core.models import JSONValue
+from ...core.models import JSONValue, validate_json_object
 from ...core.responses import response_parser
 from .._field_names import wire_body
 from ..models.doc_data import (
@@ -30,7 +30,7 @@ class DocDataAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/docdata/get_auth_info",
-            json=fields,
+            json=validate_json_object(fields),
             unsupported=("self-built", "customized"),
             result_processor=response_parser(GetAuthInfoResponse),
         )

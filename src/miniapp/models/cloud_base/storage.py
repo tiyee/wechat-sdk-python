@@ -5,10 +5,17 @@ from pydantic import Field
 from ....core.models import (
     BaseRequest,
     BaseResponse,
-    JSONObject,
+    JSONNumber,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class FileListFields(RequestFields, total=False):
+    fileid: Optional[str]
+    max_age: Optional[JSONNumber]
 
 
 class DeleteTcbCloudFileDeleteList(BaseResponse):
@@ -53,7 +60,7 @@ class DeleteTcbCloudFileRequest(BaseRequest):
 
 class GetDownloadTcbFileLinkRequest(BaseRequest):
     env: str = Field(description="环境id。")
-    file_list: List[JSONObject] = Field(description="文件列表。")
+    file_list: List[RequestObject[FileListFields]] = Field(description="文件列表。")
 
 
 class GetUploadTcbFileLinkRequest(BaseRequest):

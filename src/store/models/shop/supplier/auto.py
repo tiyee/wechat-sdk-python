@@ -2,8 +2,21 @@ from typing import List, Optional, Union
 
 from pydantic import Field
 
-from .....core.models import BaseRequest, BaseResponse, JSONObject
+from .....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    RequestFields,
+    RequestObject,
+)
 from .....core.models import StatusResponse as StatusResponse
+
+
+class ListFields(RequestFields, total=False):
+    supplier_appid: Optional[str]
+    product_id: Optional[JSONNumber]
+    is_distribute: Optional[bool]
+    apply_to_gift: Optional[bool]
 
 
 class GetDistributionResponse(BaseResponse):
@@ -55,7 +68,7 @@ class SetAllDistributionRequest(BaseRequest):
 
 
 class SetProductDistributionRequest(BaseRequest):
-    list: List[JSONObject] = Field(description="设置列表。")
+    list: List[RequestObject[ListFields]] = Field(description="设置列表。")
 
 
 class GetProductDefaultDistributionRequest(BaseRequest):

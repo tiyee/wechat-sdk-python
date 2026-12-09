@@ -1,6 +1,6 @@
 from typing_extensions import Unpack
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import JSONValue, StatusResponse, validate_json_object
 from ....core.responses import response_parser
 from ...models.exmail.app import (
     ComposeSendBody,
@@ -49,7 +49,7 @@ class AppAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/exmail/app/get_email_alias",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(GetEmailAliasResponse),
         )
 

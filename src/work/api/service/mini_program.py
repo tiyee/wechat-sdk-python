@@ -1,4 +1,5 @@
 from ....core.responses import response_parser
+from ...models.query import JsCodeToSessionParams
 from ...models.service.mini_program import JsCodeToSessionResponse
 from .. import WorkAPI
 
@@ -19,7 +20,7 @@ class MiniProgramAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/service/miniprogram/jscode2session",
-            params={"js_code": js_code, "grant_type": "authorization_code"},
+            params=JsCodeToSessionParams(js_code=js_code).to_payload(),
             credential="suite",
             result_processor=response_parser(JsCodeToSessionResponse),
         )

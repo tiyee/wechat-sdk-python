@@ -11,6 +11,7 @@ from ..models.message import (
     UpdateTemplateCardBody,
     UpdateTemplateCardResponse,
 )
+from ..models.query import MessageDebugParams
 from . import WorkAPI
 
 
@@ -61,7 +62,7 @@ class MessageAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/message/send",
-            params={"debug": debug},
+            params=MessageDebugParams(debug=debug).to_payload(),
             json=payload,
             result_processor=response_parser(SendResponse),
         )

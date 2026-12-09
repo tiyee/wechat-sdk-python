@@ -10,17 +10,17 @@ from ....core.models import StatusResponse as StatusResponse
 class FileAclAddBody(TypedDict, total=False):
     """新增指定人的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    file_id: Required[Annotated[JSONValue, Field(alias="fileid")]]
-    auth_info: Required[list[JSONValue]]
+    user_id: Annotated[str, Field(alias="userid")]
+    file_id: Required[Annotated[str, Field(alias="fileid")]]
+    auth_info: Required[list[JSONObject]]
 
 
 class FileAclDelBody(TypedDict, total=False):
     """删除指定人的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    file_id: Required[Annotated[JSONValue, Field(alias="fileid")]]
-    auth_info: Required[list[JSONValue]]
+    user_id: Annotated[str, Field(alias="userid")]
+    file_id: Required[Annotated[str, Field(alias="fileid")]]
+    auth_info: Required[list[JSONObject]]
 
 
 class FileCreateBody(TypedDict, total=False):
@@ -29,7 +29,7 @@ class FileCreateBody(TypedDict, total=False):
     user_id: Annotated[str, Field(alias="userid")]
     space_id: Required[Annotated[str, Field(alias="spaceid")]]
     father_id: Required[Annotated[str, Field(alias="fatherid")]]
-    file_type: Required[JSONValue]
+    file_type: Required[int]
     file_name: Required[str]
 
 
@@ -45,16 +45,16 @@ class FileCreateResponse(StatusResponse):
 class FileDeleteBody(TypedDict, total=False):
     """删除文件的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    file_id: Required[Annotated[list[JSONValue], Field(alias="fileid")]]
+    user_id: Annotated[str, Field(alias="userid")]
+    file_id: Required[Annotated[list[str], Field(alias="fileid")]]
 
 
 class FileDownloadBody(TypedDict, total=False):
     """下载文件的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    file_id: Annotated[JSONValue, Field(alias="fileid")]
-    selected_ticket: JSONValue
+    user_id: Annotated[str, Field(alias="userid")]
+    file_id: Annotated[str, Field(alias="fileid")]
+    selected_ticket: str
 
 
 class FileDownloadResponse(StatusResponse):
@@ -84,9 +84,9 @@ class FileListBody(TypedDict, total=False):
     user_id: Annotated[str, Field(alias="userid")]
     space_id: Required[Annotated[str, Field(alias="spaceid")]]
     father_id: Required[Annotated[str, Field(alias="fatherid")]]
-    sort_type: Required[JSONValue]
-    start: Required[JSONValue]
-    limit: Required[JSONValue]
+    sort_type: Required[Annotated[int, Field(ge=1, le=6)]]
+    start: Required[Annotated[int, Field(ge=0)]]
+    limit: Required[Annotated[int, Field(ge=0, le=1000)]]
 
 
 class FileListResponse(StatusResponse):
@@ -105,7 +105,7 @@ class FileMoveBody(TypedDict, total=False):
     user_id: Annotated[str, Field(alias="userid")]
     father_id: Required[Annotated[str, Field(alias="fatherid")]]
     replace: bool
-    file_id: Required[Annotated[list[JSONValue], Field(alias="fileid")]]
+    file_id: Required[Annotated[list[str], Field(alias="fileid")]]
 
 
 class FileMoveResponse(StatusResponse):
@@ -138,10 +138,10 @@ class FileSecureSettingBody(TypedDict, total=False):
 class FileSettingBody(TypedDict, total=False):
     """设置微盘文件的分享权限的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    file_id: Required[Annotated[JSONValue, Field(alias="fileid")]]
-    auth_scope: Required[JSONValue]
-    auth: JSONValue
+    user_id: Annotated[str, Field(alias="userid")]
+    file_id: Required[Annotated[str, Field(alias="fileid")]]
+    auth_scope: Required[int]
+    auth: int
 
 
 class FileShareBody(TypedDict, total=False):
@@ -165,7 +165,7 @@ class FileUploadBody(TypedDict, total=False):
     father_id: Annotated[str, Field(alias="fatherid")]
     file_name: Required[str]
     file_base64_content: Required[str]
-    selected_ticket: JSONValue
+    selected_ticket: str
 
 
 class FileUploadFinishBody(TypedDict, total=False):
@@ -274,26 +274,26 @@ class NewSpaceInfoResponse(StatusResponse):
 class SpaceAclAddBody(TypedDict, total=False):
     """添加成员/部门的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    space_id: Required[Annotated[JSONValue, Field(alias="spaceid")]]
-    auth_info: Required[list[JSONValue]]
+    user_id: Annotated[str, Field(alias="userid")]
+    space_id: Required[Annotated[str, Field(alias="spaceid")]]
+    auth_info: Required[list[JSONObject]]
 
 
 class SpaceAclDelBody(TypedDict, total=False):
     """移除成员/部门的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    space_id: Required[Annotated[JSONValue, Field(alias="spaceid")]]
-    auth_info: Required[list[JSONValue]]
+    user_id: Annotated[str, Field(alias="userid")]
+    space_id: Required[Annotated[str, Field(alias="spaceid")]]
+    auth_info: Required[list[JSONObject]]
 
 
 class SpaceCreateBody(TypedDict, total=False):
     """新建空间的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    space_name: Required[JSONValue]
-    auth_info: list[JSONValue]
-    space_sub_type: JSONValue
+    user_id: Annotated[str, Field(alias="userid")]
+    space_name: Required[str]
+    auth_info: list[JSONObject]
+    space_sub_type: int
 
 
 class SpaceCreateResponse(StatusResponse):
@@ -305,15 +305,15 @@ class SpaceCreateResponse(StatusResponse):
 class SpaceDismissBody(TypedDict, total=False):
     """解散空间的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    space_id: Required[Annotated[JSONValue, Field(alias="spaceid")]]
+    user_id: Annotated[str, Field(alias="userid")]
+    space_id: Required[Annotated[str, Field(alias="spaceid")]]
 
 
 class SpaceInfoBody(TypedDict, total=False):
     """获取空间信息的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    space_id: Required[Annotated[JSONValue, Field(alias="spaceid")]]
+    user_id: Annotated[str, Field(alias="userid")]
+    space_id: Required[Annotated[str, Field(alias="spaceid")]]
 
 
 class SpaceInfoResponse(StatusResponse):
@@ -325,31 +325,31 @@ class SpaceInfoResponse(StatusResponse):
 class SpaceRenameBody(TypedDict, total=False):
     """重命名空间的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    space_id: Required[Annotated[JSONValue, Field(alias="spaceid")]]
-    space_name: Required[JSONValue]
+    user_id: Annotated[str, Field(alias="userid")]
+    space_id: Required[Annotated[str, Field(alias="spaceid")]]
+    space_name: Required[str]
 
 
 class SpaceSettingBody(TypedDict, total=False):
     """修改微盘空间权限的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    space_id: Required[Annotated[JSONValue, Field(alias="spaceid")]]
-    enable_watermark: JSONValue
-    add_member_only_admin: JSONValue
-    enable_share_url: JSONValue
-    share_url_no_approve: JSONValue
-    share_url_no_approve_default_auth: JSONValue
-    ban_share_external: JSONValue
-    default_file_scope: JSONValue
-    enable_confidential_mode: JSONValue
+    user_id: Annotated[str, Field(alias="userid")]
+    space_id: Required[Annotated[str, Field(alias="spaceid")]]
+    enable_watermark: bool
+    add_member_only_admin: bool
+    enable_share_url: bool
+    share_url_no_approve: bool
+    share_url_no_approve_default_auth: int
+    ban_share_external: bool
+    default_file_scope: int
+    enable_confidential_mode: bool
 
 
 class SpaceShareBody(TypedDict, total=False):
     """获取邀请链接的 JSON 业务字段。"""
 
-    user_id: Annotated[JSONValue, Field(alias="userid")]
-    space_id: Required[Annotated[JSONValue, Field(alias="spaceid")]]
+    user_id: Annotated[str, Field(alias="userid")]
+    space_id: Required[Annotated[str, Field(alias="spaceid")]]
 
 
 class SpaceShareResponse(StatusResponse):

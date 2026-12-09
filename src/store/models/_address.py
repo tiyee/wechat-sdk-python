@@ -6,10 +6,44 @@ from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ...core.models import StatusResponse as StatusResponse
 from ._shared import GetAddressAddressDetailAddressInfo
+
+
+class AddressInfoFields(RequestFields, total=False):
+    user_name: Optional[str]
+    postal_code: Optional[str]
+    province_name: Optional[str]
+    city_name: Optional[str]
+    county_name: Optional[str]
+    detail_info: Optional[str]
+    national_code: Optional[str]
+    tel_number: Optional[str]
+    lat: Optional[JSONNumber]
+    lng: Optional[JSONNumber]
+    house_number: Optional[str]
+
+
+class AddressTypeFields(RequestFields, total=False):
+    same_city: Optional[JSONNumber]
+    pickup: Optional[JSONNumber]
+
+
+class AddressDetailFields(RequestFields, total=False):
+    address_id: Optional[JSONNumber]
+    name: Optional[str]
+    address_info: Optional[AddressInfoFields]
+    landline: Optional[str]
+    send_addr: Optional[bool]
+    default_send: Optional[bool]
+    recv_addr: Optional[bool]
+    default_recv: Optional[bool]
+    create_time: Optional[JSONNumber]
+    update_time: Optional[JSONNumber]
+    address_type: Optional[AddressTypeFields]
 
 
 class AddAddressResponse(BaseResponse):
@@ -55,7 +89,7 @@ class GetAddressResponse(BaseResponse):
 
 
 class AddAddressRequest(BaseRequest):
-    address_detail: JSONObject = Field(description="地址信息。")
+    address_detail: RequestObject[AddressDetailFields] = Field(description="地址信息。")
 
 
 class GetAddressListRequest(BaseRequest):
@@ -68,7 +102,7 @@ class GetAddressRequest(BaseRequest):
 
 
 class UpdateAddressRequest(BaseRequest):
-    address_detail: JSONObject = Field(description="地址信息。")
+    address_detail: RequestObject[AddressDetailFields] = Field(description="地址信息。")
 
 
 class DeleteAddressRequest(BaseRequest):

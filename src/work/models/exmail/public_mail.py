@@ -61,7 +61,7 @@ class GetAuthCodeListResponse(StatusResponse):
 class GetBody(TypedDict, total=False):
     """获取公共邮箱详情的 JSON 业务字段。"""
 
-    id_list: Required[list[JSONValue]]
+    id_list: Required[list[int]]
 
 
 class GetResponse(StatusResponse):

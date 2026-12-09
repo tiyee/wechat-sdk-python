@@ -2,8 +2,28 @@ from typing import Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
-from .requests import OrderAmount, OrderDetail
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
+from .requests import OrderAmount, OrderDetail, SettleInfoFields, StoreInfoFields
+
+
+class H5InfoFields(RequestFields, total=False):
+    type: Optional[str]
+    app_name: Optional[str]
+    app_url: Optional[str]
+    bundle_id: Optional[str]
+    package_name: Optional[str]
+
+
+class SceneInfoFields(RequestFields, total=False):
+    payer_client_ip: Optional[str]
+    device_id: Optional[str]
+    store_info: Optional[StoreInfoFields]
+    h5_info: Optional[H5InfoFields]
 
 
 class H5PrepayResponse(BaseResponse):
@@ -22,5 +42,7 @@ class H5PrepayRequest(BaseRequest):
     support_fapiao: Optional[bool] = Field(None, description="电子发票入口开放标识。")
     amount: OrderAmount = Field(description="订单金额。")
     detail: Optional[OrderDetail] = Field(None, description="商品详情。")
-    scene_info: JSONObject = Field(description="场景信息。")
-    settle_info: Optional[JSONObject] = Field(None, description="结算信息。")
+    scene_info: RequestObject[SceneInfoFields] = Field(description="场景信息。")
+    settle_info: Optional[RequestObject[SettleInfoFields]] = Field(
+        None, description="结算信息。"
+    )

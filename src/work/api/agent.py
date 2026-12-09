@@ -1,6 +1,6 @@
 from typing_extensions import Unpack
 
-from ...core.models import JSONValue, StatusResponse
+from ...core.models import JSONValue, StatusResponse, validate_json_object
 from ...core.request import renamed_keywords
 from ...core.responses import response_parser
 from .._field_names import wire_body
@@ -27,6 +27,7 @@ from ..models.agent import (
     SetWorkbenchDataBody,
     SetWorkbenchTemplateBody,
 )
+from ..models.query import AccessTokenParams, AgentIdParams
 from . import WorkAPI
 
 
@@ -108,7 +109,7 @@ class AgentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/agent/get",
-            params={"agentid": agent_id},
+            params=AgentIdParams(agent_id=agent_id).to_payload(),
             result_processor=response_parser(GetResponse),
         )
 
@@ -127,7 +128,7 @@ class AgentAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/agent/get_admin_list",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(GetAdminListResponse),
         )
 
@@ -173,7 +174,7 @@ class AgentAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/agent/get_permissions",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(GetPermissionsResponse),
         )
 
@@ -365,7 +366,7 @@ class AgentAPI(WorkAPI):
             "/cgi-bin/agent/set_scope",
             json=self._checked_body(SetScopeBody, fields),
             credential=None,
-            params={"access_token": access_token},
+            params=AccessTokenParams(access_token=access_token).to_payload(),
             result_processor=response_parser(SetScopeResponse),
         )
 

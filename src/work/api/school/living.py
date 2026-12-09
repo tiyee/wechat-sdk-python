@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from ....core.request import renamed_keywords
 from ....core.responses import response_parser
+from ...models.query import LivingIdParams
 from ...models.school.living import (
     GetLivingInfoResponse,
     GetUnwatchStatBody,
@@ -33,7 +34,7 @@ class LivingAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/school/living/get_living_info",
-            params={"livingid": living_id},
+            params=LivingIdParams(living_id=living_id).to_payload(),
             result_processor=response_parser(GetLivingInfoResponse),
         )
 

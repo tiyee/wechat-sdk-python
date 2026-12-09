@@ -1,18 +1,20 @@
+from typing import Annotated
+
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import JSONObject, JSONValue, max_utf8_bytes
 from ....core.models import StatusResponse as StatusResponse
 
 
 class CreateLinkBody(TypedDict, total=False):
     """创建获客链接的 JSON 业务字段。"""
 
-    link_name: Required[JSONValue]
+    link_name: Required[str]
     range: JSONObject
-    skip_verify: JSONValue
+    skip_verify: bool
     priority_option: JSONObject
-    mark_source: JSONValue
+    mark_source: bool
 
 
 class CreateLinkResponse(StatusResponse):
@@ -24,8 +26,8 @@ class CreateLinkResponse(StatusResponse):
 class CreateOnceKeyBody(TypedDict, total=False):
     """生成代支付key的 JSON 业务字段。"""
 
-    link_id: Required[JSONValue]
-    key_num: JSONValue
+    link_id: Required[str]
+    key_num: int
 
 
 class CreateOnceKeyResponse(StatusResponse):
@@ -37,9 +39,9 @@ class CreateOnceKeyResponse(StatusResponse):
 class CustomerBody(TypedDict, total=False):
     """获取由获客链接添加的客户信息的 JSON 业务字段。"""
 
-    link_id: Required[JSONValue]
-    limit: JSONValue
-    cursor: JSONValue
+    link_id: Required[str]
+    limit: int
+    cursor: str
 
 
 class CustomerResponse(StatusResponse):
@@ -55,20 +57,20 @@ class CustomerResponse(StatusResponse):
 class DeleteLinkBody(TypedDict, total=False):
     """删除获客链接的 JSON 业务字段。"""
 
-    link_id: Required[JSONValue]
+    link_id: Required[str]
 
 
 class GetBody(TypedDict, total=False):
     """获取获客链接详情的 JSON 业务字段。"""
 
-    link_id: Required[JSONValue]
-    extra: JSONValue
+    link_id: Required[str]
+    extra: Annotated[str, max_utf8_bytes(2048)]
 
 
 class GetChatInfoBody(TypedDict, total=False):
     """获取成员多次收消息详情的 JSON 业务字段。"""
 
-    chat_key: Required[JSONValue]
+    chat_key: Required[str]
 
 
 class GetChatInfoResponse(StatusResponse):
@@ -105,8 +107,8 @@ class GetResponse(StatusResponse):
 class ListLinkBody(TypedDict, total=False):
     """获取获客链接列表的 JSON 业务字段。"""
 
-    limit: JSONValue
-    cursor: JSONValue
+    limit: int
+    cursor: str
 
 
 class ListLinkResponse(StatusResponse):
@@ -121,9 +123,9 @@ class ListLinkResponse(StatusResponse):
 class StatisticBody(TypedDict, total=False):
     """查询链接使用详情的 JSON 业务字段。"""
 
-    link_id: Required[JSONValue]
-    start_time: Required[JSONValue]
-    end_time: Required[JSONValue]
+    link_id: Required[str]
+    start_time: Required[int]
+    end_time: Required[int]
 
 
 class StatisticResponse(StatusResponse):
@@ -136,9 +138,9 @@ class StatisticResponse(StatusResponse):
 class UpdateLinkBody(TypedDict, total=False):
     """编辑获客链接的 JSON 业务字段。"""
 
-    link_id: Required[JSONValue]
-    link_name: JSONValue
+    link_id: Required[str]
+    link_name: str
     range: JSONObject
-    skip_verify: JSONValue
+    skip_verify: bool
     priority_option: JSONObject
-    mark_source: JSONValue
+    mark_source: bool

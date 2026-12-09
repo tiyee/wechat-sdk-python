@@ -6,7 +6,6 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
     RequestFields,
     RequestObject,
@@ -15,6 +14,18 @@ from .....core.models import StatusResponse as StatusResponse
 from ._shared import (
     ListSpuPromotionTalentsListBaseTalentInfo,
 )
+
+
+class ListFields(RequestFields, total=False):
+    product_id: Optional[JSONNumber]
+    ratio: Optional[JSONNumber]
+
+
+class BatchAddHeadSupplierItemListFields(RequestFields, total=False):
+    product_id: Optional[JSONNumber]
+    ratio: Optional[JSONNumber]
+    service_ratio: Optional[JSONNumber]
+    commission_type: Optional[JSONNumber]
 
 
 class PromotionTalents(RequestFields, total=False):
@@ -163,7 +174,9 @@ class ListSpuPromotionTalentsResponse(BaseResponse):
 
 class BatchAddItemRequest(BaseRequest):
     type: int = Field(description="获取商品推广类别。")
-    list: List[JSONObject] = Field(max_length=20, description="商品列表。")
+    list: List[RequestObject[ListFields]] = Field(
+        max_length=20, description="商品列表。"
+    )
     begin_time: Optional[int] = Field(None, description="推广开始时间戳。")
     end_time: Optional[int] = Field(None, description="推广结束时间戳。")
     is_forerver: Optional[bool] = Field(None, description="是否永久推广。")
@@ -187,7 +200,9 @@ class BatchAddHeadSupplierItemRequest(BaseRequest):
         validation_alias=AliasChoices("headsupplier_appid", "headsupplier_app_id"),
         description="机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。",
     )
-    list: List[JSONObject] = Field(max_length=20, description="商品列表。")
+    list: List[RequestObject[BatchAddHeadSupplierItemListFields]] = Field(
+        max_length=20, description="商品列表。"
+    )
     begin_time: Optional[int] = Field(None, description="推广开始时间戳。")
     end_time: Optional[int] = Field(None, description="推广结束时间戳。")
     is_forerver: Optional[bool] = Field(None, description="是否永久推广。")

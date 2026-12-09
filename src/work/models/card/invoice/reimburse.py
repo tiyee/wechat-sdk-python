@@ -3,15 +3,15 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from .....core.models import JSONValue
+from .....core.models import JSONObject, JSONValue
 from .....core.models import StatusResponse as StatusResponse
 
 
 class GetInvoiceInfoBody(TypedDict, total=False):
     """查询电子发票的 JSON 业务字段。"""
 
-    card_id: Required[JSONValue]
-    encrypt_code: Required[JSONValue]
+    card_id: Required[str]
+    encrypt_code: Required[str]
 
 
 class GetInvoiceInfoResponse(StatusResponse):
@@ -30,7 +30,7 @@ class GetInvoiceInfoResponse(StatusResponse):
 class GetInvoiceInfoBatchBody(TypedDict, total=False):
     """批量查询电子发票的 JSON 业务字段。"""
 
-    item_list: Required[list[JSONValue]]
+    item_list: Required[list[JSONObject]]
 
 
 class GetInvoiceInfoBatchResponse(StatusResponse):
@@ -42,17 +42,17 @@ class GetInvoiceInfoBatchResponse(StatusResponse):
 class UpdateInvoiceStatusBody(TypedDict, total=False):
     """更新发票状态的 JSON 业务字段。"""
 
-    card_id: Required[JSONValue]
-    encrypt_code: Required[JSONValue]
-    reimburse_status: Required[JSONValue]
+    card_id: Required[str]
+    encrypt_code: Required[str]
+    reimburse_status: Required[str]
 
 
 class UpdateStatusBatchBody(TypedDict, total=False):
     """批量更新发票状态的 JSON 业务字段。"""
 
-    open_id: Required[Annotated[JSONValue, Field(alias="openid")]]
-    reimburse_status: Required[JSONValue]
-    invoice_list: Required[list[JSONValue]]
+    open_id: Required[Annotated[str, Field(alias="openid")]]
+    reimburse_status: Required[str]
+    invoice_list: Required[list[JSONObject]]
 
 
 GetinvoiceinfoBody = GetInvoiceInfoBody

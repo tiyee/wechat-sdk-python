@@ -6,12 +6,16 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
     RequestFields,
     RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class ReplaceMediaListFields(RequestFields, total=False):
+    old: Optional[JSONNumber]
+    new: Optional[JSONNumber]
 
 
 class DramaCopyright(RequestFields, total=False):
@@ -231,7 +235,7 @@ class AuditDramaRequest(BaseRequest):
         None,
         description="补充审核材料的素材 ID。互动短剧需提交覆盖所有剧情分支的走线图。",
     )
-    replace_media_list: Optional[List[JSONObject]] = Field(
+    replace_media_list: Optional[List[RequestObject[ReplaceMediaListFields]]] = Field(
         None,
         description='驳回后重审时替换未通过的剧集。逐集填写旧、新媒资 ID（均为 int），例如 ``[{"old": 20001, "new": 20021}]``。',
     )
@@ -347,6 +351,6 @@ class SubmitModifyDramaBasicInfoReqRequest(BaseRequest):
 
 class SubmitReplaceMediasRequest(BaseRequest):
     drama_id: int = Field(description="需要换集且已通过审核的剧目 ID。")
-    replace_media_list: List[JSONObject] = Field(
+    replace_media_list: List[RequestObject[ReplaceMediaListFields]] = Field(
         description='逐集填写旧、新媒资 ID（均为 int），例如 ``[{"old": 20001, "new": 20021}]``。'
     )

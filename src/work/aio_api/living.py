@@ -22,6 +22,7 @@ from ..models.living import (
     GetWatchStatResponse,
     ModifyBody,
 )
+from ..models.query import LivingIdParams
 from . import WorkAPI
 
 
@@ -122,7 +123,7 @@ class LivingAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/living/get_living_info",
-            params={"livingid": living_id},
+            params=LivingIdParams(living_id=living_id).to_payload(),
             result_processor=response_parser(GetLivingInfoResponse),
         )
 

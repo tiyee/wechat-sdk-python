@@ -25,9 +25,9 @@ class GetResultResponse(StatusResponse):
 class InviteBody(TypedDict, total=False):
     """邀请成员的 JSON 业务字段。"""
 
-    user: list[JSONValue]
-    party: list[JSONValue]
-    tag: list[JSONValue]
+    user: list[str]
+    party: list[int]
+    tag: list[int]
 
 
 class InviteResponse(StatusResponse):
@@ -45,10 +45,8 @@ class InviteResponse(StatusResponse):
 class OpenUserIdToUserIdBody(TypedDict, total=False):
     """将服务商或机器人的密文成员 ID 转为企业 userid的 JSON 业务字段。"""
 
-    open_user_id_list: Required[
-        Annotated[list[JSONValue], Field(alias="open_userid_list")]
-    ]
-    source_agent_id: Annotated[JSONValue, Field(alias="source_agentid")]
+    open_user_id_list: Required[Annotated[list[str], Field(alias="open_userid_list")]]
+    source_agent_id: Annotated[int, Field(alias="source_agentid")]
 
 
 class OpenUserIdToUserIdResponse(StatusResponse):
@@ -63,7 +61,7 @@ class OpenUserIdToUserIdResponse(StatusResponse):
 class ReplacePartyBody(TypedDict, total=False):
     """全量覆盖部门的 JSON 业务字段。"""
 
-    media_id: Required[JSONValue]
+    media_id: Required[str]
     callback: JSONObject
 
 
@@ -78,8 +76,8 @@ class ReplacePartyResponse(StatusResponse):
 class ReplaceUserBody(TypedDict, total=False):
     """全量覆盖成员的 JSON 业务字段。"""
 
-    media_id: Required[JSONValue]
-    to_invite: JSONValue
+    media_id: Required[str]
+    to_invite: bool
     callback: JSONObject
 
 
@@ -94,8 +92,8 @@ class ReplaceUserResponse(StatusResponse):
 class SyncUserBody(TypedDict, total=False):
     """增量更新成员的 JSON 业务字段。"""
 
-    media_id: Required[JSONValue]
-    to_invite: JSONValue
+    media_id: Required[str]
+    to_invite: bool
     callback: JSONObject
 
 
@@ -110,7 +108,7 @@ class SyncUserResponse(StatusResponse):
 class UserIdToOpenUserIdBody(TypedDict, total=False):
     """将企业 userid 转为服务商的 open_userid的 JSON 业务字段。"""
 
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
 
 
 class UserIdToOpenUserIdResponse(StatusResponse):

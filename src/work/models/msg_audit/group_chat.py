@@ -9,7 +9,7 @@ from ....core.models import JSONValue, StatusResponse
 class GetBody(TypedDict, total=False):
     """获取会话内容存档内部群信息的 JSON 业务字段。"""
 
-    room_id: Required[Annotated[JSONValue, Field(alias="roomid")]]
+    room_id: Required[Annotated[str, Field(alias="roomid")]]
 
 
 class GetResponse(StatusResponse):

@@ -17,6 +17,7 @@ from ...models.exmail.public_mail import (
     UpdateBody,
     UpdateResponse,
 )
+from ...models.query import MailSearchParams
 from .. import WorkAPI
 
 
@@ -135,7 +136,7 @@ class PublicMailAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/exmail/publicmail/search",
-            params={"fuzzy": fuzzy, "email": email},
+            params=MailSearchParams(fuzzy=fuzzy, email=email).to_payload(),
             result_processor=response_parser(SearchResponse),
         )
 

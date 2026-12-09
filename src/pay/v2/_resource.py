@@ -1,6 +1,7 @@
-from typing import TYPE_CHECKING, TypeVar, Union
+from typing import TYPE_CHECKING, TypeVar
 
 from .._resource import MerchantAPI
+from .models._request import V2Request
 
 if TYPE_CHECKING:
     from .client import PayV2Client
@@ -8,16 +9,6 @@ if TYPE_CHECKING:
 
 DecodedT = TypeVar("DecodedT")
 ResultT = TypeVar("ResultT")
-
-
-def xml_positive_int(value: Union[int, str], field: str) -> int:
-    """Read a positive XML integer without changing its signed representation."""
-    digits = str(value)
-    if digits.isascii() and digits.isdecimal():
-        number = int(digits)
-        if number > 0:
-            return number
-    raise ValueError(f"{field} must be a positive integer")
 
 
 class V2Resource(MerchantAPI["PayV2Client"]):
@@ -35,6 +26,7 @@ class V2Resource(MerchantAPI["PayV2Client"]):
         path,
         values,
         *,
+        request_model: type[V2Request],
         response_decoder=None,
         default_processor=None,
         asynchronous=False,
@@ -47,7 +39,7 @@ class V2Resource(MerchantAPI["PayV2Client"]):
         return request(
             "POST",
             path,
-            data=values,
+            data=request_model.model_validate(values).to_payload(),
             response_decoder=response_decoder,
             result_processor=result_processor,
         )

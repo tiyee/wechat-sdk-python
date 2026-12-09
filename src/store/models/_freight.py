@@ -6,11 +6,102 @@ from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ...core.models import StatusResponse as StatusResponse
 from ._shared import GetAddressAddressDetailAddressInfo
+
+
+class AddressInfoFields(RequestFields, total=False):
+    user_name: Optional[str]
+    postal_code: Optional[str]
+    province_name: Optional[str]
+    city_name: Optional[str]
+    county_name: Optional[str]
+    detail_info: Optional[str]
+    national_code: Optional[str]
+    tel_number: Optional[str]
+    lat: Optional[JSONNumber]
+    lng: Optional[JSONNumber]
+    house_number: Optional[str]
+
+
+class AddressInfosFields(RequestFields, total=False):
+    user_name: Optional[str]
+    postal_code: Optional[str]
+    province_name: Optional[str]
+    city_name: Optional[str]
+    county_name: Optional[str]
+    detail_info: Optional[str]
+    national_code: Optional[str]
+    tel_number: Optional[str]
+    lat: Optional[JSONNumber]
+    lng: Optional[JSONNumber]
+    house_number: Optional[str]
+
+
+class ConditionFreeDetailListFields(RequestFields, total=False):
+    address_infos: Optional[list[AddressInfosFields]]
+    min_piece: Optional[JSONNumber]
+    min_weight: Optional[JSONNumber]
+    min_amount: Optional[JSONNumber]
+    valuation_flag: Optional[JSONNumber]
+    amount_flag: Optional[JSONNumber]
+
+
+class AllConditionFreeDetailFields(RequestFields, total=False):
+    condition_free_detail_list: Optional[list[ConditionFreeDetailListFields]]
+
+
+class FreightCalcMethodListFields(RequestFields, total=False):
+    address_infos: Optional[list[AddressInfosFields]]
+    is_default: Optional[bool]
+    first_val_amount: Optional[JSONNumber]
+    first_price: Optional[JSONNumber]
+    second_val_amount: Optional[JSONNumber]
+    second_price: Optional[JSONNumber]
+
+
+class AllFreightCalcMethodFields(RequestFields, total=False):
+    freight_calc_method_list: Optional[list[FreightCalcMethodListFields]]
+
+
+class NotSendAreaFields(RequestFields, total=False):
+    address_infos: Optional[list[AddressInfosFields]]
+
+
+class FreightTemplateFields(RequestFields, total=False):
+    template_id: Optional[JSONNumber]
+    name: Optional[str]
+    valuation_type: Optional[JSONNumber]
+    send_time: Optional[str]
+    address_info: Optional[AddressInfoFields]
+    delivery_type: Optional[JSONNumber]
+    shipping_method: Optional[JSONNumber]
+    all_condition_free_detail: Optional[AllConditionFreeDetailFields]
+    all_freight_calc_method: Optional[AllFreightCalcMethodFields]
+    create_time: Optional[JSONNumber]
+    update_time: Optional[JSONNumber]
+    is_default: Optional[bool]
+    not_send_area: Optional[NotSendAreaFields]
+
+
+class UpdateFreightTemplateFreightTemplateFields(RequestFields, total=False):
+    template_id: Optional[str]
+    name: Optional[str]
+    valuation_type: Optional[str]
+    send_time: Optional[str]
+    address_info: Optional[AddressInfoFields]
+    delivery_type: Optional[str]
+    shipping_method: Optional[str]
+    all_condition_free_detail: Optional[AllConditionFreeDetailFields]
+    all_freight_calc_method: Optional[AllFreightCalcMethodFields]
+    create_time: Optional[JSONNumber]
+    update_time: Optional[JSONNumber]
+    is_default: Optional[bool]
+    not_send_area: Optional[NotSendAreaFields]
 
 
 class AddFreightTemplateResponse(BaseResponse):
@@ -142,7 +233,9 @@ class UpdateFreightTemplateResponse(BaseResponse):
 
 
 class AddFreightTemplateRequest(BaseRequest):
-    freight_template: JSONObject = Field(description="运费模板详细信息。")
+    freight_template: RequestObject[FreightTemplateFields] = Field(
+        description="运费模板详细信息。"
+    )
 
 
 class GetFreightTemplateDetailRequest(BaseRequest):
@@ -155,4 +248,6 @@ class GetFreightTemplateListRequest(BaseRequest):
 
 
 class UpdateFreightTemplateRequest(BaseRequest):
-    freight_template: JSONObject = Field(description="运费模板详细信息。")
+    freight_template: RequestObject[UpdateFreightTemplateFreightTemplateFields] = Field(
+        description="运费模板详细信息。"
+    )

@@ -1,6 +1,7 @@
 # Generated from src/work/api/ticket.py by tools/generate_aio_api.py.
 from ...core.request import renamed_keywords
 from ...core.responses import response_parser
+from ..models.query import TicketTypeParams
 from ..models.ticket import GetResponse
 from . import WorkAPI
 
@@ -22,6 +23,6 @@ class TicketAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/ticket/get",
-            params={"type": ticket_type},
+            params=TicketTypeParams(ticket_type=ticket_type).to_payload(),
             result_processor=response_parser(GetResponse),
         )

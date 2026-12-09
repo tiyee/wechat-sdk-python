@@ -3,6 +3,7 @@
 from contextlib import nullcontext
 from functools import wraps
 from inspect import iscoroutinefunction
+from io import TextIOBase
 from os import PathLike
 from typing import (
     Annotated,
@@ -61,7 +62,7 @@ def renamed_keywords(
 
 
 def _readable_stream(value: Any) -> BinaryIO:
-    if not callable(getattr(value, "read", None)):
+    if isinstance(value, TextIOBase) or not callable(getattr(value, "read", None)):
         raise ValueError("Expected a readable binary stream")
     return value
 

@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -10,7 +10,7 @@ from ...core.models import StatusResponse as StatusResponse
 class CheckMemberAuthBody(TypedDict, total=False):
     """查询成员用户是否已授权的 JSON 业务字段。"""
 
-    open_user_id: Annotated[JSONValue, Field(alias="open_userid")]
+    open_user_id: Annotated[str, Field(alias="open_userid")]
 
 
 class CheckMemberAuthResponse(StatusResponse):
@@ -38,24 +38,24 @@ class ConvertToUserIdResponse(StatusResponse):
 class CreateBody(TypedDict, total=False):
     """创建成员的 JSON 业务字段。"""
 
-    alias: JSONValue
-    mobile: JSONValue
-    department: list[JSONValue]
-    order: list[JSONValue]
-    position: JSONValue
-    gender: JSONValue
-    email: JSONValue
-    biz_mail: JSONValue
-    is_leader_in_dept: list[JSONValue]
-    direct_leader: list[JSONValue]
-    enable: JSONValue
-    avatar_media_id: Annotated[JSONValue, Field(alias="avatar_mediaid")]
-    telephone: JSONValue
-    address: JSONValue
-    main_department: JSONValue
+    alias: Optional[str]
+    mobile: Optional[str]
+    department: list[int]
+    order: list[int]
+    position: Optional[str]
+    gender: Optional[str]
+    email: Optional[str]
+    biz_mail: Optional[str]
+    is_leader_in_dept: list[int]
+    direct_leader: list[str]
+    enable: Optional[int]
+    avatar_media_id: Annotated[Optional[str], Field(alias="avatar_mediaid")]
+    telephone: Optional[str]
+    address: Optional[str]
+    main_department: Optional[int]
     ext_attr: Annotated[JSONObject, Field(alias="extattr")]
-    to_invite: JSONValue
-    external_position: JSONValue
+    to_invite: Optional[bool]
+    external_position: Optional[str]
     external_profile: JSONObject
 
 
@@ -125,8 +125,8 @@ class GetResponse(StatusResponse):
 class GetUserIdByEmailBody(TypedDict, total=False):
     """邮箱获取userid的 JSON 业务字段。"""
 
-    email: Required[JSONValue]
-    email_type: JSONValue
+    email: Required[str]
+    email_type: int
 
 
 class GetUserIdByEmailResponse(StatusResponse):
@@ -138,7 +138,7 @@ class GetUserIdByEmailResponse(StatusResponse):
 class GetUserIdBody(TypedDict, total=False):
     """手机号获取userid的 JSON 业务字段。"""
 
-    mobile: Required[JSONValue]
+    mobile: Required[str]
 
 
 class GetUserIdResponse(StatusResponse):
@@ -156,8 +156,8 @@ class GetUserInfoResponse(StatusResponse):
 class ListIdBody(TypedDict, total=False):
     """获取成员ID列表的 JSON 业务字段。"""
 
-    cursor: JSONValue
-    limit: JSONValue
+    cursor: str
+    limit: int
 
 
 class ListIdResponse(StatusResponse):
@@ -172,8 +172,8 @@ class ListIdResponse(StatusResponse):
 class ListMemberAuthBody(TypedDict, total=False):
     """获取成员授权列表的 JSON 业务字段。"""
 
-    cursor: JSONValue
-    limit: JSONValue
+    cursor: str
+    limit: int
 
 
 class ListMemberAuthResponse(StatusResponse):
@@ -195,7 +195,7 @@ class ListResponse(StatusResponse):
 class ListSelectedTicketUserBody(TypedDict, total=False):
     """获取选人ticket对应的用户的 JSON 业务字段。"""
 
-    selected_ticket: Required[JSONValue]
+    selected_ticket: Required[str]
 
 
 class ListSelectedTicketUserResponse(StatusResponse):
@@ -226,32 +226,32 @@ class SimpleListResponse(StatusResponse):
 class TfaSuccBody(TypedDict, total=False):
     """使用二次验证的 JSON 业务字段。"""
 
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
-    tfa_code: Required[JSONValue]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
+    tfa_code: Required[str]
 
 
 class UpdateBody(TypedDict, total=False):
     """更新成员的 JSON 业务字段。"""
 
-    name: JSONValue
-    department: list[JSONValue]
-    order: list[JSONValue]
-    position: JSONValue
-    mobile: JSONValue
-    gender: JSONValue
-    email: JSONValue
-    biz_mail: JSONValue
+    name: str
+    department: list[int]
+    order: list[int]
+    position: Optional[str]
+    mobile: Optional[str]
+    gender: Optional[str]
+    email: Optional[str]
+    biz_mail: Optional[str]
     biz_mail_alias: JSONObject
-    is_leader_in_dept: list[JSONValue]
-    direct_leader: list[JSONValue]
-    enable: JSONValue
-    avatar_media_id: Annotated[JSONValue, Field(alias="avatar_mediaid")]
-    telephone: JSONValue
-    alias: JSONValue
-    address: JSONValue
-    main_department: JSONValue
+    is_leader_in_dept: list[int]
+    direct_leader: list[str]
+    enable: Optional[int]
+    avatar_media_id: Annotated[Optional[str], Field(alias="avatar_mediaid")]
+    telephone: Optional[str]
+    alias: Optional[str]
+    address: Optional[str]
+    main_department: Optional[int]
     ext_attr: Annotated[JSONObject, Field(alias="extattr")]
-    external_position: JSONValue
+    external_position: Optional[str]
     external_profile: JSONObject
 
 
@@ -263,3 +263,26 @@ GetuseridBody = GetUserIdBody
 GetuseridResponse = GetUserIdResponse
 GetuserinfoResponse = GetUserInfoResponse
 SimplelistResponse = SimpleListResponse
+
+
+class BatchDeleteRequestBody(TypedDict):
+    user_id_list: Annotated[
+        list[str], Field(alias="useridlist", min_length=1, max_length=200)
+    ]
+
+
+class ConvertToOpenIdRequestBody(TypedDict):
+    user_id: Annotated[str, Field(alias="userid", min_length=1)]
+
+
+class ConvertToUserIdRequestBody(TypedDict):
+    open_id: Annotated[str, Field(alias="openid", min_length=1)]
+
+
+class CreateRequestBody(CreateBody):
+    user_id: Annotated[str, Field(alias="userid", min_length=1)]
+    name: Annotated[str, Field(min_length=1)]
+
+
+class UpdateRequestBody(UpdateBody):
+    user_id: Annotated[str, Field(alias="userid", min_length=1)]

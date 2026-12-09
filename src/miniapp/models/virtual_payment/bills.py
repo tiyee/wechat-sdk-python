@@ -7,9 +7,29 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
+
+
+class FilterFields(RequestFields, total=False):
+    settle_begin: Optional[JSONNumber]
+    settle_end: Optional[JSONNumber]
+    fund_type: Optional[JSONNumber]
+
+
+class QueryFundsBillFilterFields(RequestFields, total=False):
+    oper_time_begin: Optional[JSONNumber]
+    oper_time_end: Optional[JSONNumber]
+    bill_id: Optional[str]
+    request_id: Optional[str]
+
+
+class QueryRecoverBillFilterFields(RequestFields, total=False):
+    recover_time_begin: Optional[JSONNumber]
+    recover_time_end: Optional[JSONNumber]
+    bill_id: Optional[str]
 
 
 class CreateFundsBillResponse(BaseResponse):
@@ -180,7 +200,9 @@ class DownloadIosSettlementBillRequest(BaseRequest):
 class QueryAdverFundsRequest(BaseRequest):
     page: Optional[int] = Field(None, ge=1, description="查询页码，不小于 1。")
     page_size: Optional[int] = Field(None, description="每页记录数量。")
-    filter: Optional[JSONObject] = Field(None, description="查询过滤条件。")
+    filter: Optional[RequestObject[FilterFields]] = Field(
+        None, description="查询过滤条件。"
+    )
     env: Optional[int] = Field(
         None,
         description="0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。",
@@ -195,7 +217,9 @@ class QueryDownloadOrderRequest(BaseRequest):
 class QueryFundsBillRequest(BaseRequest):
     page: int = Field(ge=1, description="查询页码，不小于 1。")
     page_size: int = Field(description="每页记录数量。")
-    filter: JSONObject = Field(description="查询过滤条件。")
+    filter: RequestObject[QueryFundsBillFilterFields] = Field(
+        description="查询过滤条件。"
+    )
     env: int = Field(
         description="0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。"
     )
@@ -204,7 +228,9 @@ class QueryFundsBillRequest(BaseRequest):
 class QueryRecoverBillRequest(BaseRequest):
     page: int = Field(ge=1, description="查询页码，不小于 1。")
     page_size: int = Field(description="每页记录数量。")
-    filter: JSONObject = Field(description="查询过滤条件。")
+    filter: RequestObject[QueryRecoverBillFilterFields] = Field(
+        description="查询过滤条件。"
+    )
     env: int = Field(
         description="0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。"
     )

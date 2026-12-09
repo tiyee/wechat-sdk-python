@@ -7,6 +7,7 @@ from ..models.mini_program import (
     TransferSessionBody,
     TransferSessionResponse,
 )
+from ..models.query import JsCodeToSessionParams
 from . import WorkAPI
 
 
@@ -26,7 +27,7 @@ class MiniProgramAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/miniprogram/jscode2session",
-            params={"js_code": js_code, "grant_type": "authorization_code"},
+            params=JsCodeToSessionParams(js_code=js_code).to_payload(),
             result_processor=response_parser(JsCodeToSessionResponse),
         )
 

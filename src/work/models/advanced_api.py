@@ -10,16 +10,16 @@ from ...core.models import StatusResponse as StatusResponse
 class CancelOrderBody(TypedDict, total=False):
     """取消订单的 JSON 业务字段。"""
 
-    order_id: Required[JSONValue]
+    order_id: Required[str]
 
 
 class CreateOrderBody(TypedDict, total=False):
     """为企业下单购买高级接口的 JSON 业务字段。"""
 
-    advanced_api_type: JSONValue
-    custom_corp_id: Required[Annotated[JSONValue, Field(alias="custom_corpid")]]
-    buyer_user_id: Required[Annotated[JSONValue, Field(alias="buyer_userid")]]
-    order_type: JSONValue
+    advanced_api_type: int
+    custom_corp_id: Required[Annotated[str, Field(alias="custom_corpid")]]
+    buyer_user_id: Required[Annotated[str, Field(alias="buyer_userid")]]
+    order_type: int
     chat_archive_api: JSONObject
     doc_archive_api: JSONObject
 
@@ -33,8 +33,8 @@ class CreateOrderResponse(StatusResponse):
 class GetCorpBuyInfoBody(TypedDict, total=False):
     """获取企业已购信息的 JSON 业务字段。"""
 
-    advanced_api_type: Required[JSONValue]
-    custom_corp_id: Required[Annotated[JSONValue, Field(alias="custom_corpid")]]
+    advanced_api_type: Required[int]
+    custom_corp_id: Required[Annotated[str, Field(alias="custom_corpid")]]
 
 
 class GetCorpBuyInfoResponse(StatusResponse):
@@ -51,7 +51,7 @@ class GetCorpBuyInfoResponse(StatusResponse):
 class GetOrderBody(TypedDict, total=False):
     """获取订单详情的 JSON 业务字段。"""
 
-    order_id: Required[JSONValue]
+    order_id: Required[str]
 
 
 class GetOrderResponse(StatusResponse):
@@ -63,12 +63,12 @@ class GetOrderResponse(StatusResponse):
 class ListOrderBody(TypedDict, total=False):
     """获取订单列表的 JSON 业务字段。"""
 
-    custom_corp_id: Annotated[JSONValue, Field(alias="custom_corpid")]
-    start_time: JSONValue
-    end_time: JSONValue
-    advanced_api_type: Required[JSONValue]
-    cursor: JSONValue
-    limit: JSONValue
+    custom_corp_id: Annotated[str, Field(alias="custom_corpid")]
+    start_time: int
+    end_time: int
+    advanced_api_type: Required[int]
+    cursor: str
+    limit: int
 
 
 class ListOrderResponse(StatusResponse):
@@ -84,5 +84,5 @@ class ListOrderResponse(StatusResponse):
 class SubmitPayBody(TypedDict, total=False):
     """使用余额支付订单的 JSON 业务字段。"""
 
-    payer_user_id: Required[Annotated[JSONValue, Field(alias="payer_userid")]]
-    order_id: Required[JSONValue]
+    payer_user_id: Required[Annotated[str, Field(alias="payer_userid")]]
+    order_id: Required[str]

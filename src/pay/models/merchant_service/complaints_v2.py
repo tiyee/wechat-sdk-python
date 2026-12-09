@@ -1,5 +1,5 @@
 from datetime import date
-from typing import List, Optional
+from typing import Optional
 
 from pydantic import Field, model_validator
 
@@ -7,10 +7,103 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     ISODateString,
-    JSONObject,
-    JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import EmptyResponse as EmptyResponse
+
+
+class MiniProgramJumpInfoFields(RequestFields, total=False):
+    appid: Optional[str]
+    path: Optional[str]
+    text: Optional[str]
+
+
+class TextFields(RequestFields, total=False):
+    text: Optional[str]
+    color: Optional[str]
+    is_bold: Optional[bool]
+
+
+class ImageFields(RequestFields, total=False):
+    media_id: Optional[str]
+    image_style_type: Optional[str]
+
+
+class RespondImmediateServiceMessageBlocksLinkActionMiniProgramJumpInfoFields(
+    RequestFields, total=False
+):
+    appid: Optional[str]
+    path: Optional[str]
+
+
+class MessageInfoFields(RequestFields, total=False):
+    content: Optional[str]
+    custom_data: Optional[str]
+
+
+class ActionFields(RequestFields, total=False):
+    action_type: Optional[str]
+    jump_url: Optional[str]
+    mini_program_jump_info: Optional[
+        RespondImmediateServiceMessageBlocksLinkActionMiniProgramJumpInfoFields
+    ]
+    message_info: Optional[MessageInfoFields]
+    action_id: Optional[str]
+
+
+class InvalidInfoFields(RequestFields, total=False):
+    expired_time: Optional[str]
+    multi_clickable: Optional[bool]
+
+
+class LinkFields(RequestFields, total=False):
+    text: Optional[str]
+    action: Optional[ActionFields]
+    invalid_info: Optional[InvalidInfoFields]
+
+
+class FaqsFields(RequestFields, total=False):
+    faq_id: Optional[str]
+    faq_title: Optional[str]
+    action: Optional[ActionFields]
+
+
+class FaqListFields(RequestFields, total=False):
+    faqs: Optional[list[FaqsFields]]
+
+
+class ButtonFields(RequestFields, total=False):
+    text: Optional[str]
+    action: Optional[ActionFields]
+    invalid_info: Optional[InvalidInfoFields]
+
+
+class ButtonsFields(RequestFields, total=False):
+    text: Optional[str]
+    action: Optional[ActionFields]
+
+
+class ButtonGroupFields(RequestFields, total=False):
+    buttons: Optional[list[ButtonsFields]]
+    button_layout: Optional[str]
+    invalid_info: Optional[InvalidInfoFields]
+
+
+class BlocksFields(RequestFields, total=False):
+    type: Optional[str]
+    text: Optional[TextFields]
+    image: Optional[ImageFields]
+    link: Optional[LinkFields]
+    faq_list: Optional[FaqListFields]
+    button: Optional[ButtonFields]
+    button_group: Optional[ButtonGroupFields]
+
+
+class MessageFields(RequestFields, total=False):
+    blocks: Optional[list[BlocksFields]]
+    sender_identity: Optional[str]
+    custom_data: Optional[str]
 
 
 class GetComplaintsParams(BaseRequest):
@@ -342,10 +435,10 @@ class RespondRequest(BaseRequest):
         alias="complainted_mchid", description="被诉商户号。"
     )
     response_content: str = Field(description="回复内容。")
-    response_images: Optional[List[JSONValue]] = Field(None, description="回复图片。")
+    response_images: Optional[list[str]] = Field(None, description="回复图片。")
     jump_url: Optional[str] = Field(None, description="跳转链接。")
     jump_url_text: Optional[str] = Field(None, description="跳转链接文案。")
-    mini_program_jump_info: Optional[JSONObject] = Field(
+    mini_program_jump_info: Optional[RequestObject[MiniProgramJumpInfoFields]] = Field(
         None, description="跳转小程序信息。"
     )
 
@@ -360,7 +453,7 @@ class UpdateRefundProgressRequest(BaseRequest):
     action: str = Field(description="审批动作。")
     launch_refund_day: Optional[int] = Field(None, description="预计发起退款时间。")
     reject_reason: Optional[str] = Field(None, description="拒绝退款原因。")
-    reject_media_list: Optional[List[JSONValue]] = Field(
+    reject_media_list: Optional[list[str]] = Field(
         None, description="拒绝退款的举证图片列表。"
     )
     remark: Optional[str] = Field(None, description="备注。")
@@ -370,5 +463,5 @@ class RespondImmediateServiceRequest(BaseRequest):
     complainted_mch_id: str = Field(
         alias="complainted_mchid", description="被诉商户号。"
     )
-    message: JSONObject = Field(description="消息内容。")
+    message: RequestObject[MessageFields] = Field(description="消息内容。")
     idempotent_id: str = Field(description="幂等ID。")

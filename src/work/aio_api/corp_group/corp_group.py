@@ -15,6 +15,7 @@ from ...models.corp_group.corp_group import (
     UnionIdToPendingIdBody,
     UnionIdToPendingIdResponse,
 )
+from ...models.query import JobIdParams
 from .. import WorkAPI
 
 
@@ -56,7 +57,7 @@ class CorpGroupAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/corpgroup/getresult",
-            params={"jobid": job_id},
+            params=JobIdParams(job_id=job_id).to_payload(),
             result_processor=response_parser(GetResultResponse),
         )
 

@@ -4,6 +4,7 @@ from typing_extensions import Unpack
 from ....core.models import StatusResponse
 from ....core.request import renamed_keywords
 from ....core.responses import response_parser
+from ...models.query import MemberDepartmentParams, UserIdParams
 from ...models.school.user import (
     BatchCreateParentBody,
     BatchCreateParentResponse,
@@ -215,7 +216,7 @@ class UserAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/school/user/delete_parent",
-            params={"userid": user_id},
+            params=UserIdParams(user_id=user_id).to_payload(),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
@@ -236,7 +237,7 @@ class UserAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/school/user/delete_student",
-            params={"userid": user_id},
+            params=UserIdParams(user_id=user_id).to_payload(),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
@@ -257,7 +258,7 @@ class UserAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/school/user/get",
-            params={"userid": user_id},
+            params=UserIdParams(user_id=user_id).to_payload(),
             result_processor=response_parser(GetResponse),
         )
 
@@ -318,7 +319,7 @@ class UserAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/school/user/list",
-            params={"department_id": department_id},
+            params=MemberDepartmentParams(department_id=department_id).to_payload(),
             result_processor=response_parser(ListResponse),
         )
 
@@ -337,7 +338,7 @@ class UserAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/school/user/list_parent",
-            params={"department_id": department_id},
+            params=MemberDepartmentParams(department_id=department_id).to_payload(),
             result_processor=response_parser(ListParentResponse),
         )
 

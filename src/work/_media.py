@@ -3,13 +3,15 @@
 import mimetypes
 import secrets
 from pathlib import Path
-from typing import BinaryIO, Union
+from typing import Union
+
+from ..core.request import BinaryStream
 
 Upload = Union[
     bytes,
-    BinaryIO,
-    tuple[str, Union[bytes, BinaryIO]],
-    tuple[str, Union[bytes, BinaryIO], str],
+    BinaryStream,
+    tuple[str, Union[bytes, BinaryStream]],
+    tuple[str, Union[bytes, BinaryStream], str],
 ]
 
 
@@ -30,7 +32,7 @@ def payment_image(media: Upload) -> Upload:
 
     if isinstance(source, bytes):
         header = source[:8]
-    elif source.seekable():
+    elif hasattr(source, "seekable") and source.seekable():
         position = source.tell()
         source.seek(0)
         try:
@@ -71,7 +73,7 @@ def multipart_media(media: Upload):
         raise ValueError("Invalid media content type")
     if isinstance(source, bytes):
         size = len(source)
-    elif source.seekable():
+    elif hasattr(source, "seekable") and source.seekable():
         size = source.seek(0, 2)
         source.seek(0)
     else:

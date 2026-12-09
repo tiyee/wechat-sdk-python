@@ -3,6 +3,17 @@ from typing import Optional
 from pydantic import Field
 
 from ....core.models import BaseResponse
+from ._request import V2Request
+
+
+class GetOrderRequest(V2Request):
+    transaction_id: Optional[str] = Field(
+        None,
+        description="微信支付订单号，与 out_trade_no 二选一；微信建议优先使用此编号。",
+    )
+    out_trade_no: Optional[str] = Field(
+        None, description="商户系统中的订单号，与 transaction_id 二选一。"
+    )
 
 
 class GetOrderResponse(BaseResponse):

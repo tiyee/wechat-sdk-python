@@ -6,9 +6,56 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class ItemListFields(RequestFields, total=False):
+    item_name: Optional[str]
+    item_pic_url: Optional[str]
+    count: Optional[JSONNumber]
+
+
+class CargoFields(RequestFields, total=False):
+    cargo_name: Optional[str]
+    cargo_weight: Optional[JSONNumber]
+    cargo_price: Optional[JSONNumber]
+    cargo_type: Optional[JSONNumber]
+    cargo_num: Optional[JSONNumber]
+    item_list: Optional[ItemListFields]
+
+
+class AddressInfoFields(RequestFields, total=False):
+    province: Optional[str]
+    city: Optional[str]
+    area: Optional[str]
+    street: Optional[str]
+    house: Optional[str]
+    lat: Optional[float]
+    lng: Optional[float]
+    phone: Optional[str]
+
+
+class IntracityPreAddOrderCargoFields(RequestFields, total=False):
+    cargo_name: Optional[str]
+    cargo_weight: Optional[JSONNumber]
+    cargo_price: Optional[JSONNumber]
+    cargo_type: Optional[JSONNumber]
+    cargo_num: Optional[JSONNumber]
+
+
+class KeysFields(RequestFields, total=False):
+    wx_store_id: Optional[str]
+    out_store_id: Optional[str]
+
+
+class ContentFields(RequestFields, total=False):
+    store_name: Optional[str]
+    order_pattern: Optional[str]
+    service_trans_prefer: Optional[str]
+    address_info: Optional[AddressInfoFields]
 
 
 class IntracityAddOrderResponse(BaseResponse):
@@ -302,7 +349,7 @@ class IntracityAddOrderRequest(BaseRequest):
         None,
         description="1:使用沙箱环境; 使用测试沙箱环境，不需要充值运费就可以生成测试订单。",
     )
-    cargo: Optional[JSONObject] = Field(None, description="商品信息。")
+    cargo: Optional[RequestObject[CargoFields]] = Field(None, description="商品信息。")
 
 
 class IntracityBalanceQueryRequest(BaseRequest):
@@ -332,7 +379,9 @@ class IntracityCreateStoreRequest(BaseRequest):
         1, description="运力偏好。1：价格优先，2：运力优先, 默认价格优先。"
     )
     service_trans_prefer: Optional[str] = Field(None, description="优先使用的运力ID。")
-    address_info: Optional[JSONObject] = Field(None, description="门店地址信息。")
+    address_info: Optional[RequestObject[AddressInfoFields]] = Field(
+        None, description="门店地址信息。"
+    )
 
 
 class IntracityGetCityRequest(BaseRequest):
@@ -366,7 +415,9 @@ class IntracityPreAddOrderRequest(BaseRequest):
     user_lat: int = Field(description="收件用户位置维度。")
     user_address: str = Field(description="收件用户详细地市。")
     cargo_name: str = Field(description="商品名称。")
-    cargo: JSONObject = Field(description="商品重量。")
+    cargo: RequestObject[IntracityPreAddOrderCargoFields] = Field(
+        description="商品重量。"
+    )
     use_sandbox: int = Field(description="是否使用沙箱。")
 
 
@@ -430,5 +481,5 @@ class IntracityStoreChargeRequest(BaseRequest):
 
 
 class IntracityUpdateStoreRequest(BaseRequest):
-    keys: JSONObject = Field(description="门店编号。")
-    content: JSONObject = Field(description="更新内容。")
+    keys: RequestObject[KeysFields] = Field(description="门店编号。")
+    content: RequestObject[ContentFields] = Field(description="更新内容。")

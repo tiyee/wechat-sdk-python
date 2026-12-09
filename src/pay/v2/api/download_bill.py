@@ -5,6 +5,7 @@ import httpx
 from ....core.request import validate_request
 from ..._resource import fields
 from .._resource import DecodedT, ResultT, V2Resource
+from ..models.download_bill import DownloadRequest
 
 
 class DownloadBillAPI(V2Resource):
@@ -65,5 +66,6 @@ class DownloadBillAPI(V2Resource):
         return self._call(
             "/pay/downloadbill",
             fields(bill_date=bill_date, **options),
+            request_model=DownloadRequest,
             response_decoder=self.client.response_decoder.bill,
         )

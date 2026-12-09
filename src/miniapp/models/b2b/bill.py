@@ -6,9 +6,77 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class IdCardInfoFields(RequestFields, total=False):
+    id_card_copy: Optional[str]
+    id_card_national: Optional[str]
+    id_card_name: Optional[str]
+    id_card_number: Optional[str]
+    id_card_valid_time: Optional[str]
+    id_card_address: Optional[str]
+    id_card_valid_time_begin: Optional[str]
+
+
+class IdDocInfoFields(RequestFields, total=False):
+    id_doc_name: Optional[str]
+    id_doc_number: Optional[str]
+    id_doc_copy: Optional[str]
+    doc_period_end: Optional[str]
+    doc_period_begin: Optional[str]
+    id_doc_address: Optional[str]
+    id_doc_copy_back: Optional[str]
+
+
+class AccountInfoFields(RequestFields, total=False):
+    bank_account_type: Optional[str]
+    account_bank: Optional[str]
+    account_name: Optional[str]
+    bank_address_code: Optional[str]
+    bank_branch_id: Optional[str]
+    bank_name: Optional[str]
+    account_number: Optional[str]
+
+
+class ContactInfoFields(RequestFields, total=False):
+    contact_type: Optional[str]
+    contact_name: Optional[str]
+    contact_id_doc_type: Optional[str]
+    contact_id_card_number: Optional[str]
+    contact_id_doc_copy: Optional[str]
+    contact_id_doc_copy_back: Optional[str]
+    contact_id_doc_period_begin: Optional[str]
+    contact_id_doc_period_end: Optional[str]
+    business_authorization_letter: Optional[str]
+    mobile_phone: Optional[str]
+    contact_email: Optional[str]
+
+
+class BusinessLicenseFields(RequestFields, total=False):
+    business_license_copy: Optional[str]
+    business_license_number: Optional[str]
+    merchant_name: Optional[str]
+    legal_person: Optional[str]
+    company_address: Optional[str]
+    business_time: Optional[str]
+    cert_type: Optional[str]
+
+
+class QualificationFields(RequestFields, total=False):
+    qualification_type: Optional[str]
+    qualifications: Optional[str]
+
+
+class ExtRegisterInfoFields(RequestFields, total=False):
+    door_head_file_id: Optional[str]
+    store_file_id: Optional[str]
+    online_pay_file_id: Optional[str]
+    merchant_scale: Optional[str]
+    authorization_letter_file_id: Optional[str]
 
 
 class BillSignatureParams(BaseRequest):
@@ -555,26 +623,34 @@ class RetailRegisterMchRequest(BaseRequest):
     id_doc_type_num: int = Field(
         description="法人证件类型：0 或 1 大陆身份证，2 护照，3 香港居民来往内地通行证，4 澳门居民来往内地通行证，5 台湾居民来往大陆通行证。仅 open_type=0 另支持 6 外国人居留证、7 港澳居民证、8 台湾居民证。"
     )
-    id_card_info: Optional[JSONObject] = Field(
+    id_card_info: Optional[RequestObject[IdCardInfoFields]] = Field(
         None, description="经营者/法人身份证信息。"
     )
-    id_doc_info: Optional[JSONObject] = Field(
+    id_doc_info: Optional[RequestObject[IdDocInfoFields]] = Field(
         None, description="经营者/法人其他类型证件信息。"
     )
-    account_info: JSONObject = Field(description="结算银行账户。")
-    contact_info: JSONObject = Field(description="超级管理员信息。")
-    business_license: JSONObject = Field(description="营业执照。")
+    account_info: RequestObject[AccountInfoFields] = Field(description="结算银行账户。")
+    contact_info: RequestObject[ContactInfoFields] = Field(
+        description="超级管理员信息。"
+    )
+    business_license: RequestObject[BusinessLicenseFields] = Field(
+        description="营业执照。"
+    )
     merchant_short_name: str = Field(
         alias="merchant_shortname", description="商户名缩写。"
     )
     organization_type: bool = Field(description="主体类型。")
-    qualification: JSONObject = Field(description="行业特殊资质资料。")
+    qualification: RequestObject[QualificationFields] = Field(
+        description="行业特殊资质资料。"
+    )
     business_addition_desc: Optional[str] = Field(None, description="补充说明。")
     business_addition_pics: Optional[str] = Field(
         None, description="补充材料 材料图片id可通过上传商户图片API获取获取。"
     )
     open_type: int = Field(description="开通支付方式。")
-    ext_register_info: JSONObject = Field(description="补充信息。")
+    ext_register_info: RequestObject[ExtRegisterInfoFields] = Field(
+        description="补充信息。"
+    )
     client_ip: str = Field(description="商户 ip 地址。")
     launch_poll_task: Optional[bool] = Field(None, description="是否启动轮询任务。")
     ignore_same_entity: Optional[bool] = Field(None, description="是否忽略同主体校验。")

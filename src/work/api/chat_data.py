@@ -1,7 +1,7 @@
 from typing_extensions import Unpack
 
-from ...core.models import JSONValue, StatusResponse
-from ...core.request import renamed_keywords
+from ...core.models import JSONValue, StatusResponse, validate_json_object
+from ...core.request import renamed_keywords, validate_request
 from ...core.responses import response_parser
 from .._field_names import wire_body
 from ..models.chat_data import (
@@ -28,6 +28,7 @@ from ..models.chat_data import (
     SyncCallProgramResponse,
 )
 from ..models.multipart import MediaUploadResponse
+from ..models.query import MediaTypeParams
 from . import Upload, WorkAPI
 
 
@@ -152,7 +153,7 @@ class ChatDataAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/chatdata/get_corp_auth_info",
-            json=fields,
+            json=validate_json_object(fields),
             unsupported=("self-built",),
             result_processor=response_parser(GetCorpAuthInfoResponse),
         )
@@ -318,6 +319,7 @@ class ChatDataAPI(WorkAPI):
         )
 
     @renamed_keywords(type="media_type")
+    @validate_request
     def upload_media(self, *, media_type: str, media: Upload) -> MediaUploadResponse:
         """接口英文名：upload_media
 
@@ -334,7 +336,7 @@ class ChatDataAPI(WorkAPI):
         """
         return self._upload(
             "/cgi-bin/chatdata/upload_media",
-            params={"type": media_type},
+            params=MediaTypeParams(media_type=media_type).to_payload(),
             media=media,
             result_processor=response_parser(MediaUploadResponse),
         )

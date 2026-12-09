@@ -2,8 +2,23 @@ from typing import Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import StatusResponse as StatusResponse
+
+
+class SceneFields(RequestFields, total=False):
+    scene_id: Optional[JSONNumber]
+    scene_str: Optional[str]
+
+
+class ActionInfoFields(RequestFields, total=False):
+    scene: Optional[SceneFields]
 
 
 class CreateQrCodeResponse(BaseResponse):
@@ -26,4 +41,4 @@ class CreateQRCodeRequest(BaseRequest):
         description="二维码有效时间（秒），最大2592000，仅临时二维码需要。",
     )
     action_name: str = Field(description="二维码类型。")
-    action_info: JSONObject = Field(description="二维码详细信息。")
+    action_info: RequestObject[ActionInfoFields] = Field(description="二维码详细信息。")

@@ -2,8 +2,19 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONObject,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import StatusResponse as StatusResponse
+
+
+class ExtParamsFields(RequestFields, total=False):
+    key: Optional[str]
+    value: Optional[str]
 
 
 class CheckRealNameInfoResponse(BaseResponse):
@@ -89,7 +100,7 @@ class CityServiceServiceHomePathRequest(BaseRequest):
     content_name: Optional[str] = Field(
         None, description="专题页名称，page_type为3时必填。"
     )
-    ext_params: Optional[List[JSONObject]] = Field(
+    ext_params: Optional[List[RequestObject[ExtParamsFields]]] = Field(
         None, description="附加参数，包括关键字等其他参数，page_type为5时必填。"
     )
     service_id: Optional[int] = Field(None, description="服务id，page_type为0时必填。")

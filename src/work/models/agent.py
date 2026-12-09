@@ -16,15 +16,15 @@ class MigrateCustomizedAppBody(TypedDict, total=False):
 class BatchSetWorkbenchDataBody(TypedDict, total=False):
     """批量设置应用在用户工作台展示的数据的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
     data: Required[JSONObject]
 
 
 class DeleteBody(TypedDict, total=False):
     """删除应用的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
 
 
 class GetAdminListResponse(StatusResponse):
@@ -36,7 +36,7 @@ class GetAdminListResponse(StatusResponse):
 class GetAppMigrateFlagBody(TypedDict, total=False):
     """读取历史已授权应用成员敏感信息迁移状态的 JSON 业务字段。"""
 
-    app_migrate_type: JSONValue
+    app_migrate_type: int
 
 
 class GetAppMigrateFlagResponse(StatusResponse):
@@ -89,14 +89,14 @@ class GetResponse(StatusResponse):
 class GetWorkbenchDataBody(TypedDict, total=False):
     """获取应用在用户工作台展示的数据的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetWorkbenchTemplateBody(TypedDict, total=False):
     """获取应用在工作台展示的模版的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
 
 
 class GetWorkbenchTemplateResponse(StatusResponse):
@@ -128,38 +128,38 @@ class ListResponse(StatusResponse):
 class ReplaceGroupBody(TypedDict, total=False):
     """批量设置分组的 JSON 业务字段。"""
 
-    reset: JSONValue
-    group_list: Annotated[list[JSONValue], Field(alias="grouplist")]
+    reset: bool
+    group_list: Annotated[list[JSONObject], Field(alias="grouplist")]
 
 
 class SetAppMigrateFlagBody(TypedDict, total=False):
     """设置历史已授权应用成员敏感信息迁移完成的 JSON 业务字段。"""
 
-    app_migrate_type: JSONValue
+    app_migrate_type: int
 
 
 class SetBody(TypedDict, total=False):
     """设置应用的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
-    report_location_flag: JSONValue
-    logo_media_id: Annotated[JSONValue, Field(alias="logo_mediaid")]
-    name: JSONValue
-    description: JSONValue
-    redirect_domain: JSONValue
-    is_report_enter: Annotated[JSONValue, Field(alias="isreportenter")]
-    home_url: JSONValue
-    group_id: Annotated[JSONValue, Field(alias="groupid")]
-    order: JSONValue
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    report_location_flag: int
+    logo_media_id: Annotated[str, Field(alias="logo_mediaid")]
+    name: str
+    description: str
+    redirect_domain: str
+    is_report_enter: Annotated[int, Field(alias="isreportenter")]
+    home_url: str
+    group_id: Annotated[int, Field(alias="groupid")]
+    order: int
 
 
 class SetScopeBody(TypedDict, total=False):
     """设置授权应用可见范围的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
-    allow_user: list[JSONValue]
-    allow_party: list[JSONValue]
-    allow_tag: list[JSONValue]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    allow_user: list[str]
+    allow_party: list[int]
+    allow_tag: list[int]
 
 
 class SetScopeResponse(StatusResponse):
@@ -177,19 +177,19 @@ class SetScopeResponse(StatusResponse):
 class SetWorkbenchDataBody(TypedDict, total=False):
     """设置应用在用户工作台展示的数据的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
-    type: Required[JSONValue]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
+    type: Required[str]
     key_data: Annotated[JSONObject, Field(alias="keydata")]
 
 
 class SetWorkbenchTemplateBody(TypedDict, total=False):
     """设置应用在工作台展示的模版的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
-    type: Required[JSONValue]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    type: Required[str]
     image: JSONObject
-    replace_user_data: JSONValue
+    replace_user_data: bool
 
 
 class GetWorkbenchDataResponse(StatusResponse):

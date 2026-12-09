@@ -13,7 +13,7 @@ from ..credentials import (
 class GetDeviceSecretBody(TypedDict, total=False):
     """获取设备授权密钥的 JSON 业务字段。"""
 
-    auth_code: Required[JSONValue]
+    auth_code: Required[str]
 
 
 class GetDeviceSecretResponse(StatusResponse):

@@ -10,16 +10,16 @@ from ...core.models import StatusResponse as StatusResponse
 class AddTagUsersBody(TypedDict, total=False):
     """增加标签成员的 JSON 业务字段。"""
 
-    tag_id: Required[Annotated[JSONValue, Field(alias="tagid")]]
-    user_list: Annotated[list[JSONValue], Field(alias="userlist")]
-    party_list: Annotated[list[JSONValue], Field(alias="partylist")]
+    tag_id: Required[Annotated[int, Field(alias="tagid")]]
+    user_list: Annotated[list[str], Field(alias="userlist")]
+    party_list: Annotated[list[int], Field(alias="partylist")]
 
 
 class CreateBody(TypedDict, total=False):
     """创建标签的 JSON 业务字段。"""
 
-    tag_name: Required[Annotated[JSONValue, Field(alias="tagname")]]
-    tag_id: Annotated[JSONValue, Field(alias="tagid")]
+    tag_name: Required[Annotated[str, Field(alias="tagname")]]
+    tag_id: Annotated[int, Field(alias="tagid")]
 
 
 class CreateResponse(StatusResponse):
@@ -31,9 +31,9 @@ class CreateResponse(StatusResponse):
 class DelTagUsersBody(TypedDict, total=False):
     """删除标签成员的 JSON 业务字段。"""
 
-    tag_id: Required[Annotated[JSONValue, Field(alias="tagid")]]
-    user_list: Annotated[list[JSONValue], Field(alias="userlist")]
-    party_list: Annotated[list[JSONValue], Field(alias="partylist")]
+    tag_id: Required[Annotated[int, Field(alias="tagid")]]
+    user_list: Annotated[list[str], Field(alias="userlist")]
+    party_list: Annotated[list[int], Field(alias="partylist")]
 
 
 class GetResponse(StatusResponse):
@@ -57,8 +57,8 @@ class ListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """更新标签名字的 JSON 业务字段。"""
 
-    tag_id: Required[Annotated[JSONValue, Field(alias="tagid")]]
-    tag_name: Required[Annotated[JSONValue, Field(alias="tagname")]]
+    tag_id: Required[Annotated[int, Field(alias="tagid")]]
+    tag_name: Required[Annotated[str, Field(alias="tagname")]]
 
 
 class TagUsersResponse(StatusResponse):

@@ -1,14 +1,14 @@
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONValue
+from ...core.models import JSONObject, JSONValue
 from ...core.models import StatusResponse as StatusResponse
 
 
 class CreateBody(TypedDict, total=False):
     """创建规则的 JSON 业务字段。"""
 
-    rules: Required[list[JSONValue]]
+    rules: Required[list[JSONObject]]
 
 
 class CreateResponse(StatusResponse):
@@ -22,7 +22,7 @@ class CreateResponse(StatusResponse):
 class DeleteBody(TypedDict, total=False):
     """删除规则的 JSON 业务字段。"""
 
-    rule_ids: Required[list[JSONValue]]
+    rule_ids: Required[list[int]]
 
 
 class ListResponse(StatusResponse):
@@ -34,7 +34,7 @@ class ListResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """修改规则的 JSON 业务字段。"""
 
-    rules: Required[list[JSONValue]]
+    rules: Required[list[JSONObject]]
 
 
 class UpdateResponse(StatusResponse):

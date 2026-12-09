@@ -1,8 +1,22 @@
-from typing import List, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
+from typing_extensions import Required
 
-from ....core.models import BaseRequest, BaseResponse, JSONValue
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
+
+
+class ReceiversFields(RequestFields, total=False):
+    type: Required[Literal["MERCHANT_ID", "PERSONAL_OPENID"]]
+    account: Required[Annotated[str, Field(min_length=1, max_length=64)]]
+    name: Optional[str]
+    amount: Required[int]
+    description: Required[Annotated[str, Field(max_length=80)]]
 
 
 class GetOrderParams(BaseRequest):
@@ -49,7 +63,9 @@ class CreateOrderRequest(BaseRequest):
     app_id: Optional[str] = Field(None, alias="appid", description="调用账号的 AppID")
     transaction_id: str = Field(description="微信订单号。")
     out_order_no: str = Field(description="商户分账单号。")
-    receivers: List[JSONValue] = Field(description="分账接收方列表。")
+    receivers: list[RequestObject[ReceiversFields]] = Field(
+        description="分账接收方列表。"
+    )
     unfreeze_unsplit: bool = Field(description="是否解冻剩余未分资金。")
 
 

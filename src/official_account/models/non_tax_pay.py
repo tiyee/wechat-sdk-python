@@ -6,9 +6,19 @@ from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ...core.models import StatusResponse as StatusResponse
+
+
+class ItemsFields(RequestFields, total=False):
+    no: Optional[JSONNumber]
+    item_id: Optional[str]
+    item_name: Optional[str]
+    overdue: Optional[JSONNumber]
+    penalty: Optional[JSONNumber]
+    fee: Optional[JSONNumber]
 
 
 class NonTaxGetOrderItems(BaseResponse):
@@ -214,7 +224,7 @@ class NonTaxMicroPayRequest(BaseRequest):
     desc: str = Field(description="描述（服务名称）。")
     fee: int = Field(description="总金额（单位是分）。")
     user_name: Optional[str] = Field(None, description="用户姓名。")
-    items: List[JSONObject] = Field(description="缴费子项目详情。")
+    items: List[RequestObject[ItemsFields]] = Field(description="缴费子项目详情。")
     payment_notice_create_time: int = Field(
         description="缴款通知书创建时间（时间戳，单位是秒）。"
     )
@@ -309,7 +319,7 @@ class NonTaxUnifiedOrderRequest(BaseRequest):
     payment_notice_type: Optional[int] = Field(None, description="通知书类型。")
     region_code: str = Field(description="行政区划代码。")
     user_name: Optional[str] = Field(None, description="用户姓名。")
-    items: List[JSONObject] = Field(description="缴费子项目详情。")
+    items: List[RequestObject[ItemsFields]] = Field(description="缴费子项目详情。")
     payment_notice_create_time: int = Field(
         description="缴款通知书创建时间（时间戳，单位是秒）。"
     )

@@ -68,8 +68,8 @@ class GetStatisticResponse(StatusResponse):
 class RecallMsgBody(TypedDict, total=False):
     """撤回消息的 JSON 业务字段。"""
 
-    msg_id: Required[Annotated[JSONValue, Field(alias="msgid")]]
-    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
+    msg_id: Required[Annotated[str, Field(alias="msgid")]]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
 
 
 class SendMsgOnEventBody(TypedDict, total=False):

@@ -1,12 +1,15 @@
-from typing import Any, List, Optional
+from typing import List, Optional
 
 from pydantic import Field
 
 from ...core.models import (
     BaseRequest,
     BaseResponse,
+    ISODateString,
     JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ...core.models import StatusResponse as StatusResponse
 
@@ -28,10 +31,17 @@ class GetUserActionSetsParams(AdvertisingRequestParams):
     fields: Optional[list[str]] = Field(None, description="希望返回的业务字段")
 
 
+class ReportDateRange(RequestFields):
+    start_date: ISODateString
+    end_date: ISODateString
+
+
 class GetUserActionSetReportsParams(AdvertisingRequestParams):
     user_action_set_id: int = Field(description="广告行为数据源 ID")
     account_id: Optional[int] = Field(None, description="广告账号 ID")
-    date_range: Optional[dict[str, Any]] = Field(None, description="报表查询日期范围")
+    date_range: Optional[RequestObject[ReportDateRange]] = Field(
+        None, description="报表查询日期范围"
+    )
     time_granularity: Optional[str] = Field(None, description="报表的时间粒度")
     aggregation: Optional[str] = Field(None, description="报表聚合维度")
     fields: Optional[list[str]] = Field(None, description="希望返回的业务字段")

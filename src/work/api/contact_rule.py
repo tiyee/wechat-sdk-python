@@ -1,6 +1,6 @@
 from typing_extensions import Unpack
 
-from ...core.models import JSONValue, StatusResponse
+from ...core.models import JSONValue, StatusResponse, validate_json_object
 from ...core.responses import response_parser
 from ..models.contact_rule import (
     CreateBody,
@@ -67,7 +67,7 @@ class ContactRuleAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/contactrule/list",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(ListResponse),
         )
 

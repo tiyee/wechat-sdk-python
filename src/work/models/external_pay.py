@@ -10,11 +10,11 @@ from ...core.models import StatusResponse as StatusResponse
 class GetBillListBody(TypedDict, total=False):
     """获取对外收款记录的 JSON 业务字段。"""
 
-    begin_time: Required[JSONValue]
-    end_time: Required[JSONValue]
-    payee_user_id: Annotated[JSONValue, Field(alias="payee_userid")]
-    cursor: JSONValue
-    limit: JSONValue
+    begin_time: Required[int]
+    end_time: Required[int]
+    payee_user_id: Annotated[str, Field(alias="payee_userid")]
+    cursor: str
+    limit: int
 
 
 class GetBillListResponse(StatusResponse):
@@ -30,11 +30,11 @@ class GetBillListResponse(StatusResponse):
 class GetFundFlowBody(TypedDict, total=False):
     """获取资金流水的 JSON 业务字段。"""
 
-    begin_time: Required[JSONValue]
-    end_time: Required[JSONValue]
-    mch_id: JSONValue
-    cursor: JSONValue
-    limit: JSONValue
+    begin_time: Required[int]
+    end_time: Required[int]
+    mch_id: str
+    cursor: str
+    limit: int
 
 
 class GetFundFlowResponse(StatusResponse):
@@ -50,7 +50,7 @@ class GetFundFlowResponse(StatusResponse):
 class GetPaymentInfoBody(TypedDict, total=False):
     """获取收款项目的商户单号的 JSON 业务字段。"""
 
-    payment_id: Required[JSONValue]
+    payment_id: Required[str]
 
 
 class GetPaymentInfoResponse(StatusResponse):
@@ -62,7 +62,7 @@ class GetPaymentInfoResponse(StatusResponse):
 class GetMerchantBody(TypedDict, total=False):
     """查询商户号详情的 JSON 业务字段。"""
 
-    mch_id: Required[JSONValue]
+    mch_id: Required[str]
 
 
 class GetMerchantResponse(StatusResponse):
@@ -81,7 +81,7 @@ class GetMerchantResponse(StatusResponse):
 class SetMchUseScopeBody(TypedDict, total=False):
     """设置商户号使用范围的 JSON 业务字段。"""
 
-    mch_id: Required[JSONValue]
+    mch_id: Required[str]
     allow_use_scope: Required[JSONObject]
 
 

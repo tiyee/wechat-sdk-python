@@ -2,8 +2,70 @@ from typing import Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import StatusResponse as StatusResponse
+
+
+class InfoFields(RequestFields, total=False):
+    name: Optional[str]
+    num: Optional[JSONNumber]
+    unit: Optional[str]
+    price: Optional[JSONNumber]
+
+
+class InvoiceUserDataFields(RequestFields, total=False):
+    fee: Optional[JSONNumber]
+    title: Optional[str]
+    billing_time: Optional[JSONNumber]
+    billing_no: Optional[str]
+    billing_code: Optional[str]
+    info: Optional[list[InfoFields]]
+    fee_without_tax: Optional[JSONNumber]
+    tax: Optional[JSONNumber]
+    s_pdf_media_id: Optional[str]
+    s_trip_pdf_media_id: Optional[str]
+    check_code: Optional[str]
+    buyer_number: Optional[str]
+    buyer_address_and_phone: Optional[str]
+    buyer_bank_account: Optional[str]
+    seller_number: Optional[str]
+    seller_address_and_phone: Optional[str]
+    seller_bank_account: Optional[str]
+    remarks: Optional[str]
+    cashier: Optional[str]
+    maker: Optional[str]
+
+
+class UserCardFields(RequestFields, total=False):
+    invoice_user_data: Optional[InvoiceUserDataFields]
+
+
+class CardExtFields(RequestFields, total=False):
+    nonce_str: Optional[str]
+    user_card: Optional[UserCardFields]
+
+
+class BaseInfoFields(RequestFields, total=False):
+    logo_url: Optional[str]
+    title: Optional[str]
+    custom_url_name: Optional[str]
+    custom_url: Optional[str]
+    custom_url_sub_title: Optional[str]
+    promotion_url_name: Optional[str]
+    promotion_url: Optional[str]
+    promotion_url_sub_title: Optional[str]
+
+
+class InvoiceInfoFields(RequestFields, total=False):
+    base_info: Optional[BaseInfoFields]
+    payee: Optional[str]
+    type: Optional[str]
 
 
 class InvoicePlatformGetPdfResponse(BaseResponse):
@@ -57,8 +119,8 @@ class InsertInvoiceRequest(BaseRequest):
     app_id: str = Field(
         alias="appid", description="该订单号授权时使用的appid，一般为商户appid。"
     )
-    card_ext: JSONObject = Field(description="发票具体内容。")
+    card_ext: RequestObject[CardExtFields] = Field(description="发票具体内容。")
 
 
 class InvoicePlatformCreateCardRequest(BaseRequest):
-    invoice_info: JSONObject = Field(description="发票模板对象。")
+    invoice_info: RequestObject[InvoiceInfoFields] = Field(description="发票模板对象。")

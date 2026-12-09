@@ -1,19 +1,52 @@
 import json
-from typing import Any, Optional
+from typing import Annotated, Literal, Optional, Union
 
 from pydantic import Field, field_serializer
+from typing_extensions import Required
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONObject,
+    RequestFields,
+    RequestObject,
+)
+
+
+class AppPartnerFields(RequestFields, total=False):
+    type: Required[Literal["APPID"]]
+    appid: Required[Annotated[str, Field(min_length=1, max_length=32)]]
+    merchant_id: Optional[Annotated[str, Field(max_length=15)]]
+
+
+class MerchantPartnerFields(RequestFields, total=False):
+    type: Required[Literal["MERCHANT"]]
+    merchant_id: Required[Annotated[str, Field(min_length=1, max_length=15)]]
+    appid: Optional[Annotated[str, Field(max_length=32)]]
+
+
+PartnerFields = Annotated[
+    Union[AppPartnerFields, MerchantPartnerFields], Field(discriminator="type")
+]
+
+
+class AuthorizedDataFields(RequestFields, total=False):
+    business_type: Required[Literal["FAVOR_STOCK", "BUSIFAVOR_STOCK"]]
+    stock_id: Required[Annotated[str, Field(min_length=1, max_length=20)]]
 
 
 class GetPartnershipsParams(BaseRequest):
     limit: Optional[int] = Field(None, ge=0, le=50, description="分页大小")
     offset: Optional[int] = Field(None, ge=0, description="分页页码")
-    partner: Optional[dict[str, Any]] = Field(None, description="合作方信息")
-    authorized_data: dict[str, Any] = Field(description="被授权数据")
+    partner: Optional[RequestObject[PartnerFields]] = Field(
+        None, description="合作方信息"
+    )
+    authorized_data: RequestObject[AuthorizedDataFields] = Field(
+        description="被授权数据"
+    )
 
     @field_serializer("partner", "authorized_data", when_used="json-unless-none")
-    def encode_filter(self, value: dict[str, Any]) -> str:
+    def encode_filter(self, value: JSONObject) -> str:
         return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -60,5 +93,7 @@ class GetPartnershipsResponse(BaseResponse):
 
 
 class BuildRequest(BaseRequest):
-    partner: JSONObject = Field(description="合作方信息。")
-    authorized_data: JSONObject = Field(description="被授权数据。")
+    partner: RequestObject[PartnerFields] = Field(description="合作方信息。")
+    authorized_data: RequestObject[AuthorizedDataFields] = Field(
+        description="被授权数据。"
+    )

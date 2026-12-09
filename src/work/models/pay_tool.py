@@ -1,9 +1,9 @@
 from typing import Annotated, Optional
 
 from pydantic import Field
-from typing_extensions import TypedDict
+from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject
+from ...core.models import JSONObject, max_utf8_bytes
 from ...core.models import StatusResponse as StatusResponse
 
 
@@ -33,7 +33,12 @@ class GetOrderListResponse(StatusResponse):
     pay_order_list: Optional[list[JSONObject]] = Field(None, description="订单列表")
 
 
-class OpenOrderBody(TypedDict, total=False):
+class OrderSignatureFields(TypedDict, total=False):
+    nonce_str: str
+    ts: int
+
+
+class OpenOrderBody(OrderSignatureFields, total=False):
     """收款订单的顶层业务参数，商品明细沿用对应产品的协议字段。"""
 
     business_type: int
@@ -42,8 +47,6 @@ class OpenOrderBody(TypedDict, total=False):
     bank_receipt_media_id: str
     creator: str
     product_list: JSONObject
-    nonce_str: str
-    ts: int
 
 
 class OpenOrderResponse(StatusResponse):
@@ -61,3 +64,29 @@ class OpenOrderResponse(StatusResponse):
         None,
         description="折后价，单位分, 仅部分可以确定价格的请求下会返回代开发应用的原价和折后价一致",
     )
+
+
+class OrderIdBody(OrderSignatureFields):
+    order_id: str
+
+
+class GetInvoiceListBody(TypedDict, total=False):
+    start_time: int
+    end_time: int
+    cursor: str
+    limit: Annotated[int, Field(ge=0, le=100)]
+
+
+class GetOrderListBody(OrderSignatureFields, total=False):
+    business_type: int
+    start_time: int
+    end_time: int
+    cursor: str
+    limit: Required[Annotated[int, Field(ge=1, le=2000)]]
+
+
+class MarkInvoiceStatusRequestBody(TypedDict):
+    order_id: Annotated[str, Field(min_length=1)]
+    oper_user_id: Annotated[str, Field(alias="oper_userid", min_length=1)]
+    invoice_status: Annotated[int, Field(ge=1, le=3)]
+    invoice_note: Annotated[str, max_utf8_bytes(200)]

@@ -7,7 +7,7 @@ from .....core.responses import response_parser
 from ...._resource import JSON as JSON
 from ...._resource import fields
 from ..._resource import DecodedT, ResultT, V2Resource
-from ...models.sec_api import ReverseResponse
+from ...models.sec_api import ReverseRequest, ReverseResponse
 
 
 class SecApiAPI(V2Resource):
@@ -82,5 +82,6 @@ class SecApiAPI(V2Resource):
         return self._call(
             "/secapi/pay/reverse",
             fields(transaction_id=transaction_id, out_trade_no=out_trade_no, **options),
+            request_model=ReverseRequest,
             default_processor=response_parser(ReverseResponse),
         )

@@ -1,9 +1,19 @@
-from typing import List, Optional
+from typing import Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONValue
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import EmptyResponse as EmptyResponse
+
+
+class SubOrdersFields(RequestFields, total=False):
+    mchid: Optional[str]
+    out_trade_no: Optional[str]
 
 
 class GetOrderCombinePayerInfo(BaseResponse):
@@ -80,4 +90,4 @@ class GetOrderResponse(BaseResponse):
 
 class CloseOrderRequest(BaseRequest):
     combine_app_id: str = Field(alias="combine_appid", description="combine_appid")
-    sub_orders: List[JSONValue] = Field(description="商品单信息。")
+    sub_orders: list[RequestObject[SubOrdersFields]] = Field(description="商品单信息。")

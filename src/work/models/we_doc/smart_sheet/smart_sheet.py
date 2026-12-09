@@ -27,7 +27,7 @@ class AddFieldsBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
-    fields: Required[list[JSONValue]]
+    fields: Required[list[JSONObject]]
 
 
 class AddFieldsResponse(StatusResponse):
@@ -41,8 +41,8 @@ class AddRecordsBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
-    key_type: JSONValue
-    records: Required[list[JSONValue]]
+    key_type: str
+    records: Required[list[JSONObject]]
 
 
 class AddRecordsResponse(StatusResponse):
@@ -88,7 +88,7 @@ class DeleteFieldGroupsBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
-    field_group_ids: Required[list[JSONValue]]
+    field_group_ids: Required[list[str]]
 
 
 class DeleteFieldsBody(TypedDict, total=False):
@@ -104,7 +104,7 @@ class DeleteRecordsBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
-    record_ids: Required[list[JSONValue]]
+    record_ids: Required[list[str]]
 
 
 class DeleteSheetBody(TypedDict, total=False):
@@ -119,7 +119,7 @@ class DeleteViewsBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
-    view_ids: Required[list[JSONValue]]
+    view_ids: Required[list[str]]
 
 
 class GetFieldGroupsBody(TypedDict, total=False):
@@ -165,11 +165,11 @@ class GetRecordsBody(TypedDict, total=False):
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
     view_id: str
-    record_ids: list[JSONValue]
-    key_type: JSONValue
-    field_titles: list[JSONValue]
-    field_ids: list[JSONValue]
-    sort: list[JSONValue]
+    record_ids: list[str]
+    key_type: str
+    field_titles: list[str]
+    field_ids: list[str]
+    sort: list[JSONObject]
     offset: int
     limit: int
     ver: int
@@ -202,7 +202,7 @@ class GetViewsBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
-    view_ids: list[JSONValue]
+    view_ids: list[str]
     offset: int
     limit: int
 
@@ -237,7 +237,7 @@ class UpdateFieldsBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
-    fields: Required[list[JSONValue]]
+    fields: Required[list[JSONObject]]
 
 
 class UpdateFieldsResponse(StatusResponse):
@@ -251,8 +251,8 @@ class UpdateRecordsBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     sheet_id: Required[str]
-    key_type: JSONValue
-    records: Required[list[JSONValue]]
+    key_type: str
+    records: Required[list[JSONObject]]
 
 
 class UpdateRecordsResponse(StatusResponse):
@@ -293,3 +293,16 @@ class WebhookResponse(StatusResponse):
         None, description="由添加成功的记录的具体内容组成的 JSON 数组"
     )
     update_records: Optional[list[JSONObject]] = Field(None, description="已更新的记录")
+
+
+class WebhookAddRecord(TypedDict):
+    values: JSONObject
+
+
+class WebhookUpdateRecord(WebhookAddRecord):
+    record_id: str
+
+
+class WebhookBody(TypedDict, total=False):
+    add_records: list[WebhookAddRecord]
+    update_records: list[WebhookUpdateRecord]

@@ -2,8 +2,12 @@ from typing import Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
-from .requests import OrderAmount, OrderDetail
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestObject,
+)
+from .requests import OrderAmount, OrderDetail, SceneInfoFields, SettleInfoFields
 
 
 class NativePrepayResponse(BaseResponse):
@@ -22,5 +26,9 @@ class NativePrepayRequest(BaseRequest):
     support_fapiao: Optional[bool] = Field(None, description="电子发票入口开放标识。")
     amount: OrderAmount = Field(description="订单金额。")
     detail: Optional[OrderDetail] = Field(None, description="商品详情。")
-    scene_info: Optional[JSONObject] = Field(None, description="场景信息。")
-    settle_info: Optional[JSONObject] = Field(None, description="结算信息。")
+    scene_info: Optional[RequestObject[SceneInfoFields]] = Field(
+        None, description="场景信息。"
+    )
+    settle_info: Optional[RequestObject[SettleInfoFields]] = Field(
+        None, description="结算信息。"
+    )

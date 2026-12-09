@@ -6,9 +6,16 @@ from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ...core.models import StatusResponse as StatusResponse
+
+
+class CertInfoFields(RequestFields, total=False):
+    cert_type: Optional[str]
+    cert_name: Optional[str]
+    cert_no: Optional[str]
 
 
 class GetVerifyIdResponse(BaseResponse):
@@ -32,7 +39,7 @@ class GetVerifyIdRequest(BaseRequest):
         max_length=32,
         description="业务方系统内部流水号，要求5-32个字符内，只能包含数字、大小写字母和_-字符，且在同一个appid下唯一。",
     )
-    cert_info: JSONObject = Field(description="用户身份信息。")
+    cert_info: RequestObject[CertInfoFields] = Field(description="用户身份信息。")
     open_id: str = Field(alias="openid", description="用户身份标识。")
 
 

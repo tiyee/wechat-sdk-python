@@ -13,6 +13,7 @@ from ...models.ai_bot.ai_bot import (
     UploadMediaInitResponse,
 )
 from ...models.credentials import BotTokenResponse
+from ...models.query import ResponseCodeParams
 from .. import WorkAPI
 
 
@@ -72,7 +73,7 @@ class AiBotAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/aibot/response",
-            params={"response_code": response_code},
+            params=ResponseCodeParams(response_code=response_code).to_payload(),
             json=self._checked_body(ResponseBody, fields),
             credential=None,
             result_processor=response_parser(StatusResponse),

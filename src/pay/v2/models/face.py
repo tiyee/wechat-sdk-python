@@ -3,6 +3,16 @@ from typing import Optional
 from pydantic import Field
 
 from ....core.models import BaseResponse
+from ._request import V2Request
+
+
+class GetWxPayFaceAuthInfoRequest(V2Request):
+    store_id: str = Field(min_length=1, description="门店编号。")
+    store_name: str = Field(min_length=1, description="门店名称。")
+    device_id: str = Field(min_length=1, description="终端设备标识。")
+    raw_data: str = Field(
+        alias="rawdata", min_length=1, description="刷脸终端 SDK 返回的初始化数据。"
+    )
 
 
 class GetWxPayFaceAuthInfoResponse(BaseResponse):

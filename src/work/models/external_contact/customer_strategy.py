@@ -8,11 +8,11 @@ from ....core.models import StatusResponse as StatusResponse
 class CreateBody(TypedDict, total=False):
     """创建新的规则组的 JSON 业务字段。"""
 
-    parent_id: JSONValue
-    strategy_name: Required[JSONValue]
-    admin_list: Required[list[JSONValue]]
+    parent_id: int
+    strategy_name: Required[str]
+    admin_list: Required[list[str]]
     privilege: JSONObject
-    range: list[JSONValue]
+    range: list[JSONObject]
 
 
 class CreateResponse(StatusResponse):
@@ -24,32 +24,32 @@ class CreateResponse(StatusResponse):
 class DelBody(TypedDict, total=False):
     """删除规则组的 JSON 业务字段。"""
 
-    strategy_id: Required[JSONValue]
+    strategy_id: Required[int]
 
 
 class EditBody(TypedDict, total=False):
     """编辑规则组及其管理范围的 JSON 业务字段。"""
 
-    strategy_id: Required[JSONValue]
-    strategy_name: JSONValue
-    admin_list: list[JSONValue]
+    strategy_id: Required[int]
+    strategy_name: str
+    admin_list: list[str]
     privilege: JSONObject
-    range_add: list[JSONValue]
-    range_del: list[JSONValue]
+    range_add: list[JSONObject]
+    range_del: list[JSONObject]
 
 
 class GetBody(TypedDict, total=False):
     """获取规则组详情的 JSON 业务字段。"""
 
-    strategy_id: Required[JSONValue]
+    strategy_id: Required[int]
 
 
 class GetRangeBody(TypedDict, total=False):
     """获取规则组管理范围的 JSON 业务字段。"""
 
-    strategy_id: Required[JSONValue]
-    cursor: JSONValue
-    limit: JSONValue
+    strategy_id: Required[int]
+    cursor: str
+    limit: int
 
 
 class GetRangeResponse(StatusResponse):
@@ -70,8 +70,8 @@ class GetResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取规则组列表的 JSON 业务字段。"""
 
-    cursor: JSONValue
-    limit: JSONValue
+    cursor: str
+    limit: int
 
 
 class ListResponse(StatusResponse):

@@ -6,9 +6,51 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
+
+
+class DropshipProductListFields(RequestFields, total=False):
+    spu_id: Optional[str]
+    sku_id: Optional[str]
+    product_cnt: Optional[JSONNumber]
+
+
+class CreateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class PageInfoFields(RequestFields, total=False):
+    offset: Optional[JSONNumber]
+    limit: Optional[JSONNumber]
+    next_key: Optional[str]
+
+
+class UpdateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class OrderCreateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class SearchConditionFields(RequestFields, total=False):
+    order_id: Optional[JSONNumber]
+    supplier_appid: Optional[str]
+    status: Optional[JSONNumber]
+    create_time_range: Optional[CreateTimeRangeFields]
+    waybill_id: Optional[str]
+    order_create_time_range: Optional[OrderCreateTimeRangeFields]
+    product_code: Optional[str]
+    spu_name: Optional[str]
+    supplier_appname: Optional[str]
+    merchant_notes: Optional[str]
+    update_time_range: Optional[UpdateTimeRangeFields]
 
 
 class DropShipGetDropShipOrderDropShipOrderDetailProductInfosSkuDeliverInfo(
@@ -468,13 +510,17 @@ class DropShipSearchResponse(BaseResponse):
 class DropshipAssignRequest(BaseRequest):
     order_id: str = Field(description="订单号。")
     supplier_app_id: str = Field(alias="supplier_appid", description="供货商appid。")
-    dropship_product_list: List[JSONObject] = Field(description="代发商品信息。")
+    dropship_product_list: List[RequestObject[DropshipProductListFields]] = Field(
+        description="代发商品信息。"
+    )
 
 
 class DropshipCancelRequest(BaseRequest):
     order_id: str = Field(description="订单号。")
     ds_order_id: str = Field(description="代发单号。")
-    dropship_product_list: List[JSONObject] = Field(description="代发商品信息。")
+    dropship_product_list: List[RequestObject[DropshipProductListFields]] = Field(
+        description="代发商品信息。"
+    )
 
 
 class DropShipGetRequest(BaseRequest):
@@ -489,19 +535,21 @@ class DropShipListRequest(BaseRequest):
         None, alias="supplier_appid", description="供货商appid。"
     )
     status: Optional[int] = Field(None, description="代发单状态。")
-    create_time_range: Optional[JSONObject] = Field(
+    create_time_range: Optional[RequestObject[CreateTimeRangeFields]] = Field(
         None, description="代发单创建时间范围。"
     )
-    page_info: Optional[JSONObject] = Field(
+    page_info: Optional[RequestObject[PageInfoFields]] = Field(
         None, description="分页参数，上一页请求返回。"
     )
-    update_time_range: Optional[JSONObject] = Field(
+    update_time_range: Optional[RequestObject[UpdateTimeRangeFields]] = Field(
         None, description="代发单更新时间范围。"
     )
 
 
 class DropShipSearchRequest(BaseRequest):
-    search_condition: JSONObject = Field(description="搜索条件。")
-    page_info: Optional[JSONObject] = Field(
+    search_condition: RequestObject[SearchConditionFields] = Field(
+        description="搜索条件。"
+    )
+    page_info: Optional[RequestObject[PageInfoFields]] = Field(
         None, description="分页参数，上一页请求返回。"
     )

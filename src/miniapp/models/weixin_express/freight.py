@@ -7,8 +7,27 @@ from ....core.models import (
     BaseResponse,
     JSONNumber,
     JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class DeliveryPlaceFields(RequestFields, total=False):
+    province: Optional[str]
+    city: Optional[str]
+    county: Optional[str]
+    address: Optional[str]
+
+
+class GoodsListFields(RequestFields, total=False):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class ProductInfoFields(RequestFields, total=False):
+    order_path: Optional[str]
+    goods_list: Optional[list[GoodsListFields]]
 
 
 class InsuranceFreightApplyPayResponse(BaseResponse):
@@ -120,11 +139,11 @@ class InsuranceFreightCreateOrderRequest(BaseRequest):
     pay_time: int = Field(description="微信支付时间，秒级时间戳，时间误差3天内。")
     pay_amount: int = Field(description="微信支付金额（单位：分）。")
     delivery_no: str = Field(description="发货运单号。")
-    delivery_place: JSONObject = Field(description="发货地址。")
+    delivery_place: RequestObject[DeliveryPlaceFields] = Field(description="发货地址。")
     receipt_place: JSONObject = Field(
         description="收货地址对象，必填 province（省）、city（市）、county（区县）和 address（详细地址），均为字符串。"
     )
-    product_info: JSONObject = Field(
+    product_info: RequestObject[ProductInfoFields] = Field(
         description="投保订单信息，用于微信下发投保和理赔通知给用户，用户点击可查看投保订单，点击订单可跳回商家小程序。"
     )
 

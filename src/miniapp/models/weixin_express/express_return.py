@@ -5,11 +5,16 @@ from pydantic import Field
 from ....core.models import (
     BaseRequest,
     BaseResponse,
-    JSONObject,
+    RequestFields,
     RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
 from ..express.express_by_business import WaybillAddress
+
+
+class GoodsListFields(RequestFields, total=False):
+    name: Optional[str]
+    url: Optional[str]
 
 
 class AddReturnIdResponse(BaseResponse):
@@ -35,7 +40,7 @@ class AddReturnIdRequest(BaseRequest):
     )
     open_id: str = Field(alias="openid", description="退货用户的openid。")
     order_path: str = Field(description="退货订单在商家小程序的path。")
-    goods_list: List[JSONObject] = Field(
+    goods_list: List[RequestObject[GoodsListFields]] = Field(
         description="退货商品list，一个元素为对象的数组,结构如下↓ 如投保时已传入订单商品信息，则以投保时传入的为准。"
     )
     order_price: int = Field(description="退货订单的价格。")

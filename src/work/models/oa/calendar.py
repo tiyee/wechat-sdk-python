@@ -11,7 +11,7 @@ class AddBody(TypedDict, total=False):
     """创建日历的 JSON 业务字段。"""
 
     calendar: Required[JSONObject]
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
+    agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class AddResponse(StatusResponse):
@@ -23,13 +23,13 @@ class AddResponse(StatusResponse):
 class DelBody(TypedDict, total=False):
     """删除日历的 JSON 业务字段。"""
 
-    cal_id: Required[JSONValue]
+    cal_id: Required[str]
 
 
 class GetBody(TypedDict, total=False):
     """获取日历的 JSON 业务字段。"""
 
-    cal_id_list: Required[list[JSONValue]]
+    cal_id_list: Required[list[str]]
 
 
 class GetResponse(StatusResponse):
@@ -42,4 +42,4 @@ class UpdateBody(TypedDict, total=False):
     """更新日历的 JSON 业务字段。"""
 
     calendar: Required[JSONObject]
-    skip_public_range: JSONValue
+    skip_public_range: int

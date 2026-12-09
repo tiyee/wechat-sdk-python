@@ -8,10 +8,16 @@ from ....core.models import (
     JSONNumber,
     JSONObject,
     JSONValue,
+    RequestFields,
     RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
 from ....core.models.account import ProductQualification
+
+
+class SkusFields(RequestFields, total=False):
+    sku_id: Optional[str]
+    sale_price: Optional[JSONNumber]
 
 
 class AddLocalProductData(BaseResponse):
@@ -261,7 +267,7 @@ class GetLocalProductRequest(BaseRequest):
 
 class UpdateLocalAuditFreeRequest(BaseRequest):
     product_id: str = Field(description="平台生成的id。")
-    skus: List[JSONObject] = Field(
+    skus: List[RequestObject[SkusFields]] = Field(
         description="每项须传平台分配的 sku_id（str）；sale_price 为该 SKU 的实际售价，单位分。"
     )
 

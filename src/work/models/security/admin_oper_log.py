@@ -3,7 +3,7 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue, StatusResponse
+from ....core.models import JSONObject, StatusResponse
 
 
 class ListBody(TypedDict, total=False):
@@ -13,7 +13,7 @@ class ListBody(TypedDict, total=False):
     end_time: Required[int]
     oper_type: int
     user_id: Annotated[str, Field(alias="userid")]
-    cursor: JSONValue
+    cursor: str
     limit: int
 
 

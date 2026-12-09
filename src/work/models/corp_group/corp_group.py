@@ -3,13 +3,13 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import JSONObject, JSONValue, StatusResponse
 
 
 class GetCorpSharedChainListBody(TypedDict, total=False):
     """获取下级企业加入的上下游的 JSON 业务字段。"""
 
-    corp_id: Annotated[JSONValue, Field(alias="corpid")]
+    corp_id: Annotated[str, Field(alias="corpid")]
 
 
 class GetCorpSharedChainListResponse(StatusResponse):
@@ -31,8 +31,8 @@ class GetResultResponse(StatusResponse):
 class ImportChainContactBody(TypedDict, total=False):
     """批量导入上下游联系人的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    contact_list: Required[list[JSONValue]]
+    chain_id: Required[str]
+    contact_list: Required[list[JSONObject]]
 
 
 class ImportChainContactResponse(StatusResponse):
@@ -46,10 +46,10 @@ class ImportChainContactResponse(StatusResponse):
 class UnionIdToExternalUserIdBody(TypedDict, total=False):
     """将 unionid 转换为上下游已添加客户的 external_userid的 JSON 业务字段。"""
 
-    union_id: Required[Annotated[JSONValue, Field(alias="unionid")]]
-    open_id: Required[Annotated[JSONValue, Field(alias="openid")]]
-    corp_id: Annotated[JSONValue, Field(alias="corpid")]
-    mass_call_ticket: JSONValue
+    union_id: Required[Annotated[str, Field(alias="unionid")]]
+    open_id: Required[Annotated[str, Field(alias="openid")]]
+    corp_id: Annotated[str, Field(alias="corpid")]
+    mass_call_ticket: str
 
 
 class UnionIdToExternalUserIdResponse(StatusResponse):
@@ -64,8 +64,8 @@ class UnionIdToExternalUserIdResponse(StatusResponse):
 class UnionIdToPendingIdBody(TypedDict, total=False):
     """unionid查询pending_id的 JSON 业务字段。"""
 
-    union_id: Required[Annotated[JSONValue, Field(alias="unionid")]]
-    open_id: Required[Annotated[JSONValue, Field(alias="openid")]]
+    union_id: Required[Annotated[str, Field(alias="unionid")]]
+    open_id: Required[Annotated[str, Field(alias="openid")]]
 
 
 class UnionIdToPendingIdResponse(StatusResponse):

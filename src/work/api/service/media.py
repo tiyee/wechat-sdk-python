@@ -1,13 +1,15 @@
 from typing import Optional
 
-from ....core.request import renamed_keywords
+from ....core.request import renamed_keywords, validate_request
 from ....core.responses import response_parser
 from ...models.multipart import MediaUploadResponse
+from ...models.query import ServiceMediaParams
 from .. import Upload, WorkAPI
 
 
 class MediaAPI(WorkAPI):
     @renamed_keywords(type="media_type")
+    @validate_request
     def upload(
         self, *, media_type: str, attachment_type: Optional[int] = None, media: Upload
     ) -> MediaUploadResponse:
@@ -28,7 +30,9 @@ class MediaAPI(WorkAPI):
         """
         return self._upload(
             "/cgi-bin/service/media/upload",
-            params={"type": media_type, "attachment_type": attachment_type},
+            params=ServiceMediaParams(
+                media_type=media_type, attachment_type=attachment_type
+            ).to_payload(),
             media=media,
             credential="provider",
             result_processor=response_parser(MediaUploadResponse),

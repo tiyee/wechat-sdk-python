@@ -7,7 +7,9 @@ from .....core.responses import response_parser
 from ...._resource import fields
 from ..._resource import DecodedT, ResultT, V2Resource
 from ...models.mch.customs import (
+    CustomDeclareOrderRequest,
     CustomDeclareOrderResponse,
+    CustomDeclareQueryRequest,
     CustomDeclareQueryResponse,
 )
 
@@ -92,6 +94,7 @@ class CustomsAPI(V2Resource):
                 mch_customs_no=mch_customs_no,
                 **options,
             ),
+            request_model=CustomDeclareOrderRequest,
             default_processor=response_parser(CustomDeclareOrderResponse),
         )
 
@@ -194,5 +197,6 @@ class CustomsAPI(V2Resource):
                 sub_order_id=sub_order_id,
                 **options,
             ),
+            request_model=CustomDeclareQueryRequest,
             default_processor=response_parser(CustomDeclareQueryResponse),
         )

@@ -3,14 +3,14 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import StatusResponse
 
 
 class GetBody(TypedDict, total=False):
     """获取会话状态的 JSON 业务字段。"""
 
-    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
-    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
+    external_user_id: Required[Annotated[str, Field(alias="external_userid")]]
 
 
 class GetResponse(StatusResponse):
@@ -27,10 +27,10 @@ class GetResponse(StatusResponse):
 class TransBody(TypedDict, total=False):
     """变更会话状态的 JSON 业务字段。"""
 
-    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
-    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
-    service_state: Required[JSONValue]
-    servicer_user_id: Annotated[JSONValue, Field(alias="servicer_userid")]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
+    external_user_id: Required[Annotated[str, Field(alias="external_userid")]]
+    service_state: Required[int]
+    servicer_user_id: Annotated[str, Field(alias="servicer_userid")]
 
 
 class TransResponse(StatusResponse):

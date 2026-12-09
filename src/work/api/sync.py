@@ -1,5 +1,6 @@
 from ...core.models import StatusResponse
 from ...core.responses import response_parser
+from ..models.query import AccessTokenParams
 from . import WorkAPI
 
 
@@ -21,6 +22,6 @@ class SyncAPI(WorkAPI):
             "/cgi-bin/sync/contact_sync_success",
             allow_retry=False,
             credential=None,
-            params={"access_token": access_token},
+            params=AccessTokenParams(access_token=access_token).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

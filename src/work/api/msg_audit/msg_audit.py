@@ -11,6 +11,7 @@ from ...models.msg_audit.msg_audit import (
     GetPermitUserListResponse,
     GetRobotInfoResponse,
 )
+from ...models.query import RobotIdParams
 from .. import WorkAPI
 
 
@@ -93,7 +94,7 @@ class MsgAuditAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/msgaudit/get_robot_info",
-            params={"robot_id": robot_id},
+            params=RobotIdParams(robot_id=robot_id).to_payload(),
             result_processor=response_parser(GetRobotInfoResponse),
         )
 

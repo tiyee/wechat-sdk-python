@@ -24,7 +24,7 @@ class GetAuthUserListBody(TypedDict, total=False):
     """获取文件内容存档授权成员列表的 JSON 业务字段。"""
 
     cursor: str
-    limit: JSONValue
+    limit: int
 
 
 class GetAuthUserListResponse(StatusResponse):

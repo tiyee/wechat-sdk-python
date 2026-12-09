@@ -7,7 +7,7 @@ from .....core.request import validate_request
 from .....core.responses import response_parser
 from ...._resource import fields
 from ..._resource import DecodedT, ResultT, V2Resource
-from ...models.tools.auth_code_to_open_id import GetOpenIDResponse
+from ...models.tools.auth_code_to_open_id import GetOpenIdRequest, GetOpenIDResponse
 
 
 class AuthCodeToOpenIdAPI(V2Resource):
@@ -69,6 +69,7 @@ class AuthCodeToOpenIdAPI(V2Resource):
             "/tools/authcodetoopenid",
             fields(auth_code=auth_code, **options),
             asynchronous=True,
+            request_model=GetOpenIdRequest,
             default_processor=response_parser(GetOpenIDResponse),
         )
 

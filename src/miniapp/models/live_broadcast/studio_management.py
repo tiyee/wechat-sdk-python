@@ -1,17 +1,35 @@
 from typing import Annotated, List, Optional
 
-from pydantic import Field, model_validator
+from pydantic import Field, model_validator, with_config
+from typing_extensions import TypedDict
 
 from ....core.models import (
+    REQUEST_FIELDS_CONFIG,
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
     check_timestamp_span,
     text_width,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class UsersFields(RequestFields, total=False):
+    username: Optional[str]
+    nickname: Optional[str]
+
+
+GoodsFields = TypedDict(
+    "GoodsFields",
+    {
+        "goodsId": Optional[JSONNumber],
+    },
+    total=False,
+)
+with_config(REQUEST_FIELDS_CONFIG)(GoodsFields)
 
 
 class LiveRoomParams(BaseRequest):
@@ -164,7 +182,7 @@ class AddSubAnchorRequest(BaseRequest):
 
 class AddVeAssistantRequest(BaseRequest):
     room_id: int = Field(alias="roomId", description="房间ID。")
-    users: List[JSONObject] = Field(description="用户数组。")
+    users: List[RequestObject[UsersFields]] = Field(description="用户数组。")
 
 
 class CreateRoomRequest(BaseRequest):
@@ -388,7 +406,7 @@ class SetDefaultGoodsKeyRequest(BaseRequest):
 
 class SortGoodsRequest(BaseRequest):
     room_id: int = Field(alias="roomId", description="房间ID。")
-    goods: List[JSONObject] = Field(description="商品ID列表。")
+    goods: List[RequestObject[GoodsFields]] = Field(description="商品ID列表。")
 
 
 class UpdateCommentRequest(BaseRequest):

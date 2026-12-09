@@ -3,14 +3,14 @@ from typing import Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONValue
+from ...core.models import JSONObject, JSONValue
 from ...core.models import StatusResponse as StatusResponse
 
 
 class GetBody(TypedDict, total=False):
     """获取待办详情的 JSON 业务字段。"""
 
-    todo_id: Required[JSONValue]
+    todo_id: Required[str]
 
 
 class GetResponse(StatusResponse):
@@ -28,6 +28,6 @@ class GetResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """更新待办状态的 JSON 业务字段。"""
 
-    todo_id: Required[JSONValue]
-    status: JSONValue
-    attendees: list[JSONValue]
+    todo_id: Required[str]
+    status: int
+    attendees: list[JSONObject]

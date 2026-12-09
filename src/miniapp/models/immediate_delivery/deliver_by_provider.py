@@ -6,9 +6,16 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class AgentFields(RequestFields, total=False):
+    name: Optional[str]
+    phone: Optional[str]
+    is_phone_encrypted: Optional[JSONNumber]
 
 
 class UpdateOrderResponse(BaseResponse):
@@ -24,7 +31,7 @@ class UpdateOrderRequest(BaseRequest):
     waybill_id: str = Field(description="配送单id。")
     action_msg: Optional[str] = Field(None, description="附加信息。")
     action_time: int = Field(description="状态变更时间点，Unix秒级时间戳。")
-    agent: Optional[JSONObject] = Field(
+    agent: Optional[RequestObject[AgentFields]] = Field(
         None, description="骑手信息, 骑手接单时需返回。"
     )
     shop_id: str = Field(

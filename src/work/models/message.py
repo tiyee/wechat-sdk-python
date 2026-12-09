@@ -10,7 +10,7 @@ from ...core.models import StatusResponse as StatusResponse
 class RecallBody(TypedDict, total=False):
     """撤回应用消息的 JSON 业务字段。"""
 
-    msg_id: Required[Annotated[JSONValue, Field(alias="msgid")]]
+    msg_id: Required[Annotated[str, Field(alias="msgid")]]
 
 
 class SendResponse(StatusResponse):
@@ -42,12 +42,12 @@ class SendResponse(StatusResponse):
 class UpdateTemplateCardBody(TypedDict, total=False):
     """更新模版卡片消息的 JSON 业务字段。"""
 
-    user_ids: Annotated[list[JSONValue], Field(alias="userids")]
-    party_ids: Annotated[list[JSONValue], Field(alias="partyids")]
-    tag_ids: Annotated[list[JSONValue], Field(alias="tagids")]
-    at_all: Annotated[JSONValue, Field(alias="atall")]
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
-    response_code: Required[JSONValue]
+    user_ids: Annotated[list[str], Field(alias="userids")]
+    party_ids: Annotated[list[int], Field(alias="partyids")]
+    tag_ids: Annotated[list[int], Field(alias="tagids")]
+    at_all: Annotated[int, Field(alias="atall")]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    response_code: Required[str]
     button: JSONObject
     template_card: JSONObject
     enable_id_trans: int

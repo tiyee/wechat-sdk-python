@@ -3,7 +3,8 @@ from typing import Literal, Optional, Union, overload
 
 from typing_extensions import Unpack
 
-from ....core.request import renamed_keywords
+from ....core.models.account import MediaIdParams
+from ....core.request import renamed_keywords, validate_request
 from ....core.responses import response_parser
 from ...models.media.media import (
     GetUploadByUrlResultBody,
@@ -14,6 +15,7 @@ from ...models.media.media import (
     UploadImgResponse,
 )
 from ...models.multipart import MediaUploadResponse
+from ...models.query import MediaTypeParams, UploadAttachmentParams
 from .. import Upload, WorkAPI
 
 
@@ -41,6 +43,7 @@ class MediaAPI(WorkAPI):
         self, *, media_id: str, byte_range: Optional[str] = None, with_metadata: bool
     ) -> Union[bytes, MediaDownload]: ...
 
+    @validate_request
     async def get(
         self,
         *,
@@ -66,7 +69,7 @@ class MediaAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/media/get",
-            params={"media_id": media_id},
+            params=MediaIdParams(media_id=media_id).to_payload(),
             headers={"Range": byte_range} if byte_range else {},
             allow_binary=True,
             response_decoder=self.client.response_decoder.media,
@@ -99,6 +102,7 @@ class MediaAPI(WorkAPI):
         )
 
     @renamed_keywords(type="media_type")
+    @validate_request
     async def upload(self, *, media_type: str, media: Upload) -> MediaUploadResponse:
         """接口英文名：upload
 
@@ -115,11 +119,12 @@ class MediaAPI(WorkAPI):
         """
         return await self._upload(
             "/cgi-bin/media/upload",
-            params={"type": media_type},
+            params=MediaTypeParams(media_type=media_type).to_payload(),
             media=media,
             result_processor=response_parser(MediaUploadResponse),
         )
 
+    @validate_request
     async def upload_attachment(
         self, *, media_type: str, attachment_type: int, media: Upload
     ) -> MediaUploadResponse:
@@ -140,7 +145,9 @@ class MediaAPI(WorkAPI):
         """
         return await self._upload(
             "/cgi-bin/media/upload_attachment",
-            params={"media_type": media_type, "attachment_type": attachment_type},
+            params=UploadAttachmentParams(
+                media_type=media_type, attachment_type=attachment_type
+            ).to_payload(),
             media=media,
             result_processor=response_parser(MediaUploadResponse),
         )
@@ -166,6 +173,7 @@ class MediaAPI(WorkAPI):
             result_processor=response_parser(UploadByUrlResponse),
         )
 
+    @validate_request
     async def upload_img(self, *, media: Upload) -> UploadImgResponse:
         """接口英文名：uploadimg
 

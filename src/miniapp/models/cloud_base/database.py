@@ -6,9 +6,27 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class KeysFields(RequestFields, total=False):
+    name: Optional[str]
+    direction: Optional[str]
+
+
+class CreateIndexesFields(RequestFields, total=False):
+    name: Optional[str]
+    unique: Optional[bool]
+    keys: Optional[list[KeysFields]]
+
+
+class DropIndexesFields(RequestFields, total=False):
+    name: Optional[str]
+    unique: Optional[bool]
+    keys: Optional[list[KeysFields]]
 
 
 class AddDatabaseItemResponse(BaseResponse):
@@ -161,8 +179,12 @@ class ImportDatabaseItemRequest(BaseRequest):
 class UpdateDatabaseIndexsRequest(BaseRequest):
     env: str = Field(description="云环境ID。")
     collection_name: str = Field(description="集合名称。")
-    create_indexes: List[JSONObject] = Field(description="新增索引。")
-    drop_indexes: List[JSONObject] = Field(description="删除索引。")
+    create_indexes: List[RequestObject[CreateIndexesFields]] = Field(
+        description="新增索引。"
+    )
+    drop_indexes: List[RequestObject[DropIndexesFields]] = Field(
+        description="删除索引。"
+    )
 
 
 class UpdateDatabaseRecordRequest(BaseRequest):

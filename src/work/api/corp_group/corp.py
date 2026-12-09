@@ -13,6 +13,7 @@ from ...models.corp_group.corp import (
     GetChainListResponse,
     GetChainUserCustomIdBody,
     GetChainUserCustomIdResponse,
+    GetTokenRequestBody,
     ListAppShareInfoBody,
     ListAppShareInfoResponse,
     RemoveCorpBody,
@@ -151,12 +152,15 @@ class CorpAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/corpgroup/corp/gettoken",
-            json={
-                "corpid": corp_id,
-                "agentid": agent_id,
-                "business_type": business_type,
-                **fields,
-            },
+            json=self._checked_body(
+                GetTokenRequestBody,
+                {
+                    "corp_id": corp_id,
+                    "agent_id": agent_id,
+                    "business_type": business_type,
+                    **fields,
+                },
+            ),
             unsupported=("third-party",),
             result_processor=response_parser(AccessTokenResponse),
         )

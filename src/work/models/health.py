@@ -9,7 +9,7 @@ from ...core.models import JSONValue, StatusResponse
 class GetHealthReportStatBody(TypedDict, total=False):
     """获取健康上报使用统计的 JSON 业务字段。"""
 
-    date: Required[JSONValue]
+    date: Required[str]
 
 
 class GetHealthReportStatResponse(StatusResponse):
@@ -22,10 +22,10 @@ class GetHealthReportStatResponse(StatusResponse):
 class GetReportAnswerBody(TypedDict, total=False):
     """获取用户填写答案的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
-    date: Required[JSONValue]
-    offset: JSONValue
-    limit: JSONValue
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
+    date: Required[str]
+    offset: int
+    limit: int
 
 
 class GetReportAnswerResponse(StatusResponse):
@@ -37,8 +37,8 @@ class GetReportAnswerResponse(StatusResponse):
 class GetReportJobInfoBody(TypedDict, total=False):
     """获取健康上报任务详情的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
-    date: Required[JSONValue]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
+    date: Required[str]
 
 
 class GetReportJobInfoResponse(StatusResponse):
@@ -50,8 +50,8 @@ class GetReportJobInfoResponse(StatusResponse):
 class GetReportJobIdsBody(TypedDict, total=False):
     """获取健康上报任务ID列表的 JSON 业务字段。"""
 
-    offset: JSONValue
-    limit: JSONValue
+    offset: int
+    limit: int
 
 
 class GetReportJobIdsResponse(StatusResponse):

@@ -9,11 +9,9 @@ from ....core.models import JSONValue, StatusResponse
 class TransferCustomerBody(TypedDict, total=False):
     """分配离职成员的客户的 JSON 业务字段。"""
 
-    handover_user_id: Required[Annotated[JSONValue, Field(alias="handover_userid")]]
-    takeover_user_id: Required[Annotated[JSONValue, Field(alias="takeover_userid")]]
-    external_user_id: Required[
-        Annotated[list[JSONValue], Field(alias="external_userid")]
-    ]
+    handover_user_id: Required[Annotated[str, Field(alias="handover_userid")]]
+    takeover_user_id: Required[Annotated[str, Field(alias="takeover_userid")]]
+    external_user_id: Required[Annotated[list[str], Field(alias="external_userid")]]
 
 
 class TransferCustomerResponse(StatusResponse):
@@ -25,9 +23,9 @@ class TransferCustomerResponse(StatusResponse):
 class TransferResultBody(TypedDict, total=False):
     """查询客户接替状态的 JSON 业务字段。"""
 
-    handover_user_id: Required[Annotated[JSONValue, Field(alias="handover_userid")]]
-    takeover_user_id: Required[Annotated[JSONValue, Field(alias="takeover_userid")]]
-    cursor: JSONValue
+    handover_user_id: Required[Annotated[str, Field(alias="handover_userid")]]
+    takeover_user_id: Required[Annotated[str, Field(alias="takeover_userid")]]
+    cursor: str
 
 
 class TransferResultResponse(StatusResponse):

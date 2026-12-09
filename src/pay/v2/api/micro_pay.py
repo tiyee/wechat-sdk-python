@@ -6,7 +6,7 @@ from ....core.request import renamed_keywords, validate_request
 from ....core.responses import response_parser
 from ..._resource import fields
 from .._resource import DecodedT, ResultT, V2Resource
-from ..models.micro_pay import PayResponse
+from ..models.micro_pay import PayRequest, PayResponse
 
 
 class MicroPayAPI(V2Resource):
@@ -106,5 +106,6 @@ class MicroPayAPI(V2Resource):
                 auth_code=auth_code,
                 **options,
             ),
+            request_model=PayRequest,
             default_processor=response_parser(PayResponse),
         )

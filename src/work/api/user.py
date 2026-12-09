@@ -6,12 +6,17 @@ from ...core.models import JSONValue, StatusResponse
 from ...core.request import renamed_keywords
 from ...core.responses import response_parser
 from .._field_names import wire_body
+from ..models.query import CodeParams, MemberDepartmentParams, UserIdParams
 from ..models.user import (
+    BatchDeleteRequestBody,
     CheckMemberAuthBody,
     CheckMemberAuthResponse,
+    ConvertToOpenIdRequestBody,
     ConvertToOpenIdResponse,
+    ConvertToUserIdRequestBody,
     ConvertToUserIdResponse,
     CreateBody,
+    CreateRequestBody,
     CreateResponse,
     GetResponse,
     GetUserIdBody,
@@ -29,6 +34,7 @@ from ..models.user import (
     SimpleListResponse,
     TfaSuccBody,
     UpdateBody,
+    UpdateRequestBody,
 )
 from . import WorkAPI
 
@@ -50,7 +56,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/authsucc",
-            params={"userid": user_id},
+            params=UserIdParams(user_id=user_id).to_payload(),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
@@ -75,7 +81,9 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/batchdelete",
-            json={"useridlist": user_id_list, **fields},
+            json=self._checked_body(
+                BatchDeleteRequestBody, {"user_id_list": user_id_list, **fields}
+            ),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -120,7 +128,9 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/convert_to_openid",
-            json={"userid": user_id, **fields},
+            json=self._checked_body(
+                ConvertToOpenIdRequestBody, {"user_id": user_id, **fields}
+            ),
             result_processor=response_parser(ConvertToOpenIdResponse),
         )
 
@@ -144,7 +154,9 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/convert_to_userid",
-            json={"openid": open_id, **fields},
+            json=self._checked_body(
+                ConvertToUserIdRequestBody, {"open_id": open_id, **fields}
+            ),
             result_processor=response_parser(ConvertToUserIdResponse),
         )
 
@@ -170,7 +182,9 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/create",
-            json={"userid": user_id, "name": name, **wire_body(CreateBody, fields)},
+            json=self._checked_body(
+                CreateRequestBody, {"user_id": user_id, "name": name, **fields}
+            ),
             result_processor=response_parser(CreateResponse),
         )
 
@@ -190,7 +204,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/delete",
-            params={"userid": user_id},
+            params=UserIdParams(user_id=user_id).to_payload(),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
@@ -211,7 +225,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/get",
-            params={"userid": user_id},
+            params=UserIdParams(user_id=user_id).to_payload(),
             result_processor=response_parser(GetResponse),
         )
 
@@ -270,7 +284,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/getuserinfo",
-            params={"code": code},
+            params=CodeParams(code=code).to_payload(),
             allow_retry=False,
             result_processor=response_parser(GetUserInfoResponse),
         )
@@ -290,7 +304,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/list",
-            params={"department_id": department_id},
+            params=MemberDepartmentParams(department_id=department_id).to_payload(),
             result_processor=response_parser(ListResponse),
         )
 
@@ -370,7 +384,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/user/simplelist",
-            params={"department_id": department_id},
+            params=MemberDepartmentParams(department_id=department_id).to_payload(),
             result_processor=response_parser(SimpleListResponse),
         )
 
@@ -411,7 +425,7 @@ class UserAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/user/update",
-            json={"userid": user_id, **wire_body(UpdateBody, fields)},
+            json=self._checked_body(UpdateRequestBody, {"user_id": user_id, **fields}),
             result_processor=response_parser(StatusResponse),
         )
 

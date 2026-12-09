@@ -7,11 +7,22 @@ from ....core.models import (
     BaseResponse,
     CompactDateString,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
     check_timestamp_span,
     date_span,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class TimeFields(RequestFields, total=False):
+    begin_timestamp: Optional[JSONNumber]
+    end_timestamp: Optional[JSONNumber]
+
+
+class ParamsFields(RequestFields, total=False):
+    field: Optional[str]
+    value: Optional[str]
 
 
 class GetDailySummaryList(BaseResponse):
@@ -199,10 +210,12 @@ class GetDailySummaryRequest(BaseRequest):
 
 class GetPerformanceDataRequest(BaseRequest):
     module: int = Field(description="查询数据的类型。")
-    time: JSONObject = Field(
+    time: RequestObject[TimeFields] = Field(
         description="开始和结束日期的时间戳，时间跨度不能超过30天。"
     )
-    params: List[JSONObject] = Field(description="查询条件，比如机型，网络类型等等。")
+    params: List[RequestObject[ParamsFields]] = Field(
+        description="查询条件，比如机型，网络类型等等。"
+    )
 
     @model_validator(mode="after")
     def check_time(self):

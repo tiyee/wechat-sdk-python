@@ -7,7 +7,6 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
     RequestFields,
     RequestObject,
@@ -21,6 +20,90 @@ from ._shared import (
     GetOrderOrderOrderDetailProductInfosSkuDeliverInfo,
     PullShopUserBookingListNextPage,
 )
+
+
+class SearchConditionFields(RequestFields, total=False):
+    title: Optional[str]
+    sku_code: Optional[str]
+    user_name: Optional[str]
+    tel_number: Optional[str]
+    order_id: Optional[JSONNumber]
+    merchant_notes: Optional[str]
+    customer_notes: Optional[str]
+    tel_number_last4: Optional[str]
+    address_under_review: Optional[bool]
+    present_order_id: Optional[str]
+
+
+class ChangeOrderInfosFields(RequestFields, total=False):
+    product_id: Optional[JSONNumber]
+    sku_id: Optional[JSONNumber]
+    change_price: Optional[JSONNumber]
+
+
+class UserAddressFields(RequestFields, total=False):
+    user_name: Optional[str]
+    postal_code: Optional[str]
+    province_name: Optional[str]
+    city_name: Optional[str]
+    county_name: Optional[str]
+    detail_info: Optional[str]
+    national_code: Optional[str]
+    tel_number: Optional[str]
+    house_number: Optional[str]
+    virtual_order_tel_number: Optional[str]
+
+
+class ProductInfosFields(RequestFields, total=False):
+    product_id: Optional[str]
+    sku_id: Optional[str]
+    product_cnt: Optional[JSONNumber]
+
+
+class DeliveryListFields(RequestFields, total=False):
+    deliver_type: Optional[JSONNumber]
+    delivery_id: Optional[str]
+    waybill_id: Optional[str]
+    product_infos: Optional[list[ProductInfosFields]]
+
+
+class OldFields(RequestFields, total=False):
+    delivery_id: Optional[str]
+    waybill_id: Optional[str]
+    product_infos: Optional[list[ProductInfosFields]]
+
+
+class NewFields(RequestFields, total=False):
+    delivery_id: Optional[str]
+    waybill_id: Optional[str]
+    product_infos: Optional[list[ProductInfosFields]]
+
+
+class ChangeInfosFields(RequestFields, total=False):
+    old: Optional[OldFields]
+    new: Optional[NewFields]
+
+
+class AuditItemsFields(RequestFields, total=False):
+    item_name: Optional[str]
+    item_value: Optional[str]
+
+
+class TimeRangeOrderCreateFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class TimeRangeBookingPredictFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class ItemListFields(RequestFields, total=False):
+    product_id: Optional[str]
+    sku_id: Optional[str]
+    item_unique_id: Optional[str]
+    blind_box_item_id: Optional[str]
 
 
 class BookingPageInfo(RequestFields, total=False):
@@ -1066,7 +1149,7 @@ class GetOrderRequest(BaseRequest):
 
 
 class SearchOrderRequest(BaseRequest):
-    search_condition: JSONObject = Field(
+    search_condition: RequestObject[SearchConditionFields] = Field(
         min_length=1,
         description="搜索条件，备注：搜索条件下的参数必须至少设置一个字段，否则接口报错。",
     )
@@ -1082,7 +1165,9 @@ class SearchOrderRequest(BaseRequest):
 
 class ChangeOrderPriceRequest(BaseRequest):
     order_id: NumericOrderId = Field(description="订单id，可通过获取订单列表接口获取。")
-    change_order_infos: List[JSONObject] = Field(description="商品信息。")
+    change_order_infos: List[RequestObject[ChangeOrderInfosFields]] = Field(
+        description="商品信息。"
+    )
     change_express: bool = Field(description="是否修改运费。")
     express_fee: Optional[int] = Field(
         None,
@@ -1106,15 +1191,15 @@ class ChangeMerchantNotesRequest(BaseRequest):
 
 class ChangeOrderAddressRequest(BaseRequest):
     order_id: NumericOrderId = Field(description="订单id，可通过获取订单列表接口获取。")
-    user_address: JSONObject = Field(description="新地址。")
+    user_address: RequestObject[UserAddressFields] = Field(description="新地址。")
 
 
 class ChangeDeliveryInfoRequest(BaseRequest):
     order_id: NumericOrderId = Field(description="订单id，可通过获取订单列表接口获取。")
-    delivery_list: Optional[List[JSONObject]] = Field(
+    delivery_list: Optional[List[RequestObject[DeliveryListFields]]] = Field(
         None, description="整单物流信息，不支持拆单。"
     )
-    change_infos: Optional[List[JSONObject]] = Field(
+    change_infos: Optional[List[RequestObject[ChangeInfosFields]]] = Field(
         None, description="更新包裹物流信息，支持拆单。"
     )
 
@@ -1129,7 +1214,7 @@ class RejectOrderAddressModifyApplyRequest(BaseRequest):
 
 class SubmitFreshInspectInfoRequest(BaseRequest):
     order_id: str = Field(description="订单id。")
-    audit_items: List[JSONObject] = Field(description="审核项。")
+    audit_items: List[RequestObject[AuditItemsFields]] = Field(description="审核项。")
 
 
 class PresentNoteRequest(BaseRequest):
@@ -1212,10 +1297,10 @@ class QueryDeliveryNegotiationRequest(BaseRequest):
 class PullShopUserBookingListRequest(BaseRequest):
     order_id_list: Optional[List[int]] = Field(None, description="订单ID数组。")
     booking_type: Optional[int] = Field(None, description="用户预约类型。")
-    time_range_order_create: JSONObject = Field(
+    time_range_order_create: RequestObject[TimeRangeOrderCreateFields] = Field(
         description="下单时间范围（间隔不超过7天）。"
     )
-    time_range_booking_predict: JSONObject = Field(
+    time_range_booking_predict: RequestObject[TimeRangeBookingPredictFields] = Field(
         description="预约发货时间范围（间隔不超过7天）。"
     )
     page_info: Optional[RequestObject[BookingPageInfo]] = Field(
@@ -1233,6 +1318,6 @@ class PullShopUserBookingListRequest(BaseRequest):
 
 class SetBlindBoxItemRequest(BaseRequest):
     order_id: str = Field(description="订单号。")
-    item_list: Union[JSONObject, List[JSONObject]] = Field(
-        description="回传的盲盒款式列表。"
-    )
+    item_list: Union[
+        RequestObject[ItemListFields], List[RequestObject[ItemListFields]]
+    ] = Field(description="回传的盲盒款式列表。")

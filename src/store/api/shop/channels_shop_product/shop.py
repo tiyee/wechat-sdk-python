@@ -58,7 +58,7 @@ class ShopAPI(StoreAPI):
         self,
         *,
         title: str,
-        head_imgs: List[Any],
+        head_imgs: List[str],
         skus: List[JSON],
         out_product_id: Optional[str] = None,
         sub_title: Optional[str] = None,
@@ -86,8 +86,8 @@ class ShopAPI(StoreAPI):
         head_videos: Optional[JSON] = None,
         spu_deliver_info: Optional[JSON] = None,
         supply_source: Optional[JSON] = None,
-        vertical_head_imgs: Optional[List[Any]] = None,
-        white_bg_imgs: Optional[List[Any]] = None,
+        vertical_head_imgs: Optional[List[str]] = None,
+        white_bg_imgs: Optional[List[str]] = None,
         channel_info: Optional[JSON] = None,
         face_activation: Optional[JSON] = None,
     ) -> AddProductResponse:
@@ -98,7 +98,7 @@ class ShopAPI(StoreAPI):
         :param title: 商品标题须含 1 至 60 个有效字符。每个汉字、字母或数字计一个字符，标题不能仅由数字或英文字母组成。
         :type title: str
         :param head_imgs: 主图，多张，列表，最少 3 张（食品饮料和生鲜类目商品最少 4 张），最多 9 张。
-        :type head_imgs: List[Any]
+        :type head_imgs: List[str]
         :param skus: 商品 SKU ，长度最少为 1 ，最大为 500。
             每个元素使用以下字段。
 
@@ -227,9 +227,9 @@ class ShopAPI(StoreAPI):
 
         :type supply_source: Optional[JSON]
         :param vertical_head_imgs: 3:4主图，最多1张，尺寸比例要求3:4。
-        :type vertical_head_imgs: Optional[List[Any]]
+        :type vertical_head_imgs: Optional[List[str]]
         :param white_bg_imgs: 纯色底图，最多1张，尺寸比例要求1:1。
-        :type white_bg_imgs: Optional[List[Any]]
+        :type white_bg_imgs: Optional[List[str]]
         :param channel_info: 商品渠道角色信息，仅灰度内商家传入有效，其他商家传入时该字段被忽略。
 
             - channel_role（数值）
@@ -380,7 +380,7 @@ class ShopAPI(StoreAPI):
         self,
         *,
         title: str,
-        head_imgs: List[Any],
+        head_imgs: List[str],
         skus: List[JSON],
         product_id: Optional[str] = None,
         sub_title: Optional[str] = None,
@@ -408,8 +408,8 @@ class ShopAPI(StoreAPI):
         head_videos: Optional[JSON] = None,
         spu_deliver_info: Optional[JSON] = None,
         supply_source: Optional[JSON] = None,
-        vertical_head_imgs: Optional[List[Any]] = None,
-        white_bg_imgs: Optional[List[Any]] = None,
+        vertical_head_imgs: Optional[List[str]] = None,
+        white_bg_imgs: Optional[List[str]] = None,
         channel_info: Optional[JSON] = None,
         face_activation: Optional[JSON] = None,
     ) -> UpdateProductResponse:
@@ -420,7 +420,7 @@ class ShopAPI(StoreAPI):
         :param title: 商品标题须含 1 至 60 个有效字符。每个汉字、字母或数字计一个字符，标题不能仅由数字或英文字母组成。
         :type title: str
         :param head_imgs: 主图，多张，列表，最少 3 张（食品饮料和生鲜类目商品最少 4 张），最多 9 张。
-        :type head_imgs: List[Any]
+        :type head_imgs: List[str]
         :param skus: 商品 SKU ，长度最少为 1 ，最大为 500。
             每个元素使用以下字段。
 
@@ -551,9 +551,9 @@ class ShopAPI(StoreAPI):
 
         :type supply_source: Optional[JSON]
         :param vertical_head_imgs: 3:4主图，最多1张，尺寸比例要求3:4。
-        :type vertical_head_imgs: Optional[List[Any]]
+        :type vertical_head_imgs: Optional[List[str]]
         :param white_bg_imgs: 纯色底图，最多1张，尺寸比例要求1:1。
-        :type white_bg_imgs: Optional[List[Any]]
+        :type white_bg_imgs: Optional[List[str]]
         :param channel_info: 商品渠道角色信息，仅灰度内商家传入有效，其他商家传入时该字段被忽略。
 
             - channel_role（数值）
@@ -937,7 +937,7 @@ class ShopAPI(StoreAPI):
         self,
         *,
         req_type: int,
-        head_imgs: List[Any],
+        head_imgs: List[str],
         title: Optional[str] = None,
         cat_id: Optional[str] = None,
     ) -> ProductClassifyResponse:
@@ -948,7 +948,7 @@ class ShopAPI(StoreAPI):
         :param req_type: 请求类型。1=基于标题和主图推断商品类目，2=基于商品内容判断是否类目错放。
         :type req_type: int
         :param head_imgs: 商品主图, 至少传入一个有效的头图 url。
-        :type head_imgs: List[Any]
+        :type head_imgs: List[str]
         :param title: 商品标题。
         :type title: Optional[str]
         :param cat_id: 类目 id, 请求类型为 2 时必填。
@@ -1144,10 +1144,10 @@ class ShopAPI(StoreAPI):
         self,
         *,
         cat_id: int,
-        head_imgs: List[Any],
+        head_imgs: List[str],
         title: str,
         external_category_name: Optional[str] = None,
-        detail_imgs: Optional[List[Any]] = None,
+        detail_imgs: Optional[List[str]] = None,
         external_attributes: Optional[List[JSON]] = None,
     ) -> ExternalProductMapPingNewResponse:
         """接口英文名：externalproductmappingnew
@@ -1157,13 +1157,13 @@ class ShopAPI(StoreAPI):
         :param cat_id: 叶子类目 id。
         :type cat_id: int
         :param head_imgs: 主图，至少传一张。
-        :type head_imgs: List[Any]
+        :type head_imgs: List[str]
         :param title: 商品标题。
         :type title: str
         :param external_category_name: 外部商品类目名称。
         :type external_category_name: Optional[str]
         :param detail_imgs: 详情图。
-        :type detail_imgs: Optional[List[Any]]
+        :type detail_imgs: Optional[List[str]]
         :param external_attributes: 属性列表。
             每个元素使用以下字段。
 
@@ -1195,9 +1195,9 @@ class ShopAPI(StoreAPI):
         self,
         *,
         cat_id: int,
-        head_imgs: List[Any],
+        head_imgs: List[str],
         title: str,
-        detail_imgs: Optional[List[Any]] = None,
+        detail_imgs: Optional[List[str]] = None,
     ) -> ProductBrandRecommendResponse:
         """接口英文名：productbrandrecommend
 
@@ -1206,11 +1206,11 @@ class ShopAPI(StoreAPI):
         :param cat_id: 叶子类目 id。
         :type cat_id: int
         :param head_imgs: 主图，至少传一张。
-        :type head_imgs: List[Any]
+        :type head_imgs: List[str]
         :param title: 商品标题。
         :type title: str
         :param detail_imgs: 详情图。
-        :type detail_imgs: Optional[List[Any]]
+        :type detail_imgs: Optional[List[str]]
         :returns: ProductBrandRecommendResponse 对象，包含 brand_id、brand_name_chinese、brand_name_english。
         :rtype: ProductBrandRecommendResponse
 

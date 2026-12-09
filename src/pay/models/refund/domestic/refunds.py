@@ -1,14 +1,43 @@
-from typing import Annotated, List, Optional
+from typing import Annotated, Literal, Optional
 
-from pydantic import Field
+from pydantic import Field, with_config
+from typing_extensions import Required, TypedDict
 
 from .....core.models import (
+    REQUEST_FIELDS_CONFIG,
     BaseRequest,
     BaseResponse,
-    JSONObject,
-    JSONValue,
+    RequestFields,
+    RequestObject,
     max_utf8_bytes,
 )
+
+
+class FromFields(RequestFields, total=False):
+    account: Required[Literal["AVAILABLE", "UNAVAILABLE"]]
+    amount: Required[int]
+
+
+AmountFields = TypedDict(
+    "AmountFields",
+    {
+        "refund": Required[int],
+        "from": Optional[list[FromFields]],
+        "total": Required[int],
+        "currency": Required[Literal["CNY"]],
+    },
+    total=False,
+)
+with_config(REQUEST_FIELDS_CONFIG)(AmountFields)
+
+
+class GoodsDetailFields(RequestFields, total=False):
+    merchant_goods_id: Required[Annotated[str, Field(max_length=32)]]
+    wechatpay_goods_id: Optional[str]
+    goods_name: Optional[str]
+    unit_price: Required[int]
+    refund_amount: Required[int]
+    refund_quantity: Required[int]
 
 
 class CreateRefundAmountFrom(BaseResponse):
@@ -96,10 +125,12 @@ class CreateRefundRequest(BaseRequest):
     )
     notify_url: Optional[str] = Field(None, description="退款结果回调url。")
     funds_account: Optional[str] = Field(None, description="退款资金来源。")
-    amount: JSONObject = Field(
+    amount: RequestObject[AmountFields] = Field(
         description='退款金额对象。refund、total 和 currency 必填。人民币金额以分为单位，currency 填 "CNY"。'
     )
-    goods_detail: Optional[List[JSONValue]] = Field(None, description="退款商品。")
+    goods_detail: Optional[list[RequestObject[GoodsDetailFields]]] = Field(
+        None, description="退款商品。"
+    )
 
 
 class ApplyAbnormalRefundRequest(BaseRequest):

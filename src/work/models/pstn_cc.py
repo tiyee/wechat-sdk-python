@@ -9,7 +9,7 @@ from ...core.models import JSONValue, StatusResponse
 class CallBody(TypedDict, total=False):
     """发起语音电话的 JSON 业务字段。"""
 
-    callee_user_id: Required[Annotated[list[JSONValue], Field(alias="callee_userid")]]
+    callee_user_id: Required[Annotated[list[str], Field(alias="callee_userid")]]
 
 
 class CallResponse(StatusResponse):
@@ -21,8 +21,8 @@ class CallResponse(StatusResponse):
 class GetStatesBody(TypedDict, total=False):
     """获取接听状态的 JSON 业务字段。"""
 
-    callee_user_id: Required[Annotated[JSONValue, Field(alias="callee_userid")]]
-    call_id: Required[Annotated[JSONValue, Field(alias="callid")]]
+    callee_user_id: Required[Annotated[str, Field(alias="callee_userid")]]
+    call_id: Required[Annotated[str, Field(alias="callid")]]
 
 
 class GetStatesResponse(StatusResponse):

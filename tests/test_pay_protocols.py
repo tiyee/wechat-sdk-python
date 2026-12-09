@@ -1,3 +1,4 @@
+import asyncio
 import base64
 import hashlib
 import hmac
@@ -13,6 +14,7 @@ from cryptography.hazmat.primitives import hashes, padding
 from cryptography.hazmat.primitives.asymmetric import padding as asymmetric_padding
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from pydantic import ValidationError
 
 from wechat_sdk_python.core import WeChatAPIError
 from wechat_sdk_python.pay import (
@@ -25,6 +27,7 @@ from wechat_sdk_python.pay.sign import (
     PayCryptoError,
     PlatformCredential,
 )
+from wechat_sdk_python.pay.v2.aio_api.micro_pay import MicroPayAPI as AsyncMicroPayAPI
 from wechat_sdk_python.pay.v2.api.download_bill import DownloadBillAPI
 from wechat_sdk_python.pay.v2.api.micro_pay import MicroPayAPI
 from wechat_sdk_python.pay.v2.api.order_query import OrderQueryAPI
@@ -919,3 +922,56 @@ def test_wecom_pay_signs_valid_conditional_fields_as_supplied(method, values):
                 ).result_code
                 == "SUCCESS"
             )
+
+
+@pytest.mark.parametrize("api_type", [MicroPayAPI, AsyncMicroPayAPI])
+def test_v2_validates_xml_fields_before_signing_and_preserves_wire_values(api_type):
+    sent = []
+
+    def respond(request):
+        sent.append(read_xml(request.content))
+        assert sent[-1]["sign"] == signature(sent[-1])
+        response = {"return_code": "SUCCESS", "result_code": "SUCCESS"}
+        return httpx.Response(
+            200, content=xml({**response, "sign": signature(response)})
+        )
+
+    async def exercise():
+        transport = httpx.MockTransport(respond)
+        with httpx.Client(transport=transport) as http:
+            async with httpx.AsyncClient(transport=transport) as async_http:
+                async with PayV2Client(
+                    app_id="app",
+                    mch_id="merchant",
+                    api_key=V2_KEY,
+                    http_client=http,
+                    async_http_client=async_http,
+                ) as client:
+                    pay = api_type(client).pay
+                    params = dict(
+                        out_trade_no="order",
+                        body="商品",
+                        total_fee="00125",
+                        sp_bill_create_ip="127.0.0.1",
+                        auth_code="code",
+                        result_processor=lambda body: body["return_code"],
+                    )
+                    for invalid, field in (
+                        ({"total_fee": "1.25"}, "total_fee"),
+                        ({"extension": {"unsupported": 1}}, "extension"),
+                        ({"scene_info": {"invalid": object()}}, "scene_info"),
+                    ):
+                        with pytest.raises(ValidationError, match=field):
+                            result = pay(**{**params, **invalid})
+                            if api_type is AsyncMicroPayAPI:
+                                await result
+                    result = pay(**params, detail={"items": [0, None]}, extension="00")
+                    if api_type is AsyncMicroPayAPI:
+                        result = await result
+                    assert result == "SUCCESS"
+
+    asyncio.run(exercise())
+    (body,) = sent
+    assert body["total_fee"] == "00125" and body["extension"] == "00"
+    assert json.loads(body["detail"]) == {"items": [0, None]}
+    assert body["spbill_create_ip"] == "127.0.0.1" and "result_processor" not in body

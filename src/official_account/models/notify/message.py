@@ -7,9 +7,74 @@ from ....core.models import (
     BaseResponse,
     JSONNumber,
     JSONObject,
+    JSONValue,
+    RequestFields,
+    RequestObject,
     max_utf8_bytes,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class CardExtFields(RequestFields, total=False):
+    code: Optional[str]
+    openid: Optional[str]
+    timestamp: Optional[str]
+    signature: Optional[str]
+
+
+class WxCardFields(RequestFields, total=False):
+    card_id: Optional[str]
+    card_ext: Optional[CardExtFields]
+
+
+class FilterFields(RequestFields, total=False):
+    is_to_all: Optional[Union[bool, str]]
+    tag_id: Optional[Union[int, str]]
+
+
+class MpNewsFields(RequestFields, total=False):
+    media_id: Optional[str]
+
+
+class TextFields(RequestFields, total=False):
+    content: Optional[str]
+
+
+class VoiceFields(RequestFields, total=False):
+    media_id: Optional[str]
+
+
+class ImagesFields(RequestFields, total=False):
+    media_ids: Optional[list[JSONValue]]
+    recommend: Optional[str]
+    title: Optional[str]
+    need_open_comment: Optional[JSONNumber]
+    only_fans_can_comment: Optional[JSONNumber]
+
+
+class MpVideoFields(RequestFields, total=False):
+    media_id: Optional[str]
+
+
+class SendAllWxCardFields(RequestFields, total=False):
+    card_id: Optional[str]
+
+
+class ArticlesFields(RequestFields, total=False):
+    title: Optional[str]
+    author: Optional[str]
+    thumb_media_id: Optional[str]
+    content: Optional[str]
+    content_source_url: Optional[str]
+    digest: Optional[str]
+    show_cover_pic: Optional[JSONNumber]
+    need_open_comment: Optional[JSONNumber]
+
+
+class MassSendMpVideoFields(RequestFields, total=False):
+    media_id: Optional[str]
+    title: Optional[str]
+    description: Optional[str]
 
 
 class GetSpeedResponse(BaseResponse):
@@ -99,27 +164,31 @@ class PreviewRequest(BaseRequest):
     mp_video: Optional[JSONObject] = Field(
         None, alias="mpvideo", description="视频消息。"
     )
-    wx_card: Optional[JSONObject] = Field(
+    wx_card: Optional[RequestObject[WxCardFields]] = Field(
         None, alias="wxcard", description="卡券消息。"
     )
 
 
 class SendAllRequest(BaseRequest):
-    filter: JSONObject = Field(description="用于设定图文消息的接收者。")
+    filter: RequestObject[FilterFields] = Field(
+        description="用于设定图文消息的接收者。"
+    )
     msg_type: str = Field(
         alias="msgtype",
         description="群发的消息类型，图文消息为mpnews，文本消息为text，语音为voice，音乐为music，图片为image，视频为mpvideo，卡券为wxcard。",
     )
-    mp_news: Optional[JSONObject] = Field(
+    mp_news: Optional[RequestObject[MpNewsFields]] = Field(
         None, alias="mpnews", description="图文消息。"
     )
-    text: Optional[JSONObject] = Field(None, description="文本消息。")
-    voice: Optional[JSONObject] = Field(None, description="语音消息。")
-    images: Optional[JSONObject] = Field(None, description="图片消息。")
-    mp_video: Optional[JSONObject] = Field(
+    text: Optional[RequestObject[TextFields]] = Field(None, description="文本消息。")
+    voice: Optional[RequestObject[VoiceFields]] = Field(None, description="语音消息。")
+    images: Optional[RequestObject[ImagesFields]] = Field(
+        None, description="图片消息。"
+    )
+    mp_video: Optional[RequestObject[MpVideoFields]] = Field(
         None, alias="mpvideo", description="视频消息。"
     )
-    wx_card: Optional[JSONObject] = Field(
+    wx_card: Optional[RequestObject[SendAllWxCardFields]] = Field(
         None, alias="wxcard", description="卡券消息。"
     )
     client_msg_id: Optional[Annotated[str, max_utf8_bytes(32)]] = Field(
@@ -139,7 +208,7 @@ class SetSpeedRequest(BaseRequest):
 
 
 class UploadNewsMsgRequest(BaseRequest):
-    articles: List[JSONObject] = Field(
+    articles: List[RequestObject[ArticlesFields]] = Field(
         min_length=1, max_length=8, description="图文消息，一个图文消息支持1到8条图文。"
     )
 
@@ -159,16 +228,18 @@ class MassSendRequest(BaseRequest):
         0,
         description="图文消息被判定为转载时，是否继续群发。 1为继续群发（转载），0为停止群发。 该参数默认为0。",
     )
-    mp_news: Optional[JSONObject] = Field(
+    mp_news: Optional[RequestObject[MpNewsFields]] = Field(
         None, alias="mpnews", description="图文消息。"
     )
-    text: Optional[JSONObject] = Field(None, description="文本消息。")
-    voice: Optional[JSONObject] = Field(None, description="语音消息。")
-    images: Optional[JSONObject] = Field(None, description="图片消息。")
-    mp_video: Optional[JSONObject] = Field(
+    text: Optional[RequestObject[TextFields]] = Field(None, description="文本消息。")
+    voice: Optional[RequestObject[VoiceFields]] = Field(None, description="语音消息。")
+    images: Optional[RequestObject[ImagesFields]] = Field(
+        None, description="图片消息。"
+    )
+    mp_video: Optional[RequestObject[MassSendMpVideoFields]] = Field(
         None, alias="mpvideo", description="视频消息。"
     )
-    wx_card: Optional[JSONObject] = Field(
+    wx_card: Optional[RequestObject[SendAllWxCardFields]] = Field(
         None, alias="wxcard", description="卡券消息。"
     )
     client_msg_id: Optional[Annotated[str, max_utf8_bytes(32)]] = Field(

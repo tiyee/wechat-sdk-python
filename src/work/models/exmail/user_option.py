@@ -11,7 +11,7 @@ class GetBody(TypedDict, total=False):
     """获取用户功能属性的 JSON 业务字段。"""
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
-    type: Required[list[JSONValue]]
+    type: Required[list[int]]
 
 
 class GetResponse(StatusResponse):

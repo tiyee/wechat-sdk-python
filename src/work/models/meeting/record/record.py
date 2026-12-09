@@ -80,7 +80,7 @@ class GetStatisticsBody(TypedDict, total=False):
     """获取录制文件访问统计的 JSON 业务字段。"""
 
     meeting_record_id: Required[str]
-    meeting_id: Annotated[JSONValue, Field(alias="meetingid")]
+    meeting_id: Annotated[str, Field(alias="meetingid")]
     start_time: int
     end_time: int
 

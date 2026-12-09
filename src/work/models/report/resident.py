@@ -9,7 +9,7 @@ from ....core.models import JSONValue, StatusResponse
 class CategoryStatisticBody(TypedDict, total=False):
     """获取上报事件分类统计的 JSON 业务字段。"""
 
-    category_id: JSONValue
+    category_id: str
 
 
 class CategoryStatisticResponse(StatusResponse):
@@ -21,7 +21,7 @@ class CategoryStatisticResponse(StatusResponse):
 class GetCorpStatusBody(TypedDict, total=False):
     """获取单位居民上报数据统计的 JSON 业务字段。"""
 
-    grid_id: JSONValue
+    grid_id: str
 
 
 class GetCorpStatusResponse(StatusResponse):
@@ -45,7 +45,7 @@ class GetGridInfoResponse(StatusResponse):
 class GetOrderInfoBody(TypedDict, total=False):
     """获取居民上报的事件详情信息的 JSON 业务字段。"""
 
-    order_id: Required[JSONValue]
+    order_id: Required[str]
 
 
 class GetOrderInfoResponse(StatusResponse):
@@ -57,10 +57,10 @@ class GetOrderInfoResponse(StatusResponse):
 class GetOrderListBody(TypedDict, total=False):
     """获取居民上报事件列表的 JSON 业务字段。"""
 
-    begin_create_time: JSONValue
-    begin_modify_time: JSONValue
-    cursor: JSONValue
-    limit: JSONValue
+    begin_create_time: int
+    begin_modify_time: int
+    cursor: str
+    limit: int
 
 
 class GetOrderListResponse(StatusResponse):
@@ -75,7 +75,7 @@ class GetOrderListResponse(StatusResponse):
 class GetUserStatusBody(TypedDict, total=False):
     """获取个人居民上报数据统计的 JSON 业务字段。"""
 
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetUserStatusResponse(StatusResponse):

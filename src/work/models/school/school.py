@@ -19,7 +19,7 @@ class GetChatCreateModeResponse(StatusResponse):
 class GetPaymentResultBody(TypedDict, total=False):
     """获取学生付款结果的 JSON 业务字段。"""
 
-    payment_id: Required[JSONValue]
+    payment_id: Required[str]
 
 
 class GetPaymentResultResponse(StatusResponse):
@@ -43,8 +43,8 @@ class GetTeacherViewModeResponse(StatusResponse):
 class GetTradeBody(TypedDict, total=False):
     """获取订单详情的 JSON 业务字段。"""
 
-    payment_id: Required[JSONValue]
-    trade_no: Required[JSONValue]
+    payment_id: Required[str]
+    trade_no: Required[str]
 
 
 class GetTradeResponse(StatusResponse):
@@ -73,20 +73,20 @@ class GetUserInfoResponse(StatusResponse):
 class SetArchSyncModeBody(TypedDict, total=False):
     """设置家校通讯录自动同步模式的 JSON 业务字段。"""
 
-    arch_sync_mode: Required[JSONValue]
+    arch_sync_mode: Required[int]
 
 
 class SetChatCreateModeBody(TypedDict, total=False):
     """设置创建方式的 JSON 业务字段。"""
 
-    create_mode: Required[JSONValue]
+    create_mode: Required[int]
 
 
 class SetParentVisibleAgentBody(TypedDict, total=False):
     """设置家长可使用的应用的 JSON 业务字段。"""
 
-    agent_ids: Required[Annotated[list[JSONValue], Field(alias="agentids")]]
-    parent_visible: Required[JSONValue]
+    agent_ids: Required[Annotated[list[int], Field(alias="agentids")]]
+    parent_visible: Required[bool]
 
 
 class SetParentVisibleAgentResponse(StatusResponse):
@@ -102,14 +102,14 @@ class SetParentVisibleAgentResponse(StatusResponse):
 class SetTeacherViewModeBody(TypedDict, total=False):
     """设置「老师可查看班级」的模式的 JSON 业务字段。"""
 
-    view_mode: Required[JSONValue]
+    view_mode: Required[int]
 
 
 class SetUpgradeInfoBody(TypedDict, total=False):
     """修改自动升年级的配置的 JSON 业务字段。"""
 
-    upgrade_time: JSONValue
-    upgrade_switch: JSONValue
+    upgrade_time: int
+    upgrade_switch: int
 
 
 class SetUpgradeInfoResponse(StatusResponse):

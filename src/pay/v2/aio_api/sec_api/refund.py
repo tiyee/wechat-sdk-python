@@ -7,7 +7,7 @@ from .....core.request import validate_request
 from .....core.responses import response_parser
 from ...._resource import fields
 from ..._resource import DecodedT, ResultT, V2Resource
-from ...models.sec_api.refund import CreateRefundResponse
+from ...models.sec_api.refund import CreateRefundRequest, CreateRefundResponse
 
 
 class RefundAPI(V2Resource):
@@ -111,5 +111,6 @@ class RefundAPI(V2Resource):
                 **options,
             ),
             asynchronous=True,
+            request_model=CreateRefundRequest,
             default_processor=response_parser(CreateRefundResponse),
         )

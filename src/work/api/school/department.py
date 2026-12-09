@@ -5,6 +5,7 @@ from typing_extensions import Unpack
 from ....core.models import StatusResponse
 from ....core.request import renamed_keywords
 from ....core.responses import response_parser
+from ...models.query import OptionalDepartmentIdParams
 from ...models.school.department import (
     CreateBody,
     CreateResponse,
@@ -50,7 +51,7 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/school/department/delete",
-            params={"id": department_id},
+            params=OptionalDepartmentIdParams(department_id=department_id).to_payload(),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
@@ -71,7 +72,7 @@ class DepartmentAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/school/department/list",
-            params={"id": department_id},
+            params=OptionalDepartmentIdParams(department_id=department_id).to_payload(),
             result_processor=response_parser(ListResponse),
         )
 

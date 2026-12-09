@@ -11,7 +11,7 @@ class GetFileOperRecordBody(TypedDict, total=False):
 
     start_time: Required[int]
     end_time: Required[int]
-    user_id_list: Annotated[list[JSONValue], Field(alias="userid_list")]
+    user_id_list: Annotated[list[str], Field(alias="userid_list")]
     operation: JSONObject
     cursor: str
     limit: int
@@ -33,8 +33,8 @@ class GetScreenOperRecordBody(TypedDict, total=False):
 
     start_time: Required[int]
     end_time: Required[int]
-    user_id_list: Annotated[list[JSONValue], Field(alias="userid_list")]
-    department_id_list: list[JSONValue]
+    user_id_list: Annotated[list[str], Field(alias="userid_list")]
+    department_id_list: list[int]
     screen_shot_type: int
     cursor: str
     limit: int

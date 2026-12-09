@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Union
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
@@ -9,13 +9,13 @@ from ....core.models import JSONObject, JSONValue, StatusResponse
 class ApplyEventBody(TypedDict, total=False):
     """提交审批申请的 JSON 业务字段。"""
 
-    creator_user_id: Required[Annotated[JSONValue, Field(alias="creator_userid")]]
-    template_id: Required[JSONValue]
-    use_template_approver: JSONValue
-    choose_department: JSONValue
+    creator_user_id: Required[Annotated[str, Field(alias="creator_userid")]]
+    template_id: Required[str]
+    use_template_approver: int
+    choose_department: int
     process: JSONObject
     apply_data: Required[JSONObject]
-    summary_list: Required[list[JSONValue]]
+    summary_list: Required[list[JSONObject]]
 
 
 class ApplyEventResponse(StatusResponse):
@@ -27,7 +27,7 @@ class ApplyEventResponse(StatusResponse):
 class GetApprovalDetailBody(TypedDict, total=False):
     """获取审批申请详情的 JSON 业务字段。"""
 
-    sp_no: Required[JSONValue]
+    sp_no: Required[str]
 
 
 class GetApprovalDetailResponse(StatusResponse):
@@ -39,11 +39,11 @@ class GetApprovalDetailResponse(StatusResponse):
 class GetApprovalInfoBody(TypedDict, total=False):
     """批量获取审批单号的 JSON 业务字段。"""
 
-    start_time: Required[Annotated[JSONValue, Field(alias="starttime")]]
-    end_time: Required[Annotated[JSONValue, Field(alias="endtime")]]
-    new_cursor: JSONValue
-    size: JSONValue
-    filters: list[JSONValue]
+    start_time: Required[Annotated[Union[str, int], Field(alias="starttime")]]
+    end_time: Required[Annotated[Union[str, int], Field(alias="endtime")]]
+    new_cursor: str
+    size: int
+    filters: list[JSONObject]
 
 
 class GetApprovalInfoResponse(StatusResponse):
@@ -57,7 +57,7 @@ class GetApprovalInfoResponse(StatusResponse):
 class GetTemplateDetailBody(TypedDict, total=False):
     """获取审批模板详情的 JSON 业务字段。"""
 
-    template_id: Required[JSONValue]
+    template_id: Required[str]
 
 
 class GetTemplateDetailResponse(StatusResponse):

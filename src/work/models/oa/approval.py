@@ -17,7 +17,7 @@ class CopyTemplateResponse(StatusResponse):
 class CreateTemplateBody(TypedDict, total=False):
     """创建审批模板的 JSON 业务字段。"""
 
-    template_name: Required[list[JSONValue]]
+    template_name: Required[list[JSONObject]]
     template_content: Required[JSONObject]
 
 
@@ -30,9 +30,13 @@ class CreateTemplateResponse(StatusResponse):
 class UpdateTemplateBody(TypedDict, total=False):
     """更新审批模板的 JSON 业务字段。"""
 
-    template_id: Required[JSONValue]
-    template_name: Required[list[JSONValue]]
+    template_id: Required[str]
+    template_name: Required[list[JSONObject]]
     template_content: Required[JSONObject]
 
 
 CopytemplateResponse = CopyTemplateResponse
+
+
+class CopyTemplateBody(TypedDict):
+    open_template_id: str

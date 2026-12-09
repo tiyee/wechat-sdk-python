@@ -3,15 +3,15 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import JSONObject, JSONValue, StatusResponse
 
 
 class BatchSearchBody(TypedDict, total=False):
     """通讯录批量搜索的 JSON 业务字段。"""
 
-    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
-    query_request_list: Required[list[JSONValue]]
+    auth_corp_id: Required[Annotated[str, Field(alias="auth_corpid")]]
+    agent_id: Annotated[int, Field(alias="agentid")]
+    query_request_list: Required[list[JSONObject]]
 
 
 class BatchSearchResponse(StatusResponse):
@@ -23,10 +23,10 @@ class BatchSearchResponse(StatusResponse):
 class IdTranslateBody(TypedDict, total=False):
     """异步通讯录id转译的 JSON 业务字段。"""
 
-    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
-    media_id_list: Required[list[JSONValue]]
-    output_file_name: JSONValue
-    output_file_format: JSONValue
+    auth_corp_id: Required[Annotated[str, Field(alias="auth_corpid")]]
+    media_id_list: Required[list[str]]
+    output_file_name: str
+    output_file_format: str
 
 
 class IdTranslateResponse(StatusResponse):
@@ -40,14 +40,14 @@ class IdTranslateResponse(StatusResponse):
 class SearchBody(TypedDict, total=False):
     """通讯录单个搜索的 JSON 业务字段。"""
 
-    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
-    query_word: Required[JSONValue]
-    query_type: JSONValue
-    query_range: JSONValue
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
-    limit: JSONValue
-    full_match_field: JSONValue
-    cursor: JSONValue
+    auth_corp_id: Required[Annotated[str, Field(alias="auth_corpid")]]
+    query_word: Required[str]
+    query_type: int
+    query_range: int
+    agent_id: Annotated[int, Field(alias="agentid")]
+    limit: int
+    full_match_field: int
+    cursor: str
 
 
 class SearchResponse(StatusResponse):
@@ -67,9 +67,9 @@ class SearchResponse(StatusResponse):
 class SortBody(TypedDict, total=False):
     """通讯录userid排序的 JSON 业务字段。"""
 
-    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
-    sort_options: list[JSONValue]
+    auth_corp_id: Required[Annotated[str, Field(alias="auth_corpid")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="useridlist")]]
+    sort_options: list[JSONObject]
 
 
 class SortResponse(StatusResponse):

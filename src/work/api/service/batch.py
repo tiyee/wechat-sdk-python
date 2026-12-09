@@ -2,6 +2,7 @@ from typing_extensions import Unpack
 
 from ....core.request import renamed_keywords
 from ....core.responses import response_parser
+from ...models.query import JobIdParams
 from ...models.service.batch import (
     GetResultResponse,
     UserIdToOpenUserIdBody,
@@ -27,7 +28,7 @@ class BatchAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/service/batch/getresult",
-            params={"jobid": job_id},
+            params=JobIdParams(job_id=job_id).to_payload(),
             credential="provider",
             result_processor=response_parser(GetResultResponse),
         )

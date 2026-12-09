@@ -1,13 +1,66 @@
-from typing import List, Optional
+from typing import Optional
 
 from pydantic import Field, field_validator
 
 from ....core.models import (
     BaseRequest,
     BaseResponse,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
+
+
+class PostPaymentsFields(RequestFields, total=False):
+    name: Optional[str]
+    amount: Optional[int]
+    description: Optional[str]
+    count: Optional[int]
+
+
+class PostDiscountsFields(RequestFields, total=False):
+    name: Optional[str]
+    description: Optional[str]
+    count: Optional[int]
+
+
+class TimeRangeFields(RequestFields, total=False):
+    start_time: Optional[str]
+    end_time: Optional[str]
+    start_time_remark: Optional[str]
+    end_time_remark: Optional[str]
+
+
+class LocationFields(RequestFields, total=False):
+    start_location: Optional[str]
+    end_location: Optional[str]
+
+
+class RiskFundFields(RequestFields, total=False):
+    name: Optional[str]
+    amount: Optional[int]
+    description: Optional[str]
+
+
+class DeviceFields(RequestFields, total=False):
+    start_device_id: Optional[str]
+    end_device_id: Optional[str]
+    materiel_no: Optional[str]
+
+
+class CompletePostDiscountsFields(RequestFields, total=False):
+    name: Optional[str]
+    description: Optional[str]
+    amount: Optional[int]
+    count: Optional[int]
+
+
+class CompleteLocationFields(RequestFields, total=False):
+    end_location: Optional[str]
+
+
+class DetailFields(RequestFields, total=False):
+    paid_time: Optional[str]
 
 
 class GetOrderParams(BaseRequest):
@@ -343,15 +396,23 @@ class CreateOrderRequest(BaseRequest):
     app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: str = Field(description="服务ID。")
     service_introduction: str = Field(description="服务信息。")
-    post_payments: Optional[List[JSONValue]] = Field(None, description="后付费项目。")
-    post_discounts: Optional[List[JSONValue]] = Field(None, description="商户优惠。")
-    time_range: JSONObject = Field(description="服务时间段。")
-    location: Optional[JSONObject] = Field(None, description="服务位置。")
-    risk_fund: JSONObject = Field(description="服务风险金。")
+    post_payments: Optional[list[RequestObject[PostPaymentsFields]]] = Field(
+        None, description="后付费项目。"
+    )
+    post_discounts: Optional[list[RequestObject[PostDiscountsFields]]] = Field(
+        None, description="商户优惠。"
+    )
+    time_range: RequestObject[TimeRangeFields] = Field(description="服务时间段。")
+    location: Optional[RequestObject[LocationFields]] = Field(
+        None, description="服务位置。"
+    )
+    risk_fund: RequestObject[RiskFundFields] = Field(description="服务风险金。")
     attach: Optional[str] = Field(None, description="商户数据包。")
     notify_url: str = Field(description="商户回调地址。")
     need_user_confirm: Optional[bool] = Field(None, description="是否需要用户确认。")
-    device: Optional[JSONObject] = Field(None, description="设备信息。")
+    device: Optional[RequestObject[DeviceFields]] = Field(
+        None, description="设备信息。"
+    )
 
 
 class CancelRequest(BaseRequest):
@@ -363,30 +424,44 @@ class CancelRequest(BaseRequest):
 class CompleteRequest(BaseRequest):
     app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: str = Field(description="服务ID。")
-    post_payments: List[JSONValue] = Field(description="后付费项目。")
-    post_discounts: Optional[List[JSONValue]] = Field(None, description="商户优惠。")
+    post_payments: list[RequestObject[PostPaymentsFields]] = Field(
+        description="后付费项目。"
+    )
+    post_discounts: Optional[list[RequestObject[CompletePostDiscountsFields]]] = Field(
+        None, description="商户优惠。"
+    )
     total_amount: int = Field(description="总金额，单位为分。")
-    time_range: Optional[JSONObject] = Field(None, description="实际服务时间段。")
-    location: Optional[JSONObject] = Field(None, description="实际服务位置。")
+    time_range: Optional[RequestObject[TimeRangeFields]] = Field(
+        None, description="实际服务时间段。"
+    )
+    location: Optional[RequestObject[CompleteLocationFields]] = Field(
+        None, description="实际服务位置。"
+    )
     profit_sharing: Optional[bool] = Field(None, description="微信支付服务分账标记。")
     goods_tag: Optional[str] = Field(None, description="订单优惠标记。")
-    device: Optional[JSONObject] = Field(None, description="设备信息。")
+    device: Optional[RequestObject[DeviceFields]] = Field(
+        None, description="设备信息。"
+    )
 
 
 class UpdateAmountRequest(BaseRequest):
     app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: str = Field(description="服务ID。")
-    post_payments: List[JSONValue] = Field(description="后付费项目。")
-    post_discounts: Optional[List[JSONValue]] = Field(
+    post_payments: list[RequestObject[PostPaymentsFields]] = Field(
+        description="后付费项目。"
+    )
+    post_discounts: Optional[list[RequestObject[CompletePostDiscountsFields]]] = Field(
         None, description="后付费商户优惠。"
     )
     total_amount: int = Field(description="总金额，单位为分。")
     reason: str = Field(description="修改原因。")
-    device: Optional[JSONObject] = Field(None, description="设备信息。")
+    device: Optional[RequestObject[DeviceFields]] = Field(
+        None, description="设备信息。"
+    )
 
 
 class SyncRequest(BaseRequest):
     app_id: str = Field(alias="appid", description="调用账号的 AppID")
     service_id: str = Field(description="服务ID。")
     type: str = Field(description="场景类型。")
-    detail: JSONObject = Field(description="内容信息详情。")
+    detail: RequestObject[DetailFields] = Field(description="内容信息详情。")

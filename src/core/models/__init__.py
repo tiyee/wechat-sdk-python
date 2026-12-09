@@ -22,19 +22,23 @@ JSONValue = JsonValue
 JSONObject = dict[str, JSONValue]
 
 
-@with_config(ConfigDict(extra="allow", strict=True))
+REQUEST_FIELDS_CONFIG = ConfigDict(extra="allow", strict=True)
+
+
+@with_config(REQUEST_FIELDS_CONFIG)
 class RequestFields(TypedDict, total=False):
     """声明嵌套对象中需要校验的字段，允许微信接口的其他业务字段。"""
 
 
 _Fields = TypeVar("_Fields")
-_json_object = TypeAdapter(
-    JSONObject, config=ConfigDict(strict=True, allow_inf_nan=False)
-)
+validate_json_object = TypeAdapter(
+    JSONObject,
+    config=ConfigDict(strict=True, allow_inf_nan=False, hide_input_in_errors=True),
+).validate_python
 # 先校验整个 JSON 对象。序列化时保留调用方显式传入的嵌套 null。
 RequestObject = Annotated[
     _Fields,
-    BeforeValidator(_json_object.validate_python),
+    BeforeValidator(validate_json_object),
     PlainSerializer(lambda value: value, return_type=JSONObject),
 ]
 

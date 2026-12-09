@@ -2,6 +2,7 @@
 
 from typing import Literal, Union
 
+from pydantic import ConfigDict, with_config
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -85,6 +86,7 @@ ScoreParams = Union[
 ]
 
 
+@with_config(ConfigDict(extra="allow"))
 class Coupon(TypedDict):
     stock_id: str
     out_request_no: str

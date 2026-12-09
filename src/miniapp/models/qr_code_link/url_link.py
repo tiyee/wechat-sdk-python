@@ -2,9 +2,22 @@ from typing import Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import StatusResponse as StatusResponse
 from ._shared import QueryUrlLinkQuotaInfo
+
+
+class CloudBaseFields(RequestFields, total=False):
+    env: Optional[str]
+    domain: Optional[str]
+    path: Optional[str]
+    query: Optional[str]
+    resource_appid: Optional[str]
 
 
 class GenerateUrlLinkResponse(BaseResponse):
@@ -62,7 +75,7 @@ class GenerateUrlLinkRequest(BaseRequest):
     expire_interval: Optional[int] = Field(
         None, description="到期失效的URL Link的失效间隔天数。"
     )
-    cloud_base: Optional[JSONObject] = Field(
+    cloud_base: Optional[RequestObject[CloudBaseFields]] = Field(
         None,
         description="云开发静态网站自定义 H5 配置参数，可配置中转的云开发 H5 页面。",
     )

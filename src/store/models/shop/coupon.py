@@ -6,11 +6,56 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
     text_width,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class PromoteInfoFields(RequestFields, total=False):
+    promote_type: Optional[JSONNumber]
+
+
+class DiscountConditionFields(RequestFields, total=False):
+    product_cnt: Optional[JSONNumber]
+    product_price: Optional[JSONNumber]
+    product_ids: Optional[list[JSONValue]]
+
+
+class DiscountInfoFields(RequestFields, total=False):
+    discount_condition: Optional[DiscountConditionFields]
+    discount_num: Optional[JSONNumber]
+    discount_fee: Optional[JSONNumber]
+
+
+class ReceiveInfoFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+    limit_num_one_person: Optional[JSONNumber]
+    total_num: Optional[JSONNumber]
+
+
+class ValidInfoFields(RequestFields, total=False):
+    valid_type: Optional[JSONNumber]
+    valid_day_num: Optional[JSONNumber]
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class ExtInfoFields(RequestFields, total=False):
+    jump_product_id: Optional[JSONNumber]
+    notes: Optional[str]
+
+
+class AutoValidInfoFields(RequestFields, total=False):
+    auto_valid_type: Optional[JSONNumber]
+
+
+class UpdateCouponExtInfoFields(RequestFields, total=False):
+    jump_product_id: Optional[str]
+    notes: Optional[str]
 
 
 class CreateCouponData(BaseResponse):
@@ -176,12 +221,20 @@ class CreateCouponRequest(BaseRequest):
     name: Annotated[str, text_width(0, 20)] = Field(
         description="优惠券名称，最长 10 个中文字符。"
     )
-    promote_info: JSONObject = Field(description="推广信息。")
-    discount_info: Optional[JSONObject] = Field(None, description="优惠信息。")
-    receive_info: JSONObject = Field(description="领取信息。")
-    valid_info: Optional[JSONObject] = Field(None, description="有效期信息。")
-    ext_info: Optional[JSONObject] = Field(None, description="扩展信息。")
-    auto_valid_info: Optional[JSONObject] = Field(None, description="自动生效信息。")
+    promote_info: RequestObject[PromoteInfoFields] = Field(description="推广信息。")
+    discount_info: Optional[RequestObject[DiscountInfoFields]] = Field(
+        None, description="优惠信息。"
+    )
+    receive_info: RequestObject[ReceiveInfoFields] = Field(description="领取信息。")
+    valid_info: Optional[RequestObject[ValidInfoFields]] = Field(
+        None, description="有效期信息。"
+    )
+    ext_info: Optional[RequestObject[ExtInfoFields]] = Field(
+        None, description="扩展信息。"
+    )
+    auto_valid_info: Optional[RequestObject[AutoValidInfoFields]] = Field(
+        None, description="自动生效信息。"
+    )
 
 
 class GetCouponRequest(BaseRequest):
@@ -218,11 +271,15 @@ class UpdateCouponRequest(BaseRequest):
     name: Annotated[str, text_width(0, 20)] = Field(
         description="优惠券名称，最长 10 个中文字符。"
     )
-    promote_info: JSONObject = Field(description="推广信息。")
-    discount_info: Optional[JSONObject] = Field(None, description="优惠信息。")
-    receive_info: JSONObject = Field(description="领取信息。")
-    valid_info: JSONObject = Field(description="有效期信息。")
-    ext_info: Optional[JSONObject] = Field(None, description="扩展信息。")
+    promote_info: RequestObject[PromoteInfoFields] = Field(description="推广信息。")
+    discount_info: Optional[RequestObject[DiscountInfoFields]] = Field(
+        None, description="优惠信息。"
+    )
+    receive_info: RequestObject[ReceiveInfoFields] = Field(description="领取信息。")
+    valid_info: RequestObject[ValidInfoFields] = Field(description="有效期信息。")
+    ext_info: Optional[RequestObject[UpdateCouponExtInfoFields]] = Field(
+        None, description="扩展信息。"
+    )
 
 
 class UpdateCouponStatusRequest(BaseRequest):

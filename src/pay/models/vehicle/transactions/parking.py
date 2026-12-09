@@ -2,12 +2,33 @@ from typing import Optional
 
 from pydantic import Field
 
-from .....core.models import BaseRequest, BaseResponse, JSONObject
+from .....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
 from ._shared import (
     GetOrderParkingInfo,
     GetOrderPayer,
     GetOrderPromotionDetail,
 )
+
+
+class AmountFields(RequestFields, total=False):
+    total: Optional[int]
+    currency: Optional[str]
+
+
+class ParkingInfoFields(RequestFields, total=False):
+    parking_id: Optional[str]
+    plate_number: Optional[str]
+    plate_color: Optional[str]
+    start_time: Optional[str]
+    end_time: Optional[str]
+    parking_name: Optional[str]
+    charging_duration: Optional[int]
+    device_id: Optional[str]
 
 
 class DeductAmount(BaseResponse):
@@ -56,5 +77,7 @@ class DeductRequest(BaseRequest):
     goods_tag: Optional[str] = Field(None, description="订单优惠标记。")
     notify_url: str = Field(description="回调通知URL。")
     profit_sharing: Optional[str] = Field(None, description="分账标识。")
-    amount: JSONObject = Field(description="订单金额。")
-    parking_info: Optional[JSONObject] = Field(None, description="停车场景信息。")
+    amount: RequestObject[AmountFields] = Field(description="订单金额。")
+    parking_info: Optional[RequestObject[ParkingInfoFields]] = Field(
+        None, description="停车场景信息。"
+    )

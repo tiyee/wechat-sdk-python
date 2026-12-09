@@ -9,9 +9,9 @@ from ....core.models import JSONValue, StatusResponse
 class GetByUserBody(TypedDict, total=False):
     """批量获取客户详情的 JSON 业务字段。"""
 
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
-    cursor: JSONValue
-    limit: JSONValue
+    user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
+    cursor: str
+    limit: int
 
 
 class GetByUserResponse(StatusResponse):

@@ -5,6 +5,7 @@ from ...core.models import StatusResponse
 from ...core.request import renamed_keywords
 from ...core.responses import response_parser
 from ..models.menu import CreateBody
+from ..models.query import AgentIdParams
 from . import WorkAPI
 
 
@@ -29,7 +30,7 @@ class MenuAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/menu/create",
-            params={"agentid": agent_id},
+            params=AgentIdParams(agent_id=agent_id).to_payload(),
             json=self._checked_body(CreateBody, fields),
             result_processor=response_parser(StatusResponse),
         )
@@ -50,7 +51,7 @@ class MenuAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/menu/delete",
-            params={"agentid": agent_id},
+            params=AgentIdParams(agent_id=agent_id).to_payload(),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
@@ -71,6 +72,6 @@ class MenuAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/menu/get",
-            params={"agentid": agent_id},
+            params=AgentIdParams(agent_id=agent_id).to_payload(),
             result_processor=response_parser(StatusResponse),
         )

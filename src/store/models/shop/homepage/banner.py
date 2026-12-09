@@ -6,9 +6,43 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
+
+
+class SubmitBannerApplyBannerBannerBannerFields(RequestFields, total=False):
+    img_url: Optional[str]
+    title: Optional[str]
+    description: Optional[str]
+
+
+class ProductFields(RequestFields, total=False):
+    product_id: Optional[JSONNumber]
+
+
+class FinderFields(RequestFields, total=False):
+    finder_user_name: Optional[str]
+    feed_id: Optional[str]
+
+
+class OfficialAccountFields(RequestFields, total=False):
+    url: Optional[str]
+
+
+class SubmitBannerApplyBannerBannerFields(RequestFields, total=False):
+    banner: Optional[SubmitBannerApplyBannerBannerBannerFields]
+    type: Optional[JSONNumber]
+    product: Optional[ProductFields]
+    finder: Optional[FinderFields]
+    official_account: Optional[OfficialAccountFields]
+
+
+class BannerFields(RequestFields, total=False):
+    banner: Optional[list[SubmitBannerApplyBannerBannerFields]]
+    scale: Optional[JSONNumber]
+    title: Optional[str]
 
 
 class SubmitBannerApplyResponse(BaseResponse):
@@ -86,7 +120,7 @@ class GetBannerResponse(BaseResponse):
 
 
 class SubmitBannerApplyRequest(BaseRequest):
-    banner: JSONObject = Field(description="精选展示位。")
+    banner: RequestObject[BannerFields] = Field(description="精选展示位。")
 
 
 class CancelBannerApplyRequest(BaseRequest):

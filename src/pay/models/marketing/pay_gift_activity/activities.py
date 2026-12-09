@@ -1,8 +1,8 @@
-from typing import List, Optional
+from typing import Optional
 
 from pydantic import Field
 
-from .....core.models import BaseRequest, BaseResponse, JSONValue
+from .....core.models import BaseRequest, BaseResponse
 
 
 class GetActivitiesParams(BaseRequest):
@@ -211,10 +211,10 @@ class DeleteMerchantsResponse(BaseResponse):
 
 
 class AddMerchantsRequest(BaseRequest):
-    merchant_id_list: List[JSONValue] = Field(description="添加的发券商户号。")
+    merchant_id_list: list[str] = Field(description="添加的发券商户号。")
     add_request_no: str = Field(description="请求业务单据号。")
 
 
 class DeleteMerchantsRequest(BaseRequest):
-    merchant_id_list: List[JSONValue] = Field(description="删除的发券商户号。")
+    merchant_id_list: list[str] = Field(description="删除的发券商户号。")
     delete_request_no: str = Field(description="请求业务单据号。")

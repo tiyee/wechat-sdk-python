@@ -6,7 +6,7 @@ from ....core.request import validate_request
 from ....core.responses import response_parser
 from ..._resource import fields
 from .._resource import DecodedT, ResultT, V2Resource
-from ..models.pay_itil import ReportResponse
+from ..models.pay_itil import ReportRequest, ReportResponse
 
 
 class PayItilAPI(V2Resource):
@@ -86,5 +86,6 @@ class PayItilAPI(V2Resource):
             fields(
                 interface_url=interface_url, user_ip=user_ip, trades=trades, **options
             ),
+            request_model=ReportRequest,
             default_processor=response_parser(ReportResponse),
         )

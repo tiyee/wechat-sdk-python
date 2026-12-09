@@ -2,10 +2,12 @@ from typing import Optional, Union
 
 from .....core.request import renamed_keywords
 from .....core.responses import response_parser
-from ..._resource import V2Resource, xml_positive_int
+from ..._resource import V2Resource
 from ...models.mm_pay_mkt_transfers.promotion import (
     EmployeePaymentQueryResponse,
     EmployeePaymentResponse,
+    PayWwSpTransToPocketRequest,
+    QueryWwSpTransToPocketRequest,
 )
 
 
@@ -60,23 +62,6 @@ class PromotionAPI(V2Resource):
 
         https://developer.work.weixin.qq.com/document/path/90278
         """
-        xml_positive_int(amount, "amount")
-        if check_name not in ("FORCE_CHECK", "NO_CHECK"):
-            raise ValueError("check_name must be FORCE_CHECK or NO_CHECK")
-        if check_name == "FORCE_CHECK" and not (
-            isinstance(re_user_name, str) and re_user_name.strip()
-        ):
-            raise ValueError("re_user_name is required for FORCE_CHECK")
-        if ww_msg_type not in ("NORMAL_MSG", "APPROVAL_MSG"):
-            raise ValueError("ww_msg_type must be NORMAL_MSG or APPROVAL_MSG")
-        if ww_msg_type == "APPROVAL_MSG":
-            if not (approval_number and str(approval_number).strip()):
-                raise ValueError("approval_number is required for APPROVAL_MSG")
-            if (
-                approval_type is None
-                or xml_positive_int(approval_type, "approval_type") != 1
-            ):
-                raise ValueError("approval_type must be 1 for APPROVAL_MSG")
         return self._call(
             "/mmpaymkttransfers/promotion/paywwsptrans2pocket",
             dict(
@@ -93,6 +78,7 @@ class PromotionAPI(V2Resource):
                 approval_type=approval_type,
                 **options,
             ),
+            request_model=PayWwSpTransToPocketRequest,
             default_processor=response_parser(EmployeePaymentResponse),
         )
 
@@ -113,6 +99,7 @@ class PromotionAPI(V2Resource):
         return self._call(
             "/mmpaymkttransfers/promotion/querywwsptrans2pocket",
             {"partner_trade_no": partner_trade_no},
+            request_model=QueryWwSpTransToPocketRequest,
             default_processor=response_parser(EmployeePaymentQueryResponse),
         )
 

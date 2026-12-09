@@ -12,6 +12,13 @@ import httpx
 from ..core import TokenStore
 from ..core.request import renamed_keywords, validate_request
 from ._session import WorkSession
+from .models.credentials import (
+    BotTokenRequest,
+    CorpAuthorizationRequest,
+    DeviceTokenRequest,
+    ModelTokenRequest,
+    SuiteTokenRequest,
+)
 
 Ticket = Union[str, Callable[[], str]]
 
@@ -186,17 +193,17 @@ class WorkThirdPartyClient(WorkSession):
         self.auth_corp_id = value
 
     def _suite_credentials(self):
-        return {
-            "suite_id": self._require_credential("suite_id"),
-            "suite_secret": self._require_credential("suite_secret"),
-            "suite_ticket": _current_ticket(self.suite_ticket),
-        }
+        return SuiteTokenRequest(
+            suite_id=self._require_credential("suite_id"),
+            suite_secret=self._require_credential("suite_secret"),
+            suite_ticket=_current_ticket(self.suite_ticket),
+        ).to_payload()
 
     def _corp_authorization(self):
-        return {
-            "auth_corpid": self._require_credential("auth_corp_id"),
-            "permanent_code": self._require_credential("permanent_code"),
-        }
+        return CorpAuthorizationRequest(
+            auth_corp_id=self._require_credential("auth_corp_id"),
+            permanent_code=self._require_credential("permanent_code"),
+        ).to_payload()
 
     def _fetch_suite_token(self, *, asynchronous=False):
         if asynchronous:
@@ -370,12 +377,9 @@ class WorkBotClient(WorkSession):
         signature = hashlib.sha256(
             f"{secret}{bot_id}{timestamp}{nonce}".encode()
         ).hexdigest()
-        return {
-            "bot_id": bot_id,
-            "time": timestamp,
-            "nonce": nonce,
-            "signature": signature,
-        }
+        return BotTokenRequest(
+            bot_id=bot_id, time=timestamp, nonce=nonce, signature=signature
+        ).to_payload()
 
     def _fetch_bot_token(self, *, asynchronous=False):
         if asynchronous:
@@ -415,17 +419,17 @@ class WorkHardwareClient(WorkSession):
         super().__init__(**options)
 
     def _model_credentials(self):
-        return {
-            "model_id": self._require_credential("model_id"),
-            "model_secret": self._require_credential("model_secret"),
-            "model_ticket": _current_ticket(self.model_ticket),
-        }
+        return ModelTokenRequest(
+            model_id=self._require_credential("model_id"),
+            model_secret=self._require_credential("model_secret"),
+            model_ticket=_current_ticket(self.model_ticket),
+        ).to_payload()
 
     def _device_credentials(self):
-        return {
-            "device_sn": self._require_credential("device_sn"),
-            "device_secret": self._require_credential("device_secret"),
-        }
+        return DeviceTokenRequest(
+            device_sn=self._require_credential("device_sn"),
+            device_secret=self._require_credential("device_secret"),
+        ).to_payload()
 
     def _fetch_model_token(self, *, asynchronous=False):
         if asynchronous:

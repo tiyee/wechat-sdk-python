@@ -7,9 +7,21 @@ from ...core.models import (
     BaseResponse,
     JSONNumber,
     JSONObject,
-    JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ...core.models import StatusResponse as StatusResponse
+
+
+class DeviceListFields(RequestFields, total=False):
+    model_id: Optional[str]
+    sn: Optional[str]
+    active_number: Optional[JSONNumber]
+
+
+class AddIotGroupDeviceDeviceListFields(RequestFields, total=False):
+    model_id: Optional[str]
+    sn: Optional[str]
 
 
 class ActiveLicenseDeviceDeviceList(BaseResponse):
@@ -103,7 +115,9 @@ class RemoveIotGroupDeviceResponse(BaseResponse):
 
 
 class ActiveLicenseDeviceRequest(BaseRequest):
-    device_list: List[JSONObject] = Field(description="待激活的设备列表。")
+    device_list: List[RequestObject[DeviceListFields]] = Field(
+        description="待激活的设备列表。"
+    )
     pkg_type: int = Field(
         0,
         description="资源包类型，0：测试体验包（默认），1：A 类设备，2：B 类设备，3：C 类设备，4：D 类设备，5：E类设备。",
@@ -112,7 +126,9 @@ class ActiveLicenseDeviceRequest(BaseRequest):
 
 class AddIotGroupDeviceRequest(BaseRequest):
     group_id: str = Field(description="设备组的唯一标识。")
-    device_list: List[JSONObject] = Field(description="设备列表。")
+    device_list: List[RequestObject[AddIotGroupDeviceDeviceListFields]] = Field(
+        description="设备列表。"
+    )
     force_add: Optional[bool] = Field(
         None,
         description="是否强制更新设备列表，等于 true 时将已存在其它设备组中的设备移除并添加到当前设备组，慎用。",
@@ -129,7 +145,9 @@ class GetIotGroupInfoRequest(BaseRequest):
 
 
 class GetLicenseDeviceInfoRequest(BaseRequest):
-    device_list: List[JSONObject] = Field(description="设备列表。")
+    device_list: List[RequestObject[AddIotGroupDeviceDeviceListFields]] = Field(
+        description="设备列表。"
+    )
 
 
 class GetLicensePkgListRequest(BaseRequest):
@@ -145,7 +163,9 @@ class GetSnTicketRequest(BaseRequest):
 
 class RemoveIotGroupDeviceRequest(BaseRequest):
     group_id: str = Field(description="设备组的唯一标识。")
-    device_list: List[JSONObject] = Field(description="设备列表。")
+    device_list: List[RequestObject[AddIotGroupDeviceDeviceListFields]] = Field(
+        description="设备列表。"
+    )
 
 
 class SendHardwareDeviceMessageRequest(BaseRequest):
@@ -154,7 +174,7 @@ class SendHardwareDeviceMessageRequest(BaseRequest):
     page: Optional[str] = Field(
         None, description="点击模板卡片后的跳转页面，仅限本小程序内的页面。"
     )
-    to_open_id_list: List[JSONValue] = Field(
+    to_open_id_list: list[str] = Field(
         alias="to_openid_list", description="接收者（用户）的 openid 列表。"
     )
     mini_program_state: Optional[str] = Field(

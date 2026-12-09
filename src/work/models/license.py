@@ -10,24 +10,24 @@ from ...core.models import StatusResponse as StatusResponse
 class ActiveAccountBody(TypedDict, total=False):
     """激活账号的 JSON 业务字段。"""
 
-    active_code: Required[JSONValue]
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    active_code: Required[str]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class ActiveAccountByTypeBody(TypedDict, total=False):
     """指定账号类型激活的 JSON 业务字段。"""
 
-    type: Required[JSONValue]
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    type: Required[int]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class BatchActiveAccountBody(TypedDict, total=False):
     """批量激活账号的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    active_list: Required[list[JSONValue]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    active_list: Required[list[JSONObject]]
 
 
 class BatchActiveAccountResponse(StatusResponse):
@@ -39,8 +39,8 @@ class BatchActiveAccountResponse(StatusResponse):
 class BatchGetActiveInfoByCodeBody(TypedDict, total=False):
     """批量获取激活码详情的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    active_code_list: Required[list[JSONValue]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    active_code_list: Required[list[str]]
 
 
 class BatchGetActiveInfoByCodeResponse(StatusResponse):
@@ -53,10 +53,10 @@ class BatchGetActiveInfoByCodeResponse(StatusResponse):
 class BatchShareActiveCodeBody(TypedDict, total=False):
     """分配激活码给下游/下级企业的 JSON 业务字段。"""
 
-    from_corp_id: Required[Annotated[JSONValue, Field(alias="from_corpid")]]
-    to_corp_id: Required[Annotated[JSONValue, Field(alias="to_corpid")]]
-    share_list: Required[list[JSONValue]]
-    corp_link_type: JSONValue
+    from_corp_id: Required[Annotated[str, Field(alias="from_corpid")]]
+    to_corp_id: Required[Annotated[str, Field(alias="to_corpid")]]
+    share_list: Required[list[JSONObject]]
+    corp_link_type: int
 
 
 class BatchShareActiveCodeResponse(StatusResponse):
@@ -68,8 +68,8 @@ class BatchShareActiveCodeResponse(StatusResponse):
 class BatchTransferLicenseBody(TypedDict, total=False):
     """账号继承的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    transfer_list: Required[list[JSONValue]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    transfer_list: Required[list[JSONObject]]
 
 
 class BatchTransferLicenseResponse(StatusResponse):
@@ -81,15 +81,15 @@ class BatchTransferLicenseResponse(StatusResponse):
 class CancelOrderBody(TypedDict, total=False):
     """取消订单的 JSON 业务字段。"""
 
-    order_id: Required[JSONValue]
-    corp_id: Annotated[JSONValue, Field(alias="corpid")]
+    order_id: Required[str]
+    corp_id: Annotated[str, Field(alias="corpid")]
 
 
 class CreateNewOrderBody(TypedDict, total=False):
     """下单购买账号的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    buyer_user_id: Required[Annotated[JSONValue, Field(alias="buyer_userid")]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    buyer_user_id: Required[Annotated[str, Field(alias="buyer_userid")]]
     account_count: Required[JSONObject]
     account_duration: Required[JSONObject]
 
@@ -97,8 +97,8 @@ class CreateNewOrderBody(TypedDict, total=False):
 class CreateNewOrderJobBody(TypedDict, total=False):
     """创建多企业新购任务的 JSON 业务字段。"""
 
-    buy_list: Required[list[JSONValue]]
-    job_id: Annotated[JSONValue, Field(alias="jobid")]
+    buy_list: Required[list[JSONObject]]
+    job_id: Annotated[str, Field(alias="jobid")]
 
 
 class CreateNewOrderJobResponse(StatusResponse):
@@ -123,9 +123,9 @@ class CreateNewOrderResponse(StatusResponse):
 class CreateRenewOrderJobBody(TypedDict, total=False):
     """创建续期任务的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    account_list: Required[list[JSONValue]]
-    job_id: Annotated[JSONValue, Field(alias="jobid")]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    account_list: Required[list[JSONObject]]
+    job_id: Annotated[str, Field(alias="jobid")]
 
 
 class CreateRenewOrderJobResponse(StatusResponse):
@@ -142,8 +142,8 @@ class CreateRenewOrderJobResponse(StatusResponse):
 class GetActiveInfoByCodeBody(TypedDict, total=False):
     """获取激活码详情的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    active_code: Required[JSONValue]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    active_code: Required[str]
 
 
 class GetActiveInfoByCodeResponse(StatusResponse):
@@ -155,8 +155,8 @@ class GetActiveInfoByCodeResponse(StatusResponse):
 class GetActiveInfoByUserBody(TypedDict, total=False):
     """获取成员的激活详情的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetActiveInfoByUserResponse(StatusResponse):
@@ -171,9 +171,9 @@ class GetActiveInfoByUserResponse(StatusResponse):
 class GetAppLicenseInfoBody(TypedDict, total=False):
     """获取应用的接口许可状态的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    suite_id: Required[JSONValue]
-    app_id: Annotated[JSONValue, Field(alias="appid")]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    suite_id: Required[str]
+    app_id: Annotated[int, Field(alias="appid")]
 
 
 class GetAppLicenseInfoResponse(StatusResponse):
@@ -187,7 +187,7 @@ class GetAppLicenseInfoResponse(StatusResponse):
 class GetAutoActiveStatusBody(TypedDict, total=False):
     """查询企业的许可自动激活状态的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
 
 
 class GetAutoActiveStatusResponse(StatusResponse):
@@ -199,7 +199,7 @@ class GetAutoActiveStatusResponse(StatusResponse):
 class GetOrderBody(TypedDict, total=False):
     """获取订单详情的 JSON 业务字段。"""
 
-    order_id: Required[JSONValue]
+    order_id: Required[str]
 
 
 class GetOrderResponse(StatusResponse):
@@ -211,9 +211,9 @@ class GetOrderResponse(StatusResponse):
 class GetUnionOrderBody(TypedDict, total=False):
     """获取多企业订单详情的 JSON 业务字段。"""
 
-    order_id: Required[JSONValue]
-    limit: JSONValue
-    cursor: JSONValue
+    order_id: Required[str]
+    limit: int
+    cursor: str
 
 
 class GetUnionOrderResponse(StatusResponse):
@@ -232,9 +232,9 @@ class GetUnionOrderResponse(StatusResponse):
 class ListActivedAccountBody(TypedDict, total=False):
     """获取企业的账号列表的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    limit: JSONValue
-    cursor: JSONValue
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    limit: int
+    cursor: str
 
 
 class ListActivedAccountResponse(StatusResponse):
@@ -253,9 +253,9 @@ class ListActivedAccountResponse(StatusResponse):
 class ListOrderAccountBody(TypedDict, total=False):
     """获取订单中的账号列表的 JSON 业务字段。"""
 
-    order_id: Required[JSONValue]
-    limit: JSONValue
-    cursor: JSONValue
+    order_id: Required[str]
+    limit: int
+    cursor: str
 
 
 class ListOrderAccountResponse(StatusResponse):
@@ -271,11 +271,11 @@ class ListOrderAccountResponse(StatusResponse):
 class ListOrderBody(TypedDict, total=False):
     """获取订单列表的 JSON 业务字段。"""
 
-    corp_id: Annotated[JSONValue, Field(alias="corpid")]
-    start_time: JSONValue
-    end_time: JSONValue
-    cursor: JSONValue
-    limit: JSONValue
+    corp_id: Annotated[str, Field(alias="corpid")]
+    start_time: int
+    end_time: int
+    cursor: str
+    limit: int
 
 
 class ListOrderResponse(StatusResponse):
@@ -291,7 +291,7 @@ class ListOrderResponse(StatusResponse):
 class NewOrderJobResultBody(TypedDict, total=False):
     """获取多企业新购订单提交结果的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
 
 
 class NewOrderJobResultResponse(StatusResponse):
@@ -305,7 +305,7 @@ class NewOrderJobResultResponse(StatusResponse):
 class PayJobResultBody(TypedDict, total=False):
     """获取订单支付结果的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
 
 
 class PayJobResultResponse(StatusResponse):
@@ -320,22 +320,22 @@ class PayJobResultResponse(StatusResponse):
 class SetAutoActiveStatusBody(TypedDict, total=False):
     """设置企业的许可自动激活状态的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    auto_active_status: Required[JSONValue]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    auto_active_status: Required[int]
 
 
 class SubmitNewOrderJobBody(TypedDict, total=False):
     """提交多企业新购订单的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
-    buyer_user_id: Required[Annotated[JSONValue, Field(alias="buyer_userid")]]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
+    buyer_user_id: Required[Annotated[str, Field(alias="buyer_userid")]]
 
 
 class SubmitOrderJobBody(TypedDict, total=False):
     """提交续期订单的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
-    buyer_user_id: Required[Annotated[JSONValue, Field(alias="buyer_userid")]]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
+    buyer_user_id: Required[Annotated[str, Field(alias="buyer_userid")]]
     account_duration: Required[JSONObject]
 
 
@@ -348,8 +348,8 @@ class SubmitOrderJobResponse(StatusResponse):
 class SubmitPayJobBody(TypedDict, total=False):
     """提交余额支付订单任务的 JSON 业务字段。"""
 
-    payer_user_id: Required[Annotated[JSONValue, Field(alias="payer_userid")]]
-    order_id: Required[JSONValue]
+    payer_user_id: Required[Annotated[str, Field(alias="payer_userid")]]
+    order_id: Required[str]
 
 
 class SubmitPayJobResponse(StatusResponse):
@@ -361,7 +361,7 @@ class SubmitPayJobResponse(StatusResponse):
 class SupportPolicyQueryBody(TypedDict, total=False):
     """民生优惠条件查询的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
 
 
 class SupportPolicyQueryResponse(StatusResponse):

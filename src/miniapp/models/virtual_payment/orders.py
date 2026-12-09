@@ -6,7 +6,6 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONValue,
 )
 from ....core.models import StatusResponse as StatusResponse
 
@@ -172,7 +171,7 @@ class QueryOrderRequest(BaseRequest):
 
 
 class QueryOrderIdByIosOrderRequest(BaseRequest):
-    ios_order_id: JSONValue = Field(description="ios 订单侧订单号。")
+    ios_order_id: str = Field(min_length=1, description="ios 订单侧订单号。")
 
 
 class QueryUserBalanceRequest(BaseRequest):

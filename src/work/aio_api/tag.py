@@ -4,6 +4,7 @@ from typing_extensions import Unpack
 from ...core.models import StatusResponse
 from ...core.request import renamed_keywords
 from ...core.responses import response_parser
+from ..models.query import TagIdParams
 from ..models.tag import (
     AddTagUsersBody,
     CreateBody,
@@ -74,7 +75,7 @@ class TagAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/tag/delete",
-            params={"tagid": tag_id},
+            params=TagIdParams(tag_id=tag_id).to_payload(),
             allow_retry=False,
             result_processor=response_parser(StatusResponse),
         )
@@ -116,7 +117,7 @@ class TagAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/tag/get",
-            params={"tagid": tag_id},
+            params=TagIdParams(tag_id=tag_id).to_payload(),
             result_processor=response_parser(GetResponse),
         )
 

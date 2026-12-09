@@ -10,15 +10,15 @@ from ....core.models import StatusResponse as StatusResponse
 class CancelBody(TypedDict, total=False):
     """取消预约会议的 JSON 业务字段。"""
 
-    meeting_id: Required[Annotated[JSONValue, Field(alias="meetingid")]]
-    sub_meeting_id: Annotated[JSONValue, Field(alias="sub_meetingid")]
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
+    sub_meeting_id: Annotated[str, Field(alias="sub_meetingid")]
 
 
 class CheckDeviceInMeetingBody(TypedDict, total=False):
     """获取成员设备是否入会的 JSON 业务字段。"""
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
-    instance_id_list: list[JSONValue]
+    instance_id_list: list[int]
     meeting_id_list: Required[Annotated[list[str], Field(alias="meetingid_list")]]
 
 
@@ -31,18 +31,18 @@ class CheckDeviceInMeetingResponse(StatusResponse):
 class CreateBody(TypedDict, total=False):
     """创建预约会议的 JSON 业务字段。"""
 
-    admin_user_id: Required[Annotated[JSONValue, Field(alias="admin_userid")]]
-    title: Required[JSONValue]
-    meeting_start: JSONValue
-    meeting_duration: JSONValue
-    description: JSONValue
-    location: JSONValue
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
+    admin_user_id: Required[Annotated[str, Field(alias="admin_userid")]]
+    title: Required[str]
+    meeting_start: int
+    meeting_duration: int
+    description: str
+    location: str
+    agent_id: Annotated[int, Field(alias="agentid")]
     invitees: JSONObject
     settings: JSONObject
-    cal_id: JSONValue
+    cal_id: str
     reminders: JSONObject
-    guests: JSONValue
+    guests: list[JSONObject]
 
 
 class CreateCustomerShortUrlBody(TypedDict, total=False):
@@ -131,9 +131,9 @@ class GetGuestsResponse(StatusResponse):
 class GetInfoBody(TypedDict, total=False):
     """获取会议详情的 JSON 业务字段。"""
 
-    meeting_id: Annotated[JSONValue, Field(alias="meetingid")]
-    meeting_code: JSONValue
-    sub_meeting_id: Annotated[JSONValue, Field(alias="sub_meetingid")]
+    meeting_id: Annotated[str, Field(alias="meetingid")]
+    meeting_code: str
+    sub_meeting_id: Annotated[str, Field(alias="sub_meetingid")]
 
 
 class GetInfoResponse(StatusResponse):
@@ -270,15 +270,15 @@ class SetInviteesBody(TypedDict, total=False):
 class UpdateBody(TypedDict, total=False):
     """修改预约会议的 JSON 业务字段。"""
 
-    meeting_id: Required[Annotated[JSONValue, Field(alias="meetingid")]]
-    title: JSONValue
-    meeting_start: JSONValue
-    meeting_duration: JSONValue
-    description: JSONValue
-    location: JSONValue
+    meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
+    title: str
+    meeting_start: int
+    meeting_duration: int
+    description: str
+    location: str
     invitees: JSONObject
     settings: JSONObject
-    cal_id: JSONValue
+    cal_id: str
     reminders: JSONObject
 
 

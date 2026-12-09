@@ -6,9 +6,62 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
+
+
+class SellingPriceRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class MonthlySalesRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class ServiceFeeRateRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class CommissionRateRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class PromoteTimeRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class ShopScoreRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class GoodEvaluationRatioRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class SpuItemConditionFields(RequestFields, total=False):
+    selling_price_range: Optional[SellingPriceRangeFields]
+    monthly_sales_range: Optional[MonthlySalesRangeFields]
+    flags: Optional[list[JSONValue]]
+    service_fee_rate_range: Optional[ServiceFeeRateRangeFields]
+    commission_rate_range: Optional[CommissionRateRangeFields]
+    promote_time_range: Optional[PromoteTimeRangeFields]
+    shop_score_range: Optional[ShopScoreRangeFields]
+    good_evaluation_ratio_range: Optional[GoodEvaluationRatioRangeFields]
+
+
+class CategoryFields(RequestFields, total=False):
+    category_id: Optional[JSONNumber]
+    category_name: Optional[str]
 
 
 class GetProductPromotionLinkInfoResponse(BaseResponse):
@@ -309,8 +362,10 @@ class GetPromoteProductListRequest(BaseRequest):
         None,
         description="商品的计划类型 1：定向计划 2：公开计划 3: 机构定向计划 4: 机构普通计划。",
     )
-    spu_item_condition: Optional[JSONObject] = Field(None, description="商品查询条件。")
-    category: Optional[JSONObject] = Field(
+    spu_item_condition: Optional[RequestObject[SpuItemConditionFields]] = Field(
+        None, description="商品查询条件。"
+    )
+    category: Optional[RequestObject[CategoryFields]] = Field(
         None, description="商品类目查询条件（定向计划不支持）。"
     )
     keyword: Optional[str] = Field(None, description="搜索关键词。")

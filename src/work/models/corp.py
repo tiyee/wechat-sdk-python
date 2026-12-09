@@ -24,9 +24,9 @@ class GetOpenIdMigrationResponse(StatusResponse):
 class GetApprovalDataBody(TypedDict, total=False):
     """获取审批数据（旧）的 JSON 业务字段。"""
 
-    start_time: Required[Annotated[JSONValue, Field(alias="starttime")]]
-    end_time: Required[Annotated[JSONValue, Field(alias="endtime")]]
-    next_sp_num: Annotated[JSONValue, Field(alias="next_spnum")]
+    start_time: Required[Annotated[int, Field(alias="starttime")]]
+    end_time: Required[Annotated[int, Field(alias="endtime")]]
+    next_sp_num: Annotated[int, Field(alias="next_spnum")]
 
 
 class GetApprovalDataResponse(StatusResponse):
@@ -46,7 +46,7 @@ class GetApprovalDataResponse(StatusResponse):
 class GetOpenApprovalDataBody(TypedDict, total=False):
     """查询应用审批单的当前状态的 JSON 业务字段。"""
 
-    third_no: Required[Annotated[JSONValue, Field(alias="thirdNo")]]
+    third_no: Required[Annotated[str, Field(alias="thirdNo")]]
 
 
 class GetOpenApprovalDataResponse(StatusResponse):
@@ -58,8 +58,8 @@ class GetOpenApprovalDataResponse(StatusResponse):
 class OpenCorpIdToCorpIdBody(TypedDict, total=False):
     """将服务商的加密企业 ID 转换为企业 ID的 JSON 业务字段。"""
 
-    open_corp_id: Annotated[JSONValue, Field(alias="open_corpid")]
-    source_agent_id: Annotated[JSONValue, Field(alias="source_agentid")]
+    open_corp_id: Annotated[str, Field(alias="open_corpid")]
+    source_agent_id: Annotated[int, Field(alias="source_agentid")]
 
 
 class OpenCorpIdToCorpIdResponse(StatusResponse):

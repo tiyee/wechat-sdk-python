@@ -4,6 +4,7 @@ from typing import Optional
 from ....core.request import JSON, validate_request
 from ....core.responses import response_parser
 from ...models.shop.kf import (
+    CosUploadForm,
     CosUploadResponse,
     SendMsgRequest,
     SendMsgResponse,
@@ -37,7 +38,7 @@ class KfAPI(StoreAPI):
             "/channels/ec/commkf/cosupload",
             "file",
             file,
-            data={"msg_type": msg_type, "open_id": open_id},
+            data=CosUploadForm(msg_type=msg_type, open_id=open_id).to_payload(),
             result_processor=self._download_response_parser(
                 CosUploadResponse, self.DOWNLOAD_HOST, "cos_url"
             ),

@@ -2,8 +2,17 @@ from typing import List, Optional, Union
 
 from pydantic import Field
 
-from .....core.models import BaseRequest, BaseResponse, JSONObject
+from .....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
 from .....core.models import StatusResponse as StatusResponse
+
+
+class FeedListFields(RequestFields, total=False):
+    export_id: Optional[str]
 
 
 class GetFeedListFeedListProductInfo(BaseResponse):
@@ -82,7 +91,9 @@ class GetFeedListRequest(BaseRequest):
 
 
 class GetFeedPromotionInfoRequest(BaseRequest):
-    feed_list: List[JSONObject] = Field(description="需要生成 token 的短视频列表信息。")
+    feed_list: List[RequestObject[FeedListFields]] = Field(
+        description="需要生成 token 的短视频列表信息。"
+    )
     mini_program_app_id: str = Field(
         alias="mini_program_appid",
         description="需要挂在的小程序 appid【需要和机构绑定】。",
@@ -119,7 +130,9 @@ class GetShopFeedPromotionInfoRequest(BaseRequest):
         alias="mini_program_appid",
         description="需要挂在的小程序 appid【需要和机构绑定】。",
     )
-    feed_list: List[JSONObject] = Field(description="需要生成 token 的短视频列表信息。")
+    feed_list: List[RequestObject[FeedListFields]] = Field(
+        description="需要生成 token 的短视频列表信息。"
+    )
     sharer_app_id: Optional[str] = Field(
         None,
         alias="sharer_appid",

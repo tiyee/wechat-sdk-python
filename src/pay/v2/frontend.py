@@ -4,6 +4,7 @@ import secrets
 import time
 from typing import Literal, Optional
 
+from ...core.request import validate_request
 from .._frontend import _query, _score_view
 from ..launch_types import Coupon, CouponLaunch, ScoreParams
 from ._resource import V2Resource
@@ -12,6 +13,7 @@ from ._resource import V2Resource
 class PayV2Frontend(V2Resource):
     BASE_URL = "https://action.weixin.qq.com/"
 
+    @validate_request
     def score_detail(
         self, *, channel: str, service_id: str, out_order_no: str
     ) -> ScoreParams:
@@ -41,6 +43,7 @@ class PayV2Frontend(V2Resource):
         values["sign"] = self.client.sign(values)
         return _score_view(channel, "wxpayScoreDetail", "pages/record/detail", values)
 
+    @validate_request
     def coupon_plugin(self, *, coupons: list[Coupon]) -> CouponLaunch:
         """接口英文名：send-coupon
 
@@ -79,6 +82,7 @@ class PayV2Frontend(V2Resource):
             "sign": self.client.sign(signing),
         }
 
+    @validate_request
     def coupon_url(
         self,
         *,

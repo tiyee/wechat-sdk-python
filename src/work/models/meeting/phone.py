@@ -3,14 +3,14 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue, StatusResponse
+from ....core.models import JSONObject, StatusResponse
 
 
 class CallOutBody(TypedDict, total=False):
     """批量外呼的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    phone_numbers: Required[list[JSONValue]]
+    phone_numbers: Required[list[JSONObject]]
 
 
 class CallOutResponse(StatusResponse):

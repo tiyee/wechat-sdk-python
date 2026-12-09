@@ -14,6 +14,17 @@ from .....core.models import (
 from .....core.models import StatusResponse as StatusResponse
 
 
+class AccountInfoFields(RequestFields, total=False):
+    bank_account_type: Optional[str]
+    account_bank: Optional[str]
+    bank_address_code: Optional[str]
+    bank_branch_id: Optional[str]
+    bank_name: Optional[str]
+    account_number: Optional[str]
+    account_bank4show: Optional[str]
+    account_name: Optional[str]
+
+
 class OrderFlowPagination(RequestFields, total=False):
     limit: Optional[Annotated[int, Field(le=100)]]
 
@@ -326,7 +337,7 @@ class GetWithdrawListRequest(BaseRequest):
 
 
 class SetBankAcctRequest(BaseRequest):
-    account_info: JSONObject = Field(description="账号信息。")
+    account_info: RequestObject[AccountInfoFields] = Field(description="账号信息。")
 
 
 class SubmitWithdrawRequest(BaseRequest):

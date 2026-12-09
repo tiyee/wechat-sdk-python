@@ -3,6 +3,11 @@ from typing import Optional
 from pydantic import Field
 
 from .....core.models import BaseResponse
+from .._request import V2Request
+
+
+class GetOpenIdRequest(V2Request):
+    auth_code: str = Field(min_length=1, description="付款码。")
 
 
 class GetOpenIDResponse(BaseResponse):

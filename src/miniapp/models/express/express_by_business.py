@@ -6,12 +6,41 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     RequestFields,
     RequestObject,
     max_utf8_bytes,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class DetailListFields(RequestFields, total=False):
+    goods_name: Optional[str]
+    goods_img_url: Optional[str]
+    goods_desc: Optional[str]
+
+
+class ShopFields(RequestFields, total=False):
+    wxa_path: Optional[str]
+    img_url: Optional[str]
+    goods_name: Optional[str]
+    goods_count: Optional[JSONNumber]
+    detail_list: Optional[DetailListFields]
+
+
+class InsuredFields(RequestFields, total=False):
+    use_insured: Optional[JSONNumber]
+    insured_value: Optional[JSONNumber]
+
+
+class ServiceFields(RequestFields, total=False):
+    service_type: Optional[JSONNumber]
+    service_name: Optional[str]
+
+
+class OrderListFields(RequestFields, total=False):
+    order_id: Optional[str]
+    delivery_id: Optional[str]
+    waybill_id: Optional[str]
 
 
 class WaybillAddress(RequestFields, total=False):
@@ -203,9 +232,11 @@ class AddOrderRequest(BaseRequest):
     cargo: RequestObject[WaybillCargo] = Field(
         description="包裹信息，将传递给快递公司。"
     )
-    shop: JSONObject = Field(description="商品信息，会展示到物流服务通知和电子面单中。")
-    insured: JSONObject = Field(description="保价信息。")
-    service: JSONObject = Field(description="服务类型。")
+    shop: RequestObject[ShopFields] = Field(
+        description="商品信息，会展示到物流服务通知和电子面单中。"
+    )
+    insured: RequestObject[InsuredFields] = Field(description="保价信息。")
+    service: RequestObject[ServiceFields] = Field(description="服务类型。")
     expect_time: Optional[int] = Field(
         None, description="Unix 时间戳, 单位秒，顺丰必须传。"
     )
@@ -222,7 +253,7 @@ class AddOrderRequest(BaseRequest):
 
 
 class BatchGetOrderRequest(BaseRequest):
-    order_list: List[JSONObject] = Field(
+    order_list: List[RequestObject[OrderListFields]] = Field(
         max_length=100, description="订单列表, 最多不能超过100个。"
     )
 

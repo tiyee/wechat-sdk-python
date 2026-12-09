@@ -5,8 +5,10 @@ from pydantic import Field
 from .....core.models import (
     BaseRequest,
     BaseResponse,
+    JSONNumber,
     JSONObject,
     JSONValue,
+    RequestFields,
     RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
@@ -14,6 +16,35 @@ from ..._shared import ProductSkuFields
 from ._shared import (
     GetGiftProductProductAttrs,
 )
+
+
+class DescInfoFields(RequestFields, total=False):
+    desc: Optional[str]
+    imgs: Optional[list[JSONValue]]
+
+
+class CatsV2Fields(RequestFields, total=False):
+    cat_id: Optional[str]
+
+
+class ValueDetailListFields(RequestFields, total=False):
+    attr_value_id: Optional[JSONNumber]
+    attr_value_name: Optional[str]
+    percent: Optional[str]
+
+
+class AttrsFields(RequestFields, total=False):
+    attr_key: Optional[str]
+    attr_value: Optional[str]
+    attr_id: Optional[JSONNumber]
+    attr_value_id_list: Optional[list[JSONNumber]]
+    value_detail_list: Optional[list[ValueDetailListFields]]
+    input_form: Optional[JSONNumber]
+
+
+class SkusFields(RequestFields, total=False):
+    sku_id: Optional[str]
+    stock_num: Optional[JSONNumber]
 
 
 class AddGiftProductData(BaseResponse):
@@ -152,9 +183,13 @@ class AddGiftProductRequest(BaseRequest):
         max_length=9,
         description="主图，多张，列表，最少 3 张（食品饮料和生鲜类目非卖商品最少 4 张），最多 9 张。",
     )
-    desc_info: Optional[JSONObject] = Field(None, description="商品详情描述。")
-    cats_v2: List[JSONObject] = Field(description="非卖商品类目，新类目树结构。")
-    attrs: Optional[List[JSONObject]] = Field(
+    desc_info: Optional[RequestObject[DescInfoFields]] = Field(
+        None, description="商品详情描述。"
+    )
+    cats_v2: List[RequestObject[CatsV2Fields]] = Field(
+        description="非卖商品类目，新类目树结构。"
+    )
+    attrs: Optional[List[RequestObject[AttrsFields]]] = Field(
         None,
         description="非卖商品参数，部分类目有必填的参数，具体参考文档获取类目信息中的字段 attr.product_attr_list[].is_required。",
     )
@@ -187,7 +222,7 @@ class UpdateGiftProductRequest(BaseRequest):
         max_length=9,
         description="主图，多张，列表，最少3张（食品饮料和生鲜类目非卖商品最少4张），最多9张。",
     )
-    attrs: Optional[List[JSONObject]] = Field(
+    attrs: Optional[List[RequestObject[AttrsFields]]] = Field(
         None,
         description="非卖商品参数，部分类目有必填的参数，具体参考文档获取类目信息中的字段attr.product_attr_list[].is_required。",
     )
@@ -197,7 +232,9 @@ class UpdateGiftProductRequest(BaseRequest):
     listing: Optional[int] = Field(
         0, description="添加完成后是否立即上架。1:是；0:否；默认0。"
     )
-    cats_v2: List[JSONObject] = Field(description="非卖商品类目，新类目树结构。")
+    cats_v2: List[RequestObject[CatsV2Fields]] = Field(
+        description="非卖商品类目，新类目树结构。"
+    )
     spu_code: Optional[str] = Field(None, description="商家自定义的非卖商品编码。")
     brand_id: Optional[str] = Field(None, description="品牌id，无品牌为“2100000000”。")
     desc_info: Optional[JSONObject] = Field(None, description="商品详情描述。")
@@ -205,7 +242,7 @@ class UpdateGiftProductRequest(BaseRequest):
 
 class SetProductAsGiftRequest(BaseRequest):
     product_id: str = Field(description="设置为原始商品 ID。")
-    skus: List[JSONObject] = Field(description="赠品 SKU 列表。")
+    skus: List[RequestObject[SkusFields]] = Field(description="赠品 SKU 列表。")
 
 
 class GetGiftProductRequest(BaseRequest):

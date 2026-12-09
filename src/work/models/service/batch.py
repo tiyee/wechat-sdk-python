@@ -22,10 +22,8 @@ class GetResultResponse(StatusResponse):
 class UserIdToOpenUserIdBody(TypedDict, total=False):
     """批量将成员 userid 转为服务商的 open_userid的 JSON 业务字段。"""
 
-    open_user_id_list: Required[
-        Annotated[list[JSONValue], Field(alias="open_userid_list")]
-    ]
-    source_bot_id: Required[Annotated[JSONValue, Field(alias="source_botid")]]
+    open_user_id_list: Required[Annotated[list[str], Field(alias="open_userid_list")]]
+    source_bot_id: Required[Annotated[str, Field(alias="source_botid")]]
 
 
 class UserIdToOpenUserIdResponse(StatusResponse):

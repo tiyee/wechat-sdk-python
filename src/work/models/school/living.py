@@ -15,8 +15,8 @@ class GetLivingInfoResponse(StatusResponse):
 class GetUnwatchStatBody(TypedDict, total=False):
     """获取未观看直播统计的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
-    next_key: JSONValue
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
+    next_key: str
 
 
 class GetUnwatchStatResponse(StatusResponse):
@@ -33,8 +33,8 @@ class GetUnwatchStatResponse(StatusResponse):
 class GetUnwatchStatV2Body(TypedDict, total=False):
     """获取未观看直播统计V2的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
-    next_cursor: JSONValue
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
+    next_cursor: str
 
 
 class GetUnwatchStatV2Response(StatusResponse):
@@ -51,8 +51,8 @@ class GetUnwatchStatV2Response(StatusResponse):
 class GetWatchStatBody(TypedDict, total=False):
     """获取观看直播统计的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
-    next_key: JSONValue
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
+    next_key: str
 
 
 class GetWatchStatResponse(StatusResponse):
@@ -69,8 +69,8 @@ class GetWatchStatResponse(StatusResponse):
 class GetWatchStatV2Body(TypedDict, total=False):
     """获取观看直播统计V2的 JSON 业务字段。"""
 
-    living_id: Required[Annotated[JSONValue, Field(alias="livingid")]]
-    next_cursor: JSONValue
+    living_id: Required[Annotated[str, Field(alias="livingid")]]
+    next_cursor: str
 
 
 class GetWatchStatV2Response(StatusResponse):

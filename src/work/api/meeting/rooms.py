@@ -1,6 +1,6 @@
 from typing_extensions import Unpack
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import JSONValue, StatusResponse, validate_json_object
 from ....core.responses import response_parser
 from ..._field_names import wire_body
 from ...models.meeting.rooms import (
@@ -149,7 +149,7 @@ class RoomsAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/meeting/rooms/get_inventory",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(GetInventoryResponse),
         )
 

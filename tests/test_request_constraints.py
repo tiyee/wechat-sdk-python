@@ -1,3 +1,4 @@
+import asyncio
 import json
 from inspect import signature
 from io import BytesIO
@@ -29,6 +30,11 @@ from wechat_sdk_python.store.models.shop.league.item import (
     BatchAddHeadSupplierItemRequest,
 )
 from wechat_sdk_python.store.models.shop.platform_kf import GetMchTicketListRequest
+from wechat_sdk_python.work import WorkClient
+from wechat_sdk_python.work.aio_api.department import (
+    DepartmentAPI as AsyncDepartmentAPI,
+)
+from wechat_sdk_python.work.api.department import DepartmentAPI
 
 
 @pytest.mark.parametrize(
@@ -169,3 +175,189 @@ def test_miniapp_comment_uses_snake_case_for_query_and_nested_response():
             assert result.model_dump(exclude_unset=True) == payload
 
     assert query_ids == ["c", "c"]
+
+
+@pytest.mark.parametrize("api_type", [DepartmentAPI, AsyncDepartmentAPI])
+def test_department_validates_query_body_and_json_extensions_before_http(api_type):
+    def unexpected(request):
+        pytest.fail(f"Unexpected HTTP request to {request.url.path}")
+
+    async def exercise():
+        transport = httpx.MockTransport(unexpected)
+        with httpx.Client(transport=transport) as http:
+            async with httpx.AsyncClient(transport=transport) as async_http:
+                async with WorkClient(
+                    app_id="corp",
+                    secret_id="secret",
+                    http_client=http,
+                    async_http_client=async_http,
+                ) as client:
+                    api = api_type(client)
+                    for call, kwargs, field in (
+                        (api.get, {"id": "1"}, "department_id"),
+                        (api.create, {"name": "研发", "parent_id": True}, "parentid"),
+                        (
+                            api.create,
+                            {"name": "研发", "parentid": 1, "order": "2"},
+                            "order",
+                        ),
+                        (
+                            api.update,
+                            {"id": 1, "extension": {"invalid": object()}},
+                            "invalid",
+                        ),
+                    ):
+                        with pytest.raises(ValidationError, match=field):
+                            result = call(**kwargs)
+                            if api_type is AsyncDepartmentAPI:
+                                await result
+
+    asyncio.run(exercise())
+
+
+@pytest.mark.parametrize("async_api", [False, True], ids=["sync", "async"])
+def test_advertising_report_rejects_invalid_dates_before_http(async_api):
+    from wechat_sdk_python.miniapp.aio_api.ad import AdAPI as AsyncAdAPI
+    from wechat_sdk_python.miniapp.api.ad import AdAPI
+
+    def unexpected(request):
+        pytest.fail(f"Unexpected HTTP request to {request.url.path}")
+
+    with mock_account(MiniAppClient, unexpected) as client:
+        api = (AsyncAdAPI if async_api else AdAPI)(client)
+        with pytest.raises(ValidationError, match="start_date"):
+            result = api.get_user_action_set_reports(
+                1, date_range={"start_date": "2026-02-30", "end_date": "2026-03-01"}
+            )
+            if async_api:
+                asyncio.run(result)
+
+
+def test_refund_requires_integer_amount_and_preserves_funding_account_wire_key():
+    from wechat_sdk_python.pay.models.refund.domestic.refunds import CreateRefundRequest
+
+    args = {"out_trade_no": "order", "out_refund_no": "refund"}
+    amount = {
+        "refund": 1,
+        "total": 3,
+        "currency": "CNY",
+        "from": [{"account": "AVAILABLE", "amount": 1}],
+    }
+    assert CreateRefundRequest(**args, amount=amount).to_payload()["amount"] == amount
+    for invalid, field in [
+        ({}, "refund"),
+        ({**amount, "refund": "1"}, "refund"),
+        ({**amount, "currency": "USD"}, "currency"),
+        ({**amount, "from": [{}]}, "account"),
+    ]:
+        with pytest.raises(ValidationError, match=field):
+            CreateRefundRequest(**args, amount=invalid)
+
+
+def test_partnership_query_validates_nested_filter_before_json_encoding():
+    from wechat_sdk_python.pay.models.marketing.partnerships import (
+        GetPartnershipsParams,
+    )
+
+    auth = {"business_type": "FAVOR_STOCK", "stock_id": "stock"}
+    partner = {"type": "APPID", "appid": "wx", "extension": None}
+    query = GetPartnershipsParams(partner=partner, authorized_data=auth).to_payload()
+    assert json.loads(query["partner"]) == partner
+    assert json.loads(query["authorized_data"]) == auth
+    for invalid, field in [
+        ({"type": "MERCHANT", "appid": "wx"}, "merchant_id"),
+        ({"type": "APPID", "appid": object()}, "appid"),
+    ]:
+        with pytest.raises(ValidationError, match=field):
+            GetPartnershipsParams(partner=invalid, authorized_data=auth)
+
+
+def test_customer_service_upload_validates_form_and_binary_stream():
+    from io import StringIO
+
+    from wechat_sdk_python.store import StoreClient
+    from wechat_sdk_python.store.api.shop.kf import KfAPI
+
+    def unexpected(request):
+        pytest.fail(f"Unexpected HTTP request to {request.url.path}")
+
+    with mock_account(StoreClient, unexpected) as client:
+        upload = KfAPI(client).cos_upload
+        with pytest.raises(ValidationError, match="msg_type"):
+            upload(file=BytesIO(b"data"), open_id="user", msg_type="audio")
+        with pytest.raises(ValidationError, match="file"):
+            upload(file=StringIO("data"), open_id="user", msg_type="image")
+
+
+def test_we_drive_validates_pagination_before_http():
+    from wechat_sdk_python.work.api.we_drive.we_drive import WeDriveAPI
+
+    def unexpected(request):
+        pytest.fail(f"Unexpected HTTP request to {request.url.path}")
+
+    with mock_account(WorkClient, unexpected) as client:
+        query = WeDriveAPI(client).file_list
+        for limit in ("1", True, 1001):
+            with pytest.raises(ValidationError, match="limit"):
+                query(
+                    space_id="space",
+                    father_id="folder",
+                    sort_type=1,
+                    start=0,
+                    limit=limit,
+                )
+
+
+def test_request_fields_never_fall_back_to_unchecked_python_objects():
+    from importlib import import_module
+    from pkgutil import walk_packages
+    from typing import Any, Dict, List, get_args, get_origin
+
+    from typing_extensions import get_type_hints, is_typeddict
+
+    import wechat_sdk_python
+    from wechat_sdk_python.core.models import BaseRequest
+
+    def check(annotation, path):
+        assert annotation not in (Any, dict, list, Dict, List), path
+        if is_typeddict(annotation):
+            for name, hint in get_type_hints(annotation).items():
+                check(hint, f"{path}.{name}")
+        elif get_origin(annotation) is not None:
+            for hint in get_args(annotation):
+                check(hint, path)
+
+    for info in walk_packages(wechat_sdk_python.__path__, "wechat_sdk_python."):
+        if "models" not in info.name.split("."):
+            continue
+        for model in vars(import_module(info.name)).values():
+            if not isinstance(model, type) or model.__module__ != info.name:
+                continue
+            if issubclass(model, BaseRequest):
+                for name, field in model.model_fields.items():
+                    check(field.annotation, f"{model.__name__}.{name}")
+            elif is_typeddict(model) and model.__name__.endswith("Body"):
+                check(model, model.__name__)
+
+
+def test_work_miniapp_payment_requires_the_documented_amount():
+    from wechat_sdk_python.work.api.mini_app_pay import MiniAppPayAPI
+
+    def unexpected(request):
+        pytest.fail(f"Unexpected HTTP request to {request.url.path}")
+
+    with mock_account(WorkClient, unexpected) as client:
+        create = MiniAppPayAPI(client).create_order
+        order = dict(
+            app_id="wx",
+            mch_id="merchant",
+            out_trade_no="order001",
+            description="product",
+            payer={"openid": "user"},
+        )
+        for amount, field in [
+            ({"total": "1", "currency": "CNY"}, "total"),
+            ({"total": 1}, "currency"),
+        ]:
+            with pytest.raises(ValidationError, match=field):
+                create(**order, amount=amount)

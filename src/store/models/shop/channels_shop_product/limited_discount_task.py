@@ -6,9 +6,23 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
+
+
+class LimitedDiscountSkusFields(RequestFields, total=False):
+    sku_id: Optional[str]
+    sale_price: Optional[JSONNumber]
+    sale_stock: Optional[JSONNumber]
+
+
+class UpdateLimitedDiscountTaskLimitedDiscountSkusFields(RequestFields, total=False):
+    product_id: Optional[str]
+    sku_id: Optional[str]
+    sale_price: Optional[JSONNumber]
+    sale_stock: Optional[JSONNumber]
 
 
 class AddLimitedDiscountTaskResponse(BaseResponse):
@@ -73,7 +87,7 @@ class AddLimitedDiscountTaskRequest(BaseRequest):
     end_time: int = Field(
         description="限时抢购任务结束时间(秒级时间戳)，必须大于当前时间以及 start_time ，且距离当前时间不得超过一年（ 365 天）。"
     )
-    limited_discount_skus: List[JSONObject] = Field(
+    limited_discount_skus: List[RequestObject[LimitedDiscountSkusFields]] = Field(
         description="参与限时折扣的 SKU 列表。"
     )
     title: Optional[str] = Field(
@@ -127,6 +141,8 @@ class UpdateLimitedDiscountTaskRequest(BaseRequest):
     title: str = Field(
         max_length=50, description="活动名称(仅商家可见，最长50个字符)。"
     )
-    limited_discount_skus: List[JSONObject] = Field(
+    limited_discount_skus: List[
+        RequestObject[UpdateLimitedDiscountTaskLimitedDiscountSkusFields]
+    ] = Field(
         description="修改 SKU 时，每项传 product_id 和 sku_id（字符串，分别为商品和 SKU 的 ID）、sale_price（数值，抢购价）和 sale_stock（数值，活动库存）。"
     )

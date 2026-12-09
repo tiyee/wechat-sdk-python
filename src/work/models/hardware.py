@@ -9,7 +9,7 @@ from ...core.models import JSONValue, StatusResponse
 class GetDeviceFeatureBody(TypedDict, total=False):
     """获取设备自定义参数的 JSON 业务字段。"""
 
-    device_sn: JSONValue
+    device_sn: str
 
 
 class GetDeviceFeatureResponse(StatusResponse):
@@ -23,10 +23,10 @@ class GetDeviceFeatureResponse(StatusResponse):
 class GetHardwareCheckInDataBody(TypedDict, total=False):
     """获取设备打卡数据的 JSON 业务字段。"""
 
-    filter_type: JSONValue
-    start_time: Required[Annotated[JSONValue, Field(alias="starttime")]]
-    end_time: Required[Annotated[JSONValue, Field(alias="endtime")]]
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
+    filter_type: int
+    start_time: Required[Annotated[int, Field(alias="starttime")]]
+    end_time: Required[Annotated[int, Field(alias="endtime")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="useridlist")]]
 
 
 class GetHardwareCheckInDataResponse(StatusResponse):

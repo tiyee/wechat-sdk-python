@@ -1,6 +1,6 @@
 from typing_extensions import Unpack
 
-from ...core.models import JSONValue, StatusResponse
+from ...core.models import JSONValue, StatusResponse, validate_json_object
 from ...core.responses import response_parser
 from .._field_names import wire_body
 from ..models.check_in import (
@@ -272,7 +272,7 @@ class CheckInAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/checkin/getcorpcheckinoption",
-            json=fields,
+            json=validate_json_object(fields),
             unsupported=("third-party",),
             result_processor=response_parser(GetCorpCheckInOptionResponse),
         )

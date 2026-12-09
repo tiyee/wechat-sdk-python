@@ -2,8 +2,26 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    JSONNumber,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import StatusResponse as StatusResponse
+
+
+class PublishItemFields(RequestFields, total=False):
+    id: Optional[str]
+
+
+class UploadItemFields(RequestFields, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    price: Optional[JSONNumber]
+    remark: Optional[str]
+    item_url: Optional[str]
 
 
 class QueryPublishGoodsPublishItem(BaseResponse):
@@ -52,10 +70,14 @@ class QueryUploadGoodsRequest(BaseRequest):
 
 
 class StartPublishGoodsRequest(BaseRequest):
-    publish_item: List[JSONObject] = Field(description="发布的商品列表。")
+    publish_item: List[RequestObject[PublishItemFields]] = Field(
+        description="发布的商品列表。"
+    )
     env: int = Field(description="0-正式环境 1-沙箱环境。")
 
 
 class StartUploadGoodsRequest(BaseRequest):
-    upload_item: List[JSONObject] = Field(description="上传的商品列表。")
+    upload_item: List[RequestObject[UploadItemFields]] = Field(
+        description="上传的商品列表。"
+    )
     env: int = Field(description="0-正式环境 1-沙箱环境。")

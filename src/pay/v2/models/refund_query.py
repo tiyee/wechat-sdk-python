@@ -3,6 +3,14 @@ from typing import Optional
 from pydantic import Field
 
 from ....core.models import BaseResponse
+from ._request import V2Request
+
+
+class GetRefundRequest(V2Request):
+    refund_id: Optional[str] = Field(None, description="微信退款单号。")
+    out_refund_no: Optional[str] = Field(None, description="商户退款单号。")
+    transaction_id: Optional[str] = Field(None, description="微信支付订单号。")
+    out_trade_no: Optional[str] = Field(None, description="商户订单号。")
 
 
 class GetRefundResponse(BaseResponse):

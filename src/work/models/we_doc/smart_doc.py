@@ -12,7 +12,7 @@ class AddBlocksBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     page_id: Required[str]
-    blocks: Required[list[JSONValue]]
+    blocks: Required[list[JSONObject]]
 
 
 class AddBlocksResponse(StatusResponse):
@@ -84,7 +84,7 @@ class ExportTaskBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     content_type: Required[int]
-    url: JSONValue
+    url: str
     page_id: str
 
 
@@ -186,7 +186,7 @@ class UpdateBlocksBody(TypedDict, total=False):
 
     doc_id: Required[Annotated[str, Field(alias="docid")]]
     page_id: Required[str]
-    blocks: Required[list[JSONValue]]
+    blocks: Required[list[JSONObject]]
 
 
 class UpdateBlocksResponse(StatusResponse):

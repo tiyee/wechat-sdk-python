@@ -9,7 +9,7 @@ from ....core.models import JSONValue, StatusResponse
 class BatchAddJobResultBody(TypedDict, total=False):
     """查询分配高级功能账号结果的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
 
 
 class BatchAddJobResultResponse(StatusResponse):
@@ -21,7 +21,7 @@ class BatchAddJobResultResponse(StatusResponse):
 class BatchDelJobResultBody(TypedDict, total=False):
     """查询取消高级功能账号结果的 JSON 业务字段。"""
 
-    job_id: Required[Annotated[JSONValue, Field(alias="jobid")]]
+    job_id: Required[Annotated[str, Field(alias="jobid")]]
 
 
 class BatchDelJobResultResponse(StatusResponse):
@@ -33,8 +33,8 @@ class BatchDelJobResultResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取高级功能账号列表的 JSON 业务字段。"""
 
-    cursor: JSONValue
-    limit: JSONValue
+    cursor: str
+    limit: int
 
 
 class ListResponse(StatusResponse):
@@ -50,7 +50,7 @@ class ListResponse(StatusResponse):
 class SubmitBatchAddJobBody(TypedDict, total=False):
     """分配高级功能账号的 JSON 业务字段。"""
 
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
 
 
 class SubmitBatchAddJobResponse(StatusResponse):
@@ -69,7 +69,7 @@ class SubmitBatchAddJobResponse(StatusResponse):
 class SubmitBatchDelJobBody(TypedDict, total=False):
     """取消高级功能账号的 JSON 业务字段。"""
 
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
 
 
 class SubmitBatchDelJobResponse(StatusResponse):

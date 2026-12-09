@@ -3,7 +3,7 @@ from typing import Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import JSONObject
 from ....core.models import StatusResponse as StatusResponse
 
 
@@ -17,8 +17,8 @@ class ComposeSendBody(TypedDict, total=False):
     content: Required[str]
     attachment_list: list[JSONObject]
     enable_id_trans: int
-    meeting: JSONValue
-    schedule: JSONValue
+    meeting: JSONObject
+    schedule: JSONObject
     content_type: str
 
 

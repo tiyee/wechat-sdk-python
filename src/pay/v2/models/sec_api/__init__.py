@@ -3,6 +3,12 @@ from typing import Optional
 from pydantic import Field
 
 from .....core.models import BaseResponse
+from .._request import V2Request
+
+
+class ReverseRequest(V2Request):
+    transaction_id: Optional[str] = Field(None, description="微信订单号。")
+    out_trade_no: Optional[str] = Field(None, description="商户订单号。")
 
 
 class ReverseResponse(BaseResponse):

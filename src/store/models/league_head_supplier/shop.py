@@ -6,10 +6,17 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class FilterFields(RequestFields, total=False):
+    product_id: Optional[JSONNumber]
+    product_name: Optional[str]
+    appid: Optional[str]
 
 
 class GetProductDetailItemProductInfoDescInfo(BaseResponse):
@@ -424,7 +431,9 @@ class GetProductDetailRequest(BaseRequest):
 
 
 class GetSubscribeProductRequest(BaseRequest):
-    filter: Optional[JSONObject] = Field(None, description="筛选条件。")
+    filter: Optional[RequestObject[FilterFields]] = Field(
+        None, description="筛选条件。"
+    )
     page_size: int = Field(le=1000, description="每页数量(不超过1000)。")
     next_key: Optional[str] = Field(
         None, description="翻页参数，从第二页开始传，来源于上一页的返回值。"

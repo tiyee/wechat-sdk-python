@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import Optional
 
 from pydantic import Field
 
@@ -6,8 +6,24 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONObject,
-    JSONValue,
+    RequestFields,
+    RequestObject,
 )
+
+
+class TransferSceneReportInfosFields(RequestFields, total=False):
+    info_type: Optional[str]
+    info_content: Optional[str]
+
+
+class UserRecvStyleFields(RequestFields, total=False):
+    type: Optional[str]
+
+
+class AuthorizationInfoFields(RequestFields, total=False):
+    user_display_name: Optional[str]
+    out_authorization_no: Optional[str]
+    authorization_notify_url: Optional[str]
 
 
 class CreateTransferResponse(BaseResponse):
@@ -76,10 +92,12 @@ class CreateTransferRequest(BaseRequest):
     transfer_remark: str = Field(description="转账备注。")
     notify_url: Optional[str] = Field(None, description="通知地址。")
     user_recv_perception: Optional[str] = Field(None, description="用户收款感知。")
-    transfer_scene_report_infos: List[JSONValue] = Field(
-        description="转账场景报备信息。"
+    transfer_scene_report_infos: list[RequestObject[TransferSceneReportInfosFields]] = (
+        Field(description="转账场景报备信息。")
     )
-    user_recv_style: Optional[JSONObject] = Field(None, description="用户收款样式。")
+    user_recv_style: Optional[RequestObject[UserRecvStyleFields]] = Field(
+        None, description="用户收款样式。"
+    )
 
 
 class PreTransferWithAuthorizationRequest(BaseRequest):
@@ -92,10 +110,10 @@ class PreTransferWithAuthorizationRequest(BaseRequest):
     transfer_remark: str = Field(description="转账备注。")
     notify_url: Optional[str] = Field(None, description="通知地址。")
     user_recv_perception: Optional[str] = Field(None, description="用户收款感知。")
-    transfer_scene_report_infos: Optional[List[JSONValue]] = Field(
-        None, description="转账场景报备信息。"
-    )
-    authorization_info: Optional[JSONObject] = Field(
+    transfer_scene_report_infos: Optional[
+        list[RequestObject[TransferSceneReportInfosFields]]
+    ] = Field(None, description="转账场景报备信息。")
+    authorization_info: Optional[RequestObject[AuthorizationInfoFields]] = Field(
         None, description="免确认收款授权信息。"
     )
 
@@ -108,7 +126,7 @@ class TransferRequest(BaseRequest):
     transfer_amount: int = Field(description="转账金额。")
     transfer_remark: str = Field(description="转账备注。")
     user_recv_perception: Optional[str] = Field(None, description="用户收款感知。")
-    transfer_scene_report_infos: List[JSONValue] = Field(
+    transfer_scene_report_infos: list[JSONObject] = Field(
         description="每项包含 info_type（信息类型）和 info_content（该类型的报备内容），均为必填字符串，按 transfer_scene_id 对应的场景填写。"
     )
     authorization_id: Optional[str] = Field(

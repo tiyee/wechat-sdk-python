@@ -17,8 +17,8 @@ from ..credentials import (
 class AddDeviceBody(TypedDict, total=False):
     """添加设备实例的 JSON 业务字段。"""
 
-    model_id: Required[JSONValue]
-    device_sn: Required[JSONValue]
+    model_id: Required[str]
+    device_sn: Required[str]
 
 
 class AddDeviceResponse(StatusResponse):
@@ -30,7 +30,7 @@ class AddDeviceResponse(StatusResponse):
 class BatchAuthBody(TypedDict, total=False):
     """安装第三方应用的 JSON 业务字段。"""
 
-    auth_app: Required[list[JSONValue]]
+    auth_app: Required[list[JSONObject]]
 
 
 class BatchAuthResponse(StatusResponse):
@@ -42,28 +42,28 @@ class BatchAuthResponse(StatusResponse):
 class CorpIdToOpenCorpIdBody(TypedDict, total=False):
     """corpid转换的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
 
 
 class DelDeviceBody(TypedDict, total=False):
     """删除设备实例的 JSON 业务字段。"""
 
-    device_sn: Required[JSONValue]
+    device_sn: Required[str]
 
 
 class FetchDeviceLogBody(TypedDict, total=False):
     """上传设备日志的 JSON 业务字段。"""
 
-    device_sn: Required[JSONValue]
-    hint: JSONValue
+    device_sn: Required[str]
+    hint: str
 
 
 class FinishOpenIdMigrationBody(TypedDict, total=False):
     """代开发应用设置迁移完成的 JSON 业务字段。"""
 
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
-    open_id_type: Required[Annotated[list[JSONValue], Field(alias="openid_type")]]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    agent_id: Annotated[int, Field(alias="agentid")]
+    open_id_type: Required[Annotated[list[int], Field(alias="openid_type")]]
 
 
 class GetAccountBalanceResponse(StatusResponse):
@@ -75,8 +75,8 @@ class GetAccountBalanceResponse(StatusResponse):
 class GetAdminListBody(TypedDict, total=False):
     """获取应用的管理员列表的 JSON 业务字段。"""
 
-    auth_corp_id: Required[Annotated[JSONValue, Field(alias="auth_corpid")]]
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
+    auth_corp_id: Required[Annotated[str, Field(alias="auth_corpid")]]
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
 
 
 class GetAdminListResponse(StatusResponse):
@@ -91,10 +91,10 @@ class GetAdminListResponse(StatusResponse):
 class GetAppQrCodeBody(TypedDict, total=False):
     """获取应用二维码的 JSON 业务字段。"""
 
-    app_id: Annotated[JSONValue, Field(alias="appid")]
-    state: JSONValue
-    style: JSONValue
-    result_type: JSONValue
+    app_id: Annotated[int, Field(alias="appid")]
+    state: str
+    style: int
+    result_type: int
 
 
 class GetAuthInfoResponse(StatusResponse):
@@ -108,10 +108,8 @@ class GetAuthInfoResponse(StatusResponse):
 class GetCustomizedAuthUrlBody(TypedDict, total=False):
     """获取带参授权链接的 JSON 业务字段。"""
 
-    state: Required[JSONValue]
-    template_id_list: Required[
-        Annotated[list[JSONValue], Field(alias="templateid_list")]
-    ]
+    state: Required[str]
+    template_id_list: Required[Annotated[list[str], Field(alias="templateid_list")]]
 
 
 class GetCustomizedAuthUrlResponse(StatusResponse):
@@ -128,7 +126,7 @@ class GetCustomizedAuthUrlResponse(StatusResponse):
 class GetDeviceAuthInfoBody(TypedDict, total=False):
     """查询设备绑定信息的 JSON 业务字段。"""
 
-    device_sn: Required[JSONValue]
+    device_sn: Required[str]
 
 
 class GetDeviceAuthInfoResponse(StatusResponse):
@@ -141,7 +139,7 @@ class GetDeviceAuthInfoResponse(StatusResponse):
 class GetLoginInfoBody(TypedDict, total=False):
     """获取登录服务商网站的用户信息的 JSON 业务字段。"""
 
-    auth_code: Required[JSONValue]
+    auth_code: Required[str]
 
 
 class GetLoginInfoResponse(StatusResponse):
@@ -166,15 +164,15 @@ class GetLoginInfoResponse(StatusResponse):
 class GetOrderBody(TypedDict, total=False):
     """获取订单详情的 JSON 业务字段。"""
 
-    order_id: Required[Annotated[JSONValue, Field(alias="orderid")]]
+    order_id: Required[Annotated[str, Field(alias="orderid")]]
 
 
 class GetOrderListBody(TypedDict, total=False):
     """获取订单列表的 JSON 业务字段。"""
 
-    start_time: Required[JSONValue]
-    end_time: Required[JSONValue]
-    test_mode: JSONValue
+    start_time: Required[int]
+    end_time: Required[int]
+    test_mode: int
 
 
 class GetOrderListResponse(StatusResponse):
@@ -254,12 +252,12 @@ class GetPreAuthCodeResponse(StatusResponse):
 class GetRegisterCodeBody(TypedDict, total=False):
     """获取注册码的 JSON 业务字段。"""
 
-    template_id: Required[JSONValue]
-    corp_name: JSONValue
-    admin_name: JSONValue
-    admin_mobile: JSONValue
-    state: JSONValue
-    follow_user: JSONValue
+    template_id: Required[str]
+    corp_name: str
+    admin_name: str
+    admin_mobile: str
+    state: str
+    follow_user: str
 
 
 class GetRegisterCodeResponse(StatusResponse):
@@ -274,7 +272,7 @@ class GetRegisterCodeResponse(StatusResponse):
 class GetRegisterInfoBody(TypedDict, total=False):
     """查询注册状态的 JSON 业务字段。"""
 
-    register_code: Required[JSONValue]
+    register_code: Required[str]
 
 
 class GetRegisterInfoResponse(StatusResponse):
@@ -304,8 +302,8 @@ class GetUserInfo3rdResponse(StatusResponse):
 class ListDeviceBody(TypedDict, total=False):
     """获取设备列表的 JSON 业务字段。"""
 
-    offset: JSONValue
-    limit: JSONValue
+    offset: int
+    limit: int
 
 
 class ListDeviceResponse(StatusResponse):
@@ -317,9 +315,9 @@ class ListDeviceResponse(StatusResponse):
 class ProlongTryBody(TypedDict, total=False):
     """延长试用期的 JSON 业务字段。"""
 
-    buyer_corp_id: Required[Annotated[JSONValue, Field(alias="buyer_corpid")]]
-    prolong_days: Required[JSONValue]
-    app_id: Annotated[JSONValue, Field(alias="appid")]
+    buyer_corp_id: Required[Annotated[str, Field(alias="buyer_corpid")]]
+    prolong_days: Required[int]
+    app_id: Annotated[int, Field(alias="appid")]
 
 
 class ProlongTryResponse(StatusResponse):
@@ -333,30 +331,30 @@ class ProlongTryResponse(StatusResponse):
 class ResetSecretNoBody(TypedDict, total=False):
     """重置设备SecretNo的 JSON 业务字段。"""
 
-    device_sn: Required[JSONValue]
+    device_sn: Required[str]
 
 
 class SetPrinterSupportStateBody(TypedDict, total=False):
     """设置打印机支持状态的 JSON 业务字段。"""
 
-    device_sn: Required[JSONValue]
-    not_supported_printer: Required[JSONValue]
+    device_sn: Required[str]
+    not_supported_printer: Required[bool]
 
 
 class SetSchoolConfigBody(TypedDict, total=False):
     """设置企业相关配置的 JSON 业务字段。"""
 
-    follow_type: JSONValue
-    auto_subscribe: JSONValue
-    close_hongbao_invite: JSONValue
-    chat_create_mode: JSONValue
-    manual_edit: JSONValue
+    follow_type: int
+    auto_subscribe: bool
+    close_hongbao_invite: bool
+    chat_create_mode: int
+    manual_edit: bool
 
 
 class SetSessionInfoBody(TypedDict, total=False):
     """设置授权配置的 JSON 业务字段。"""
 
-    pre_auth_code: Required[JSONValue]
+    pre_auth_code: Required[str]
     session_info: Required[JSONObject]
 
 
@@ -364,3 +362,11 @@ CorpidToOpencorpidBody = CorpIdToOpenCorpIdBody
 FinishOpenidMigrationBody = FinishOpenIdMigrationBody
 GetAppQrcodeBody = GetAppQrCodeBody
 Getuserinfo3rdResponse = GetUserInfo3rdResponse
+
+
+class GetPermanentCodeRequestBody(TypedDict):
+    auth_code: Annotated[str, Field(min_length=1)]
+
+
+class GetAppQrCodeRequestBody(GetAppQrCodeBody):
+    suite_id: str

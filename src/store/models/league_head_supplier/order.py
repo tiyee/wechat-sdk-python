@@ -6,9 +6,20 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class CreateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+
+
+class UpdateTimeRangeFields(RequestFields, total=False):
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
 
 
 class GetOrderCommssionOrderOrderDetailShopInfo(BaseResponse):
@@ -252,11 +263,11 @@ class GetOrderListRequest(BaseRequest):
         None,
         description="由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。",
     )
-    create_time_range: Optional[JSONObject] = Field(
+    create_time_range: Optional[RequestObject[CreateTimeRangeFields]] = Field(
         None,
         description="佣金单创建时间范围，填了佣金单更新时间范围则不填该时间，创建时间和更新时间必填一个。",
     )
-    update_time_range: Optional[JSONObject] = Field(
+    update_time_range: Optional[RequestObject[UpdateTimeRangeFields]] = Field(
         None,
         description="佣金单更新时间范围，填了佣金单创建时间范围则不填该时间，创建时间和更新时间必填一个。",
     )

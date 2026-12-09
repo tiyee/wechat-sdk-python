@@ -1,9 +1,11 @@
 """微信支付普通订单请求中的金额、支付者和商品详情。"""
 
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Optional
 
 from pydantic import ConfigDict, Field, NonNegativeInt, PositiveInt, with_config
 from typing_extensions import NotRequired, TypedDict
+
+from ....core.models import RequestFields
 
 ORDER_CONFIG = ConfigDict(strict=True, extra="forbid")
 
@@ -54,3 +56,20 @@ class OrderDetail(TypedDict, total=False):
     goods_detail: Annotated[
         list[GoodsDetail], Field(min_length=1, description="订单中的单品明细")
     ]
+
+
+class StoreInfoFields(RequestFields, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    area_code: Optional[str]
+    address: Optional[str]
+
+
+class SceneInfoFields(RequestFields, total=False):
+    payer_client_ip: Optional[str]
+    device_id: Optional[str]
+    store_info: Optional[StoreInfoFields]
+
+
+class SettleInfoFields(RequestFields, total=False):
+    profit_sharing: Optional[bool]

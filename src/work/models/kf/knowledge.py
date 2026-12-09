@@ -3,14 +3,14 @@ from typing import Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import JSONObject
 from ....core.models import StatusResponse as StatusResponse
 
 
 class AddGroupBody(TypedDict, total=False):
     """添加分组的 JSON 业务字段。"""
 
-    name: Required[JSONValue]
+    name: Required[str]
 
 
 class AddIntentBody(TypedDict, total=False):
@@ -80,7 +80,7 @@ class ModGroupBody(TypedDict, total=False):
     """修改分组的 JSON 业务字段。"""
 
     group_id: Required[str]
-    name: Required[JSONValue]
+    name: Required[str]
 
 
 class ModIntentBody(TypedDict, total=False):

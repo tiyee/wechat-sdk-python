@@ -6,9 +6,55 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class CustomFieldFields(RequestFields, total=False):
+    key: Optional[str]
+    is_require: Optional[JSONNumber]
+    notice: Optional[str]
+
+
+class UserFieldFields(RequestFields, total=False):
+    show_title: Optional[JSONNumber]
+    show_phone: Optional[JSONNumber]
+    show_email: Optional[JSONNumber]
+    require_phone: Optional[JSONNumber]
+    require_email: Optional[JSONNumber]
+    custom_field: Optional[list[CustomFieldFields]]
+
+
+class BizFieldFields(RequestFields, total=False):
+    show_title: Optional[JSONNumber]
+    show_tax_no: Optional[JSONNumber]
+    show_addr: Optional[JSONNumber]
+    show_phone: Optional[JSONNumber]
+    show_bank_type: Optional[JSONNumber]
+    show_bank_no: Optional[JSONNumber]
+    require_tax_no: Optional[JSONNumber]
+    require_addr: Optional[JSONNumber]
+    require_phone: Optional[JSONNumber]
+    require_bank_type: Optional[JSONNumber]
+    require_bank_no: Optional[JSONNumber]
+    custom_field: Optional[list[CustomFieldFields]]
+
+
+class AuthFieldFields(RequestFields, total=False):
+    user_field: Optional[UserFieldFields]
+    biz_field: Optional[BizFieldFields]
+
+
+class PayMchInfoFields(RequestFields, total=False):
+    mchid: Optional[str]
+    s_pappid: Optional[str]
+
+
+class ContactFields(RequestFields, total=False):
+    time_out: Optional[JSONNumber]
+    phone: Optional[str]
 
 
 class GetTicketParams(BaseRequest):
@@ -178,14 +224,14 @@ class InvoiceBizGetAuthUrlRequest(BaseRequest):
 
 
 class InvoiceBizSetAttrRequest(BaseRequest):
-    auth_field: Optional[JSONObject] = Field(
+    auth_field: Optional[RequestObject[AuthFieldFields]] = Field(
         None, description="授权页字段（set_auth_field使用）。"
     )
-    pay_mch_info: Optional[JSONObject] = Field(
+    pay_mch_info: Optional[RequestObject[PayMchInfoFields]] = Field(
         None,
         alias="paymch_info",
         description="微信商户号与开票平台关系信息（set_pay_mch使用）。",
     )
-    contact: Optional[JSONObject] = Field(
+    contact: Optional[RequestObject[ContactFields]] = Field(
         None, description="设置联系方式（set_contact）时提交的联系信息。"
     )

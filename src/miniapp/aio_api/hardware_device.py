@@ -1,5 +1,5 @@
 # Generated from src/miniapp/api/hardware_device.py by tools/generate_aio_api.py.
-from typing import Any, List, Optional
+from typing import List, Optional
 
 from ...core.request import JSON, renamed_keywords, validate_request
 from ...core.responses import response_parser
@@ -276,7 +276,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         self,
         template_id: str,
         sn: str,
-        to_open_id_list: List[Any],
+        to_open_id_list: List[str],
         model_id: str,
         data: JSON,
         *,
@@ -293,7 +293,7 @@ class HardwareDeviceAPI(MiniAppAPI):
         :param sn: 设备唯一序列号。
         :type sn: str
         :param to_open_id_list: 接收者（用户）的 openid 列表。
-        :type to_open_id_list: List[Any]
+        :type to_open_id_list: List[str]
         :param model_id: 设备型号 id ，通过注册设备获得。
         :type model_id: str
         :param data: 这是个object，不是string。

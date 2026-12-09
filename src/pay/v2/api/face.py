@@ -6,7 +6,7 @@ from ....core.request import renamed_keywords, validate_request
 from ....core.responses import response_parser
 from ..._resource import fields
 from .._resource import DecodedT, ResultT, V2Resource
-from ..models.face import GetWxPayFaceAuthInfoResponse
+from ..models.face import GetWxPayFaceAuthInfoRequest, GetWxPayFaceAuthInfoResponse
 
 
 class FaceAPI(V2Resource):
@@ -100,5 +100,6 @@ class FaceAPI(V2Resource):
                 rawdata=raw_data,
                 **options,
             ),
+            request_model=GetWxPayFaceAuthInfoRequest,
             default_processor=response_parser(GetWxPayFaceAuthInfoResponse),
         )

@@ -2,7 +2,18 @@ from typing import Optional
 
 from pydantic import Field
 
-from .....core.models import BaseRequest, BaseResponse, JSONObject
+from .....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
+
+
+class SceneInfoFields(RequestFields, total=False):
+    client_ip: Optional[str]
+    device_id: Optional[str]
+    device_type: Optional[str]
 
 
 class GetAuthorizationParams(BaseRequest):
@@ -82,4 +93,6 @@ class CreateAuthorizationRequest(BaseRequest):
     user_display_name: str = Field(description="用户展示名称。")
     user_recv_perception: Optional[str] = Field(None, description="用户收款感知。")
     authorization_notify_url: str = Field(description="授权结果通知地址。")
-    scene_info: Optional[JSONObject] = Field(None, description="场景信息。")
+    scene_info: Optional[RequestObject[SceneInfoFields]] = Field(
+        None, description="场景信息。"
+    )

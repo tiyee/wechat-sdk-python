@@ -7,10 +7,10 @@ from ...core.models import JSONValue, StatusResponse
 class GetDialRecordBody(TypedDict, total=False):
     """获取公费电话拨打记录的 JSON 业务字段。"""
 
-    start_time: JSONValue
-    end_time: JSONValue
-    offset: JSONValue
-    limit: JSONValue
+    start_time: int
+    end_time: int
+    offset: int
+    limit: int
 
 
 class GetDialRecordResponse(StatusResponse):

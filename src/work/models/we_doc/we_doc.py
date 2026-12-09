@@ -14,7 +14,7 @@ class CreateDocBody(TypedDict, total=False):
     father_id: Annotated[str, Field(alias="fatherid")]
     doc_type: Required[int]
     doc_name: Required[str]
-    admin_users: list[JSONValue]
+    admin_users: list[str]
 
 
 class CreateDocResponse(StatusResponse):
@@ -68,7 +68,7 @@ class DocShareBody(TypedDict, total=False):
     """分享文档的 JSON 业务字段。"""
 
     doc_id: Annotated[str, Field(alias="docid")]
-    form_id: Annotated[JSONValue, Field(alias="formid")]
+    form_id: Annotated[str, Field(alias="formid")]
 
 
 class DocShareResponse(StatusResponse):
@@ -144,7 +144,7 @@ class GetFormAnswerBody(TypedDict, total=False):
     """读取收集表答案的 JSON 业务字段。"""
 
     repeated_id: Required[str]
-    answer_ids: Required[list[JSONValue]]
+    answer_ids: Required[list[int]]
 
 
 class GetFormAnswerResponse(StatusResponse):

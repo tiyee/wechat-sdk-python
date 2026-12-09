@@ -9,7 +9,7 @@ from ....core.models import JSONValue, StatusResponse
 class BatchAddBody(TypedDict, total=False):
     """分配高级功能账号的 JSON 业务字段。"""
 
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
 
 
 class BatchAddResponse(StatusResponse):
@@ -28,7 +28,7 @@ class BatchAddResponse(StatusResponse):
 class BatchDelBody(TypedDict, total=False):
     """取消高级功能账号的 JSON 业务字段。"""
 
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="userid_list")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
 
 
 class BatchDelResponse(StatusResponse):
@@ -45,8 +45,8 @@ class BatchDelResponse(StatusResponse):
 class ListBody(TypedDict, total=False):
     """获取高级功能账号列表的 JSON 业务字段。"""
 
-    cursor: JSONValue
-    limit: JSONValue
+    cursor: str
+    limit: int
 
 
 class ListResponse(StatusResponse):

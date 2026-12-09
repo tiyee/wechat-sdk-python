@@ -10,10 +10,10 @@ from ...core.models import StatusResponse as StatusResponse
 class CreateBody(TypedDict, total=False):
     """创建群聊会话的 JSON 业务字段。"""
 
-    name: JSONValue
-    owner: JSONValue
-    user_list: Required[Annotated[list[JSONValue], Field(alias="userlist")]]
-    chat_id: Annotated[JSONValue, Field(alias="chatid")]
+    name: str
+    owner: str
+    user_list: Required[Annotated[list[str], Field(alias="userlist")]]
+    chat_id: Annotated[str, Field(alias="chatid")]
 
 
 class CreateResponse(StatusResponse):
@@ -31,11 +31,11 @@ class GetResponse(StatusResponse):
 class UpdateBody(TypedDict, total=False):
     """修改群聊会话的 JSON 业务字段。"""
 
-    chat_id: Required[Annotated[JSONValue, Field(alias="chatid")]]
-    name: JSONValue
-    owner: JSONValue
-    add_user_list: list[JSONValue]
-    del_user_list: list[JSONValue]
+    chat_id: Required[Annotated[str, Field(alias="chatid")]]
+    name: str
+    owner: str
+    add_user_list: list[str]
+    del_user_list: list[str]
 
 
 class SendBody(TypedDict, total=False):

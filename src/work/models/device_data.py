@@ -10,7 +10,7 @@ from ...core.models import StatusResponse as StatusResponse
 class AddAccessControlRuleBody(TypedDict, total=False):
     """写入门禁通行规则的 JSON 业务字段。"""
 
-    device_sn_list: Required[list[JSONValue]]
+    device_sn_list: Required[list[str]]
     rule_name: Required[str]
     pass_rule: JSONObject
     remote_pass_rule: JSONObject
@@ -40,10 +40,10 @@ class GetAccessControlDataBody(TypedDict, total=False):
     begin_time: Required[int]
     end_time: Required[int]
     data_filter_type: Required[int]
-    device_sn_list: list[JSONValue]
-    open_user_id_list: Annotated[list[JSONValue], Field(alias="open_userid_list")]
+    device_sn_list: list[str]
+    open_user_id_list: Annotated[list[str], Field(alias="open_userid_list")]
     cursor: str
-    limit: JSONValue
+    limit: int
     agent_id: Annotated[int, Field(alias="agentid")]
 
 
@@ -93,9 +93,9 @@ class GetCheckInDataBody(TypedDict, total=False):
     begin_time: Required[int]
     end_time: Required[int]
     data_filter_type: Required[int]
-    device_sn_list: list[JSONValue]
+    device_sn_list: list[str]
     cursor: str
-    limit: JSONValue
+    limit: int
     agent_id: Annotated[int, Field(alias="agentid")]
 
 
@@ -116,10 +116,10 @@ class GetTemperatureDataBody(TypedDict, total=False):
     begin_time: Required[int]
     end_time: Required[int]
     data_filter_type: Required[int]
-    device_sn_list: list[JSONValue]
-    open_user_id_list: Annotated[list[JSONValue], Field(alias="open_userid_list")]
+    device_sn_list: list[str]
+    open_user_id_list: Annotated[list[str], Field(alias="open_userid_list")]
     cursor: str
-    limit: JSONValue
+    limit: int
     agent_id: Annotated[int, Field(alias="agentid")]
 
 
@@ -137,7 +137,7 @@ class ModAccessControlRuleBody(TypedDict, total=False):
     """修改门禁通行规则的 JSON 业务字段。"""
 
     rule_id: Required[str]
-    device_sn_list: Required[list[JSONValue]]
+    device_sn_list: Required[list[str]]
     rule_name: Required[str]
     pass_rule: JSONObject
     remote_pass_rule: JSONObject

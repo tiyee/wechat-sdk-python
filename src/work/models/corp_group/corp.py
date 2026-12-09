@@ -11,19 +11,19 @@ from ....core.models import StatusResponse as StatusResponse
 class GetChainCorpInfoBody(TypedDict, total=False):
     """获取企业上下游通讯录下的企业信息的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    corp_id: Annotated[JSONValue, Field(alias="corpid")]
-    pending_corp_id: Annotated[JSONValue, Field(alias="pending_corpid")]
+    chain_id: Required[str]
+    corp_id: Annotated[str, Field(alias="corpid")]
+    pending_corp_id: Annotated[str, Field(alias="pending_corpid")]
 
 
 class GetChainCorpInfoListBody(TypedDict, total=False):
     """获取企业上下游通讯录分组下的企业详情列表的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    group_id: Annotated[JSONValue, Field(alias="groupid")]
-    need_pending: JSONValue
-    cursor: JSONValue
-    limit: JSONValue
+    chain_id: Required[str]
+    group_id: Annotated[int, Field(alias="groupid")]
+    need_pending: bool
+    cursor: str
+    limit: int
 
 
 class GetChainCorpInfoListResponse(StatusResponse):
@@ -55,8 +55,8 @@ class GetChainCorpInfoResponse(StatusResponse):
 class GetChainGroupBody(TypedDict, total=False):
     """获取上下游通讯录分组的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    group_id: Annotated[JSONValue, Field(alias="groupid")]
+    chain_id: Required[str]
+    group_id: Annotated[int, Field(alias="groupid")]
 
 
 class GetChainGroupResponse(StatusResponse):
@@ -74,9 +74,9 @@ class GetChainListResponse(StatusResponse):
 class GetChainUserCustomIdBody(TypedDict, total=False):
     """查询成员自定义id的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    corp_id: Required[Annotated[JSONValue, Field(alias="corpid")]]
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    chain_id: Required[str]
+    corp_id: Required[Annotated[str, Field(alias="corpid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetChainUserCustomIdResponse(StatusResponse):
@@ -88,11 +88,11 @@ class GetChainUserCustomIdResponse(StatusResponse):
 class ListAppShareInfoBody(TypedDict, total=False):
     """获取应用共享信息的 JSON 业务字段。"""
 
-    agent_id: Required[Annotated[JSONValue, Field(alias="agentid")]]
-    business_type: JSONValue
-    corp_id: Annotated[JSONValue, Field(alias="corpid")]
-    limit: JSONValue
-    cursor: JSONValue
+    agent_id: Required[Annotated[int, Field(alias="agentid")]]
+    business_type: int
+    corp_id: Annotated[str, Field(alias="corpid")]
+    limit: int
+    cursor: str
 
 
 class ListAppShareInfoResponse(StatusResponse):
@@ -109,12 +109,18 @@ class ListAppShareInfoResponse(StatusResponse):
 class RemoveCorpBody(TypedDict, total=False):
     """移除企业的 JSON 业务字段。"""
 
-    chain_id: Required[JSONValue]
-    corp_id: Annotated[JSONValue, Field(alias="corpid")]
-    pending_corp_id: Annotated[JSONValue, Field(alias="pending_corpid")]
+    chain_id: Required[str]
+    corp_id: Annotated[str, Field(alias="corpid")]
+    pending_corp_id: Annotated[str, Field(alias="pending_corpid")]
 
 
 GetChainCorpinfoBody = GetChainCorpInfoBody
 GetChainCorpinfoListBody = GetChainCorpInfoListBody
 GetChainCorpinfoListResponse = GetChainCorpInfoListResponse
 GetChainCorpinfoResponse = GetChainCorpInfoResponse
+
+
+class GetTokenRequestBody(TypedDict):
+    corp_id: Annotated[str, Field(alias="corpid", min_length=1)]
+    agent_id: Annotated[int, Field(alias="agentid")]
+    business_type: int

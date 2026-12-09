@@ -11,9 +11,9 @@ class BatchGetBody(TypedDict, total=False):
     """获取客户基础信息的 JSON 业务字段。"""
 
     external_user_id_list: Required[
-        Annotated[list[JSONValue], Field(alias="external_userid_list")]
+        Annotated[list[str], Field(alias="external_userid_list")]
     ]
-    need_enter_session_context: JSONValue
+    need_enter_session_context: int
 
 
 class BatchGetResponse(StatusResponse):
@@ -28,8 +28,8 @@ class BatchGetResponse(StatusResponse):
 class CancelUpgradeServiceBody(TypedDict, total=False):
     """为客户取消推荐的 JSON 业务字段。"""
 
-    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
-    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
+    external_user_id: Required[Annotated[str, Field(alias="external_userid")]]
 
 
 class GetUpgradeServiceConfigResponse(StatusResponse):
@@ -44,9 +44,9 @@ class GetUpgradeServiceConfigResponse(StatusResponse):
 class UpgradeServiceBody(TypedDict, total=False):
     """为客户升级为专员或客户群服务的 JSON 业务字段。"""
 
-    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
-    external_user_id: Required[Annotated[JSONValue, Field(alias="external_userid")]]
-    type: Required[JSONValue]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
+    external_user_id: Required[Annotated[str, Field(alias="external_userid")]]
+    type: Required[int]
     member: JSONObject
     group_chat: Annotated[JSONObject, Field(alias="groupchat")]
 

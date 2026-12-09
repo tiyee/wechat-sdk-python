@@ -6,7 +6,8 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
 from ....core.models.account import (
@@ -14,6 +15,82 @@ from ....core.models.account import (
 )
 from ....core.models.account import MediaIdParams as MediaIdParams
 from ....core.models.account import MediaTypeParams as MediaTypeParams
+
+
+class TextFields(RequestFields, total=False):
+    content: Optional[str]
+
+
+class ImageFields(RequestFields, total=False):
+    media_id: Optional[str]
+
+
+class VoiceFields(RequestFields, total=False):
+    media_id: Optional[str]
+
+
+class VideoFields(RequestFields, total=False):
+    media_id: Optional[str]
+    thumb_media_id: Optional[str]
+    title: Optional[str]
+    description: Optional[str]
+
+
+class MusicFields(RequestFields, total=False):
+    title: Optional[str]
+    description: Optional[str]
+    musicurl: Optional[str]
+    hqmusicurl: Optional[str]
+    thumb_media_id: Optional[str]
+
+
+class ArticlesFields(RequestFields, total=False):
+    title: Optional[str]
+    description: Optional[str]
+    picurl: Optional[str]
+    url: Optional[str]
+
+
+class NewsFields(RequestFields, total=False):
+    articles: Optional[list[ArticlesFields]]
+
+
+class MpNewsFields(RequestFields, total=False):
+    media_id: Optional[str]
+
+
+class MpNewsArticleFields(RequestFields, total=False):
+    article_id: Optional[str]
+
+
+class ListFields(RequestFields, total=False):
+    id: Optional[str]
+    content: Optional[str]
+
+
+class MsgMenuFields(RequestFields, total=False):
+    head_content: Optional[str]
+    list: Optional[list[ListFields]]
+    tail_content: Optional[str]
+
+
+class WxCardFields(RequestFields, total=False):
+    card_id: Optional[str]
+
+
+class MiniProgramPageFields(RequestFields, total=False):
+    title: Optional[str]
+    appid: Optional[str]
+    pagepath: Optional[str]
+    thumb_media_id: Optional[str]
+
+
+class CustomServiceFields(RequestFields, total=False):
+    kf_account: Optional[str]
+
+
+class AiMsgContextFields(RequestFields, total=False):
+    is_ai_msg: Optional[JSONNumber]
 
 
 class CustomerServiceAdminParams(BaseRequest):
@@ -125,49 +202,49 @@ class DelKfAccountRequest(BaseRequest):
 class SendCustomMessageRequest(BaseRequest):
     to_user: str = Field(alias="touser", description="用户的 OpenID。")
     msg_type: str = Field(alias="msgtype", description="消息类型。")
-    text: Optional[JSONObject] = Field(
+    text: Optional[RequestObject[TextFields]] = Field(
         None, description='文本消息，msgtype="text" 时必填。'
     )
-    image: Optional[JSONObject] = Field(
+    image: Optional[RequestObject[ImageFields]] = Field(
         None, description='图片消息，msgtype="image" 时必填。'
     )
-    voice: Optional[JSONObject] = Field(
+    voice: Optional[RequestObject[VoiceFields]] = Field(
         None, description='语音消息，msgtype="voice" 时必填。'
     )
-    video: Optional[JSONObject] = Field(
+    video: Optional[RequestObject[VideoFields]] = Field(
         None, description='视频消息，msgtype="video" 时必填。'
     )
-    music: Optional[JSONObject] = Field(
+    music: Optional[RequestObject[MusicFields]] = Field(
         None, description='音乐消息，msgtype="music" 时必填。'
     )
-    news: Optional[JSONObject] = Field(
+    news: Optional[RequestObject[NewsFields]] = Field(
         None, description='图文消息（点击跳转到外链），msgtype="news" 时必填。'
     )
-    mp_news: Optional[JSONObject] = Field(
+    mp_news: Optional[RequestObject[MpNewsFields]] = Field(
         None,
         alias="mpnews",
         description='图文消息（点击跳转到图文消息页面），msgtype="mpnews" 时必填，图文消息条数限制在1条以内，注意，如果图文数超过1，则将会返回错误码45008。',
     )
-    mp_news_article: Optional[JSONObject] = Field(
+    mp_news_article: Optional[RequestObject[MpNewsArticleFields]] = Field(
         None,
         alias="mpnewsarticle",
         description='图文消息（点击跳转到图文消息页面），msgtype="mpnewsarticle" 时必填，使用通过 “发布” 系列接口得到的 article_id。',
     )
-    msg_menu: Optional[JSONObject] = Field(
+    msg_menu: Optional[RequestObject[MsgMenuFields]] = Field(
         None, alias="msgmenu", description='菜单消息，msgtype="msgmenu" 时必填。'
     )
-    wx_card: Optional[JSONObject] = Field(
+    wx_card: Optional[RequestObject[WxCardFields]] = Field(
         None, alias="wxcard", description='卡券信息，msgtype="wxcard"时必填。'
     )
-    mini_program_page: Optional[JSONObject] = Field(
+    mini_program_page: Optional[RequestObject[MiniProgramPageFields]] = Field(
         None,
         alias="miniprogrampage",
         description='小程序消息，msgtype="miniprogrampage"时必填。',
     )
-    custom_service: Optional[JSONObject] = Field(
+    custom_service: Optional[RequestObject[CustomServiceFields]] = Field(
         None, alias="customservice", description="以某个客服账号来发消息。"
     )
-    ai_msg_context: Optional[JSONObject] = Field(
+    ai_msg_context: Optional[RequestObject[AiMsgContextFields]] = Field(
         None, alias="aimsgcontext", description="ai 消息上下文。"
     )
     business_id: Optional[str] = Field(

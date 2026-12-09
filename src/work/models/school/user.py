@@ -3,14 +3,14 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONValue
+from ....core.models import JSONObject, JSONValue
 from ....core.models import StatusResponse as StatusResponse
 
 
 class BatchCreateParentBody(TypedDict, total=False):
     """批量创建家长的 JSON 业务字段。"""
 
-    parents: Required[list[JSONValue]]
+    parents: Required[list[JSONObject]]
 
 
 class BatchCreateParentResponse(StatusResponse):
@@ -22,7 +22,7 @@ class BatchCreateParentResponse(StatusResponse):
 class BatchCreateStudentBody(TypedDict, total=False):
     """批量创建学生的 JSON 业务字段。"""
 
-    students: Required[list[JSONValue]]
+    students: Required[list[JSONObject]]
 
 
 class BatchCreateStudentResponse(StatusResponse):
@@ -34,7 +34,7 @@ class BatchCreateStudentResponse(StatusResponse):
 class BatchDeleteParentBody(TypedDict, total=False):
     """批量删除家长的 JSON 业务字段。"""
 
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="useridlist")]]
 
 
 class BatchDeleteParentResponse(StatusResponse):
@@ -46,7 +46,7 @@ class BatchDeleteParentResponse(StatusResponse):
 class BatchDeleteStudentBody(TypedDict, total=False):
     """批量删除学生的 JSON 业务字段。"""
 
-    user_id_list: Required[Annotated[list[JSONValue], Field(alias="useridlist")]]
+    user_id_list: Required[Annotated[list[str], Field(alias="useridlist")]]
 
 
 class BatchDeleteStudentResponse(StatusResponse):
@@ -58,7 +58,7 @@ class BatchDeleteStudentResponse(StatusResponse):
 class BatchUpdateParentBody(TypedDict, total=False):
     """批量更新家长的 JSON 业务字段。"""
 
-    parents: Required[list[JSONValue]]
+    parents: Required[list[JSONObject]]
 
 
 class BatchUpdateParentResponse(StatusResponse):
@@ -70,7 +70,7 @@ class BatchUpdateParentResponse(StatusResponse):
 class BatchUpdateStudentBody(TypedDict, total=False):
     """批量更新学生的 JSON 业务字段。"""
 
-    students: Required[list[JSONValue]]
+    students: Required[list[JSONObject]]
 
 
 class BatchUpdateStudentResponse(StatusResponse):
@@ -82,27 +82,27 @@ class BatchUpdateStudentResponse(StatusResponse):
 class CreateParentBody(TypedDict, total=False):
     """创建家长的 JSON 业务字段。"""
 
-    parent_user_id: Required[Annotated[JSONValue, Field(alias="parent_userid")]]
-    mobile: Required[JSONValue]
-    to_invite: JSONValue
-    children: Required[list[JSONValue]]
+    parent_user_id: Required[Annotated[str, Field(alias="parent_userid")]]
+    mobile: Required[str]
+    to_invite: bool
+    children: Required[list[JSONObject]]
 
 
 class CreateStudentBody(TypedDict, total=False):
     """创建学生的 JSON 业务字段。"""
 
-    student_user_id: Required[Annotated[JSONValue, Field(alias="student_userid")]]
-    mobile: JSONValue
-    to_invite: JSONValue
-    name: Required[JSONValue]
-    department: Required[list[JSONValue]]
+    student_user_id: Required[Annotated[str, Field(alias="student_userid")]]
+    mobile: str
+    to_invite: bool
+    name: Required[str]
+    department: Required[list[int]]
 
 
 class GetHealthQrCodeBody(TypedDict, total=False):
     """获取企业成员健康码的 JSON 业务字段。"""
 
-    type: Required[JSONValue]
-    user_ids: Required[Annotated[list[JSONValue], Field(alias="userids")]]
+    type: Required[int]
+    user_ids: Required[Annotated[list[str], Field(alias="userids")]]
 
 
 class GetHealthQrCodeResponse(StatusResponse):
@@ -122,9 +122,9 @@ class GetResponse(StatusResponse):
 class GetTeacherCustomizeHealthInfoBody(TypedDict, total=False):
     """获取企业成员健康信息的 JSON 业务字段。"""
 
-    date: Required[JSONValue]
-    next_key: JSONValue
-    limit: JSONValue
+    date: Required[str]
+    next_key: str
+    limit: int
 
 
 class GetTeacherCustomizeHealthInfoResponse(StatusResponse):
@@ -157,20 +157,20 @@ class ListResponse(StatusResponse):
 class UpdateParentBody(TypedDict, total=False):
     """更新家长的 JSON 业务字段。"""
 
-    parent_user_id: Required[Annotated[JSONValue, Field(alias="parent_userid")]]
-    new_parent_user_id: Annotated[JSONValue, Field(alias="new_parent_userid")]
-    mobile: JSONValue
-    children: list[JSONValue]
+    parent_user_id: Required[Annotated[str, Field(alias="parent_userid")]]
+    new_parent_user_id: Annotated[str, Field(alias="new_parent_userid")]
+    mobile: str
+    children: list[JSONObject]
 
 
 class UpdateStudentBody(TypedDict, total=False):
     """更新学生的 JSON 业务字段。"""
 
-    student_user_id: Required[Annotated[JSONValue, Field(alias="student_userid")]]
-    mobile: JSONValue
-    new_student_user_id: Annotated[JSONValue, Field(alias="new_student_userid")]
-    name: JSONValue
-    department: list[JSONValue]
+    student_user_id: Required[Annotated[str, Field(alias="student_userid")]]
+    mobile: str
+    new_student_user_id: Annotated[str, Field(alias="new_student_userid")]
+    name: str
+    department: list[int]
 
 
 GetHealthQrcodeBody = GetHealthQrCodeBody

@@ -13,6 +13,7 @@ from ...models.exmail.group import (
     SearchResponse,
     UpdateBody,
 )
+from ...models.query import GroupIdParams, MailGroupSearchParams
 from .. import WorkAPI
 
 
@@ -71,7 +72,7 @@ class GroupAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/exmail/group/get",
-            params={"groupid": group_id},
+            params=GroupIdParams(group_id=group_id).to_payload(),
             result_processor=response_parser(GetResponse),
         )
 
@@ -95,7 +96,7 @@ class GroupAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/exmail/group/search",
-            params={"fuzzy": fuzzy, "groupid": group_id},
+            params=MailGroupSearchParams(fuzzy=fuzzy, group_id=group_id).to_payload(),
             result_processor=response_parser(SearchResponse),
         )
 

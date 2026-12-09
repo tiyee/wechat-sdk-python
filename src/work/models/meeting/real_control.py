@@ -3,7 +3,7 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import JSONObject
 from ....core.models import StatusResponse as StatusResponse
 
 
@@ -43,7 +43,7 @@ class MuteUserBody(TypedDict, total=False):
     """静音成员的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    option: Required[JSONValue]
+    option: Required[str]
     operated_user: Required[JSONObject]
 
 
@@ -75,7 +75,7 @@ class SetNicknamesBody(TypedDict, total=False):
     """修改成员在会中显示的昵称的 JSON 业务字段。"""
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    operated_users: list[JSONValue]
+    operated_users: list[JSONObject]
 
 
 class SwitchUserVideoBody(TypedDict, total=False):

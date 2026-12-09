@@ -42,12 +42,12 @@ class GetPostListBody(TypedDict, total=False):
 
     topic_id: Required[str]
     post_id_list: list[str]
-    begin_time: JSONValue
-    cursor: JSONValue
-    end_time: JSONValue
-    limit: JSONValue
-    sort_type: JSONValue
-    type: JSONValue
+    begin_time: int
+    cursor: str
+    end_time: int
+    limit: Annotated[int, Field(le=50)]
+    sort_type: int
+    type: int
 
 
 class GetPostListResponse(StatusResponse):
@@ -64,12 +64,12 @@ class GetReplyListBody(TypedDict, total=False):
     topic_id: Required[str]
     post_id: Required[str]
     reply_id_list: list[str]
-    begin_time: JSONValue
-    cursor: JSONValue
-    end_time: JSONValue
-    limit: JSONValue
-    sort_type: JSONValue
-    type: JSONValue
+    begin_time: int
+    cursor: str
+    end_time: int
+    limit: Annotated[int, Field(le=50)]
+    sort_type: int
+    type: int
 
 
 class GetReplyListResponse(StatusResponse):
@@ -102,7 +102,7 @@ class GetTopicListBody(TypedDict, total=False):
 
     type: int
     topic_id_list: list[str]
-    member_list: list[JSONValue]
+    member_list: list[JSONObject]
     cursor: str
     limit: int
 
@@ -141,8 +141,8 @@ class PostEmojiBody(TypedDict, total=False):
     topic_id: Required[str]
     post_id: Required[str]
     reply_id: str
-    emoji_type: Required[JSONValue]
-    action: Required[JSONValue]
+    emoji_type: Required[int]
+    action: Required[int]
 
 
 class RecallBody(TypedDict, total=False):
@@ -159,8 +159,8 @@ class SearchBody(TypedDict, total=False):
     keyword_list: Required[list[str]]
     topic_id_list: list[str]
     topic_keyword_list: list[str]
-    creator_list: list[JSONValue]
-    member_list: list[JSONValue]
+    creator_list: list[JSONObject]
+    member_list: list[JSONObject]
     begin_time: int
     end_time: int
     permission: int

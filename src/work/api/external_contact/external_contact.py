@@ -2,7 +2,7 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import StatusResponse
 from ....core.request import renamed_keywords
 from ....core.responses import response_parser
 from ..._field_names import wire_body
@@ -41,6 +41,7 @@ from ...models.external_contact.external_contact import (
     DeleteProductAlbumBody,
     DelFollowRuleBody,
     DelInterceptRuleBody,
+    DelPendingSubsciberBody,
     DelStrategyTagBody,
     EditCorpTagBody,
     EditFollowRuleBody,
@@ -116,6 +117,7 @@ from ...models.external_contact.external_contact import (
     UpdatePendingSubsciberBody,
     UpdateProductAlbumBody,
 )
+from ...models.query import ExternalContactParams, JobIdParams, UserIdParams
 from .. import WorkAPI
 
 
@@ -553,13 +555,15 @@ class ExternalContactAPI(WorkAPI):
             result_processor=response_parser(StatusResponse),
         )
 
-    def del_pending_subsciber(self, **fields: JSONValue) -> StatusResponse:
+    def del_pending_subsciber(
+        self, **fields: Unpack[DelPendingSubsciberBody]
+    ) -> StatusResponse:
         """接口英文名：del_pending_subsciber
 
         该接口用于批量删除家长。
 
         :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
+        :type fields: Unpack[DelPendingSubsciberBody]
         :returns: StatusResponse 对象，保留微信返回的业务字段。
         :rtype: StatusResponse
 
@@ -568,7 +572,7 @@ class ExternalContactAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/externalcontact/del_pending_subsciber",
-            json=fields,
+            json=self._checked_body(DelPendingSubsciberBody, fields),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -737,7 +741,9 @@ class ExternalContactAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/externalcontact/get",
-            params={"external_userid": external_user_id, "cursor": cursor},
+            params=ExternalContactParams(
+                external_user_id=external_user_id, cursor=cursor
+            ).to_payload(),
             result_processor=response_parser(GetResponse),
         )
 
@@ -1020,7 +1026,7 @@ class ExternalContactAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/externalcontact/get_moment_task_result",
-            params={"jobid": job_id},
+            params=JobIdParams(job_id=job_id).to_payload(),
             result_processor=response_parser(GetMomentTaskResultResponse),
         )
 
@@ -1223,7 +1229,7 @@ class ExternalContactAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/externalcontact/list",
-            params={"userid": user_id},
+            params=UserIdParams(user_id=user_id).to_payload(),
             result_processor=response_parser(ListResponse),
         )
 

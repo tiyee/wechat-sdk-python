@@ -18,7 +18,7 @@ class AddBody(TypedDict, total=False):
     """创建日程的 JSON 业务字段。"""
 
     schedule: Required[JSONObject]
-    agent_id: Annotated[JSONValue, Field(alias="agentid")]
+    agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class AddResponse(StatusResponse):
@@ -37,23 +37,23 @@ class DelAttendeesBody(TypedDict, total=False):
 class DelBody(TypedDict, total=False):
     """取消日程的 JSON 业务字段。"""
 
-    schedule_id: Required[JSONValue]
-    op_mode: JSONValue
-    op_start_time: JSONValue
+    schedule_id: Required[str]
+    op_mode: int
+    op_start_time: int
 
 
 class GetBody(TypedDict, total=False):
     """获取日程的 JSON 业务字段。"""
 
-    schedule_id_list: Required[list[JSONValue]]
+    schedule_id_list: Required[list[str]]
 
 
 class GetByCalendarBody(TypedDict, total=False):
     """获取日历下的日程列表的 JSON 业务字段。"""
 
-    cal_id: Required[JSONValue]
-    offset: JSONValue
-    limit: JSONValue
+    cal_id: Required[str]
+    offset: int
+    limit: int
 
 
 class GetByCalendarResponse(StatusResponse):
@@ -72,9 +72,9 @@ class UpdateBody(TypedDict, total=False):
     """更新日程的 JSON 业务字段。"""
 
     schedule: Required[JSONObject]
-    op_mode: JSONValue
-    op_start_time: JSONValue
-    skip_attendees: JSONValue
+    op_mode: int
+    op_start_time: int
+    skip_attendees: int
 
 
 class UpdateResponse(StatusResponse):

@@ -6,10 +6,18 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class CoverLocationsFields(RequestFields, total=False):
+    address_id1: Optional[JSONNumber]
+    address_id2: Optional[JSONNumber]
+    address_id3: Optional[JSONNumber]
+    address_id4: Optional[JSONNumber]
 
 
 class GetWarehouseListData(BaseResponse):
@@ -93,7 +101,7 @@ class CreateWarehouseRequest(BaseRequest):
     )
     name: str = Field(description="仓库名称。")
     intro: str = Field(description="仓库介绍。")
-    cover_locations: Optional[List[JSONObject]] = Field(
+    cover_locations: Optional[List[RequestObject[CoverLocationsFields]]] = Field(
         None, description="覆盖区域，可以在创建后添加。"
     )
 
@@ -117,14 +125,14 @@ class UpdateWarehouseDetailRequest(BaseRequest):
 
 class AddCoverLocationsRequest(BaseRequest):
     out_warehouse_id: str = Field(description="外部仓库ID，参考查询区域仓库列表接口。")
-    cover_locations: List[JSONObject] = Field(
+    cover_locations: List[RequestObject[CoverLocationsFields]] = Field(
         description="覆盖区域，可从获取区域仓库接口获得。"
     )
 
 
 class DelCoverLocationsRequest(BaseRequest):
     out_warehouse_id: str = Field(description="外部仓库ID，参考查询区域仓库列表接口。")
-    cover_locations: List[JSONObject] = Field(
+    cover_locations: List[RequestObject[CoverLocationsFields]] = Field(
         description="覆盖区域，可从获取区域仓库接口获得。"
     )
 

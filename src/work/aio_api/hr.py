@@ -5,8 +5,10 @@ from ...core.models import JSONObject
 from ...core.request import fields, renamed_keywords, validate_request
 from ...core.responses import response_parser
 from ..models.hr import (
+    GetStaffInfoBody,
     GetStaffInfoResponse,
     StaffFieldsResponse,
+    UpdateStaffInfoBody,
     UpdateStaffInfoResponse,
 )
 from . import WorkAPI
@@ -65,7 +67,10 @@ class HrAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/hr/get_staff_info",
-            json=fields(userid=user_id, get_all=get_all, fieldids=field_ids),
+            json=self._checked_body(
+                GetStaffInfoBody,
+                fields(userid=user_id, get_all=get_all, fieldids=field_ids),
+            ),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(GetStaffInfoResponse),
         )
@@ -106,11 +111,14 @@ class HrAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/hr/update_staff_info",
-            json=fields(
-                userid=user_id,
-                update_items=update_items,
-                remove_items=remove_items,
-                insert_items=insert_items,
+            json=self._checked_body(
+                UpdateStaffInfoBody,
+                fields(
+                    userid=user_id,
+                    update_items=update_items,
+                    remove_items=remove_items,
+                    insert_items=insert_items,
+                ),
             ),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(UpdateStaffInfoResponse),

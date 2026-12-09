@@ -5,12 +5,17 @@ from pydantic import Field
 from ....core.models import (
     BaseRequest,
     BaseResponse,
-    JSONObject,
     RequestFields,
     RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
 from ._shared import QueryUrlLinkQuotaInfo
+
+
+class JumpWxaFields(RequestFields, total=False):
+    path: Optional[str]
+    query: Optional[str]
+    env_version: Optional[str]
 
 
 class SchemeDestination(RequestFields, total=False):
@@ -48,7 +53,9 @@ class QuerySchemeResponse(BaseResponse):
 
 
 class GenerateNFCSchemeRequest(BaseRequest):
-    jump_wxa: Optional[JSONObject] = Field(None, description="跳转到的目标小程序信息。")
+    jump_wxa: Optional[RequestObject[JumpWxaFields]] = Field(
+        None, description="跳转到的目标小程序信息。"
+    )
     model_id: str = Field(description="scheme对应的设备model_id。")
     sn: Optional[str] = Field(
         None, description="scheme对应的设备sn，仅一机一码时填写。"

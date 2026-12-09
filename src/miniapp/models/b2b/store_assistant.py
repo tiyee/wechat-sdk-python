@@ -6,10 +6,29 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class RetailInfoListFields(RequestFields, total=False):
+    mobile_phone: Optional[str]
+    retail_name: Optional[str]
+    retail_type: Optional[str]
+    sub_retail_type: Optional[str]
+    address_province: Optional[str]
+    address_city: Optional[str]
+    address_region: Optional[str]
+    address_street: Optional[str]
+    registration_number: Optional[str]
+    biz_name: Optional[str]
+    corporation_name: Optional[str]
+    latitude: Optional[JSONNumber]
+    longitude: Optional[JSONNumber]
+    business_type: Optional[list[JSONValue]]
+    other_business_type: Optional[str]
 
 
 class BatchCreateRetailFailureRecordList(BaseResponse):
@@ -90,7 +109,9 @@ class GetRetailOpenIDListResponse(BaseResponse):
 
 
 class BatchCreateRetailRequest(BaseRequest):
-    retail_info_list: List[JSONObject] = Field(description="门店信息列表。")
+    retail_info_list: List[RequestObject[RetailInfoListFields]] = Field(
+        description="门店信息列表。"
+    )
 
 
 class GetRetailInfoRequest(BaseRequest):

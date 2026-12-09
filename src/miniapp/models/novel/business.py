@@ -6,10 +6,38 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class ChapterListFields(RequestFields, total=False):
+    chapter_title: Optional[str]
+    content: Optional[str]
+    original_id: Optional[str]
+    seq: Optional[JSONNumber]
+    custom_info: Optional[str]
+
+
+class ChapterFields(RequestFields, total=False):
+    chapter_title: Optional[str]
+    content: Optional[str]
+    original_id: Optional[str]
+    seq: Optional[JSONNumber]
+    custom_info: Optional[str]
+
+
+class VolumeListFields(RequestFields, total=False):
+    volume_title: Optional[str]
+    start_index: Optional[JSONNumber]
+    end_index: Optional[JSONNumber]
+
+
+class ChapterSeqListFields(RequestFields, total=False):
+    chapter_id: Optional[str]
+    seq: Optional[JSONNumber]
 
 
 class BatchCreateChapterResponse(BaseResponse):
@@ -171,7 +199,7 @@ class AuditBookRequest(BaseRequest):
 
 class BatchCreateChapterRequest(BaseRequest):
     book_id: str = Field(description="作品id。")
-    chapter_list: List[JSONObject] = Field(
+    chapter_list: List[RequestObject[ChapterListFields]] = Field(
         max_length=10, description="章节信息，单次最多上传 10 章。"
     )
 
@@ -198,7 +226,7 @@ class CreateBookRequest(BaseRequest):
 
 class CreateChapterRequest(BaseRequest):
     book_id: str = Field(description="作品id。")
-    chapter: JSONObject = Field(description="章节信息。")
+    chapter: RequestObject[ChapterFields] = Field(description="章节信息。")
 
 
 class DeleteBookRequest(BaseRequest):
@@ -297,7 +325,9 @@ class UpdateBookRequest(BaseRequest):
         None, description="按照预期顺序传入章节id。"
     )
     need_volume: Optional[bool] = Field(None, description="是否需要分卷。")
-    volume_list: Optional[List[JSONObject]] = Field(None, description="分卷信息。")
+    volume_list: Optional[List[RequestObject[VolumeListFields]]] = Field(
+        None, description="分卷信息。"
+    )
     chapter_order_method: Optional[int] = Field(
         None, description="章节排序方式，0：追加，1：seq 递增。"
     )
@@ -309,6 +339,6 @@ class UpdateBookRequest(BaseRequest):
 
 class UpdateChapterSeqRequest(BaseRequest):
     book_id: str = Field(description="作品id。")
-    chapter_seq_list: List[JSONObject] = Field(
+    chapter_seq_list: List[RequestObject[ChapterSeqListFields]] = Field(
         description="每项含 chapter_id（str，章节 ID）和 seq（数值，相对顺序）；排序值可不连续。"
     )

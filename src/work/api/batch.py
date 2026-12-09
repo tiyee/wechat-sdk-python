@@ -18,6 +18,7 @@ from ..models.batch import (
     UserIdToOpenUserIdBody,
     UserIdToOpenUserIdResponse,
 )
+from ..models.query import JobIdParams
 from . import WorkAPI
 
 
@@ -38,7 +39,7 @@ class BatchAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/batch/getresult",
-            params={"jobid": job_id},
+            params=JobIdParams(job_id=job_id).to_payload(),
             result_processor=response_parser(GetResultResponse),
         )
 

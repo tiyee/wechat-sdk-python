@@ -11,6 +11,7 @@ from ..models.app_chat import (
     SendBody,
     UpdateBody,
 )
+from ..models.query import ChatIdParams
 from . import WorkAPI
 
 
@@ -50,7 +51,7 @@ class AppChatAPI(WorkAPI):
         return await self._arequest(
             "GET",
             "/cgi-bin/appchat/get",
-            params={"chatid": chat_id},
+            params=ChatIdParams(chat_id=chat_id).to_payload(),
             result_processor=response_parser(GetResponse),
         )
 

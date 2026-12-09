@@ -2,7 +2,7 @@ from typing import Optional
 
 from typing_extensions import Unpack
 
-from ...core.models import JSONValue
+from ...core.models import JSONValue, validate_json_object
 from ...core.responses import response_parser
 from .._field_names import wire_body
 from ..models.corp import (
@@ -16,6 +16,7 @@ from ..models.corp import (
     OpenCorpIdToCorpIdBody,
     OpenCorpIdToCorpIdResponse,
 )
+from ..models.query import SizeTypeParams
 from . import WorkAPI
 
 
@@ -54,7 +55,7 @@ class CorpAPI(WorkAPI):
         return self._request(
             "GET",
             "/cgi-bin/corp/get_join_qrcode",
-            params={"size_type": size_type},
+            params=SizeTypeParams(size_type=size_type).to_payload(),
             result_processor=response_parser(GetJoinQrCodeResponse),
         )
 
@@ -76,7 +77,7 @@ class CorpAPI(WorkAPI):
         return self._request(
             "POST",
             "/cgi-bin/corp/get_openid_migration",
-            json=fields,
+            json=validate_json_object(fields),
             unsupported=("self-built",),
             result_processor=response_parser(GetOpenIdMigrationResponse),
         )

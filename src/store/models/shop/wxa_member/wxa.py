@@ -2,8 +2,18 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from .....core.models import BaseRequest, BaseResponse, JSONObject
+from .....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
 from .....core.models import StatusResponse as StatusResponse
+
+
+class InfoFields(RequestFields, total=False):
+    identity: Optional[str]
+    outer_userid: Optional[str]
 
 
 class V3WxaGetUserInfoInfo(BaseResponse):
@@ -59,12 +69,12 @@ class V3WxaAddUserInfoRequest(BaseRequest):
         description="用户操作的会话 id，由小店传递给小程序，有效期 10 分钟。"
     )
     wxa_open_id: str = Field(alias="wxa_openid", description="小程序用户 openid。")
-    info: JSONObject = Field(description="小程序会员信息。")
+    info: RequestObject[InfoFields] = Field(description="小程序会员信息。")
 
 
 class V3WxaUpdateUserInfoRequest(BaseRequest):
     wxa_open_id: str = Field(alias="wxa_openid", description="小程序用户 openid。")
-    info: JSONObject = Field(description="小程序会员信息。")
+    info: RequestObject[InfoFields] = Field(description="小程序会员信息。")
 
 
 class V3WxaGetUserInfoRequest(BaseRequest):

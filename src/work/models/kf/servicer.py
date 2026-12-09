@@ -9,9 +9,9 @@ from ....core.models import JSONValue, StatusResponse
 class AddBody(TypedDict, total=False):
     """添加接待人员的 JSON 业务字段。"""
 
-    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
-    user_id_list: Annotated[list[JSONValue], Field(alias="userid_list")]
-    department_id_list: list[JSONValue]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
+    user_id_list: Annotated[list[str], Field(alias="userid_list")]
+    department_id_list: list[int]
 
 
 class AddResponse(StatusResponse):
@@ -23,9 +23,9 @@ class AddResponse(StatusResponse):
 class DelBody(TypedDict, total=False):
     """删除接待人员的 JSON 业务字段。"""
 
-    open_kf_id: Required[Annotated[JSONValue, Field(alias="open_kfid")]]
-    user_id_list: Annotated[list[JSONValue], Field(alias="userid_list")]
-    department_id_list: list[JSONValue]
+    open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
+    user_id_list: Annotated[list[str], Field(alias="userid_list")]
+    department_id_list: list[int]
 
 
 class DelResponse(StatusResponse):

@@ -2,7 +2,12 @@ from typing import Optional
 
 from pydantic import Field
 
-from ....core.models import BaseRequest, BaseResponse, JSONObject
+from ....core.models import (
+    BaseRequest,
+    BaseResponse,
+    RequestFields,
+    RequestObject,
+)
 from ....core.models import StatusResponse as StatusResponse
 from .auth import (
     GetTicketResponse as GetTicketResponse,
@@ -19,6 +24,23 @@ from .platform import (
 from .platform import (
     SetInvoiceUrlResponse as SetInvoiceUrlResponse,
 )
+
+
+class BaseInfoFields(RequestFields, total=False):
+    logo_url: Optional[str]
+
+
+class UserCardFields(RequestFields, total=False):
+    fee: Optional[int]
+    title: Optional[str]
+    billing_time: Optional[int]
+    billing_no: Optional[str]
+    billing_code: Optional[str]
+    s_pdf_media_id: Optional[str]
+
+
+class CardExtFields(RequestFields, total=False):
+    user_card: Optional[UserCardFields]
 
 
 class NoTaxInvoiceCreateCardResponse(BaseResponse):
@@ -40,7 +62,7 @@ class NoTaxInvoiceInsertResponse(BaseResponse):
 
 
 class NoTaxInvoiceCreateCardInvoiceInfoRequest(BaseRequest):
-    base_info: JSONObject = Field(description="财政电子票据信息。")
+    base_info: RequestObject[BaseInfoFields] = Field(description="财政电子票据信息。")
     payee: str = Field(description="收款方（开票方）全称，显示在财政电子票据详情内。")
 
 
@@ -66,4 +88,4 @@ class NoTaxInvoiceInsertRequest(BaseRequest):
     app_id: str = Field(
         alias="appid", description="该订单号授权时使用的appid，一般为执收单位appid。"
     )
-    card_ext: JSONObject = Field(description="财政电子票据具体内容。")
+    card_ext: RequestObject[CardExtFields] = Field(description="财政电子票据具体内容。")

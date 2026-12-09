@@ -6,10 +6,36 @@ from ...core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ...core.models import StatusResponse as StatusResponse
+
+
+class ListFields(RequestFields, total=False):
+    src_appid: Optional[str]
+    drama_id: Optional[str]
+
+
+class DeveloperPublishDramaListFields(RequestFields, total=False):
+    src_appid: Optional[str]
+    drama_id: Optional[str]
+    drama_name: Optional[str]
+    publish_time: Optional[JSONNumber]
+
+
+class DeveloperSetFlushDramaListFields(RequestFields, total=False):
+    src_appid: Optional[str]
+    drama_id: Optional[str]
+    drama_name: Optional[str]
+
+
+class DeveloperSetIaaDramaListFields(RequestFields, total=False):
+    src_appid: Optional[str]
+    drama_id: Optional[str]
+    iaa_type: Optional[JSONNumber]
+    vip_flag: Optional[JSONNumber]
 
 
 class BatchProcessDramaPromotionList(BaseResponse):
@@ -80,23 +106,31 @@ class BatchProcessDramaPromotionRequest(BaseRequest):
     action_type: int = Field(
         description="操作类型。1-加入计划；2-查询计划；3-退出计划。"
     )
-    list: List[JSONObject] = Field(description="短剧数组。")
+    list: List[RequestObject[ListFields]] = Field(description="短剧数组。")
 
 
 class DeveloperGetIaaDramaRequest(BaseRequest):
-    list: List[JSONObject] = Field(description="本次查询或设置的剧目信息列表。")
+    list: List[RequestObject[ListFields]] = Field(
+        description="本次查询或设置的剧目信息列表。"
+    )
 
 
 class DeveloperPublishDramaRequest(BaseRequest):
-    list: List[JSONObject] = Field(description="本次查询或设置的剧目信息列表。")
+    list: List[RequestObject[DeveloperPublishDramaListFields]] = Field(
+        description="本次查询或设置的剧目信息列表。"
+    )
 
 
 class DeveloperSetFlushDramaRequest(BaseRequest):
-    list: List[JSONObject] = Field(description="本次查询或设置的剧目信息列表。")
+    list: List[RequestObject[DeveloperSetFlushDramaListFields]] = Field(
+        description="本次查询或设置的剧目信息列表。"
+    )
 
 
 class DeveloperSetIaaDramaRequest(BaseRequest):
-    list: List[JSONObject] = Field(description="本次查询或设置的剧目信息列表。")
+    list: List[RequestObject[DeveloperSetIaaDramaListFields]] = Field(
+        description="本次查询或设置的剧目信息列表。"
+    )
 
 
 class DeveloperSetRecmdDramaRequest(BaseRequest):
@@ -107,7 +141,7 @@ class DeveloperSetRecmdDramaRequest(BaseRequest):
         None, alias="src_appid", description="提审方小程序的appid。"
     )
     drama_id: Optional[str] = Field(None, description="提审的剧目id。")
-    list: Optional[List[JSONObject]] = Field(
+    list: Optional[List[RequestObject[ListFields]]] = Field(
         None, description="本次查询或设置的剧目信息列表。"
     )
 

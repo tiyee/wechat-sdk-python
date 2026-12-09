@@ -6,14 +6,30 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
 from ._shared import (
     GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesPicture,
     GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo,
 )
+
+
+class PictureFields(RequestFields, total=False):
+    c2c_url: Optional[str]
+
+
+class VideoFields(RequestFields, total=False):
+    c2c_url: Optional[str]
+
+
+class MediaFilesFields(RequestFields, total=False):
+    type: Optional[JSONNumber]
+    picture: Optional[PictureFields]
+    video: Optional[VideoFields]
+    video_play_length: Optional[JSONNumber]
 
 
 class GetGuaranteeOrderGuaranteeOrderProductInfo(BaseResponse):
@@ -300,7 +316,7 @@ class MerchantProofGuaranteeRequest(BaseRequest):
     pic_list: Optional[List[JSONValue]] = Field(
         None, description="举证 media_id 列表（旧字段，推荐使用 INLINECODE_2）。"
     )
-    media_files: Optional[List[JSONObject]] = Field(
+    media_files: Optional[List[RequestObject[MediaFilesFields]]] = Field(
         None,
         description="举证材料列表，支持图片和视频，每项通过 C2C 链接提交，填写后 INLINECODE_4 不再生效。",
     )
@@ -312,7 +328,7 @@ class MerchantRefuseGuaranteeRequest(BaseRequest):
     pic_list: Optional[List[JSONValue]] = Field(
         None, description="拒绝凭证 media_id 列表（旧字段，推荐使用 INLINECODE_2）。"
     )
-    media_files: Optional[List[JSONObject]] = Field(
+    media_files: Optional[List[RequestObject[MediaFilesFields]]] = Field(
         None,
         description="拒绝凭证列表，支持图片和视频，每项通过 C2C 链接提交，填写后 INLINECODE_4 不再生效。",
     )

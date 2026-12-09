@@ -6,10 +6,64 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from .....core.models import StatusResponse as StatusResponse
+
+
+class ListingTimeRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class SellingPriceRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class MonthlySalesRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class ServiceFeeRateRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class CommissionRateRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class PromoteTimeRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class CreateTimeRangeFields(RequestFields, total=False):
+    min: Optional[JSONNumber]
+    max: Optional[JSONNumber]
+
+
+class SpuItemConditionFields(RequestFields, total=False):
+    selling_price_range: Optional[SellingPriceRangeFields]
+    monthly_sales_range: Optional[MonthlySalesRangeFields]
+    flags: Optional[list[JSONValue]]
+    service_fee_rate_range: Optional[ServiceFeeRateRangeFields]
+    commission_rate_range: Optional[CommissionRateRangeFields]
+    promote_time_range: Optional[PromoteTimeRangeFields]
+    create_time_range: Optional[CreateTimeRangeFields]
+
+
+class CategoryFields(RequestFields, total=False):
+    category_id: Optional[JSONNumber]
+    category_name: Optional[str]
+    category_ids_1: Optional[list[JSONNumber]]
+    category_ids_2: Optional[list[JSONNumber]]
+    category_ids_3: Optional[list[JSONNumber]]
 
 
 class GetCooperativeItemListList(BaseResponse):
@@ -161,7 +215,7 @@ class GetCooperativeItemListRequest(BaseRequest):
     commission_type: int = Field(
         description="佣金分配类型 0：商家指定达人佣金, 1：机构指定达人佣金。"
     )
-    listing_time_range: Optional[JSONObject] = Field(
+    listing_time_range: Optional[RequestObject[ListingTimeRangeFields]] = Field(
         None, description="合作商品上架时间范围。"
     )
     page_size: int = Field(le=20, description="一页获取多少个商品，最大 20。")
@@ -174,8 +228,10 @@ class ListSelectionProductsRequest(BaseRequest):
     plan_type: Optional[int] = Field(
         None, description="商品的计划类型 1：定向计划 2：公开计划。"
     )
-    spu_item_condition: Optional[JSONObject] = Field(None, description="商品查询条件。")
-    category: Optional[JSONObject] = Field(
+    spu_item_condition: Optional[RequestObject[SpuItemConditionFields]] = Field(
+        None, description="商品查询条件。"
+    )
+    category: Optional[RequestObject[CategoryFields]] = Field(
         None, description="商品类目查询条件，定向计划不支持。"
     )
     keyword: Optional[str] = Field(None, description="搜索关键词。")

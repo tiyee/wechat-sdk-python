@@ -6,8 +6,9 @@ from .....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
     check_timestamp_span,
 )
 from .....core.models import StatusResponse as StatusResponse
@@ -16,6 +17,37 @@ from ._shared import (
     GetAfterSaleOrderAfterSaleOrderDetailsMediaFilesVideo,
     GetAfterSaleOrderAfterSaleOrderVirtualTelNumInfo,
 )
+
+
+class ExchangeSkuInfoFields(RequestFields, total=False):
+    new_sku_id: Optional[str]
+
+
+class TimesListFields(RequestFields, total=False):
+    serial_id: Optional[str]
+    amount: Optional[JSONNumber]
+
+
+class VoucherListFields(RequestFields, total=False):
+    voucher_code: Optional[str]
+    sku_id: Optional[str]
+    amount: Optional[JSONNumber]
+    times_list: Optional[list[TimesListFields]]
+
+
+class PictureFields(RequestFields, total=False):
+    c2c_url: Optional[str]
+
+
+class VideoFields(RequestFields, total=False):
+    c2c_url: Optional[str]
+
+
+class MediaFilesFields(RequestFields, total=False):
+    type: Optional[JSONNumber]
+    picture: Optional[PictureFields]
+    video: Optional[VideoFields]
+    video_play_length: Optional[JSONNumber]
 
 
 class GetAfterSaleOrderAfterSaleOrderProductInfoGiftProductList(BaseResponse):
@@ -507,10 +539,10 @@ class GenAfterSaleOrderRequest(BaseRequest):
         None, description="售后类型为退货退款时，退货的地址ID，参考获取地址列表。"
     )
     desc: Optional[str] = Field(None, description="代发起售后补充说明。")
-    exchange_sku_info: Optional[JSONObject] = Field(
+    exchange_sku_info: Optional[RequestObject[ExchangeSkuInfoFields]] = Field(
         None, description="换货信息：type=EXCHANGE 时必填。"
     )
-    voucher_list: Optional[List[JSONObject]] = Field(
+    voucher_list: Optional[List[RequestObject[VoucherListFields]]] = Field(
         None, description="本地生活券订单必填。"
     )
 
@@ -565,7 +597,7 @@ class MerchantUpdateAfterSaleRequest(BaseRequest):
     product_cnt: Optional[int] = Field(
         None, description="商家指定的新换商品数量，type 为换货时必填。"
     )
-    media_files: Optional[List[JSONObject]] = Field(
+    media_files: Optional[List[RequestObject[MediaFilesFields]]] = Field(
         None,
         description="协商凭证列表，支持图片和视频，每项通过 C2C 链接提交，填写后 INLINECODE_6 不再生效。",
     )
@@ -580,7 +612,7 @@ class RejectApplyRequest(BaseRequest):
         None, description="拒绝原因具体描述，可使用默认描述，也可以自定义描述。"
     )
     reject_reason_type: int = Field(description="拒绝原因枚举值。")
-    media_files: Optional[List[JSONObject]] = Field(
+    media_files: Optional[List[RequestObject[MediaFilesFields]]] = Field(
         None, description="拒绝凭证列表，支持图片和视频，每项通过 C2C 链接提交。"
     )
 
@@ -594,7 +626,7 @@ class RejectExchangeReshipRequest(BaseRequest):
     reject_certificates: Optional[List[JSONValue]] = Field(
         None, description="拒绝凭证 media_id 列表（旧字段，推荐使用 INLINECODE_2）。"
     )
-    media_files: Optional[List[JSONObject]] = Field(
+    media_files: Optional[List[RequestObject[MediaFilesFields]]] = Field(
         None,
         description="拒绝凭证列表，支持图片和视频，每项通过 C2C 链接提交，填写后 INLINECODE_4 不再生效。",
     )
@@ -633,7 +665,7 @@ class HandleFastExchangeReceiptRequest(BaseRequest):
     reject_confirm_exchange: Optional[List[JSONValue]] = Field(
         None, description="举证材料 media_id 列表（旧字段，推荐使用 INLINECODE_2）。"
     )
-    media_files: Optional[List[JSONObject]] = Field(
+    media_files: Optional[List[RequestObject[MediaFilesFields]]] = Field(
         None,
         description="举证材料列表，支持图片和视频，每项通过 C2C 链接提交，填写后 INLINECODE_4 不再生效。",
     )

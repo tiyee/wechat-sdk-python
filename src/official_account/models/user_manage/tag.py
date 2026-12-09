@@ -6,10 +6,24 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
 from ._shared import GetTagFansData
+
+
+class TagFields(RequestFields, total=False):
+    name: Optional[str]
+
+
+class DeleteTagTagFields(RequestFields, total=False):
+    id: Optional[JSONNumber]
+
+
+class UpdateTagTagFields(RequestFields, total=False):
+    id: Optional[JSONNumber]
+    name: Optional[str]
 
 
 class CreateTagTag(BaseResponse):
@@ -58,11 +72,13 @@ class BatchUntaggingRequest(BaseRequest):
 
 
 class CreateTagRequest(BaseRequest):
-    tag: JSONObject = Field(description="标签信息。")
+    tag: RequestObject[TagFields] = Field(description="标签信息。")
 
 
 class DeleteTagRequest(BaseRequest):
-    tag: Optional[JSONObject] = Field(None, description="标签信息。")
+    tag: Optional[RequestObject[DeleteTagTagFields]] = Field(
+        None, description="标签信息。"
+    )
 
 
 class GetTagFansRequest(BaseRequest):
@@ -79,4 +95,4 @@ class GetTagIdListRequest(BaseRequest):
 
 
 class UpdateTagRequest(BaseRequest):
-    tag: JSONObject = Field(description="标签信息。")
+    tag: RequestObject[UpdateTagTagFields] = Field(description="标签信息。")

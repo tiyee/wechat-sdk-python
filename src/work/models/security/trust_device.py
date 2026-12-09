@@ -3,14 +3,14 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONValue
+from ....core.models import JSONObject, JSONValue
 from ....core.models import StatusResponse as StatusResponse
 
 
 class ApproveBody(TypedDict, total=False):
     """确认为可信设备的 JSON 业务字段。"""
 
-    device_code_list: Required[list[JSONValue]]
+    device_code_list: Required[list[str]]
 
 
 class ApproveResponse(StatusResponse):
@@ -24,7 +24,7 @@ class DeleteBody(TypedDict, total=False):
     """删除设备信息的 JSON 业务字段。"""
 
     type: Required[int]
-    device_code_list: Required[list[JSONValue]]
+    device_code_list: Required[list[str]]
 
 
 class GetByUserBody(TypedDict, total=False):
@@ -43,7 +43,7 @@ class GetByUserResponse(StatusResponse):
 class ImportBody(TypedDict, total=False):
     """导入可信企业设备的 JSON 业务字段。"""
 
-    device_list: Required[list[JSONValue]]
+    device_list: Required[list[JSONObject]]
 
 
 class ImportResponse(StatusResponse):
@@ -73,7 +73,7 @@ class ListResponse(StatusResponse):
 class RejectBody(TypedDict, total=False):
     """驳回可信设备申请的 JSON 业务字段。"""
 
-    device_code_list: Required[list[JSONValue]]
+    device_code_list: Required[list[str]]
 
 
 class RejectResponse(StatusResponse):

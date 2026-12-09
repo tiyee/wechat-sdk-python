@@ -9,7 +9,7 @@ from ...core.models import JSONValue, StatusResponse
 class GetTfaInfoBody(TypedDict, total=False):
     """获取用户二次验证信息的 JSON 业务字段。"""
 
-    code: Required[JSONValue]
+    code: Required[str]
 
 
 class GetTfaInfoResponse(StatusResponse):
@@ -25,7 +25,7 @@ class GetTfaInfoResponse(StatusResponse):
 class GetUserDetailBody(TypedDict, total=False):
     """获取访问用户敏感信息的 JSON 业务字段。"""
 
-    user_ticket: Required[JSONValue]
+    user_ticket: Required[str]
 
 
 class GetUserDetailResponse(StatusResponse):

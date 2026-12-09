@@ -1,30 +1,30 @@
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject, JSONValue
+from ...core.models import ISODateString, JSONObject, JSONValue, RequestFields
 from ...core.models import StatusResponse as StatusResponse
 
 
 class ApplyMchBody(TypedDict, total=False):
     """提交创建对外收款账户的申请单的 JSON 业务字段。"""
 
-    out_request_no: Required[JSONValue]
-    organization_type: Required[JSONValue]
+    out_request_no: Required[str]
+    organization_type: Required[int]
     business_license_info: Required[JSONObject]
     finance_institution_info: JSONObject
-    merchant_short_name: Required[JSONValue]
+    merchant_short_name: Required[str]
     id_card_info: Required[JSONObject]
-    owner: JSONValue
+    owner: bool
     ubo_info: JSONObject
     contact_info: Required[JSONObject]
     account_info: Required[JSONObject]
     sales_scene_info: Required[JSONObject]
-    business_id: Required[JSONValue]
+    business_id: Required[int]
     qualifications: JSONObject
     business_addition_pics: JSONObject
-    user_id: Required[Annotated[JSONValue, Field(alias="userid")]]
+    user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class ApplyMchResponse(StatusResponse):
@@ -36,25 +36,65 @@ class ApplyMchResponse(StatusResponse):
 class CloseOrderBody(TypedDict, total=False):
     """关闭订单的 JSON 业务字段。"""
 
-    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
-    out_trade_no: Required[JSONValue]
+    mch_id: Required[Annotated[str, Field(alias="mchid")]]
+    out_trade_no: Required[str]
+
+
+class OrderAmount(RequestFields):
+    total: int
+    currency: Literal["CNY"]
+
+
+class RefundAmount(OrderAmount):
+    refund: int
+
+
+class OrderPayer(RequestFields):
+    openid: Annotated[str, Field(min_length=1, max_length=128)]
+
+
+class StoreInfo(RequestFields, total=False):
+    id: Required[Annotated[str, Field(min_length=1, max_length=32)]]
+    name: str
+    area_code: str
+    address: str
+
+
+class SceneInfo(RequestFields, total=False):
+    payer_client_ip: Required[Annotated[str, Field(min_length=1, max_length=45)]]
+    device_id: str
+    store_info: StoreInfo
+
+
+class GoodsDetail(RequestFields, total=False):
+    merchant_goods_id: Required[str]
+    wechatpay_goods_id: str
+    goods_name: str
+    quantity: Required[int]
+    unit_price: Required[int]
+
+
+class OrderDetail(RequestFields, total=False):
+    cost_price: int
+    invoice_id: str
+    goods_detail: list[GoodsDetail]
 
 
 class CreateOrderBody(TypedDict, total=False):
     """小程序下单的 JSON 业务字段。"""
 
-    app_id: Required[Annotated[JSONValue, Field(alias="appid")]]
-    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
-    out_trade_no: Required[JSONValue]
-    description: Required[JSONValue]
-    scene_key: Annotated[JSONValue, Field(alias="scenekey")]
-    amount: Required[JSONObject]
-    payer: Required[JSONObject]
-    time_expire: JSONValue
-    attach: JSONValue
-    goods_tag: JSONValue
-    scene_info: JSONObject
-    detail: JSONObject
+    app_id: Required[Annotated[str, Field(alias="appid")]]
+    mch_id: Required[Annotated[str, Field(alias="mchid")]]
+    out_trade_no: Required[str]
+    description: Required[str]
+    scene_key: Annotated[str, Field(alias="scenekey")]
+    amount: Required[OrderAmount]
+    payer: Required[OrderPayer]
+    time_expire: str
+    attach: str
+    goods_tag: str
+    scene_info: SceneInfo
+    detail: OrderDetail
 
 
 class CreateOrderResponse(StatusResponse):
@@ -66,7 +106,7 @@ class CreateOrderResponse(StatusResponse):
 class GetApplymentStatusBody(TypedDict, total=False):
     """查询申请单状态的 JSON 业务字段。"""
 
-    out_request_no: Required[JSONValue]
+    out_request_no: Required[str]
 
 
 class GetApplymentStatusResponse(StatusResponse):
@@ -87,10 +127,10 @@ class GetApplymentStatusResponse(StatusResponse):
 class GetBillBody(TypedDict, total=False):
     """交易账单申请的 JSON 业务字段。"""
 
-    bill_date: Required[JSONValue]
-    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
-    bill_type: JSONValue
-    tar_type: JSONValue
+    bill_date: Required[ISODateString]
+    mch_id: Required[Annotated[str, Field(alias="mchid")]]
+    bill_type: Literal["ALL", "SUCCESS", "REFUND"]
+    tar_type: Literal["GZIP"]
 
 
 class GetBillResponse(StatusResponse):
@@ -111,8 +151,8 @@ class GetBillResponse(StatusResponse):
 class GetOrderBody(TypedDict, total=False):
     """查询订单的 JSON 业务字段。"""
 
-    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
-    out_trade_no: Required[JSONValue]
+    mch_id: Required[Annotated[str, Field(alias="mchid")]]
+    out_trade_no: Required[str]
 
 
 class GetOrderResponse(StatusResponse):
@@ -136,8 +176,8 @@ class GetOrderResponse(StatusResponse):
 class GetRefundDetailBody(TypedDict, total=False):
     """查询退款的 JSON 业务字段。"""
 
-    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
-    out_refund_no: Required[JSONValue]
+    mch_id: Required[Annotated[str, Field(alias="mchid")]]
+    out_refund_no: Required[Annotated[str, Field(min_length=1, max_length=64)]]
 
 
 class GetRefundDetailResponse(StatusResponse):
@@ -166,10 +206,10 @@ class GetRefundDetailResponse(StatusResponse):
 class GetSignBody(TypedDict, total=False):
     """获取支付签名的 JSON 业务字段。"""
 
-    app_id: Required[Annotated[JSONValue, Field(alias="appid")]]
-    prepay_id: Required[JSONValue]
-    sign_type: JSONValue
-    nonce: Required[JSONValue]
+    app_id: Required[Annotated[str, Field(alias="appid")]]
+    prepay_id: Required[Annotated[str, Field(min_length=1, max_length=128)]]
+    sign_type: Literal["RSA"]
+    nonce: Required[Annotated[str, Field(pattern="^[0-9A-Za-z]{1,32}$")]]
     timestamp: Required[int]
 
 
@@ -185,13 +225,13 @@ class GetSignResponse(StatusResponse):
 class RefundBody(TypedDict, total=False):
     """申请退款的 JSON 业务字段。"""
 
-    mch_id: Required[Annotated[JSONValue, Field(alias="mchid")]]
-    app_id: Required[Annotated[JSONValue, Field(alias="appid")]]
-    out_trade_no: Required[JSONValue]
-    out_refund_no: Required[JSONValue]
-    reason: JSONValue
-    funds_account: JSONValue
-    amount: Required[JSONObject]
+    mch_id: Required[Annotated[str, Field(alias="mchid")]]
+    app_id: Required[Annotated[str, Field(alias="appid")]]
+    out_trade_no: Required[str]
+    out_refund_no: Required[Annotated[str, Field(min_length=1, max_length=64)]]
+    reason: str
+    funds_account: Literal["AVAILABLE"]
+    amount: Required[RefundAmount]
 
 
 class RefundResponse(StatusResponse):

@@ -25,7 +25,7 @@ class GetJsApiTicketResponse(StatusResponse):
 class GetLaunchCodeBody(TypedDict, total=False):
     """打开个人聊天窗口schema的 JSON 业务字段。"""
 
-    operator_user_id: Required[Annotated[JSONValue, Field(alias="operator_userid")]]
+    operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     single_chat: Required[JSONObject]
 
 

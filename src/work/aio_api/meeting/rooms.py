@@ -1,7 +1,7 @@
 # Generated from src/work/api/meeting/rooms.py by tools/generate_aio_api.py.
 from typing_extensions import Unpack
 
-from ....core.models import JSONValue, StatusResponse
+from ....core.models import JSONValue, StatusResponse, validate_json_object
 from ....core.responses import response_parser
 from ..._field_names import wire_body
 from ...models.meeting.rooms import (
@@ -150,7 +150,7 @@ class RoomsAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/meeting/rooms/get_inventory",
-            json=fields,
+            json=validate_json_object(fields),
             result_processor=response_parser(GetInventoryResponse),
         )
 

@@ -6,10 +6,79 @@ from ....core.models import (
     BaseRequest,
     BaseResponse,
     JSONNumber,
-    JSONObject,
     JSONValue,
+    RequestFields,
+    RequestObject,
 )
 from ....core.models import StatusResponse as StatusResponse
+
+
+class RegisterDetailsFields(RequestFields, total=False):
+    registrant: Optional[str]
+    register_no: Optional[str]
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+    is_permanent: Optional[bool]
+    register_certifications: Optional[list[JSONValue]]
+    renew_certifications: Optional[list[JSONValue]]
+
+
+class ApplicationDetailsFields(RequestFields, total=False):
+    acceptance_time: Optional[JSONNumber]
+    acceptance_certification: Optional[list[JSONValue]]
+    acceptance_no: Optional[str]
+
+
+class GrantInfoLv1Fields(RequestFields, total=False):
+    grant_certifications: Optional[list[JSONValue]]
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+    is_permanent: Optional[bool]
+
+
+class GrantInfoLv2Fields(RequestFields, total=False):
+    grant_certifications: Optional[list[JSONValue]]
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+    is_permanent: Optional[bool]
+
+
+class GrantInfoLv3Fields(RequestFields, total=False):
+    grant_certifications: Optional[list[JSONValue]]
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+    is_permanent: Optional[bool]
+
+
+class ContactInfoListFields(RequestFields, total=False):
+    key: Optional[str]
+    value: Optional[str]
+
+
+class GrantDetailsFields(RequestFields, total=False):
+    grant_certifications: Optional[list[JSONValue]]
+    grant_level: Optional[JSONNumber]
+    start_time: Optional[JSONNumber]
+    end_time: Optional[JSONNumber]
+    is_permanent: Optional[bool]
+    brand_owner_id_photos: Optional[list[JSONValue]]
+    use_split_grant_info: Optional[JSONNumber]
+    grant_info_lv1: Optional[GrantInfoLv1Fields]
+    grant_info_lv2: Optional[GrantInfoLv2Fields]
+    grant_info_lv3: Optional[GrantInfoLv3Fields]
+    contact_info_list: Optional[list[ContactInfoListFields]]
+
+
+class BrandFields(RequestFields, total=False):
+    brand_id: Optional[JSONNumber]
+    ch_name: Optional[str]
+    en_name: Optional[str]
+    classification_no: Optional[str]
+    trade_mark_symbol: Optional[JSONNumber]
+    register_details: Optional[RegisterDetailsFields]
+    application_details: Optional[ApplicationDetailsFields]
+    grant_type: Optional[JSONNumber]
+    grant_details: Optional[GrantDetailsFields]
 
 
 class AddBrandLogicResponse(BaseResponse):
@@ -214,7 +283,7 @@ class GetValidBrandListLogicResponse(BaseResponse):
 
 
 class AddBrandLogicRequest(BaseRequest):
-    brand: JSONObject = Field(description="品牌详情。")
+    brand: RequestObject[BrandFields] = Field(description="品牌详情。")
 
 
 class GetAllBrandsLogicRequest(BaseRequest):
@@ -250,7 +319,7 @@ class GetBrandListLogicRequest(BaseRequest):
 
 
 class UpdateBrandLogicRequest(BaseRequest):
-    brand: JSONObject = Field(description="品牌详情。")
+    brand: RequestObject[BrandFields] = Field(description="品牌详情。")
 
 
 class GetValidBrandListLogicRequest(BaseRequest):
