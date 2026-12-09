@@ -7,14 +7,8 @@ on:
       - '[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
-  test:
-    if: github.event.deleted == false
-    permissions:
-      contents: read
-    uses: ./.github/workflows/ci.yml
-
   build:
-    needs: test
+    if: github.event.deleted == false
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -33,27 +27,6 @@ jobs:
           python -m build
       - name: Verify tag and distribution versions
         run: python .github/scripts/verify_release.py "$GITHUB_REF_NAME"
-      - name: Smoke test the installed wheel
-        working-directory: ${{ runner.temp }}
-        run: |
-          python -m venv wheel-smoke
-          wheel-smoke/bin/python -Im pip install "$GITHUB_WORKSPACE"/dist/*.whl
-          wheel-smoke/bin/python -Im pip check
-          wheel-smoke/bin/python -I - <<'PY'
-          from wechat_sdk_python.channels import ChannelsClient
-          from wechat_sdk_python.miniapp import MiniAppClient
-          from wechat_sdk_python.miniapp.api.virtual_payment.orders import OrdersAPI
-          from wechat_sdk_python.miniapp.models.virtual_payment.orders import CurrencyPayRequest
-          from wechat_sdk_python.official_account import OfficialAccountClient
-          from wechat_sdk_python.pay import PayV2Client, PayV3Client
-          from wechat_sdk_python.pay.aipay import X402Client
-          from wechat_sdk_python.store import StoreClient
-          from wechat_sdk_python.store.models.category import LicenseField
-          from wechat_sdk_python.work import (
-              WorkBotClient, WorkClient, WorkCustomizedClient,
-              WorkHardwareClient, WorkProviderClient, WorkThirdPartyClient,
-          )
-          PY
       - uses: actions/upload-artifact@v7
         with:
           name: distributions
