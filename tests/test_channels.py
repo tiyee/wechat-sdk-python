@@ -73,7 +73,7 @@ def test_inventory():
         method = route["method"]
         official, verb, path, url = contracts[method]
         assert (route["verb"], route["path"]) == (verb, path)
-        assert methods[method].startswith(f"接口英文名：{official}\n\n该接口用于")
+        assert methods[method].startswith(f"接口英文名：{official}.\n\n该接口用于")
         assert url in methods[method]
 
 

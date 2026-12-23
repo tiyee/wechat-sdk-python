@@ -1,3 +1,5 @@
+"""小程序用户信息基础信息接口."""
+
 from typing import Optional
 
 from ....core.request import (
@@ -18,24 +20,28 @@ from ...models.user_info.basic_info import (
 
 
 class BasicInfoAPI(MiniAppAPI):
+    """小程序用户信息基础信息接口."""
+
     @validate_request
     def check_encrypted_data(
         self, encrypted_msg_hash: str
     ) -> CheckEncryptedDataResponse:
-        """接口英文名：checkEncryptedData
+        """接口英文名：checkEncryptedData.
 
         该接口用于检查加密信息。
 
-        :param encrypted_msg_hash: 加密数据的sha256，通过Hex（Base16）编码后的字符串。
-        :type encrypted_msg_hash: str
-        :returns: CheckEncryptedDataResponse 对象，包含 vaild、create_time。
-        :rtype: CheckEncryptedDataResponse
+        Args:
+            encrypted_msg_hash (str): 加密数据的sha256，通过Hex（Base16）编码后的字符串。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_checkencrypteddata.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_checkencrypteddata.md
+        Returns:
+            CheckEncryptedDataResponse: 包含 vaild、create_time。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_checkencrypteddata.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_checkencrypteddata.md
         """
         return self._encryptable_request(
             "POST",
@@ -55,23 +61,23 @@ class BasicInfoAPI(MiniAppAPI):
         transaction_id: Optional[str] = None,
         out_trade_no: Optional[str] = None,
     ) -> GetPaidUnionIdResponse:
-        """接口英文名：getPaidUnionid
+        """接口英文名：getPaidUnionid.
 
         该接口用于支付后获取Unionid。
 
-        :param open_id: 支付用户唯一标识。
-        :type open_id: str
-        :param transaction_id: 微信支付订单号。
-        :type transaction_id: Optional[str]
-        :param out_trade_no: 微信支付商户订单号，和商户号配合使用。
-        :type out_trade_no: Optional[str]
-        :returns: GetPaidUnionIdResponse 对象中的 union_id 表示用户唯一标识，调用成功后返回。
-        :rtype: GetPaidUnionIdResponse
+        Args:
+            open_id (str): 支付用户唯一标识。
+            transaction_id (Optional[str]): 微信支付订单号。
+            out_trade_no (Optional[str]): 微信支付商户订单号，和商户号配合使用。
 
-        适用账号：小程序（仅认证）。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_getpaidunionid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_getpaidunionid.md
+        Returns:
+            GetPaidUnionIdResponse: union_id 表示用户唯一标识，调用成功后返回。
+
+        Notes:
+            适用账号：小程序（仅认证）。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_getpaidunionid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_getpaidunionid.md
         """
         return self._request(
             "GET",
@@ -92,20 +98,22 @@ class BasicInfoAPI(MiniAppAPI):
 
     @validate_request
     def get_plugin_open_pid(self, code: str) -> GetPluginOpenPidResponse:
-        """接口英文名：getPluginOpenPId
+        """接口英文名：getPluginOpenPId.
 
         该接口用于获取插件用户openpid。
 
-        :param code: 通过 wx.pluginLogin 获得的插件用户标志凭证 code，有效时间为5分钟，一个 code 只能获取一次 openpid。
-        :type code: str
-        :returns: GetPluginOpenPidResponse 对象中的 open_pid 表示插件用户的唯一标识。
-        :rtype: GetPluginOpenPidResponse
+        Args:
+            code (str): 通过 wx.pluginLogin 获得的插件用户标志凭证 code，有效时间为5分钟，一个 code 只能获取一次 openpid。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_getpluginopenpid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_getpluginopenpid.md
+        Returns:
+            GetPluginOpenPidResponse: open_pid 表示插件用户的唯一标识。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_getpluginopenpid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/basic-info/api_getpluginopenpid.md
         """
         return self._encryptable_request(
             "POST",

@@ -1,9 +1,23 @@
-"""Callback contracts keyed by the Event value on the wire."""
+"""Callback contracts keyed by the Event value on the wire.
+
+Attributes:
+    EVENTS: 按事件名索引的应答规则。
+"""
 
 from typing import NamedTuple, Tuple
 
 
 class EventSpec(NamedTuple):
+    """声明小程序事件的接收方、必填字段及应答规则.
+
+    Attributes:
+        document: 文档路径。
+        recipient: 接收方。
+        reply_event: 应答事件名。
+        required: 必填字段。
+        echo: 应答时原样返回的字段。
+    """
+
     document: str
     recipient: str
     reply_event: str

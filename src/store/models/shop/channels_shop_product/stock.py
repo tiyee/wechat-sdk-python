@@ -1,3 +1,5 @@
+"""微信小店商品库存的数据模型."""
+
 from .....core.models import StatusResponse as StatusResponse
 from ..._stock import (
     BatchGetStockResponse as BatchGetStockResponse,

@@ -1,3 +1,5 @@
+"""企业微信邮箱邮件的数据模型."""
+
 from typing import Annotated
 
 from pydantic import Field
@@ -7,13 +9,21 @@ from ....core.models import JSONValue, StatusResponse
 
 
 class GetNewCountBody(TypedDict, total=False):
-    """获取邮件未读数的 JSON 业务字段。"""
+    """获取邮件未读数的 JSON 业务字段.
+
+    Attributes:
+        user_id: 用户 ID。协议字段为 userid。
+    """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
 
 
 class GetNewCountResponse(StatusResponse):
-    """获取邮件未读数的返回字段。"""
+    """获取邮件未读数的返回字段.
+
+    Attributes:
+        count: 成员邮箱中邮件未读数。
+    """
 
     count: JSONValue = Field(None, description="成员邮箱中邮件未读数")
 

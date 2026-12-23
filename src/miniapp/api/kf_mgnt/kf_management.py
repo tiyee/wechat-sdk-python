@@ -1,3 +1,5 @@
+"""小程序客服管理接口."""
+
 from typing import Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -16,6 +18,8 @@ from ...models.kf_mgnt.kf_management import (
 
 
 class KfManagementAPI(MiniAppAPI):
+    """小程序客服管理接口."""
+
     @validate_request
     def get_business(
         self,
@@ -23,21 +27,22 @@ class KfManagementAPI(MiniAppAPI):
         business_id: Optional[str] = None,
         account_name: Optional[str] = None,
     ) -> GetBusinessResponse:
-        """接口英文名：getbusiness
+        """接口英文名：getbusiness.
 
         该接口用于客服子商户拉取单个商户信息。
 
-        :param business_id: 创建商户时得到的商户id,与account_name选填一个。
-        :type business_id: Optional[str]
-        :param account_name: 创建商户时用到的account_name,与business_id选填一个。
-        :type account_name: Optional[str]
-        :returns: GetBusinessResponse 对象中的 business_info 表示商户信息。
-        :rtype: GetBusinessResponse
+        Args:
+            business_id (Optional[str]): 创建商户时得到的商户id,与account_name选填一个。
+            account_name (Optional[str]): 创建商户时用到的account_name,与business_id选填一个。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_getbusiness.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_getbusiness.md
+        Returns:
+            GetBusinessResponse: business_info 表示商户信息。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_getbusiness.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_getbusiness.md
         """
         return self._request(
             "POST",
@@ -50,21 +55,22 @@ class KfManagementAPI(MiniAppAPI):
 
     @validate_request
     def list_business(self, offset: int, count: int) -> ListBusinessResponse:
-        """接口英文名：listbusiness
+        """接口英文名：listbusiness.
 
         该接口用于客服子商户拉取多个商户信息。
 
-        :param offset: 用于分页拉取，从0开始。
-        :type offset: int
-        :param count: 一次拉取的商户个数，最多为200。
-        :type count: int
-        :returns: ListBusinessResponse 对象中的 list 表示商户信息列表。
-        :rtype: ListBusinessResponse
+        Args:
+            offset (int): 用于分页拉取，从0开始。
+            count (int): 一次拉取的商户个数，最多为200。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_listbusiness.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_listbusiness.md
+        Returns:
+            ListBusinessResponse: list 表示商户信息列表。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_listbusiness.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_listbusiness.md
         """
         return self._request(
             "POST",
@@ -83,25 +89,24 @@ class KfManagementAPI(MiniAppAPI):
         *,
         transfer_to_comm_kf: Optional[bool] = None,
     ) -> RegisterBusinessResponse:
-        """接口英文名：registerbusiness
+        """接口英文名：registerbusiness.
 
         该接口用于客服子商户创建商户。
 
-        :param account_name: 创建商户时用到，一个account_name只能创建一次，account_name为6-30字符，必须为英文、数字、或者下划线，区分大小写。
-        :type account_name: str
-        :param nickname: 商户昵称，会在客户端会话里展示，4-30字符(中文视为2字符)，由中文、英文、数字组成。
-        :type nickname: str
-        :param icon_media_id: 头像，图片类型，需要用临时素材接口得到，使用新增临时素材，为空则不更新头像。
-        :type icon_media_id: str
-        :param transfer_to_comm_kf: 是否将消息转发到通用客服。
-        :type transfer_to_comm_kf: Optional[bool]
-        :returns: RegisterBusinessResponse 对象中的 business_id 表示商户ID。
-        :rtype: RegisterBusinessResponse
+        Args:
+            account_name (str): 创建商户时用到，一个account_name只能创建一次，account_name为6-30字符，必须为英文、数字、或者下划线，区分大小写。
+            nickname (str): 商户昵称，会在客户端会话里展示，4-30字符(中文视为2字符)，由中文、英文、数字组成。
+            icon_media_id (str): 头像，图片类型，需要用临时素材接口得到，使用新增临时素材，为空则不更新头像。
+            transfer_to_comm_kf (Optional[bool]): 是否将消息转发到通用客服。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_registerbusiness.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_registerbusiness.md
+        Returns:
+            RegisterBusinessResponse: business_id 表示商户ID。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_registerbusiness.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_registerbusiness.md
         """
         return self._request(
             "POST",
@@ -123,23 +128,23 @@ class KfManagementAPI(MiniAppAPI):
         nickname: Optional[str] = None,
         icon_media_id: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：updatebusiness
+        """接口英文名：updatebusiness.
 
         该接口用于客服子商户更新商户信息。
 
-        :param business_id: 创建商户时得到的商户id。
-        :type business_id: str
-        :param nickname: 商户昵称，会在客户端会话里展示，4-30字符(中文视为2字符)，由中文、英文、数字组成。
-        :type nickname: Optional[str]
-        :param icon_media_id: 头像，图片类型，需要用临时素材接口得到，使用新增临时素材，为空则不更新头像。
-        :type icon_media_id: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            business_id (str): 创建商户时得到的商户id。
+            nickname (Optional[str]): 商户昵称，会在客户端会话里展示，4-30字符(中文视为2字符)，由中文、英文、数字组成。
+            icon_media_id (Optional[str]): 头像，图片类型，需要用临时素材接口得到，使用新增临时素材，为空则不更新头像。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_updatebusiness.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_updatebusiness.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_updatebusiness.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/kf-mgnt/kf-management/api_updatebusiness.md
         """
         return self._request(
             "POST",

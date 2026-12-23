@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/user_info/internet.py by tools/generate_aio_api.py.
+"""小程序用户信息网络接口."""
+
 from typing import Optional
 
 from ....core.request import (
@@ -15,6 +17,8 @@ from .._base import MiniAppAPI
 
 
 class InternetAPI(MiniAppAPI):
+    """小程序用户信息网络接口."""
+
     @renamed_keywords(openid="open_id")
     @validate_request
     async def get_user_encrypt_key(
@@ -25,26 +29,25 @@ class InternetAPI(MiniAppAPI):
         session_key: Optional[str] = None,
         sig_method: str = "hmac_sha256",
     ) -> GetUserEncryptKeyResponse:
-        """接口英文名：getUserEncryptKey
+        """接口英文名：getUserEncryptKey.
 
         该接口用于获取用户encryptKey。
 
-        :param open_id: 用户的openid。
-        :type open_id: str
-        :param signature: 用sessionkey作为密钥对空字符串签名得到的结果。
-        :type signature: Optional[str]
-        :param session_key: 当前用户的会话密钥，用于由 Client 计算签名。
-        :type session_key: Optional[str]
-        :param sig_method: 签名方法，只支持 hmac_sha256。
-        :type sig_method: str
-        :returns: GetUserEncryptKeyResponse 对象中的 key_info_list 表示用户最近三次的加密key列表。
-        :rtype: GetUserEncryptKeyResponse
+        Args:
+            open_id (str): 用户的openid。
+            signature (Optional[str]): 用sessionkey作为密钥对空字符串签名得到的结果。
+            session_key (Optional[str]): 当前用户的会话密钥，用于由 Client 计算签名。
+            sig_method (str): 签名方法，只支持 hmac_sha256。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/internet/api_getuserencryptkey.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/internet/api_getuserencryptkey.md
+        Returns:
+            GetUserEncryptKeyResponse: key_info_list 表示用户最近三次的加密key列表。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/internet/api_getuserencryptkey.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/internet/api_getuserencryptkey.md
         """
         return await self._encryptable_request(
             "GET",

@@ -1,5 +1,5 @@
 # Generated from src/official_account/api/qr_code/qr_codes.py by tools/generate_aio_api.py.
-"""微信公众号 qr_code/qr_codes 接口。"""
+"""公众号二维码接口."""
 
 from typing import Optional
 
@@ -13,6 +13,8 @@ from .._base import OfficialAccountAPI
 
 
 class QRCodesAPI(OfficialAccountAPI):
+    """公众号二维码接口."""
+
     @validate_request
     async def create_qr_code(
         self,
@@ -21,25 +23,24 @@ class QRCodesAPI(OfficialAccountAPI):
         *,
         expire_seconds: Optional[int] = None,
     ) -> CreateQrCodeResponse:
-        """接口英文名：createQRCode
+        """接口英文名：createQRCode.
 
         该接口用于为指定场景申请临时或永久二维码的 ticket。
 
-        :param action_name: 二维码类型。
-        :type action_name: str
-        :param action_info: 二维码详细信息。
+        Args:
+            action_name (str): 二维码类型。
+            action_info (JSON): 二维码详细信息。
 
-            - scene（对象，场景信息）
+                - scene（对象，场景信息）
+            expire_seconds (Optional[int]): 二维码有效时间（秒），最大2592000，仅临时二维码需要。
 
-        :type action_info: JSON
-        :param expire_seconds: 二维码有效时间（秒），最大2592000，仅临时二维码需要。
-        :type expire_seconds: Optional[int]
-        :returns: CreateQrCodeResponse 对象，包含 ticket、expire_seconds、url。
-        :rtype: CreateQrCodeResponse
+        Returns:
+            CreateQrCodeResponse: 包含 ticket、expire_seconds、url。
 
-        适用账号：服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodes/api_createqrcode.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodes/api_createqrcode.md
+        Notes:
+            适用账号：服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodes/api_createqrcode.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodes/api_createqrcode.md
         """
         return await self._arequest(
             "POST",

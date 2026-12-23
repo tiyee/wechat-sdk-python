@@ -1,4 +1,4 @@
-"""公众号响应结果转换。"""
+"""公众号响应结果转换."""
 
 from ..core.result_processor import ResultProcessor
 

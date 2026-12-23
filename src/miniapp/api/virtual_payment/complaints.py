@@ -1,3 +1,5 @@
+"""小程序虚拟支付投诉接口."""
+
 from typing import Any, List, Optional
 
 from ....core.models import EmptyRequest, StatusResponse
@@ -29,6 +31,8 @@ from ._base import VirtualPaymentGroupAPI
 
 
 class ComplaintsAPI(VirtualPaymentGroupAPI):
+    """小程序虚拟支付投诉接口."""
+
     @validate_request
     def complete_complaint(
         self,
@@ -37,23 +41,23 @@ class ComplaintsAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：complete_complaint
+        """接口英文名：complete_complaint.
 
         该接口用于完成投诉处理。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :param complaint_id: 投诉id，获取投诉列表接口返回。
-        :type complaint_id: str
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
+            complaint_id (str): 投诉id，获取投诉列表接口返回。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_complete_complaint.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_complete_complaint.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_complete_complaint.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_complete_complaint.md
         """
         return self._xpay(
             "/xpay/complete_complaint",
@@ -70,23 +74,23 @@ class ComplaintsAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> GetComplaintDetailResponse:
-        """接口英文名：get_complaint_detail
+        """接口英文名：get_complaint_detail.
 
         该接口用于获取投诉详情。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :param complaint_id: 投诉id，get_complaint_list接口返回。
-        :type complaint_id: str
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: GetComplaintDetailResponse 对象中的 complaint 表示与get_complaint_list接口的complaints一致。
-        :rtype: GetComplaintDetailResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
+            complaint_id (str): 投诉id，get_complaint_list接口返回。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_complaint_detail.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_complaint_detail.md
+        Returns:
+            GetComplaintDetailResponse: complaint 表示与get_complaint_list接口的complaints一致。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_complaint_detail.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_complaint_detail.md
         """
         return self._xpay(
             "/xpay/get_complaint_detail",
@@ -106,29 +110,26 @@ class ComplaintsAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> GetComplaintListResponse:
-        """接口英文名：get_complaint_list
+        """接口英文名：get_complaint_list.
 
         该接口用于获取投诉列表。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :param begin_date: 筛选开始时间，格式为yyyy-mm-dd,如"2023-01-01"。
-        :type begin_date: str
-        :param end_date: 筛选结束时间，格式为yyyy-mm-dd,如"2023-01-01"。
-        :type end_date: str
-        :param offset: 筛选偏移，从0开始。
-        :type offset: int
-        :param limit: 筛选最多返回条数。
-        :type limit: int
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: GetComplaintListResponse 对象，包含 total、complaints。
-        :rtype: GetComplaintListResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
+            begin_date (str): 筛选开始时间，格式为yyyy-mm-dd,如"2023-01-01"。
+            end_date (str): 筛选结束时间，格式为yyyy-mm-dd,如"2023-01-01"。
+            offset (int): 筛选偏移，从0开始。
+            limit (int): 筛选最多返回条数。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_complaint_list.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_complaint_list.md
+        Returns:
+            GetComplaintListResponse: 包含 total、complaints。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_complaint_list.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_complaint_list.md
         """
         return self._xpay(
             "/xpay/get_complaint_list",
@@ -153,27 +154,25 @@ class ComplaintsAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> GetNegotiationHistoryResponse:
-        """接口英文名：get_negotiation_history
+        """接口英文名：get_negotiation_history.
 
         该接口用于获取协商历史。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :param complaint_id: 投诉id，get_complaint_list接口返回。
-        :type complaint_id: str
-        :param offset: 筛选偏移，从0开始。
-        :type offset: int
-        :param limit: 筛选最多返回条数。
-        :type limit: int
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: GetNegotiationHistoryResponse 对象，包含 total、history。
-        :rtype: GetNegotiationHistoryResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
+            complaint_id (str): 投诉id，get_complaint_list接口返回。
+            offset (int): 筛选偏移，从0开始。
+            limit (int): 筛选最多返回条数。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_negotiation_history.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_negotiation_history.md
+        Returns:
+            GetNegotiationHistoryResponse: 包含 total、history。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_negotiation_history.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_negotiation_history.md
         """
         return self._xpay(
             "/xpay/get_negotiation_history",
@@ -195,27 +194,25 @@ class ComplaintsAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> GetUploadFileSignResponse:
-        """接口英文名：get_upload_file_sign
+        """接口英文名：get_upload_file_sign.
 
         该接口用于获取微信支付反馈投诉图片的签名头部。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :param wx_pay_url: 微信支付的图片地址格式为"。
-        :type wx_pay_url: str
-        :param convert_cos: 是否转存到cos，转存后可以获得图片的临时下载地址，30分钟有效。
-        :type convert_cos: bool
-        :param complaint_id: 对应的反馈投诉id。
-        :type complaint_id: str
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: GetUploadFileSignResponse 对象中的 cos_url 表示当convert_cos为true时才有意义，返回转存后的url地址，30分钟有效。
-        :rtype: GetUploadFileSignResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
+            wx_pay_url (str): 微信支付的图片地址格式为"。
+            convert_cos (bool): 是否转存到cos，转存后可以获得图片的临时下载地址，30分钟有效。
+            complaint_id (str): 对应的反馈投诉id。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_upload_file_sign.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_upload_file_sign.md
+        Returns:
+            GetUploadFileSignResponse: cos_url 表示当convert_cos为true时才有意义，返回转存后的url地址，30分钟有效。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_upload_file_sign.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_get_upload_file_sign.md
         """
         return self._xpay(
             "/xpay/get_upload_file_sign",
@@ -237,19 +234,21 @@ class ComplaintsAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> QueryPunishmentReasonsResponse:
-        """接口英文名：query_punishment_reasons
+        """接口英文名：query_punishment_reasons.
 
         该接口用于商户被管控原因查询。
 
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: QueryPunishmentReasonsResponse 对象，包含 nickname、merchant_code、limited_functions、other_limited_functions 等字段。
-        :rtype: QueryPunishmentReasonsResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_punishment_reasons.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_punishment_reasons.md
+        Returns:
+            QueryPunishmentReasonsResponse: 包含 nickname、merchant_code、limited_functions、other_limited_functions 等字段。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_punishment_reasons.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_punishment_reasons.md
         """
         return self._xpay(
             "/xpay/query_punishment_reasons",
@@ -268,27 +267,25 @@ class ComplaintsAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：response_complaint
+        """接口英文名：response_complaint.
 
         该接口用于回复用户。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :param complaint_id: 投诉id，get_complaint_list接口返回。
-        :type complaint_id: str
-        :param response_content: 回复内容。
-        :type response_content: str
-        :param response_images: 每一项的内容为string，传upload_vp_file接口返回的file_id。
-        :type response_images: List[Any]
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
+            complaint_id (str): 投诉id，get_complaint_list接口返回。
+            response_content (str): 回复内容。
+            response_images (List[Any]): 每一项的内容为string，传upload_vp_file接口返回的file_id。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_response_complaint.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_response_complaint.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_response_complaint.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_response_complaint.md
         """
         return self._xpay(
             "/xpay/response_complaint",
@@ -312,27 +309,25 @@ class ComplaintsAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> UploadVpFileResponse:
-        """接口英文名：upload_vp_file
+        """接口英文名：upload_vp_file.
 
         该接口用于上传媒体文件。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :param base64_img: 经base64编码后的图片内容，使用这个字段最多只能传1m的图片，超过1m请使用img_url字段。
-        :type base64_img: str
-        :param img_url: 图片url，需要能直接下载，不能是返回302等返回码的地址，最高允许传2m图片（优先使用img_url）。
-        :type img_url: str
-        :param file_name: 图片名称。
-        :type file_name: str
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: UploadVpFileResponse 对象中的 file_id 表示返回文件id。
-        :rtype: UploadVpFileResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
+            base64_img (str): 经base64编码后的图片内容，使用这个字段最多只能传1m的图片，超过1m请使用img_url字段。
+            img_url (str): 图片url，需要能直接下载，不能是返回302等返回码的地址，最高允许传2m图片（优先使用img_url）。
+            file_name (str): 图片名称。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_upload_vp_file.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_upload_vp_file.md
+        Returns:
+            UploadVpFileResponse: file_id 表示返回文件id。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_upload_vp_file.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_upload_vp_file.md
         """
         return self._xpay(
             "/xpay/upload_vp_file",

@@ -1,3 +1,5 @@
+"""小程序图像识别文字识别的数据模型."""
+
 from typing import Optional
 
 from pydantic import Field
@@ -12,15 +14,47 @@ from ._shared import (
 
 
 class BankCardOcrResponse(BaseResponse):
+    """银行卡识别的响应数据.
+
+    Attributes:
+        number: 银行卡号。
+        id: 识别出的银行卡号。
+    """
+
     number: Optional[str] = Field(None, description="银行卡号")
     id: Optional[str] = Field(None, description="识别出的银行卡号")
 
 
 class BizLicenseOcrCertPosition(BaseResponse):
+    """营业执照位置的字段.
+
+    Attributes:
+        pos: 位置信息。
+    """
+
     pos: Optional[ImgQrCodeCodeResultsPos] = Field(None, description="位置信息")
 
 
 class BizLicenseOcrResponse(BaseResponse):
+    """营业执照识别的响应数据.
+
+    Attributes:
+        reg_num: 注册号。
+        serial: 编号。
+        legal_representative: 法定代表人姓名。
+        enterprise_name: 企业名称。
+        type_of_organization: 组成形式。
+        address: 经营场所/企业住所。
+        type_of_enterprise: 公司类型。
+        business_scope: 经营范围。
+        registered_capital: 注册资本。
+        paid_in_capital: 实收资本。
+        valid_period: 营业期限。
+        registered_date: 注册日期/成立日期。
+        cert_position: 营业执照位置。
+        img_size: 图片大小。
+    """
+
     reg_num: Optional[str] = Field(None, description="注册号")
     serial: Optional[str] = Field(None, description="编号")
     legal_representative: Optional[str] = Field(None, description="法定代表人姓名")
@@ -40,15 +74,43 @@ class BizLicenseOcrResponse(BaseResponse):
 
 
 class CommOcrItems(BaseResponse):
+    """识别结果条目.
+
+    Attributes:
+        pos: 位置信息。
+    """
+
     pos: Optional[ImgQrCodeCodeResultsPos] = Field(None, description="位置信息")
 
 
 class CommOcrResponse(BaseResponse):
+    """通用印刷体识别的响应数据.
+
+    Attributes:
+        items: 识别结果。
+        img_size: 图片大小。
+    """
+
     items: Optional[list[CommOcrItems]] = Field(None, description="识别结果")
     img_size: Optional[ImgAiCropImgSize] = Field(None, description="图片大小")
 
 
 class DrivingLicenseOcrResponse(BaseResponse):
+    """驾驶证识别的响应数据.
+
+    Attributes:
+        id_num: 证号。
+        name: 姓名。
+        sex: 性别。
+        address: 地址。
+        birth_date: 出生日期。
+        issue_date: 初次领证日期。
+        car_class: 准驾车型。
+        valid_from: 有效期限起始日。
+        valid_to: 有效期限终止日。
+        official_seal: 印章文构。
+    """
+
     id_num: Optional[str] = Field(None, description="证号")
     name: Optional[str] = Field(None, description="姓名")
     sex: Optional[str] = Field(None, description="性别")
@@ -62,6 +124,26 @@ class DrivingLicenseOcrResponse(BaseResponse):
 
 
 class DrivingOcrResponse(BaseResponse):
+    """行驶证识别的响应数据.
+
+    Attributes:
+        plate_num: 车牌号码。
+        vehicle_type: 车辆类型。
+        owner: 所有人。
+        addr: 住址。
+        use_character: 使用性质。
+        model: 品牌型号。
+        vin: 车辆识别代号。
+        engine_num: 发动机号码。
+        register_date: 注册日期。
+        issue_date: 发证日期。
+        plate_num_b: 车牌号码。
+        record: 号牌。
+        passengers_num: 核定载人数。
+        total_quality: 总质量。
+        prepare_quality: 整备质量。
+    """
+
     plate_num: Optional[str] = Field(None, description="车牌号码")
     vehicle_type: Optional[str] = Field(None, description="车辆类型")
     owner: Optional[str] = Field(None, description="所有人")
@@ -80,6 +162,18 @@ class DrivingOcrResponse(BaseResponse):
 
 
 class IdCardOcrResponse(BaseResponse):
+    """身份证识别的响应数据.
+
+    Attributes:
+        type: 正面或背面，Front / Back。
+        name: 正面返回，姓名。
+        id: 正面返回，身份证号。
+        valid_date: 背面返回，有效期。
+        addr: 正面返回，地址。
+        gender: 正面返回，性别。
+        nationality: 正面返回，民族。
+    """
+
     type: Optional[str] = Field(None, description="正面或背面，Front / Back")
     name: Optional[str] = Field(None, description="正面返回，姓名")
     id: Optional[str] = Field(None, description="正面返回，身份证号")

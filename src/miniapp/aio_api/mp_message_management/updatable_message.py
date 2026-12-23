@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/mp_message_management/updatable_message.py by tools/generate_aio_api.py.
+"""小程序消息管理动态消息接口."""
+
 from typing import List, Optional
 
 from ....core.request import (
@@ -19,6 +21,8 @@ from .._base import MiniAppAPI
 
 
 class UpdatableMessageAPI(MiniAppAPI):
+    """小程序消息管理动态消息接口."""
+
     @renamed_keywords(unionid="union_id", openid="open_id")
     @validate_request
     async def create_activity_id(
@@ -27,21 +31,22 @@ class UpdatableMessageAPI(MiniAppAPI):
         union_id: Optional[str] = None,
         open_id: Optional[str] = None,
     ) -> CreateActivityIdResponse:
-        """接口英文名：createActivityId
+        """接口英文名：createActivityId.
 
         该接口用于创建activity_id。
 
-        :param union_id: 为私密消息创建activity_id时，指定分享者为unionid用户。
-        :type union_id: Optional[str]
-        :param open_id: 为私密消息创建activity_id时，指定分享者为openid用户。
-        :type open_id: Optional[str]
-        :returns: CreateActivityIdResponse 对象，包含 activity_id、expiration_time。
-        :rtype: CreateActivityIdResponse
+        Args:
+            union_id (Optional[str]): 为私密消息创建activity_id时，指定分享者为unionid用户。
+            open_id (Optional[str]): 为私密消息创建activity_id时，指定分享者为openid用户。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_createactivityid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_createactivityid.md
+        Returns:
+            CreateActivityIdResponse: 包含 activity_id、expiration_time。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_createactivityid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_createactivityid.md
         """
         return await self._arequest(
             "GET",
@@ -63,32 +68,29 @@ class UpdatableMessageAPI(MiniAppAPI):
         *,
         participator_info_list: Optional[List[JSON]] = None,
     ) -> StatusResponse:
-        """接口英文名：setChatToolMsg
+        """接口英文名：setChatToolMsg.
 
         该接口用于修改小程序聊天工具的动态卡片消息。
 
-        :param activity_id: 动态消息的 ID，通过 createActivityId 接口获取。
-        :type activity_id: str
-        :param target_state: 动态消息修改后的状态。
-        :type target_state: int
-        :param template_id: 模板id。
-        :type template_id: str
-        :param version_type: 0 正式版。
-        :type version_type: int
-        :param participator_info_list: 更新后的聊天室成员状态。
-            每个元素使用以下字段。
+        Args:
+            activity_id (str): 动态消息的 ID，通过 createActivityId 接口获取。
+            target_state (int): 动态消息修改后的状态。
+            template_id (str): 模板id。
+            version_type (int): 0 正式版。
+            participator_info_list (Optional[List[JSON]]): 更新后的聊天室成员状态。
+                每个元素使用以下字段。
 
-            - group_openid（str）
-            - state（数值，用户对卡片事件的完成状态）
+                - group_openid（str）
+                - state（数值，用户对卡片事件的完成状态）
 
-        :type participator_info_list: Optional[List[JSON]]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_setchattoolmsg.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_setchattoolmsg.md
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_setchattoolmsg.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_setchattoolmsg.md
         """
         return await self._arequest(
             "POST",
@@ -107,26 +109,25 @@ class UpdatableMessageAPI(MiniAppAPI):
     async def set_updatable_msg(
         self, activity_id: str, target_state: int, template_info: JSON
     ) -> StatusResponse:
-        """接口英文名：setUpdatableMsg
+        """接口英文名：setUpdatableMsg.
 
         该接口用于修改动态消息。
 
-        :param activity_id: 动态消息的 ID，通过 createActivityId 接口获取。
-        :type activity_id: str
-        :param target_state: 动态消息修改后的状态。
-        :type target_state: int
-        :param template_info: 动态消息对应的模板信息。
+        Args:
+            activity_id (str): 动态消息的 ID，通过 createActivityId 接口获取。
+            target_state (int): 动态消息修改后的状态。
+            template_info (JSON): 动态消息对应的模板信息。
 
-            - parameter_list（对象列表，模板中需要修改的参数）
+                - parameter_list（对象列表，模板中需要修改的参数）
 
-        :type template_info: JSON
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_setupdatablemsg.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_setupdatablemsg.md
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_setupdatablemsg.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-message-management/updatable-message/api_setupdatablemsg.md
         """
         return await self._arequest(
             "POST",

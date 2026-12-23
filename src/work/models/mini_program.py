@@ -1,3 +1,5 @@
+"""企业微信小程序的数据模型."""
+
 from typing import Annotated, Optional
 
 from pydantic import Field
@@ -7,7 +9,13 @@ from ...core.models import JSONValue, StatusResponse
 
 
 class JsCodeToSessionResponse(StatusResponse):
-    """用小程序临时登录码换取用户身份和会话密钥的返回字段。"""
+    """用小程序临时登录码换取用户身份和会话密钥的返回字段.
+
+    Attributes:
+        corp_id: 用户所属企业的corpid。
+        user_id: 用户在企业内的UserID，对应管理端的账号，企业内唯一。协议字段为 userid。
+        session_key: 会话密钥。
+    """
 
     corp_id: JSONValue = Field(None, alias="corpid", description="用户所属企业的corpid")
     user_id: JSONValue = Field(
@@ -19,14 +27,24 @@ class JsCodeToSessionResponse(StatusResponse):
 
 
 class TransferSessionBody(TypedDict, total=False):
-    """获取下级/下游企业小程序session的 JSON 业务字段。"""
+    """获取下级/下游企业小程序session的 JSON 业务字段.
+
+    Attributes:
+        user_id: 用户 ID。协议字段为 userid。
+        session_key: 会话密钥。
+    """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
     session_key: Required[str]
 
 
 class TransferSessionResponse(StatusResponse):
-    """获取下级/下游企业小程序session的返回字段。"""
+    """获取下级/下游企业小程序session的返回字段.
+
+    Attributes:
+        user_id: 下级/下游企业用户的ID。协议字段为 userid。
+        session_key: 属于下级/下游企业的会话密钥。
+    """
 
     user_id: Optional[str] = Field(
         None, alias="userid", description="下级/下游企业用户的ID"

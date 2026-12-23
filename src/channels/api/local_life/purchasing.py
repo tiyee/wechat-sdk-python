@@ -1,3 +1,5 @@
+"""视频号本地生活团购订单接口."""
+
 from ....core.request import validate_request
 from ....core.responses import response_parser
 from ...models.local_life.purchasing import (
@@ -8,18 +10,22 @@ from .._api import ChannelsAPI
 
 
 class PurchasingAPI(ChannelsAPI):
+    """视频号本地生活团购订单接口."""
+
     @validate_request
     def get_order(self, *, order_id: str) -> GetOrderResponse:
-        """接口英文名：getorder
+        """接口英文名：getorder.
 
         该接口用于获取订单详情。
 
-        :param order_id: 订单 ID，可通过 获取订单列表 接口获取。
-        :type order_id: str
-        :returns: GetOrderResponse 对象中的 order 表示订单结构。
-        :rtype: GetOrderResponse
+        Args:
+            order_id (str): 订单 ID，可通过 获取订单列表 接口获取。
 
-        https://developers.weixin.qq.com/doc/channels/api/locallife/purchasing/api_getorder.md
+        Returns:
+            GetOrderResponse: order 表示订单结构。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/locallife/purchasing/api_getorder.md
         """
         return self._request(
             "POST",

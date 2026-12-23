@@ -1,3 +1,5 @@
+"""企业微信办公日程接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -19,17 +21,21 @@ from .. import WorkAPI
 
 
 class ScheduleAPI(WorkAPI):
+    """企业微信办公日程接口."""
+
     def add(self, **fields: Unpack[AddBody]) -> AddResponse:
-        """接口英文名：add
+        """接口英文名：add.
 
         该接口用于创建日程。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddBody]
-        :returns: AddResponse 对象，保留微信返回的业务字段。
-        :rtype: AddResponse
+        Args:
+            **fields (Unpack[AddBody]): 必填参数为 schedule。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92622
+        Returns:
+            AddResponse: 包含 schedule_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92622
         """
         return self._request(
             "POST",
@@ -39,16 +45,18 @@ class ScheduleAPI(WorkAPI):
         )
 
     def add_attendees(self, **fields: Unpack[AddAttendeesBody]) -> StatusResponse:
-        """接口英文名：add_attendees
+        """接口英文名：add_attendees.
 
         该接口用于新增日程参与者。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddAttendeesBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[AddAttendeesBody]): 必填参数为 schedule_id。按 AddAttendeesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97721
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97721
         """
         return self._request(
             "POST",
@@ -58,16 +66,18 @@ class ScheduleAPI(WorkAPI):
         )
 
     def del_(self, **fields: Unpack[DelBody]) -> StatusResponse:
-        """接口英文名：del
+        """接口英文名：del.
 
         该接口用于取消日程。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DelBody]): 必填参数为 schedule_id。按 DelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92625
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92625
         """
         return self._request(
             "POST",
@@ -77,16 +87,18 @@ class ScheduleAPI(WorkAPI):
         )
 
     def del_attendees(self, **fields: Unpack[DelAttendeesBody]) -> StatusResponse:
-        """接口英文名：del_attendees
+        """接口英文名：del_attendees.
 
         该接口用于删除日程参与者。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelAttendeesBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DelAttendeesBody]): 必填参数为 schedule_id。按 DelAttendeesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97722
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97722
         """
         return self._request(
             "POST",
@@ -96,16 +108,18 @@ class ScheduleAPI(WorkAPI):
         )
 
     def get(self, **fields: Unpack[GetBody]) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取日程。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetBody]
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            **fields (Unpack[GetBody]): 必填参数为 schedule_id_list。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92624
+        Returns:
+            GetResponse: 包含 schedule_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92624
         """
         return self._request(
             "POST",
@@ -117,16 +131,18 @@ class ScheduleAPI(WorkAPI):
     def get_by_calendar(
         self, **fields: Unpack[GetByCalendarBody]
     ) -> GetByCalendarResponse:
-        """接口英文名：get_by_calendar
+        """接口英文名：get_by_calendar.
 
         该接口用于获取日历下的日程列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetByCalendarBody]
-        :returns: GetByCalendarResponse 对象，保留微信返回的业务字段。
-        :rtype: GetByCalendarResponse
+        Args:
+            **fields (Unpack[GetByCalendarBody]): 必填参数为 cal_id。按 GetByCalendarBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92626
+        Returns:
+            GetByCalendarResponse: 包含 schedule_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92626
         """
         return self._request(
             "POST",
@@ -136,16 +152,18 @@ class ScheduleAPI(WorkAPI):
         )
 
     def update(self, **fields: Unpack[UpdateBody]) -> UpdateResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于更新日程。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: UpdateResponse 对象，保留微信返回的业务字段。
-        :rtype: UpdateResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 schedule。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92623
+        Returns:
+            UpdateResponse: 包含 schedule_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92623
         """
         return self._request(
             "POST",

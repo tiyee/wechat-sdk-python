@@ -1,3 +1,5 @@
+"""企业微信客服接待人员接口."""
+
 from typing_extensions import Unpack
 
 from ....core.request import renamed_keywords
@@ -14,17 +16,21 @@ from .. import WorkAPI
 
 
 class ServicerAPI(WorkAPI):
+    """企业微信客服接待人员接口."""
+
     def add(self, **fields: Unpack[AddBody]) -> AddResponse:
-        """接口英文名：add
+        """接口英文名：add.
 
         该接口用于添加接待人员。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddBody]
-        :returns: AddResponse 对象，保留微信返回的业务字段。
-        :rtype: AddResponse
+        Args:
+            **fields (Unpack[AddBody]): 必填参数为 open_kf_id。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94646
+        Returns:
+            AddResponse: 包含 result_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94646
         """
         return self._request(
             "POST",
@@ -34,16 +40,18 @@ class ServicerAPI(WorkAPI):
         )
 
     def del_(self, **fields: Unpack[DelBody]) -> DelResponse:
-        """接口英文名：del
+        """接口英文名：del.
 
         该接口用于删除接待人员。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelBody]
-        :returns: DelResponse 对象，保留微信返回的业务字段。
-        :rtype: DelResponse
+        Args:
+            **fields (Unpack[DelBody]): 必填参数为 open_kf_id。按 DelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94647
+        Returns:
+            DelResponse: 包含 result_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94647
         """
         return self._request(
             "POST",
@@ -54,16 +62,18 @@ class ServicerAPI(WorkAPI):
 
     @renamed_keywords(open_kfid="open_kf_id")
     def list(self, *, open_kf_id: str) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取接待人员列表。
 
-        :param open_kf_id: 要查询接待人员的微信客服账号 ID。
-        :type open_kf_id: str
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            open_kf_id (str): 要查询接待人员的微信客服账号 ID。
 
-        https://developer.work.weixin.qq.com/document/path/94645
+        Returns:
+            ListResponse: 包含 servicer_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94645
         """
         return self._request(
             "GET",

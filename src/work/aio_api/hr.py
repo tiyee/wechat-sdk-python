@@ -1,4 +1,6 @@
 # Generated from src/work/api/hr.py by tools/generate_aio_api.py.
+"""企业微信人事接口."""
+
 from typing import Optional
 
 from ...core.models import JSONObject
@@ -15,17 +17,20 @@ from . import WorkAPI
 
 
 class HrAPI(WorkAPI):
+    """企业微信人事接口."""
+
     async def get_fields(self) -> StaffFieldsResponse:
-        """接口英文名：get_fields
+        """接口英文名：get_fields.
 
         该接口用于获取员工字段配置。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :returns: StaffFieldsResponse 对象，保留微信返回的业务字段。
-        :rtype: StaffFieldsResponse
+        Returns:
+            StaffFieldsResponse: 包含 group_list。
 
-        https://developer.work.weixin.qq.com/document/path/99131
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99131
         """
         return await self._arequest(
             "GET",
@@ -43,22 +48,22 @@ class HrAPI(WorkAPI):
         get_all: Optional[bool] = None,
         field_ids: Optional[list[JSONObject]] = None,
     ) -> GetStaffInfoResponse:
-        """接口英文名：get_staff_info
+        """接口英文名：get_staff_info.
 
         该接口用于获取员工花名册信息。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param user_id: 企业通讯录中的成员 UserID。
-        :type user_id: str
-        :param get_all: 取得全部字段时传 True，否则需提供 field_ids。
-        :type get_all: Optional[bool]
-        :param field_ids: 要读取的员工花名册字段标识列表，按接口的字段对象格式传入。
-        :type field_ids: Optional[list[JSONObject]]
-        :returns: GetStaffInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetStaffInfoResponse
+        Args:
+            user_id (str): 企业通讯录中的成员 UserID。
+            get_all (Optional[bool]): 取得全部字段时传 True，否则需提供 field_ids。
+            field_ids (Optional[list[JSONObject]]): 要读取的员工花名册字段标识列表，按接口的字段对象格式传入。
 
-        https://developer.work.weixin.qq.com/document/path/99132
+        Returns:
+            GetStaffInfoResponse: 包含 field_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99132
         """
         if not get_all and not field_ids:
             raise ValueError(
@@ -85,24 +90,23 @@ class HrAPI(WorkAPI):
         remove_items: Optional[list[JSONObject]] = None,
         insert_items: Optional[list[JSONObject]] = None,
     ) -> UpdateStaffInfoResponse:
-        """接口英文名：update_staff_info
+        """接口英文名：update_staff_info.
 
         该接口用于更新员工花名册信息。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param user_id: 企业通讯录中的成员 UserID。
-        :type user_id: str
-        :param update_items: 要更新的员工花名册字段及其新值。
-        :type update_items: Optional[list[JSONObject]]
-        :param remove_items: 要从员工花名册中整组删除的可重复字段记录。
-        :type remove_items: Optional[list[JSONObject]]
-        :param insert_items: 要在员工花名册的可重复字段组中新增的字段组及其值。
-        :type insert_items: Optional[list[JSONObject]]
-        :returns: UpdateStaffInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: UpdateStaffInfoResponse
+        Args:
+            user_id (str): 企业通讯录中的成员 UserID。
+            update_items (Optional[list[JSONObject]]): 要更新的员工花名册字段及其新值。
+            remove_items (Optional[list[JSONObject]]): 要从员工花名册中整组删除的可重复字段记录。
+            insert_items (Optional[list[JSONObject]]): 要在员工花名册的可重复字段组中新增的字段组及其值。
 
-        https://developer.work.weixin.qq.com/document/path/99133
+        Returns:
+            UpdateStaffInfoResponse: 包含 update_results、remove_results、insert_result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99133
         """
         if not (update_items or remove_items or insert_items):
             raise ValueError(

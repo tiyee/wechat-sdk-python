@@ -1,3 +1,5 @@
+"""微信小店小程序会员接口."""
+
 from .....core.request import JSON, renamed_keywords, validate_request
 from .....core.responses import response_parser
 from ....models.shop.wxa_member.wxa import (
@@ -15,29 +17,30 @@ from ..._api import StoreAPI
 
 
 class WxaAPI(StoreAPI):
+    """微信小店小程序会员接口."""
+
     @renamed_keywords(wxa_openid="wxa_open_id")
     @validate_request
     def v3_wxa_add_user_info(
         self, *, session_id: str, wxa_open_id: str, info: JSON
     ) -> StatusResponse:
-        """接口英文名：v3_wxa_adduserinfo
+        """接口英文名：v3_wxa_adduserinfo.
 
         该接口用于新增小程序会员信息。
 
-        :param session_id: 用户操作的会话 id，由小店传递给小程序，有效期 10 分钟。
-        :type session_id: str
-        :param wxa_open_id: 小程序用户 openid。
-        :type wxa_open_id: str
-        :param info: 小程序会员信息。
+        Args:
+            session_id (str): 用户操作的会话 id，由小店传递给小程序，有效期 10 分钟。
+            wxa_open_id (str): 小程序用户 openid。
+            info (JSON): 小程序会员信息。
 
-            - identity（str，小程序定义的用户会员身份）
-            - outer_userid（str，小程序定义的用户会员 id）
+                - identity（str，小程序定义的用户会员身份）
+                - outer_userid（str，小程序定义的用户会员 id）
 
-        :type info: JSON
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_adduserinfo.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_adduserinfo.md
         """
         return self._request(
             "POST",
@@ -53,22 +56,22 @@ class WxaAPI(StoreAPI):
     def v3_wxa_update_user_info(
         self, *, wxa_open_id: str, info: JSON
     ) -> StatusResponse:
-        """接口英文名：v3_wxa_updateuserinfo
+        """接口英文名：v3_wxa_updateuserinfo.
 
         该接口用于更新小程序会员信息。
 
-        :param wxa_open_id: 小程序用户 openid。
-        :type wxa_open_id: str
-        :param info: 小程序会员信息。
+        Args:
+            wxa_open_id (str): 小程序用户 openid。
+            info (JSON): 小程序会员信息。
 
-            - identity（str，小程序定义的用户会员身份）
-            - outer_userid（str，小程序定义的用户会员 id）
+                - identity（str，小程序定义的用户会员身份）
+                - outer_userid（str，小程序定义的用户会员 id）
 
-        :type info: JSON
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_updateuserinfo.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_updateuserinfo.md
         """
         return self._request(
             "POST",
@@ -82,16 +85,18 @@ class WxaAPI(StoreAPI):
     @renamed_keywords(wxa_openid="wxa_open_id")
     @validate_request
     def v3_wxa_get_user_info(self, *, wxa_open_id: str) -> V3WxaGetUserInfoResponse:
-        """接口英文名：v3_wxa_getuserinfo
+        """接口英文名：v3_wxa_getuserinfo.
 
         该接口用于获取小程序会员信息。
 
-        :param wxa_open_id: 小程序用户 openid。
-        :type wxa_open_id: str
-        :returns: V3WxaGetUserInfoResponse 对象中的 info 表示小程序会员信息。
-        :rtype: V3WxaGetUserInfoResponse
+        Args:
+            wxa_open_id (str): 小程序用户 openid。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getuserinfo.md
+        Returns:
+            V3WxaGetUserInfoResponse: info 表示小程序会员信息。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getuserinfo.md
         """
         return self._request(
             "POST",
@@ -104,18 +109,19 @@ class WxaAPI(StoreAPI):
     def v3_wxa_get_user_list(
         self, *, offset: int, limit: int
     ) -> V3WxaGetUserListResponse:
-        """接口英文名：v3_wxa_getuserlist
+        """接口英文名：v3_wxa_getuserlist.
 
         该接口用于获取小程序会员列表。
 
-        :param offset: 偏移量。
-        :type offset: int
-        :param limit: 本次读取数量。
-        :type limit: int
-        :returns: V3WxaGetUserListResponse 对象中的 list 表示小程序会员列表。
-        :rtype: V3WxaGetUserListResponse
+        Args:
+            offset (int): 偏移量。
+            limit (int): 本次读取数量。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getuserlist.md
+        Returns:
+            V3WxaGetUserListResponse: list 表示小程序会员列表。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getuserlist.md
         """
         return self._request(
             "POST",
@@ -127,16 +133,18 @@ class WxaAPI(StoreAPI):
     @renamed_keywords(wxa_openid="wxa_open_id")
     @validate_request
     def v3_wxa_del_user_info(self, *, wxa_open_id: str) -> StatusResponse:
-        """接口英文名：v3_wxa_deluserinfo
+        """接口英文名：v3_wxa_deluserinfo.
 
         该接口用于删除小程序会员信息。
 
-        :param wxa_open_id: 小程序用户 openid。
-        :type wxa_open_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            wxa_open_id (str): 小程序用户 openid。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_deluserinfo.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_deluserinfo.md
         """
         return self._request(
             "POST",
@@ -147,14 +155,15 @@ class WxaAPI(StoreAPI):
 
     @validate_request
     def v3_wxa_get_shop_list(self) -> V3WxaGetShopListResponse:
-        """接口英文名：v3_wxa_getshoplist
+        """接口英文名：v3_wxa_getshoplist.
 
         该接口用于获取小程序已关联小店列表。
 
-        :returns: V3WxaGetShopListResponse 对象中的 list 表示已关联小店列表。
-        :rtype: V3WxaGetShopListResponse
+        Returns:
+            V3WxaGetShopListResponse: list 表示已关联小店列表。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getshoplist.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/wxamember/wxa/api_v3_wxa_getshoplist.md
         """
         return self._request(
             "POST",

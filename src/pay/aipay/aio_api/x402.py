@@ -12,7 +12,14 @@ from ..models.x402 import (
 
 
 class PreorderAPI(X402API):
+    """微信支付智能体支付 x402 支付接口."""
+
     def __init__(self, client: "X402Client") -> None:
+        """将当前接口资源绑定到客户端.
+
+        Args:
+            client ('X402Client'): 绑定的客户端实例。
+        """
         if not isinstance(client, X402Client):
             raise TypeError(
                 f"PreorderAPI requires X402Client, got {type(client).__name__}"
@@ -21,23 +28,24 @@ class PreorderAPI(X402API):
 
     @validate_request
     async def prepay(self, *, payment_required: dict) -> X402PrepayResponse:
-        """接口英文名：POST /aipay/preorder
+        """接口英文名：POST /aipay/preorder.
 
         该接口用于将已有支付信息换取 x402 一次性支付凭证。
 
-        :param payment_required: 预下单信息。
+        Args:
+            payment_required (dict): 预下单信息。
 
-            - skill_info（对象，Skill 信息）
-            - pay_type（str，支付类型）
-            - pay_mode（str，付费方式）
-            - expires_at（str，授权超时时间）
-            - pay_items（对象列表，支付信息列表）
+                - skill_info（对象，Skill 信息）
+                - pay_type（str，支付类型）
+                - pay_mode（str，付费方式）
+                - expires_at（str，授权超时时间）
+                - pay_items（对象列表，支付信息列表）
 
-        :type payment_required: dict
-        :returns: X402PrepayResponse 对象中的 payment_code 表示一次性支付凭证。
-        :rtype: X402PrepayResponse
+        Returns:
+            X402PrepayResponse: payment_code 表示一次性支付凭证。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4035576740.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4035576740.md
         """
         return await self._arequest(
             "POST",

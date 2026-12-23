@@ -1,3 +1,5 @@
+"""企业微信服务商接口."""
+
 from typing import Union
 
 from typing_extensions import Unpack
@@ -57,17 +59,21 @@ from .. import WorkAPI
 
 
 class ServiceAPI(WorkAPI):
+    """企业微信服务商接口."""
+
     def add_device(self, **fields: Unpack[AddDeviceBody]) -> AddDeviceResponse:
-        """接口英文名：add_device
+        """接口英文名：add_device.
 
         该接口用于添加设备实例。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddDeviceBody]
-        :returns: AddDeviceResponse 对象，保留微信返回的业务字段。
-        :rtype: AddDeviceResponse
+        Args:
+            **fields (Unpack[AddDeviceBody]): 必填参数为 model_id、device_sn。按 AddDeviceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90626
+        Returns:
+            AddDeviceResponse: 包含 device_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90626
         """
         return self._request(
             "POST",
@@ -78,16 +84,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def batch_auth(self, **fields: Unpack[BatchAuthBody]) -> BatchAuthResponse:
-        """接口英文名：batch_auth
+        """接口英文名：batch_auth.
 
         该接口用于安装第三方应用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchAuthBody]
-        :returns: BatchAuthResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchAuthResponse
+        Args:
+            **fields (Unpack[BatchAuthBody]): 必填参数为 auth_app。按 BatchAuthBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92823
+        Returns:
+            BatchAuthResponse: 包含 result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92823
         """
         return self._request(
             "POST",
@@ -99,16 +107,18 @@ class ServiceAPI(WorkAPI):
     def corp_id_to_open_corp_id(
         self, **fields: Unpack[CorpIdToOpenCorpIdBody]
     ) -> StatusResponse:
-        """接口英文名：corpid_to_opencorpid
+        """接口英文名：corpid_to_opencorpid.
 
         该接口用于corpid转换。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CorpIdToOpenCorpIdBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CorpIdToOpenCorpIdBody]): 必填参数为 corp_id。按 CorpIdToOpenCorpIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96516
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96516
         """
         return self._request(
             "POST",
@@ -119,14 +129,15 @@ class ServiceAPI(WorkAPI):
         )
 
     def del_contact_auth(self) -> StatusResponse:
-        """接口英文名：del_contact_auth
+        """接口英文名：del_contact_auth.
 
         该接口用于取消授权通讯录应用。
 
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
-        https://developer.work.weixin.qq.com/document/path/92824
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92824
         """
         return self._request(
             "GET",
@@ -136,16 +147,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def del_device(self, **fields: Unpack[DelDeviceBody]) -> StatusResponse:
-        """接口英文名：del_device
+        """接口英文名：del_device.
 
         该接口用于删除设备实例。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelDeviceBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DelDeviceBody]): 必填参数为 device_sn。按 DelDeviceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92770
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92770
         """
         return self._request(
             "POST",
@@ -156,16 +169,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def fetch_device_log(self, **fields: Unpack[FetchDeviceLogBody]) -> StatusResponse:
-        """接口英文名：fetch_device_log
+        """接口英文名：fetch_device_log.
 
         该接口用于上传设备日志。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FetchDeviceLogBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FetchDeviceLogBody]): 必填参数为 device_sn。按 FetchDeviceLogBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91475
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91475
         """
         return self._request(
             "POST",
@@ -178,16 +193,18 @@ class ServiceAPI(WorkAPI):
     def finish_open_id_migration(
         self, **fields: Unpack[FinishOpenIdMigrationBody]
     ) -> StatusResponse:
-        """接口英文名：finish_openid_migration
+        """接口英文名：finish_openid_migration.
 
         该接口用于代开发应用设置迁移完成。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FinishOpenIdMigrationBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FinishOpenIdMigrationBody]): 必填参数为 corp_id、open_id_type。按 FinishOpenIdMigrationBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96518
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96518
         """
         return self._request(
             "POST",
@@ -198,14 +215,15 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_account_balance(self) -> GetAccountBalanceResponse:
-        """接口英文名：get_account_balance
+        """接口英文名：get_account_balance.
 
         该接口用于充值账户余额查询。
 
-        :returns: GetAccountBalanceResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAccountBalanceResponse
+        Returns:
+            GetAccountBalanceResponse: 包含 balance。
 
-        https://developer.work.weixin.qq.com/document/path/100137
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100137
         """
         return self._request(
             "GET",
@@ -217,16 +235,18 @@ class ServiceAPI(WorkAPI):
     def get_admin_list(
         self, **fields: Unpack[GetAdminListBody]
     ) -> GetAdminListResponse:
-        """接口英文名：get_admin_list
+        """接口英文名：get_admin_list.
 
         该接口用于获取应用的管理员列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAdminListBody]
-        :returns: GetAdminListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAdminListResponse
+        Args:
+            **fields (Unpack[GetAdminListBody]): 必填参数为 auth_corp_id、agent_id。按 GetAdminListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90791
+        Returns:
+            GetAdminListResponse: 包含 admin。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90791
         """
         return self._request(
             "POST",
@@ -239,16 +259,18 @@ class ServiceAPI(WorkAPI):
     def get_app_qr_code(
         self, **fields: Unpack[GetAppQrCodeBody]
     ) -> Union[bytes, StatusResponse]:
-        """接口英文名：get_app_qrcode
+        """接口英文名：get_app_qrcode.
 
         该接口用于获取应用二维码。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAppQrCodeBody]
-        :returns: 返回二维码图片字节或含图片地址的 StatusResponse。
-        :rtype: Union[bytes, StatusResponse]
+        Args:
+            **fields (Unpack[GetAppQrCodeBody]): 按 GetAppQrCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95430
+        Returns:
+            Union[bytes, StatusResponse]: 返回二维码图片字节或含图片地址的 StatusResponse。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95430
         """
         self.client._require_role("third-party")
         if "suite_id" in fields:
@@ -269,14 +291,15 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_auth_info(self) -> GetAuthInfoResponse:
-        """接口英文名：get_auth_info
+        """接口英文名：get_auth_info.
 
         该接口用于查询授权企业的应用授权信息。
 
-        :returns: GetAuthInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAuthInfoResponse
+        Returns:
+            GetAuthInfoResponse: 包含 dealer_corp_info、auth_corp_info、auth_info。
 
-        https://developer.work.weixin.qq.com/document/path/90604
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90604
         """
         self.client._require_role("third-party")
         return self._request(
@@ -288,14 +311,15 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_corp_token(self) -> AccessTokenResponse:
-        """接口英文名：get_corp_token
+        """接口英文名：get_corp_token.
 
         该接口用于获取第三方应用在授权企业的调用凭据。
 
-        :returns: AccessTokenResponse 对象，保留微信返回的业务字段。
-        :rtype: AccessTokenResponse
+        Returns:
+            AccessTokenResponse: 保留微信返回的业务字段。
 
-        https://developer.work.weixin.qq.com/document/path/90605
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90605
         """
         self.client._require_role("third-party")
         return self._request(
@@ -309,16 +333,18 @@ class ServiceAPI(WorkAPI):
     def get_customized_auth_url(
         self, **fields: Unpack[GetCustomizedAuthUrlBody]
     ) -> GetCustomizedAuthUrlResponse:
-        """接口英文名：get_customized_auth_url
+        """接口英文名：get_customized_auth_url.
 
         该接口用于获取带参授权链接。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetCustomizedAuthUrlBody]
-        :returns: GetCustomizedAuthUrlResponse 对象，保留微信返回的业务字段。
-        :rtype: GetCustomizedAuthUrlResponse
+        Args:
+            **fields (Unpack[GetCustomizedAuthUrlBody]): 必填参数为 state、template_id_list。按 GetCustomizedAuthUrlBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98744
+        Returns:
+            GetCustomizedAuthUrlResponse: 包含 qr_code_url、expires_in。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98744
         """
         return self._request(
             "POST",
@@ -331,16 +357,18 @@ class ServiceAPI(WorkAPI):
     def get_device_auth_info(
         self, **fields: Unpack[GetDeviceAuthInfoBody]
     ) -> GetDeviceAuthInfoResponse:
-        """接口英文名：get_device_auth_info
+        """接口英文名：get_device_auth_info.
 
         该接口用于查询设备绑定信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetDeviceAuthInfoBody]
-        :returns: GetDeviceAuthInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetDeviceAuthInfoResponse
+        Args:
+            **fields (Unpack[GetDeviceAuthInfoBody]): 必填参数为 device_sn。按 GetDeviceAuthInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90753
+        Returns:
+            GetDeviceAuthInfoResponse: 包含 auth_corp_info、device_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90753
         """
         return self._request(
             "POST",
@@ -353,16 +381,18 @@ class ServiceAPI(WorkAPI):
     def get_login_info(
         self, **fields: Unpack[GetLoginInfoBody]
     ) -> GetLoginInfoResponse:
-        """接口英文名：get_login_info
+        """接口英文名：get_login_info.
 
         该接口用于获取登录服务商网站的用户信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetLoginInfoBody]
-        :returns: GetLoginInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetLoginInfoResponse
+        Args:
+            **fields (Unpack[GetLoginInfoBody]): 必填参数为 auth_code。按 GetLoginInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91125
+        Returns:
+            GetLoginInfoResponse: 包含 user_type、user_info、corp_info、agent 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91125
         """
         return self._request(
             "POST",
@@ -374,16 +404,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_order(self, **fields: Unpack[GetOrderBody]) -> GetOrderResponse:
-        """接口英文名：get_order
+        """接口英文名：get_order.
 
         该接口用于获取订单详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetOrderBody]
-        :returns: GetOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOrderResponse
+        Args:
+            **fields (Unpack[GetOrderBody]): 必填参数为 order_id。按 GetOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91909
+        Returns:
+            GetOrderResponse: 包含 order_id、order_status、order_type、paid_corp_id 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91909
         """
         return self._request(
             "POST",
@@ -396,16 +428,18 @@ class ServiceAPI(WorkAPI):
     def get_order_list(
         self, **fields: Unpack[GetOrderListBody]
     ) -> GetOrderListResponse:
-        """接口英文名：get_order_list
+        """接口英文名：get_order_list.
 
         该接口用于获取订单列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetOrderListBody]
-        :returns: GetOrderListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOrderListResponse
+        Args:
+            **fields (Unpack[GetOrderListBody]): 必填参数为 start_time、end_time。按 GetOrderListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91910
+        Returns:
+            GetOrderListResponse: 包含 order_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91910
         """
         return self._request(
             "POST",
@@ -418,18 +452,19 @@ class ServiceAPI(WorkAPI):
     def get_permanent_code(
         self, *, auth_code: str, **fields: JSONValue
     ) -> GetPermanentCodeResponse:
-        """接口英文名：get_permanent_code
+        """接口英文名：get_permanent_code.
 
         该接口用于获取企业永久授权码。
 
-        :param auth_code: 企业完成授权后供服务商换取永久授权码的临时授权码。
-        :type auth_code: str
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: GetPermanentCodeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPermanentCodeResponse
+        Args:
+            auth_code (str): 企业完成授权后供服务商换取永久授权码的临时授权码。
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/90603
+        Returns:
+            GetPermanentCodeResponse: 包含 access_token、expires_in、permanent_code、dealer_corp_info 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90603
         """
         return self._request(
             "POST",
@@ -442,14 +477,15 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_pre_auth_code(self) -> GetPreAuthCodeResponse:
-        """接口英文名：get_pre_auth_code
+        """接口英文名：get_pre_auth_code.
 
         该接口用于获取预授权码。
 
-        :returns: GetPreAuthCodeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPreAuthCodeResponse
+        Returns:
+            GetPreAuthCodeResponse: 包含 pre_auth_code、expires_in。
 
-        https://developer.work.weixin.qq.com/document/path/90601
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90601
         """
         return self._request(
             "GET",
@@ -460,14 +496,15 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_provider_token(self) -> ProviderTokenResponse:
-        """接口英文名：get_provider_token
+        """接口英文名：get_provider_token.
 
         该接口用于获取服务商的接口调用凭据。
 
-        :returns: ProviderTokenResponse 对象，保留微信返回的业务字段。
-        :rtype: ProviderTokenResponse
+        Returns:
+            ProviderTokenResponse: 保留微信返回的业务字段。
 
-        https://developer.work.weixin.qq.com/document/path/91200
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91200
         """
         self.client._require_role("provider")
         return self._request(
@@ -484,16 +521,18 @@ class ServiceAPI(WorkAPI):
     def get_register_code(
         self, **fields: Unpack[GetRegisterCodeBody]
     ) -> GetRegisterCodeResponse:
-        """接口英文名：get_register_code
+        """接口英文名：get_register_code.
 
         该接口用于获取注册码。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetRegisterCodeBody]
-        :returns: GetRegisterCodeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRegisterCodeResponse
+        Args:
+            **fields (Unpack[GetRegisterCodeBody]): 必填参数为 template_id。按 GetRegisterCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90581
+        Returns:
+            GetRegisterCodeResponse: 包含 register_code、expires_in。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90581
         """
         return self._request(
             "POST",
@@ -506,16 +545,18 @@ class ServiceAPI(WorkAPI):
     def get_register_info(
         self, **fields: Unpack[GetRegisterInfoBody]
     ) -> GetRegisterInfoResponse:
-        """接口英文名：get_register_info
+        """接口英文名：get_register_info.
 
         该接口用于查询注册状态。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetRegisterInfoBody]
-        :returns: GetRegisterInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRegisterInfoResponse
+        Args:
+            **fields (Unpack[GetRegisterInfoBody]): 必填参数为 register_code。按 GetRegisterInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90582
+        Returns:
+            GetRegisterInfoResponse: 包含 corp_id、contact_sync、auth_user_info、state 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90582
         """
         return self._request(
             "POST",
@@ -526,14 +567,15 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_suite_token(self) -> SuiteTokenResponse:
-        """接口英文名：get_suite_token
+        """接口英文名：get_suite_token.
 
         该接口用于获取第三方应用或代开发模板的调用凭据。
 
-        :returns: SuiteTokenResponse 对象，保留微信返回的业务字段。
-        :rtype: SuiteTokenResponse
+        Returns:
+            SuiteTokenResponse: 保留微信返回的业务字段。
 
-        https://developer.work.weixin.qq.com/document/path/90600
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90600
         """
         self.client._require_role("third-party")
         return self._request(
@@ -545,16 +587,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def get_user_info_3rd(self, *, code: str) -> GetUserInfo3rdResponse:
-        """接口英文名：getuserinfo3rd
+        """接口英文名：getuserinfo3rd.
 
         该接口用于获取访问用户身份。
 
-        :param code: 用户完成网页授权后取得的临时授权码。
-        :type code: str
-        :returns: GetUserInfo3rdResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserInfo3rdResponse
+        Args:
+            code (str): 用户完成网页授权后取得的临时授权码。
 
-        https://developer.work.weixin.qq.com/document/path/91711
+        Returns:
+            GetUserInfo3rdResponse: 包含 corp_id、user_id、device_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91711
         """
         return self._request(
             "GET",
@@ -566,16 +610,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def list_device(self, **fields: Unpack[ListDeviceBody]) -> ListDeviceResponse:
-        """接口英文名：list_device
+        """接口英文名：list_device.
 
         该接口用于获取设备列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListDeviceBody]
-        :returns: ListDeviceResponse 对象，保留微信返回的业务字段。
-        :rtype: ListDeviceResponse
+        Args:
+            **fields (Unpack[ListDeviceBody]): 按 ListDeviceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91346
+        Returns:
+            ListDeviceResponse: 包含 device_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91346
         """
         return self._request(
             "POST",
@@ -586,16 +632,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def prolong_try(self, **fields: Unpack[ProlongTryBody]) -> ProlongTryResponse:
-        """接口英文名：prolong_try
+        """接口英文名：prolong_try.
 
         该接口用于延长试用期。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ProlongTryBody]
-        :returns: ProlongTryResponse 对象，保留微信返回的业务字段。
-        :rtype: ProlongTryResponse
+        Args:
+            **fields (Unpack[ProlongTryBody]): 必填参数为 buyer_corp_id、prolong_days。按 ProlongTryBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91913
+        Returns:
+            ProlongTryResponse: 包含 try_end_time。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91913
         """
         return self._request(
             "POST",
@@ -606,16 +654,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def reset_secret_no(self, **fields: Unpack[ResetSecretNoBody]) -> StatusResponse:
-        """接口英文名：reset_secret_no
+        """接口英文名：reset_secret_no.
 
         该接口用于重置设备SecretNo。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ResetSecretNoBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[ResetSecretNoBody]): 必填参数为 device_sn。按 ResetSecretNoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90631
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90631
         """
         return self._request(
             "POST",
@@ -628,16 +678,18 @@ class ServiceAPI(WorkAPI):
     def set_printer_support_state(
         self, **fields: Unpack[SetPrinterSupportStateBody]
     ) -> StatusResponse:
-        """接口英文名：set_printer_support_state
+        """接口英文名：set_printer_support_state.
 
         该接口用于设置打印机支持状态。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetPrinterSupportStateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetPrinterSupportStateBody]): 必填参数为 device_sn、not_supported_printer。按 SetPrinterSupportStateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92782
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92782
         """
         return self._request(
             "POST",
@@ -650,16 +702,18 @@ class ServiceAPI(WorkAPI):
     def set_school_config(
         self, **fields: Unpack[SetSchoolConfigBody]
     ) -> StatusResponse:
-        """接口英文名：set_school_config
+        """接口英文名：set_school_config.
 
         该接口用于设置企业相关配置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetSchoolConfigBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetSchoolConfigBody]): 按 SetSchoolConfigBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92821
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92821
         """
         return self._request(
             "POST",
@@ -669,16 +723,18 @@ class ServiceAPI(WorkAPI):
         )
 
     def set_session_info(self, **fields: Unpack[SetSessionInfoBody]) -> StatusResponse:
-        """接口英文名：set_session_info
+        """接口英文名：set_session_info.
 
         该接口用于设置授权配置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetSessionInfoBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetSessionInfoBody]): 必填参数为 pre_auth_code、session_info。按 SetSessionInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90602
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90602
         """
         return self._request(
             "POST",

@@ -1,3 +1,5 @@
+"""企业微信支付工具接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import JSONValue, StatusResponse
@@ -19,17 +21,21 @@ from . import WorkAPI
 
 
 class PayToolAPI(WorkAPI):
+    """企业微信支付工具接口."""
+
     def close_order(self, **fields: Unpack[OrderIdBody]) -> StatusResponse:
-        """接口英文名：close_order
+        """接口英文名：close_order.
 
         该接口用于取消收款订单。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: Unpack[OrderIdBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[OrderIdBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/98046
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98046
         """
         self.client._require_role("provider")
         return self._request(
@@ -43,16 +49,18 @@ class PayToolAPI(WorkAPI):
     def get_invoice_list(
         self, **fields: Unpack[GetInvoiceListBody]
     ) -> GetInvoiceListResponse:
-        """接口英文名：get_invoice_list
+        """接口英文名：get_invoice_list.
 
         该接口用于获取发票列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: Unpack[GetInvoiceListBody]
-        :returns: GetInvoiceListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetInvoiceListResponse
+        Args:
+            **fields (Unpack[GetInvoiceListBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/99436
+        Returns:
+            GetInvoiceListResponse: 包含 has_more、next_cursor、invoice_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99436
         """
         if (fields.get("start_time") is None) != (fields.get("end_time") is None):
             raise ValueError("Provide start_time and end_time together")
@@ -65,16 +73,18 @@ class PayToolAPI(WorkAPI):
         )
 
     def get_order_detail(self, **fields: Unpack[OrderIdBody]) -> GetOrderDetailResponse:
-        """接口英文名：get_order_detail
+        """接口英文名：get_order_detail.
 
         该接口用于获取收款订单详情。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: Unpack[OrderIdBody]
-        :returns: GetOrderDetailResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOrderDetailResponse
+        Args:
+            **fields (Unpack[OrderIdBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/98054
+        Returns:
+            GetOrderDetailResponse: 包含 pay_order。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98054
         """
         self.client._require_role("provider")
         return self._request(
@@ -88,16 +98,18 @@ class PayToolAPI(WorkAPI):
     def get_order_list(
         self, **fields: Unpack[GetOrderListBody]
     ) -> GetOrderListResponse:
-        """接口英文名：get_order_list
+        """接口英文名：get_order_list.
 
         该接口用于获取收款订单列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: Unpack[GetOrderListBody]
-        :returns: GetOrderListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOrderListResponse
+        Args:
+            **fields (Unpack[GetOrderListBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/98053
+        Returns:
+            GetOrderListResponse: 包含 next_cursor、has_more、pay_order_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98053
         """
         self.client._require_role("provider")
         return self._request(
@@ -119,25 +131,22 @@ class PayToolAPI(WorkAPI):
         invoice_note: str,
         **fields: JSONValue,
     ) -> StatusResponse:
-        """接口英文名：mark_invoice_status
+        """接口英文名：mark_invoice_status.
 
         该接口用于标记订单的开票状态。
 
-        :param order_id: 订单号。
-        :type order_id: str
-        :param oper_user_id: 有发票管理权限的操作人。
-        :type oper_user_id: str
-        :param invoice_status: 1 表示已寄纸质发票，2 表示已发电子发票，3 表示取消开票。
-        :type invoice_status: int
-        :param invoice_note: 开票备注。
-        :type invoice_note: str
+        Args:
+            order_id (str): 订单号。
+            oper_user_id (str): 有发票管理权限的操作人。
+            invoice_status (int): 1 表示已寄纸质发票，2 表示已发电子发票，3 表示取消开票。
+            invoice_note (str): 开票备注。
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
-        https://developer.work.weixin.qq.com/document/path/99437
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99437
         """
         return self._request(
             "POST",
@@ -157,16 +166,18 @@ class PayToolAPI(WorkAPI):
         )
 
     def open_order(self, **fields: Unpack[OpenOrderBody]) -> OpenOrderResponse:
-        """接口英文名：open_order
+        """接口英文名：open_order.
 
         该接口用于创建收款订单。
 
-        :param fields: 收款订单的业务参数，商品明细字典使用微信协议字段名。
-        :type fields: Unpack[OpenOrderBody]
-        :returns: OpenOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: OpenOrderResponse
+        Args:
+            **fields (Unpack[OpenOrderBody]): 收款订单的业务参数，商品明细字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98045
+        Returns:
+            OpenOrderResponse: 包含 order_id、order_url、origin_price、paid_price。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98045
         """
         self.client._require_role("provider")
         return self._request(

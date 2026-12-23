@@ -1,4 +1,6 @@
 # Generated from src/work/api/msg_audit/msg_audit.py by tools/generate_aio_api.py.
+"""企业微信会话内容存档接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -17,19 +19,23 @@ from .. import WorkAPI
 
 
 class MsgAuditAPI(WorkAPI):
+    """企业微信会话内容存档接口."""
+
     async def check_room_agree(
         self, **fields: Unpack[CheckRoomAgreeBody]
     ) -> CheckRoomAgreeResponse:
-        """接口英文名：check_room_agree
+        """接口英文名：check_room_agree.
 
         该接口用于查询群聊中外部成员的会话存档同意情况。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CheckRoomAgreeBody]
-        :returns: CheckRoomAgreeResponse 对象，保留微信返回的业务字段。
-        :rtype: CheckRoomAgreeResponse
+        Args:
+            **fields (Unpack[CheckRoomAgreeBody]): 必填参数为 room_id。按 CheckRoomAgreeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91782
+        Returns:
+            CheckRoomAgreeResponse: 包含 agree_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91782
         """
         return await self._arequest(
             "POST",
@@ -41,16 +47,18 @@ class MsgAuditAPI(WorkAPI):
     async def check_single_agree(
         self, **fields: Unpack[CheckSingleAgreeBody]
     ) -> CheckSingleAgreeResponse:
-        """接口英文名：check_single_agree
+        """接口英文名：check_single_agree.
 
         该接口用于查询单聊中外部成员的会话存档同意情况。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CheckSingleAgreeBody]
-        :returns: CheckSingleAgreeResponse 对象，保留微信返回的业务字段。
-        :rtype: CheckSingleAgreeResponse
+        Args:
+            **fields (Unpack[CheckSingleAgreeBody]): 必填参数为 info。按 CheckSingleAgreeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91782
+        Returns:
+            CheckSingleAgreeResponse: 包含 agree_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91782
         """
         return await self._arequest(
             "POST",
@@ -62,16 +70,18 @@ class MsgAuditAPI(WorkAPI):
     async def get_permit_user_list(
         self, **fields: Unpack[GetPermitUserListBody]
     ) -> GetPermitUserListResponse:
-        """接口英文名：get_permit_user_list
+        """接口英文名：get_permit_user_list.
 
         该接口用于获取会话内容存档开启成员列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetPermitUserListBody]
-        :returns: GetPermitUserListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPermitUserListResponse
+        Args:
+            **fields (Unpack[GetPermitUserListBody]): 按 GetPermitUserListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91614
+        Returns:
+            GetPermitUserListResponse: 包含 ids。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91614
         """
         return await self._arequest(
             "POST",
@@ -81,16 +91,18 @@ class MsgAuditAPI(WorkAPI):
         )
 
     async def get_robot_info(self, *, robot_id: str) -> GetRobotInfoResponse:
-        """接口英文名：get_robot_info
+        """接口英文名：get_robot_info.
 
         该接口用于获取会话内容。
 
-        :param robot_id: 会话存档记录中要查询的机器人 ID。
-        :type robot_id: str
-        :returns: GetRobotInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRobotInfoResponse
+        Args:
+            robot_id (str): 会话存档记录中要查询的机器人 ID。
 
-        https://developer.work.weixin.qq.com/document/path/91774
+        Returns:
+            GetRobotInfoResponse: 包含 data。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91774
         """
         return await self._arequest(
             "GET",

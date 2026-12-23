@@ -1,3 +1,5 @@
+"""企业微信高级接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -18,17 +20,21 @@ from . import WorkAPI
 
 
 class AdvancedApiAPI(WorkAPI):
+    """企业微信高级接口."""
+
     def cancel_order(self, **fields: Unpack[CancelOrderBody]) -> StatusResponse:
-        """接口英文名：cancel_order
+        """接口英文名：cancel_order.
 
         该接口用于取消订单。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CancelOrderBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CancelOrderBody]): 必填参数为 order_id。按 CancelOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100298
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100298
         """
         return self._request(
             "POST",
@@ -39,16 +45,18 @@ class AdvancedApiAPI(WorkAPI):
         )
 
     def create_order(self, **fields: Unpack[CreateOrderBody]) -> CreateOrderResponse:
-        """接口英文名：create_order
+        """接口英文名：create_order.
 
         该接口用于为企业下单购买高级接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateOrderBody]
-        :returns: CreateOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateOrderResponse
+        Args:
+            **fields (Unpack[CreateOrderBody]): 必填参数为 custom_corp_id、buyer_user_id。按 CreateOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100297
+        Returns:
+            CreateOrderResponse: 包含 order_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100297
         """
         return self._request(
             "POST",
@@ -61,16 +69,18 @@ class AdvancedApiAPI(WorkAPI):
     def get_corp_buy_info(
         self, **fields: Unpack[GetCorpBuyInfoBody]
     ) -> GetCorpBuyInfoResponse:
-        """接口英文名：get_corp_buy_info
+        """接口英文名：get_corp_buy_info.
 
         该接口用于获取企业已购信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetCorpBuyInfoBody]
-        :returns: GetCorpBuyInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetCorpBuyInfoResponse
+        Args:
+            **fields (Unpack[GetCorpBuyInfoBody]): 必填参数为 advanced_api_type、custom_corp_id。按 GetCorpBuyInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100302
+        Returns:
+            GetCorpBuyInfoResponse: 包含 chat_archive_api_buy_info、doc_acthive_api_buy_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100302
         """
         return self._request(
             "POST",
@@ -81,16 +91,18 @@ class AdvancedApiAPI(WorkAPI):
         )
 
     def get_order(self, **fields: Unpack[GetOrderBody]) -> GetOrderResponse:
-        """接口英文名：get_order
+        """接口英文名：get_order.
 
         该接口用于获取订单详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetOrderBody]
-        :returns: GetOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOrderResponse
+        Args:
+            **fields (Unpack[GetOrderBody]): 必填参数为 order_id。按 GetOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100301
+        Returns:
+            GetOrderResponse: 包含 order。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100301
         """
         return self._request(
             "POST",
@@ -101,16 +113,18 @@ class AdvancedApiAPI(WorkAPI):
         )
 
     def list_order(self, **fields: Unpack[ListOrderBody]) -> ListOrderResponse:
-        """接口英文名：list_order
+        """接口英文名：list_order.
 
         该接口用于获取订单列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListOrderBody]
-        :returns: ListOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: ListOrderResponse
+        Args:
+            **fields (Unpack[ListOrderBody]): 必填参数为 advanced_api_type。按 ListOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100300
+        Returns:
+            ListOrderResponse: 包含 next_cursor、has_more、order_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100300
         """
         return self._request(
             "POST",
@@ -121,16 +135,18 @@ class AdvancedApiAPI(WorkAPI):
         )
 
     def submit_pay(self, **fields: Unpack[SubmitPayBody]) -> StatusResponse:
-        """接口英文名：submit_pay
+        """接口英文名：submit_pay.
 
         该接口用于使用余额支付订单。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SubmitPayBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SubmitPayBody]): 必填参数为 payer_user_id、order_id。按 SubmitPayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100299
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100299
         """
         return self._request(
             "POST",

@@ -1,3 +1,5 @@
+"""企业微信电话客服的数据模型."""
+
 from typing import Annotated
 
 from pydantic import Field
@@ -7,26 +9,46 @@ from ...core.models import JSONValue, StatusResponse
 
 
 class CallBody(TypedDict, total=False):
-    """发起语音电话的 JSON 业务字段。"""
+    """发起语音电话的 JSON 业务字段.
+
+    Attributes:
+        callee_user_id: 被叫用户 ID。协议字段为 callee_userid。
+    """
 
     callee_user_id: Required[Annotated[list[str], Field(alias="callee_userid")]]
 
 
 class CallResponse(StatusResponse):
-    """发起语音电话的返回字段。"""
+    """发起语音电话的返回字段.
+
+    Attributes:
+        states: 自动语音来电呼叫状态列表。
+    """
 
     states: JSONValue = Field(None, description="自动语音来电呼叫状态列表")
 
 
 class GetStatesBody(TypedDict, total=False):
-    """获取接听状态的 JSON 业务字段。"""
+    """获取接听状态的 JSON 业务字段.
+
+    Attributes:
+        callee_user_id: 被叫用户 ID。协议字段为 callee_userid。
+        call_id: 通话 ID。协议字段为 callid。
+    """
 
     callee_user_id: Required[Annotated[str, Field(alias="callee_userid")]]
     call_id: Required[Annotated[str, Field(alias="callid")]]
 
 
 class GetStatesResponse(StatusResponse):
-    """获取接听状态的返回字段。"""
+    """获取接听状态的返回字段.
+
+    Attributes:
+        is_talked: 0.表示未接听，1.表示接听。协议字段为 istalked。
+        call_time: 呼叫发起时间戳。协议字段为 calltime。
+        talk_time: 通话时长单位（s）。协议字段为 talktime。
+        reason: 呼叫结果状态：0正常结束。
+    """
 
     is_talked: JSONValue = Field(
         None, alias="istalked", description="0.表示未接听，1.表示接听"

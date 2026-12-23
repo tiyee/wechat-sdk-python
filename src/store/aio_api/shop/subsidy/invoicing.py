@@ -1,4 +1,6 @@
 # Generated from src/store/api/shop/subsidy/invoicing.py by tools/generate_aio_api.py.
+"""微信小店补贴开票接口."""
+
 from typing import Optional
 
 from .....core.request import validate_request
@@ -15,20 +17,24 @@ from ..._api import StoreAPI
 
 
 class InvoicingAPI(StoreAPI):
+    """微信小店补贴开票接口."""
+
     @validate_request
     async def query_invoicing_info(
         self, *, order_id: str
     ) -> QueryInvoicingInfoResponse:
-        """接口英文名：query_invoicing_info
+        """接口英文名：query_invoicing_info.
 
         该接口用于获取国补订单开票信息。
 
-        :param order_id: 订单id。
-        :type order_id: str
-        :returns: QueryInvoicingInfoResponse 对象，业务结果位于 data，其中的字段有 name、tax_no、payment_amount。
-        :rtype: QueryInvoicingInfoResponse
+        Args:
+            order_id (str): 订单id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_query_invoicing_info.md
+        Returns:
+            QueryInvoicingInfoResponse: 业务结果位于 data，其中的字段有 name、tax_no、payment_amount。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_query_invoicing_info.md
         """
         return await self._arequest(
             "POST",
@@ -57,44 +63,32 @@ class InvoicingAPI(StoreAPI):
         invoice_check_code: Optional[str] = None,
         remark: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：upload_invoice_info
+        """接口英文名：upload_invoice_info.
 
         该接口用于上传国补订单发票信息。
 
-        :param order_id: 订单id。
-        :type order_id: str
-        :param invoice_no: 发票号码。
-        :type invoice_no: str
-        :param invoice_date: 开票时间，秒级时间戳，要求小于当前时间。
-        :type invoice_date: str
-        :param invoice_media_id: media_id, 需要调用上传国补订单发票上传获得。
-        :type invoice_media_id: str
-        :param invoice_type: 发票类型。
-        :type invoice_type: str
-        :param invoice_total_amount: 税价合计, 单位(分)。
-        :type invoice_total_amount: int
-        :param invoice_tax_amount: 发票税额, 单位(分)。
-        :type invoice_tax_amount: int
-        :param sales_enterprise_name: 销售企业名称。
-        :type sales_enterprise_name: str
-        :param tax_payer: 销售方纳税人识别号。
-        :type tax_payer: str
-        :param num: 数量。
-        :type num: int
-        :param service_name: 货物或应税劳务服务名。
-        :type service_name: str
-        :param invoice_goods_model: 请参考国家补贴发票要求说明-规格型号。
-        :type invoice_goods_model: str
-        :param invoice_code: 发票代码, 发票类型为90可以选填。
-        :type invoice_code: Optional[str]
-        :param invoice_check_code: 发票校验码。
-        :type invoice_check_code: Optional[str]
-        :param remark: 请参考国家补贴发票要求说明-备注事项。
-        :type remark: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            order_id (str): 订单id。
+            invoice_no (str): 发票号码。
+            invoice_date (str): 开票时间，秒级时间戳，要求小于当前时间。
+            invoice_media_id (str): media_id, 需要调用上传国补订单发票上传获得。
+            invoice_type (str): 发票类型。
+            invoice_total_amount (int): 税价合计, 单位(分)。
+            invoice_tax_amount (int): 发票税额, 单位(分)。
+            sales_enterprise_name (str): 销售企业名称。
+            tax_payer (str): 销售方纳税人识别号。
+            num (int): 数量。
+            service_name (str): 货物或应税劳务服务名。
+            invoice_goods_model (str): 请参考国家补贴发票要求说明-规格型号。
+            invoice_code (Optional[str]): 发票代码, 发票类型为90可以选填。
+            invoice_check_code (Optional[str]): 发票校验码。
+            remark (Optional[str]): 请参考国家补贴发票要求说明-备注事项。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_upload_invoice_info.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_upload_invoice_info.md
         """
         return await self._arequest(
             "POST",
@@ -121,16 +115,18 @@ class InvoicingAPI(StoreAPI):
 
     @validate_request
     async def upload_invoice_file(self, *, file_link: str) -> UploadInvoiceFileResponse:
-        """接口英文名：upload_invoice_file
+        """接口英文名：upload_invoice_file.
 
         该接口用于上传国补订单发票文件。
 
-        :param file_link: 文件链接，需保证公网可访问。
-        :type file_link: str
-        :returns: UploadInvoiceFileResponse 对象，业务结果位于 data，其中的字段有 media_id。
-        :rtype: UploadInvoiceFileResponse
+        Args:
+            file_link (str): 文件链接，需保证公网可访问。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_upload_invoice_file.md
+        Returns:
+            UploadInvoiceFileResponse: 业务结果位于 data，其中的字段有 media_id。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/subsidy/invoicing/api_upload_invoice_file.md
         """
         return await self._arequest(
             "POST",

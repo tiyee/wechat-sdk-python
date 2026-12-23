@@ -1,3 +1,5 @@
+"""微信小店供货商订单分配接口."""
+
 from typing import List, Optional
 
 from .....core.request import JSON, renamed_keywords, validate_request
@@ -16,16 +18,19 @@ from ..._api import StoreAPI
 
 
 class AutoAPI(StoreAPI):
+    """微信小店供货商订单分配接口."""
+
     @validate_request
     def get_distribution(self) -> GetDistributionResponse:
-        """接口英文名：get_distribution
+        """接口英文名：get_distribution.
 
         该接口用于获取分配方式。
 
-        :returns: GetDistributionResponse 对象，包含 distribute_type、all_supplier_app_id、all_distribute_supplier_name。
-        :rtype: GetDistributionResponse
+        Returns:
+            GetDistributionResponse: 包含 distribute_type、all_supplier_app_id、all_distribute_supplier_name。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_distribution.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_distribution.md
         """
         return self._request(
             "POST",
@@ -35,14 +40,15 @@ class AutoAPI(StoreAPI):
 
     @validate_request
     def set_manually_distribution(self) -> StatusResponse:
-        """接口英文名：set_manually_distribution
+        """接口英文名：set_manually_distribution.
 
         该接口用于设置全店订单手动分配。
 
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_set_manually_distribution.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_set_manually_distribution.md
         """
         return self._request(
             "POST",
@@ -53,16 +59,18 @@ class AutoAPI(StoreAPI):
     @renamed_keywords(supplier_appid="supplier_app_id")
     @validate_request
     def set_all_distribution(self, *, supplier_app_id: str) -> StatusResponse:
-        """接口英文名：set_all_distribution
+        """接口英文名：set_all_distribution.
 
         该接口用于设置全店订单自动分配。
 
-        :param supplier_app_id: 全店订单自动分配给该供货商。
-        :type supplier_app_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            supplier_app_id (str): 全店订单自动分配给该供货商。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_set_all_distribution.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_set_all_distribution.md
         """
         return self._request(
             "POST",
@@ -76,23 +84,24 @@ class AutoAPI(StoreAPI):
     def set_product_distribution(
         self, *, distribution_settings: List[JSON]
     ) -> StatusResponse:
-        """接口英文名：set_product_distribution
+        """接口英文名：set_product_distribution.
 
         该接口用于设置按商品自动分配。
 
-        :param distribution_settings: 设置列表。
-            每个元素使用以下字段。
+        Args:
+            distribution_settings (List[JSON]): 设置列表。
+                每个元素使用以下字段。
 
-            - supplier_appid（str，供货商appid）
-            - product_id（数值，商品id）
-            - is_distribute（bool）
-            - apply_to_gift（bool）
+                - supplier_appid（str，供货商appid）
+                - product_id（数值，商品id）
+                - is_distribute（bool）
+                - apply_to_gift（bool）
 
-        :type distribution_settings: List[JSON]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_set_product_distribution.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_set_product_distribution.md
         """
         return self._request(
             "POST",
@@ -105,16 +114,18 @@ class AutoAPI(StoreAPI):
     def get_product_default_distribution(
         self, *, product_id: int
     ) -> GetProductDefaultDistributionResponse:
-        """接口英文名：get_product_default_distribution
+        """接口英文名：get_product_default_distribution.
 
         该接口用于获取商品对应的自动分配供货商。
 
-        :param product_id: 商品id。
-        :type product_id: int
-        :returns: GetProductDefaultDistributionResponse 对象，包含 exist_default_supplier、supplier_app_id。
-        :rtype: GetProductDefaultDistributionResponse
+        Args:
+            product_id (int): 商品id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_product_default_distribution.md
+        Returns:
+            GetProductDefaultDistributionResponse: 包含 exist_default_supplier、supplier_app_id。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_product_default_distribution.md
         """
         return self._request(
             "POST",
@@ -142,30 +153,25 @@ class AutoAPI(StoreAPI):
         is_filter_product_status: Optional[bool] = None,
         product_status: Optional[int] = None,
     ) -> GetProductListResponse:
-        """接口英文名：get_product_list
+        """接口英文名：get_product_list.
 
         该接口用于获取按商品自动分配的商品列表。
 
-        :param is_filter_distribute_status: 是否过滤distribute_status。
-        :type is_filter_distribute_status: Optional[bool]
-        :param distribute_status: 分配状态，当且仅当is_filter_distribute_status = true时生效。
-        :type distribute_status: Optional[int]
-        :param is_filter_supplier_app_id: 是否过滤supplier_appid。
-        :type is_filter_supplier_app_id: Optional[bool]
-        :param supplier_app_id: 供货商appid，当且仅当is_filter_supplier_appid = true时有效。
-        :type supplier_app_id: Optional[str]
-        :param limit: 单页数量。
-        :type limit: Optional[int]
-        :param page_context: 偏移量，分页用。
-        :type page_context: Optional[str]
-        :param is_filter_product_status: 是否按商品状态筛选。
-        :type is_filter_product_status: Optional[bool]
-        :param product_status: 商品状态。
-        :type product_status: Optional[int]
-        :returns: GetProductListResponse 对象，包含 page_context、total_count、list。
-        :rtype: GetProductListResponse
+        Args:
+            is_filter_distribute_status (Optional[bool]): 是否过滤distribute_status。
+            distribute_status (Optional[int]): 分配状态，当且仅当is_filter_distribute_status = true时生效。
+            is_filter_supplier_app_id (Optional[bool]): 是否过滤supplier_appid。
+            supplier_app_id (Optional[str]): 供货商appid，当且仅当is_filter_supplier_appid = true时有效。
+            limit (Optional[int]): 单页数量。
+            page_context (Optional[str]): 偏移量，分页用。
+            is_filter_product_status (Optional[bool]): 是否按商品状态筛选。
+            product_status (Optional[int]): 商品状态。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_product_list.md
+        Returns:
+            GetProductListResponse: 包含 page_context、total_count、list。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supplier/auto/api_get_product_list.md
         """
         return self._request(
             "POST",

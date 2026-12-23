@@ -1,4 +1,4 @@
-"""微信公众号 we_data/user 接口。"""
+"""公众号数据统计用户接口."""
 
 from ....core.request import validate_request
 from ....core.responses import response_parser
@@ -12,27 +12,30 @@ from ...models.we_data.user import (
 
 
 class UserAPI(OfficialAccountAPI):
+    """公众号数据统计用户接口."""
+
     @validate_request
     def get_user_cumulate(
         self, begin_date: str, end_date: str
     ) -> GetUserCumulateResponse:
-        """接口英文名：getusercumulate
+        """接口英文名：getusercumulate.
 
         该接口用于按日期查询账号累计关注人数。
 
-        :param begin_date: 起始日期(格式yyyy-MM-dd)。
-        :type begin_date: str
-        :param end_date: 结束日期(最大跨度7天)。
-        :type end_date: str
-        :returns: GetUserCumulateResponse 对象。list 属性可为 GetUserCumulateList 对象或其列表，缺省为 None。
-            每项可读取 ref_date（数据的日期）、cumulate_user（总用户量）。
-        :rtype: GetUserCumulateResponse
+        Args:
+            begin_date (str): 起始日期(格式yyyy-MM-dd)。
+            end_date (str): 结束日期(最大跨度7天)。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusercumulate.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusercumulate.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/wedata/user/api_getusercumulate.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/wedata/user/api_getusercumulate.md
+        Returns:
+            GetUserCumulateResponse: list 属性可为 GetUserCumulateList 对象或其列表，缺省为 None。
+                每项可读取 ref_date（数据的日期）、cumulate_user（总用户量）。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusercumulate.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusercumulate.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/wedata/user/api_getusercumulate.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/wedata/user/api_getusercumulate.md
         """
         return self._request(
             "POST",
@@ -47,23 +50,24 @@ class UserAPI(OfficialAccountAPI):
     def get_user_summary(
         self, begin_date: str, end_date: str
     ) -> GetUserSummaryResponse:
-        """接口英文名：getusersummary
+        """接口英文名：getusersummary.
 
         该接口用于按日期查询账号新增关注和取消关注的人数。
 
-        :param begin_date: 起始日期(格式yyyy-MM-dd)。
-        :type begin_date: str
-        :param end_date: 结束日期(最大跨度7天)。
-        :type end_date: str
-        :returns: GetUserSummaryResponse 对象。list 属性可为 GetUserSummaryList 对象的列表，缺省为 None。
-            每项可读取 ref_date（数据的日期）、user_source（用户的渠道）、new_user（新增的用户数量）、cancel_user。
-        :rtype: GetUserSummaryResponse
+        Args:
+            begin_date (str): 起始日期(格式yyyy-MM-dd)。
+            end_date (str): 结束日期(最大跨度7天)。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusersummary.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusersummary.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/wedata/user/api_getusersummary.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/wedata/user/api_getusersummary.md
+        Returns:
+            GetUserSummaryResponse: list 属性可为 GetUserSummaryList 对象的列表，缺省为 None。
+                每项可读取 ref_date（数据的日期）、user_source（用户的渠道）、new_user（新增的用户数量）、cancel_user。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusersummary.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/wedata/user/api_getusersummary.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/wedata/user/api_getusersummary.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/wedata/user/api_getusersummary.md
         """
         return self._request(
             "POST",

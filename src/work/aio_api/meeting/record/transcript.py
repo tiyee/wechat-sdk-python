@@ -1,4 +1,6 @@
 # Generated from src/work/api/meeting/record/transcript.py by tools/generate_aio_api.py.
+"""企业微信录制转写接口."""
+
 from typing_extensions import Unpack
 
 from .....core.responses import response_parser
@@ -14,19 +16,23 @@ from ... import WorkAPI
 
 
 class TranscriptAPI(WorkAPI):
+    """企业微信录制转写接口."""
+
     async def get_detail(self, **fields: Unpack[GetDetailBody]) -> GetDetailResponse:
-        """接口英文名：get_detail
+        """接口英文名：get_detail.
 
         该接口用于获取录制转写详情。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetDetailBody]
-        :returns: GetDetailResponse 对象，保留微信返回的业务字段。
-        :rtype: GetDetailResponse
+        Args:
+            **fields (Unpack[GetDetailBody]): 必填参数为 record_file_id、meeting_id。按 GetDetailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98211
+        Returns:
+            GetDetailResponse: 包含 has_more、transcripts。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98211
         """
         return await self._arequest(
             "POST",
@@ -39,18 +45,20 @@ class TranscriptAPI(WorkAPI):
     async def get_paragraph_list(
         self, **fields: Unpack[GetParagraphListBody]
     ) -> GetParagraphListResponse:
-        """接口英文名：get_paragraph_list
+        """接口英文名：get_paragraph_list.
 
         该接口用于获取录制转写段落信息。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetParagraphListBody]
-        :returns: GetParagraphListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetParagraphListResponse
+        Args:
+            **fields (Unpack[GetParagraphListBody]): 必填参数为 record_file_id、meeting_id。按 GetParagraphListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98212
+        Returns:
+            GetParagraphListResponse: 包含 audio_detect、paragraphs。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98212
         """
         return await self._arequest(
             "POST",
@@ -61,18 +69,20 @@ class TranscriptAPI(WorkAPI):
         )
 
     async def search(self, **fields: Unpack[SearchBody]) -> SearchResponse:
-        """接口英文名：search
+        """接口英文名：search.
 
         该接口用于获取录制转写搜索结果。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SearchBody]
-        :returns: SearchResponse 对象，保留微信返回的业务字段。
-        :rtype: SearchResponse
+        Args:
+            **fields (Unpack[SearchBody]): 必填参数为 record_file_id、meeting_id、text。按 SearchBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98213
+        Returns:
+            SearchResponse: 包含 hits、timelines。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98213
         """
         return await self._arequest(
             "POST",

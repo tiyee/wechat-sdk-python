@@ -1,19 +1,25 @@
+"""企业微信高清语音素材接口."""
+
 from ....core.models.account import MediaIdParams
 from .. import WorkAPI
 
 
 class GetAPI(WorkAPI):
+    """企业微信高清语音素材接口."""
+
     def js_sdk(self, *, media_id: str) -> bytes:
-        """接口英文名：jssdk
+        """接口英文名：jssdk.
 
         该接口用于获取高清语音素材。
 
-        :param media_id: 微信为待下载素材分配的媒体 ID。
-        :type media_id: str
-        :returns: 下载文件的原始字节。
-        :rtype: bytes
+        Args:
+            media_id (str): 微信为待下载素材分配的媒体 ID。
 
-        https://developer.work.weixin.qq.com/document/path/90255
+        Returns:
+            bytes: 下载文件的原始字节。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90255
         """
         return self._request(
             "GET",

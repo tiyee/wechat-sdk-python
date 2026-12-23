@@ -1,4 +1,6 @@
 # Generated from src/work/api/service/contact.py by tools/generate_aio_api.py.
+"""企业微信服务商通讯录接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -16,19 +18,23 @@ from .. import WorkAPI
 
 
 class ContactAPI(WorkAPI):
+    """企业微信服务商通讯录接口."""
+
     async def batch_search(
         self, **fields: Unpack[BatchSearchBody]
     ) -> BatchSearchResponse:
-        """接口英文名：batchsearch
+        """接口英文名：batchsearch.
 
         该接口用于通讯录批量搜索。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchSearchBody]
-        :returns: BatchSearchResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchSearchResponse
+        Args:
+            **fields (Unpack[BatchSearchBody]): 必填参数为 auth_corp_id、query_request_list。按 BatchSearchBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91844
+        Returns:
+            BatchSearchResponse: 包含 query_result_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91844
         """
         return await self._arequest(
             "POST",
@@ -41,16 +47,18 @@ class ContactAPI(WorkAPI):
     async def id_translate(
         self, **fields: Unpack[IdTranslateBody]
     ) -> IdTranslateResponse:
-        """接口英文名：id_translate
+        """接口英文名：id_translate.
 
         该接口用于异步通讯录id转译。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[IdTranslateBody]
-        :returns: IdTranslateResponse 对象，保留微信返回的业务字段。
-        :rtype: IdTranslateResponse
+        Args:
+            **fields (Unpack[IdTranslateBody]): 必填参数为 auth_corp_id、media_id_list。按 IdTranslateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91846
+        Returns:
+            IdTranslateResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91846
         """
         return await self._arequest(
             "POST",
@@ -61,16 +69,18 @@ class ContactAPI(WorkAPI):
         )
 
     async def search(self, **fields: Unpack[SearchBody]) -> SearchResponse:
-        """接口英文名：search
+        """接口英文名：search.
 
         该接口用于通讯录单个搜索。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SearchBody]
-        :returns: SearchResponse 对象，保留微信返回的业务字段。
-        :rtype: SearchResponse
+        Args:
+            **fields (Unpack[SearchBody]): 必填参数为 auth_corp_id、query_word。按 SearchBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91844
+        Returns:
+            SearchResponse: 包含 query_result、is_last、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91844
         """
         return await self._arequest(
             "POST",
@@ -81,16 +91,18 @@ class ContactAPI(WorkAPI):
         )
 
     async def sort(self, **fields: Unpack[SortBody]) -> SortResponse:
-        """接口英文名：sort
+        """接口英文名：sort.
 
         该接口用于通讯录userid排序。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SortBody]
-        :returns: SortResponse 对象，保留微信返回的业务字段。
-        :rtype: SortResponse
+        Args:
+            **fields (Unpack[SortBody]): 必填参数为 auth_corp_id、user_id_list。按 SortBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92093
+        Returns:
+            SortResponse: 包含 user_id_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92093
         """
         return await self._arequest(
             "POST",

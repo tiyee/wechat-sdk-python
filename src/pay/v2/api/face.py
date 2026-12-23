@@ -1,3 +1,5 @@
+"""微信支付 V2 人脸核验接口."""
+
 from typing import Any, Callable, Union, overload
 
 import httpx
@@ -10,6 +12,12 @@ from ..models.face import GetWxPayFaceAuthInfoRequest, GetWxPayFaceAuthInfoRespo
 
 
 class FaceAPI(V2Resource):
+    """微信支付 V2 人脸核验接口.
+
+    Attributes:
+        BASE_URL: 接口请求的基础地址。
+    """
+
     BASE_URL = "https://payapp.weixin.qq.com/"
 
     @overload
@@ -72,24 +80,22 @@ class FaceAPI(V2Resource):
         raw_data: str,
         **options: Any,
     ) -> Union[GetWxPayFaceAuthInfoResponse, ResultT, DecodedT]:
-        """接口英文名：get_wxpayface_authinfo
+        """接口英文名：get_wxpayface_authinfo.
 
         该接口用于获取常规刷脸终端调用凭证。
 
-        :param store_id: 门店编号。
-        :type store_id: str
-        :param store_name: 门店名称。
-        :type store_name: str
-        :param device_id: 终端设备标识。
-        :type device_id: str
-        :param raw_data: 刷脸终端 SDK 返回的初始化数据。
-        :type raw_data: str
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回 GetWxPayFaceAuthInfoResponse 对象，包含 auth_info、expires_in。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[GetWxPayFaceAuthInfoResponse, ResultT, DecodedT]
+        Args:
+            store_id (str): 门店编号。
+            store_name (str): 门店名称。
+            device_id (str): 终端设备标识。
+            raw_data (str): 刷脸终端 SDK 返回的初始化数据。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/android/facepay.html
+        Returns:
+            Union[GetWxPayFaceAuthInfoResponse, ResultT, DecodedT]: 默认返回 GetWxPayFaceAuthInfoResponse 对象，包含 auth_info、expires_in。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/android/facepay.html
         """
         return self._call(
             "/face/get_wxpayface_authinfo",

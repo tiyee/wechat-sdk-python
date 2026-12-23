@@ -1,3 +1,5 @@
+"""微信小店分享员优惠券接口."""
+
 from typing import Optional
 
 from .....core.request import renamed_keywords, validate_request
@@ -24,6 +26,8 @@ from ..._api import StoreAPI
 
 
 class CouponAPI(StoreAPI):
+    """微信小店分享员优惠券接口."""
+
     @renamed_keywords(
         shop_appid="shop_app_id", from_head_supplier_appid="from_head_supplier_app_id"
     )
@@ -37,24 +41,22 @@ class CouponAPI(StoreAPI):
         is_from_head_supplier: Optional[bool] = None,
         from_head_supplier_app_id: Optional[str] = None,
     ) -> GetPromoteCooperativeCouponListResponse:
-        """接口英文名：getpromotecooperativecouponlist
+        """接口英文名：getpromotecooperativecouponlist.
 
         该接口用于获取定向券ID列表。
 
-        :param page_size: 券数量，不能超过 200。
-        :type page_size: int
-        :param shop_app_id: 店铺id，填了只返回属于该店铺的券。
-        :type shop_app_id: Optional[str]
-        :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
-        :type next_key: Optional[str]
-        :param is_from_head_supplier: 是否查询这个机构提供的券。
-        :type is_from_head_supplier: Optional[bool]
-        :param from_head_supplier_app_id: 查询特定机构提供的券，仅在is_from_head_supplier为true的情况下有效。
-        :type from_head_supplier_app_id: Optional[str]
-        :returns: GetPromoteCooperativeCouponListResponse 对象，包含 next_key、coupons、has_more。
-        :rtype: GetPromoteCooperativeCouponListResponse
+        Args:
+            page_size (int): 券数量，不能超过 200。
+            shop_app_id (Optional[str]): 店铺id，填了只返回属于该店铺的券。
+            next_key (Optional[str]): 分页参数，第一页为空，后面返回前面一页返回的数据。
+            is_from_head_supplier (Optional[bool]): 是否查询这个机构提供的券。
+            from_head_supplier_app_id (Optional[str]): 查询特定机构提供的券，仅在is_from_head_supplier为true的情况下有效。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecooperativecouponlist.md
+        Returns:
+            GetPromoteCooperativeCouponListResponse: 包含 next_key、coupons、has_more。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecooperativecouponlist.md
         """
         return self._request(
             "POST",
@@ -74,18 +76,19 @@ class CouponAPI(StoreAPI):
     def get_promote_coupon_detail(
         self, *, coupon_id: str, from_head_supplier_app_id: Optional[str] = None
     ) -> GetPromoteCouponDetailResponse:
-        """接口英文名：getpromotecoupondetail
+        """接口英文名：getpromotecoupondetail.
 
         该接口用于获取券ID对应的详情内容。
 
-        :param coupon_id: 券id。
-        :type coupon_id: str
-        :param from_head_supplier_app_id: 来源的机构，该机构通过“分发优惠券给其他机构”接口给予优惠券。
-        :type from_head_supplier_app_id: Optional[str]
-        :returns: GetPromoteCouponDetailResponse 对象，包含 coupon、next_key、has_more。
-        :rtype: GetPromoteCouponDetailResponse
+        Args:
+            coupon_id (str): 券id。
+            from_head_supplier_app_id (Optional[str]): 来源的机构，该机构通过“分发优惠券给其他机构”接口给予优惠券。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecoupondetail.md
+        Returns:
+            GetPromoteCouponDetailResponse: 包含 coupon、next_key、has_more。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecoupondetail.md
         """
         return self._request(
             "POST",
@@ -108,20 +111,20 @@ class CouponAPI(StoreAPI):
         sharer_app_id: Optional[str] = None,
         from_head_supplier_app_id: Optional[str] = None,
     ) -> GetPromoteCouponPromoterShareLinkResponse:
-        """接口英文名：getpromotecouponpromotersharelink
+        """接口英文名：getpromotecouponpromotersharelink.
 
         该接口用于获取某个券ID对应的小程序内嵌微信小店优惠券推广参数。
 
-        :param coupon_id: 券id。
-        :type coupon_id: str
-        :param sharer_app_id: 推客的 appid，不传时生成只带机构参数的推广参数。
-        :type sharer_app_id: Optional[str]
-        :param from_head_supplier_app_id: 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。
-        :type from_head_supplier_app_id: Optional[str]
-        :returns: GetPromoteCouponPromoterShareLinkResponse 对象中的 promoter_share_link 表示小程序内嵌微信小店优惠券的推广参数。
-        :rtype: GetPromoteCouponPromoterShareLinkResponse
+        Args:
+            coupon_id (str): 券id。
+            sharer_app_id (Optional[str]): 推客的 appid，不传时生成只带机构参数的推广参数。
+            from_head_supplier_app_id (Optional[str]): 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponpromotersharelink.md
+        Returns:
+            GetPromoteCouponPromoterShareLinkResponse: promoter_share_link 表示小程序内嵌微信小店优惠券的推广参数。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponpromotersharelink.md
         """
         return self._request(
             "POST",
@@ -146,20 +149,20 @@ class CouponAPI(StoreAPI):
         sharer_app_id: Optional[str] = None,
         from_head_supplier_app_id: Optional[str] = None,
     ) -> GetPromoteCouponQrCodeResponse:
-        """接口英文名：getpromotecouponqrcode
+        """接口英文名：getpromotecouponqrcode.
 
         该接口用于获取某个券ID对应的推广二维码。
 
-        :param coupon_id: 券id。
-        :type coupon_id: str
-        :param sharer_app_id: 推客的 appid，不传时生成只带机构参数的券短链。
-        :type sharer_app_id: Optional[str]
-        :param from_head_supplier_app_id: 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。
-        :type from_head_supplier_app_id: Optional[str]
-        :returns: GetPromoteCouponQrCodeResponse 对象中的 qr_code_url 表示二维码的链接内容。
-        :rtype: GetPromoteCouponQrCodeResponse
+        Args:
+            coupon_id (str): 券id。
+            sharer_app_id (Optional[str]): 推客的 appid，不传时生成只带机构参数的券短链。
+            from_head_supplier_app_id (Optional[str]): 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予优惠券。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponqrcode.md
+        Returns:
+            GetPromoteCouponQrCodeResponse: qr_code_url 表示二维码的链接内容。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponqrcode.md
         """
         return self._request(
             "POST",
@@ -184,20 +187,20 @@ class CouponAPI(StoreAPI):
         sharer_app_id: Optional[str] = None,
         from_head_supplier_app_id: Optional[str] = None,
     ) -> GetPromoteCouponShortLinkResponse:
-        """接口英文名：getpromotecouponshortlink
+        """接口英文名：getpromotecouponshortlink.
 
         该接口用于获取某个券ID对应的推广短链。
 
-        :param coupon_id: 券id。
-        :type coupon_id: str
-        :param sharer_app_id: 推客的 appid，不传时生成只带机构参数的券短链。
-        :type sharer_app_id: Optional[str]
-        :param from_head_supplier_app_id: 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予本机构优惠券。
-        :type from_head_supplier_app_id: Optional[str]
-        :returns: GetPromoteCouponShortLinkResponse 对象中的 short_link 表示短链。
-        :rtype: GetPromoteCouponShortLinkResponse
+        Args:
+            coupon_id (str): 券id。
+            sharer_app_id (Optional[str]): 推客的 appid，不传时生成只带机构参数的券短链。
+            from_head_supplier_app_id (Optional[str]): 来源的机构，该来源机构通过“分发优惠券给其他机构”接口给予本机构优惠券。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponshortlink.md
+        Returns:
+            GetPromoteCouponShortLinkResponse: short_link 表示短链。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponshortlink.md
         """
         return self._request(
             "POST",
@@ -219,20 +222,20 @@ class CouponAPI(StoreAPI):
         shop_app_id: Optional[str] = None,
         next_key: Optional[str] = None,
     ) -> GetPromotePublishCouponListResponse:
-        """接口英文名：getpromotepublishcouponlist
+        """接口英文名：getpromotepublishcouponlist.
 
         该接口用于获取公开券ID列表。
 
-        :param page_size: 券数量，不能超过 200。
-        :type page_size: int
-        :param shop_app_id: 店铺id，填了只返回属于该店铺的券。
-        :type shop_app_id: Optional[str]
-        :param next_key: 分页参数，第一页为空，后面返回前面一页返回的数据。
-        :type next_key: Optional[str]
-        :returns: GetPromotePublishCouponListResponse 对象，包含 next_key、coupons、has_more。
-        :rtype: GetPromotePublishCouponListResponse
+        Args:
+            page_size (int): 券数量，不能超过 200。
+            shop_app_id (Optional[str]): 店铺id，填了只返回属于该店铺的券。
+            next_key (Optional[str]): 分页参数，第一页为空，后面返回前面一页返回的数据。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotepublishcouponlist.md
+        Returns:
+            GetPromotePublishCouponListResponse: 包含 next_key、coupons、has_more。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotepublishcouponlist.md
         """
         return self._request(
             "POST",
@@ -248,18 +251,19 @@ class CouponAPI(StoreAPI):
     def set_coupon_to_head_supplier(
         self, *, to_head_supplier_app_id: str, coupon_id: str
     ) -> StatusResponse:
-        """接口英文名：set_coupon_to_headsupplier
+        """接口英文名：set_coupon_to_headsupplier.
 
         该接口用于分发优惠券给其他机构。
 
-        :param to_head_supplier_app_id: 优惠券的接收机构appid。
-        :type to_head_supplier_app_id: str
-        :param coupon_id: 优惠券id，注意只能是商家给予的定向券，获取方式：获取定向券ID列表。
-        :type coupon_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            to_head_supplier_app_id (str): 优惠券的接收机构appid。
+            coupon_id (str): 优惠券id，注意只能是商家给予的定向券，获取方式：获取定向券ID列表。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_set_coupon_to_headsupplier.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_set_coupon_to_headsupplier.md
         """
         return self._request(
             "POST",
@@ -275,20 +279,20 @@ class CouponAPI(StoreAPI):
     def get_coupon_to_head_supplier(
         self, *, to_head_supplier_app_id: str, limit: int, page_context: str
     ) -> GetCouponToHeadSupplierResponse:
-        """接口英文名：get_coupon_to_headsupplier
+        """接口英文名：get_coupon_to_headsupplier.
 
         该接口用于获取分发给其他机构的优惠券。
 
-        :param to_head_supplier_app_id: 券的接收机构。
-        :type to_head_supplier_app_id: str
-        :param limit: 一页数量。
-        :type limit: int
-        :param page_context: 翻页参数，第一页放空。
-        :type page_context: str
-        :returns: GetCouponToHeadSupplierResponse 对象，包含 list、page_context、total_count。
-        :rtype: GetCouponToHeadSupplierResponse
+        Args:
+            to_head_supplier_app_id (str): 券的接收机构。
+            limit (int): 一页数量。
+            page_context (str): 翻页参数，第一页放空。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_get_coupon_to_headsupplier.md
+        Returns:
+            GetCouponToHeadSupplierResponse: 包含 list、page_context、total_count。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_get_coupon_to_headsupplier.md
         """
         return self._request(
             "POST",

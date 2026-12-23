@@ -1,3 +1,5 @@
+"""小程序链接与二维码短链接接口."""
+
 from typing import Optional
 
 from ....core.request import validate_request
@@ -10,6 +12,8 @@ from ...models.qr_code_link.short_link import (
 
 
 class ShortLinkAPI(MiniAppAPI):
+    """小程序链接与二维码短链接接口."""
+
     @validate_request
     def generate_short_link(
         self,
@@ -18,23 +22,23 @@ class ShortLinkAPI(MiniAppAPI):
         page_title: Optional[str] = None,
         is_permanent: Optional[bool] = False,
     ) -> GenerateShortLinkResponse:
-        """接口英文名：generateShortLink
+        """接口英文名：generateShortLink.
 
         该接口用于获取ShortLink。
 
-        :param page_url: 通过 Short Link 进入的小程序页面路径，必须是已经发布的小程序存在的页面，可携带 query，最大1024个字符。
-        :type page_url: str
-        :param page_title: 短链标题，可自定义，不能包含违法信息，超过20字符会用... 截断代替。
-        :type page_title: Optional[str]
-        :param is_permanent: 是否生成永久短链，默认 False，生成有效期为 30 天的短链。
-        :type is_permanent: Optional[bool]
-        :returns: GenerateShortLinkResponse 对象中的 link 表示生成的小程序 Short Link。
-        :rtype: GenerateShortLinkResponse
+        Args:
+            page_url (str): 通过 Short Link 进入的小程序页面路径，必须是已经发布的小程序存在的页面，可携带 query，最大1024个字符。
+            page_title (Optional[str]): 短链标题，可自定义，不能包含违法信息，超过20字符会用... 截断代替。
+            is_permanent (Optional[bool]): 是否生成永久短链，默认 False，生成有效期为 30 天的短链。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/short-link/api_generateshortlink.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/short-link/api_generateshortlink.md
+        Returns:
+            GenerateShortLinkResponse: link 表示生成的小程序 Short Link。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/short-link/api_generateshortlink.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/short-link/api_generateshortlink.md
         """
         return self._request(
             "POST",

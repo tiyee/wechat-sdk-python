@@ -1,4 +1,6 @@
 # Generated from src/work/api/corp_group/corp_group.py by tools/generate_aio_api.py.
+"""企业微信上下游接口."""
+
 from typing_extensions import Unpack
 
 from ....core.request import renamed_keywords
@@ -20,19 +22,23 @@ from .. import WorkAPI
 
 
 class CorpGroupAPI(WorkAPI):
+    """企业微信上下游接口."""
+
     async def get_corp_shared_chain_list(
         self, **fields: Unpack[GetCorpSharedChainListBody]
     ) -> GetCorpSharedChainListResponse:
-        """接口英文名：get_corp_shared_chain_list
+        """接口英文名：get_corp_shared_chain_list.
 
         该接口用于获取下级企业加入的上下游。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetCorpSharedChainListBody]
-        :returns: GetCorpSharedChainListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetCorpSharedChainListResponse
+        Args:
+            **fields (Unpack[GetCorpSharedChainListBody]): 按 GetCorpSharedChainListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97442
+        Returns:
+            GetCorpSharedChainListResponse: 包含 chains。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97442
         """
         return await self._arequest(
             "POST",
@@ -43,16 +49,18 @@ class CorpGroupAPI(WorkAPI):
 
     @renamed_keywords(jobid="job_id")
     async def get_result(self, *, job_id: str) -> GetResultResponse:
-        """接口英文名：getresult
+        """接口英文名：getresult.
 
         该接口用于获取异步任务结果。
 
-        :param job_id: 提交任务时接口返回的任务 ID。
-        :type job_id: str
-        :returns: GetResultResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResultResponse
+        Args:
+            job_id (str): 提交任务时接口返回的任务 ID。
 
-        https://developer.work.weixin.qq.com/document/path/95823
+        Returns:
+            GetResultResponse: 包含 status、result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95823
         """
         return await self._arequest(
             "GET",
@@ -64,16 +72,18 @@ class CorpGroupAPI(WorkAPI):
     async def import_chain_contact(
         self, **fields: Unpack[ImportChainContactBody]
     ) -> ImportChainContactResponse:
-        """接口英文名：import_chain_contact
+        """接口英文名：import_chain_contact.
 
         该接口用于批量导入上下游联系人。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ImportChainContactBody]
-        :returns: ImportChainContactResponse 对象，保留微信返回的业务字段。
-        :rtype: ImportChainContactResponse
+        Args:
+            **fields (Unpack[ImportChainContactBody]): 必填参数为 chain_id、contact_list。按 ImportChainContactBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95821
+        Returns:
+            ImportChainContactResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95821
         """
         return await self._arequest(
             "POST",
@@ -85,16 +95,18 @@ class CorpGroupAPI(WorkAPI):
     async def union_id_to_external_user_id(
         self, **fields: Unpack[UnionIdToExternalUserIdBody]
     ) -> UnionIdToExternalUserIdResponse:
-        """接口英文名：unionid_to_external_userid
+        """接口英文名：unionid_to_external_userid.
 
         该接口用于将 unionid 转换为上下游已添加客户的 external_userid。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UnionIdToExternalUserIdBody]
-        :returns: UnionIdToExternalUserIdResponse 对象，保留微信返回的业务字段。
-        :rtype: UnionIdToExternalUserIdResponse
+        Args:
+            **fields (Unpack[UnionIdToExternalUserIdBody]): 必填参数为 union_id、open_id。按 UnionIdToExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95818
+        Returns:
+            UnionIdToExternalUserIdResponse: 包含 corp_id、external_user_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95818
         """
         return await self._arequest(
             "POST",
@@ -106,16 +118,18 @@ class CorpGroupAPI(WorkAPI):
     async def union_id_to_pending_id(
         self, **fields: Unpack[UnionIdToPendingIdBody]
     ) -> UnionIdToPendingIdResponse:
-        """接口英文名：unionid_to_pending_id
+        """接口英文名：unionid_to_pending_id.
 
         该接口用于unionid查询pending_id。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UnionIdToPendingIdBody]
-        :returns: UnionIdToPendingIdResponse 对象，保留微信返回的业务字段。
-        :rtype: UnionIdToPendingIdResponse
+        Args:
+            **fields (Unpack[UnionIdToPendingIdBody]): 必填参数为 union_id、open_id。按 UnionIdToPendingIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97357
+        Returns:
+            UnionIdToPendingIdResponse: 包含 pending_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97357
         """
         return await self._arequest(
             "POST",

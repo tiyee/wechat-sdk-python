@@ -1,3 +1,5 @@
+"""企业微信微盘接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import JSONValue, StatusResponse, validate_json_object
@@ -51,17 +53,21 @@ from .. import WorkAPI
 
 
 class WeDriveAPI(WorkAPI):
+    """企业微信微盘接口."""
+
     def file_acl_add(self, **fields: Unpack[FileAclAddBody]) -> StatusResponse:
-        """接口英文名：file_acl_add
+        """接口英文名：file_acl_add.
 
         该接口用于新增指定人。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileAclAddBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FileAclAddBody]): 必填参数为 file_id、auth_info。按 FileAclAddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93039
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93039
         """
         return self._request(
             "POST",
@@ -71,16 +77,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_acl_del(self, **fields: Unpack[FileAclDelBody]) -> StatusResponse:
-        """接口英文名：file_acl_del
+        """接口英文名：file_acl_del.
 
         该接口用于删除指定人。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileAclDelBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FileAclDelBody]): 必填参数为 file_id、auth_info。按 FileAclDelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93040
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93040
         """
         return self._request(
             "POST",
@@ -90,16 +98,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_create(self, **fields: Unpack[FileCreateBody]) -> FileCreateResponse:
-        """接口英文名：file_create
+        """接口英文名：file_create.
 
         该接口用于新建文件/微文档。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileCreateBody]
-        :returns: FileCreateResponse 对象，保留微信返回的业务字段。
-        :rtype: FileCreateResponse
+        Args:
+            **fields (Unpack[FileCreateBody]): 必填参数为 space_id、father_id、file_type、file_name。按 FileCreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93034
+        Returns:
+            FileCreateResponse: 包含 file_id、url。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93034
         """
         return self._request(
             "POST",
@@ -109,16 +119,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_delete(self, **fields: Unpack[FileDeleteBody]) -> StatusResponse:
-        """接口英文名：file_delete
+        """接口英文名：file_delete.
 
         该接口用于删除文件。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileDeleteBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FileDeleteBody]): 必填参数为 file_id。按 FileDeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93037
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93037
         """
         return self._request(
             "POST",
@@ -128,16 +140,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_download(self, **fields: Unpack[FileDownloadBody]) -> FileDownloadResponse:
-        """接口英文名：file_download
+        """接口英文名：file_download.
 
         该接口用于下载文件。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileDownloadBody]
-        :returns: FileDownloadResponse 对象，保留微信返回的业务字段。
-        :rtype: FileDownloadResponse
+        Args:
+            **fields (Unpack[FileDownloadBody]): 按 FileDownloadBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93033
+        Returns:
+            FileDownloadResponse: 包含 download_url、cookie_name、cookie_value。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93033
         """
         return self._request(
             "POST",
@@ -151,16 +165,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_info(self, **fields: Unpack[FileInfoBody]) -> FileInfoResponse:
-        """接口英文名：file_info
+        """接口英文名：file_info.
 
         该接口用于获取微盘文件信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileInfoBody]
-        :returns: FileInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: FileInfoResponse
+        Args:
+            **fields (Unpack[FileInfoBody]): 必填参数为 file_id。按 FileInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93038
+        Returns:
+            FileInfoResponse: 包含 file_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93038
         """
         return self._request(
             "POST",
@@ -170,16 +186,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_list(self, **fields: Unpack[FileListBody]) -> FileListResponse:
-        """接口英文名：file_list
+        """接口英文名：file_list.
 
         该接口用于获取文件列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileListBody]
-        :returns: FileListResponse 对象，保留微信返回的业务字段。
-        :rtype: FileListResponse
+        Args:
+            **fields (Unpack[FileListBody]): 必填参数为 space_id、father_id、sort_type、start、limit。按 FileListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93031
+        Returns:
+            FileListResponse: 包含 has_more、next_start、file_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93031
         """
         return self._request(
             "POST",
@@ -189,16 +207,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_move(self, **fields: Unpack[FileMoveBody]) -> FileMoveResponse:
-        """接口英文名：file_move
+        """接口英文名：file_move.
 
         该接口用于移动文件。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileMoveBody]
-        :returns: FileMoveResponse 对象，保留微信返回的业务字段。
-        :rtype: FileMoveResponse
+        Args:
+            **fields (Unpack[FileMoveBody]): 必填参数为 father_id、file_id。按 FileMoveBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93036
+        Returns:
+            FileMoveResponse: 包含 file_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93036
         """
         return self._request(
             "POST",
@@ -208,16 +228,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_rename(self, **fields: Unpack[FileRenameBody]) -> FileRenameResponse:
-        """接口英文名：file_rename
+        """接口英文名：file_rename.
 
         该接口用于重命名文件。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileRenameBody]
-        :returns: FileRenameResponse 对象，保留微信返回的业务字段。
-        :rtype: FileRenameResponse
+        Args:
+            **fields (Unpack[FileRenameBody]): 必填参数为 file_id、new_name。按 FileRenameBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93035
+        Returns:
+            FileRenameResponse: 包含 file。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93035
         """
         return self._request(
             "POST",
@@ -229,16 +251,18 @@ class WeDriveAPI(WorkAPI):
     def file_secure_setting(
         self, **fields: Unpack[FileSecureSettingBody]
     ) -> StatusResponse:
-        """接口英文名：file_secure_setting
+        """接口英文名：file_secure_setting.
 
         该接口用于修改文件安全设置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileSecureSettingBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FileSecureSettingBody]): 必填参数为 file_id。按 FileSecureSettingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97892
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97892
         """
         return self._request(
             "POST",
@@ -248,16 +272,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_setting(self, **fields: Unpack[FileSettingBody]) -> StatusResponse:
-        """接口英文名：file_setting
+        """接口英文名：file_setting.
 
         该接口用于设置微盘文件的分享权限。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileSettingBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FileSettingBody]): 必填参数为 file_id、auth_scope。按 FileSettingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93041
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93041
         """
         return self._request(
             "POST",
@@ -267,16 +293,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_share(self, **fields: Unpack[FileShareBody]) -> FileShareResponse:
-        """接口英文名：file_share
+        """接口英文名：file_share.
 
         该接口用于获取分享链接。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileShareBody]
-        :returns: FileShareResponse 对象，保留微信返回的业务字段。
-        :rtype: FileShareResponse
+        Args:
+            **fields (Unpack[FileShareBody]): 必填参数为 file_id。按 FileShareBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93042
+        Returns:
+            FileShareResponse: 包含 share_url。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93042
         """
         return self._request(
             "POST",
@@ -286,16 +314,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_upload(self, **fields: Unpack[FileUploadBody]) -> FileUploadResponse:
-        """接口英文名：file_upload
+        """接口英文名：file_upload.
 
         该接口用于上传文件。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileUploadBody]
-        :returns: FileUploadResponse 对象，保留微信返回的业务字段。
-        :rtype: FileUploadResponse
+        Args:
+            **fields (Unpack[FileUploadBody]): 必填参数为 file_name、file_base64_content。按 FileUploadBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93032
+        Returns:
+            FileUploadResponse: 包含 file_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93032
         """
         return self._request(
             "POST",
@@ -313,16 +343,18 @@ class WeDriveAPI(WorkAPI):
     def file_upload_finish(
         self, **fields: Unpack[FileUploadFinishBody]
     ) -> FileUploadFinishResponse:
-        """接口英文名：file_upload_finish
+        """接口英文名：file_upload_finish.
 
         该接口用于分块上传完成。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileUploadFinishBody]
-        :returns: FileUploadFinishResponse 对象，保留微信返回的业务字段。
-        :rtype: FileUploadFinishResponse
+        Args:
+            **fields (Unpack[FileUploadFinishBody]): 必填参数为 upload_key。按 FileUploadFinishBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98004
+        Returns:
+            FileUploadFinishResponse: 包含 file_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98004
         """
         return self._request(
             "POST",
@@ -334,16 +366,18 @@ class WeDriveAPI(WorkAPI):
     def file_upload_init(
         self, **fields: Unpack[FileUploadInitBody]
     ) -> FileUploadInitResponse:
-        """接口英文名：file_upload_init
+        """接口英文名：file_upload_init.
 
         该接口用于分块上传初始化。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileUploadInitBody]
-        :returns: FileUploadInitResponse 对象，保留微信返回的业务字段。
-        :rtype: FileUploadInitResponse
+        Args:
+            **fields (Unpack[FileUploadInitBody]): 必填参数为 file_name、size、block_sha。按 FileUploadInitBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98004
+        Returns:
+            FileUploadInitResponse: 包含 hit_exist、upload_key、file_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98004
         """
         return self._request(
             "POST",
@@ -353,16 +387,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def file_upload_part(self, **fields: Unpack[FileUploadPartBody]) -> StatusResponse:
-        """接口英文名：file_upload_part
+        """接口英文名：file_upload_part.
 
         该接口用于分块上传文件。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FileUploadPartBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FileUploadPartBody]): 必填参数为 upload_key、index、file_base64_content。按 FileUploadPartBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98004
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98004
         """
         return self._request(
             "POST",
@@ -374,16 +410,18 @@ class WeDriveAPI(WorkAPI):
     def get_file_permission(
         self, **fields: Unpack[GetFilePermissionBody]
     ) -> GetFilePermissionResponse:
-        """接口英文名：get_file_permission
+        """接口英文名：get_file_permission.
 
         该接口用于获取文件权限信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetFilePermissionBody]
-        :returns: GetFilePermissionResponse 对象，保留微信返回的业务字段。
-        :rtype: GetFilePermissionResponse
+        Args:
+            **fields (Unpack[GetFilePermissionBody]): 必填参数为 file_id。按 GetFilePermissionBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97891
+        Returns:
+            GetFilePermissionResponse: 包含 share_range、secure_setting、inherit_father_auth、file_member_list 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97891
         """
         return self._request(
             "POST",
@@ -393,16 +431,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def mng_capacity(self, **fields: JSONValue) -> MngCapacityResponse:
-        """接口英文名：mng_capacity
+        """接口英文名：mng_capacity.
 
         该接口用于获取盘容量信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: MngCapacityResponse 对象，保留微信返回的业务字段。
-        :rtype: MngCapacityResponse
+        Args:
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/95856
+        Returns:
+            MngCapacityResponse: 包含 total_capacity_for_all、total_capacity_for_vip。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95856
         """
         return self._request(
             "POST",
@@ -412,16 +452,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def mng_pro_info(self, **fields: JSONValue) -> MngProInfoResponse:
-        """接口英文名：mng_pro_info
+        """接口英文名：mng_pro_info.
 
         该接口用于获取盘专业版信息。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: MngProInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: MngProInfoResponse
+        Args:
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/95856
+        Returns:
+            MngProInfoResponse: 包含 is_pro、total_vip_acct_num、use_vip_acct_num、pro_expire_time。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95856
         """
         return self._request(
             "POST",
@@ -433,16 +475,18 @@ class WeDriveAPI(WorkAPI):
     def new_space_info(
         self, **fields: Unpack[NewSpaceInfoBody]
     ) -> NewSpaceInfoResponse:
-        """接口英文名：new_space_info
+        """接口英文名：new_space_info.
 
         该接口用于获取空间信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[NewSpaceInfoBody]
-        :returns: NewSpaceInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: NewSpaceInfoResponse
+        Args:
+            **fields (Unpack[NewSpaceInfoBody]): 必填参数为 space_id。按 NewSpaceInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97878
+        Returns:
+            NewSpaceInfoResponse: 包含 space_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97878
         """
         return self._request(
             "POST",
@@ -452,16 +496,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def space_acl_add(self, **fields: Unpack[SpaceAclAddBody]) -> StatusResponse:
-        """接口英文名：space_acl_add
+        """接口英文名：space_acl_add.
 
         该接口用于添加成员/部门。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SpaceAclAddBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SpaceAclAddBody]): 必填参数为 space_id、auth_info。按 SpaceAclAddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93027
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93027
         """
         return self._request(
             "POST",
@@ -471,16 +517,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def space_acl_del(self, **fields: Unpack[SpaceAclDelBody]) -> StatusResponse:
-        """接口英文名：space_acl_del
+        """接口英文名：space_acl_del.
 
         该接口用于移除成员/部门。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SpaceAclDelBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SpaceAclDelBody]): 必填参数为 space_id、auth_info。按 SpaceAclDelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93028
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93028
         """
         return self._request(
             "POST",
@@ -490,16 +538,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def space_create(self, **fields: Unpack[SpaceCreateBody]) -> SpaceCreateResponse:
-        """接口英文名：space_create
+        """接口英文名：space_create.
 
         该接口用于新建空间。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SpaceCreateBody]
-        :returns: SpaceCreateResponse 对象，保留微信返回的业务字段。
-        :rtype: SpaceCreateResponse
+        Args:
+            **fields (Unpack[SpaceCreateBody]): 必填参数为 space_name。按 SpaceCreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93023
+        Returns:
+            SpaceCreateResponse: 包含 space_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93023
         """
         return self._request(
             "POST",
@@ -509,16 +559,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def space_dismiss(self, **fields: Unpack[SpaceDismissBody]) -> StatusResponse:
-        """接口英文名：space_dismiss
+        """接口英文名：space_dismiss.
 
         该接口用于解散空间。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SpaceDismissBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SpaceDismissBody]): 必填参数为 space_id。按 SpaceDismissBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93025
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93025
         """
         return self._request(
             "POST",
@@ -528,16 +580,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def space_info(self, **fields: Unpack[SpaceInfoBody]) -> SpaceInfoResponse:
-        """接口英文名：space_info
+        """接口英文名：space_info.
 
         该接口用于获取空间信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SpaceInfoBody]
-        :returns: SpaceInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: SpaceInfoResponse
+        Args:
+            **fields (Unpack[SpaceInfoBody]): 必填参数为 space_id。按 SpaceInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93026
+        Returns:
+            SpaceInfoResponse: 包含 space_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93026
         """
         return self._request(
             "POST",
@@ -547,16 +601,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def space_rename(self, **fields: Unpack[SpaceRenameBody]) -> StatusResponse:
-        """接口英文名：space_rename
+        """接口英文名：space_rename.
 
         该接口用于重命名空间。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SpaceRenameBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SpaceRenameBody]): 必填参数为 space_id、space_name。按 SpaceRenameBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93024
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93024
         """
         return self._request(
             "POST",
@@ -566,16 +622,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def space_setting(self, **fields: Unpack[SpaceSettingBody]) -> StatusResponse:
-        """接口英文名：space_setting
+        """接口英文名：space_setting.
 
         该接口用于修改微盘空间权限。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SpaceSettingBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SpaceSettingBody]): 必填参数为 space_id。按 SpaceSettingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93029
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93029
         """
         return self._request(
             "POST",
@@ -585,16 +643,18 @@ class WeDriveAPI(WorkAPI):
         )
 
     def space_share(self, **fields: Unpack[SpaceShareBody]) -> SpaceShareResponse:
-        """接口英文名：space_share
+        """接口英文名：space_share.
 
         该接口用于获取邀请链接。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SpaceShareBody]
-        :returns: SpaceShareResponse 对象，保留微信返回的业务字段。
-        :rtype: SpaceShareResponse
+        Args:
+            **fields (Unpack[SpaceShareBody]): 必填参数为 space_id。按 SpaceShareBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93030
+        Returns:
+            SpaceShareResponse: 包含 space_share_url。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93030
         """
         return self._request(
             "POST",

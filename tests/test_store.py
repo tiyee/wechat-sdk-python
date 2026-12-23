@@ -106,7 +106,7 @@ def test_inventory_matches_public_methods_and_contracts():
         assert route["path"] == path
         assert url in methods[name]
         assert methods[name].startswith(
-            f"接口英文名：{route['official']}\n\n该接口用于"
+            f"接口英文名：{route['official']}.\n\n该接口用于"
         )
 
 

@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/ad.py by tools/generate_aio_api.py.
+"""小程序广告接口."""
+
 import secrets
 import time
 from typing import Any, Callable, List, Optional
@@ -26,6 +28,8 @@ from ._base import MiniAppAPI
 
 
 class AdAPI(MiniAppAPI):
+    """小程序广告接口."""
+
     @renamed_keywords(type="business_type")
     @validate_request
     async def add_user_action_set(
@@ -40,32 +44,27 @@ class AdAPI(MiniAppAPI):
         description: Optional[str] = None,
         wechat_app_id: Optional[str] = None,
     ) -> AdvertisingResponse:
-        """接口英文名：ad.addUserActionSet
+        """接口英文名：ad.addUserActionSet.
 
         该接口用于创建广告行为数据源。
 
-        :param business_type: 业务类型。
-        :type business_type: str
-        :param name: 广告数据源名称。
-        :type name: str
-        :param account_id: 广告账号 ID。
-        :type account_id: Optional[int]
-        :param version: 广告接口版本号。
-        :type version: str
-        :param timestamp: 请求的 Unix 时间戳（秒）。
-        :type timestamp: Optional[int]
-        :param nonce: 请求随机串。
-        :type nonce: Optional[str]
-        :param description: 广告数据源说明。
-        :type description: Optional[str]
-        :param wechat_app_id: 关联的微信应用 AppID。
-        :type wechat_app_id: Optional[str]
-        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
-        :rtype: AdvertisingResponse
+        Args:
+            business_type (str): 业务类型。
+            name (str): 广告数据源名称。
+            account_id (Optional[int]): 广告账号 ID。
+            version (str): 广告接口版本号。
+            timestamp (Optional[int]): 请求的 Unix 时间戳（秒）。
+            nonce (Optional[str]): 请求随机串。
+            description (Optional[str]): 广告数据源说明。
+            wechat_app_id (Optional[str]): 关联的微信应用 AppID。
 
-        适用账号：已接入微信广告的小程序。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertisement_creation_data_source.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertisement_creation_data_source.md
+        Returns:
+            AdvertisingResponse: ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
+
+        Notes:
+            适用账号：已接入微信广告的小程序。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertisement_creation_data_source.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertisement_creation_data_source.md
         """
         return await self._advertising(
             "POST",
@@ -101,38 +100,30 @@ class AdAPI(MiniAppAPI):
         page_size: Optional[int] = None,
         fields: Optional[List[str]] = None,
     ) -> AdvertisingResponse:
-        """接口英文名：ad.getUserActionSets
+        """接口英文名：ad.getUserActionSets.
 
         该接口用于按数据源 ID、名称或类型分页查询广告行为数据源。
 
-        :param account_id: 广告账号 ID。
-        :type account_id: Optional[int]
-        :param version: 广告接口版本号。
-        :type version: str
-        :param timestamp: 请求的 Unix 时间戳（秒）。
-        :type timestamp: Optional[int]
-        :param nonce: 请求随机串。
-        :type nonce: Optional[str]
-        :param user_action_set_id: 广告行为数据源 ID。
-        :type user_action_set_id: Optional[int]
-        :param wechat_app_id: 关联的微信应用 AppID。
-        :type wechat_app_id: Optional[str]
-        :param business_types: 业务类型。
-        :type business_types: Optional[List[str]]
-        :param name: 广告数据源名称。
-        :type name: Optional[str]
-        :param page: 分页页码。
-        :type page: Optional[int]
-        :param page_size: 每页记录数。
-        :type page_size: Optional[int]
-        :param fields: 希望返回的业务字段。
-        :type fields: Optional[List[str]]
-        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
-        :rtype: AdvertisingResponse
+        Args:
+            account_id (Optional[int]): 广告账号 ID。
+            version (str): 广告接口版本号。
+            timestamp (Optional[int]): 请求的 Unix 时间戳（秒）。
+            nonce (Optional[str]): 请求随机串。
+            user_action_set_id (Optional[int]): 广告行为数据源 ID。
+            wechat_app_id (Optional[str]): 关联的微信应用 AppID。
+            business_types (Optional[List[str]]): 业务类型。
+            name (Optional[str]): 广告数据源名称。
+            page (Optional[int]): 分页页码。
+            page_size (Optional[int]): 每页记录数。
+            fields (Optional[List[str]]): 希望返回的业务字段。
 
-        适用账号：已接入微信广告的小程序。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_query.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_query.md
+        Returns:
+            AdvertisingResponse: ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
+
+        Notes:
+            适用账号：已接入微信广告的小程序。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_query.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_query.md
         """
         return await self._advertising(
             "GET",
@@ -172,38 +163,30 @@ class AdAPI(MiniAppAPI):
         page: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> AdvertisingResponse:
-        """接口英文名：ad.getUserActionSetReports
+        """接口英文名：ad.getUserActionSetReports.
 
         该接口用于查询广告行为数据源报表。
 
-        :param user_action_set_id: 广告行为数据源 ID。
-        :type user_action_set_id: int
-        :param account_id: 广告账号 ID。
-        :type account_id: Optional[int]
-        :param version: 广告接口版本号。
-        :type version: str
-        :param timestamp: 请求的 Unix 时间戳（秒）。
-        :type timestamp: Optional[int]
-        :param nonce: 请求随机串。
-        :type nonce: Optional[str]
-        :param date_range: 日期范围对象，start_date 和 end_date 为 YYYY-MM-DD 格式的字符串。
-        :type date_range: Optional[JSON]
-        :param time_granularity: 报表的时间粒度。
-        :type time_granularity: Optional[str]
-        :param aggregation: 报表聚合维度。
-        :type aggregation: Optional[str]
-        :param fields: 希望返回的业务字段。
-        :type fields: Optional[List[str]]
-        :param page: 分页页码。
-        :type page: Optional[int]
-        :param page_size: 每页记录数。
-        :type page_size: Optional[int]
-        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
-        :rtype: AdvertisingResponse
+        Args:
+            user_action_set_id (int): 广告行为数据源 ID。
+            account_id (Optional[int]): 广告账号 ID。
+            version (str): 广告接口版本号。
+            timestamp (Optional[int]): 请求的 Unix 时间戳（秒）。
+            nonce (Optional[str]): 请求随机串。
+            date_range (Optional[JSON]): 日期范围对象，start_date 和 end_date 为 YYYY-MM-DD 格式的字符串。
+            time_granularity (Optional[str]): 报表的时间粒度。
+            aggregation (Optional[str]): 报表聚合维度。
+            fields (Optional[List[str]]): 希望返回的业务字段。
+            page (Optional[int]): 分页页码。
+            page_size (Optional[int]): 每页记录数。
 
-        适用账号：已接入微信广告的小程序。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_report_query.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_report_query.md
+        Returns:
+            AdvertisingResponse: ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
+
+        Notes:
+            适用账号：已接入微信广告的小程序。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_report_query.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Advertising_data_source_report_query.md
         """
         return await self._advertising(
             "GET",
@@ -238,28 +221,25 @@ class AdAPI(MiniAppAPI):
         timestamp: Optional[int] = None,
         nonce: Optional[str] = None,
     ) -> AdvertisingResponse:
-        """接口英文名：ad.addUserAction
+        """接口英文名：ad.addUserAction.
 
         该接口用于回传广告转化行为数据。
 
-        :param actions: 本次回传的广告行为记录。
-        :type actions: List[JSON]
-        :param user_action_set_id: 广告行为数据源 ID。
-        :type user_action_set_id: int
-        :param account_id: 广告账号 ID。
-        :type account_id: Optional[int]
-        :param version: 广告接口版本号。
-        :type version: str
-        :param timestamp: 请求的 Unix 时间戳（秒）。
-        :type timestamp: Optional[int]
-        :param nonce: 请求随机串。
-        :type nonce: Optional[str]
-        :returns: AdvertisingResponse 对象。ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
-        :rtype: AdvertisingResponse
+        Args:
+            actions (List[JSON]): 本次回传的广告行为记录。
+            user_action_set_id (int): 广告行为数据源 ID。
+            account_id (Optional[int]): 广告账号 ID。
+            version (str): 广告接口版本号。
+            timestamp (Optional[int]): 请求的 Unix 时间戳（秒）。
+            nonce (Optional[str]): 请求随机串。
 
-        适用账号：已接入微信广告的小程序。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Return_advertising_data.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Return_advertising_data.md
+        Returns:
+            AdvertisingResponse: ret、code 和 message 记录平台状态，业务数据位于 data（Optional[dict[str, JSONValue]]）。
+
+        Notes:
+            适用账号：已接入微信广告的小程序。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Return_advertising_data.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/ad/Return_advertising_data.md
         """
         return await self._advertising(
             "POST",
@@ -285,6 +265,18 @@ class AdAPI(MiniAppAPI):
         result_processor: Callable[[JSON], ResultT],
         **options: Any,
     ) -> ResultT:
+        """发送广告接口请求并解析业务响应.
+
+        Args:
+            method (str): HTTP 请求方法。
+            path (str): 接口相对路径。
+            params (JSON): URL 查询参数。
+            result_processor (Callable[[JSON], ResultT]): 协议校验成功后调用的结果处理器。
+            **options (Any): 传递给下层调用的选项。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果。
+        """
         if "timestamp" not in params:
             params["timestamp"] = int(time.time())
         if "nonce" not in params:

@@ -1,4 +1,6 @@
 # Generated from src/work/api/menu.py by tools/generate_aio_api.py.
+"""企业微信菜单接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -10,22 +12,25 @@ from . import WorkAPI
 
 
 class MenuAPI(WorkAPI):
+    """企业微信菜单接口."""
+
     @renamed_keywords(agentid="agent_id")
     async def create(
         self, *, agent_id: int, **fields: Unpack[CreateBody]
     ) -> StatusResponse:
-        """接口英文名：create
+        """接口英文名：create.
 
         该接口用于创建菜单。
 
-        :param agent_id: 目标企业应用的 AgentID。
-        :type agent_id: int
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            agent_id (int): 目标企业应用的 AgentID。
+            **fields (Unpack[CreateBody]): 必填参数为 button。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90231
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90231
         """
         return await self._arequest(
             "POST",
@@ -37,16 +42,18 @@ class MenuAPI(WorkAPI):
 
     @renamed_keywords(agentid="agent_id")
     async def delete(self, *, agent_id: int) -> StatusResponse:
-        """接口英文名：delete
+        """接口英文名：delete.
 
         该接口用于删除菜单。
 
-        :param agent_id: 目标企业应用的 AgentID。
-        :type agent_id: int
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            agent_id (int): 目标企业应用的 AgentID。
 
-        https://developer.work.weixin.qq.com/document/path/90233
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90233
         """
         return await self._arequest(
             "GET",
@@ -58,16 +65,18 @@ class MenuAPI(WorkAPI):
 
     @renamed_keywords(agentid="agent_id")
     async def get(self, *, agent_id: int) -> StatusResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取菜单。
 
-        :param agent_id: 目标企业应用的 AgentID。
-        :type agent_id: int
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            agent_id (int): 目标企业应用的 AgentID。
 
-        https://developer.work.weixin.qq.com/document/path/90232
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90232
         """
         return await self._arequest(
             "GET",

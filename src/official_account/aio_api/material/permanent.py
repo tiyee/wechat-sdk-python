@@ -1,5 +1,5 @@
 # Generated from src/official_account/api/material/permanent.py by tools/generate_aio_api.py.
-"""微信公众号 material/permanent 接口。"""
+"""公众号永久素材接口."""
 
 from typing import Optional, Union
 
@@ -33,6 +33,13 @@ from .._base import OfficialAccountAPI
 
 
 class PermanentAPI(OfficialAccountAPI):
+    """公众号永久素材接口.
+
+    Attributes:
+        DOWNLOAD_HOSTS: 允许下载的主机名。
+        DOWNLOAD_SUBDOMAINS: 允许下载的子域后缀。
+    """
+
     DOWNLOAD_HOSTS = WECHAT_MEDIA_HOSTS
     DOWNLOAD_SUBDOMAINS = ("wxapp.tc.qq.com",)
 
@@ -45,29 +52,28 @@ class PermanentAPI(OfficialAccountAPI):
         *,
         description: Optional[JSON] = None,
     ) -> AddMaterialResponse:
-        """接口英文名：addMaterial
+        """接口英文名：addMaterial.
 
         该接口用于上传图片、语音或视频等文件，获得可重复使用的永久素材 ID。
 
-        :param media_type: 媒体类型，图片（image）、语音（voice）、视频（video）和缩略图（thumb）。
-        :type media_type: str
-        :param media: 媒体文件标识。
-        :type media: File
-        :param description: 素材描述信息，上传视频素材时需要。
+        Args:
+            media_type (str): 媒体类型，图片（image）、语音（voice）、视频（video）和缩略图（thumb）。
+            media (File): 媒体文件标识。
+            description (Optional[JSON]): 素材描述信息，上传视频素材时需要。
 
-            - title（str，视频素材描述标题）
-            - introduction（str，视频素材描述简介）
+                - title（str，视频素材描述标题）
+                - introduction（str，视频素材描述简介）
 
-        :type description: Optional[JSON]
-        :returns: AddMaterialResponse 对象，包含 media_id、url。
-        :rtype: AddMaterialResponse
+        Returns:
+            AddMaterialResponse: 包含 media_id、url。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        视频的 description 包含 title 和 introduction，以 JSON 文本随文件提交。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_addmaterial.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_addmaterial.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_addmaterial.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_addmaterial.md
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            视频的 description 包含 title 和 introduction，以 JSON 文本随文件提交。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_addmaterial.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_addmaterial.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_addmaterial.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_addmaterial.md
         """
         return await self._upload(
             "/cgi-bin/material/add_material",
@@ -87,24 +93,24 @@ class PermanentAPI(OfficialAccountAPI):
     async def batch_get_material(
         self, media_type: str, offset: int, count: int
     ) -> BatchGetMaterialResponse:
-        """接口英文名：batchGetMaterial
+        """接口英文名：batchGetMaterial.
 
         该接口用于按素材类型分页查询永久素材列表。
 
-        :param media_type: 素材的类型，图片（image）、视频（video）、语音 （voice）、图文（news）。
-        :type media_type: str
-        :param offset: 从全部素材的该偏移位置开始返回，0表示从第一个素材 返回。
-        :type offset: int
-        :param count: 返回素材的数量，取值在1到20之间。
-        :type count: int
-        :returns: BatchGetMaterialResponse 对象，包含 item、total_count、item_count。
-        :rtype: BatchGetMaterialResponse
+        Args:
+            media_type (str): 素材的类型，图片（image）、视频（video）、语音 （voice）、图文（news）。
+            offset (int): 从全部素材的该偏移位置开始返回，0表示从第一个素材 返回。
+            count (int): 返回素材的数量，取值在1到20之间。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_batchgetmaterial.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_batchgetmaterial.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_batchgetmaterial.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_batchgetmaterial.md
+        Returns:
+            BatchGetMaterialResponse: 包含 item、total_count、item_count。
+
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_batchgetmaterial.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_batchgetmaterial.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_batchgetmaterial.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_batchgetmaterial.md
         """
         return await self._arequest(
             "POST",
@@ -117,20 +123,22 @@ class PermanentAPI(OfficialAccountAPI):
 
     @validate_request
     async def del_material(self, media_id: str) -> StatusResponse:
-        """接口英文名：delMaterial
+        """接口英文名：delMaterial.
 
         该接口用于根据素材 ID 删除指定的永久素材。
 
-        :param media_id: 要删除的素材media_id。
-        :type media_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            media_id (str): 要删除的素材media_id。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_delmaterial.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_delmaterial.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_delmaterial.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_delmaterial.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_delmaterial.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_delmaterial.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_delmaterial.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_delmaterial.md
         """
         return await self._arequest(
             "POST",
@@ -141,21 +149,23 @@ class PermanentAPI(OfficialAccountAPI):
 
     @validate_request
     async def get_material(self, media_id: str) -> Union[bytes, GetMaterialResponse]:
-        """接口英文名：getMaterial
+        """接口英文名：getMaterial.
 
         该接口用于根据素材 ID 获取永久素材的文件或详情。
 
-        :param media_id: 要获取的素材的media_id。
-        :type media_id: str
-        :returns: 文件内容为原始字节。收到 JSON 时，返回 GetMaterialResponse 对象，包含 news_item、title、description、down_url。
-        :rtype: Union[bytes, GetMaterialResponse]
+        Args:
+            media_id (str): 要获取的素材的media_id。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        返回文件 bytes、图文元数据模型或包含视频下载地址的模型。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_getmaterial.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_getmaterial.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_getmaterial.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_getmaterial.md
+        Returns:
+            Union[bytes, GetMaterialResponse]: 文件内容为原始字节。收到 JSON 时，返回 GetMaterialResponse 对象，包含 news_item、title、description、down_url。
+
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            返回文件 bytes、图文元数据模型或包含视频下载地址的模型。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_getmaterial.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_getmaterial.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_getmaterial.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_getmaterial.md
         """
         return await self._arequest(
             "POST",
@@ -169,18 +179,19 @@ class PermanentAPI(OfficialAccountAPI):
 
     @validate_request
     async def get_material_count(self) -> GetMaterialCountResponse:
-        """接口英文名：getMaterialCount
+        """接口英文名：getMaterialCount.
 
         该接口用于分别统计账号下各类永久素材的数量。
 
-        :returns: GetMaterialCountResponse 对象，包含 voice_count、video_count、image_count、news_count。
-        :rtype: GetMaterialCountResponse
+        Returns:
+            GetMaterialCountResponse: 包含 voice_count、video_count、image_count、news_count。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_getmaterialcount.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_getmaterialcount.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_getmaterialcount.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_getmaterialcount.md
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_getmaterialcount.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_getmaterialcount.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_getmaterialcount.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_getmaterialcount.md
         """
         return await self._arequest(
             "GET",
@@ -190,21 +201,23 @@ class PermanentAPI(OfficialAccountAPI):
 
     @validate_request
     async def upload_image(self, media: File) -> UploadImageResponse:
-        """接口英文名：uploadImage
+        """接口英文名：uploadImage.
 
         该接口用于上传文章或贴图中使用的图片，并返回可插入正文的图片 URL。
 
-        :param media: 图片文件。
-        :type media: File
-        :returns: UploadImageResponse 对象中的 url 表示图片URL。
-        :rtype: UploadImageResponse
+        Args:
+            media (File): 图片文件。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        仅支持小于 1 MiB 的 JPEG 或 PNG。可传路径或二进制文件对象，返回含 url 的模型。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_uploadimage.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_uploadimage.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_uploadimage.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_uploadimage.md
+        Returns:
+            UploadImageResponse: url 表示图片URL。
+
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            仅支持小于 1 MiB 的 JPEG 或 PNG。可传路径或二进制文件对象，返回含 url 的模型。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_uploadimage.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/material/permanent/api_uploadimage.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_uploadimage.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/material/permanent/api_uploadimage.md
         """
         return await self._upload_article_image(
             media, result_processor=response_parser(UploadImageResponse)

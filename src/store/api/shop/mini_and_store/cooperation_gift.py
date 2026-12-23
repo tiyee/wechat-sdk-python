@@ -1,3 +1,5 @@
+"""微信小店小程序合作礼物活动接口."""
+
 from typing import List, Optional
 
 from .....core.request import JSON, renamed_keywords, validate_request
@@ -23,6 +25,8 @@ from ..._api import StoreAPI
 
 
 class CooperationGiftAPI(StoreAPI):
+    """微信小店小程序合作礼物活动接口."""
+
     @renamed_keywords(type="activity_type", shop_appid="shop_app_id")
     @validate_request
     def list_present_activity(
@@ -34,24 +38,22 @@ class CooperationGiftAPI(StoreAPI):
         status: Optional[int] = None,
         activity_type: Optional[int] = 0,
     ) -> ListPresentActivityResponse:
-        """接口英文名：list_present_activity
+        """接口英文名：list_present_activity.
 
         该接口用于查询小店礼物活动列表。
 
-        :param offset: 偏移量。
-        :type offset: int
-        :param limit: 单次请求个数，最大为100。
-        :type limit: int
-        :param shop_app_id: 小店appid。
-        :type shop_app_id: Optional[str]
-        :param status: 活动状态：1 未开始，2 进行中，4 已开奖，5 失效。
-        :type status: Optional[int]
-        :param activity_type: 类型：0 小店授权，1 自购，2 全部，默认为0。
-        :type activity_type: Optional[int]
-        :returns: ListPresentActivityResponse 对象，包含 list、total_num。
-        :rtype: ListPresentActivityResponse
+        Args:
+            offset (int): 偏移量。
+            limit (int): 单次请求个数，最大为100。
+            shop_app_id (Optional[str]): 小店appid。
+            status (Optional[int]): 活动状态：1 未开始，2 进行中，4 已开奖，5 失效。
+            activity_type (Optional[int]): 类型：0 小店授权，1 自购，2 全部，默认为0。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_list_present_activity.md
+        Returns:
+            ListPresentActivityResponse: 包含 list、total_num。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_list_present_activity.md
         """
         return self._request(
             "POST",
@@ -71,18 +73,19 @@ class CooperationGiftAPI(StoreAPI):
     def get_activity(
         self, *, shop_app_id: str, activity_id: int
     ) -> GetActivityResponse:
-        """接口英文名：get_activity
+        """接口英文名：get_activity.
 
         该接口用于查询礼物活动详情。
 
-        :param shop_app_id: 小店appid。
-        :type shop_app_id: str
-        :param activity_id: 小店活动id。
-        :type activity_id: int
-        :returns: GetActivityResponse 对象中的 activity 表示活动信息。
-        :rtype: GetActivityResponse
+        Args:
+            shop_app_id (str): 小店appid。
+            activity_id (int): 小店活动id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_get_activity.md
+        Returns:
+            GetActivityResponse: activity 表示活动信息。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_get_activity.md
         """
         return self._request(
             "POST",
@@ -97,23 +100,23 @@ class CooperationGiftAPI(StoreAPI):
     def set_present_receiver(
         self, *, present_order_id: str, sub_order_list: List[JSON]
     ) -> StatusResponse:
-        """接口英文名：set_present_receiver
+        """接口英文名：set_present_receiver.
 
         该接口用于指定礼物收礼者。
 
-        :param present_order_id: 礼物单ID。
-        :type present_order_id: str
-        :param sub_order_list: 礼物单子单列表。
-            每个元素使用以下字段。
+        Args:
+            present_order_id (str): 礼物单ID。
+            sub_order_list (List[JSON]): 礼物单子单列表。
+                每个元素使用以下字段。
 
-            - order_id（str，礼物单子单订单ID）
-            - openid（str，收礼者openid）
+                - order_id（str，礼物单子单订单ID）
+                - openid（str，收礼者openid）
 
-        :type sub_order_list: List[JSON]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_set_present_receiver.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_set_present_receiver.md
         """
         return self._request(
             "POST",
@@ -139,28 +142,24 @@ class CooperationGiftAPI(StoreAPI):
         sku_id: int,
         idempotent_id: Optional[str] = None,
     ) -> CreatePresentOrderResponse:
-        """接口英文名：create_present_order
+        """接口英文名：create_present_order.
 
         该接口用于创建并发送礼物。
 
-        :param activity_id: 活动id。
-        :type activity_id: int
-        :param open_id: 用户openid。
-        :type open_id: str
-        :param shop_app_id: 合作小店appid。
-        :type shop_app_id: str
-        :param wish_message: 礼物祝福语信息，最大100字符。
-        :type wish_message: str
-        :param product_id: 指定活动商品。
-        :type product_id: int
-        :param sku_id: 指定活动sku。
-        :type sku_id: int
-        :param idempotent_id: 幂等id。
-        :type idempotent_id: Optional[str]
-        :returns: CreatePresentOrderResponse 对象，包含 present_order_id、business_type、query。
-        :rtype: CreatePresentOrderResponse
+        Args:
+            activity_id (int): 活动id。
+            open_id (str): 用户openid。
+            shop_app_id (str): 合作小店appid。
+            wish_message (str): 礼物祝福语信息，最大100字符。
+            product_id (int): 指定活动商品。
+            sku_id (int): 指定活动sku。
+            idempotent_id (Optional[str]): 幂等id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_create_present_order.md
+        Returns:
+            CreatePresentOrderResponse: 包含 present_order_id、business_type、query。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_create_present_order.md
         """
         return self._request(
             "POST",
@@ -188,32 +187,28 @@ class CooperationGiftAPI(StoreAPI):
         update_time_range: Optional[JSON] = None,
         next_key: Optional[str] = None,
     ) -> GetPresentListResponse:
-        """接口英文名：get_present_list
+        """接口英文名：get_present_list.
 
         该接口用于查询礼物订单列表。
 
-        :param shop_app_id: 小店appid。
-        :type shop_app_id: str
-        :param page_size: 每页数量(不超过100)。
-        :type page_size: int
-        :param create_time_range: 礼物单创建时间范围，时间范围至少填一个。
+        Args:
+            shop_app_id (str): 小店appid。
+            page_size (int): 每页数量(不超过100)。
+            create_time_range (Optional[JSON]): 礼物单创建时间范围，时间范围至少填一个。
 
-            - start_time（数值，开始时间，秒级时间戳（距离end_time不可超过7天））
-            - end_time（数值，结束时间，秒级时间戳（距离start_time不可超过7天））
+                - start_time（数值，开始时间，秒级时间戳（距离end_time不可超过7天））
+                - end_time（数值，结束时间，秒级时间戳（距离start_time不可超过7天））
+            update_time_range (Optional[JSON]): 礼物单更新时间范围，时间范围至少填一个。
 
-        :type create_time_range: Optional[JSON]
-        :param update_time_range: 礼物单更新时间范围，时间范围至少填一个。
+                - start_time（数值，开始时间，秒级时间戳（距离end_time不可超过7天））
+                - end_time（数值，结束时间，秒级时间戳（距离start_time不可超过7天））
+            next_key (Optional[str]): 分页参数，上一页请求返回，首次置空即可。
 
-            - start_time（数值，开始时间，秒级时间戳（距离end_time不可超过7天））
-            - end_time（数值，结束时间，秒级时间戳（距离start_time不可超过7天））
+        Returns:
+            GetPresentListResponse: present_order_list（Optional[list[GetPresentListPresentOrderList]]）中每项的 present_order_id 为礼物单号，next_key（Optional[str]）用于读取下一页。
 
-        :type update_time_range: Optional[JSON]
-        :param next_key: 分页参数，上一页请求返回，首次置空即可。
-        :type next_key: Optional[str]
-        :returns: GetPresentListResponse 对象。present_order_list（Optional[list[GetPresentListPresentOrderList]]）中每项的 present_order_id 为礼物单号，next_key（Optional[str]）用于读取下一页。
-        :rtype: GetPresentListResponse
-
-        https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_get_present_list.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_get_present_list.md
         """
         return self._request(
             "POST",
@@ -240,34 +235,29 @@ class CooperationGiftAPI(StoreAPI):
         update_time_range: Optional[JSON] = None,
         next_key: Optional[str] = None,
     ) -> GetReceiverOrderListResponse:
-        """接口英文名：get_receiver_order_list
+        """接口英文名：get_receiver_order_list.
 
         该接口用于查询收礼者订单列表。
 
-        :param shop_app_id: 小店appid。
-        :type shop_app_id: str
-        :param open_id: 收礼者openid。
-        :type open_id: str
-        :param page_size: 每页数量(不超过100)。
-        :type page_size: int
-        :param create_time_range: 订单创建时间范围，时间范围至少填一个。
+        Args:
+            shop_app_id (str): 小店appid。
+            open_id (str): 收礼者openid。
+            page_size (int): 每页数量(不超过100)。
+            create_time_range (Optional[JSON]): 订单创建时间范围，时间范围至少填一个。
 
-            - start_time（数值，开始时间，秒级时间戳（距离end_time不可超过7天））
-            - end_time（数值，结束时间，秒级时间戳（距离start_time不可超过7天））
+                - start_time（数值，开始时间，秒级时间戳（距离end_time不可超过7天））
+                - end_time（数值，结束时间，秒级时间戳（距离start_time不可超过7天））
+            update_time_range (Optional[JSON]): 订单更新时间范围，时间范围至少填一个。
 
-        :type create_time_range: Optional[JSON]
-        :param update_time_range: 订单更新时间范围，时间范围至少填一个。
+                - start_time（数值，开始时间，秒级时间戳（距离end_time不可超过7天））
+                - end_time（数值，结束时间，秒级时间戳（距离start_time不可超过7天））
+            next_key (Optional[str]): 分页参数，上一页请求返回，首次置空即可。
 
-            - start_time（数值，开始时间，秒级时间戳（距离end_time不可超过7天））
-            - end_time（数值，结束时间，秒级时间戳（距离start_time不可超过7天））
+        Returns:
+            GetReceiverOrderListResponse: 包含 order_list、next_key。
 
-        :type update_time_range: Optional[JSON]
-        :param next_key: 分页参数，上一页请求返回，首次置空即可。
-        :type next_key: Optional[str]
-        :returns: GetReceiverOrderListResponse 对象，包含 order_list、next_key。
-        :rtype: GetReceiverOrderListResponse
-
-        https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_get_receiver_order_list.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_get_receiver_order_list.md
         """
         return self._request(
             "POST",
@@ -285,16 +275,18 @@ class CooperationGiftAPI(StoreAPI):
 
     @validate_request
     def get_present(self, *, present_order_id: str) -> GetPresentResponse:
-        """接口英文名：get_present
+        """接口英文名：get_present.
 
         该接口用于查询礼物订单详情。
 
-        :param present_order_id: 礼物单ID。
-        :type present_order_id: str
-        :returns: GetPresentResponse 对象中的 present 表示礼物单结构。
-        :rtype: GetPresentResponse
+        Args:
+            present_order_id (str): 礼物单ID。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_get_present.md
+        Returns:
+            GetPresentResponse: present 表示礼物单结构。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_get_present.md
         """
         return self._request(
             "POST",
@@ -307,18 +299,19 @@ class CooperationGiftAPI(StoreAPI):
     def set_present_wish_message(
         self, *, present_order_id: str, wish_message: str
     ) -> StatusResponse:
-        """接口英文名：set_present_wishmessage
+        """接口英文名：set_present_wishmessage.
 
         该接口用于指定礼物单祝福语。
 
-        :param present_order_id: 礼物单ID。
-        :type present_order_id: str
-        :param wish_message: 祝福语信息。
-        :type wish_message: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            present_order_id (str): 礼物单ID。
+            wish_message (str): 祝福语信息。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_set_present_wishmessage.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/cooperation_gift/api_set_present_wishmessage.md
         """
         return self._request(
             "POST",

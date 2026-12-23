@@ -31,6 +31,14 @@ __all__ = list(_MODULES)
 
 
 def __getattr__(name: str):
+    """按需导入公开的资源类.
+
+    Args:
+        name (str): 名称。
+
+    Returns:
+        与名称对应的对象或属性值。
+    """
     if name not in _MODULES:
         raise AttributeError(name)
     resource = getattr(import_module(_MODULES[name], __name__), name)
@@ -39,4 +47,9 @@ def __getattr__(name: str):
 
 
 def __dir__():
+    """列出模块可访问的名称.
+
+    Returns:
+        排好序的模块成员名称列表。
+    """
     return sorted(set(globals()) | set(__all__))

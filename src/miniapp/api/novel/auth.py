@@ -1,3 +1,5 @@
+"""小程序小说授权接口."""
+
 from typing import Any, List, Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -19,27 +21,30 @@ from ...models.novel.auth import (
 
 
 class AuthAPI(MiniAppAPI):
+    """小程序小说授权接口."""
+
     @validate_request
     def add_book_auth(self, books: List[JSON]) -> AddBookAuthResponse:
-        """接口英文名：addBookAuth
+        """接口英文名：addBookAuth.
 
         该接口用于新增账号-小说授权。
 
-        :param books: 要提交的书籍列表。
-            每个元素使用以下字段。
+        Args:
+            books (List[JSON]): 要提交的书籍列表。
+                每个元素使用以下字段。
 
-            - book_id（str，作品id）
-            - grantee_appid（str，被授权账号appid）
-            - expire_time（数值）
+                - book_id（str，作品id）
+                - grantee_appid（str，被授权账号appid）
+                - expire_time（数值）
 
-        :type books: List[JSON]
-        :returns: 包含 results 的 AddBookAuthResponse 对象。
-        :rtype: AddBookAuthResponse
+        Returns:
+            AddBookAuthResponse: 包含 results 的 AddBookAuthResponse 对象。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_addbookauth.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_addbookauth.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_addbookauth.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_addbookauth.md
         """
         return self._request(
             "POST",
@@ -50,24 +55,25 @@ class AuthAPI(MiniAppAPI):
 
     @validate_request
     def add_book_auth_by_app_id(self, infos: List[JSON]) -> AddBookAuthByAppIdResponse:
-        """接口英文名：addbookauthbyappid
+        """接口英文名：addbookauthbyappid.
 
         该接口用于新增账号-账号授权。
 
-        :param infos: 被授权账号列表。
-            每个元素使用以下字段。
+        Args:
+            infos (List[JSON]): 被授权账号列表。
+                每个元素使用以下字段。
 
-            - grantee_appid（str，被授权账号appid）
-            - expire_time（数值，授权到期时间，unix时间戳，单位秒，按CST时区）
+                - grantee_appid（str，被授权账号appid）
+                - expire_time（数值，授权到期时间，unix时间戳，单位秒，按CST时区）
 
-        :type infos: List[JSON]
-        :returns: AddBookAuthByAppIdResponse 对象中的 results 表示授权结果列表。
-        :rtype: AddBookAuthByAppIdResponse
+        Returns:
+            AddBookAuthByAppIdResponse: results 表示授权结果列表。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_addbookauthbyappid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_addbookauthbyappid.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_addbookauthbyappid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_addbookauthbyappid.md
         """
         return self._request(
             "POST",
@@ -79,21 +85,22 @@ class AuthAPI(MiniAppAPI):
     @renamed_keywords(grantee_appid="grantee_app_id")
     @validate_request
     def del_book_auth(self, book_id: str, grantee_app_id: str) -> StatusResponse:
-        """接口英文名：delBookAuth
+        """接口英文名：delBookAuth.
 
         该接口用于删除指定的授权关系。
 
-        :param book_id: 作品id。
-        :type book_id: str
-        :param grantee_app_id: 被授权账号appid。
-        :type grantee_app_id: str
-        :returns: StatusResponse 对象，errcode 表示删除授权关系的结果。
-        :rtype: StatusResponse
+        Args:
+            book_id (str): 作品id。
+            grantee_app_id (str): 被授权账号appid。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_delbookauth.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_delbookauth.md
+        Returns:
+            StatusResponse: errcode 表示删除授权关系的结果。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_delbookauth.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_delbookauth.md
         """
         return self._request(
             "POST",
@@ -107,19 +114,21 @@ class AuthAPI(MiniAppAPI):
     @renamed_keywords(grantee_appid="grantee_app_id")
     @validate_request
     def del_book_auth_by_app_id(self, grantee_app_id: str) -> StatusResponse:
-        """接口英文名：delbookauthbyappid
+        """接口英文名：delbookauthbyappid.
 
         该接口用于删除指定的账号授权关系。
 
-        :param grantee_app_id: 被授权账号appid。
-        :type grantee_app_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            grantee_app_id (str): 被授权账号appid。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_delbookauthbyappid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_delbookauthbyappid.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_delbookauthbyappid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_delbookauthbyappid.md
         """
         return self._request(
             "POST",
@@ -139,27 +148,25 @@ class AuthAPI(MiniAppAPI):
         is_sum: Optional[bool] = None,
         book_id: Optional[str] = None,
     ) -> QueryBookAuthResponse:
-        """接口英文名：queryBookAuth
+        """接口英文名：queryBookAuth.
 
         该接口用于查看主授权关系列表-查看被授权关系列表。
 
-        :param offset: 结果数据偏移位置 从 0 开始，用于翻页。
-        :type offset: int
-        :param count: 获取记录的数量, 上限一次 30 条，用于翻页。
-        :type count: int
-        :param query_type: 填 0 或者不设置: 查授权列表, 填 1: 查被授权列表（查看被授权关系列表时必填）。
-        :type query_type: Optional[int]
-        :param is_sum: 填 true，返回总数，填 false 不返回（查看被授权关系列表时无需填写）。
-        :type is_sum: Optional[bool]
-        :param book_id: 过滤出等于该 book_id 的授权结果（查看被授权关系列表时无需填写）。
-        :type book_id: Optional[str]
-        :returns: 包含 results 的 QueryBookAuthResponse 对象。
-        :rtype: QueryBookAuthResponse
+        Args:
+            offset (int): 结果数据偏移位置 从 0 开始，用于翻页。
+            count (int): 获取记录的数量, 上限一次 30 条，用于翻页。
+            query_type (Optional[int]): 填 0 或者不设置: 查授权列表, 填 1: 查被授权列表（查看被授权关系列表时必填）。
+            is_sum (Optional[bool]): 填 true，返回总数，填 false 不返回（查看被授权关系列表时无需填写）。
+            book_id (Optional[str]): 过滤出等于该 book_id 的授权结果（查看被授权关系列表时无需填写）。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_querybookauth.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_querybookauth.md
+        Returns:
+            QueryBookAuthResponse: 包含 results 的 QueryBookAuthResponse 对象。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_querybookauth.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_querybookauth.md
         """
         return self._request(
             "POST",
@@ -185,27 +192,25 @@ class AuthAPI(MiniAppAPI):
         grantor_app_id: Optional[str] = None,
         book_ids: Optional[List[Any]] = None,
     ) -> QueryBookAuthV2Response:
-        """接口英文名：querybookauthv2
+        """接口英文名：querybookauthv2.
 
         该接口用于查看账号主授权关系列表。
 
-        :param count: 获取记录的数量, 上限一次 100 条，用于分页。
-        :type count: int
-        :param query_type: 填 0 或者不设置: 查授权列表, 填 1: 查被授权列表。
-        :type query_type: Optional[int]
-        :param cursor: 分页游标。
-        :type cursor: Optional[str]
-        :param grantor_app_id: 用于查询指定授权方授权给当前账户的小说列表，当查询指定授权方所授权的小说列表时需要传。
-        :type grantor_app_id: Optional[str]
-        :param book_ids: 用于查询指定小说的授权信息，上限一次 30 条。
-        :type book_ids: Optional[List[Any]]
-        :returns: QueryBookAuthV2Response 对象，包含 app_id_results、next_cursor。
-        :rtype: QueryBookAuthV2Response
+        Args:
+            count (int): 获取记录的数量, 上限一次 100 条，用于分页。
+            query_type (Optional[int]): 填 0 或者不设置: 查授权列表, 填 1: 查被授权列表。
+            cursor (Optional[str]): 分页游标。
+            grantor_app_id (Optional[str]): 用于查询指定授权方授权给当前账户的小说列表，当查询指定授权方所授权的小说列表时需要传。
+            book_ids (Optional[List[Any]]): 用于查询指定小说的授权信息，上限一次 30 条。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_querybookauthv2.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_querybookauthv2.md
+        Returns:
+            QueryBookAuthV2Response: 包含 app_id_results、next_cursor。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_querybookauthv2.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/novel/auth/api_querybookauthv2.md
         """
         return self._request(
             "POST",

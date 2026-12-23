@@ -1,4 +1,6 @@
 # Generated from src/work/api/device_data.py by tools/generate_aio_api.py.
+"""企业微信设备数据接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -25,19 +27,23 @@ from . import WorkAPI
 
 
 class DeviceDataAPI(WorkAPI):
+    """企业微信设备数据接口."""
+
     async def add_access_control_rule(
         self, **fields: Unpack[AddAccessControlRuleBody]
     ) -> AddAccessControlRuleResponse:
-        """接口英文名：add_accesscontrol_rule
+        """接口英文名：add_accesscontrol_rule.
 
         该接口用于写入门禁通行规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddAccessControlRuleBody]
-        :returns: AddAccessControlRuleResponse 对象，保留微信返回的业务字段。
-        :rtype: AddAccessControlRuleResponse
+        Args:
+            **fields (Unpack[AddAccessControlRuleBody]): 必填参数为 device_sn_list、rule_name。按 AddAccessControlRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96031
+        Returns:
+            AddAccessControlRuleResponse: 包含 rule_id、invalid_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96031
         """
         return await self._arequest(
             "POST",
@@ -49,16 +55,18 @@ class DeviceDataAPI(WorkAPI):
     async def del_access_control_rule(
         self, **fields: Unpack[DelAccessControlRuleBody]
     ) -> StatusResponse:
-        """接口英文名：del_accesscontrol_rule
+        """接口英文名：del_accesscontrol_rule.
 
         该接口用于删除门禁通行规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelAccessControlRuleBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DelAccessControlRuleBody]): 必填参数为 rule_id。按 DelAccessControlRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96227
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96227
         """
         return await self._arequest(
             "POST",
@@ -70,16 +78,18 @@ class DeviceDataAPI(WorkAPI):
     async def get_access_control_data(
         self, **fields: Unpack[GetAccessControlDataBody]
     ) -> GetAccessControlDataResponse:
-        """接口英文名：get_accesscontrol_data
+        """接口英文名：get_accesscontrol_data.
 
         该接口用于获取门禁通行原始数据。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAccessControlDataBody]
-        :returns: GetAccessControlDataResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAccessControlDataResponse
+        Args:
+            **fields (Unpack[GetAccessControlDataBody]): 必填参数为 user_type、begin_time、end_time、data_filter_type。按 GetAccessControlDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96029
+        Returns:
+            GetAccessControlDataResponse: 包含 access_control_data、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96029
         """
         return await self._arequest(
             "POST",
@@ -91,16 +101,18 @@ class DeviceDataAPI(WorkAPI):
     async def get_access_control_rule(
         self, **fields: Unpack[GetAccessControlRuleBody]
     ) -> GetAccessControlRuleResponse:
-        """接口英文名：get_accesscontrol_rule
+        """接口英文名：get_accesscontrol_rule.
 
         该接口用于读取门禁通行规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAccessControlRuleBody]
-        :returns: GetAccessControlRuleResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAccessControlRuleResponse
+        Args:
+            **fields (Unpack[GetAccessControlRuleBody]): 必填参数为 device_sn。按 GetAccessControlRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96030
+        Returns:
+            GetAccessControlRuleResponse: 包含 pass_rule、remote_pass_rule。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96030
         """
         return await self._arequest(
             "POST",
@@ -112,16 +124,18 @@ class DeviceDataAPI(WorkAPI):
     async def get_auth_info(
         self, **fields: Unpack[GetAuthInfoBody]
     ) -> GetAuthInfoResponse:
-        """接口英文名：get_auth_info
+        """接口英文名：get_auth_info.
 
         该接口用于获取硬件授权结果。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAuthInfoBody]
-        :returns: GetAuthInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAuthInfoResponse
+        Args:
+            **fields (Unpack[GetAuthInfoBody]): 按 GetAuthInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96097
+        Returns:
+            GetAuthInfoResponse: 包含 device_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96097
         """
         return await self._arequest(
             "POST",
@@ -133,16 +147,18 @@ class DeviceDataAPI(WorkAPI):
     async def get_check_in_data(
         self, **fields: Unpack[GetCheckInDataBody]
     ) -> GetCheckInDataResponse:
-        """接口英文名：get_checkin_data
+        """接口英文名：get_checkin_data.
 
         该接口用于获取考勤打卡原始数据。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetCheckInDataBody]
-        :returns: GetCheckInDataResponse 对象，保留微信返回的业务字段。
-        :rtype: GetCheckInDataResponse
+        Args:
+            **fields (Unpack[GetCheckInDataBody]): 必填参数为 user_type、begin_time、end_time、data_filter_type。按 GetCheckInDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96027
+        Returns:
+            GetCheckInDataResponse: 包含 check_in_data、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96027
         """
         return await self._arequest(
             "POST",
@@ -154,16 +170,18 @@ class DeviceDataAPI(WorkAPI):
     async def get_temperature_data(
         self, **fields: Unpack[GetTemperatureDataBody]
     ) -> GetTemperatureDataResponse:
-        """接口英文名：get_temperature_data
+        """接口英文名：get_temperature_data.
 
         该接口用于获取温度检测原始数据。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetTemperatureDataBody]
-        :returns: GetTemperatureDataResponse 对象，保留微信返回的业务字段。
-        :rtype: GetTemperatureDataResponse
+        Args:
+            **fields (Unpack[GetTemperatureDataBody]): 必填参数为 user_type、begin_time、end_time、data_filter_type。按 GetTemperatureDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96028
+        Returns:
+            GetTemperatureDataResponse: 包含 temperature_data、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96028
         """
         return await self._arequest(
             "POST",
@@ -175,16 +193,18 @@ class DeviceDataAPI(WorkAPI):
     async def mod_access_control_rule(
         self, **fields: Unpack[ModAccessControlRuleBody]
     ) -> ModAccessControlRuleResponse:
-        """接口英文名：mod_accesscontrol_rule
+        """接口英文名：mod_accesscontrol_rule.
 
         该接口用于修改门禁通行规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ModAccessControlRuleBody]
-        :returns: ModAccessControlRuleResponse 对象，保留微信返回的业务字段。
-        :rtype: ModAccessControlRuleResponse
+        Args:
+            **fields (Unpack[ModAccessControlRuleBody]): 必填参数为 rule_id、device_sn_list、rule_name。按 ModAccessControlRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96221
+        Returns:
+            ModAccessControlRuleResponse: 包含 invalid_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96221
         """
         return await self._arequest(
             "POST",

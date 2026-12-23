@@ -1,3 +1,5 @@
+"""微信小店优选联盟商品接口."""
+
 from typing import Any, List, Optional
 
 from .....core.request import JSON, renamed_keywords, validate_request
@@ -22,6 +24,8 @@ from ..._api import StoreAPI
 
 
 class ItemAPI(StoreAPI):
+    """微信小店优选联盟商品接口."""
+
     @renamed_keywords(
         type="promotion_type", list="products", talent_appids="talent_app_ids"
     )
@@ -37,33 +41,28 @@ class ItemAPI(StoreAPI):
         talent_app_ids: Optional[List[Any]] = None,
         promoter_ids: Optional[List[Any]] = None,
     ) -> BatchAddItemResponse:
-        """接口英文名：batchadditem
+        """接口英文名：batchadditem.
 
         该接口用于批量新增联盟商品。
 
-        :param promotion_type: 获取商品推广类别。
-        :type promotion_type: int
-        :param products: 商品列表。
-            每个元素使用以下字段。
+        Args:
+            promotion_type (int): 获取商品推广类别。
+            products (List[JSON]): 商品列表。
+                每个元素使用以下字段。
 
-            - product_id（数值，商品id，不可重复数量不超过20）
-            - ratio（数值）
+                - product_id（数值，商品id，不可重复数量不超过20）
+                - ratio（数值）
+            begin_time (Optional[int]): 推广开始时间戳。
+            end_time (Optional[int]): 推广结束时间戳。
+            is_forerver (Optional[bool]): 是否永久推广。
+            talent_app_ids (Optional[List[Any]]): 带货者appid列表。
+            promoter_ids (Optional[List[Any]]): 推广者标识列表。
 
-        :type products: List[JSON]
-        :param begin_time: 推广开始时间戳。
-        :type begin_time: Optional[int]
-        :param end_time: 推广结束时间戳。
-        :type end_time: Optional[int]
-        :param is_forerver: 是否永久推广。
-        :type is_forerver: Optional[bool]
-        :param talent_app_ids: 带货者appid列表。
-        :type talent_app_ids: Optional[List[Any]]
-        :param promoter_ids: 推广者标识列表。
-        :type promoter_ids: Optional[List[Any]]
-        :returns: BatchAddItemResponse 对象。result_info_list 是各商品的添加结果，每项含 product_id、errcode 和 errmsg，可据此判断对应商品是否添加成功。
-        :rtype: BatchAddItemResponse
+        Returns:
+            BatchAddItemResponse: result_info_list 是各商品的添加结果，每项含 product_id、errcode 和 errmsg，可据此判断对应商品是否添加成功。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_batchadditem.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_batchadditem.md
         """
         return self._request(
             "POST",
@@ -89,20 +88,20 @@ class ItemAPI(StoreAPI):
         product_id: int,
         promotion_plan_id: Optional[int] = None,
     ) -> GetItemResponse:
-        """接口英文名：getitem
+        """接口英文名：getitem.
 
         该接口用于获取联盟推广计划详情。
 
-        :param promotion_type: 获取商品推广类别。
-        :type promotion_type: int
-        :param product_id: 商品id。
-        :type product_id: int
-        :param promotion_plan_id: 推广计划id。
-        :type promotion_plan_id: Optional[int]
-        :returns: GetItemResponse 对象中的 item 表示推广计划信息。
-        :rtype: GetItemResponse
+        Args:
+            promotion_type (int): 获取商品推广类别。
+            product_id (int): 商品id。
+            promotion_plan_id (Optional[int]): 推广计划id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_getitem.md
+        Returns:
+            GetItemResponse: item 表示推广计划信息。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_getitem.md
         """
         return self._request(
             "POST",
@@ -126,31 +125,28 @@ class ItemAPI(StoreAPI):
         end_time: Optional[int] = None,
         is_forerver: Optional[bool] = None,
     ) -> BatchAddHeadSupplierItemResponse:
-        """接口英文名：batchaddheadsupplieritem
+        """接口英文名：batchaddheadsupplieritem.
 
         该接口用于批量新增联盟机构推广。
 
-        :param head_supplier_app_id: 机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。
-        :type head_supplier_app_id: str
-        :param products: 商品列表。
-            每个元素使用以下字段。
+        Args:
+            head_supplier_app_id (str): 机构开放唯一凭证，即 账号ID，机构可在「微信小店·联盟带货机构管理平台 - 设置 - 开放信息」中获得。
+            products (List[JSON]): 商品列表。
+                每个元素使用以下字段。
 
-            - product_id（数值，商品id，不可重复数量不超过20）
-            - ratio（数值）
-            - service_ratio（数值）
-            - commission_type（数值，机构计划类型）
+                - product_id（数值，商品id，不可重复数量不超过20）
+                - ratio（数值）
+                - service_ratio（数值）
+                - commission_type（数值，机构计划类型）
+            begin_time (Optional[int]): 推广开始时间戳。
+            end_time (Optional[int]): 推广结束时间戳。
+            is_forerver (Optional[bool]): 是否永久推广。
 
-        :type products: List[JSON]
-        :param begin_time: 推广开始时间戳。
-        :type begin_time: Optional[int]
-        :param end_time: 推广结束时间戳。
-        :type end_time: Optional[int]
-        :param is_forerver: 是否永久推广。
-        :type is_forerver: Optional[bool]
-        :returns: BatchAddHeadSupplierItemResponse 对象。result_info_list 是各商品的添加结果，每项含 product_id、errcode 和 errmsg，可据此判断对应商品是否添加成功。
-        :rtype: BatchAddHeadSupplierItemResponse
+        Returns:
+            BatchAddHeadSupplierItemResponse: result_info_list 是各商品的添加结果，每项含 product_id、errcode 和 errmsg，可据此判断对应商品是否添加成功。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_batchaddheadsupplieritem.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_batchaddheadsupplieritem.md
         """
         return self._request(
             "POST",
@@ -176,24 +172,22 @@ class ItemAPI(StoreAPI):
         need_total_num: Optional[bool] = None,
         business_type: Optional[int] = None,
     ) -> GetItemListResponse:
-        """接口英文名：getitemlist
+        """接口英文名：getitemlist.
 
         该接口用于获取联盟商品列表。
 
-        :param page_size: 单页商品数（不超过100）。
-        :type page_size: int
-        :param page_index: 页面下标，下标从1开始，默认为1。
-        :type page_index: Optional[int]
-        :param product_id: 商品id，获取特殊推广商品时有效。
-        :type product_id: Optional[int]
-        :param need_total_num: 是否需要返回满足筛选条件的商品总数（填last_buffer后该值无效）。
-        :type need_total_num: Optional[bool]
-        :param business_type: 业务类型。
-        :type business_type: Optional[int]
-        :returns: GetItemListResponse 对象，包含 items、has_more、total_num。
-        :rtype: GetItemListResponse
+        Args:
+            page_size (int): 单页商品数（不超过100）。
+            page_index (Optional[int]): 页面下标，下标从1开始，默认为1。
+            product_id (Optional[int]): 商品id，获取特殊推广商品时有效。
+            need_total_num (Optional[bool]): 是否需要返回满足筛选条件的商品总数（填last_buffer后该值无效）。
+            business_type (Optional[int]): 业务类型。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_getitemlist.md
+        Returns:
+            GetItemListResponse: 包含 items、has_more、total_num。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_getitemlist.md
         """
         return self._request(
             "POST",
@@ -220,33 +214,29 @@ class ItemAPI(StoreAPI):
         ratio: Optional[int] = None,
         exclusive_info: Optional[JSON] = None,
     ) -> UpdItemResponse:
-        """接口英文名：upditem
+        """接口英文名：upditem.
 
         该接口用于更新联盟推广计划信息。
 
-        :param promotion_type: 获取商品推广类别。
-        :type promotion_type: int
-        :param product_id: 商品id，可从获取联盟商品推广列表接口中获取。
-        :type product_id: int
-        :param promotion_plan_id: 推广计划id。
-        :type promotion_plan_id: int
-        :param operate_type: 更新操作类别。
-        :type operate_type: int
-        :param ratio: 推广佣金[0, 90]%，操作为编辑时必填。
-        :type ratio: Optional[int]
-        :param exclusive_info: 特殊推广信息。
+        Args:
+            promotion_type (int): 获取商品推广类别。
+            product_id (int): 商品id，可从获取联盟商品推广列表接口中获取。
+            promotion_plan_id (int): 推广计划id。
+            operate_type (int): 更新操作类别。
+            ratio (Optional[int]): 推广佣金[0, 90]%，操作为编辑时必填。
+            exclusive_info (Optional[JSON]): 特殊推广信息。
 
-            - begin_time（数值，推广开始时间戳）
-            - end_time（数值，推广结束时间戳）
-            - is_forerver（bool，是否永久推广）
-            - add_talent_appids（列表，用于新增推广达人列表，不超过20个）
-            - del_talent_appids（列表，删除推广达人列表，不超过20个）
+                - begin_time（数值，推广开始时间戳）
+                - end_time（数值，推广结束时间戳）
+                - is_forerver（bool，是否永久推广）
+                - add_talent_appids（列表，用于新增推广达人列表，不超过20个）
+                - del_talent_appids（列表，删除推广达人列表，不超过20个）
 
-        :type exclusive_info: Optional[JSON]
-        :returns: UpdItemResponse 对象，包含 promotion_plan_id、fail_talent_app_ids。
-        :rtype: UpdItemResponse
+        Returns:
+            UpdItemResponse: 包含 promotion_plan_id、fail_talent_app_ids。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_upditem.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_upditem.md
         """
         return self._request(
             "POST",
@@ -271,22 +261,21 @@ class ItemAPI(StoreAPI):
         page_size: int,
         promotion_plan_type: Optional[int] = None,
     ) -> ListSpuPromotionPlansResponse:
-        """接口英文名：listspupromotionplans
+        """接口英文名：listspupromotionplans.
 
         该接口用于获取商品推广计划列表。
 
-        :param product_id: 商品id。
-        :type product_id: int
-        :param page_index: 页面下标，下标从1开始，默认为1。
-        :type page_index: int
-        :param page_size: 单页带货者数（不超过20）。
-        :type page_size: int
-        :param promotion_plan_type: 推广计划类型。
-        :type promotion_plan_type: Optional[int]
-        :returns: ListSpuPromotionPlansResponse 对象，包含 total_num、continue_flag、list。
-        :rtype: ListSpuPromotionPlansResponse
+        Args:
+            product_id (int): 商品id。
+            page_index (int): 页面下标，下标从1开始，默认为1。
+            page_size (int): 单页带货者数（不超过20）。
+            promotion_plan_type (Optional[int]): 推广计划类型。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_listspupromotionplans.md
+        Returns:
+            ListSpuPromotionPlansResponse: 包含 total_num、continue_flag、list。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_listspupromotionplans.md
         """
         return self._request(
             "POST",
@@ -311,24 +300,22 @@ class ItemAPI(StoreAPI):
         promotion_plan_id: int,
         talent_app_id: Optional[str] = None,
     ) -> ListSpuPromotionTalentsResponse:
-        """接口英文名：listspupromotiontalents
+        """接口英文名：listspupromotiontalents.
 
         该接口用于获取商品推广带货者列表。
 
-        :param product_id: 商品id。
-        :type product_id: int
-        :param page_index: 页面下标，下标从1开始，默认为1。
-        :type page_index: int
-        :param page_size: 单页带货者数（不超过10）。
-        :type page_size: int
-        :param promotion_plan_id: 推广计划id。
-        :type promotion_plan_id: int
-        :param talent_app_id: 带货者appid。
-        :type talent_app_id: Optional[str]
-        :returns: ListSpuPromotionTalentsResponse 对象，包含 total_num、continue_flag、list。
-        :rtype: ListSpuPromotionTalentsResponse
+        Args:
+            product_id (int): 商品id。
+            page_index (int): 页面下标，下标从1开始，默认为1。
+            page_size (int): 单页带货者数（不超过10）。
+            promotion_plan_id (int): 推广计划id。
+            talent_app_id (Optional[str]): 带货者appid。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_listspupromotiontalents.md
+        Returns:
+            ListSpuPromotionTalentsResponse: 包含 total_num、continue_flag、list。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/item/api_listspupromotiontalents.md
         """
         return self._request(
             "POST",

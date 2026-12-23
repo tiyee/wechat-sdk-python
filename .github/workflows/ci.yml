@@ -31,6 +31,7 @@ jobs:
         if: matrix.python-version == '3.11'
         run: |
           uv run --python "$(command -v python)" --locked --group dev ruff check . .github/scripts
+          uv run --python "$(command -v python)" --locked --group dev ruff check --select D src wechat_sdk
           uv run --python "$(command -v python)" --locked --group dev ruff format --check . .github/scripts
       - name: Run test suite
         run: uv run --python "$(command -v python)" --locked --group dev python -m pytest -q

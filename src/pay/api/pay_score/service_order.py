@@ -1,3 +1,5 @@
+"""微信支付分服务订单接口."""
+
 from typing import Optional
 
 from ....core.request import (
@@ -24,6 +26,8 @@ from ...models.pay_score.service_order import (
 
 
 class ServiceOrderAPI(PayResource):
+    """微信支付分服务订单接口."""
+
     @validate_request
     def create_order(
         self,
@@ -41,71 +45,56 @@ class ServiceOrderAPI(PayResource):
         need_user_confirm: Optional[bool] = None,
         device: Optional[JSON] = None,
     ) -> CreateOrderResponse:
-        """接口英文名：POST /v3/payscore/serviceorder
+        """接口英文名：POST /v3/payscore/serviceorder.
 
         该接口用于创建支付分订单。
 
-        :param out_order_no: 商户服务订单号。
-        :type out_order_no: str
-        :param service_id: 服务ID。
-        :type service_id: str
-        :param service_introduction: 服务信息。
-        :type service_introduction: str
-        :param post_payments: 后付费项目。
-            每个元素使用以下字段。
+        Args:
+            out_order_no (str): 商户服务订单号。
+            service_id (str): 服务ID。
+            service_introduction (str): 服务信息。
+            post_payments (Optional[list]): 后付费项目。
+                每个元素使用以下字段。
 
-            - name（str，付费名称）
-            - amount（int，付费金额）
-            - description（str，付费说明）
-            - count（int，付费数量）
+                - name（str，付费名称）
+                - amount（int，付费金额）
+                - description（str，付费说明）
+                - count（int，付费数量）
+            post_discounts (Optional[list]): 商户优惠。
+                每个元素使用以下字段。
 
-        :type post_payments: Optional[list]
-        :param post_discounts: 商户优惠。
-            每个元素使用以下字段。
+                - name（str，优惠名称）
+                - description（str，优惠说明）
+                - count（int，优惠数量）
+            time_range (JSON): 服务时间段。
 
-            - name（str，优惠名称）
-            - description（str，优惠说明）
-            - count（int，优惠数量）
+                - start_time（str，服务开始时间）
+                - end_time（str，服务结束时间）
+                - start_time_remark（str，服务开始时间备注）
+                - end_time_remark（str，服务结束时间备注）
+            location (Optional[JSON]): 服务位置。
 
-        :type post_discounts: Optional[list]
-        :param time_range: 服务时间段。
+                - start_location（str，服务开始地点）
+                - end_location（str，服务结束地点）
+            risk_fund (JSON): 服务风险金。
 
-            - start_time（str，服务开始时间）
-            - end_time（str，服务结束时间）
-            - start_time_remark（str，服务开始时间备注）
-            - end_time_remark（str，服务结束时间备注）
+                - name（str，风险名称）
+                - amount（int，风险金额）
+                - description（str，风险说明）
+            attach (Optional[str]): 商户数据包。
+            notify_url (str): 商户回调地址。
+            need_user_confirm (Optional[bool]): 是否需要用户确认。
+            device (Optional[JSON]): 设备信息。
 
-        :type time_range: JSON
-        :param location: 服务位置。
+                - start_device_id（str，服务开始的设备ID）
+                - end_device_id（str，服务结束的设备ID）
+                - materiel_no（str，物料URL）
 
-            - start_location（str，服务开始地点）
-            - end_location（str，服务结束地点）
+        Returns:
+            CreateOrderResponse: 包含 mch_id、out_order_no、service_id、service_introduction 等字段。
 
-        :type location: Optional[JSON]
-        :param risk_fund: 服务风险金。
-
-            - name（str，风险名称）
-            - amount（int，风险金额）
-            - description（str，风险说明）
-
-        :type risk_fund: JSON
-        :param attach: 商户数据包。
-        :type attach: Optional[str]
-        :param notify_url: 商户回调地址。
-        :type notify_url: str
-        :param need_user_confirm: 是否需要用户确认。
-        :type need_user_confirm: Optional[bool]
-        :param device: 设备信息。
-
-            - start_device_id（str，服务开始的设备ID）
-            - end_device_id（str，服务结束的设备ID）
-            - materiel_no（str，物料URL）
-
-        :type device: Optional[JSON]
-        :returns: CreateOrderResponse 对象，包含 mch_id、out_order_no、service_id、service_introduction 等字段。
-        :rtype: CreateOrderResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4012587900.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012587900.md
         """
         return self._request(
             "POST",
@@ -136,20 +125,20 @@ class ServiceOrderAPI(PayResource):
         service_id: str,
         query_id: Optional[str] = None,
     ) -> GetOrderResponse:
-        """接口英文名：GET /v3/payscore/serviceorder
+        """接口英文名：GET /v3/payscore/serviceorder.
 
         该接口用于查询支付分订单。
 
-        :param out_order_no: 商户服务订单号。
-        :type out_order_no: Optional[str]
-        :param service_id: 服务ID。
-        :type service_id: str
-        :param query_id: 查单ID。
-        :type query_id: Optional[str]
-        :returns: GetOrderResponse 对象，包含 out_order_no、service_id、mch_id、service_introduction 等字段。
-        :rtype: GetOrderResponse
+        Args:
+            out_order_no (Optional[str]): 商户服务订单号。
+            service_id (str): 服务ID。
+            query_id (Optional[str]): 查单ID。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012587902.md
+        Returns:
+            GetOrderResponse: 包含 out_order_no、service_id、mch_id、service_introduction 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012587902.md
         """
         one_id(out_order_no=out_order_no, query_id=query_id)
         return self._request(
@@ -175,20 +164,20 @@ class ServiceOrderAPI(PayResource):
         service_id: Optional[str] = None,
         reason: str,
     ) -> CancelResponse:
-        """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/cancel
+        """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/cancel.
 
         该接口用于取消支付分订单。
 
-        :param out_order_no: 商户服务订单号。
-        :type out_order_no: str
-        :param service_id: 服务ID。
-        :type service_id: Optional[str]
-        :param reason: 撤销原因。
-        :type reason: str
-        :returns: CancelResponse 对象，包含 mch_id、out_order_no、service_id、order_id。
-        :rtype: CancelResponse
+        Args:
+            out_order_no (str): 商户服务订单号。
+            service_id (Optional[str]): 服务ID。
+            reason (str): 撤销原因。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012587905.md
+        Returns:
+            CancelResponse: 包含 mch_id、out_order_no、service_id、order_id。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012587905.md
         """
         return self._request(
             "POST",
@@ -216,62 +205,50 @@ class ServiceOrderAPI(PayResource):
         goods_tag: Optional[str] = None,
         device: Optional[JSON] = None,
     ) -> CompleteResponse:
-        """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/complete
+        """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/complete.
 
         该接口用于完结支付分订单。
 
-        :param out_order_no: 商户服务订单号。
-        :type out_order_no: str
-        :param service_id: 服务ID。
-        :type service_id: str
-        :param post_payments: 后付费项目。
-            每个元素使用以下字段。
+        Args:
+            out_order_no (str): 商户服务订单号。
+            service_id (str): 服务ID。
+            post_payments (list): 后付费项目。
+                每个元素使用以下字段。
 
-            - name（str，付费名称）
-            - amount（int，付费金额）
-            - description（str，付费说明）
-            - count（int，付费数量）
+                - name（str，付费名称）
+                - amount（int，付费金额）
+                - description（str，付费说明）
+                - count（int，付费数量）
+            post_discounts (Optional[list]): 商户优惠。
+                每个元素使用以下字段。
 
-        :type post_payments: list
-        :param post_discounts: 商户优惠。
-            每个元素使用以下字段。
+                - name（str，优惠名称）
+                - description（str，优惠说明）
+                - amount（int，优惠金额）
+                - count（int，优惠数量）
+            total_amount (int): 总金额，单位为分。
+            time_range (Optional[JSON]): 实际服务时间段。
 
-            - name（str，优惠名称）
-            - description（str，优惠说明）
-            - amount（int，优惠金额）
-            - count（int，优惠数量）
+                - start_time（str，服务开始时间）
+                - end_time（str，服务结束时间）
+                - start_time_remark（str，服务开始时间备注）
+                - end_time_remark（str，服务结束时间备注）
+            location (Optional[JSON]): 实际服务位置。
 
-        :type post_discounts: Optional[list]
-        :param total_amount: 总金额，单位为分。
-        :type total_amount: int
-        :param time_range: 实际服务时间段。
+                - end_location（str，服务结束地点）
+            profit_sharing (Optional[bool]): 微信支付服务分账标记。
+            goods_tag (Optional[str]): 订单优惠标记。
+            device (Optional[JSON]): 设备信息。
 
-            - start_time（str，服务开始时间）
-            - end_time（str，服务结束时间）
-            - start_time_remark（str，服务开始时间备注）
-            - end_time_remark（str，服务结束时间备注）
+                - start_device_id（str，服务开始的设备ID）
+                - end_device_id（str，服务结束的设备ID）
+                - materiel_no（str，物料URL）
 
-        :type time_range: Optional[JSON]
-        :param location: 实际服务位置。
+        Returns:
+            CompleteResponse: 包含 mch_id、out_order_no、service_id、service_introduction 等字段。
 
-            - end_location（str，服务结束地点）
-
-        :type location: Optional[JSON]
-        :param profit_sharing: 微信支付服务分账标记。
-        :type profit_sharing: Optional[bool]
-        :param goods_tag: 订单优惠标记。
-        :type goods_tag: Optional[str]
-        :param device: 设备信息。
-
-            - start_device_id（str，服务开始的设备ID）
-            - end_device_id（str，服务结束的设备ID）
-            - materiel_no（str，物料URL）
-
-        :type device: Optional[JSON]
-        :returns: CompleteResponse 对象，包含 mch_id、out_order_no、service_id、service_introduction 等字段。
-        :rtype: CompleteResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4012587955.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012587955.md
         """
         return self._request(
             "POST",
@@ -303,47 +280,40 @@ class ServiceOrderAPI(PayResource):
         reason: str,
         device: Optional[JSON] = None,
     ) -> UpdateAmountResponse:
-        """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/modify
+        """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/modify.
 
         该接口用于修改订单金额。
 
-        :param out_order_no: 商户服务订单号。
-        :type out_order_no: str
-        :param service_id: 服务ID。
-        :type service_id: str
-        :param post_payments: 后付费项目。
-            每个元素使用以下字段。
+        Args:
+            out_order_no (str): 商户服务订单号。
+            service_id (str): 服务ID。
+            post_payments (list): 后付费项目。
+                每个元素使用以下字段。
 
-            - name（str，付费名称）
-            - amount（int，付费金额）
-            - description（str，付费说明）
-            - count（int，付费数量）
+                - name（str，付费名称）
+                - amount（int，付费金额）
+                - description（str，付费说明）
+                - count（int，付费数量）
+            post_discounts (Optional[list]): 后付费商户优惠。
+                每个元素使用以下字段。
 
-        :type post_payments: list
-        :param post_discounts: 后付费商户优惠。
-            每个元素使用以下字段。
+                - name（str，优惠名称）
+                - description（str，优惠说明）
+                - amount（int，优惠金额）
+                - count（int，优惠数量）
+            total_amount (int): 总金额，单位为分。
+            reason (str): 修改原因。
+            device (Optional[JSON]): 设备信息。
 
-            - name（str，优惠名称）
-            - description（str，优惠说明）
-            - amount（int，优惠金额）
-            - count（int，优惠数量）
+                - start_device_id（str，服务开始的设备ID）
+                - end_device_id（str，服务结束的设备ID）
+                - materiel_no（str，物料URL）
 
-        :type post_discounts: Optional[list]
-        :param total_amount: 总金额，单位为分。
-        :type total_amount: int
-        :param reason: 修改原因。
-        :type reason: str
-        :param device: 设备信息。
+        Returns:
+            UpdateAmountResponse: 包含 out_order_no、service_id、mch_id、service_introduction 等字段。
 
-            - start_device_id（str，服务开始的设备ID）
-            - end_device_id（str，服务结束的设备ID）
-            - materiel_no（str，物料URL）
-
-        :type device: Optional[JSON]
-        :returns: UpdateAmountResponse 对象，包含 out_order_no、service_id、mch_id、service_introduction 等字段。
-        :rtype: UpdateAmountResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4012587957.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012587957.md
         """
         return self._request(
             "POST",
@@ -365,25 +335,23 @@ class ServiceOrderAPI(PayResource):
     def sync(
         self, *, out_order_no: str, service_id: str, scene_type: str, detail: JSON
     ) -> SyncResponse:
-        """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/sync
+        """接口英文名：POST /v3/payscore/serviceorder/{out_order_no}/sync.
 
         该接口用于同步订单状态。
 
-        :param out_order_no: 商户服务订单号。
-        :type out_order_no: str
-        :param service_id: 服务ID。
-        :type service_id: str
-        :param scene_type: 场景类型。
-        :type scene_type: str
-        :param detail: 内容信息详情。
+        Args:
+            out_order_no (str): 商户服务订单号。
+            service_id (str): 服务ID。
+            scene_type (str): 场景类型。
+            detail (JSON): 内容信息详情。
 
-            - paid_time（str，收款成功时间）
+                - paid_time（str，收款成功时间）
 
-        :type detail: JSON
-        :returns: SyncResponse 对象，包含 out_order_no、service_id、mch_id、service_introduction 等字段。
-        :rtype: SyncResponse
+        Returns:
+            SyncResponse: 包含 out_order_no、service_id、mch_id、service_introduction 等字段。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012587962.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012587962.md
         """
         return self._request(
             "POST",

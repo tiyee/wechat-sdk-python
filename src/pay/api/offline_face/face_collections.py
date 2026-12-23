@@ -1,3 +1,5 @@
+"""微信支付线下刷脸收款接口."""
+
 from typing import Optional
 
 from ....core.request import parse_query, validate_request
@@ -11,18 +13,22 @@ from ...models.offline_face.face_collections import (
 
 
 class FaceCollectionsAPI(PayResource):
+    """微信支付线下刷脸收款接口."""
+
     @validate_request
     def get_collection(self, *, collection_id: str) -> GetCollectionResponse:
-        """接口英文名：GET /v3/offlineface/face-collections/{collection_id}
+        """接口英文名：GET /v3/offlineface/face-collections/{collection_id}.
 
         该接口用于查询人脸重采请求。
 
-        :param collection_id: 重采ID。
-        :type collection_id: str
-        :returns: GetCollectionResponse 对象，包含 collection_id、user_id、organization_id、collection_state 等字段。
-        :rtype: GetCollectionResponse
+        Args:
+            collection_id (str): 重采ID。
 
-        https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
+        Returns:
+            GetCollectionResponse: 包含 collection_id、user_id、organization_id、collection_state 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
         """
         return self._request(
             "GET",
@@ -38,20 +44,20 @@ class FaceCollectionsAPI(PayResource):
         offset: Optional[int] = None,
         limit: Optional[int] = None,
     ) -> GetCollectionsResponse:
-        """接口英文名：GET /v3/offlineface/face-collections
+        """接口英文名：GET /v3/offlineface/face-collections.
 
         该接口用于查询机构重采用户列表。
 
-        :param organization_id: 机构ID。
-        :type organization_id: str
-        :param offset: 列表偏移。
-        :type offset: Optional[int]
-        :param limit: 资源个数。
-        :type limit: Optional[int]
-        :returns: GetCollectionsResponse 对象中的 face_collections 表示重采列表。
-        :rtype: GetCollectionsResponse
+        Args:
+            organization_id (str): 机构ID。
+            offset (Optional[int]): 列表偏移。
+            limit (Optional[int]): 资源个数。
 
-        https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
+        Returns:
+            GetCollectionsResponse: face_collections 表示重采列表。
+
+        Notes:
+            https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
         """
         return self._request(
             "GET",

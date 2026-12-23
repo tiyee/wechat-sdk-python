@@ -1,4 +1,6 @@
 # Generated from src/work/api/meeting/meeting.py by tools/generate_aio_api.py.
+"""企业微信会议接口."""
+
 from typing import Optional
 
 from typing_extensions import Unpack
@@ -38,17 +40,21 @@ from .. import WorkAPI
 
 
 class MeetingAPI(WorkAPI):
+    """企业微信会议接口."""
+
     async def cancel(self, **fields: Unpack[CancelBody]) -> StatusResponse:
-        """接口英文名：cancel
+        """接口英文名：cancel.
 
         该接口用于取消预约会议。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CancelBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CancelBody]): 必填参数为 meeting_id。按 CancelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99048
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99048
         """
         return await self._arequest(
             "POST",
@@ -60,18 +66,20 @@ class MeetingAPI(WorkAPI):
     async def check_device_in_meeting(
         self, **fields: Unpack[CheckDeviceInMeetingBody]
     ) -> CheckDeviceInMeetingResponse:
-        """接口英文名：check_device_in_meeting
+        """接口英文名：check_device_in_meeting.
 
         该接口用于获取成员设备是否入会。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CheckDeviceInMeetingBody]
-        :returns: CheckDeviceInMeetingResponse 对象，保留微信返回的业务字段。
-        :rtype: CheckDeviceInMeetingResponse
+        Args:
+            **fields (Unpack[CheckDeviceInMeetingBody]): 必填参数为 user_id、meeting_id_list。按 CheckDeviceInMeetingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98165
+        Returns:
+            CheckDeviceInMeetingResponse: 包含 result_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98165
         """
         return await self._arequest(
             "POST",
@@ -82,16 +90,18 @@ class MeetingAPI(WorkAPI):
         )
 
     async def create(self, **fields: Unpack[CreateBody]) -> CreateResponse:
-        """接口英文名：create
+        """接口英文名：create.
 
         该接口用于创建预约会议。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateBody]
-        :returns: CreateResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateResponse
+        Args:
+            **fields (Unpack[CreateBody]): 必填参数为 admin_user_id、title。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99104
+        Returns:
+            CreateResponse: 包含 meeting_id、excess_users、meeting_code、meeting_link。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99104
         """
         return await self._arequest(
             "POST",
@@ -107,18 +117,20 @@ class MeetingAPI(WorkAPI):
     async def create_customer_short_url(
         self, **fields: Unpack[CreateCustomerShortUrlBody]
     ) -> CreateCustomerShortUrlResponse:
-        """接口英文名：create_customer_short_url
+        """接口英文名：create_customer_short_url.
 
         该接口用于创建用户专属参会链接。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateCustomerShortUrlBody]
-        :returns: CreateCustomerShortUrlResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateCustomerShortUrlResponse
+        Args:
+            **fields (Unpack[CreateCustomerShortUrlBody]): 必填参数为 meeting_id、customer_data。按 CreateCustomerShortUrlBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98818
+        Returns:
+            CreateCustomerShortUrlResponse: 包含 meeting_short_url_customer_data。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98818
         """
         return await self._arequest(
             "POST",
@@ -131,18 +143,20 @@ class MeetingAPI(WorkAPI):
     async def get_attendee_list(
         self, **fields: Unpack[GetAttendeeListBody]
     ) -> GetAttendeeListResponse:
-        """接口英文名：get_attendee_list
+        """接口英文名：get_attendee_list.
 
         该接口用于获取已参会成员列表。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAttendeeListBody]
-        :returns: GetAttendeeListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAttendeeListResponse
+        Args:
+            **fields (Unpack[GetAttendeeListBody]): 必填参数为 meeting_id。按 GetAttendeeListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98156
+        Returns:
+            GetAttendeeListResponse: 包含 has_more、next_cursor、attendees。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98156
         """
         return await self._arequest(
             "POST",
@@ -155,18 +169,20 @@ class MeetingAPI(WorkAPI):
     async def get_customer_short_url(
         self, **fields: Unpack[GetCustomerShortUrlBody]
     ) -> GetCustomerShortUrlResponse:
-        """接口英文名：get_customer_short_url
+        """接口英文名：get_customer_short_url.
 
         该接口用于获取用户专属参会链接。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetCustomerShortUrlBody]
-        :returns: GetCustomerShortUrlResponse 对象，保留微信返回的业务字段。
-        :rtype: GetCustomerShortUrlResponse
+        Args:
+            **fields (Unpack[GetCustomerShortUrlBody]): 必填参数为 meeting_id。按 GetCustomerShortUrlBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98819
+        Returns:
+            GetCustomerShortUrlResponse: 包含 meeting_short_url_customer_data_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98819
         """
         return await self._arequest(
             "POST",
@@ -177,18 +193,20 @@ class MeetingAPI(WorkAPI):
         )
 
     async def get_guests(self, **fields: Unpack[GetGuestsBody]) -> GetGuestsResponse:
-        """接口英文名：get_guests
+        """接口英文名：get_guests.
 
         该接口用于获取会议嘉宾列表。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetGuestsBody]
-        :returns: GetGuestsResponse 对象，保留微信返回的业务字段。
-        :rtype: GetGuestsResponse
+        Args:
+            **fields (Unpack[GetGuestsBody]): 必填参数为 meeting_id。按 GetGuestsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99039
+        Returns:
+            GetGuestsResponse: 包含 meeting_id、meeting_code、title、guests。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99039
         """
         return await self._arequest(
             "POST",
@@ -199,16 +217,18 @@ class MeetingAPI(WorkAPI):
         )
 
     async def get_info(self, **fields: Unpack[GetInfoBody]) -> GetInfoResponse:
-        """接口英文名：get_info
+        """接口英文名：get_info.
 
         该接口用于获取会议详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetInfoBody]
-        :returns: GetInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetInfoResponse
+        Args:
+            **fields (Unpack[GetInfoBody]): 按 GetInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99049
+        Returns:
+            GetInfoResponse: 包含 admin_user_id、title、meeting_start、meeting_duration 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99049
         """
         return await self._arequest(
             "POST",
@@ -222,18 +242,20 @@ class MeetingAPI(WorkAPI):
     async def get_invitees(
         self, **fields: Unpack[GetInviteesBody]
     ) -> GetInviteesResponse:
-        """接口英文名：get_invitees
+        """接口英文名：get_invitees.
 
         该接口用于获取会议受邀成员列表。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetInviteesBody]
-        :returns: GetInviteesResponse 对象，保留微信返回的业务字段。
-        :rtype: GetInviteesResponse
+        Args:
+            **fields (Unpack[GetInviteesBody]): 必填参数为 meeting_id。按 GetInviteesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98160
+        Returns:
+            GetInviteesResponse: 包含 has_more、next_cursor、invitees。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98160
         """
         return await self._arequest(
             "POST",
@@ -244,18 +266,20 @@ class MeetingAPI(WorkAPI):
         )
 
     async def get_quality(self, **fields: Unpack[GetQualityBody]) -> GetQualityResponse:
-        """接口英文名：get_quality
+        """接口英文名：get_quality.
 
         该接口用于获取会议健康度。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetQualityBody]
-        :returns: GetQualityResponse 对象，保留微信返回的业务字段。
-        :rtype: GetQualityResponse
+        Args:
+            **fields (Unpack[GetQualityBody]): 必填参数为 meeting_id、start_time。按 GetQualityBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98821
+        Returns:
+            GetQualityResponse: 包含 quality、audio_quality、video_quality、screen_share_quality 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98821
         """
         return await self._arequest(
             "POST",
@@ -271,20 +295,21 @@ class MeetingAPI(WorkAPI):
         cursort: Optional[str] = None,
         **fields: Unpack[GetRealTimeAttendeeListBody],
     ) -> GetRealTimeAttendeeListResponse:
-        """接口英文名：get_realtime_attendee_list
+        """接口英文名：get_realtime_attendee_list.
 
         该接口用于获取实时会中成员列表。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param cursort: 兼容旧版 SDK 的分页游标参数，等同于 cursor。
-        :type cursort: Optional[str]
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetRealTimeAttendeeListBody]
-        :returns: GetRealTimeAttendeeListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRealTimeAttendeeListResponse
+        Args:
+            cursort (Optional[str]): 兼容旧版 SDK 的分页游标参数，等同于 cursor。
+            **fields (Unpack[GetRealTimeAttendeeListBody]): 必填参数为 meeting_id。按 GetRealTimeAttendeeListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98157
+        Returns:
+            GetRealTimeAttendeeListResponse: 包含 status、has_more、next_cursor、attendees。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98157
         """
         if cursort is not None:
             if "cursor" in fields and fields["cursor"] != cursort:
@@ -301,16 +326,18 @@ class MeetingAPI(WorkAPI):
     async def get_user_meeting_id(
         self, **fields: Unpack[GetUserMeetingIdBody]
     ) -> GetUserMeetingIdResponse:
-        """接口英文名：get_user_meetingid
+        """接口英文名：get_user_meetingid.
 
         该接口用于获取成员会议ID列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserMeetingIdBody]
-        :returns: GetUserMeetingIdResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserMeetingIdResponse
+        Args:
+            **fields (Unpack[GetUserMeetingIdBody]): 必填参数为 user_id。按 GetUserMeetingIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99050
+        Returns:
+            GetUserMeetingIdResponse: 包含 next_cursor、meeting_id_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99050
         """
         return await self._arequest(
             "POST",
@@ -320,18 +347,20 @@ class MeetingAPI(WorkAPI):
         )
 
     async def set_guests(self, **fields: Unpack[SetGuestsBody]) -> StatusResponse:
-        """接口英文名：set_guests
+        """接口英文名：set_guests.
 
         该接口用于更新会议嘉宾列表。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetGuestsBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetGuestsBody]): 必填参数为 meeting_id、guests。按 SetGuestsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99040
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99040
         """
         return await self._arequest(
             "POST",
@@ -342,18 +371,20 @@ class MeetingAPI(WorkAPI):
         )
 
     async def set_invitees(self, **fields: Unpack[SetInviteesBody]) -> StatusResponse:
-        """接口英文名：set_invitees
+        """接口英文名：set_invitees.
 
         该接口用于更新会议受邀成员列表。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetInviteesBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetInviteesBody]): 必填参数为 meeting_id。按 SetInviteesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98162
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98162
         """
         return await self._arequest(
             "POST",
@@ -364,16 +395,18 @@ class MeetingAPI(WorkAPI):
         )
 
     async def update(self, **fields: Unpack[UpdateBody]) -> UpdateResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于修改预约会议。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: UpdateResponse 对象，保留微信返回的业务字段。
-        :rtype: UpdateResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 meeting_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99047
+        Returns:
+            UpdateResponse: 包含 excess_users。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99047
         """
         return await self._arequest(
             "POST",

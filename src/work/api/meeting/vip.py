@@ -1,3 +1,5 @@
+"""企业微信会议高级功能账号接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -18,21 +20,25 @@ from .. import WorkAPI
 
 
 class VipAPI(WorkAPI):
+    """企业微信会议高级功能账号接口."""
+
     def batch_add_job_result(
         self, **fields: Unpack[BatchAddJobResultBody]
     ) -> BatchAddJobResultResponse:
-        """接口英文名：batch_add_job_result
+        """接口英文名：batch_add_job_result.
 
         该接口用于查询分配高级功能账号结果。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchAddJobResultBody]
-        :returns: BatchAddJobResultResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchAddJobResultResponse
+        Args:
+            **fields (Unpack[BatchAddJobResultBody]): 必填参数为 job_id。按 BatchAddJobResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99508
+        Returns:
+            BatchAddJobResultResponse: 包含 job_result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99508
         """
         return self._request(
             "POST",
@@ -45,18 +51,20 @@ class VipAPI(WorkAPI):
     def batch_del_job_result(
         self, **fields: Unpack[BatchDelJobResultBody]
     ) -> BatchDelJobResultResponse:
-        """接口英文名：batch_del_job_result
+        """接口英文名：batch_del_job_result.
 
         该接口用于查询取消高级功能账号结果。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchDelJobResultBody]
-        :returns: BatchDelJobResultResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchDelJobResultResponse
+        Args:
+            **fields (Unpack[BatchDelJobResultBody]): 必填参数为 job_id。按 BatchDelJobResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99509
+        Returns:
+            BatchDelJobResultResponse: 包含 job_result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99509
         """
         return self._request(
             "POST",
@@ -67,18 +75,20 @@ class VipAPI(WorkAPI):
         )
 
     def list(self, **fields: Unpack[ListBody]) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取高级功能账号列表。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListBody]
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99510
+        Returns:
+            ListResponse: 包含 has_more、next_cursor、user_id_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99510
         """
         return self._request(
             "POST",
@@ -91,18 +101,20 @@ class VipAPI(WorkAPI):
     def submit_batch_add_job(
         self, **fields: Unpack[SubmitBatchAddJobBody]
     ) -> SubmitBatchAddJobResponse:
-        """接口英文名：submit_batch_add_job
+        """接口英文名：submit_batch_add_job.
 
         该接口用于提交批量分配会议高级功能账号的任务。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SubmitBatchAddJobBody]
-        :returns: SubmitBatchAddJobResponse 对象，job_id 标识已受理的任务。用 batch_add_job_result 查询处理结果。
-        :rtype: SubmitBatchAddJobResponse
+        Args:
+            **fields (Unpack[SubmitBatchAddJobBody]): 必填参数为 user_id_list。按 SubmitBatchAddJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99508
+        Returns:
+            SubmitBatchAddJobResponse: job_id 标识已受理的任务。用 batch_add_job_result 查询处理结果。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99508
         """
         return self._request(
             "POST",
@@ -115,18 +127,20 @@ class VipAPI(WorkAPI):
     def submit_batch_del_job(
         self, **fields: Unpack[SubmitBatchDelJobBody]
     ) -> SubmitBatchDelJobResponse:
-        """接口英文名：submit_batch_del_job
+        """接口英文名：submit_batch_del_job.
 
         该接口用于提交批量取消会议高级功能账号的任务。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SubmitBatchDelJobBody]
-        :returns: SubmitBatchDelJobResponse 对象，job_id 标识已受理的任务。用 batch_del_job_result 查询处理结果。
-        :rtype: SubmitBatchDelJobResponse
+        Args:
+            **fields (Unpack[SubmitBatchDelJobBody]): 必填参数为 user_id_list。按 SubmitBatchDelJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99509
+        Returns:
+            SubmitBatchDelJobResponse: job_id 标识已受理的任务。用 batch_del_job_result 查询处理结果。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99509
         """
         return self._request(
             "POST",

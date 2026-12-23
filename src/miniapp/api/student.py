@@ -1,3 +1,5 @@
+"""小程序学生身份接口."""
+
 from ...core.request import renamed_keywords, validate_request
 from ...core.responses import response_parser
 from ..base_api import MiniAppAPI
@@ -8,26 +10,29 @@ from ..models.student import (
 
 
 class StudentAPI(MiniAppAPI):
+    """小程序学生身份接口."""
+
     @renamed_keywords(openid="open_id", wx_studentcheck_code="wx_student_check_code")
     @validate_request
     def quick_check_student_identity(
         self, open_id: str, wx_student_check_code: str
     ) -> QuickCheckStudentIdentityResponse:
-        """接口英文名：quickCheckStudentIdentity
+        """接口英文名：quickCheckStudentIdentity.
 
         该接口用于使用授权查询码核验用户的学生身份。
 
-        :param open_id: 用户在业务方下的openid。
-        :type open_id: str
-        :param wx_student_check_code: 用户授权查询code。
-        :type wx_student_check_code: str
-        :returns: QuickCheckStudentIdentityResponse 对象，包含 bind_status、is_student。
-        :rtype: QuickCheckStudentIdentityResponse
+        Args:
+            open_id (str): 用户在业务方下的openid。
+            wx_student_check_code (str): 用户授权查询code。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/student/api_quickcheckstudentidentity.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/student/api_quickcheckstudentidentity.md
+        Returns:
+            QuickCheckStudentIdentityResponse: 包含 bind_status、is_student。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/student/api_quickcheckstudentidentity.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/student/api_quickcheckstudentidentity.md
         """
         return self._request(
             "POST",

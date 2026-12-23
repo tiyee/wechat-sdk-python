@@ -1,3 +1,5 @@
+"""微信支付分账账单接口."""
+
 from typing import Optional
 
 from ....core.request import parse_query, validate_request
@@ -10,22 +12,25 @@ from ...models.profit_sharing.bills import (
 
 
 class BillsAPI(PayResource):
+    """微信支付分账账单接口."""
+
     @validate_request
     def get_bill(
         self, *, bill_date: str, tar_type: Optional[str] = None
     ) -> GetBillResponse:
-        """接口英文名：GET /v3/profitsharing/bills
+        """接口英文名：GET /v3/profitsharing/bills.
 
         该接口用于申请分账账单。
 
-        :param bill_date: 账单日期。
-        :type bill_date: str
-        :param tar_type: 压缩类型。
-        :type tar_type: Optional[str]
-        :returns: GetBillResponse 对象，包含 hash_type、hash_value、download_url。
-        :rtype: GetBillResponse
+        Args:
+            bill_date (str): 账单日期。
+            tar_type (Optional[str]): 压缩类型。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012529628.md
+        Returns:
+            GetBillResponse: 包含 hash_type、hash_value、download_url。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012529628.md
         """
         return self._request(
             "GET",

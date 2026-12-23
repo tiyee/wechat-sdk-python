@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/virtual_payment/settlement.py by tools/generate_aio_api.py.
+"""小程序虚拟支付结算接口."""
+
 from typing import Optional
 
 from ....core.models import StatusResponse
@@ -22,6 +24,8 @@ from ._base import VirtualPaymentGroupAPI
 
 
 class SettlementAPI(VirtualPaymentGroupAPI):
+    """小程序虚拟支付结算接口."""
+
     @validate_request
     async def bind_transfer_account(
         self,
@@ -30,23 +34,23 @@ class SettlementAPI(VirtualPaymentGroupAPI):
         transfer_account_org_name: Optional[str] = None,
         env: Optional[int] = None,
     ) -> StatusResponse:
-        """接口英文名：bind_transfer_accout
+        """接口英文名：bind_transfer_accout.
 
         该接口用于绑定广告金充值账户。
 
-        :param transfer_account_uid: 充值账户 uid。
-        :type transfer_account_uid: Optional[int]
-        :param transfer_account_org_name: 充值账户主体名称。
-        :type transfer_account_org_name: Optional[str]
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: Optional[int]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            transfer_account_uid (Optional[int]): 充值账户 uid。
+            transfer_account_org_name (Optional[str]): 充值账户主体名称。
+            env (Optional[int]): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_bind_transfer_accout.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_bind_transfer_accout.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_bind_transfer_accout.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_bind_transfer_accout.md
         """
         return await self._arequest(
             "POST",
@@ -68,25 +72,24 @@ class SettlementAPI(VirtualPaymentGroupAPI):
         withdraw_amount: Optional[str] = None,
         pay_sig: Optional[str] = None,
     ) -> CreateWithdrawOrderResponse:
-        """接口英文名：create_withdraw_order
+        """接口英文名：create_withdraw_order.
 
         该接口用于创建提现单。
 
-        :param withdraw_no: 提现单单号，长度为[8,32]，字符只允许使用字母、数字、'_'、'-'。
-        :type withdraw_no: str
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: int
-        :param withdraw_amount: 提现的金额，单位元，例如提现1分钱请使用0.01，允许不传，不传的情况下表示全额提现。
-        :type withdraw_amount: Optional[str]
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: CreateWithdrawOrderResponse 对象，包含 withdraw_no、wx_withdraw_no。
-        :rtype: CreateWithdrawOrderResponse
+        Args:
+            withdraw_no (str): 提现单单号，长度为[8,32]，字符只允许使用字母、数字、'_'、'-'。
+            env (int): 0-正式环境 1-沙箱环境。
+            withdraw_amount (Optional[str]): 提现的金额，单位元，例如提现1分钱请使用0.01，允许不传，不传的情况下表示全额提现。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_create_withdraw_order.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_create_withdraw_order.md
+        Returns:
+            CreateWithdrawOrderResponse: 包含 withdraw_no、wx_withdraw_no。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_create_withdraw_order.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_create_withdraw_order.md
         """
         return await self._xpay(
             "/xpay/create_withdraw_order",
@@ -104,21 +107,22 @@ class SettlementAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> QueryBizBalanceResponse:
-        """接口英文名：query_biz_balance
+        """接口英文名：query_biz_balance.
 
         该接口用于查询商家账户可提现余额。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: QueryBizBalanceResponse 对象中的 balance_available 表示可提现余额。
-        :rtype: QueryBizBalanceResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_biz_balance.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_biz_balance.md
+        Returns:
+            QueryBizBalanceResponse: balance_available 表示可提现余额。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_biz_balance.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_biz_balance.md
         """
         return await self._xpay(
             "/xpay/query_biz_balance",
@@ -129,19 +133,21 @@ class SettlementAPI(VirtualPaymentGroupAPI):
 
     @validate_request
     async def query_transfer_account(self, env: int) -> QueryTransferAccountResponse:
-        """接口英文名：query_transfer_account
+        """接口英文名：query_transfer_account.
 
         该接口用于查询广告金充值账户。
 
-        :param env: 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
-        :type env: int
-        :returns: QueryTransferAccountResponse 对象中的 acct_list 表示广告金充值账户列表。
-        :rtype: QueryTransferAccountResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境（仅作为签名校验，查询的结果都是正式环境的）。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_transfer_account.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_transfer_account.md
+        Returns:
+            QueryTransferAccountResponse: acct_list 表示广告金充值账户列表。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_transfer_account.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_transfer_account.md
         """
         return await self._arequest(
             "POST",
@@ -158,23 +164,23 @@ class SettlementAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> QueryWithdrawOrderResponse:
-        """接口英文名：query_withdraw_order
+        """接口英文名：query_withdraw_order.
 
         该接口用于查询提现单。
 
-        :param withdraw_no: 提现单单号。
-        :type withdraw_no: str
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: int
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: QueryWithdrawOrderResponse 对象，包含 withdraw_no、status、withdraw_amount、wx_withdraw_no 等字段。
-        :rtype: QueryWithdrawOrderResponse
+        Args:
+            withdraw_no (str): 提现单单号。
+            env (int): 0-正式环境 1-沙箱环境。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_withdraw_order.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_withdraw_order.md
+        Returns:
+            QueryWithdrawOrderResponse: 包含 withdraw_no、status、withdraw_amount、wx_withdraw_no 等字段。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_withdraw_order.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_withdraw_order.md
         """
         return await self._xpay(
             "/xpay/query_withdraw_order",

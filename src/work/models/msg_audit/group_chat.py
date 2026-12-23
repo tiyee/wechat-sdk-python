@@ -1,3 +1,5 @@
+"""企业微信会话存档内部群的数据模型."""
+
 from typing import Annotated
 
 from pydantic import Field
@@ -7,13 +9,25 @@ from ....core.models import JSONValue, StatusResponse
 
 
 class GetBody(TypedDict, total=False):
-    """获取会话内容存档内部群信息的 JSON 业务字段。"""
+    """获取会话内容存档内部群信息的 JSON 业务字段.
+
+    Attributes:
+        room_id: 房间 ID。协议字段为 roomid。
+    """
 
     room_id: Required[Annotated[str, Field(alias="roomid")]]
 
 
 class GetResponse(StatusResponse):
-    """获取会话内容存档内部群信息的返回字段。"""
+    """获取会话内容存档内部群信息的返回字段.
+
+    Attributes:
+        room_name: roomid对应的群名称。协议字段为 roomname。
+        creator: roomid对应的群创建者，userid。
+        room_create_time: roomid对应的群创建时间。
+        notice: roomid对应的群公告。
+        members: roomid对应的群成员列表。
+    """
 
     room_name: JSONValue = Field(
         None, alias="roomname", description="roomid对应的群名称"

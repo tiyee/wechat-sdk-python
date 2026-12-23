@@ -1,3 +1,5 @@
+"""微信小店达人基础服务的数据模型."""
+
 from ....core.models import AccessTokenResponse as AccessTokenResponse
 from ....core.models import StatusResponse as StatusResponse
 from ....core.models.account import ApiQuotaResponse as ApiQuotaResponse

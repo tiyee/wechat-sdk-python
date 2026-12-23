@@ -1,3 +1,5 @@
+"""小程序虚拟支付订单接口."""
+
 from typing import Optional
 
 from ....core.models import StatusResponse
@@ -32,6 +34,8 @@ from ._base import VirtualPaymentGroupAPI
 
 
 class OrdersAPI(VirtualPaymentGroupAPI):
+    """小程序虚拟支付订单接口."""
+
     @renamed_keywords(openid="open_id")
     @validate_request
     def cancel_currency_pay(
@@ -47,35 +51,29 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         pay_sig: Optional[str] = None,
         session_key: Optional[str] = None,
     ) -> CancelCurrencyPayResponse:
-        """接口英文名：cancel_currency_pay
+        """接口英文名：cancel_currency_pay.
 
         该接口用于代币支付退款。
 
-        :param open_id: 用户的openid。
-        :type open_id: str
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: int
-        :param user_ip: 用户ip，例如1.1.1.1。
-        :type user_ip: str
-        :param pay_order_id: 代币支付(调用currency_pay接口时)时传的order_id。
-        :type pay_order_id: str
-        :param order_id: 本次退款单的单号。
-        :type order_id: str
-        :param amount: 退款金额。
-        :type amount: int
-        :param signature: 用户态签名。
-        :type signature: Optional[str]
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :param session_key: 当前用户会话密钥。
-        :type session_key: Optional[str]
-        :returns: CancelCurrencyPayResponse 对象中的 order_id 表示退款订单号。
-        :rtype: CancelCurrencyPayResponse
+        Args:
+            open_id (str): 用户的openid。
+            env (int): 0-正式环境 1-沙箱环境。
+            user_ip (str): 用户ip，例如1.1.1.1。
+            pay_order_id (str): 代币支付(调用currency_pay接口时)时传的order_id。
+            order_id (str): 本次退款单的单号。
+            amount (int): 退款金额。
+            signature (Optional[str]): 用户态签名。
+            pay_sig (Optional[str]): 支付签名。
+            session_key (Optional[str]): 当前用户会话密钥。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_cancel_currency_pay.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_cancel_currency_pay.md
+        Returns:
+            CancelCurrencyPayResponse: order_id 表示退款订单号。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_cancel_currency_pay.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_cancel_currency_pay.md
         """
         return self._xpay(
             "/xpay/cancel_currency_pay",
@@ -111,37 +109,30 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         remark: Optional[str] = None,
         session_key: Optional[str] = None,
     ) -> CurrencyPayResponse:
-        """接口英文名：currency_pay
+        """接口英文名：currency_pay.
 
         该接口用于扣减代币。
 
-        :param signature: 用户态签名。
-        :type signature: Optional[str]
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :param open_id: 用户的openid。
-        :type open_id: Optional[str]
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: Optional[int]
-        :param user_ip: 用户ip，例如:1.1.1.1。
-        :type user_ip: Optional[str]
-        :param amount: 支付的代币数量。
-        :type amount: Optional[int]
-        :param order_id: 订单号。
-        :type order_id: Optional[str]
-        :param pay_item: 物品信息。
-        :type pay_item: Optional[str]
-        :param remark: 备注。
-        :type remark: Optional[str]
-        :param session_key: 当前用户会话密钥。
-        :type session_key: Optional[str]
-        :returns: CurrencyPayResponse 对象，包含 order_id、balance、used_present_amount。
-        :rtype: CurrencyPayResponse
+        Args:
+            signature (Optional[str]): 用户态签名。
+            pay_sig (Optional[str]): 支付签名。
+            open_id (Optional[str]): 用户的openid。
+            env (Optional[int]): 0-正式环境 1-沙箱环境。
+            user_ip (Optional[str]): 用户ip，例如:1.1.1.1。
+            amount (Optional[int]): 支付的代币数量。
+            order_id (Optional[str]): 订单号。
+            pay_item (Optional[str]): 物品信息。
+            remark (Optional[str]): 备注。
+            session_key (Optional[str]): 当前用户会话密钥。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_currency_pay.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_currency_pay.md
+        Returns:
+            CurrencyPayResponse: 包含 order_id、balance、used_present_amount。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_currency_pay.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_currency_pay.md
         """
         return self._xpay(
             "/xpay/currency_pay",
@@ -170,23 +161,23 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         order_id: Optional[str] = None,
         wx_order_id: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：notify_provide_goods
+        """接口英文名：notify_provide_goods.
 
         该接口用于通知已发货完成。
 
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: int
-        :param order_id: 下单时传的单号。
-        :type order_id: Optional[str]
-        :param wx_order_id: 微信内部单号(与order_id二选一)。
-        :type wx_order_id: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            env (int): 0-正式环境 1-沙箱环境。
+            order_id (Optional[str]): 下单时传的单号。
+            wx_order_id (Optional[str]): 微信内部单号(与order_id二选一)。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_notify_provide_goods.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_notify_provide_goods.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_notify_provide_goods.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_notify_provide_goods.md
         """
         return self._request(
             "POST",
@@ -208,27 +199,25 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> PresentCurrencyResponse:
-        """接口英文名：present_currency
+        """接口英文名：present_currency.
 
         该接口用于代币赠送。
 
-        :param open_id: 用户的openid。
-        :type open_id: str
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: int
-        :param order_id: 赠送单号。
-        :type order_id: str
-        :param amount: 赠送金额。
-        :type amount: int
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: PresentCurrencyResponse 对象，包含 balance、order_id、present_balance。
-        :rtype: PresentCurrencyResponse
+        Args:
+            open_id (str): 用户的openid。
+            env (int): 0-正式环境 1-沙箱环境。
+            order_id (str): 赠送单号。
+            amount (int): 赠送金额。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_present_currency.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_present_currency.md
+        Returns:
+            PresentCurrencyResponse: 包含 balance、order_id、present_balance。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_present_currency.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_present_currency.md
         """
         return self._xpay(
             "/xpay/present_currency",
@@ -250,27 +239,25 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         order_id: Optional[str] = None,
         wx_order_id: Optional[str] = None,
     ) -> QueryOrderResponse:
-        """接口英文名：query_order
+        """接口英文名：query_order.
 
         该接口用于查询创建的订单。
 
-        :param open_id: 用户的openid。
-        :type open_id: str
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: int
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :param order_id: 创建的订单号。
-        :type order_id: Optional[str]
-        :param wx_order_id: 微信内部单号(与order_id二选一)。
-        :type wx_order_id: Optional[str]
-        :returns: QueryOrderResponse 对象中的 order 表示订单信息。
-        :rtype: QueryOrderResponse
+        Args:
+            open_id (str): 用户的openid。
+            env (int): 0-正式环境 1-沙箱环境。
+            pay_sig (Optional[str]): 支付签名。
+            order_id (Optional[str]): 创建的订单号。
+            wx_order_id (Optional[str]): 微信内部单号(与order_id二选一)。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_order.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_order.md
+        Returns:
+            QueryOrderResponse: order 表示订单信息。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_order.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_order.md
         """
         return self._xpay(
             "/xpay/query_order",
@@ -288,21 +275,22 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         *,
         pay_sig: Optional[str] = None,
     ) -> QueryOrderIdByIosOrderResponse:
-        """接口英文名：query_order_id_by_ios_order
+        """接口英文名：query_order_id_by_ios_order.
 
         该接口用于查询苹果订单对应单号。
 
-        :param ios_order_id: ios 订单侧订单号。
-        :type ios_order_id: str
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :returns: QueryOrderIdByIosOrderResponse 对象中的 order_info_list 表示查询到的订单列表，可能为空数组。
-        :rtype: QueryOrderIdByIosOrderResponse
+        Args:
+            ios_order_id (str): ios 订单侧订单号。
+            pay_sig (Optional[str]): 支付签名。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_order_id_by_ios_order.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_order_id_by_ios_order.md
+        Returns:
+            QueryOrderIdByIosOrderResponse: order_info_list 表示查询到的订单列表，可能为空数组。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_order_id_by_ios_order.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_order_id_by_ios_order.md
         """
         return self._xpay(
             "/xpay/query_order_id_by_ios_order",
@@ -323,29 +311,26 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         pay_sig: Optional[str] = None,
         session_key: Optional[str] = None,
     ) -> QueryUserBalanceResponse:
-        """接口英文名：query_user_balance
+        """接口英文名：query_user_balance.
 
         该接口用于查询代币余额。
 
-        :param open_id: 用户的openid。
-        :type open_id: str
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: int
-        :param user_ip: 用户ip，例如:1.1.1.1。
-        :type user_ip: str
-        :param signature: 用户态签名。
-        :type signature: Optional[str]
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :param session_key: 当前用户会话密钥。
-        :type session_key: Optional[str]
-        :returns: QueryUserBalanceResponse 对象，包含 balance、present_balance、sum_save、sum_present 等字段。
-        :rtype: QueryUserBalanceResponse
+        Args:
+            open_id (str): 用户的openid。
+            env (int): 0-正式环境 1-沙箱环境。
+            user_ip (str): 用户ip，例如:1.1.1.1。
+            signature (Optional[str]): 用户态签名。
+            pay_sig (Optional[str]): 支付签名。
+            session_key (Optional[str]): 当前用户会话密钥。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_user_balance.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_user_balance.md
+        Returns:
+            QueryUserBalanceResponse: 包含 balance、present_balance、sum_save、sum_present 等字段。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_user_balance.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_query_user_balance.md
         """
         return self._xpay(
             "/xpay/query_user_balance",
@@ -377,39 +362,31 @@ class OrdersAPI(VirtualPaymentGroupAPI):
         order_id: Optional[str] = None,
         wx_order_id: Optional[str] = None,
     ) -> RefundOrderResponse:
-        """接口英文名：refund_order
+        """接口英文名：refund_order.
 
         该接口用于启动订单退款任务。
 
-        :param open_id: 下单时的用户openid。
-        :type open_id: str
-        :param refund_order_id: 本次退款时需要传的单号，长度为[8,32]，字符只允许使用字母、数字、'_'、'-'。
-        :type refund_order_id: str
-        :param left_fee: 当前单剩余可退金额，单位分，可以通过调用query_order接口查到。
-        :type left_fee: int
-        :param refund_fee: 本次退款金额（分），必须大于 0 且不超过 left_fee。
-        :type refund_fee: int
-        :param biz_meta: 商家自定义数据，传入后可在query_order接口查询时原样返回，长度需要[0,1024]。
-        :type biz_meta: str
-        :param refund_reason: 退款原因：0 暂无描述，1 产品问题，2 售后问题，3 用户意愿，4 价格问题，5 其他。
-        :type refund_reason: str
-        :param req_from: 退款来源，当前仅支持以下值 1-人工客服退款，即用户电话给客服，由客服发起退款流程 2-用户自己发起退款流程 3-其它。
-        :type req_from: str
-        :param env: 0-正式环境 1-沙箱环境。
-        :type env: int
-        :param pay_sig: 支付签名。
-        :type pay_sig: Optional[str]
-        :param order_id: 下单时的单号，即jsapi接口传入的OutTradeNo，与wx_order_id字段二选一。
-        :type order_id: Optional[str]
-        :param wx_order_id: 支付单对应的微信侧单号，与order_id字段二选一。
-        :type wx_order_id: Optional[str]
-        :returns: RefundOrderResponse 对象，包含 refund_order_id、refund_wx_order_id、pay_order_id、pay_wx_order_id。
-        :rtype: RefundOrderResponse
+        Args:
+            open_id (str): 下单时的用户openid。
+            refund_order_id (str): 本次退款时需要传的单号，长度为[8,32]，字符只允许使用字母、数字、'_'、'-'。
+            left_fee (int): 当前单剩余可退金额，单位分，可以通过调用query_order接口查到。
+            refund_fee (int): 本次退款金额（分），必须大于 0 且不超过 left_fee。
+            biz_meta (str): 商家自定义数据，传入后可在query_order接口查询时原样返回，长度需要[0,1024]。
+            refund_reason (str): 退款原因：0 暂无描述，1 产品问题，2 售后问题，3 用户意愿，4 价格问题，5 其他。
+            req_from (str): 退款来源，当前仅支持以下值 1-人工客服退款，即用户电话给客服，由客服发起退款流程 2-用户自己发起退款流程 3-其它。
+            env (int): 0-正式环境 1-沙箱环境。
+            pay_sig (Optional[str]): 支付签名。
+            order_id (Optional[str]): 下单时的单号，即jsapi接口传入的OutTradeNo，与wx_order_id字段二选一。
+            wx_order_id (Optional[str]): 支付单对应的微信侧单号，与order_id字段二选一。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_refund_order.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_refund_order.md
+        Returns:
+            RefundOrderResponse: 包含 refund_order_id、refund_wx_order_id、pay_order_id、pay_wx_order_id。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_refund_order.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/VirtualPayment/api_refund_order.md
         """
         return self._xpay(
             "/xpay/refund_order",

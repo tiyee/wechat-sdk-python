@@ -1,4 +1,4 @@
-"""微信公众号 open_poc/image 接口。"""
+"""公众号开放能力图片接口."""
 
 from typing import Optional
 
@@ -13,6 +13,8 @@ from ...models.open_poc.image import (
 
 
 class ImageAPI(OfficialAccountAPI):
+    """公众号开放能力图片接口."""
+
     @validate_request
     def img_ai_crop(
         self,
@@ -21,24 +23,24 @@ class ImageAPI(OfficialAccountAPI):
         img: Optional[File] = None,
         ratios: Optional[str] = None,
     ) -> ImgAiCropResponse:
-        """接口英文名：imgAiCrop
+        """接口英文名：imgAiCrop.
 
         该接口用于识别图片主体并获取建议的裁剪区域。
 
-        :param img_url: 要检测的图片 url，传这个则不用传 img 参数。
-        :type img_url: Optional[str]
-        :param img: 图片文件，小于2M。
-        :type img: Optional[File]
-        :param ratios: 宽高比。
-        :type ratios: Optional[str]
-        :returns: ImgAiCropResponse 对象，包含 results、img_size。
-        :rtype: ImgAiCropResponse
+        Args:
+            img_url (Optional[str]): 要检测的图片 url，传这个则不用传 img 参数。
+            img (Optional[File]): 图片文件，小于2M。
+            ratios (Optional[str]): 宽高比。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgaicrop.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgaicrop.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/openpoc/image/api_imgaicrop.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/openpoc/image/api_imgaicrop.md
+        Returns:
+            ImgAiCropResponse: 包含 results、img_size。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgaicrop.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgaicrop.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/openpoc/image/api_imgaicrop.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/openpoc/image/api_imgaicrop.md
         """
         return self._image_request(
             "/cv/img/aicrop",
@@ -55,22 +57,23 @@ class ImageAPI(OfficialAccountAPI):
         img_url: Optional[str] = None,
         img: Optional[File] = None,
     ) -> ImgQrCodeResponse:
-        """接口英文名：imgQrcode
+        """接口英文名：imgQrcode.
 
         该接口用于识别图片中的二维码、条形码等编码并读取其内容。
 
-        :param img_url: 图片URL地址。
-        :type img_url: Optional[str]
-        :param img: 图片文件，限制小于 2 M。
-        :type img: Optional[File]
-        :returns: ImgQrCodeResponse 对象，包含 code_results、img_size。
-        :rtype: ImgQrCodeResponse
+        Args:
+            img_url (Optional[str]): 图片URL地址。
+            img (Optional[File]): 图片文件，限制小于 2 M。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgqrcode.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgqrcode.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/openpoc/image/api_imgqrcode.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/openpoc/image/api_imgqrcode.md
+        Returns:
+            ImgQrCodeResponse: 包含 code_results、img_size。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgqrcode.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/openpoc/image/api_imgqrcode.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/openpoc/image/api_imgqrcode.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/openpoc/image/api_imgqrcode.md
         """
         return self._image_request(
             "/cv/img/qrcode",

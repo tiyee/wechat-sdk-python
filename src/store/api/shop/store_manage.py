@@ -1,3 +1,5 @@
+"""微信小店店铺管理接口."""
+
 from typing import Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -15,16 +17,19 @@ from .._api import StoreAPI
 
 
 class StoreManageAPI(StoreAPI):
+    """微信小店店铺管理接口."""
+
     @validate_request
     def mmec_api_basic_info(self) -> MmecApiBasicInfoResponse:
-        """接口英文名：mmecapi_basicinfo
+        """接口英文名：mmecapi_basicinfo.
 
         该接口用于获取店铺基本信息。
 
-        :returns: MmecApiBasicInfoResponse 对象中的 info 表示店铺信息。
-        :rtype: MmecApiBasicInfoResponse
+        Returns:
+            MmecApiBasicInfoResponse: info 表示店铺信息。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_mmecapi_basicinfo.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_mmecapi_basicinfo.md
         """
         return self._request(
             "GET",
@@ -39,18 +44,19 @@ class StoreManageAPI(StoreAPI):
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
     ) -> GetShopH5UrlResponse:
-        """接口英文名：getshoph5url
+        """接口英文名：getshoph5url.
 
         该接口用于获取店铺H5链接。
 
-        :param wecom_corp_id: 小店通过关联账号绑定的企业微信id，获取方式见获取关联账号企微id。
-        :type wecom_corp_id: Optional[str]
-        :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员id，获取方式见获取关联账号企微id。
-        :type wecom_user_id: Optional[str]
-        :returns: GetShopH5UrlResponse 对象中的 shop_h5_url 表示店铺h5链接。
-        :rtype: GetShopH5UrlResponse
+        Args:
+            wecom_corp_id (Optional[str]): 小店通过关联账号绑定的企业微信id，获取方式见获取关联账号企微id。
+            wecom_user_id (Optional[str]): 小店通过关联账号绑定的企业微信下的成员id，获取方式见获取关联账号企微id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_getshoph5url.md
+        Returns:
+            GetShopH5UrlResponse: shop_h5_url 表示店铺h5链接。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_getshoph5url.md
         """
         return self._request(
             "POST",
@@ -70,20 +76,20 @@ class StoreManageAPI(StoreAPI):
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
     ) -> GetShopQrCodeResponse:
-        """接口英文名：getshopqrcode
+        """接口英文名：getshopqrcode.
 
         该接口用于获取店铺二维码。
 
-        :param qr_code_type: 二维码类型。
-        :type qr_code_type: int
-        :param wecom_corp_id: 小店通过关联账号绑定的企业微信id，获取方式见获取关联账号企微id。
-        :type wecom_corp_id: Optional[str]
-        :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员id，获取方式见获取关联账号企微id。
-        :type wecom_user_id: Optional[str]
-        :returns: GetShopQrCodeResponse 对象中的 shop_qr_code 表示店铺二维码链接。
-        :rtype: GetShopQrCodeResponse
+        Args:
+            qr_code_type (int): 二维码类型。
+            wecom_corp_id (Optional[str]): 小店通过关联账号绑定的企业微信id，获取方式见获取关联账号企微id。
+            wecom_user_id (Optional[str]): 小店通过关联账号绑定的企业微信下的成员id，获取方式见获取关联账号企微id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_getshopqrcode.md
+        Returns:
+            GetShopQrCodeResponse: shop_qr_code 表示店铺二维码链接。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_getshopqrcode.md
         """
         return self._request(
             "POST",
@@ -103,18 +109,19 @@ class StoreManageAPI(StoreAPI):
         wecom_corp_id: Optional[str] = None,
         wecom_user_id: Optional[str] = None,
     ) -> GetShopTagLinkResponse:
-        """接口英文名：getshoptaglink
+        """接口英文名：getshoptaglink.
 
         该接口用于获取店铺口令。
 
-        :param wecom_corp_id: 小店通过关联账号绑定的企业微信id，获取方式见获取关联账号企微id。
-        :type wecom_corp_id: Optional[str]
-        :param wecom_user_id: 小店通过关联账号绑定的企业微信下的成员id，获取方式见获取关联账号企微id。
-        :type wecom_user_id: Optional[str]
-        :returns: GetShopTagLinkResponse 对象中的 shop_tag_link 表示店铺微信口令。
-        :rtype: GetShopTagLinkResponse
+        Args:
+            wecom_corp_id (Optional[str]): 小店通过关联账号绑定的企业微信id，获取方式见获取关联账号企微id。
+            wecom_user_id (Optional[str]): 小店通过关联账号绑定的企业微信下的成员id，获取方式见获取关联账号企微id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_getshoptaglink.md
+        Returns:
+            GetShopTagLinkResponse: shop_tag_link 表示店铺微信口令。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/storemanage/api_getshoptaglink.md
         """
         return self._request(
             "POST",

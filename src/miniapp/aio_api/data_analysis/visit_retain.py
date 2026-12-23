@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/data_analysis/visit_retain.py by tools/generate_aio_api.py.
+"""小程序数据分析访问留存接口."""
+
 from ....core.request import validate_request
 from ....core.responses import response_parser
 from ...models.data_analysis.visit_retain import (
@@ -13,26 +15,29 @@ from .._base import MiniAppAPI
 
 
 class VisitRetainAPI(MiniAppAPI):
+    """小程序数据分析访问留存接口."""
+
     @validate_request
     async def get_daily_retain(
         self, begin_date: str, end_date: str
     ) -> GetDailyRetainResponse:
-        """接口英文名：getDailyRetain
+        """接口英文名：getDailyRetain.
 
         该接口用于获取用户访问小程序日留存。
 
-        :param begin_date: 开始日期。
-        :type begin_date: str
-        :param end_date: 结束日期，限定查询1天数据，允许设置的最大值为昨日。
-        :type end_date: str
-        :returns: GetDailyRetainResponse 对象，包含 ref_date、visit_uv_new、visit_uv。
-        :rtype: GetDailyRetainResponse
+        Args:
+            begin_date (str): 开始日期。
+            end_date (str): 结束日期，限定查询1天数据，允许设置的最大值为昨日。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getdailyretain.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getdailyretain.md
+        Returns:
+            GetDailyRetainResponse: 包含 ref_date、visit_uv_new、visit_uv。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getdailyretain.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getdailyretain.md
         """
         return await self._encryptable_request(
             "POST",
@@ -47,22 +52,23 @@ class VisitRetainAPI(MiniAppAPI):
     async def get_monthly_retain(
         self, begin_date: str, end_date: str
     ) -> GetMonthlyRetainResponse:
-        """接口英文名：getMonthlyRetain
+        """接口英文名：getMonthlyRetain.
 
         该接口用于获取用户访问小程序月留存。
 
-        :param begin_date: 开始日期，为自然月第一天。
-        :type begin_date: str
-        :param end_date: 结束日期，为自然月最后一天，限定查询一个月数据。
-        :type end_date: str
-        :returns: GetMonthlyRetainResponse 对象，包含 ref_date、visit_uv_new、visit_uv。
-        :rtype: GetMonthlyRetainResponse
+        Args:
+            begin_date (str): 开始日期，为自然月第一天。
+            end_date (str): 结束日期，为自然月最后一天，限定查询一个月数据。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getmonthlyretain.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getmonthlyretain.md
+        Returns:
+            GetMonthlyRetainResponse: 包含 ref_date、visit_uv_new、visit_uv。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getmonthlyretain.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getmonthlyretain.md
         """
         return await self._encryptable_request(
             "POST",
@@ -77,22 +83,23 @@ class VisitRetainAPI(MiniAppAPI):
     async def get_weekly_retain(
         self, begin_date: str, end_date: str
     ) -> GetWeeklyRetainResponse:
-        """接口英文名：getWeeklyRetain
+        """接口英文名：getWeeklyRetain.
 
         该接口用于获取用户访问小程序周留存。
 
-        :param begin_date: 开始日期，为周一日期。
-        :type begin_date: str
-        :param end_date: 结束日期，为周日日期，限定查询一周数据。
-        :type end_date: str
-        :returns: GetWeeklyRetainResponse 对象，包含 ref_date、visit_uv_new、visit_uv。
-        :rtype: GetWeeklyRetainResponse
+        Args:
+            begin_date (str): 开始日期，为周一日期。
+            end_date (str): 结束日期，为周日日期，限定查询一周数据。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getweeklyretain.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getweeklyretain.md
+        Returns:
+            GetWeeklyRetainResponse: 包含 ref_date、visit_uv_new、visit_uv。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getweeklyretain.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-retain/api_getweeklyretain.md
         """
         return await self._encryptable_request(
             "POST",

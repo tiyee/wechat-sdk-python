@@ -15,6 +15,15 @@ from .sign import decrypt_resource as decrypt_resource
 
 @dataclass(frozen=True)
 class _Scenario:
+    """微信支付通知的事件和商户标识约定.
+
+    Attributes:
+        events: 适用的事件类型。
+        original_types: 解密前标注的原始资源类型。
+        merchant_field: 用于核对商户身份的字段。
+        reference: 业务单据的关联字段。
+    """
+
     events: tuple
     original_types: tuple
     merchant_field: str
@@ -89,24 +98,26 @@ _SCENARIOS = {
 
 
 class Notifications(PayResource):
+    """解析和应答微信支付通知."""
+
     @validate_request
     def parse(
         self, headers: Mapping[str, str], body: bytes, *, scenario: str
     ) -> PaymentNotification:
-        """接口英文名：POST {notify_url}
+        """接口英文名：POST {notify_url}.
 
         该接口用于验签并解密微信支付向商户投递的业务通知。
 
-        :param headers: 微信回调请求的原始 HTTP 头。
-        :type headers: Mapping[str, str]
-        :param body: 原始通知报文字节。
-        :type body: bytes
-        :param scenario: 用于校验事件类型和商户标识的业务场景。
-        :type scenario: str
-        :returns: PaymentNotification 对象。验签后的通知信封，plaintext 为当前业务场景的解密数据。
-        :rtype: PaymentNotification
+        Args:
+            headers (Mapping[str, str]): 微信回调请求的原始 HTTP 头。
+            body (bytes): 原始通知报文字节。
+            scenario (str): 用于校验事件类型和商户标识的业务场景。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012075420.md
+        Returns:
+            PaymentNotification: 验签后的通知信封，plaintext 为当前业务场景的解密数据。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012075420.md
         """
         rule = _SCENARIOS[scenario]
         self.client.verify_signature(headers, body)
@@ -181,9 +192,21 @@ class Notifications(PayResource):
 
     @staticmethod
     def acknowledge() -> httpx.Response:
-        """Return success after the application commits its idempotent business update."""
+        """Return success after the application commits its idempotent business update.
+
+        Returns:
+            httpx.Response: 通知处理成功的 HTTP 响应。
+        """
         return httpx.Response(204)
 
     @staticmethod
     def reject(message: str) -> httpx.Response:
+        """生成支付通知处理失败的 HTTP 响应.
+
+        Args:
+            message (str): 消息内容。
+
+        Returns:
+            httpx.Response: 通知处理失败的 HTTP 响应。
+        """
         return httpx.Response(500, json={"code": "FAIL", "message": message})

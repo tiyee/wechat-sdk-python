@@ -1,4 +1,6 @@
 # Generated from src/pay/v2/api/download_fund_flow.py by tools/generate_aio_api.py.
+"""微信支付 V2 资金账单下载接口."""
+
 from typing import Any, Callable, Union, overload
 
 import httpx
@@ -10,6 +12,8 @@ from ..models.download_fund_flow import DownloadRequest
 
 
 class DownloadFundFlowAPI(V2Resource):
+    """微信支付 V2 资金账单下载接口."""
+
     @overload
     async def download(
         self,
@@ -55,20 +59,20 @@ class DownloadFundFlowAPI(V2Resource):
     async def download(
         self, *, bill_date: str, account_type: str, **options: Any
     ) -> Union[bytes, ResultT, DecodedT]:
-        """接口英文名：POST /pay/downloadfundflow
+        """接口英文名：POST /pay/downloadfundflow.
 
         该接口用于下载资金账单。
 
-        :param bill_date: 资金账单日期。
-        :type bill_date: str
-        :param account_type: 资金账户类型。
-        :type account_type: str
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回账单文件的原始字节。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[bytes, ResultT, DecodedT]
+        Args:
+            bill_date (str): 资金账单日期。
+            account_type (str): 资金账户类型。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011939779.md
+        Returns:
+            Union[bytes, ResultT, DecodedT]: 默认返回账单文件的原始字节。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011939779.md
         """
         return await self._call(
             "/pay/downloadfundflow",

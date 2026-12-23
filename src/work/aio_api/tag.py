@@ -1,4 +1,6 @@
 # Generated from src/work/api/tag.py by tools/generate_aio_api.py.
+"""企业微信标签接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -19,19 +21,23 @@ from . import WorkAPI
 
 
 class TagAPI(WorkAPI):
+    """企业微信标签接口."""
+
     async def add_tag_users(
         self, **fields: Unpack[AddTagUsersBody]
     ) -> TagUsersResponse:
-        """接口英文名：addtagusers
+        """接口英文名：addtagusers.
 
         该接口用于增加标签成员。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddTagUsersBody]
-        :returns: TagUsersResponse 对象，保留微信返回的业务字段。
-        :rtype: TagUsersResponse
+        Args:
+            **fields (Unpack[AddTagUsersBody]): 必填参数为 tag_id。按 AddTagUsersBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90214
+        Returns:
+            TagUsersResponse: 包含 invalid_list、invalid_party。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90214
         """
         return await self._arequest(
             "POST",
@@ -41,16 +47,18 @@ class TagAPI(WorkAPI):
         )
 
     async def create(self, **fields: Unpack[CreateBody]) -> CreateResponse:
-        """接口英文名：create
+        """接口英文名：create.
 
         该接口用于创建标签。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateBody]
-        :returns: CreateResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateResponse
+        Args:
+            **fields (Unpack[CreateBody]): 必填参数为 tag_name。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90210
+        Returns:
+            CreateResponse: 包含 tag_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90210
         """
         return await self._arequest(
             "POST",
@@ -61,16 +69,18 @@ class TagAPI(WorkAPI):
 
     @renamed_keywords(tagid="tag_id")
     async def delete(self, *, tag_id: int) -> StatusResponse:
-        """接口英文名：delete
+        """接口英文名：delete.
 
         该接口用于删除标签。
 
-        :param tag_id: 待操作的通讯录标签 ID。
-        :type tag_id: int
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            tag_id (int): 待操作的通讯录标签 ID。
 
-        https://developer.work.weixin.qq.com/document/path/90212
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90212
         """
         return await self._arequest(
             "GET",
@@ -83,16 +93,18 @@ class TagAPI(WorkAPI):
     async def del_tag_users(
         self, **fields: Unpack[DelTagUsersBody]
     ) -> TagUsersResponse:
-        """接口英文名：deltagusers
+        """接口英文名：deltagusers.
 
         该接口用于删除标签成员。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelTagUsersBody]
-        :returns: TagUsersResponse 对象，保留微信返回的业务字段。
-        :rtype: TagUsersResponse
+        Args:
+            **fields (Unpack[DelTagUsersBody]): 必填参数为 tag_id。按 DelTagUsersBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90215
+        Returns:
+            TagUsersResponse: 包含 invalid_list、invalid_party。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90215
         """
         return await self._arequest(
             "POST",
@@ -103,16 +115,18 @@ class TagAPI(WorkAPI):
 
     @renamed_keywords(tagid="tag_id")
     async def get(self, *, tag_id: int) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取标签成员。
 
-        :param tag_id: 待操作的通讯录标签 ID。
-        :type tag_id: int
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            tag_id (int): 待操作的通讯录标签 ID。
 
-        https://developer.work.weixin.qq.com/document/path/90213
+        Returns:
+            GetResponse: 包含 tag_name、user_list、party_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90213
         """
         return await self._arequest(
             "GET",
@@ -122,30 +136,33 @@ class TagAPI(WorkAPI):
         )
 
     async def list(self) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取标签列表。
 
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Returns:
+            ListResponse: 包含 tag_list。
 
-        https://developer.work.weixin.qq.com/document/path/90216
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90216
         """
         return await self._arequest(
             "GET", "/cgi-bin/tag/list", result_processor=response_parser(ListResponse)
         )
 
     async def update(self, **fields: Unpack[UpdateBody]) -> StatusResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于更新标签名字。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 tag_id、tag_name。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90211
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90211
         """
         return await self._arequest(
             "POST",

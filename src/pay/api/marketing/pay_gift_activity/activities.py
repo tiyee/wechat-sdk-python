@@ -1,3 +1,5 @@
+"""微信支付有礼活动接口."""
+
 from typing import Optional
 
 from .....core.request import parse_query, validate_request
@@ -19,6 +21,8 @@ from ....models.marketing.pay_gift_activity.activities import (
 
 
 class ActivitiesAPI(PayResource):
+    """微信支付有礼活动接口."""
+
     @validate_request
     def get_activities(
         self,
@@ -29,24 +33,22 @@ class ActivitiesAPI(PayResource):
         activity_status: Optional[str] = None,
         award_type: Optional[str] = None,
     ) -> GetActivitiesResponse:
-        """接口英文名：GET /v3/marketing/paygiftactivity/activities
+        """接口英文名：GET /v3/marketing/paygiftactivity/activities.
 
         该接口用于获取支付有礼活动列表。
 
-        :param offset: 分页页码。
-        :type offset: int
-        :param limit: 分页大小。
-        :type limit: int
-        :param activity_name: 活动名称。
-        :type activity_name: Optional[str]
-        :param activity_status: 活动状态。
-        :type activity_status: Optional[str]
-        :param award_type: 奖品类型。
-        :type award_type: Optional[str]
-        :returns: GetActivitiesResponse 对象，包含 data、total_count、offset、limit。
-        :rtype: GetActivitiesResponse
+        Args:
+            offset (int): 分页页码。
+            limit (int): 分页大小。
+            activity_name (Optional[str]): 活动名称。
+            activity_status (Optional[str]): 活动状态。
+            award_type (Optional[str]): 奖品类型。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012489126.md
+        Returns:
+            GetActivitiesResponse: 包含 data、total_count、offset、limit。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012489126.md
         """
         return self._request(
             "GET",
@@ -66,16 +68,18 @@ class ActivitiesAPI(PayResource):
 
     @validate_request
     def get_activity(self, *, activity_id: str) -> GetActivityResponse:
-        """接口英文名：GET /v3/marketing/paygiftactivity/activities/{activity_id}
+        """接口英文名：GET /v3/marketing/paygiftactivity/activities/{activity_id}.
 
         该接口用于获取活动详情。
 
-        :param activity_id: 活动Id。
-        :type activity_id: str
-        :returns: GetActivityResponse 对象，包含 activity_id、activity_type、activity_base_info、award_send_rule 等字段。
-        :rtype: GetActivityResponse
+        Args:
+            activity_id (str): 活动Id。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012487971.md
+        Returns:
+            GetActivityResponse: 包含 activity_id、activity_type、activity_base_info、award_send_rule 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012487971.md
         """
         return self._request(
             "GET",
@@ -91,20 +95,20 @@ class ActivitiesAPI(PayResource):
         offset: Optional[int] = None,
         limit: Optional[int] = None,
     ) -> GetMerchantsResponse:
-        """接口英文名：GET /v3/marketing/paygiftactivity/activities/{activity_id}/merchants
+        """接口英文名：GET /v3/marketing/paygiftactivity/activities/{activity_id}/merchants.
 
         该接口用于获取活动发券商户号。
 
-        :param activity_id: 活动Id。
-        :type activity_id: str
-        :param offset: 分页页码。
-        :type offset: Optional[int]
-        :param limit: 分页大小。
-        :type limit: Optional[int]
-        :returns: GetMerchantsResponse 对象，包含 data、total_count、offset、limit 等字段。
-        :rtype: GetMerchantsResponse
+        Args:
+            activity_id (str): 活动Id。
+            offset (Optional[int]): 分页页码。
+            limit (Optional[int]): 分页大小。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012466149.md
+        Returns:
+            GetMerchantsResponse: 包含 data、total_count、offset、limit 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012466149.md
         """
         return self._request(
             "GET",
@@ -121,20 +125,20 @@ class ActivitiesAPI(PayResource):
         offset: Optional[int] = None,
         limit: Optional[int] = None,
     ) -> GetGoodsResponse:
-        """接口英文名：GET /v3/marketing/paygiftactivity/activities/{activity_id}/goods
+        """接口英文名：GET /v3/marketing/paygiftactivity/activities/{activity_id}/goods.
 
         该接口用于获取活动指定商品列表。
 
-        :param activity_id: 活动Id。
-        :type activity_id: str
-        :param offset: 分页页码。
-        :type offset: Optional[int]
-        :param limit: 分页大小。
-        :type limit: Optional[int]
-        :returns: GetGoodsResponse 对象，包含 data、total_count、offset、limit 等字段。
-        :rtype: GetGoodsResponse
+        Args:
+            activity_id (str): 活动Id。
+            offset (Optional[int]): 分页页码。
+            limit (Optional[int]): 分页大小。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012466448.md
+        Returns:
+            GetGoodsResponse: 包含 data、total_count、offset、limit 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012466448.md
         """
         return self._request(
             "GET",
@@ -145,16 +149,18 @@ class ActivitiesAPI(PayResource):
 
     @validate_request
     def terminate(self, *, activity_id: str) -> TerminateResponse:
-        """接口英文名：POST /v3/marketing/paygiftactivity/activities/{activity_id}/terminate
+        """接口英文名：POST /v3/marketing/paygiftactivity/activities/{activity_id}/terminate.
 
         该接口用于终止活动。
 
-        :param activity_id: 活动Id。
-        :type activity_id: str
-        :returns: TerminateResponse 对象，包含 terminate_time、activity_id。
-        :rtype: TerminateResponse
+        Args:
+            activity_id (str): 活动Id。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012466523.md
+        Returns:
+            TerminateResponse: 包含 terminate_time、activity_id。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012466523.md
         """
         return self._request(
             "POST",
@@ -166,20 +172,20 @@ class ActivitiesAPI(PayResource):
     def add_merchants(
         self, *, activity_id: str, merchant_id_list: list, add_request_no: str
     ) -> AddMerchantsResponse:
-        """接口英文名：POST /v3/marketing/paygiftactivity/activities/{activity_id}/merchants/add
+        """接口英文名：POST /v3/marketing/paygiftactivity/activities/{activity_id}/merchants/add.
 
         该接口用于新增活动发券商户号。
 
-        :param activity_id: 活动Id。
-        :type activity_id: str
-        :param merchant_id_list: 添加的发券商户号。
-        :type merchant_id_list: list
-        :param add_request_no: 请求业务单据号。
-        :type add_request_no: str
-        :returns: AddMerchantsResponse 对象，包含 activity_id、invalid_merchant_id_list、add_time。
-        :rtype: AddMerchantsResponse
+        Args:
+            activity_id (str): 活动Id。
+            merchant_id_list (list): 添加的发券商户号。
+            add_request_no (str): 请求业务单据号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012466671.md
+        Returns:
+            AddMerchantsResponse: 包含 activity_id、invalid_merchant_id_list、add_time。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012466671.md
         """
         return self._request(
             "POST",
@@ -194,20 +200,20 @@ class ActivitiesAPI(PayResource):
     def delete_merchants(
         self, *, activity_id: str, merchant_id_list: list, delete_request_no: str
     ) -> DeleteMerchantsResponse:
-        """接口英文名：POST /v3/marketing/paygiftactivity/activities/{activity_id}/merchants/delete
+        """接口英文名：POST /v3/marketing/paygiftactivity/activities/{activity_id}/merchants/delete.
 
         该接口用于删除活动发券商户号。
 
-        :param activity_id: 活动Id。
-        :type activity_id: str
-        :param merchant_id_list: 删除的发券商户号。
-        :type merchant_id_list: list
-        :param delete_request_no: 请求业务单据号。
-        :type delete_request_no: str
-        :returns: DeleteMerchantsResponse 对象，包含 activity_id、delete_time。
-        :rtype: DeleteMerchantsResponse
+        Args:
+            activity_id (str): 活动Id。
+            merchant_id_list (list): 删除的发券商户号。
+            delete_request_no (str): 请求业务单据号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012466787.md
+        Returns:
+            DeleteMerchantsResponse: 包含 activity_id、delete_time。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012466787.md
         """
         return self._request(
             "POST",

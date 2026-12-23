@@ -1,3 +1,5 @@
+"""企业微信会议室的数据模型."""
+
 from typing import Annotated, Optional
 
 from pydantic import Field
@@ -8,7 +10,13 @@ from ....core.models import StatusResponse as StatusResponse
 
 
 class BookBody(TypedDict, total=False):
-    """预定Rooms会议室的 JSON 业务字段。"""
+    """预定Rooms会议室的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_room_id_list: 会议室 ID 列表。
+        subject_visible: 主题是否可见。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     meeting_room_id_list: Required[list[str]]
@@ -16,7 +24,11 @@ class BookBody(TypedDict, total=False):
 
 
 class BookResponse(StatusResponse):
-    """预定Rooms会议室的返回字段。"""
+    """预定Rooms会议室的返回字段.
+
+    Attributes:
+        meeting_room_list: Rooms会议室对象列表，详见MeetingRoom。
+    """
 
     meeting_room_list: Optional[list[JSONObject]] = Field(
         None, description="Rooms会议室对象列表，详见MeetingRoom"
@@ -24,7 +36,13 @@ class BookResponse(StatusResponse):
 
 
 class CallBody(TypedDict, total=False):
-    """呼叫Rooms会议室的 JSON 业务字段。"""
+    """呼叫Rooms会议室的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_room_id: 会议室 ID。
+        mra_address: 会议室接入地址。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     meeting_room_id: str
@@ -32,13 +50,24 @@ class CallBody(TypedDict, total=False):
 
 
 class CallResponse(StatusResponse):
-    """呼叫Rooms会议室的返回字段。"""
+    """呼叫Rooms会议室的返回字段.
+
+    Attributes:
+        invite_id: 呼叫 ID。
+    """
 
     invite_id: Optional[str] = Field(None, description="呼叫 ID")
 
 
 class CancelCallBody(TypedDict, total=False):
-    """取消呼叫Rooms会议室的 JSON 业务字段。"""
+    """取消呼叫Rooms会议室的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        invite_id: 邀请 ID。
+        meeting_room_id: 会议室 ID。
+        mra_address: 会议室接入地址。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     invite_id: Required[str]
@@ -47,13 +76,22 @@ class CancelCallBody(TypedDict, total=False):
 
 
 class GetConfigBody(TypedDict, total=False):
-    """获取Rooms会议室配置项的 JSON 业务字段。"""
+    """获取Rooms会议室配置项的 JSON 业务字段.
+
+    Attributes:
+        meeting_room_id: 会议室 ID。
+    """
 
     meeting_room_id: Required[str]
 
 
 class GetConfigResponse(StatusResponse):
-    """获取Rooms会议室配置项的返回字段。"""
+    """获取Rooms会议室配置项的返回字段.
+
+    Attributes:
+        meeting_settings: Rooms会议室会议配置对象，详见MeetingSettings。
+        record_settings: Rooms会议室录制配置对象，详见RecordSettings。
+    """
 
     meeting_settings: Optional[JSONObject] = Field(
         None, description="Rooms会议室会议配置对象，详见MeetingSettings"
@@ -64,13 +102,27 @@ class GetConfigResponse(StatusResponse):
 
 
 class GetInfoBody(TypedDict, total=False):
-    """获取Rooms会议室详情的 JSON 业务字段。"""
+    """获取Rooms会议室详情的 JSON 业务字段.
+
+    Attributes:
+        meeting_room_id: 会议室 ID。
+    """
 
     meeting_room_id: Required[str]
 
 
 class GetInfoResponse(StatusResponse):
-    """获取Rooms会议室详情的返回字段。"""
+    """获取Rooms会议室详情的返回字段.
+
+    Attributes:
+        basic_info: Rooms会议室基本信息，详见BasicInfo。
+        account_info: Rooms会议室账号信息，详见AccountInfo。
+        hardware_info: Rooms会议室硬件信息，详见HardwareInfo。
+        pmi_info: Rooms会议室PMI信息，详见PMIInfo。
+        monitor_status: 告警通知状态。
+        is_allow_call: 是否允许被呼叫。
+        scheduled_status: 预定状态。
+    """
 
     basic_info: Optional[JSONObject] = Field(
         None, description="Rooms会议室基本信息，详见BasicInfo"
@@ -90,7 +142,16 @@ class GetInfoResponse(StatusResponse):
 
 
 class GetInventoryResponse(StatusResponse):
-    """获取Rooms会议室资源的返回字段。"""
+    """获取Rooms会议室资源的返回字段.
+
+    Attributes:
+        normal_count: 普通设备数。
+        special_count: 专款设备数。
+        normal_used_count: 普通设备使用数。
+        special_used_count: 专款设备使用数。
+        normal_expired_count: 普通设备过期数。
+        special_expired_count: 专款设备过期数。
+    """
 
     normal_count: Optional[int] = Field(None, description="普通设备数")
     special_count: Optional[int] = Field(None, description="专款设备数")
@@ -101,7 +162,13 @@ class GetInventoryResponse(StatusResponse):
 
 
 class GetResponseStatusBody(TypedDict, total=False):
-    """获取Rooms会议室应答状态的 JSON 业务字段。"""
+    """获取Rooms会议室应答状态的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_room_id: 会议室 ID。
+        mra_address: 会议室接入地址。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     meeting_room_id: str
@@ -109,14 +176,25 @@ class GetResponseStatusBody(TypedDict, total=False):
 
 
 class GetResponseStatusResponse(StatusResponse):
-    """获取Rooms会议室应答状态的返回字段。"""
+    """获取Rooms会议室应答状态的返回字段.
+
+    Attributes:
+        status: 应答状态。
+        response_time: 最近一次应答时间。
+    """
 
     status: Optional[int] = Field(None, description="应答状态：")
     response_time: Optional[str] = Field(None, description="最近一次应答时间")
 
 
 class ListBody(TypedDict, total=False):
-    """获取Rooms会议室列表的 JSON 业务字段。"""
+    """获取Rooms会议室列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_room_name: 会议室名称。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+    """
 
     meeting_room_name: str
     cursor: str
@@ -124,7 +202,13 @@ class ListBody(TypedDict, total=False):
 
 
 class ListControllersBody(TypedDict, total=False):
-    """获取控制器列表的 JSON 业务字段。"""
+    """获取控制器列表的 JSON 业务字段.
+
+    Attributes:
+        controller_name: 控制人姓名。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+    """
 
     controller_name: str
     cursor: str
@@ -132,7 +216,13 @@ class ListControllersBody(TypedDict, total=False):
 
 
 class ListControllersResponse(StatusResponse):
-    """获取控制器列表的返回字段。"""
+    """获取控制器列表的返回字段.
+
+    Attributes:
+        has_more: 是否还有更多Rooms会议室列表。
+        next_cursor: 分页用，has_more为true时，下一次拉取列表将该字段填入cursor字段。
+        controller_info_list: Rooms会议室对象列表，详见ControllerInfo。
+    """
 
     has_more: Optional[bool] = Field(None, description="是否还有更多Rooms会议室列表")
     next_cursor: Optional[str] = Field(
@@ -145,7 +235,13 @@ class ListControllersResponse(StatusResponse):
 
 
 class ListDevicesBody(TypedDict, total=False):
-    """获取设备列表的 JSON 业务字段。"""
+    """获取设备列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_room_name: 会议室名称。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+    """
 
     meeting_room_name: str
     cursor: str
@@ -153,7 +249,13 @@ class ListDevicesBody(TypedDict, total=False):
 
 
 class ListDevicesResponse(StatusResponse):
-    """获取设备列表的返回字段。"""
+    """获取设备列表的返回字段.
+
+    Attributes:
+        has_more: 是否还有更多Rooms会议室列表。
+        next_cursor: 分页用，has_more为true时，下一次拉取列表将该字段填入cursor字段。
+        device_info_list: 设备信息对象列表，详见DeviceInfo。
+    """
 
     has_more: Optional[bool] = Field(None, description="是否还有更多Rooms会议室列表")
     next_cursor: Optional[str] = Field(
@@ -166,7 +268,16 @@ class ListDevicesResponse(StatusResponse):
 
 
 class ListMeetingsBody(TypedDict, total=False):
-    """获取Rooms会议室下的会议列表的 JSON 业务字段。"""
+    """获取Rooms会议室下的会议列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_room_id: 会议室 ID。
+        rooms_id: 房间 ID。
+        start_time: 开始时间。
+        end_time: 结束时间。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+    """
 
     meeting_room_id: str
     rooms_id: str
@@ -177,7 +288,13 @@ class ListMeetingsBody(TypedDict, total=False):
 
 
 class ListMeetingsResponse(StatusResponse):
-    """获取Rooms会议室下的会议列表的返回字段。"""
+    """获取Rooms会议室下的会议列表的返回字段.
+
+    Attributes:
+        has_more: 是否还有更多Rooms会议室列表。
+        next_cursor: 分页用，has_more为true时，下一次拉取列表将该字段填入cursor字段。
+        meeting_info_list: 会议对象列表，详见MeetingInfo。
+    """
 
     has_more: Optional[bool] = Field(None, description="是否还有更多Rooms会议室列表")
     next_cursor: Optional[str] = Field(
@@ -190,7 +307,13 @@ class ListMeetingsResponse(StatusResponse):
 
 
 class ListResponse(StatusResponse):
-    """获取Rooms会议室列表的返回字段。"""
+    """获取Rooms会议室列表的返回字段.
+
+    Attributes:
+        has_more: 是否还有更多Rooms会议室列表。
+        next_cursor: 分页用，has_more为true时，下一次拉取列表将该字段填入cursor字段。
+        meeting_room_list: Rooms会议室对象列表，详见MeetingRoom。
+    """
 
     has_more: Optional[bool] = Field(None, description="是否还有更多Rooms会议室列表")
     next_cursor: Optional[str] = Field(
@@ -203,7 +326,12 @@ class ListResponse(StatusResponse):
 
 
 class ReleaseBody(TypedDict, total=False):
-    """释放Rooms会议室的 JSON 业务字段。"""
+    """释放Rooms会议室的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_room_id_list: 会议室 ID 列表。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     meeting_room_id_list: Required[list[str]]

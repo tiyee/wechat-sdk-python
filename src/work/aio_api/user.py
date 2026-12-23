@@ -1,4 +1,6 @@
 # Generated from src/work/api/user.py by tools/generate_aio_api.py.
+"""企业微信用户接口."""
+
 from typing import List
 
 from typing_extensions import Unpack
@@ -41,18 +43,22 @@ from . import WorkAPI
 
 
 class UserAPI(WorkAPI):
+    """企业微信用户接口."""
+
     @renamed_keywords(userid="user_id")
     async def auth_succ(self, *, user_id: str) -> StatusResponse:
-        """接口英文名：authsucc
+        """接口英文名：authsucc.
 
         该接口用于登录二次验证。
 
-        :param user_id: 企业通讯录中的成员 UserID。
-        :type user_id: str
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            user_id (str): 企业通讯录中的成员 UserID。
 
-        https://developer.work.weixin.qq.com/document/path/90203
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90203
         """
         return await self._arequest(
             "GET",
@@ -66,18 +72,19 @@ class UserAPI(WorkAPI):
     async def batch_delete(
         self, *, user_id_list: List[str], **fields: JSONValue
     ) -> StatusResponse:
-        """接口英文名：batchdelete
+        """接口英文名：batchdelete.
 
         该接口用于批量删除成员。
 
-        :param user_id_list: 要从企业通讯录中删除的成员 UserID 列表。
-        :type user_id_list: List[str]
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            user_id_list (List[str]): 要从企业通讯录中删除的成员 UserID 列表。
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/90199
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90199
         """
         return await self._arequest(
             "POST",
@@ -91,16 +98,18 @@ class UserAPI(WorkAPI):
     async def check_member_auth(
         self, **fields: Unpack[CheckMemberAuthBody]
     ) -> CheckMemberAuthResponse:
-        """接口英文名：check_member_auth
+        """接口英文名：check_member_auth.
 
         该接口用于查询成员用户是否已授权。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CheckMemberAuthBody]
-        :returns: CheckMemberAuthResponse 对象，保留微信返回的业务字段。
-        :rtype: CheckMemberAuthResponse
+        Args:
+            **fields (Unpack[CheckMemberAuthBody]): 按 CheckMemberAuthBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94514
+        Returns:
+            CheckMemberAuthResponse: 包含 is_member_auth。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94514
         """
         return await self._arequest(
             "POST",
@@ -113,18 +122,19 @@ class UserAPI(WorkAPI):
     async def convert_to_open_id(
         self, *, user_id: str, **fields: JSONValue
     ) -> ConvertToOpenIdResponse:
-        """接口英文名：convert_to_openid
+        """接口英文名：convert_to_openid.
 
         该接口用于userid转openid。
 
-        :param user_id: 企业通讯录中的成员 UserID。
-        :type user_id: str
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: ConvertToOpenIdResponse 对象，保留微信返回的业务字段。
-        :rtype: ConvertToOpenIdResponse
+        Args:
+            user_id (str): 企业通讯录中的成员 UserID。
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/90202
+        Returns:
+            ConvertToOpenIdResponse: 包含 open_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90202
         """
         return await self._arequest(
             "POST",
@@ -139,18 +149,19 @@ class UserAPI(WorkAPI):
     async def convert_to_user_id(
         self, *, open_id: str, **fields: JSONValue
     ) -> ConvertToUserIdResponse:
-        """接口英文名：convert_to_userid
+        """接口英文名：convert_to_userid.
 
         该接口用于openid转userid。
 
-        :param open_id: 要转换为企业成员 UserID 的 OpenID。
-        :type open_id: str
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: ConvertToUserIdResponse 对象，保留微信返回的业务字段。
-        :rtype: ConvertToUserIdResponse
+        Args:
+            open_id (str): 要转换为企业成员 UserID 的 OpenID。
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/90202
+        Returns:
+            ConvertToUserIdResponse: 包含 user_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90202
         """
         return await self._arequest(
             "POST",
@@ -165,20 +176,20 @@ class UserAPI(WorkAPI):
     async def create(
         self, *, user_id: str, name: str, **fields: Unpack[CreateBody]
     ) -> CreateResponse:
-        """接口英文名：create
+        """接口英文名：create.
 
         该接口用于创建成员。
 
-        :param user_id: 企业通讯录中的成员 UserID。
-        :type user_id: str
-        :param name: 成员姓名。
-        :type name: str
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateBody]
-        :returns: CreateResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateResponse
+        Args:
+            user_id (str): 企业通讯录中的成员 UserID。
+            name (str): 成员姓名。
+            **fields (Unpack[CreateBody]): 按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90195
+        Returns:
+            CreateResponse: 包含 created_department_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90195
         """
         return await self._arequest(
             "POST",
@@ -191,16 +202,18 @@ class UserAPI(WorkAPI):
 
     @renamed_keywords(userid="user_id")
     async def delete(self, *, user_id: str) -> StatusResponse:
-        """接口英文名：delete
+        """接口英文名：delete.
 
         该接口用于删除成员。
 
-        :param user_id: 企业通讯录中的成员 UserID。
-        :type user_id: str
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            user_id (str): 企业通讯录中的成员 UserID。
 
-        https://developer.work.weixin.qq.com/document/path/90198
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90198
         """
         return await self._arequest(
             "GET",
@@ -212,16 +225,18 @@ class UserAPI(WorkAPI):
 
     @renamed_keywords(userid="user_id")
     async def get(self, *, user_id: str) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于读取成员。
 
-        :param user_id: 企业通讯录中的成员 UserID。
-        :type user_id: str
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            user_id (str): 企业通讯录中的成员 UserID。
 
-        https://developer.work.weixin.qq.com/document/path/90196
+        Returns:
+            GetResponse: 包含 user_id、name、department、order 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90196
         """
         return await self._arequest(
             "GET",
@@ -233,16 +248,18 @@ class UserAPI(WorkAPI):
     async def get_user_id_by_email(
         self, **fields: Unpack[GetUserIdByEmailBody]
     ) -> GetUserIdByEmailResponse:
-        """接口英文名：get_userid_by_email
+        """接口英文名：get_userid_by_email.
 
         该接口用于邮箱获取userid。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserIdByEmailBody]
-        :returns: GetUserIdByEmailResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserIdByEmailResponse
+        Args:
+            **fields (Unpack[GetUserIdByEmailBody]): 必填参数为 email。按 GetUserIdByEmailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95895
+        Returns:
+            GetUserIdByEmailResponse: 包含 user_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95895
         """
         return await self._arequest(
             "POST",
@@ -252,16 +269,18 @@ class UserAPI(WorkAPI):
         )
 
     async def get_user_id(self, **fields: Unpack[GetUserIdBody]) -> GetUserIdResponse:
-        """接口英文名：getuserid
+        """接口英文名：getuserid.
 
         该接口用于手机号获取userid。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserIdBody]
-        :returns: GetUserIdResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserIdResponse
+        Args:
+            **fields (Unpack[GetUserIdBody]): 必填参数为 mobile。按 GetUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95402
+        Returns:
+            GetUserIdResponse: 包含 user_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95402
         """
         return await self._arequest(
             "POST",
@@ -271,16 +290,18 @@ class UserAPI(WorkAPI):
         )
 
     async def get_user_info(self, *, code: str) -> GetUserInfoResponse:
-        """接口英文名：getuserinfo
+        """接口英文名：getuserinfo.
 
         该接口用于通过授权码获取企业成员身份。
 
-        :param code: 用户完成网页授权后取得的临时授权码。
-        :type code: str
-        :returns: GetUserInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserInfoResponse
+        Args:
+            code (str): 用户完成网页授权后取得的临时授权码。
 
-        https://developer.work.weixin.qq.com/document/path/91193
+        Returns:
+            GetUserInfoResponse: 包含 user_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91193
         """
         return await self._arequest(
             "GET",
@@ -291,16 +312,18 @@ class UserAPI(WorkAPI):
         )
 
     async def list(self, *, department_id: int) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取部门成员详情。
 
-        :param department_id: 用于限定查询范围的部门 ID。
-        :type department_id: int
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            department_id (int): 用于限定查询范围的部门 ID。
 
-        https://developer.work.weixin.qq.com/document/path/90201
+        Returns:
+            ListResponse: 包含 user_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90201
         """
         return await self._arequest(
             "GET",
@@ -310,16 +333,18 @@ class UserAPI(WorkAPI):
         )
 
     async def list_id(self, **fields: Unpack[ListIdBody]) -> ListIdResponse:
-        """接口英文名：list_id
+        """接口英文名：list_id.
 
         该接口用于获取成员ID列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListIdBody]
-        :returns: ListIdResponse 对象，保留微信返回的业务字段。
-        :rtype: ListIdResponse
+        Args:
+            **fields (Unpack[ListIdBody]): 按 ListIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96021
+        Returns:
+            ListIdResponse: 包含 next_cursor、dept_user。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96021
         """
         return await self._arequest(
             "POST",
@@ -331,16 +356,18 @@ class UserAPI(WorkAPI):
     async def list_member_auth(
         self, **fields: Unpack[ListMemberAuthBody]
     ) -> ListMemberAuthResponse:
-        """接口英文名：list_member_auth
+        """接口英文名：list_member_auth.
 
         该接口用于获取成员授权列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListMemberAuthBody]
-        :returns: ListMemberAuthResponse 对象，保留微信返回的业务字段。
-        :rtype: ListMemberAuthResponse
+        Args:
+            **fields (Unpack[ListMemberAuthBody]): 按 ListMemberAuthBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94513
+        Returns:
+            ListMemberAuthResponse: 包含 next_cursor、member_auth_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94513
         """
         return await self._arequest(
             "POST",
@@ -352,16 +379,18 @@ class UserAPI(WorkAPI):
     async def list_selected_ticket_user(
         self, **fields: Unpack[ListSelectedTicketUserBody]
     ) -> ListSelectedTicketUserResponse:
-        """接口英文名：list_selected_ticket_user
+        """接口英文名：list_selected_ticket_user.
 
         该接口用于获取选人ticket对应的用户。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListSelectedTicketUserBody]
-        :returns: ListSelectedTicketUserResponse 对象，保留微信返回的业务字段。
-        :rtype: ListSelectedTicketUserResponse
+        Args:
+            **fields (Unpack[ListSelectedTicketUserBody]): 必填参数为 selected_ticket。按 ListSelectedTicketUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94894
+        Returns:
+            ListSelectedTicketUserResponse: 包含 operator_open_user_id、open_user_id_list、unauth_open_user_id_list、total。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94894
         """
         return await self._arequest(
             "POST",
@@ -371,16 +400,18 @@ class UserAPI(WorkAPI):
         )
 
     async def simple_list(self, *, department_id: int) -> SimpleListResponse:
-        """接口英文名：simplelist
+        """接口英文名：simplelist.
 
         该接口用于获取部门成员。
 
-        :param department_id: 用于限定查询范围的部门 ID。
-        :type department_id: int
-        :returns: SimpleListResponse 对象，保留微信返回的业务字段。
-        :rtype: SimpleListResponse
+        Args:
+            department_id (int): 用于限定查询范围的部门 ID。
 
-        https://developer.work.weixin.qq.com/document/path/90200
+        Returns:
+            SimpleListResponse: 包含 user_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90200
         """
         return await self._arequest(
             "GET",
@@ -390,16 +421,18 @@ class UserAPI(WorkAPI):
         )
 
     async def tfa_succ(self, **fields: Unpack[TfaSuccBody]) -> StatusResponse:
-        """接口英文名：tfa_succ
+        """接口英文名：tfa_succ.
 
         该接口用于使用二次验证。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[TfaSuccBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[TfaSuccBody]): 必填参数为 user_id、tfa_code。按 TfaSuccBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99500
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99500
         """
         return await self._arequest(
             "POST",
@@ -412,18 +445,19 @@ class UserAPI(WorkAPI):
     async def update(
         self, *, user_id: str, **fields: Unpack[UpdateBody]
     ) -> StatusResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于更新成员。
 
-        :param user_id: 企业通讯录中的成员 UserID。
-        :type user_id: str
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            user_id (str): 企业通讯录中的成员 UserID。
+            **fields (Unpack[UpdateBody]): 按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90197
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90197
         """
         return await self._arequest(
             "POST",

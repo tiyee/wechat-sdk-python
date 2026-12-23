@@ -1,3 +1,5 @@
+"""小程序链接与二维码接口."""
+
 from typing import Optional
 
 from pydantic import Field
@@ -13,6 +15,8 @@ from ...models.qr_code_link.qr_code import (
 
 
 class QrCodeAPI(MiniAppAPI):
+    """小程序链接与二维码接口."""
+
     @validate_request
     def create_qr_code(
         self,
@@ -20,22 +24,23 @@ class QrCodeAPI(MiniAppAPI):
         *,
         width: Optional[int] = None,
     ) -> bytes:
-        """接口英文名：createQRCode
+        """接口英文名：createQRCode.
 
         该接口用于获取小程序二维码。
 
-        :param path: 扫码进入的小程序页面路径，最大长度 128 个字符，不能为空。
-        :type path: str
-        :param width: 二维码的宽度，单位 px。
-        :type width: Optional[int]
-        :returns: 返回下载文件的原始字节。
-        :rtype: bytes
+        Args:
+            path (str): 扫码进入的小程序页面路径，最大长度 128 个字符，不能为空。
+            width (Optional[int]): 二维码的宽度，单位 px。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_createqrcode.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_createqrcode.md
+        Returns:
+            bytes: 返回下载文件的原始字节。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_createqrcode.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_createqrcode.md
         """
         return self._encryptable_request(
             "POST",
@@ -56,30 +61,27 @@ class QrCodeAPI(MiniAppAPI):
         is_hyaline: Optional[bool] = False,
         env_version: Optional[str] = None,
     ) -> bytes:
-        """接口英文名：getQRCode
+        """接口英文名：getQRCode.
 
         该接口用于获取小程序码。
 
-        :param path: 扫码进入的小程序页面路径，最大长度 1024 个字符，不能为空，scancode_time为系统保留参数，不允许配置。
-        :type path: str
-        :param width: 二维码的宽度，单位 px。
-        :type width: Optional[int]
-        :param auto_color: 是否自动配置小程序码的线条颜色，默认为 False。
-        :type auto_color: Optional[bool]
-        :param line_color: 小程序码的线条颜色，用 r、g、b 指定三个颜色分量，默认均为 0（黑色）。
-        :type line_color: Optional[JSON]
-        :param is_hyaline: 是否生成透明底色的小程序码，默认为 False。
-        :type is_hyaline: Optional[bool]
-        :param env_version: 要打开的小程序版本。
-        :type env_version: Optional[str]
-        :returns: 返回下载文件的原始字节。
-        :rtype: bytes
+        Args:
+            path (str): 扫码进入的小程序页面路径，最大长度 1024 个字符，不能为空，scancode_time为系统保留参数，不允许配置。
+            width (Optional[int]): 二维码的宽度，单位 px。
+            auto_color (Optional[bool]): 是否自动配置小程序码的线条颜色，默认为 False。
+            line_color (Optional[JSON]): 小程序码的线条颜色，用 r、g、b 指定三个颜色分量，默认均为 0（黑色）。
+            is_hyaline (Optional[bool]): 是否生成透明底色的小程序码，默认为 False。
+            env_version (Optional[str]): 要打开的小程序版本。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getqrcode.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getqrcode.md
+        Returns:
+            bytes: 返回下载文件的原始字节。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getqrcode.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getqrcode.md
         """
         return self._encryptable_request(
             "POST",
@@ -109,34 +111,29 @@ class QrCodeAPI(MiniAppAPI):
         line_color: Optional[JSON] = Field(default_factory=default_line_color),
         is_hyaline: Optional[bool] = False,
     ) -> bytes:
-        """接口英文名：getUnlimitedQRCode
+        """接口英文名：getUnlimitedQRCode.
 
         该接口用于获取不限制的小程序码。
 
-        :param scene: 最大32个可见字符。
-        :type scene: str
-        :param page: 扫码打开的小程序页面路径，省略时打开主页。
-        :type page: Optional[str]
-        :param check_path: 默认是true，检查page 是否存在，为 true 时 page 必须是已经发布的小程序存在的页面（否则报错）。
-        :type check_path: Optional[bool]
-        :param env_version: 要打开的小程序版本。
-        :type env_version: Optional[str]
-        :param width: 默认430，二维码的宽度，单位 px，最小 280px，最大 1280px。
-        :type width: Optional[int]
-        :param auto_color: 自动配置线条颜色，如果颜色依然是黑色，则说明不建议配置主色调，默认 false。
-        :type auto_color: Optional[bool]
-        :param line_color: 小程序码的线条颜色，用 r、g、b 指定三个颜色分量，默认均为 0（黑色）。
-        :type line_color: Optional[JSON]
-        :param is_hyaline: 默认是false，是否需要透明底色，为 true 时，生成透明底色的小程序。
-        :type is_hyaline: Optional[bool]
-        :returns: 返回下载文件的原始字节。
-        :rtype: bytes
+        Args:
+            scene (str): 最大32个可见字符。
+            page (Optional[str]): 扫码打开的小程序页面路径，省略时打开主页。
+            check_path (Optional[bool]): 默认是true，检查page 是否存在，为 true 时 page 必须是已经发布的小程序存在的页面（否则报错）。
+            env_version (Optional[str]): 要打开的小程序版本。
+            width (Optional[int]): 默认430，二维码的宽度，单位 px，最小 280px，最大 1280px。
+            auto_color (Optional[bool]): 自动配置线条颜色，如果颜色依然是黑色，则说明不建议配置主色调，默认 false。
+            line_color (Optional[JSON]): 小程序码的线条颜色，用 r、g、b 指定三个颜色分量，默认均为 0（黑色）。
+            is_hyaline (Optional[bool]): 默认是false，是否需要透明底色，为 true 时，生成透明底色的小程序。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getunlimitedqrcode.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getunlimitedqrcode.md
+        Returns:
+            bytes: 返回下载文件的原始字节。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getunlimitedqrcode.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/qr-code/api_getunlimitedqrcode.md
         """
         return self._encryptable_request(
             "POST",

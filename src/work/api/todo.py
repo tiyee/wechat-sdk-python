@@ -1,3 +1,5 @@
+"""企业微信待办接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -7,17 +9,21 @@ from . import WorkAPI
 
 
 class TodoAPI(WorkAPI):
+    """企业微信待办接口."""
+
     def get(self, **fields: Unpack[GetBody]) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取待办详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetBody]
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            **fields (Unpack[GetBody]): 必填参数为 todo_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101524
+        Returns:
+            GetResponse: 包含 content、creator、status、create_time 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101524
         """
         return self._request(
             "POST",
@@ -27,16 +33,18 @@ class TodoAPI(WorkAPI):
         )
 
     def update(self, **fields: Unpack[UpdateBody]) -> StatusResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于更新待办状态。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 todo_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101534
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101534
         """
         return self._request(
             "POST",

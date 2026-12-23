@@ -1,3 +1,5 @@
+"""小程序短剧用量统计接口."""
+
 from typing import Optional
 
 from ....core.request import validate_request
@@ -14,6 +16,12 @@ from ...models.mini_drama.usage_data import (
 
 
 class UsageDataAPI(MiniAppAPI):
+    """小程序短剧用量统计接口.
+
+    Attributes:
+        DOWNLOAD_HOSTS: 允许下载的主机名。
+    """
+
     DOWNLOAD_HOSTS = ("log-download.cdn.qcloud.com",)
 
     @validate_request
@@ -26,27 +34,25 @@ class UsageDataAPI(MiniAppAPI):
         offset: Optional[int] = None,
         query_type: Optional[int] = 0,
     ) -> GetCdnLogsResponse:
-        """接口英文名：getCdnLogs
+        """接口英文名：getCdnLogs.
 
         该接口用于查询CDN日志下载链接列表。
 
-        :param start_time: 起始时间戳。
-        :type start_time: int
-        :param end_time: 结束时间戳，必须大于起始时间，起始到结束时间的跨度不要超过48小时（end_time-start_time<=48h）。
-        :type end_time: int
-        :param limit: 每次请求的记录数上限。
-        :type limit: Optional[int]
-        :param offset: 从首条记录起计算的分页偏移量。
-        :type offset: Optional[int]
-        :param query_type: 查询类型，0：通用播放流量和短剧播放器定向流量；1：短剧播放器定向流量；2：通用播放流量。默认值为0。
-        :type query_type: Optional[int]
-        :returns: GetCdnLogsResponse 对象，包含 total_count、domestic_cdn_logs。
-        :rtype: GetCdnLogsResponse
+        Args:
+            start_time (int): 起始时间戳。
+            end_time (int): 结束时间戳，必须大于起始时间，起始到结束时间的跨度不要超过48小时（end_time-start_time<=48h）。
+            limit (Optional[int]): 每次请求的记录数上限。
+            offset (Optional[int]): 从首条记录起计算的分页偏移量。
+            query_type (Optional[int]): 查询类型，0：通用播放流量和短剧播放器定向流量；1：短剧播放器定向流量；2：通用播放流量。默认值为0。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_getcdnlogs.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_getcdnlogs.md
+        Returns:
+            GetCdnLogsResponse: 包含 total_count、domestic_cdn_logs。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_getcdnlogs.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_getcdnlogs.md
         """
         return self._request(
             "POST",
@@ -72,25 +78,24 @@ class UsageDataAPI(MiniAppAPI):
         *,
         query_type: Optional[int] = 0,
     ) -> GetCdnUsageDataResponse:
-        """接口英文名：getCdnUsageData
+        """接口英文名：getCdnUsageData.
 
         该接口用于查询CDN用量数据。
 
-        :param start_time: 起始时间戳。
-        :type start_time: int
-        :param end_time: 截止时间戳。
-        :type end_time: int
-        :param data_interval: 用量数据的时间粒度，单位：分钟，取值有：5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。
-        :type data_interval: str
-        :param query_type: 查询类型，0：通用播放流量和短剧播放器定向流量；1：短剧播放器定向流量；2：通用播放流量。默认值为0。
-        :type query_type: Optional[int]
-        :returns: GetCdnUsageDataResponse 对象，包含 data_interval、item_list。
-        :rtype: GetCdnUsageDataResponse
+        Args:
+            start_time (int): 起始时间戳。
+            end_time (int): 截止时间戳。
+            data_interval (str): 用量数据的时间粒度，单位：分钟，取值有：5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。
+            query_type (Optional[int]): 查询类型，0：通用播放流量和短剧播放器定向流量；1：短剧播放器定向流量；2：通用播放流量。默认值为0。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_getcdnusagedata.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_getcdnusagedata.md
+        Returns:
+            GetCdnUsageDataResponse: 包含 data_interval、item_list。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_getcdnusagedata.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_getcdnusagedata.md
         """
         return self._request(
             "POST",
@@ -113,25 +118,24 @@ class UsageDataAPI(MiniAppAPI):
         *,
         query_type: Optional[int] = 0,
     ) -> ListPackagesResponse:
-        """接口英文名：listPackages
+        """接口英文名：listPackages.
 
         该接口用于查询流量包详情。
 
-        :param status: 按流量包状态过滤，取值有：0-不过滤，1-有效的，2-无效的，3-过期的。
-        :type status: int
-        :param offset: 偏移值，分页请求用。
-        :type offset: int
-        :param limit: 分页大小，最大值为100。
-        :type limit: int
-        :param query_type: 查询类型，0：通用流量；1：定向流量。默认值为0。
-        :type query_type: Optional[int]
-        :returns: ListPackagesResponse 对象，包含 total_count、package_list。
-        :rtype: ListPackagesResponse
+        Args:
+            status (int): 按流量包状态过滤，取值有：0-不过滤，1-有效的，2-无效的，3-过期的。
+            offset (int): 偏移值，分页请求用。
+            limit (int): 分页大小，最大值为100。
+            query_type (Optional[int]): 查询类型，0：通用流量；1：定向流量。默认值为0。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_listpackages.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_listpackages.md
+        Returns:
+            ListPackagesResponse: 包含 total_count、package_list。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_listpackages.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/usagedata/api_listpackages.md
         """
         return self._request(
             "POST",

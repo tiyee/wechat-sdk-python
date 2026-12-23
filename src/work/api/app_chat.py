@@ -1,3 +1,5 @@
+"""企业微信应用群聊接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -15,17 +17,21 @@ from . import WorkAPI
 
 
 class AppChatAPI(WorkAPI):
+    """企业微信应用群聊接口."""
+
     def create(self, **fields: Unpack[CreateBody]) -> CreateResponse:
-        """接口英文名：create
+        """接口英文名：create.
 
         该接口用于创建群聊会话。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateBody]
-        :returns: CreateResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateResponse
+        Args:
+            **fields (Unpack[CreateBody]): 必填参数为 user_list。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90245
+        Returns:
+            CreateResponse: 包含 chat_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90245
         """
         return self._request(
             "POST",
@@ -36,16 +42,18 @@ class AppChatAPI(WorkAPI):
 
     @renamed_keywords(chatid="chat_id")
     def get(self, *, chat_id: str) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取群聊会话。
 
-        :param chat_id: 要查询的群聊 ID。
-        :type chat_id: str
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            chat_id (str): 要查询的群聊 ID。
 
-        https://developer.work.weixin.qq.com/document/path/98914
+        Returns:
+            GetResponse: 包含 chat_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98914
         """
         return self._request(
             "GET",
@@ -55,16 +63,18 @@ class AppChatAPI(WorkAPI):
         )
 
     def send(self, **fields: Unpack[SendBody]) -> StatusResponse:
-        """接口英文名：send
+        """接口英文名：send.
 
         该接口用于应用推送消息。
 
-        :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SendBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SendBody]): 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90248
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90248
         """
         return self._request(
             "POST",
@@ -74,16 +84,18 @@ class AppChatAPI(WorkAPI):
         )
 
     def update(self, **fields: Unpack[UpdateBody]) -> StatusResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于修改群聊会话。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 chat_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98913
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98913
         """
         return self._request(
             "POST",

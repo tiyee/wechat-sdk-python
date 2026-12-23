@@ -1,3 +1,5 @@
+"""企业微信会议等候室接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -11,21 +13,25 @@ from .. import WorkAPI
 
 
 class WaitingRoomAPI(WorkAPI):
+    """企业微信会议等候室接口."""
+
     def get_current_user_list(
         self, **fields: Unpack[GetCurrentUserListBody]
     ) -> GetCurrentUserListResponse:
-        """接口英文名：get_current_user_list
+        """接口英文名：get_current_user_list.
 
         该接口用于获取实时等候室成员列表。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetCurrentUserListBody]
-        :returns: GetCurrentUserListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetCurrentUserListResponse
+        Args:
+            **fields (Unpack[GetCurrentUserListBody]): 必填参数为 meeting_id。按 GetCurrentUserListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98163
+        Returns:
+            GetCurrentUserListResponse: 包含 has_more、next_cursor、user_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98163
         """
         return self._request(
             "POST",
@@ -36,18 +42,20 @@ class WaitingRoomAPI(WorkAPI):
         )
 
     def get_user_list(self, **fields: Unpack[GetUserListBody]) -> GetUserListResponse:
-        """接口英文名：get_user_list
+        """接口英文名：get_user_list.
 
         该接口用于获取等候室成员记录。
 
         仅已配置在会议可调用列表中的自建应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserListBody]
-        :returns: GetUserListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserListResponse
+        Args:
+            **fields (Unpack[GetUserListBody]): 必填参数为 meeting_id。按 GetUserListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98164
+        Returns:
+            GetUserListResponse: 包含 has_more、next_cursor、user_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98164
         """
         return self._request(
             "POST",

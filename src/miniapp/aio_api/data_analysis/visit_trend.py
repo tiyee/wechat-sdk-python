@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/data_analysis/visit_trend.py by tools/generate_aio_api.py.
+"""小程序数据分析访问趋势接口."""
+
 from ....core.request import validate_request
 from ....core.responses import response_parser
 from ...models.data_analysis.visit_trend import (
@@ -13,27 +15,30 @@ from .._base import MiniAppAPI
 
 
 class VisitTrendAPI(MiniAppAPI):
+    """小程序数据分析访问趋势接口."""
+
     @validate_request
     async def get_daily_visit_trend(
         self, begin_date: str, end_date: str
     ) -> GetDailyVisitTrendResponse:
-        """接口英文名：getDailyVisitTrend
+        """接口英文名：getDailyVisitTrend.
 
         该接口用于获取用户访问小程序数据日趋势。
 
-        :param begin_date: 开始日期。
-        :type begin_date: str
-        :param end_date: 结束日期，限定查询1天数据，允许设置的最大值为昨日。
-        :type end_date: str
-        :returns: GetDailyVisitTrendResponse 对象。list 属性可为 GetDailyVisitTrendList 对象的列表，缺省为 None。
-            每项可读取 ref_date（日期，格式为 yyyymmdd）、session_cnt（打开次数）、visit_pv（访问次数）、visit_uv（访问人数）。
-        :rtype: GetDailyVisitTrendResponse
+        Args:
+            begin_date (str): 开始日期。
+            end_date (str): 结束日期，限定查询1天数据，允许设置的最大值为昨日。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getdailyvisittrend.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getdailyvisittrend.md
+        Returns:
+            GetDailyVisitTrendResponse: list 属性可为 GetDailyVisitTrendList 对象的列表，缺省为 None。
+                每项可读取 ref_date（日期，格式为 yyyymmdd）、session_cnt（打开次数）、visit_pv（访问次数）、visit_uv（访问人数）。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getdailyvisittrend.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getdailyvisittrend.md
         """
         return await self._encryptable_request(
             "POST",
@@ -48,23 +53,24 @@ class VisitTrendAPI(MiniAppAPI):
     async def get_monthly_visit_trend(
         self, begin_date: str, end_date: str
     ) -> GetMonthlyVisitTrendResponse:
-        """接口英文名：getMonthlyVisitTrend
+        """接口英文名：getMonthlyVisitTrend.
 
         该接口用于获取用户访问小程序数据月趋势。
 
-        :param begin_date: 开始日期，为自然月第一天。
-        :type begin_date: str
-        :param end_date: 结束日期，为自然月最后一天，限定查询一个月的数据。
-        :type end_date: str
-        :returns: GetMonthlyVisitTrendResponse 对象。list 属性可为 GetDailyVisitTrendList 对象的列表，缺省为 None。
-            每项可读取 ref_date（日期，格式为 yyyymmdd）、session_cnt（打开次数）、visit_pv（访问次数）、visit_uv（访问人数）。
-        :rtype: GetMonthlyVisitTrendResponse
+        Args:
+            begin_date (str): 开始日期，为自然月第一天。
+            end_date (str): 结束日期，为自然月最后一天，限定查询一个月的数据。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getmonthlyvisittrend.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getmonthlyvisittrend.md
+        Returns:
+            GetMonthlyVisitTrendResponse: list 属性可为 GetDailyVisitTrendList 对象的列表，缺省为 None。
+                每项可读取 ref_date（日期，格式为 yyyymmdd）、session_cnt（打开次数）、visit_pv（访问次数）、visit_uv（访问人数）。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getmonthlyvisittrend.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getmonthlyvisittrend.md
         """
         return await self._encryptable_request(
             "POST",
@@ -79,23 +85,24 @@ class VisitTrendAPI(MiniAppAPI):
     async def get_weekly_visit_trend(
         self, begin_date: str, end_date: str
     ) -> GetWeeklyVisitTrendResponse:
-        """接口英文名：getWeeklyVisitTrend
+        """接口英文名：getWeeklyVisitTrend.
 
         该接口用于获取用户访问小程序数据周趋势。
 
-        :param begin_date: 开始日期，为周一日期。
-        :type begin_date: str
-        :param end_date: 结束日期，为周日日期，限定查询一周数据。
-        :type end_date: str
-        :returns: GetWeeklyVisitTrendResponse 对象。list 属性可为 GetDailyVisitTrendList 对象的列表，缺省为 None。
-            每项可读取 ref_date（日期，格式为 yyyymmdd）、session_cnt（打开次数）、visit_pv（访问次数）、visit_uv（访问人数）。
-        :rtype: GetWeeklyVisitTrendResponse
+        Args:
+            begin_date (str): 开始日期，为周一日期。
+            end_date (str): 结束日期，为周日日期，限定查询一周数据。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getweeklyvisittrend.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getweeklyvisittrend.md
+        Returns:
+            GetWeeklyVisitTrendResponse: list 属性可为 GetDailyVisitTrendList 对象的列表，缺省为 None。
+                每项可读取 ref_date（日期，格式为 yyyymmdd）、session_cnt（打开次数）、visit_pv（访问次数）、visit_uv（访问人数）。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getweeklyvisittrend.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/data-analysis/visit-trend/api_getweeklyvisittrend.md
         """
         return await self._encryptable_request(
             "POST",

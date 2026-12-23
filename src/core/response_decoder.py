@@ -6,15 +6,34 @@ import httpx
 
 
 class JSONResponseDecoder:
+    """解码微信接口返回的JSON数据."""
+
     @staticmethod
     def json(response: httpx.Response) -> Any:
-        """读取响应的 JSON 内容。"""
+        """读取响应的 JSON 内容.
+
+        Args:
+            response (httpx.Response): 原始 HTTP 响应。
+
+        Returns:
+            Any: 解码后的 JSON 对象。
+        """
         return response.json()
 
 
 def decode_media(
     system_error, response: httpx.Response, allow_csv: bool = False
 ) -> Any:
+    """区分媒体内容和微信返回的结构化错误.
+
+    Args:
+        system_error: 协议校验失败时使用的异常类型。
+        response (httpx.Response): 原始 HTTP 响应。
+        allow_csv (bool): 是否接受 CSV 账单或报表。
+
+    Returns:
+        Any: 文件字节或接口返回的错误数据。
+    """
     if not response.is_success:
         return response.json()
     content = response.content

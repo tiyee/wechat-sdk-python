@@ -1,3 +1,5 @@
+"""视频号数据罗盘接口."""
+
 from ...core.request import renamed_keywords, validate_request
 from ...core.responses import response_parser
 from ..models.compass import (
@@ -14,18 +16,22 @@ from ._api import ChannelsAPI
 
 
 class CompassAPI(ChannelsAPI):
+    """视频号数据罗盘接口."""
+
     @validate_request
     def get_finder_overall(self, *, ds: str) -> GetFinderOverallResponse:
-        """接口英文名：getfinderoverall
+        """接口英文名：getfinderoverall.
 
         该接口用于获取电商概览数据。
 
-        :param ds: 日期，格式YYYYMMDD。
-        :type ds: str
-        :returns: GetFinderOverallResponse 对象，业务结果位于 data，其中的字段有 pay_gmv、live_pay_gmv、feed_pay_gmv。
-        :rtype: GetFinderOverallResponse
+        Args:
+            ds (str): 日期，格式YYYYMMDD。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfinderoverall.md
+        Returns:
+            GetFinderOverallResponse: 业务结果位于 data，其中的字段有 pay_gmv、live_pay_gmv、feed_pay_gmv。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfinderoverall.md
         """
         return self._request(
             "POST",
@@ -36,16 +42,18 @@ class CompassAPI(ChannelsAPI):
 
     @validate_request
     def get_finder_product_data(self, *, ds: str) -> GetFinderProductDataResponse:
-        """接口英文名：getfinderproductdata
+        """接口英文名：getfinderproductdata.
 
         该接口用于获取带货商品数据。
 
-        :param ds: 日期，格式YYYYMMDD。
-        :type ds: str
-        :returns: 包含 product_info 的 GetFinderProductDataResponse 对象。
-        :rtype: GetFinderProductDataResponse
+        Args:
+            ds (str): 日期，格式YYYYMMDD。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfinderproductdata.md
+        Returns:
+            GetFinderProductDataResponse: 包含 product_info 的 GetFinderProductDataResponse 对象。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfinderproductdata.md
         """
         return self._request(
             "POST",
@@ -56,16 +64,18 @@ class CompassAPI(ChannelsAPI):
 
     @validate_request
     def get_finder_product_list(self, *, ds: str) -> GetFinderProductListResponse:
-        """接口英文名：getfinderproductlist
+        """接口英文名：getfinderproductlist.
 
         该接口用于获取带货商品列表。
 
-        :param ds: 日期，格式YYYYMMDD。
-        :type ds: str
-        :returns: 包含 product_list 的 GetFinderProductListResponse 对象。
-        :rtype: GetFinderProductListResponse
+        Args:
+            ds (str): 日期，格式YYYYMMDD。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfinderproductlist.md
+        Returns:
+            GetFinderProductListResponse: 包含 product_list 的 GetFinderProductListResponse 对象。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfinderproductlist.md
         """
         return self._request(
             "POST",
@@ -79,18 +89,19 @@ class CompassAPI(ChannelsAPI):
     def get_finder_sale_profile_data(
         self, *, ds: str, user_type: int
     ) -> GetFinderSaleProfileDataResponse:
-        """接口英文名：getfindersaleprofiledata
+        """接口英文名：getfindersaleprofiledata.
 
         该接口用于获取带货人群数据。
 
-        :param ds: 日期，格式YYYYMMDD。
-        :type ds: str
-        :param user_type: 用户类型，1 商品曝光、2 商品点击、3 购买、4 首购、5 复购、6 直播观看。
-        :type user_type: int
-        :returns: GetFinderSaleProfileDataResponse 对象，业务结果位于 data，其中的字段有 field_list。
-        :rtype: GetFinderSaleProfileDataResponse
+        Args:
+            ds (str): 日期，格式YYYYMMDD。
+            user_type (int): 用户类型，1 商品曝光、2 商品点击、3 购买、4 首购、5 复购、6 直播观看。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfindersaleprofiledata.md
+        Returns:
+            GetFinderSaleProfileDataResponse: 业务结果位于 data，其中的字段有 field_list。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/compass/api_getfindersaleprofiledata.md
         """
         return self._request(
             "POST",

@@ -1,3 +1,5 @@
+"""企业微信基础服务的数据模型."""
+
 from typing import Annotated
 
 from pydantic import Field
@@ -8,13 +10,22 @@ from ...core.models import JSONObject, JSONValue, StatusResponse
 
 
 class GetApiDomainIpResponse(StatusResponse):
-    """获取企业微信接口IP段的返回字段。"""
+    """获取企业微信接口IP段的返回字段.
+
+    Attributes:
+        ip_list: 企业微信服务器IP段。
+    """
 
     ip_list: JSONValue = Field(None, description="企业微信服务器IP段")
 
 
 class GetJsApiTicketResponse(StatusResponse):
-    """获取企业的 JS-SDK 签名票据的返回字段。"""
+    """获取企业的 JS-SDK 签名票据的返回字段.
+
+    Attributes:
+        ticket: 生成签名所需的 jsapi_ticket，最长为512字节。
+        expires_in: 凭证的有效时间（秒）。
+    """
 
     ticket: JSONValue = Field(
         None, description="生成签名所需的 jsapi_ticket，最长为512字节"
@@ -23,14 +34,23 @@ class GetJsApiTicketResponse(StatusResponse):
 
 
 class GetLaunchCodeBody(TypedDict, total=False):
-    """打开个人聊天窗口schema的 JSON 业务字段。"""
+    """打开个人聊天窗口schema的 JSON 业务字段.
+
+    Attributes:
+        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
+        single_chat: 单聊信息。
+    """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
     single_chat: Required[JSONObject]
 
 
 class GetLaunchCodeResponse(StatusResponse):
-    """打开个人聊天窗口schema的返回字段。"""
+    """打开个人聊天窗口schema的返回字段.
+
+    Attributes:
+        launch_code: 唤起页面的code，5分钟内有效，只能消费一次。
+    """
 
     launch_code: JSONValue = Field(
         None, description="唤起页面的code，5分钟内有效，只能消费一次"
@@ -38,7 +58,11 @@ class GetLaunchCodeResponse(StatusResponse):
 
 
 class GetCallbackIpResponse(StatusResponse):
-    """获取企业微信回调服务器的 IP 段的返回字段。"""
+    """获取企业微信回调服务器的 IP 段的返回字段.
+
+    Attributes:
+        ip_list: 企业微信服务器IP段。
+    """
 
     ip_list: JSONValue = Field(None, description="企业微信服务器IP段")
 

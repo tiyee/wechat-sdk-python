@@ -1,4 +1,6 @@
 # Generated from src/work/api/report/patrol.py by tools/generate_aio_api.py.
+"""企业微信事件上报巡查接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -20,21 +22,25 @@ from .. import WorkAPI
 
 
 class PatrolAPI(WorkAPI):
+    """企业微信事件上报巡查接口."""
+
     async def category_statistic(
         self, **fields: Unpack[CategoryStatisticBody]
     ) -> CategoryStatisticResponse:
-        """接口英文名：category_statistic
+        """接口英文名：category_statistic.
 
         该接口用于获取上报事件分类统计。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CategoryStatisticBody]
-        :returns: CategoryStatisticResponse 对象，保留微信返回的业务字段。
-        :rtype: CategoryStatisticResponse
+        Args:
+            **fields (Unpack[CategoryStatisticBody]): 按 CategoryStatisticBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93534
+        Returns:
+            CategoryStatisticResponse: 包含 dashboard_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93534
         """
         return await self._arequest(
             "POST",
@@ -47,18 +53,20 @@ class PatrolAPI(WorkAPI):
     async def get_corp_status(
         self, **fields: Unpack[GetCorpStatusBody]
     ) -> GetCorpStatusResponse:
-        """接口英文名：get_corp_status
+        """接口英文名：get_corp_status.
 
         该接口用于获取单位巡查上报数据统计。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetCorpStatusBody]
-        :returns: GetCorpStatusResponse 对象，保留微信返回的业务字段。
-        :rtype: GetCorpStatusResponse
+        Args:
+            **fields (Unpack[GetCorpStatusBody]): 按 GetCorpStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93532
+        Returns:
+            GetCorpStatusResponse: 包含 processing、added_today、solved_today、total_case 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93532
         """
         return await self._arequest(
             "POST",
@@ -69,16 +77,17 @@ class PatrolAPI(WorkAPI):
         )
 
     async def get_grid_info(self) -> GetGridInfoResponse:
-        """接口英文名：get_grid_info
+        """接口英文名：get_grid_info.
 
         该接口用于获取配置的网格及网格负责人。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :returns: GetGridInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetGridInfoResponse
+        Returns:
+            GetGridInfoResponse: 包含 grid_list。
 
-        https://developer.work.weixin.qq.com/document/path/93531
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93531
         """
         return await self._arequest(
             "GET",
@@ -90,18 +99,20 @@ class PatrolAPI(WorkAPI):
     async def get_order_info(
         self, **fields: Unpack[GetOrderInfoBody]
     ) -> GetOrderInfoResponse:
-        """接口英文名：get_order_info
+        """接口英文名：get_order_info.
 
         该接口用于获取巡查上报的事件详情信息。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetOrderInfoBody]
-        :returns: GetOrderInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOrderInfoResponse
+        Args:
+            **fields (Unpack[GetOrderInfoBody]): 必填参数为 order_id。按 GetOrderInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93535
+        Returns:
+            GetOrderInfoResponse: 包含 order_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93535
         """
         return await self._arequest(
             "POST",
@@ -114,18 +125,20 @@ class PatrolAPI(WorkAPI):
     async def get_order_list(
         self, **fields: Unpack[GetOrderListBody]
     ) -> GetOrderListResponse:
-        """接口英文名：get_order_list
+        """接口英文名：get_order_list.
 
         该接口用于获取巡查上报事件列表。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetOrderListBody]
-        :returns: GetOrderListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOrderListResponse
+        Args:
+            **fields (Unpack[GetOrderListBody]): 按 GetOrderListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93536
+        Returns:
+            GetOrderListResponse: 包含 next_cursor、order_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93536
         """
         return await self._arequest(
             "POST",
@@ -138,18 +151,20 @@ class PatrolAPI(WorkAPI):
     async def get_user_status(
         self, **fields: Unpack[GetUserStatusBody]
     ) -> GetUserStatusResponse:
-        """接口英文名：get_user_status
+        """接口英文名：get_user_status.
 
         该接口用于获取个人巡查上报数据统计。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserStatusBody]
-        :returns: GetUserStatusResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserStatusResponse
+        Args:
+            **fields (Unpack[GetUserStatusBody]): 必填参数为 user_id。按 GetUserStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93533
+        Returns:
+            GetUserStatusResponse: 包含 processing、added_today、solved_today。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93533
         """
         return await self._arequest(
             "POST",

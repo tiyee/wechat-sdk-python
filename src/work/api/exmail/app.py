@@ -1,3 +1,5 @@
+"""企业微信应用邮箱接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import JSONValue, StatusResponse, validate_json_object
@@ -15,17 +17,21 @@ from .. import WorkAPI
 
 
 class AppAPI(WorkAPI):
+    """企业微信应用邮箱接口."""
+
     def compose_send(self, **fields: Unpack[ComposeSendBody]) -> StatusResponse:
-        """接口英文名：compose_send
+        """接口英文名：compose_send.
 
         该接口用于发送普通邮件。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ComposeSendBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[ComposeSendBody]): 必填参数为 to、subject、content。按 ComposeSendBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97445
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97445
         """
         return self._request(
             "POST",
@@ -35,16 +41,18 @@ class AppAPI(WorkAPI):
         )
 
     def get_email_alias(self, **fields: JSONValue) -> GetEmailAliasResponse:
-        """接口英文名：get_email_alias
+        """接口英文名：get_email_alias.
 
         该接口用于查询应用邮箱账号。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: GetEmailAliasResponse 对象，保留微信返回的业务字段。
-        :rtype: GetEmailAliasResponse
+        Args:
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/97991
+        Returns:
+            GetEmailAliasResponse: 包含 email、alias_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97991
         """
         return self._request(
             "POST",
@@ -54,16 +62,18 @@ class AppAPI(WorkAPI):
         )
 
     def get_mail_list(self, **fields: Unpack[GetMailListBody]) -> GetMailListResponse:
-        """接口英文名：get_mail_list
+        """接口英文名：get_mail_list.
 
         该接口用于获取收件箱邮件列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetMailListBody]
-        :returns: GetMailListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetMailListResponse
+        Args:
+            **fields (Unpack[GetMailListBody]): 必填参数为 begin_time、end_time。按 GetMailListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97369
+        Returns:
+            GetMailListResponse: 包含 next_cursor、has_more、mail_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97369
         """
         return self._request(
             "POST",
@@ -73,16 +83,18 @@ class AppAPI(WorkAPI):
         )
 
     def read_mail(self, **fields: Unpack[ReadMailBody]) -> ReadMailResponse:
-        """接口英文名：read_mail
+        """接口英文名：read_mail.
 
         该接口用于获取邮件内容。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ReadMailBody]
-        :returns: ReadMailResponse 对象，保留微信返回的业务字段。
-        :rtype: ReadMailResponse
+        Args:
+            **fields (Unpack[ReadMailBody]): 必填参数为 mail_id。按 ReadMailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97979
+        Returns:
+            ReadMailResponse: 包含 mail_data。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97979
         """
         return self._request(
             "POST",
@@ -94,16 +106,18 @@ class AppAPI(WorkAPI):
     def update_email_alias(
         self, **fields: Unpack[UpdateEmailAliasBody]
     ) -> StatusResponse:
-        """接口英文名：update_email_alias
+        """接口英文名：update_email_alias.
 
         该接口用于更新应用邮箱账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateEmailAliasBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateEmailAliasBody]): 必填参数为 new_email。按 UpdateEmailAliasBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97373
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97373
         """
         return self._request(
             "POST",

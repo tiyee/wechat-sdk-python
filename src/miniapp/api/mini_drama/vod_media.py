@@ -1,3 +1,5 @@
+"""小程序短剧点播媒体接口."""
+
 from typing import Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -16,6 +18,13 @@ from ...models.mini_drama.vod_media import (
 
 
 class VodMediaAPI(MiniAppAPI):
+    """小程序短剧点播媒体接口.
+
+    Attributes:
+        DOWNLOAD_HOSTS: 允许下载的主机名。
+        DOWNLOAD_SUBDOMAINS: 允许下载的子域后缀。
+    """
+
     DOWNLOAD_HOSTS = (
         "developers.weixin.qq.com",
         "wxapp.tc.qq.com",
@@ -26,19 +35,21 @@ class VodMediaAPI(MiniAppAPI):
 
     @validate_request
     def delete_media(self, media_id: int) -> StatusResponse:
-        """接口英文名：deleteMedia
+        """接口英文名：deleteMedia.
 
         该接口用于删除媒资。
 
-        :param media_id: 媒资文件id。
-        :type media_id: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            media_id (int): 媒资文件id。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_deletemedia.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_deletemedia.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_deletemedia.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_deletemedia.md
         """
         return self._request(
             "POST",
@@ -49,19 +60,21 @@ class VodMediaAPI(MiniAppAPI):
 
     @validate_request
     def get_media(self, media_id: int) -> GetMediaResponse:
-        """接口英文名：getMedia
+        """接口英文名：getMedia.
 
         该接口用于获取媒资详细信息。
 
-        :param media_id: 媒资文件id。
-        :type media_id: int
-        :returns: GetMediaResponse 的 media_info 包含单集媒资详情，可从 media_info.media_id 读取视频 ID，从 media_info.audit_detail 读取审核结果。
-        :rtype: GetMediaResponse
+        Args:
+            media_id (int): 媒资文件id。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_getmedia.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_getmedia.md
+        Returns:
+            GetMediaResponse: media_info 包含单集媒资详情，可从 media_info.media_id 读取视频 ID，从 media_info.audit_detail 读取审核结果。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_getmedia.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_getmedia.md
         """
         return self._request(
             "POST",
@@ -89,31 +102,27 @@ class VodMediaAPI(MiniAppAPI):
         wh_ref: Optional[str] = None,
         bk_ref: Optional[str] = None,
     ) -> GetMediaLinkResponse:
-        """接口英文名：getMediaLink
+        """接口英文名：getMediaLink.
 
         该接口用于获取媒资播放链接。
 
-        :param media_id: 媒资文件id。
-        :type media_id: int
-        :param t: 播放地址的过期时间戳。
-        :type t: int
-        :param us: 链接标识。
-        :type us: Optional[str]
-        :param exper: 试看时长，单位：秒，最大值不能超过视频长度。
-        :type exper: Optional[int]
-        :param r_limit: 最多允许多少个不同 IP 的终端播放，以十进制表示，最大值为9，不填表示不做限制。
-        :type r_limit: Optional[int]
-        :param wh_ref: 允许访问的域名列表，支持1条 - 10条，用半角逗号分隔。
-        :type wh_ref: Optional[str]
-        :param bk_ref: 禁止访问的域名列表，支持1条 - 10条，用半角逗号分隔。
-        :type bk_ref: Optional[str]
-        :returns: GetMediaLinkResponse 对象中的 media_info 表示媒体播放信息。
-        :rtype: GetMediaLinkResponse
+        Args:
+            media_id (int): 媒资文件id。
+            t (int): 播放地址的过期时间戳。
+            us (Optional[str]): 链接标识。
+            exper (Optional[int]): 试看时长，单位：秒，最大值不能超过视频长度。
+            r_limit (Optional[int]): 最多允许多少个不同 IP 的终端播放，以十进制表示，最大值为9，不填表示不做限制。
+            wh_ref (Optional[str]): 允许访问的域名列表，支持1条 - 10条，用半角逗号分隔。
+            bk_ref (Optional[str]): 禁止访问的域名列表，支持1条 - 10条，用半角逗号分隔。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_getmedialink.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_getmedialink.md
+        Returns:
+            GetMediaLinkResponse: media_info 表示媒体播放信息。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_getmedialink.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_getmedialink.md
         """
         return self._request(
             "POST",
@@ -147,31 +156,27 @@ class VodMediaAPI(MiniAppAPI):
         limit: Optional[int] = None,
         offset: Optional[int] = None,
     ) -> ListMediaResponse:
-        """接口英文名：listMedia
+        """接口英文名：listMedia.
 
         该接口用于获取媒资列表。
 
-        :param drama_id: 剧目 ID。
-        :type drama_id: Optional[int]
-        :param media_name: 按媒资名称精确匹配。
-        :type media_name: Optional[str]
-        :param media_name_fuzzy: 按媒资名称模糊匹配。
-        :type media_name_fuzzy: Optional[str]
-        :param start_time: 查询时间范围的起点。
-        :type start_time: Optional[int]
-        :param end_time: 查询时间范围的终点。
-        :type end_time: Optional[int]
-        :param limit: 每次请求的记录数上限。
-        :type limit: Optional[int]
-        :param offset: 从首条记录起计算的分页偏移量。
-        :type offset: Optional[int]
-        :returns: 包含 media_info_list 的 ListMediaResponse 对象。
-        :rtype: ListMediaResponse
+        Args:
+            drama_id (Optional[int]): 剧目 ID。
+            media_name (Optional[str]): 按媒资名称精确匹配。
+            media_name_fuzzy (Optional[str]): 按媒资名称模糊匹配。
+            start_time (Optional[int]): 查询时间范围的起点。
+            end_time (Optional[int]): 查询时间范围的终点。
+            limit (Optional[int]): 每次请求的记录数上限。
+            offset (Optional[int]): 从首条记录起计算的分页偏移量。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_listmedia.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_listmedia.md
+        Returns:
+            ListMediaResponse: 包含 media_info_list 的 ListMediaResponse 对象。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_listmedia.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/vod_media/api_listmedia.md
         """
         return self._request(
             "POST",

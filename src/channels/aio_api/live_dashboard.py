@@ -1,4 +1,6 @@
 # Generated from src/channels/api/live_dashboard.py by tools/generate_aio_api.py.
+"""视频号直播看板接口."""
+
 from ...core.request import validate_request
 from ...core.responses import response_parser
 from ..models.live_dashboard import (
@@ -11,18 +13,22 @@ from ._api import ChannelsAPI
 
 
 class LiveDashboardAPI(ChannelsAPI):
+    """视频号直播看板接口."""
+
     @validate_request
     async def get_live_list(self, *, ds: int) -> GetLiveListResponse:
-        """接口英文名：getlivelist
+        """接口英文名：getlivelist.
 
         该接口用于获取直播大屏直播列表。
 
-        :param ds: 直播日期，按 YYYYMMDD 传入，例如 20240612。
-        :type ds: int
-        :returns: GetLiveListResponse 对象。live_items 列出直播 ID（export_id）和创建时间，has_more 指示是否还有记录。
-        :rtype: GetLiveListResponse
+        Args:
+            ds (int): 直播日期，按 YYYYMMDD 传入，例如 20240612。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/livedashboard/api_getlivelist.md
+        Returns:
+            GetLiveListResponse: live_items 列出直播 ID（export_id）和创建时间，has_more 指示是否还有记录。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/livedashboard/api_getlivelist.md
         """
         return await self._arequest(
             "POST",
@@ -33,16 +39,18 @@ class LiveDashboardAPI(ChannelsAPI):
 
     @validate_request
     async def get_live_data(self, *, export_id: str) -> GetLiveDataResponse:
-        """接口英文名：getlivedata
+        """接口英文名：getlivedata.
 
         该接口用于获取直播大屏数据。
 
-        :param export_id: 直播唯一ID。
-        :type export_id: str
-        :returns: GetLiveDataResponse 对象，包含 trace_id、live_dashboard_data、live_comparison_index、live_ec_data_summary 等字段。
-        :rtype: GetLiveDataResponse
+        Args:
+            export_id (str): 直播唯一ID。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/livedashboard/api_getlivedata.md
+        Returns:
+            GetLiveDataResponse: 包含 trace_id、live_dashboard_data、live_comparison_index、live_ec_data_summary 等字段。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/livedashboard/api_getlivedata.md
         """
         return await self._arequest(
             "POST",

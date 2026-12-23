@@ -1,3 +1,5 @@
+"""微信小店供货接口."""
+
 from typing import Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -14,6 +16,8 @@ from .._api import StoreAPI
 
 
 class SupplyAPI(StoreAPI):
+    """微信小店供货接口."""
+
     @renamed_keywords(supplier_appid="supplier_app_id")
     @validate_request
     def supply_order_list(
@@ -26,39 +30,33 @@ class SupplyAPI(StoreAPI):
         order_id: Optional[str] = None,
         update_time_range: Optional[JSON] = None,
     ) -> SupplyOrderListResponse:
-        """接口英文名：supplyorder_list
+        """接口英文名：supplyorder_list.
 
         该接口用于获取供货单列表。
 
-        :param create_time_range: 供货单创建时间范围。
+        Args:
+            create_time_range (Optional[JSON]): 供货单创建时间范围。
 
-            - start_time（数值，秒级时间戳（距离end_time不可超过7天））
-            - end_time（数值，秒级时间戳（距离start_time不可超过7天））
+                - start_time（数值，秒级时间戳（距离end_time不可超过7天））
+                - end_time（数值，秒级时间戳（距离start_time不可超过7天））
+            status (Optional[int]): 供货单状态，100 待发货、199 部分发货、200 已发货、300 已取消、400 已完成。
+            supplier_app_id (Optional[str]): 供货商appid。
+            page_info (Optional[JSON]): 分页参数，上一页请求返回。
 
-        :type create_time_range: Optional[JSON]
-        :param status: 供货单状态，100 待发货、199 部分发货、200 已发货、300 已取消、400 已完成。
-        :type status: Optional[int]
-        :param supplier_app_id: 供货商appid。
-        :type supplier_app_id: Optional[str]
-        :param page_info: 分页参数，上一页请求返回。
+                - offset（数值，游标，从0开始）
+                - limit（数值）
+                - next_key（str）
+            order_id (Optional[str]): 订单号，非必填，可通过订单号反查供货单。
+            update_time_range (Optional[JSON]): 供货单更新时间范围。
 
-            - offset（数值，游标，从0开始）
-            - limit（数值）
-            - next_key（str）
+                - start_time（数值，秒级时间戳（距离end_time不可超过7天））
+                - end_time（数值，秒级时间戳（距离start_time不可超过7天））
 
-        :type page_info: Optional[JSON]
-        :param order_id: 订单号，非必填，可通过订单号反查供货单。
-        :type order_id: Optional[str]
-        :param update_time_range: 供货单更新时间范围。
+        Returns:
+            SupplyOrderListResponse: 包含 supply_order_id_list、next_page、total、has_more。
 
-            - start_time（数值，秒级时间戳（距离end_time不可超过7天））
-            - end_time（数值，秒级时间戳（距离start_time不可超过7天））
-
-        :type update_time_range: Optional[JSON]
-        :returns: SupplyOrderListResponse 对象，包含 supply_order_id_list、next_page、total、has_more。
-        :rtype: SupplyOrderListResponse
-
-        https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_list.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_list.md
         """
         return self._request(
             "POST",
@@ -76,16 +74,18 @@ class SupplyAPI(StoreAPI):
 
     @validate_request
     def supply_order_get(self, *, supply_order_id: str) -> SupplyOrderGetResponse:
-        """接口英文名：supplyorder_get
+        """接口英文名：supplyorder_get.
 
         该接口用于查询供货单详情。
 
-        :param supply_order_id: 供货单号。
-        :type supply_order_id: str
-        :returns: SupplyOrderGetResponse 对象中的 supply_order 表示供货单结构。
-        :rtype: SupplyOrderGetResponse
+        Args:
+            supply_order_id (str): 供货单号。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_get.md
+        Returns:
+            SupplyOrderGetResponse: supply_order 表示供货单结构。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_get.md
         """
         return self._request(
             "POST",
@@ -98,36 +98,35 @@ class SupplyAPI(StoreAPI):
     def supply_order_search(
         self, *, search_condition: JSON, page_info: Optional[JSON] = None
     ) -> SupplyOrderSearchResponse:
-        """接口英文名：supplyorder_search
+        """接口英文名：supplyorder_search.
 
         该接口用于搜索供货单。
 
-        :param search_condition: 搜索条件。
+        Args:
+            search_condition (JSON): 搜索条件。
 
-            - order_id（数值，订单号，非必填，可根据订单号反查供货单）
-            - supplier_appid（str，供货商appid）
-            - status（数值，供货单状态，100 待发货、199 部分发货、200 已发货、300 已取消、400 已完成）
-            - create_time_range（对象，供货单创建时间范围）
-            - waybill_id（str，运单号）
-            - order_create_time_range（对象，订单下单时间范围）
-            - product_code（str，货品编码）
-            - spu_name（str，货品名称）
-            - supplier_appname（str，供货商名称）
-            - merchant_notes（str，商家备注）
-            - update_time_range（对象，供货单更新时间范围）
+                - order_id（数值，订单号，非必填，可根据订单号反查供货单）
+                - supplier_appid（str，供货商appid）
+                - status（数值，供货单状态，100 待发货、199 部分发货、200 已发货、300 已取消、400 已完成）
+                - create_time_range（对象，供货单创建时间范围）
+                - waybill_id（str，运单号）
+                - order_create_time_range（对象，订单下单时间范围）
+                - product_code（str，货品编码）
+                - spu_name（str，货品名称）
+                - supplier_appname（str，供货商名称）
+                - merchant_notes（str，商家备注）
+                - update_time_range（对象，供货单更新时间范围）
+            page_info (Optional[JSON]): 分页参数，上一页请求返回。
 
-        :type search_condition: JSON
-        :param page_info: 分页参数，上一页请求返回。
+                - offset（数值，游标，从0开始）
+                - limit（数值）
+                - next_key（str）
 
-            - offset（数值，游标，从0开始）
-            - limit（数值）
-            - next_key（str）
+        Returns:
+            SupplyOrderSearchResponse: 包含 supply_order_id_list、next_page、total、has_more。
 
-        :type page_info: Optional[JSON]
-        :returns: SupplyOrderSearchResponse 对象，包含 supply_order_id_list、next_page、total、has_more。
-        :rtype: SupplyOrderSearchResponse
-
-        https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_search.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/supply/api_supplyorder_search.md
         """
         return self._request(
             "POST",

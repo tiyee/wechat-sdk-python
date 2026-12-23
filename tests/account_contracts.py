@@ -196,9 +196,9 @@ def check_route(
         doc_url = f"https://developers.weixin.qq.com/doc/{account}/api/{document}"
         doc = getdoc(method)
         header, description, details = doc.split("\n\n", 2)
-        assert header.startswith("接口英文名：")
+        assert header.startswith("接口英文名：") and header.endswith(".")
         assert (
-            header.removeprefix("接口英文名：").lower()
+            header.removeprefix("接口英文名：").removesuffix(".").lower()
             == document.rsplit("/api_", 1)[1]
         )
         assert description.startswith("该接口用于") and description.endswith("。")

@@ -1,3 +1,5 @@
+"""企业微信硬件开放平台接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -13,19 +15,23 @@ from .. import WorkAPI
 
 
 class OpenHwAPI(WorkAPI):
+    """企业微信硬件开放平台接口."""
+
     def get_device_secret(
         self, **fields: Unpack[GetDeviceSecretBody]
     ) -> GetDeviceSecretResponse:
-        """接口英文名：get_device_secret
+        """接口英文名：get_device_secret.
 
         该接口用于获取设备授权密钥。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetDeviceSecretBody]
-        :returns: GetDeviceSecretResponse 对象，保留微信返回的业务字段。
-        :rtype: GetDeviceSecretResponse
+        Args:
+            **fields (Unpack[GetDeviceSecretBody]): 必填参数为 auth_code。按 GetDeviceSecretBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95993
+        Returns:
+            GetDeviceSecretResponse: 包含 device_secret、device_access_token、expires_in。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95993
         """
         return self._request(
             "POST",
@@ -36,14 +42,15 @@ class OpenHwAPI(WorkAPI):
         )
 
     def get_device_token(self) -> DeviceTokenResponse:
-        """接口英文名：get_device_token
+        """接口英文名：get_device_token.
 
         该接口用于获取设备调用凭证。
 
-        :returns: DeviceTokenResponse 对象，保留微信返回的业务字段。
-        :rtype: DeviceTokenResponse
+        Returns:
+            DeviceTokenResponse: 保留微信返回的业务字段。
 
-        https://developer.work.weixin.qq.com/document/path/96022
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96022
         """
         self.client._require_role("hardware")
         return self._request(
@@ -55,14 +62,15 @@ class OpenHwAPI(WorkAPI):
         )
 
     def get_model_token(self) -> ModelTokenResponse:
-        """接口英文名：get_model_token
+        """接口英文名：get_model_token.
 
         该接口用于获取设备型号调用凭证。
 
-        :returns: ModelTokenResponse 对象，保留微信返回的业务字段。
-        :rtype: ModelTokenResponse
+        Returns:
+            ModelTokenResponse: 保留微信返回的业务字段。
 
-        https://developer.work.weixin.qq.com/document/path/95992
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95992
         """
         self.client._require_role("hardware")
         return self._request(

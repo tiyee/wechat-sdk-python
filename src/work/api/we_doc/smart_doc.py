@@ -1,3 +1,5 @@
+"""企业微信微文档智能文档接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -37,17 +39,21 @@ from .. import WorkAPI
 
 
 class SmartDocAPI(WorkAPI):
+    """企业微信微文档智能文档接口."""
+
     def add_blocks(self, **fields: Unpack[AddBlocksBody]) -> AddBlocksResponse:
-        """接口英文名：add_blocks
+        """接口英文名：add_blocks.
 
         该接口用于添加内容块。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddBlocksBody]
-        :returns: AddBlocksResponse 对象，保留微信返回的业务字段。
-        :rtype: AddBlocksResponse
+        Args:
+            **fields (Unpack[AddBlocksBody]): 必填参数为 doc_id、page_id、blocks。按 AddBlocksBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101623
+        Returns:
+            AddBlocksResponse: 包含 blocks。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101623
         """
         return self._request(
             "POST",
@@ -57,16 +63,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def add_page(self, **fields: Unpack[AddPageBody]) -> AddPageResponse:
-        """接口英文名：add_page
+        """接口英文名：add_page.
 
         该接口用于添加页面。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddPageBody]
-        :returns: AddPageResponse 对象，保留微信返回的业务字段。
-        :rtype: AddPageResponse
+        Args:
+            **fields (Unpack[AddPageBody]): 必填参数为 doc_id、info。按 AddPageBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101620
+        Returns:
+            AddPageResponse: 包含 info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101620
         """
         return self._request(
             "POST",
@@ -78,16 +86,18 @@ class SmartDocAPI(WorkAPI):
     def add_smart_sheet(
         self, **fields: Unpack[AddSmartSheetBody]
     ) -> AddSmartSheetResponse:
-        """接口英文名：add_smartsheet
+        """接口英文名：add_smartsheet.
 
         该接口用于添加数据表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddSmartSheetBody]
-        :returns: AddSmartSheetResponse 对象，保留微信返回的业务字段。
-        :rtype: AddSmartSheetResponse
+        Args:
+            **fields (Unpack[AddSmartSheetBody]): 必填参数为 doc_id、info。按 AddSmartSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101629
+        Returns:
+            AddSmartSheetResponse: 包含 info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101629
         """
         return self._request(
             "POST",
@@ -97,16 +107,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def cancel_publish(self, **fields: Unpack[CancelPublishBody]) -> StatusResponse:
-        """接口英文名：cancel_publish
+        """接口英文名：cancel_publish.
 
         该接口用于取消发布智能文档。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CancelPublishBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CancelPublishBody]): 必填参数为 doc_id。按 CancelPublishBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101617
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101617
         """
         return self._request(
             "POST",
@@ -116,16 +128,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def delete_blocks(self, **fields: Unpack[DeleteBlocksBody]) -> StatusResponse:
-        """接口英文名：delete_blocks
+        """接口英文名：delete_blocks.
 
         该接口用于删除内容块。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeleteBlocksBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DeleteBlocksBody]): 必填参数为 doc_id、page_id、ids。按 DeleteBlocksBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101625
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101625
         """
         return self._request(
             "POST",
@@ -135,16 +149,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def delete_page(self, **fields: Unpack[DeletePageBody]) -> StatusResponse:
-        """接口英文名：delete_page
+        """接口英文名：delete_page.
 
         该接口用于删除页面。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeletePageBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DeletePageBody]): 必填参数为 doc_id、page_id。按 DeletePageBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101622
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101622
         """
         return self._request(
             "POST",
@@ -156,16 +172,18 @@ class SmartDocAPI(WorkAPI):
     def delete_smart_sheet(
         self, **fields: Unpack[DeleteSmartSheetBody]
     ) -> StatusResponse:
-        """接口英文名：delete_smartsheet
+        """接口英文名：delete_smartsheet.
 
         该接口用于删除数据表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeleteSmartSheetBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DeleteSmartSheetBody]): 必填参数为 doc_id、block_id。按 DeleteSmartSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101630
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101630
         """
         return self._request(
             "POST",
@@ -175,16 +193,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def export_task(self, **fields: Unpack[ExportTaskBody]) -> ExportTaskResponse:
-        """接口英文名：export_task
+        """接口英文名：export_task.
 
         该接口用于提交导出任务。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ExportTaskBody]
-        :returns: ExportTaskResponse 对象，保留微信返回的业务字段。
-        :rtype: ExportTaskResponse
+        Args:
+            **fields (Unpack[ExportTaskBody]): 必填参数为 doc_id、content_type。按 ExportTaskBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101627
+        Returns:
+            ExportTaskResponse: 包含 task_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101627
         """
         return self._request(
             "POST",
@@ -196,16 +216,18 @@ class SmartDocAPI(WorkAPI):
     def get_block_list(
         self, **fields: Unpack[GetBlockListBody]
     ) -> GetBlockListResponse:
-        """接口英文名：get_block_list
+        """接口英文名：get_block_list.
 
         该接口用于获取内容块列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetBlockListBody]
-        :returns: GetBlockListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetBlockListResponse
+        Args:
+            **fields (Unpack[GetBlockListBody]): 必填参数为 doc_id、page_id。按 GetBlockListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101626
+        Returns:
+            GetBlockListResponse: 包含 blocks、has_more、next_start。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101626
         """
         return self._request(
             "POST",
@@ -217,16 +239,18 @@ class SmartDocAPI(WorkAPI):
     def get_export_result(
         self, **fields: Unpack[GetExportResultBody]
     ) -> GetExportResultResponse:
-        """接口英文名：get_export_result
+        """接口英文名：get_export_result.
 
         该接口用于查询任务结果。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetExportResultBody]
-        :returns: GetExportResultResponse 对象，保留微信返回的业务字段。
-        :rtype: GetExportResultResponse
+        Args:
+            **fields (Unpack[GetExportResultBody]): 必填参数为 task_id。按 GetExportResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101627
+        Returns:
+            GetExportResultResponse: 包含 task_done、content。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101627
         """
         return self._request(
             "POST",
@@ -238,16 +262,18 @@ class SmartDocAPI(WorkAPI):
     def get_page_hierarchy(
         self, **fields: Unpack[GetPageHierarchyBody]
     ) -> GetPageHierarchyResponse:
-        """接口英文名：get_page_hierarchy
+        """接口英文名：get_page_hierarchy.
 
         该接口用于获取页面结构。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetPageHierarchyBody]
-        :returns: GetPageHierarchyResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPageHierarchyResponse
+        Args:
+            **fields (Unpack[GetPageHierarchyBody]): 必填参数为 doc_id。按 GetPageHierarchyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101619
+        Returns:
+            GetPageHierarchyResponse: 包含 pages。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101619
         """
         return self._request(
             "POST",
@@ -259,16 +285,18 @@ class SmartDocAPI(WorkAPI):
     def get_smart_sheet_info(
         self, **fields: Unpack[GetSmartSheetInfoBody]
     ) -> GetSmartSheetInfoResponse:
-        """接口英文名：get_smartsheet_info
+        """接口英文名：get_smartsheet_info.
 
         该接口用于获取数据源。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetSmartSheetInfoBody]
-        :returns: GetSmartSheetInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetSmartSheetInfoResponse
+        Args:
+            **fields (Unpack[GetSmartSheetInfoBody]): 必填参数为 doc_id。按 GetSmartSheetInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101628
+        Returns:
+            GetSmartSheetInfoResponse: 包含 ss_doc_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101628
         """
         return self._request(
             "POST",
@@ -278,16 +306,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def publish(self, **fields: Unpack[PublishBody]) -> PublishResponse:
-        """接口英文名：publish
+        """接口英文名：publish.
 
         该接口用于发布智能文档。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[PublishBody]
-        :returns: PublishResponse 对象，保留微信返回的业务字段。
-        :rtype: PublishResponse
+        Args:
+            **fields (Unpack[PublishBody]): 必填参数为 doc_id。按 PublishBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101616
+        Returns:
+            PublishResponse: 包含 share_code、publish_url、version、publish_time 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101616
         """
         return self._request(
             "POST",
@@ -297,16 +327,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def publish_setting(self, **fields: Unpack[PublishSettingBody]) -> StatusResponse:
-        """接口英文名：publish_setting
+        """接口英文名：publish_setting.
 
         该接口用于修改发布页可查看范围。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[PublishSettingBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[PublishSettingBody]): 必填参数为 doc_id。按 PublishSettingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101618
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101618
         """
         return self._request(
             "POST",
@@ -316,16 +348,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def update_blocks(self, **fields: Unpack[UpdateBlocksBody]) -> UpdateBlocksResponse:
-        """接口英文名：update_blocks
+        """接口英文名：update_blocks.
 
         该接口用于更新内容块。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBlocksBody]
-        :returns: UpdateBlocksResponse 对象，保留微信返回的业务字段。
-        :rtype: UpdateBlocksResponse
+        Args:
+            **fields (Unpack[UpdateBlocksBody]): 必填参数为 doc_id、page_id、blocks。按 UpdateBlocksBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101624
+        Returns:
+            UpdateBlocksResponse: 包含 blocks。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101624
         """
         return self._request(
             "POST",
@@ -335,16 +369,18 @@ class SmartDocAPI(WorkAPI):
         )
 
     def update_page(self, **fields: Unpack[UpdatePageBody]) -> UpdatePageResponse:
-        """接口英文名：update_page
+        """接口英文名：update_page.
 
         该接口用于更新页面。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdatePageBody]
-        :returns: UpdatePageResponse 对象，保留微信返回的业务字段。
-        :rtype: UpdatePageResponse
+        Args:
+            **fields (Unpack[UpdatePageBody]): 必填参数为 doc_id、info。按 UpdatePageBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101621
+        Returns:
+            UpdatePageResponse: 包含 info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101621
         """
         return self._request(
             "POST",
@@ -356,16 +392,18 @@ class SmartDocAPI(WorkAPI):
     def update_smart_sheet(
         self, **fields: Unpack[UpdateSmartSheetBody]
     ) -> UpdateSmartSheetResponse:
-        """接口英文名：update_smartsheet
+        """接口英文名：update_smartsheet.
 
         该接口用于更新数据表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateSmartSheetBody]
-        :returns: UpdateSmartSheetResponse 对象，保留微信返回的业务字段。
-        :rtype: UpdateSmartSheetResponse
+        Args:
+            **fields (Unpack[UpdateSmartSheetBody]): 必填参数为 doc_id、info。按 UpdateSmartSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101631
+        Returns:
+            UpdateSmartSheetResponse: 包含 info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101631
         """
         return self._request(
             "POST",

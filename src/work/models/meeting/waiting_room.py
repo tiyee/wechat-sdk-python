@@ -1,3 +1,5 @@
+"""企业微信会议等候室的数据模型."""
+
 from typing import Annotated, Optional
 
 from pydantic import Field
@@ -7,7 +9,13 @@ from ....core.models import JSONObject, JSONValue, StatusResponse
 
 
 class GetCurrentUserListBody(TypedDict, total=False):
-    """获取实时等候室成员列表的 JSON 业务字段。"""
+    """获取实时等候室成员列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        limit: 每页返回数量上限。
+        cursor: 分页游标。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     limit: int
@@ -15,7 +23,13 @@ class GetCurrentUserListBody(TypedDict, total=False):
 
 
 class GetCurrentUserListResponse(StatusResponse):
-    """获取实时等候室成员列表的返回字段。"""
+    """获取实时等候室成员列表的返回字段.
+
+    Attributes:
+        has_more: 是否还有未拉取的成员列表。
+        next_cursor: 当has_more=true时有值，下次请求将该字段赋值给cursor字段。
+        user_list: 等候室人员对象数组。
+    """
 
     has_more: Optional[bool] = Field(None, description="是否还有未拉取的成员列表")
     next_cursor: Optional[str] = Field(
@@ -27,7 +41,13 @@ class GetCurrentUserListResponse(StatusResponse):
 
 
 class GetUserListBody(TypedDict, total=False):
-    """获取等候室成员记录的 JSON 业务字段。"""
+    """获取等候室成员记录的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        limit: 每页返回数量上限。
+        cursor: 分页游标。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     limit: int
@@ -35,7 +55,13 @@ class GetUserListBody(TypedDict, total=False):
 
 
 class GetUserListResponse(StatusResponse):
-    """获取等候室成员记录的返回字段。"""
+    """获取等候室成员记录的返回字段.
+
+    Attributes:
+        has_more: 是否还有下一页。
+        next_cursor: 当has_more=true时有值，下次请求将该字段赋值给cursor字段。
+        user_list: 用户列表。
+    """
 
     has_more: Optional[bool] = Field(None, description="是否还有更多成员列表")
     next_cursor: Optional[str] = Field(

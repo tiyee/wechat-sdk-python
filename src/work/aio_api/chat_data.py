@@ -1,4 +1,6 @@
 # Generated from src/work/api/chat_data.py by tools/generate_aio_api.py.
+"""企业微信会话内容接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import JSONValue, StatusResponse, validate_json_object
@@ -34,19 +36,23 @@ from . import Upload, WorkAPI
 
 
 class ChatDataAPI(WorkAPI):
+    """企业微信会话内容接口."""
+
     async def async_program_result(
         self, **fields: Unpack[AsyncProgramResultBody]
     ) -> AsyncProgramResultResponse:
-        """接口英文名：async_program_result
+        """接口英文名：async_program_result.
 
         该接口用于获取专区程序任务结果。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AsyncProgramResultBody]
-        :returns: AsyncProgramResultResponse 对象，保留微信返回的业务字段。
-        :rtype: AsyncProgramResultResponse
+        Args:
+            **fields (Unpack[AsyncProgramResultBody]): 必填参数为 job_id。按 AsyncProgramResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99966
+        Returns:
+            AsyncProgramResultResponse: 包含 response_err_code、response_data。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99966
         """
         return await self._arequest(
             "POST",
@@ -58,16 +64,18 @@ class ChatDataAPI(WorkAPI):
     async def async_program_task(
         self, **fields: Unpack[AsyncProgramTaskBody]
     ) -> AsyncProgramTaskResponse:
-        """接口英文名：async_program_task
+        """接口英文名：async_program_task.
 
         该接口用于创建专区程序调用任务。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AsyncProgramTaskBody]
-        :returns: AsyncProgramTaskResponse 对象，保留微信返回的业务字段。
-        :rtype: AsyncProgramTaskResponse
+        Args:
+            **fields (Unpack[AsyncProgramTaskBody]): 必填参数为 program_id、ability_id、request_data。按 AsyncProgramTaskBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99966
+        Returns:
+            AsyncProgramTaskResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99966
         """
         return await self._arequest(
             "POST",
@@ -79,16 +87,18 @@ class ChatDataAPI(WorkAPI):
     async def check_debug_mode(
         self, **fields: Unpack[CheckDebugModeBody]
     ) -> CheckDebugModeResponse:
-        """接口英文名：check_debug_mode
+        """接口英文名：check_debug_mode.
 
         该接口用于获取专区调试模式状态。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CheckDebugModeBody]
-        :returns: CheckDebugModeResponse 对象，保留微信返回的业务字段。
-        :rtype: CheckDebugModeResponse
+        Args:
+            **fields (Unpack[CheckDebugModeBody]): 必填参数为 program_id。按 CheckDebugModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100113
+        Returns:
+            CheckDebugModeResponse: 包含 debug_mode_status。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100113
         """
         return await self._arequest(
             "POST",
@@ -100,16 +110,18 @@ class ChatDataAPI(WorkAPI):
     async def close_debug_mode(
         self, **fields: Unpack[CloseDebugModeBody]
     ) -> StatusResponse:
-        """接口英文名：close_debug_mode
+        """接口英文名：close_debug_mode.
 
         该接口用于关闭专区调试模式。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CloseDebugModeBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CloseDebugModeBody]): 必填参数为 program_id。按 CloseDebugModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100088
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100088
         """
         return await self._arequest(
             "POST",
@@ -121,16 +133,18 @@ class ChatDataAPI(WorkAPI):
     async def get_auth_user_list(
         self, **fields: Unpack[GetAuthUserListBody]
     ) -> GetAuthUserListResponse:
-        """接口英文名：get_auth_user_list
+        """接口英文名：get_auth_user_list.
 
         该接口用于获取会话存档授权成员列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAuthUserListBody]
-        :returns: GetAuthUserListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAuthUserListResponse
+        Args:
+            **fields (Unpack[GetAuthUserListBody]): 按 GetAuthUserListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99962
+        Returns:
+            GetAuthUserListResponse: 包含 auth_user_list、next_cursor、has_more。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99962
         """
         return await self._arequest(
             "POST",
@@ -140,18 +154,20 @@ class ChatDataAPI(WorkAPI):
         )
 
     async def get_corp_auth_info(self, **fields: JSONValue) -> GetCorpAuthInfoResponse:
-        """接口英文名：get_corp_auth_info
+        """接口英文名：get_corp_auth_info.
 
         该接口用于获取数据与智能专区授权信息。
 
         自建应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: GetCorpAuthInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetCorpAuthInfoResponse
+        Args:
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/100244
+        Returns:
+            GetCorpAuthInfoResponse: 包含 auth_edition_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100244
         """
         return await self._arequest(
             "POST",
@@ -164,16 +180,18 @@ class ChatDataAPI(WorkAPI):
     async def get_hide_sensitive_info_config(
         self, **fields: Unpack[GetHideSensitiveInfoConfigBody]
     ) -> GetHideSensitiveInfoConfigResponse:
-        """接口英文名：get_hide_sensitiveinfo_config
+        """接口英文名：get_hide_sensitiveinfo_config.
 
         该接口用于获取成员会话组件敏感信息隐藏配置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetHideSensitiveInfoConfigBody]
-        :returns: GetHideSensitiveInfoConfigResponse 对象，保留微信返回的业务字段。
-        :rtype: GetHideSensitiveInfoConfigResponse
+        Args:
+            **fields (Unpack[GetHideSensitiveInfoConfigBody]): 必填参数为 user_id。按 GetHideSensitiveInfoConfigBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100139
+        Returns:
+            GetHideSensitiveInfoConfigResponse: 包含 config。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100139
         """
         return await self._arequest(
             "POST",
@@ -185,16 +203,18 @@ class ChatDataAPI(WorkAPI):
     async def get_log_level(
         self, **fields: Unpack[GetLogLevelBody]
     ) -> GetLogLevelResponse:
-        """接口英文名：get_log_level
+        """接口英文名：get_log_level.
 
         该接口用于获取当前日志打印级别。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetLogLevelBody]
-        :returns: GetLogLevelResponse 对象，保留微信返回的业务字段。
-        :rtype: GetLogLevelResponse
+        Args:
+            **fields (Unpack[GetLogLevelBody]): 必填参数为 program_id。按 GetLogLevelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100108
+        Returns:
+            GetLogLevelResponse: 包含 log_level。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100108
         """
         return await self._arequest(
             "POST",
@@ -206,16 +226,18 @@ class ChatDataAPI(WorkAPI):
     async def open_debug_mode(
         self, **fields: Unpack[OpenDebugModeBody]
     ) -> StatusResponse:
-        """接口英文名：open_debug_mode
+        """接口英文名：open_debug_mode.
 
         该接口用于开启专区调试模式。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[OpenDebugModeBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[OpenDebugModeBody]): 必填参数为 program_id、debug_token。按 OpenDebugModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100087
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100087
         """
         return await self._arequest(
             "POST",
@@ -227,16 +249,18 @@ class ChatDataAPI(WorkAPI):
     async def set_hide_sensitive_info_config(
         self, **fields: Unpack[SetHideSensitiveInfoConfigBody]
     ) -> StatusResponse:
-        """接口英文名：set_hide_sensitiveinfo_config
+        """接口英文名：set_hide_sensitiveinfo_config.
 
         该接口用于设置成员会话组件敏感信息隐藏配置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetHideSensitiveInfoConfigBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetHideSensitiveInfoConfigBody]): 必填参数为 user_id、config。按 SetHideSensitiveInfoConfigBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100139
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100139
         """
         return await self._arequest(
             "POST",
@@ -246,16 +270,18 @@ class ChatDataAPI(WorkAPI):
         )
 
     async def set_log_level(self, **fields: Unpack[SetLogLevelBody]) -> StatusResponse:
-        """接口英文名：set_log_level
+        """接口英文名：set_log_level.
 
         该接口用于设置日志打印级别。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetLogLevelBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetLogLevelBody]): 必填参数为 program_id、log_level。按 SetLogLevelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100108
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100108
         """
         return await self._arequest(
             "POST",
@@ -267,16 +293,18 @@ class ChatDataAPI(WorkAPI):
     async def set_public_key(
         self, **fields: Unpack[SetPublicKeyBody]
     ) -> StatusResponse:
-        """接口英文名：set_public_key
+        """接口英文名：set_public_key.
 
         该接口用于设置公钥。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetPublicKeyBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetPublicKeyBody]): 必填参数为 public_key、public_key_ver。按 SetPublicKeyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99961
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99961
         """
         return await self._arequest(
             "POST",
@@ -288,16 +316,18 @@ class ChatDataAPI(WorkAPI):
     async def set_receive_callback(
         self, **fields: Unpack[SetReceiveCallbackBody]
     ) -> StatusResponse:
-        """接口英文名：set_receive_callback
+        """接口英文名：set_receive_callback.
 
         该接口用于设置专区接收回调事件。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetReceiveCallbackBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetReceiveCallbackBody]): 必填参数为 program_id。按 SetReceiveCallbackBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99963
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99963
         """
         return await self._arequest(
             "POST",
@@ -309,16 +339,18 @@ class ChatDataAPI(WorkAPI):
     async def sync_call_program(
         self, **fields: Unpack[SyncCallProgramBody]
     ) -> SyncCallProgramResponse:
-        """接口英文名：sync_call_program
+        """接口英文名：sync_call_program.
 
         该接口用于应用同步调用专区程序。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SyncCallProgramBody]
-        :returns: SyncCallProgramResponse 对象，保留微信返回的业务字段。
-        :rtype: SyncCallProgramResponse
+        Args:
+            **fields (Unpack[SyncCallProgramBody]): 必填参数为 program_id、ability_id、request_data。按 SyncCallProgramBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99965
+        Returns:
+            SyncCallProgramResponse: 包含 response_data。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99965
         """
         return await self._arequest(
             "POST",
@@ -332,18 +364,19 @@ class ChatDataAPI(WorkAPI):
     async def upload_media(
         self, *, media_type: str, media: Upload
     ) -> MediaUploadResponse:
-        """接口英文名：upload_media
+        """接口英文名：upload_media.
 
         该接口用于上传临时文件到专区。
 
-        :param media_type: 上传素材的类型，按此接口支持的微信素材类型填写。
-        :type media_type: str
-        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
-        :type media: Upload
-        :returns: MediaUploadResponse 对象，保留微信返回的业务字段。
-        :rtype: MediaUploadResponse
+        Args:
+            media_type (str): 上传素材的类型，按此接口支持的微信素材类型填写。
+            media (Upload): 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
 
-        https://developer.work.weixin.qq.com/document/path/100174
+        Returns:
+            MediaUploadResponse: 保留微信返回的业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100174
         """
         return await self._upload(
             "/cgi-bin/chatdata/upload_media",

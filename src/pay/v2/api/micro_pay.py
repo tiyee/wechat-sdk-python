@@ -1,3 +1,5 @@
+"""微信支付 V2 付款码支付接口."""
+
 from typing import Any, Callable, Union, overload
 
 import httpx
@@ -10,6 +12,8 @@ from ..models.micro_pay import PayRequest, PayResponse
 
 
 class MicroPayAPI(V2Resource):
+    """微信支付 V2 付款码支付接口."""
+
     @overload
     def pay(
         self,
@@ -75,26 +79,23 @@ class MicroPayAPI(V2Resource):
         auth_code: str,
         **options: Any,
     ) -> Union[PayResponse, ResultT, DecodedT]:
-        """接口英文名：POST /pay/micropay
+        """接口英文名：POST /pay/micropay.
 
         该接口用于付款码支付。
 
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: str
-        :param body: 商品描述。
-        :type body: str
-        :param total_fee: 订单金额。
-        :type total_fee: Union[int, str]
-        :param sp_bill_create_ip: 终端IP。
-        :type sp_bill_create_ip: str
-        :param auth_code: 付款码。
-        :type auth_code: str
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回 PayResponse 对象，包含 device_info、open_id、is_subscribe、trade_type 等字段。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[PayResponse, ResultT, DecodedT]
+        Args:
+            out_trade_no (str): 商户订单号。
+            body (str): 商品描述。
+            total_fee (Union[int, str]): 订单金额。
+            sp_bill_create_ip (str): 终端IP。
+            auth_code (str): 付款码。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011937125.md
+        Returns:
+            Union[PayResponse, ResultT, DecodedT]: 默认返回 PayResponse 对象，包含 device_info、open_id、is_subscribe、trade_type 等字段。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011937125.md
         """
         return self._call(
             "/pay/micropay",

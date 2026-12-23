@@ -1,4 +1,4 @@
-"""视频号响应结果转换。"""
+"""视频号响应结果转换."""
 
 from ..core.result_processor import ResultProcessor
 

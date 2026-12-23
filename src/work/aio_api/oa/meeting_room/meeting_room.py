@@ -1,4 +1,6 @@
 # Generated from src/work/api/oa/meeting_room/meeting_room.py by tools/generate_aio_api.py.
+"""企业微信办公会议室接口."""
+
 from typing_extensions import Unpack
 
 from .....core.models import StatusResponse
@@ -25,17 +27,21 @@ from ... import WorkAPI
 
 
 class MeetingRoomAPI(WorkAPI):
+    """企业微信办公会议室接口."""
+
     async def add(self, **fields: Unpack[AddBody]) -> AddResponse:
-        """接口英文名：add
+        """接口英文名：add.
 
         该接口用于添加会议室。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddBody]
-        :returns: AddResponse 对象，保留微信返回的业务字段。
-        :rtype: AddResponse
+        Args:
+            **fields (Unpack[AddBody]): 必填参数为 name、capacity。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93619
+        Returns:
+            AddResponse: 包含 meeting_room_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93619
         """
         return await self._arequest(
             "POST",
@@ -45,16 +51,18 @@ class MeetingRoomAPI(WorkAPI):
         )
 
     async def book(self, **fields: Unpack[BookBody]) -> BookResponse:
-        """接口英文名：book
+        """接口英文名：book.
 
         该接口用于预定会议室。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BookBody]
-        :returns: BookResponse 对象，保留微信返回的业务字段。
-        :rtype: BookResponse
+        Args:
+            **fields (Unpack[BookBody]): 必填参数为 meeting_room_id、start_time、end_time、booker。按 BookBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93620
+        Returns:
+            BookResponse: 包含 booking_id、schedule_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93620
         """
         return await self._arequest(
             "POST",
@@ -66,16 +74,18 @@ class MeetingRoomAPI(WorkAPI):
     async def book_by_meeting(
         self, **fields: Unpack[BookByMeetingBody]
     ) -> BookByMeetingResponse:
-        """接口英文名：book_by_meeting
+        """接口英文名：book_by_meeting.
 
         该接口用于通过会议预定会议室。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BookByMeetingBody]
-        :returns: BookByMeetingResponse 对象，保留微信返回的业务字段。
-        :rtype: BookByMeetingResponse
+        Args:
+            **fields (Unpack[BookByMeetingBody]): 必填参数为 meeting_room_id、meeting_id、booker。按 BookByMeetingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93620
+        Returns:
+            BookByMeetingResponse: 包含 booking_id、conflict_date。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93620
         """
         return await self._arequest(
             "POST",
@@ -87,16 +97,18 @@ class MeetingRoomAPI(WorkAPI):
     async def book_by_schedule(
         self, **fields: Unpack[BookByScheduleBody]
     ) -> BookByScheduleResponse:
-        """接口英文名：book_by_schedule
+        """接口英文名：book_by_schedule.
 
         该接口用于通过日程预定会议室。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BookByScheduleBody]
-        :returns: BookByScheduleResponse 对象，保留微信返回的业务字段。
-        :rtype: BookByScheduleResponse
+        Args:
+            **fields (Unpack[BookByScheduleBody]): 必填参数为 meeting_room_id、schedule_id、booker。按 BookByScheduleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93620
+        Returns:
+            BookByScheduleResponse: 包含 booking_id、conflict_date。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93620
         """
         return await self._arequest(
             "POST",
@@ -106,16 +118,18 @@ class MeetingRoomAPI(WorkAPI):
         )
 
     async def cancel_book(self, **fields: Unpack[CancelBookBody]) -> StatusResponse:
-        """接口英文名：cancel_book
+        """接口英文名：cancel_book.
 
         该接口用于取消预定会议室。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CancelBookBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CancelBookBody]): 必填参数为 booking_id。按 CancelBookBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93620
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93620
         """
         return await self._arequest(
             "POST",
@@ -125,16 +139,18 @@ class MeetingRoomAPI(WorkAPI):
         )
 
     async def del_(self, **fields: Unpack[DelBody]) -> StatusResponse:
-        """接口英文名：del
+        """接口英文名：del.
 
         该接口用于删除会议室。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DelBody]): 必填参数为 meeting_room_id。按 DelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93619
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93619
         """
         return await self._arequest(
             "POST",
@@ -144,16 +160,18 @@ class MeetingRoomAPI(WorkAPI):
         )
 
     async def edit(self, **fields: Unpack[EditBody]) -> StatusResponse:
-        """接口英文名：edit
+        """接口英文名：edit.
 
         该接口用于编辑会议室。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[EditBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[EditBody]): 必填参数为 meeting_room_id。按 EditBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93619
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93619
         """
         return await self._arequest(
             "POST",
@@ -165,16 +183,18 @@ class MeetingRoomAPI(WorkAPI):
     async def get_booking_info(
         self, **fields: Unpack[GetBookingInfoBody]
     ) -> GetBookingInfoResponse:
-        """接口英文名：get_booking_info
+        """接口英文名：get_booking_info.
 
         该接口用于查询会议室的预定信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetBookingInfoBody]
-        :returns: GetBookingInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetBookingInfoResponse
+        Args:
+            **fields (Unpack[GetBookingInfoBody]): 按 GetBookingInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93620
+        Returns:
+            GetBookingInfoResponse: 包含 booking_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93620
         """
         return await self._arequest(
             "POST",
@@ -184,16 +204,18 @@ class MeetingRoomAPI(WorkAPI):
         )
 
     async def list(self, **fields: Unpack[ListBody]) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于查询会议室。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListBody]
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93619
+        Returns:
+            ListResponse: 包含 meeting_room_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93619
         """
         return await self._arequest(
             "POST",

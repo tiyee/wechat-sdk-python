@@ -1,4 +1,6 @@
 # Generated from src/channels/api/local_life/useing.py by tools/generate_aio_api.py.
+"""视频号本地生活核销接口."""
+
 from typing import List, Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -15,6 +17,8 @@ from .._api import ChannelsAPI
 
 
 class UseingAPI(ChannelsAPI):
+    """视频号本地生活核销接口."""
+
     @validate_request
     async def get_voucher(
         self,
@@ -23,20 +27,20 @@ class UseingAPI(ChannelsAPI):
         code: Optional[str] = None,
         sku_id: Optional[str] = None,
     ) -> GetVoucherResponse:
-        """接口英文名：getvoucher
+        """接口英文名：getvoucher.
 
         该接口用于查询用户的团购优惠详情。
 
-        :param encrypted_code: 用户订单详情页展示的二维码，需要进行URL解码。
-        :type encrypted_code: Optional[str]
-        :param code: 用户的券code，查询用户的券接口返回的code。
-        :type code: Optional[str]
-        :param sku_id: 使用encrypted_code查询时，不用传sku_id。
-        :type sku_id: Optional[str]
-        :returns: GetVoucherResponse 对象中的 voucher 表示用户券详情。
-        :rtype: GetVoucherResponse
+        Args:
+            encrypted_code (Optional[str]): 用户订单详情页展示的二维码，需要进行URL解码。
+            code (Optional[str]): 用户的券code，查询用户的券接口返回的code。
+            sku_id (Optional[str]): 使用encrypted_code查询时，不用传sku_id。
 
-        https://developers.weixin.qq.com/doc/channels/api/locallife/useing/api_getvoucher.md
+        Returns:
+            GetVoucherResponse: voucher 表示用户券详情。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/locallife/useing/api_getvoucher.md
         """
         return await self._arequest(
             "POST",
@@ -57,22 +61,21 @@ class UseingAPI(ChannelsAPI):
         page_ctx: str,
         status: Optional[int] = None,
     ) -> FindVoucherResponse:
-        """接口英文名：findvoucher
+        """接口英文名：findvoucher.
 
         该接口用于查询用户的团购优惠列表。
 
-        :param open_id: 用户openid。
-        :type open_id: str
-        :param page_size: 页大小值限制: 1 ≤ value ≤ 50。
-        :type page_size: int
-        :param page_ctx: 翻页上下文，第一次请求填空，后续请求值为上次请求的返回。
-        :type page_ctx: str
-        :param status: 不填代表查所有券。
-        :type status: Optional[int]
-        :returns: FindVoucherResponse 对象，包含 open_id、voucher_list、page_ctx。
-        :rtype: FindVoucherResponse
+        Args:
+            open_id (str): 用户openid。
+            page_size (int): 页大小值限制: 1 ≤ value ≤ 50。
+            page_ctx (str): 翻页上下文，第一次请求填空，后续请求值为上次请求的返回。
+            status (Optional[int]): 不填代表查所有券。
 
-        https://developers.weixin.qq.com/doc/channels/api/locallife/useing/api_findvoucher.md
+        Returns:
+            FindVoucherResponse: 包含 open_id、voucher_list、page_ctx。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/locallife/useing/api_findvoucher.md
         """
         return await self._arequest(
             "POST",
@@ -96,32 +99,27 @@ class UseingAPI(ChannelsAPI):
         out_store_id: Optional[str] = None,
         reserve_no: Optional[str] = None,
     ) -> ConsumeVoucherResponse:
-        """接口英文名：consumevoucher
+        """接口英文名：consumevoucher.
 
         该接口用于核销用户的团购优惠。
 
-        :param consume_request_no: 核销操作幂等串，商户自定义，请保证在小店下唯一 size最长128字节。
-        :type consume_request_no: str
-        :param consume_channel: 核销渠道。
-        :type consume_channel: int
-        :param encrypted_codes: 用户订单详情页跳转商家上小程序时可以从path上获取。
-        :type encrypted_codes: Optional[List[str]]
-        :param codes: 用户的券code，用户订单详情页面的二维码扫码后获得，查询用户的团购优惠详情接口返回的code。
-        :type codes: Optional[List[str]]
-        :param sku_id: 如果不是使用encrypted_code核销，sku_id必传。
-        :type sku_id: Optional[str]
-        :param consume_store_name: 如果需要在C端展示券的核销门店名称，可以选填（仅作为展示）size最长128字节。
-        :type consume_store_name: Optional[str]
-        :param out_store_id: 核销门店id，商家自定义的门店id（仅作为商家门店标记）。
-        :type out_store_id: Optional[str]
-        :param reserve_no: 如果商家在预约白名单内，且商品开启了预约，则一定要先预约才能核销。
-        :type reserve_no: Optional[str]
-        :returns: ConsumeVoucherResponse 对象，包含 voucher_list、fail_voucher_list。
-        :rtype: ConsumeVoucherResponse
+        Args:
+            consume_request_no (str): 核销操作幂等串，商户自定义，请保证在小店下唯一 size最长128字节。
+            consume_channel (int): 核销渠道。
+            encrypted_codes (Optional[List[str]]): 用户订单详情页跳转商家上小程序时可以从path上获取。
+            codes (Optional[List[str]]): 用户的券code，用户订单详情页面的二维码扫码后获得，查询用户的团购优惠详情接口返回的code。
+            sku_id (Optional[str]): 如果不是使用encrypted_code核销，sku_id必传。
+            consume_store_name (Optional[str]): 如果需要在C端展示券的核销门店名称，可以选填（仅作为展示）size最长128字节。
+            out_store_id (Optional[str]): 核销门店id，商家自定义的门店id（仅作为商家门店标记）。
+            reserve_no (Optional[str]): 如果商家在预约白名单内，且商品开启了预约，则一定要先预约才能核销。
 
-        核销结果不明时先查询券状态，需要重试时沿用原 consume_request_no。
+        Returns:
+            ConsumeVoucherResponse: 包含 voucher_list、fail_voucher_list。
 
-        https://developers.weixin.qq.com/doc/channels/api/locallife/useing/api_consumevoucher.md
+        Notes:
+            核销结果不明时先查询券状态，需要重试时沿用原 consume_request_no。
+
+            https://developers.weixin.qq.com/doc/channels/api/locallife/useing/api_consumevoucher.md
         """
         return await self._arequest(
             "POST",

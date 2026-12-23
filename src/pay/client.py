@@ -33,6 +33,20 @@ class PayV3Client(PayJSONSession):
 
     Supply the current encryption key first, followed by other trusted keys
     for signature verification during rotation. Downloads verify the file digest.
+
+    Attributes:
+        api_class: 请求使用的默认资源类。
+        api_error: 微信返回业务错误时使用的异常类型。
+        system_codes: 按系统异常处理的微信错误码。
+        network_error: 网络传输失败时使用的异常类型。
+        system_error: 系统错误对应的异常类型。
+        merchant: 商户凭据。
+        platforms: 用于验签的平台凭据。
+        api_v3_key: 微信支付 APIv3 密钥。
+        app_id: 应用 AppID。
+        mch_id: 商户号。
+        response_decoder: 响应解码器。
+        result_processor: 处理协议校验后的业务数据的对象。
     """
 
     api_class = PayResource
@@ -54,6 +68,18 @@ class PayV3Client(PayJSONSession):
         http_client: Optional[httpx.Client] = None,
         async_http_client: Optional[httpx.AsyncClient] = None,
     ) -> None:
+        """配置 PayV3Client 的调用凭据和 HTTP 连接.
+
+        Args:
+            merchant (MerchantCredential): 商户凭据。
+            platforms (Sequence[PlatformCredential]): 用于验签的平台凭据。
+            app_id (Optional[str]): 当前应用的 AppID。
+            wechat_pay_serial (Optional[str]): 微信支付平台证书序列号或公钥 ID。
+            api_v3_key (Optional[bytes]): 微信支付 APIv3 密钥。
+            timeout (float): HTTP 请求超时配置。
+            http_client (Optional[httpx.Client]): 执行请求的 HTTP 客户端。
+            async_http_client (Optional[httpx.AsyncClient]): 供异步请求复用的 HTTP 客户端。
+        """
         if api_v3_key is not None and (
             not isinstance(api_v3_key, bytes) or len(api_v3_key) != 32
         ):
@@ -83,21 +109,58 @@ class PayV3Client(PayJSONSession):
         self.result_processor = ResultProcessor(self.system_error)
 
     def sign(self, message: bytes) -> str:
+        """使用商户凭据生成签名.
+
+        Args:
+            message (bytes): 消息内容。
+
+        Returns:
+            str: 商户签名字符串。
+        """
         return self.merchant.sign(message)
 
     def encrypt_sensitive(self, value: str) -> str:
+        """使用平台公钥加密敏感字段.
+
+        Args:
+            value (str): 待加密的敏感字段明文。
+
+        Returns:
+            str: 敏感字段的密文字符串。
+        """
         return self._encryption_platform.encrypt_sensitive(value)
 
     def decrypt_sensitive(self, ciphertext: str) -> str:
+        """解密微信支付返回的敏感字段.
+
+        Args:
+            ciphertext (str): 待解密的密文。
+
+        Returns:
+            str: 解密后的字段文本。
+        """
         return self.merchant.decrypt_sensitive(ciphertext)
 
     def decrypt_resource(self, resource: dict) -> bytes:
+        """解密微信支付通知中的资源.
+
+        Args:
+            resource (dict): 通知中的加密资源。
+
+        Returns:
+            bytes: 解密后的资源字节。
+        """
         if self.api_v3_key is None:
             raise ValueError("Configure api_v3_key on the client")
         return decrypt_resource(resource, self.api_v3_key)
 
     def verify_signature(self, headers: Mapping[str, str], body: bytes) -> None:
-        """Verify a fresh signed response or callback using its original bytes."""
+        """Verify a fresh signed response or callback using its original bytes.
+
+        Args:
+            headers (Mapping[str, str]): HTTP 请求头。
+            body (bytes): 请求或回调的消息体。
+        """
         headers = httpx.Headers(headers)
         try:
             serial = headers["Wechatpay-Serial"]
@@ -155,7 +218,19 @@ class PayV3Client(PayJSONSession):
         result_processor=None,
         **kwargs: Any,
     ) -> Any:
-        """Send a signed request and verify the exact response bytes before parsing."""
+        """Send a signed request and verify the exact response bytes before parsing.
+
+        Args:
+            method (str): HTTP 请求方法。
+            path (str): 接口相对路径。
+            api: 提供域名和路径校验的资源类。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+            **kwargs (Any): 传递给目标函数的关键字参数。
+
+        Returns:
+            Any: 解码后的响应或结果处理器返回的对象。
+        """
         return self._payment_request(
             False,
             method,
@@ -167,6 +242,16 @@ class PayV3Client(PayJSONSession):
         )
 
     async def _arequest(self, method, path, **options):
+        """异步发送接口请求并处理响应.
+
+        Args:
+            method: HTTP 请求方法。
+            path: 接口相对路径。
+            **options: 本次请求的查询参数、正文、请求头等选项。
+
+        Returns:
+            解码后的响应或结果处理器返回的对象。
+        """
         return await self._payment_request(True, method, path, **options)
 
     def _payment_request(
@@ -180,6 +265,20 @@ class PayV3Client(PayJSONSession):
         result_processor=None,
         **kwargs: Any,
     ) -> Any:
+        """构造支付请求并校验返回结果.
+
+        Args:
+            asynchronous: 是否使用异步请求。
+            method (str): HTTP 请求方法。
+            path (str): 接口相对路径。
+            api: 提供域名和路径校验的资源类。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+            **kwargs (Any): 传递给目标函数的关键字参数。
+
+        Returns:
+            Any: 处理器转换后的业务结果，异步调用时为相应的可等待对象。
+        """
         if any(k not in {"params", "json", "content", "headers"} for k in kwargs):
             raise TypeError("Unsupported payment request option")
         return self._send(
@@ -204,6 +303,22 @@ class PayV3Client(PayJSONSession):
         result_processor=None,
         **kwargs,
     ):
+        """发送支付请求并处理返回值.
+
+        Args:
+            method: HTTP 请求方法。
+            url (httpx.URL): 请求地址。
+            asynchronous: 是否使用异步请求。
+            signed_body: 参与签名的原始消息体。
+            unsigned_success: 是否允许无签名的成功响应。
+            preserve_url: 是否保留原始 URL 的编码形式。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+            **kwargs: 传递给目标函数的关键字参数。
+
+        Returns:
+            处理器转换后的业务结果，异步调用时为相应的可等待对象。
+        """
         headers = httpx.Headers(kwargs.pop("headers", {}))
         if "Authorization" in headers or "Host" in headers:
             raise ValueError("Authorization and Host are managed by PayV3Client")
@@ -246,6 +361,17 @@ class PayV3Client(PayJSONSession):
     def _parse_response(
         self, response, path, *, unsigned_success=False, response_decoder=None
     ):
+        """解码响应正文并检查协议错误.
+
+        Args:
+            response: 原始 HTTP 响应。
+            path: 接口相对路径。
+            unsigned_success: 是否允许无签名的成功响应。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+
+        Returns:
+            协议校验通过后的业务数据。
+        """
         check_unsigned_gateway(self, response, "wechatpay-")
         if (
             not unsigned_success
@@ -264,6 +390,18 @@ class PayV3Client(PayJSONSession):
         bill: bool,
         asynchronous=False,
     ) -> bytes:
+        """下载并核验文件内容.
+
+        Args:
+            url (httpx.URL): 请求地址。
+            hash_type (str): 摘要算法。
+            hash_value (str): 预期的文件摘要。
+            bill (bool): 是否请求账单。
+            asynchronous: 是否使用异步请求。
+
+        Returns:
+            bytes: 校验通过的文件字节。
+        """
         algorithm = hash_type.lower()
         if algorithm not in {"sha1", "sha256", "sm3"}:
             raise ValueError("Unsupported download hash algorithm")
@@ -291,6 +429,18 @@ class PayV3Client(PayJSONSession):
         asynchronous=False,
         result_processor: Callable[[dict[str, Any]], ResultT],
     ) -> ResultT:
+        """上传微信支付所需图片.
+
+        Args:
+            url (httpx.URL): 请求地址。
+            filename (str): 上传时使用的文件名。
+            file (bytes): 待上传的文件。
+            asynchronous: 是否使用异步请求。
+            result_processor (Callable[[dict[str, Any]], ResultT]): 协议校验成功后调用的结果处理器。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果，异步调用时为相应的可等待对象。
+        """
         if (
             Path(filename).suffix.lower() not in {".jpg", ".jpeg", ".png", ".bmp"}
             or not 0 < len(file) <= 2 * 1024 * 1024
@@ -324,6 +474,20 @@ class PayV3Client(PayJSONSession):
         asynchronous=False,
         result_processor: Callable[[dict[str, Any]], ResultT],
     ) -> ResultT:
+        """加密指定字段后发送支付请求.
+
+        Args:
+            method: HTTP 请求方法。
+            url: 请求地址。
+            values: 待处理的字段值。
+            sensitive_fields: 需加密的敏感字段名。
+            request_parser (Optional[RequestParser]): 用于校验和转换请求体的函数。
+            asynchronous: 是否使用异步请求。
+            result_processor (Callable[[dict[str, Any]], ResultT]): 协议校验成功后调用的结果处理器。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果，异步调用时为相应的可等待对象。
+        """
         if request_parser is None:
             values = deepcopy(values)
         elif method == "GET":

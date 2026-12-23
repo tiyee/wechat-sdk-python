@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/weixin_express/freight.py by tools/generate_aio_api.py.
+"""小程序微信物流运费接口."""
+
 from typing import List, Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -26,23 +28,27 @@ from .._base import MiniAppAPI
 
 
 class FreightAPI(MiniAppAPI):
+    """小程序微信物流运费接口."""
+
     @validate_request
     async def insurance_freight_apply_pay(
         self, order_id: int
     ) -> InsuranceFreightApplyPayResponse:
-        """接口英文名：insurance_freight_applypay
+        """接口英文名：insurance_freight_applypay.
 
         该接口用于申请支付。
 
-        :param order_id: 充值订单id，与申请充值订单号保持一致，js等语言防止精度错误传string。
-        :type order_id: int
-        :returns: InsuranceFreightApplyPayResponse 对象中的 pay_url 表示充值链接。
-        :rtype: InsuranceFreightApplyPayResponse
+        Args:
+            order_id (int): 充值订单id，与申请充值订单号保持一致，js等语言防止精度错误传string。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_applypay.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_applypay.md
+        Returns:
+            InsuranceFreightApplyPayResponse: pay_url 表示充值链接。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_applypay.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_applypay.md
         """
         return await self._arequest(
             "POST",
@@ -56,25 +62,24 @@ class FreightAPI(MiniAppAPI):
     async def insurance_freight_claim(
         self, open_id: str, order_no: str, refund_delivery_no: str, refund_company: str
     ) -> InsuranceFreightClaimResponse:
-        """接口英文名：insurance_freight_claim
+        """接口英文名：insurance_freight_claim.
 
         该接口用于无忧退理赔。
 
-        :param open_id: 买家openid，与投保保持一致。
-        :type open_id: str
-        :param order_no: 微信支付单号，与投保保持一致。
-        :type order_no: str
-        :param refund_delivery_no: 退款运单号，理赔退款运单号唯一。
-        :type refund_delivery_no: str
-        :param refund_company: 退款快递公司。
-        :type refund_company: str
-        :returns: InsuranceFreightClaimResponse 对象，包含 report_no、is_home_pick_up。
-        :rtype: InsuranceFreightClaimResponse
+        Args:
+            open_id (str): 买家openid，与投保保持一致。
+            order_no (str): 微信支付单号，与投保保持一致。
+            refund_delivery_no (str): 退款运单号，理赔退款运单号唯一。
+            refund_company (str): 退款快递公司。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_claim.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_claim.md
+        Returns:
+            InsuranceFreightClaimResponse: 包含 report_no、is_home_pick_up。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_claim.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_claim.md
         """
         return await self._arequest(
             "POST",
@@ -92,19 +97,21 @@ class FreightAPI(MiniAppAPI):
     async def insurance_freight_create_charge_id(
         self, quota: int
     ) -> InsuranceFreightCreateChargeIdResponse:
-        """接口英文名：insurance_freight_createchargeid
+        """接口英文名：insurance_freight_createchargeid.
 
         该接口用于申请充值订单号。
 
-        :param quota: 充值金额，单位：分。
-        :type quota: int
-        :returns: InsuranceFreightCreateChargeIdResponse 对象中的 order_id 表示充值订单id。
-        :rtype: InsuranceFreightCreateChargeIdResponse
+        Args:
+            quota (int): 充值金额，单位：分。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_createchargeid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_createchargeid.md
+        Returns:
+            InsuranceFreightCreateChargeIdResponse: order_id 表示充值订单id。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_createchargeid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_createchargeid.md
         """
         return await self._arequest(
             "POST",
@@ -126,43 +133,36 @@ class FreightAPI(MiniAppAPI):
         receipt_place: JSON,
         product_info: JSON,
     ) -> InsuranceFreightCreateOrderResponse:
-        """接口英文名：insurance_freight_createorder
+        """接口英文名：insurance_freight_createorder.
 
         该接口用于发货时投保。
 
-        :param open_id: 买家openid，必须和理赔openid一致。
-        :type open_id: str
-        :param order_no: 微信支付单号，一个微信支付单号只能投保一次。
-        :type order_no: str
-        :param pay_time: 微信支付时间，秒级时间戳，时间误差3天内。
-        :type pay_time: int
-        :param pay_amount: 微信支付金额（单位：分）。
-        :type pay_amount: int
-        :param delivery_no: 发货运单号。
-        :type delivery_no: str
-        :param delivery_place: 发货地址。
+        Args:
+            open_id (str): 买家openid，必须和理赔openid一致。
+            order_no (str): 微信支付单号，一个微信支付单号只能投保一次。
+            pay_time (int): 微信支付时间，秒级时间戳，时间误差3天内。
+            pay_amount (int): 微信支付金额（单位：分）。
+            delivery_no (str): 发货运单号。
+            delivery_place (JSON): 发货地址。
 
-            - province（str，省）
-            - city（str，市）
-            - county（str，区）
-            - address（str，详细地址）
+                - province（str，省）
+                - city（str，市）
+                - county（str，区）
+                - address（str，详细地址）
+            receipt_place (JSON): 收货地址对象，必填 province（省）、city（市）、county（区县）和 address（详细地址），均为字符串。
+            product_info (JSON): 投保订单信息，用于微信下发投保和理赔通知给用户，用户点击可查看投保订单，点击订单可跳回商家小程序。
 
-        :type delivery_place: JSON
-        :param receipt_place: 收货地址对象，必填 province（省）、city（市）、county（区县）和 address（详细地址），均为字符串。
-        :type receipt_place: JSON
-        :param product_info: 投保订单信息，用于微信下发投保和理赔通知给用户，用户点击可查看投保订单，点击订单可跳回商家小程序。
+                - order_path（str，投保订单在商家小程序的path）
+                - goods_list（对象列表，投保商品list，一个元素为对象的数组）
 
-            - order_path（str，投保订单在商家小程序的path）
-            - goods_list（对象列表，投保商品list，一个元素为对象的数组）
+        Returns:
+            InsuranceFreightCreateOrderResponse: 包含 policy_no、insurance_end_date、estimate_amount、premium。
 
-        :type product_info: JSON
-        :returns: InsuranceFreightCreateOrderResponse 对象，包含 policy_no、insurance_end_date、estimate_amount、premium。
-        :rtype: InsuranceFreightCreateOrderResponse
-
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_createorder.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_createorder.md
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_createorder.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_createorder.md
         """
         return await self._arequest(
             "POST",
@@ -198,41 +198,32 @@ class FreightAPI(MiniAppAPI):
         limit: Optional[int] = 100,
         sort_direct: Optional[int] = None,
     ) -> InsuranceFreightGetOrderListResponse:
-        """接口英文名：insurance_freight_getorderlist
+        """接口英文名：insurance_freight_getorderlist.
 
         该接口用于拉取保单信息。
 
-        :param open_id: 买家openid，与投保理赔保持一致。
-        :type open_id: Optional[str]
-        :param order_no: 微信支付单号，与投保理赔保持一致。
-        :type order_no: Optional[str]
-        :param policy_no: 保单号。
-        :type policy_no: Optional[str]
-        :param report_no: 理赔报案号。
-        :type report_no: Optional[str]
-        :param delivery_no: 发货运单号。
-        :type delivery_no: Optional[str]
-        :param refund_delivery_no: 退款运单号。
-        :type refund_delivery_no: Optional[str]
-        :param begin_time: 查询开始时间，秒级时间戳。
-        :type begin_time: Optional[int]
-        :param end_time: 查询结束时间，秒级时间戳。
-        :type end_time: Optional[int]
-        :param status_list: 保单状态。
-        :type status_list: Optional[List[int]]
-        :param offset: 分页offset。
-        :type offset: Optional[int]
-        :param limit: 分页limit（默认为100，最大为100）。
-        :type limit: Optional[int]
-        :param sort_direct: 排序方式。
-        :type sort_direct: Optional[int]
-        :returns: InsuranceFreightGetOrderListResponse 对象，包含 total、list。
-        :rtype: InsuranceFreightGetOrderListResponse
+        Args:
+            open_id (Optional[str]): 买家openid，与投保理赔保持一致。
+            order_no (Optional[str]): 微信支付单号，与投保理赔保持一致。
+            policy_no (Optional[str]): 保单号。
+            report_no (Optional[str]): 理赔报案号。
+            delivery_no (Optional[str]): 发货运单号。
+            refund_delivery_no (Optional[str]): 退款运单号。
+            begin_time (Optional[int]): 查询开始时间，秒级时间戳。
+            end_time (Optional[int]): 查询结束时间，秒级时间戳。
+            status_list (Optional[List[int]]): 保单状态。
+            offset (Optional[int]): 分页offset。
+            limit (Optional[int]): 分页limit（默认为100，最大为100）。
+            sort_direct (Optional[int]): 排序方式。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getorderlist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getorderlist.md
+        Returns:
+            InsuranceFreightGetOrderListResponse: 包含 total、list。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getorderlist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getorderlist.md
         """
         return await self._arequest(
             "POST",
@@ -262,23 +253,23 @@ class FreightAPI(MiniAppAPI):
         offset: Optional[int] = None,
         limit: Optional[int] = None,
     ) -> InsuranceFreightGetPayOrderListResponse:
-        """接口英文名：insurance_freight_getpayorderlist
+        """接口英文名：insurance_freight_getpayorderlist.
 
         该接口用于拉取充值订单信息。
 
-        :param status_list: 订单状态。
-        :type status_list: List[int]
-        :param offset: 分页offset。
-        :type offset: Optional[int]
-        :param limit: 分页limit。
-        :type limit: Optional[int]
-        :returns: InsuranceFreightGetPayOrderListResponse 对象，包含 total、list。
-        :rtype: InsuranceFreightGetPayOrderListResponse
+        Args:
+            status_list (List[int]): 订单状态。
+            offset (Optional[int]): 分页offset。
+            limit (Optional[int]): 分页limit。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getpayorderlist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getpayorderlist.md
+        Returns:
+            InsuranceFreightGetPayOrderListResponse: 包含 total、list。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getpayorderlist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getpayorderlist.md
         """
         return await self._arequest(
             "POST",
@@ -293,21 +284,22 @@ class FreightAPI(MiniAppAPI):
     async def insurance_freight_get_summary(
         self, begin_time: int, end_time: int
     ) -> InsuranceFreightGetSummaryResponse:
-        """接口英文名：insurance_freight_getsummary
+        """接口英文名：insurance_freight_getsummary.
 
         该接口用于拉取理赔摘要。
 
-        :param begin_time: 查询开始时间。
-        :type begin_time: int
-        :param end_time: 查询结束时间戳，秒级时间戳。
-        :type end_time: int
-        :returns: InsuranceFreightGetSummaryResponse 对象，包含 total、claim_num、claim_succ_num、premium 等字段。
-        :rtype: InsuranceFreightGetSummaryResponse
+        Args:
+            begin_time (int): 查询开始时间。
+            end_time (int): 查询结束时间戳，秒级时间戳。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getsummary.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getsummary.md
+        Returns:
+            InsuranceFreightGetSummaryResponse: 包含 total、claim_num、claim_succ_num、premium 等字段。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getsummary.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_getsummary.md
         """
         return await self._arequest(
             "POST",
@@ -320,17 +312,18 @@ class FreightAPI(MiniAppAPI):
 
     @validate_request
     async def insurance_freight_open(self) -> StatusResponse:
-        """接口英文名：insurance_freight_open
+        """接口英文名：insurance_freight_open.
 
         该接口用于开通无忧退货。
 
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_open.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_open.md
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_open.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_open.md
         """
         return await self._arequest(
             "GET",
@@ -343,17 +336,18 @@ class FreightAPI(MiniAppAPI):
     async def insurance_freight_query_open(
         self,
     ) -> InsuranceFreightQueryOpenResponse:
-        """接口英文名：insurance_freight_query_open
+        """接口英文名：insurance_freight_query_open.
 
         该接口用于查询开通状态。
 
-        :returns: InsuranceFreightQueryOpenResponse 对象中的 is_open 表示是否开通。
-        :rtype: InsuranceFreightQueryOpenResponse
+        Returns:
+            InsuranceFreightQueryOpenResponse: is_open 表示是否开通。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_query_open.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_query_open.md
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_query_open.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_query_open.md
         """
         return await self._arequest(
             "GET",
@@ -363,17 +357,18 @@ class FreightAPI(MiniAppAPI):
 
     @validate_request
     async def insurance_freight_refund(self) -> StatusResponse:
-        """接口英文名：insurance_freight_refund
+        """接口英文名：insurance_freight_refund.
 
         该接口用于充值保费退款。
 
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_refund.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_refund.md
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_refund.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_refund.md
         """
         return await self._arequest(
             "POST",
@@ -385,19 +380,21 @@ class FreightAPI(MiniAppAPI):
     async def insurance_freight_update_notify_funds(
         self, notify_funds: int
     ) -> StatusResponse:
-        """接口英文名：insurance_freight_update_notify_funds
+        """接口英文名：insurance_freight_update_notify_funds.
 
         该接口用于设置保费告警余额。
 
-        :param notify_funds: 通知金额，单位为分。填 0 表示关闭金额通知。
-        :type notify_funds: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            notify_funds (int): 通知金额，单位为分。填 0 表示关闭金额通知。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_update_notify_funds.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_update_notify_funds.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_update_notify_funds.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/freight/api_insurance_freight_update_notify_funds.md
         """
         return await self._arequest(
             "POST",

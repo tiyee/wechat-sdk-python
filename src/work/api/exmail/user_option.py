@@ -1,3 +1,5 @@
+"""企业微信邮箱用户选项接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -11,17 +13,21 @@ from .. import WorkAPI
 
 
 class UserOptionAPI(WorkAPI):
+    """企业微信邮箱用户选项接口."""
+
     def get(self, **fields: Unpack[GetBody]) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取用户功能属性。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetBody]
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            **fields (Unpack[GetBody]): 必填参数为 user_id、type。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95513
+        Returns:
+            GetResponse: 包含 option。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95513
         """
         return self._request(
             "POST",
@@ -31,16 +37,18 @@ class UserOptionAPI(WorkAPI):
         )
 
     def update(self, **fields: Unpack[UpdateBody]) -> StatusResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于更改用户功能属性。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 user_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98008
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98008
         """
         return self._request(
             "POST",

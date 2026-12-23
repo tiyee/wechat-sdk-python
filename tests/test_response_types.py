@@ -1,9 +1,7 @@
 """公开接口在协议处理完成后返回声明的模型。"""
 
-import ast
 from importlib import import_module
-from inspect import getmembers, isclass, isfunction
-from pathlib import Path
+from inspect import getdoc, getmembers, isclass, isfunction
 from pkgutil import walk_packages
 from typing import get_args
 
@@ -44,47 +42,6 @@ from wechat_sdk_python.pay.v2.models.order_query import GetOrderResponse
 from wechat_sdk_python.store import StoreClient
 from wechat_sdk_python.store.api.shop.mini_and_store.basic import BasicAPI
 from wechat_sdk_python.store.exceptions import StoreSystemError
-
-
-def test_endpoint_docstrings_match_the_declared_types():
-    for path in Path(wechat_sdk_python.__file__).parent.rglob("*.py"):
-        source = path.read_text(encoding="utf-8")
-        if "接口英文名：" not in source:
-            continue
-        for method in ast.walk(ast.parse(source)):
-            if not isinstance(method, ast.FunctionDef):
-                continue
-            doc = ast.get_docstring(method) or ""
-            if not doc.startswith("接口英文名："):
-                continue
-            args = method.args
-            parameters = [
-                *args.posonlyargs,
-                *args.args,
-                args.vararg,
-                *args.kwonlyargs,
-                args.kwarg,
-            ]
-            expected = {
-                f":type {arg.arg}: {ast.unparse(arg.annotation)}"
-                for arg in parameters
-                if arg and arg.arg != "self"
-            }
-            expected.add(f":rtype: {ast.unparse(method.returns)}")
-            documented = {
-                line
-                for line in doc.splitlines()
-                if line.startswith((":type ", ":rtype:"))
-            }
-            assert documented == expected, (path, method.name)
-            descriptions = {
-                line.partition(": ")[0]
-                for line in doc.splitlines()
-                if line.startswith(":param ") and line.partition(": ")[2].strip()
-            }
-            assert descriptions == {
-                f":param {arg.arg}" for arg in parameters if arg and arg.arg != "self"
-            }, (path, method.name)
 
 
 def test_login_required_fields_and_extra_data():
@@ -261,10 +218,8 @@ def test_each_resource_exports_its_response_models_at_the_matching_path():
                 if not (method.__doc__ or "").startswith("接口英文名："):
                     continue
                 result = get_type_hints(method)["return"]
-                description = next(
-                    line
-                    for line in method.__doc__.splitlines()
-                    if line.lstrip().startswith(":returns:")
+                description = (
+                    getdoc(method).split("\nReturns:\n", 1)[1].split("\n\n", 1)[0]
                 )
                 for model in get_args(result) or (result,):
                     if isclass(model) and issubclass(model, BaseResponse):

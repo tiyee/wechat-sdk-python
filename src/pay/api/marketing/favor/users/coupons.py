@@ -1,3 +1,5 @@
+"""微信支付用户优惠券接口."""
+
 from typing import Optional
 
 from ......core.request import (
@@ -18,6 +20,8 @@ from .....models.marketing.favor.users.coupons import (
 
 
 class CouponsAPI(PayResource):
+    """微信支付用户优惠券接口."""
+
     @renamed_keywords(
         openid="open_id",
         creator_mchid="creator_mch_id",
@@ -36,30 +40,25 @@ class CouponsAPI(PayResource):
         offset: Optional[int] = None,
         limit: Optional[int] = None,
     ) -> GetCouponsResponse:
-        """接口英文名：GET /v3/marketing/favor/users/{openid}/coupons
+        """接口英文名：GET /v3/marketing/favor/users/{openid}/coupons.
 
         该接口用于根据商户号查用户的券。
 
-        :param open_id: 用户标识。
-        :type open_id: str
-        :param stock_id: 批次号。
-        :type stock_id: Optional[str]
-        :param status: 券或消费金状态。
-        :type status: Optional[str]
-        :param business_type: 业务类型。
-        :type business_type: Optional[str]
-        :param creator_mch_id: 按制券商户筛选，返回未过期的用户券。与 available_mchid 二选一，同时填写时优先使用本字段。
-        :type creator_mch_id: Optional[str]
-        :param available_mch_id: 按可用商户筛选，仅返回可使用的券。与 creator_mchid 二选一，同时填写时优先按制券商户查询。
-        :type available_mch_id: Optional[str]
-        :param offset: 分页页码。
-        :type offset: Optional[int]
-        :param limit: 分页大小。
-        :type limit: Optional[int]
-        :returns: GetCouponsResponse 对象，包含 data、total_count、limit、offset。
-        :rtype: GetCouponsResponse
+        Args:
+            open_id (str): 用户标识。
+            stock_id (Optional[str]): 批次号。
+            status (Optional[str]): 券或消费金状态。
+            business_type (Optional[str]): 业务类型。
+            creator_mch_id (Optional[str]): 按制券商户筛选，返回未过期的用户券。与 available_mchid 二选一，同时填写时优先使用本字段。
+            available_mch_id (Optional[str]): 按可用商户筛选，仅返回可使用的券。与 creator_mchid 二选一，同时填写时优先按制券商户查询。
+            offset (Optional[int]): 分页页码。
+            limit (Optional[int]): 分页大小。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012534690.md
+        Returns:
+            GetCouponsResponse: 包含 data、total_count、limit、offset。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012534690.md
         """
         return self._request(
             "GET",
@@ -92,26 +91,23 @@ class CouponsAPI(PayResource):
         coupon_value: Optional[int] = None,
         coupon_minimum: Optional[int] = None,
     ) -> CreateCouponResponse:
-        """接口英文名：POST /v3/marketing/favor/users/{openid}/coupons
+        """接口英文名：POST /v3/marketing/favor/users/{openid}/coupons.
 
         该接口用于发放指定批次的代金券。
 
-        :param open_id: 用户openid。
-        :type open_id: str
-        :param stock_id: 批次id。
-        :type stock_id: str
-        :param out_request_no: 商户单据号。
-        :type out_request_no: str
-        :param stock_creator_mch_id: 创建批次的商户号。
-        :type stock_creator_mch_id: str
-        :param coupon_value: 指定面额发券，面额，单位为分。
-        :type coupon_value: Optional[int]
-        :param coupon_minimum: 指定面额发券，券门槛，单位为分。
-        :type coupon_minimum: Optional[int]
-        :returns: CreateCouponResponse 对象中的 coupon_id 表示代金券id。
-        :rtype: CreateCouponResponse
+        Args:
+            open_id (str): 用户openid。
+            stock_id (str): 批次id。
+            out_request_no (str): 商户单据号。
+            stock_creator_mch_id (str): 创建批次的商户号。
+            coupon_value (Optional[int]): 指定面额发券，面额，单位为分。
+            coupon_minimum (Optional[int]): 指定面额发券，券门槛，单位为分。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012463767.md
+        Returns:
+            CreateCouponResponse: coupon_id 表示代金券id。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012463767.md
         """
         return self._request(
             "POST",
@@ -135,18 +131,19 @@ class CouponsAPI(PayResource):
         open_id: str,
         coupon_id: str,
     ) -> GetCouponResponse:
-        """接口英文名：GET /v3/marketing/favor/users/{openid}/coupons/{coupon_id}
+        """接口英文名：GET /v3/marketing/favor/users/{openid}/coupons/{coupon_id}.
 
         该接口用于查询代金券详情。
 
-        :param open_id: 用户openid。
-        :type open_id: str
-        :param coupon_id: 代金券或消费金id。
-        :type coupon_id: str
-        :returns: GetCouponResponse 对象，包含 stock_creator_mch_id、stock_id、coupon_id、cut_to_message 等字段。
-        :rtype: GetCouponResponse
+        Args:
+            open_id (str): 用户openid。
+            coupon_id (str): 代金券或消费金id。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012486942.md
+        Returns:
+            GetCouponResponse: 包含 stock_creator_mch_id、stock_id、coupon_id、cut_to_message 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012486942.md
         """
         return self._request(
             "GET",

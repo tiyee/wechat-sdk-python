@@ -1,3 +1,5 @@
+"""企业微信上下游接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import AccessTokenResponse, JSONValue, StatusResponse
@@ -22,19 +24,23 @@ from .. import WorkAPI
 
 
 class CorpAPI(WorkAPI):
+    """企业微信上下游接口."""
+
     def get_chain_corp_info(
         self, **fields: Unpack[GetChainCorpInfoBody]
     ) -> GetChainCorpInfoResponse:
-        """接口英文名：get_chain_corpinfo
+        """接口英文名：get_chain_corpinfo.
 
         该接口用于获取企业上下游通讯录下的企业信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetChainCorpInfoBody]
-        :returns: GetChainCorpInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetChainCorpInfoResponse
+        Args:
+            **fields (Unpack[GetChainCorpInfoBody]): 必填参数为 chain_id。按 GetChainCorpInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95820
+        Returns:
+            GetChainCorpInfoResponse: 包含 corp_name、qualification_status、custom_id、group_id 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95820
         """
         return self._request(
             "POST",
@@ -46,16 +52,18 @@ class CorpAPI(WorkAPI):
     def get_chain_corp_info_list(
         self, **fields: Unpack[GetChainCorpInfoListBody]
     ) -> GetChainCorpInfoListResponse:
-        """接口英文名：get_chain_corpinfo_list
+        """接口英文名：get_chain_corpinfo_list.
 
         该接口用于获取企业上下游通讯录分组下的企业详情列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetChainCorpInfoListBody]
-        :returns: GetChainCorpInfoListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetChainCorpInfoListResponse
+        Args:
+            **fields (Unpack[GetChainCorpInfoListBody]): 必填参数为 chain_id。按 GetChainCorpInfoListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95820
+        Returns:
+            GetChainCorpInfoListResponse: 包含 has_more、next_cursor、group_corps。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95820
         """
         return self._request(
             "POST",
@@ -67,16 +75,18 @@ class CorpAPI(WorkAPI):
     def get_chain_group(
         self, **fields: Unpack[GetChainGroupBody]
     ) -> GetChainGroupResponse:
-        """接口英文名：get_chain_group
+        """接口英文名：get_chain_group.
 
         该接口用于获取上下游通讯录分组。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetChainGroupBody]
-        :returns: GetChainGroupResponse 对象，保留微信返回的业务字段。
-        :rtype: GetChainGroupResponse
+        Args:
+            **fields (Unpack[GetChainGroupBody]): 必填参数为 chain_id。按 GetChainGroupBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95820
+        Returns:
+            GetChainGroupResponse: 包含 groups。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95820
         """
         return self._request(
             "POST",
@@ -86,14 +96,15 @@ class CorpAPI(WorkAPI):
         )
 
     def get_chain_list(self) -> GetChainListResponse:
-        """接口英文名：get_chain_list
+        """接口英文名：get_chain_list.
 
         该接口用于获取上下游列表。
 
-        :returns: GetChainListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetChainListResponse
+        Returns:
+            GetChainListResponse: 包含 chains。
 
-        https://developer.work.weixin.qq.com/document/path/95820
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95820
         """
         return self._request(
             "GET",
@@ -104,16 +115,18 @@ class CorpAPI(WorkAPI):
     def get_chain_user_custom_id(
         self, **fields: Unpack[GetChainUserCustomIdBody]
     ) -> GetChainUserCustomIdResponse:
-        """接口英文名：get_chain_user_custom_id
+        """接口英文名：get_chain_user_custom_id.
 
         该接口用于查询成员自定义id。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetChainUserCustomIdBody]
-        :returns: GetChainUserCustomIdResponse 对象，保留微信返回的业务字段。
-        :rtype: GetChainUserCustomIdResponse
+        Args:
+            **fields (Unpack[GetChainUserCustomIdBody]): 必填参数为 chain_id、corp_id、user_id。按 GetChainUserCustomIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97441
+        Returns:
+            GetChainUserCustomIdResponse: 包含 user_custom_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97441
         """
         return self._request(
             "POST",
@@ -132,22 +145,21 @@ class CorpAPI(WorkAPI):
         business_type: int = 0,
         **fields: JSONValue,
     ) -> AccessTokenResponse:
-        """接口英文名：gettoken
+        """接口英文名：gettoken.
 
         该接口用于获取下级或下游企业中已授权应用的调用凭据。
 
-        :param corp_id: 已授权的下级或下游企业 ID。
-        :type corp_id: str
-        :param agent_id: 目标企业应用 ID。
-        :type agent_id: int
-        :param business_type: 0 表示企业互联或局校互联，1 表示上下游企业。
-        :type business_type: int
-        :param fields: 传给微信的额外请求体字段，键使用协议字段名。
-        :type fields: JSONValue
-        :returns: AccessTokenResponse 对象，包含 access_token 和有效秒数。
-        :rtype: AccessTokenResponse
+        Args:
+            corp_id (str): 已授权的下级或下游企业 ID。
+            agent_id (int): 目标企业应用 ID。
+            business_type (int): 0 表示企业互联或局校互联，1 表示上下游企业。
+            **fields (JSONValue): 传给微信的额外请求体字段，键使用协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93359
+        Returns:
+            AccessTokenResponse: 包含 access_token 和有效秒数。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93359
         """
         return self._request(
             "POST",
@@ -168,16 +180,18 @@ class CorpAPI(WorkAPI):
     def list_app_share_info(
         self, **fields: Unpack[ListAppShareInfoBody]
     ) -> ListAppShareInfoResponse:
-        """接口英文名：list_app_share_info
+        """接口英文名：list_app_share_info.
 
         该接口用于获取应用共享信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListAppShareInfoBody]
-        :returns: ListAppShareInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: ListAppShareInfoResponse
+        Args:
+            **fields (Unpack[ListAppShareInfoBody]): 必填参数为 agent_id。按 ListAppShareInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93403
+        Returns:
+            ListAppShareInfoResponse: 包含 ending、corp_list、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93403
         """
         return self._request(
             "POST",
@@ -187,16 +201,18 @@ class CorpAPI(WorkAPI):
         )
 
     def remove_corp(self, **fields: Unpack[RemoveCorpBody]) -> StatusResponse:
-        """接口英文名：remove_corp
+        """接口英文名：remove_corp.
 
         该接口用于移除企业。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[RemoveCorpBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[RemoveCorpBody]): 必填参数为 chain_id。按 RemoveCorpBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95822
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95822
         """
         return self._request(
             "POST",

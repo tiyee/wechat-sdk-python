@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/weixin_express/express_return.py by tools/generate_aio_api.py.
+"""小程序微信物流退货寄件接口."""
+
 from typing import List, Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -15,6 +17,8 @@ from .._base import MiniAppAPI
 
 
 class ExpressReturnAPI(MiniAppAPI):
+    """小程序微信物流退货寄件接口."""
+
     @renamed_keywords(openid="open_id")
     @validate_request
     async def add_return_id(
@@ -29,62 +33,54 @@ class ExpressReturnAPI(MiniAppAPI):
         *,
         user_addr: Optional[JSON] = None,
     ) -> AddReturnIdResponse:
-        """接口英文名：addReturnId
+        """接口英文名：addReturnId.
 
         该接口用于创建退货ID。
 
-        :param shop_order_id: 商家内部系统使用的退货编号。
-        :type shop_order_id: str
-        :param biz_addr: 商家退货地址。
+        Args:
+            shop_order_id (str): 商家内部系统使用的退货编号。
+            biz_addr (JSON): 商家退货地址。
 
-            - name（str，发/收件人姓名，不超过64字节）
-            - tel（str，发/收件人座机号码，若不填写则必须填写 mobile，不超过32字节）
-            - mobile（str，发/收件人手机号码，若不填写则必须填写 tel，不超过32字节）
-            - company（str，发/收件人公司名称，不超过64字节）
-            - post_code（str，发/收件人邮编，不超过10字节）
-            - country（str，发/收件人国家，不超过64字节）
-            - province（str）
-            - city（str）
-            - area（str）
-            - address（str）
+                - name（str，发/收件人姓名，不超过64字节）
+                - tel（str，发/收件人座机号码，若不填写则必须填写 mobile，不超过32字节）
+                - mobile（str，发/收件人手机号码，若不填写则必须填写 tel，不超过32字节）
+                - company（str，发/收件人公司名称，不超过64字节）
+                - post_code（str，发/收件人邮编，不超过10字节）
+                - country（str，发/收件人国家，不超过64字节）
+                - province（str）
+                - city（str）
+                - area（str）
+                - address（str）
+            open_id (str): 退货用户的openid。
+            order_path (str): 退货订单在商家小程序的path。
+            goods_list (List[JSON]): 退货商品list，一个元素为对象的数组,结构如下↓ 如投保时已传入订单商品信息，则以投保时传入的为准。
+                每个元素使用以下字段。
 
-        :type biz_addr: JSON
-        :param open_id: 退货用户的openid。
-        :type open_id: str
-        :param order_path: 退货订单在商家小程序的path。
-        :type order_path: str
-        :param goods_list: 退货商品list，一个元素为对象的数组,结构如下↓ 如投保时已传入订单商品信息，则以投保时传入的为准。
-            每个元素使用以下字段。
+                - name（str，退货商品的名称）
+                - url（str，退货商品图片的url）
+            order_price (int): 退货订单的价格。
+            wx_pay_id (str): 填写已投保的微信支付单号。
+            user_addr (Optional[JSON]): 用户购物时的收货地址。
 
-            - name（str，退货商品的名称）
-            - url（str，退货商品图片的url）
+                - name（str，发/收件人姓名，不超过64字节）
+                - tel（str，发/收件人座机号码，若不填写则必须填写 mobile，不超过32字节）
+                - mobile（str，发/收件人手机号码，若不填写则必须填写 tel，不超过32字节）
+                - company（str，发/收件人公司名称，不超过64字节）
+                - post_code（str，发/收件人邮编，不超过10字节）
+                - country（str，发/收件人国家，不超过64字节）
+                - province（str）
+                - city（str）
+                - area（str）
+                - address（str）
 
-        :type goods_list: List[JSON]
-        :param order_price: 退货订单的价格。
-        :type order_price: int
-        :param wx_pay_id: 填写已投保的微信支付单号。
-        :type wx_pay_id: str
-        :param user_addr: 用户购物时的收货地址。
+        Returns:
+            AddReturnIdResponse: return_id 表示退货ID。
 
-            - name（str，发/收件人姓名，不超过64字节）
-            - tel（str，发/收件人座机号码，若不填写则必须填写 mobile，不超过32字节）
-            - mobile（str，发/收件人手机号码，若不填写则必须填写 tel，不超过32字节）
-            - company（str，发/收件人公司名称，不超过64字节）
-            - post_code（str，发/收件人邮编，不超过10字节）
-            - country（str，发/收件人国家，不超过64字节）
-            - province（str）
-            - city（str）
-            - area（str）
-            - address（str）
-
-        :type user_addr: Optional[JSON]
-        :returns: AddReturnIdResponse 对象中的 return_id 表示退货ID。
-        :rtype: AddReturnIdResponse
-
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_addreturnid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_addreturnid.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_addreturnid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_addreturnid.md
         """
         return await self._arequest(
             "POST",
@@ -104,19 +100,21 @@ class ExpressReturnAPI(MiniAppAPI):
 
     @validate_request
     async def get_return_id(self, return_id: str) -> GetReturnIdResponse:
-        """接口英文名：getReturnId
+        """接口英文名：getReturnId.
 
         该接口用于查询退货ID状态。
 
-        :param return_id: 退货ID。
-        :type return_id: str
-        :returns: GetReturnIdResponse 对象，包含 status、waybill_id、order_status、delivery_id 等字段。
-        :rtype: GetReturnIdResponse
+        Args:
+            return_id (str): 退货ID。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_getreturnid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_getreturnid.md
+        Returns:
+            GetReturnIdResponse: 包含 status、waybill_id、order_status、delivery_id 等字段。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_getreturnid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_getreturnid.md
         """
         return await self._arequest(
             "POST",
@@ -127,19 +125,21 @@ class ExpressReturnAPI(MiniAppAPI):
 
     @validate_request
     async def unbind_return_id(self, return_id: str) -> StatusResponse:
-        """接口英文名：unbindReturnId
+        """接口英文名：unbindReturnId.
 
         该接口用于解绑退货ID。
 
-        :param return_id: 退货ID。
-        :type return_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            return_id (str): 退货ID。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_unbindreturnid.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_unbindreturnid.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_unbindreturnid.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-return/api_unbindreturnid.md
         """
         return await self._arequest(
             "POST",

@@ -1,3 +1,5 @@
+"""企业微信会议室预订信息接口."""
+
 from typing_extensions import Unpack
 
 from .....core.responses import response_parser
@@ -6,17 +8,21 @@ from ... import WorkAPI
 
 
 class BookInfoAPI(WorkAPI):
+    """企业微信会议室预订信息接口."""
+
     def get(self, **fields: Unpack[GetBody]) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于根据会议室预定ID查询预定详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetBody]
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            **fields (Unpack[GetBody]): 必填参数为 meeting_room_id、booking_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93620
+        Returns:
+            GetResponse: 包含 meeting_room_id、schedule。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93620
         """
         return self._request(
             "POST",

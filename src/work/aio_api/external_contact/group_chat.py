@@ -1,4 +1,6 @@
 # Generated from src/work/api/external_contact/group_chat.py by tools/generate_aio_api.py.
+"""企业微信客户群接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -32,19 +34,23 @@ from .. import WorkAPI
 
 
 class GroupChatAPI(WorkAPI):
+    """企业微信客户群接口."""
+
     async def add_join_way(
         self, **fields: Unpack[AddJoinWayBody]
     ) -> AddJoinWayResponse:
-        """接口英文名：add_join_way
+        """接口英文名：add_join_way.
 
         该接口用于配置客户群进群方式。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddJoinWayBody]
-        :returns: AddJoinWayResponse 对象，保留微信返回的业务字段。
-        :rtype: AddJoinWayResponse
+        Args:
+            **fields (Unpack[AddJoinWayBody]): 必填参数为 scene、chat_id_list。按 AddJoinWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92229
+        Returns:
+            AddJoinWayResponse: 包含 config_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92229
         """
         return await self._arequest(
             "POST",
@@ -54,16 +60,18 @@ class GroupChatAPI(WorkAPI):
         )
 
     async def del_join_way(self, **fields: Unpack[DelJoinWayBody]) -> StatusResponse:
-        """接口英文名：del_join_way
+        """接口英文名：del_join_way.
 
         该接口用于删除客户群进群方式配置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelJoinWayBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DelJoinWayBody]): 必填参数为 config_id。按 DelJoinWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92229
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92229
         """
         return await self._arequest(
             "POST",
@@ -73,16 +81,18 @@ class GroupChatAPI(WorkAPI):
         )
 
     async def get(self, **fields: Unpack[GetBody]) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取客户群详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetBody]
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            **fields (Unpack[GetBody]): 必填参数为 chat_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92122
+        Returns:
+            GetResponse: 包含 group_chat。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92122
         """
         return await self._arequest(
             "POST",
@@ -94,16 +104,18 @@ class GroupChatAPI(WorkAPI):
     async def get_join_way(
         self, **fields: Unpack[GetJoinWayBody]
     ) -> GetJoinWayResponse:
-        """接口英文名：get_join_way
+        """接口英文名：get_join_way.
 
         该接口用于获取客户群进群方式配置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetJoinWayBody]
-        :returns: GetJoinWayResponse 对象，保留微信返回的业务字段。
-        :rtype: GetJoinWayResponse
+        Args:
+            **fields (Unpack[GetJoinWayBody]): 必填参数为 config_id。按 GetJoinWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92229
+        Returns:
+            GetJoinWayResponse: 包含 join_way。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92229
         """
         return await self._arequest(
             "POST",
@@ -115,19 +127,18 @@ class GroupChatAPI(WorkAPI):
     async def get_new_external_user_id(
         self, **fields: Unpack[GetNewExternalUserIdBody]
     ) -> GetNewExternalUserIdResponse:
-        """接口英文名：get_new_external_userid
+        """接口英文名：get_new_external_userid.
 
         该接口用于转换客户群成员external_userid。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetNewExternalUserIdBody]
+        Args:
+            **fields (Unpack[GetNewExternalUserIdBody]): 必填参数为 chat_id、external_user_id_list。按 GetNewExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        自建应用暂不支持此接口。
+        Returns:
+            GetNewExternalUserIdResponse: 包含 external_user_id、new_external_user_id。
 
-        :returns: GetNewExternalUserIdResponse 对象，保留微信返回的业务字段。
-        :rtype: GetNewExternalUserIdResponse
-
-        https://developer.work.weixin.qq.com/document/path/96516
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96516
         """
         return await self._arequest(
             "POST",
@@ -140,16 +151,18 @@ class GroupChatAPI(WorkAPI):
     async def get_room_template_list(
         self, **fields: Unpack[GetRoomTemplateListBody]
     ) -> GetRoomTemplateListResponse:
-        """接口英文名：get_room_template_list
+        """接口英文名：get_room_template_list.
 
         该接口用于获取群模板列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetRoomTemplateListBody]
-        :returns: GetRoomTemplateListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRoomTemplateListResponse
+        Args:
+            **fields (Unpack[GetRoomTemplateListBody]): 按 GetRoomTemplateListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92229
+        Returns:
+            GetRoomTemplateListResponse: 包含 next_cursor、room_template_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92229
         """
         return await self._arequest(
             "POST",
@@ -159,16 +172,18 @@ class GroupChatAPI(WorkAPI):
         )
 
     async def list(self, **fields: Unpack[ListBody]) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取客户群列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListBody]
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (Unpack[ListBody]): 必填参数为 limit。按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92120
+        Returns:
+            ListResponse: 包含 group_chat_list、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92120
         """
         return await self._arequest(
             "POST",
@@ -180,16 +195,18 @@ class GroupChatAPI(WorkAPI):
     async def on_job_transfer(
         self, **fields: Unpack[OnJobTransferBody]
     ) -> OnJobTransferResponse:
-        """接口英文名：onjob_transfer
+        """接口英文名：onjob_transfer.
 
         该接口用于分配在职成员的客户群。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[OnJobTransferBody]
-        :returns: OnJobTransferResponse 对象，保留微信返回的业务字段。
-        :rtype: OnJobTransferResponse
+        Args:
+            **fields (Unpack[OnJobTransferBody]): 必填参数为 chat_id_list、new_owner。按 OnJobTransferBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95703
+        Returns:
+            OnJobTransferResponse: 包含 failed_chat_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95703
         """
         return await self._arequest(
             "POST",
@@ -199,16 +216,18 @@ class GroupChatAPI(WorkAPI):
         )
 
     async def statistic(self, **fields: Unpack[StatisticBody]) -> StatisticResponse:
-        """接口英文名：statistic
+        """接口英文名：statistic.
 
         该接口用于按群主聚合的方式。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[StatisticBody]
-        :returns: StatisticResponse 对象，保留微信返回的业务字段。
-        :rtype: StatisticResponse
+        Args:
+            **fields (Unpack[StatisticBody]): 必填参数为 day_begin_time。按 StatisticBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92133
+        Returns:
+            StatisticResponse: 包含 total、next_offset、items。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92133
         """
         return await self._arequest(
             "POST",
@@ -220,16 +239,18 @@ class GroupChatAPI(WorkAPI):
     async def statistic_group_by_day(
         self, **fields: Unpack[StatisticGroupByDayBody]
     ) -> StatisticGroupByDayResponse:
-        """接口英文名：statistic_group_by_day
+        """接口英文名：statistic_group_by_day.
 
         该接口用于按自然日聚合的方式。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[StatisticGroupByDayBody]
-        :returns: StatisticGroupByDayResponse 对象，保留微信返回的业务字段。
-        :rtype: StatisticGroupByDayResponse
+        Args:
+            **fields (Unpack[StatisticGroupByDayBody]): 必填参数为 day_begin_time。按 StatisticGroupByDayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92133
+        Returns:
+            StatisticGroupByDayResponse: 包含 items。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92133
         """
         return await self._arequest(
             "POST",
@@ -239,16 +260,18 @@ class GroupChatAPI(WorkAPI):
         )
 
     async def transfer(self, **fields: Unpack[TransferBody]) -> TransferResponse:
-        """接口英文名：transfer
+        """接口英文名：transfer.
 
         该接口用于分配离职成员的客户群。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[TransferBody]
-        :returns: TransferResponse 对象，保留微信返回的业务字段。
-        :rtype: TransferResponse
+        Args:
+            **fields (Unpack[TransferBody]): 必填参数为 chat_id_list、new_owner。按 TransferBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92127
+        Returns:
+            TransferResponse: 包含 failed_chat_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92127
         """
         return await self._arequest(
             "POST",
@@ -260,16 +283,18 @@ class GroupChatAPI(WorkAPI):
     async def update_join_way(
         self, **fields: Unpack[UpdateJoinWayBody]
     ) -> StatusResponse:
-        """接口英文名：update_join_way
+        """接口英文名：update_join_way.
 
         该接口用于更新客户群进群方式配置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateJoinWayBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateJoinWayBody]): 必填参数为 config_id、scene、chat_id_list。按 UpdateJoinWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92229
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92229
         """
         return await self._arequest(
             "POST",

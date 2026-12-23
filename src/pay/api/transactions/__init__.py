@@ -1,3 +1,5 @@
+"""微信支付交易接口."""
+
 from functools import partial
 from typing import Optional
 
@@ -16,6 +18,8 @@ from ...models.transactions import (
 
 
 class TransactionsAPI(PayResource):
+    """微信支付交易接口."""
+
     @validate_request
     def get_order(
         self,
@@ -23,21 +27,24 @@ class TransactionsAPI(PayResource):
         transaction_id: Optional[str] = None,
         out_trade_no: Optional[str] = None,
     ) -> GetOrderResponse:
-        """接口英文名：GET /v3/pay/transactions/id/{transaction_id}
+        """接口英文名：GET /v3/pay/transactions/id/{transaction_id}.
 
         该接口用于按微信支付订单号或商户订单号查询普通支付订单。
 
-        :param transaction_id: 微信支付订单号。
-        :type transaction_id: Optional[str]
-        :param out_trade_no: 商户订单号，与 transaction_id 二选一。
-        :type out_trade_no: Optional[str]
-        :returns: GetOrderResponse 对象。订单的 trade_state 和商户订单号。付款人信息在 payer 中，amount 内的金额以分为单位。
-        :rtype: GetOrderResponse
-        :raises ValueError: 未指定订单号、同时指定两种订单号或传入空标识。
+        Args:
+            transaction_id (Optional[str]): 微信支付订单号。
+            out_trade_no (Optional[str]): 商户订单号，与 transaction_id 二选一。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012791858.md
-        传入 out_trade_no 时使用 GET /v3/pay/transactions/out-trade-no/{out_trade_no}。
-        https://pay.weixin.qq.com/doc/v3/merchant/4012791859.md
+        Returns:
+            GetOrderResponse: 订单的 trade_state 和商户订单号。付款人信息在 payer 中，amount 内的金额以分为单位。
+
+        Raises:
+            ValueError: 未指定订单号、同时指定两种订单号或传入空标识。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012791858.md
+            传入 out_trade_no 时使用 GET /v3/pay/transactions/out-trade-no/{out_trade_no}。
+            https://pay.weixin.qq.com/doc/v3/merchant/4012791859.md
         """
         selected = one_id(transaction_id=transaction_id, out_trade_no=out_trade_no)
         if "transaction_id" in selected:
@@ -62,16 +69,18 @@ class TransactionsAPI(PayResource):
         *,
         out_trade_no: str,
     ) -> EmptyResponse:
-        """接口英文名：POST /v3/pay/transactions/out-trade-no/{out_trade_no}/close
+        """接口英文名：POST /v3/pay/transactions/out-trade-no/{out_trade_no}/close.
 
         该接口用于按商户订单号关闭尚未支付的普通支付订单。
 
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: str
-        :returns: EmptyResponse 对象。微信支付成功响应没有包体。
-        :rtype: EmptyResponse
+        Args:
+            out_trade_no (str): 商户订单号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012791860.md
+        Returns:
+            EmptyResponse: 微信支付成功响应没有包体。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012791860.md
         """
         return self._request(
             "POST",

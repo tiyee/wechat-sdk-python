@@ -1,5 +1,5 @@
 # Generated from src/official_account/api/one_code.py by tools/generate_aio_api.py.
-"""微信公众号 one_code 接口。"""
+"""公众号一物一码接口."""
 
 from typing import Optional
 
@@ -23,24 +23,27 @@ from ._base import OfficialAccountAPI
 
 
 class OneCodeAPI(OfficialAccountAPI):
+    """公众号一物一码接口."""
+
     @validate_request
     async def intp_market_code_apply_code(
         self, code_count: int, isv_application_id: str
     ) -> IntpMarketCodeApplyCodeResponse:
-        """接口英文名：intp_marketcode_applycode
+        """接口英文名：intp_marketcode_applycode.
 
         该接口用于批量申请指定数量的一物一码营销二维码。
 
-        :param code_count: 申请码的数量，≥10000，≤20000000，10000的整数倍。
-        :type code_count: int
-        :param isv_application_id: 外部单号，相同isv_application_id视为同一申请单。
-        :type isv_application_id: str
-        :returns: IntpMarketCodeApplyCodeResponse 对象中的 application_id 表示申请单号。
-        :rtype: IntpMarketCodeApplyCodeResponse
+        Args:
+            code_count (int): 申请码的数量，≥10000，≤20000000，10000的整数倍。
+            isv_application_id (str): 外部单号，相同isv_application_id视为同一申请单。
 
-        适用账号：服务号（需申请）。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycode.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycode.md
+        Returns:
+            IntpMarketCodeApplyCodeResponse: application_id 表示申请单号。
+
+        Notes:
+            适用账号：服务号（需申请）。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycode.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycode.md
         """
         return await self._arequest(
             "POST",
@@ -55,23 +58,23 @@ class OneCodeAPI(OfficialAccountAPI):
     async def intp_market_code_apply_code_download(
         self, application_id: int, code_start: int, code_end: int
     ) -> IntpMarketCodeApplyCodeDownloadResponse:
-        """接口英文名：intp_marketcode_applycodedownload
+        """接口英文名：intp_marketcode_applycodedownload.
 
         该接口用于按申请单和码号区间下载已生成的营销二维码包。
 
-        :param application_id: 申请单号。
-        :type application_id: int
-        :param code_start: 开始位置，来自查询二维码申请接口。
-        :type code_start: int
-        :param code_end: 结束位置，来自查询二维码申请接口。
-        :type code_end: int
-        :returns: IntpMarketCodeApplyCodeDownloadResponse 对象中的 buffer 表示文件buffer，需要先base64 decode，再做解密操作（解密参见3.1）。
-        :rtype: IntpMarketCodeApplyCodeDownloadResponse
+        Args:
+            application_id (int): 申请单号。
+            code_start (int): 开始位置，来自查询二维码申请接口。
+            code_end (int): 结束位置，来自查询二维码申请接口。
 
-        适用账号：服务号（需申请）。
-        申请单状态为 FINISH 后按区间下载，返回模型保留原始 buffer。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycodedownload.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycodedownload.md
+        Returns:
+            IntpMarketCodeApplyCodeDownloadResponse: buffer 表示文件buffer，需要先base64 decode，再做解密操作（解密参见3.1）。
+
+        Notes:
+            适用账号：服务号（需申请）。
+            申请单状态为 FINISH 后按区间下载，返回模型保留原始 buffer。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycodedownload.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycodedownload.md
         """
         return await self._arequest(
             "POST",
@@ -89,21 +92,22 @@ class OneCodeAPI(OfficialAccountAPI):
         application_id: Optional[int] = None,
         isv_application_id: Optional[str] = None,
     ) -> IntpMarketCodeApplyCodeQueryResponse:
-        """接口英文名：intp_marketcode_applycodequery
+        """接口英文名：intp_marketcode_applycodequery.
 
         该接口用于查询营销二维码申请单的状态和详情。
 
-        :param application_id: 申请单号。
-        :type application_id: Optional[int]
-        :param isv_application_id: 外部单号，相同isv_application_id视为同一申请单。
-        :type isv_application_id: Optional[str]
-        :returns: IntpMarketCodeApplyCodeQueryResponse 对象，包含 status、application_id、isv_application_id、code_generate_list 等字段。
-        :rtype: IntpMarketCodeApplyCodeQueryResponse
+        Args:
+            application_id (Optional[int]): 申请单号。
+            isv_application_id (Optional[str]): 外部单号，相同isv_application_id视为同一申请单。
 
-        适用账号：服务号（需申请）。
-        按申请单号 application_id 或外部单号 isv_application_id 查询。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycodequery.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycodequery.md
+        Returns:
+            IntpMarketCodeApplyCodeQueryResponse: 包含 status、application_id、isv_application_id、code_generate_list 等字段。
+
+        Notes:
+            适用账号：服务号（需申请）。
+            按申请单号 application_id 或外部单号 isv_application_id 查询。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycodequery.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_applycodequery.md
         """
         return await self._arequest(
             "POST",
@@ -130,36 +134,29 @@ class OneCodeAPI(OfficialAccountAPI):
         *,
         wxa_type: Optional[int] = 0,
     ) -> StatusResponse:
-        """接口英文名：intp_marketcode_codeactive
+        """接口英文名：intp_marketcode_codeactive.
 
         该接口用于为指定码号区间的营销二维码绑定活动信息并激活。
 
-        :param application_id: 申请单号。
-        :type application_id: int
-        :param activity_name: 活动名称,数据分析活动区分依据，请规范命名。
-        :type activity_name: str
-        :param product_brand: 商品品牌,数据分析品牌区分依据，请规范命名。
-        :type product_brand: str
-        :param product_title: 商品标题,数据分析商品区分依据，请规范命名。
-        :type product_title: str
-        :param product_code: 商品条码,EAN商品条码，请规范填写。
-        :type product_code: str
-        :param wxa_app_id: 小程序的appid,扫码跳转小程序的appid。
-        :type wxa_app_id: str
-        :param wxa_path: 小程序的path,扫码跳转小程序的path。
-        :type wxa_path: str
-        :param code_start: 激活码段的起始位,如0（包含该值）。
-        :type code_start: int
-        :param code_end: 激活码段的结束位,如9999（包含该值）。
-        :type code_end: int
-        :param wxa_type: 小程序版本,默认为0正式版，开发版为1，体验版为2。
-        :type wxa_type: Optional[int]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            application_id (int): 申请单号。
+            activity_name (str): 活动名称,数据分析活动区分依据，请规范命名。
+            product_brand (str): 商品品牌,数据分析品牌区分依据，请规范命名。
+            product_title (str): 商品标题,数据分析商品区分依据，请规范命名。
+            product_code (str): 商品条码,EAN商品条码，请规范填写。
+            wxa_app_id (str): 小程序的appid,扫码跳转小程序的appid。
+            wxa_path (str): 小程序的path,扫码跳转小程序的path。
+            code_start (int): 激活码段的起始位,如0（包含该值）。
+            code_end (int): 激活码段的结束位,如9999（包含该值）。
+            wxa_type (Optional[int]): 小程序版本,默认为0正式版，开发版为1，体验版为2。
 
-        适用账号：服务号（需申请）。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_codeactive.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_codeactive.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：服务号（需申请）。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_codeactive.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_codeactive.md
         """
         return await self._arequest(
             "POST",
@@ -188,24 +185,23 @@ class OneCodeAPI(OfficialAccountAPI):
         code_url: Optional[str] = None,
         code: Optional[str] = None,
     ) -> IntpMarketCodeCodeActiveQueryResponse:
-        """接口英文名：intp_marketcode_codeactivequery
+        """接口英文名：intp_marketcode_codeactivequery.
 
         该接口用于查询营销二维码的激活状态和关联信息。
 
-        :param application_id: 申请单号。
-        :type application_id: Optional[int]
-        :param code_index: 该码在批次中的偏移量,传入application_id时必填。
-        :type code_index: Optional[int]
-        :param code_url: 28位普通码字符,code与code_url二选一。
-        :type code_url: Optional[str]
-        :param code: 九位的字符串原始码,code与code_url二选一。
-        :type code: Optional[str]
-        :returns: IntpMarketCodeCodeActiveQueryResponse 对象，包含 code、application_id、isv_application_id、activity_name 等字段。
-        :rtype: IntpMarketCodeCodeActiveQueryResponse
+        Args:
+            application_id (Optional[int]): 申请单号。
+            code_index (Optional[int]): 该码在批次中的偏移量,传入application_id时必填。
+            code_url (Optional[str]): 28位普通码字符,code与code_url二选一。
+            code (Optional[str]): 九位的字符串原始码,code与code_url二选一。
 
-        适用账号：服务号（需申请）。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_codeactivequery.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_codeactivequery.md
+        Returns:
+            IntpMarketCodeCodeActiveQueryResponse: 包含 code、application_id、isv_application_id、activity_name 等字段。
+
+        Notes:
+            适用账号：服务号（需申请）。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_codeactivequery.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_codeactivequery.md
         """
         return await self._arequest(
             "POST",
@@ -224,20 +220,21 @@ class OneCodeAPI(OfficialAccountAPI):
     async def intp_market_code_ticket_to_code(
         self, open_id: str, code_ticket: str
     ) -> IntpMarketCodeTicketToCodeResponse:
-        """接口英文名：intp_marketcode_tickettocode
+        """接口英文名：intp_marketcode_tickettocode.
 
         该接口用于将用户扫码得到的临时票据兑换为营销码。
 
-        :param open_id: 用户的openid。
-        :type open_id: str
-        :param code_ticket: 跳转时带上的code_ticket参数。
-        :type code_ticket: str
-        :returns: IntpMarketCodeTicketToCodeResponse 对象，包含 code、application_id、isv_application_id、activity_name 等字段。
-        :rtype: IntpMarketCodeTicketToCodeResponse
+        Args:
+            open_id (str): 用户的openid。
+            code_ticket (str): 跳转时带上的code_ticket参数。
 
-        适用账号：服务号（需申请）。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_tickettocode.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_tickettocode.md
+        Returns:
+            IntpMarketCodeTicketToCodeResponse: 包含 code、application_id、isv_application_id、activity_name 等字段。
+
+        Notes:
+            适用账号：服务号（需申请）。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_tickettocode.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/onecode/api_intp_marketcode_tickettocode.md
         """
         return await self._arequest(
             "POST",

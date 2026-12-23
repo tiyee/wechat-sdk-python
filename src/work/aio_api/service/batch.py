@@ -1,4 +1,6 @@
 # Generated from src/work/api/service/batch.py by tools/generate_aio_api.py.
+"""企业微信服务商批量操作接口."""
+
 from typing_extensions import Unpack
 
 from ....core.request import renamed_keywords
@@ -13,18 +15,22 @@ from .. import WorkAPI
 
 
 class BatchAPI(WorkAPI):
+    """企业微信服务商批量操作接口."""
+
     @renamed_keywords(jobid="job_id")
     async def get_result(self, *, job_id: str) -> GetResultResponse:
-        """接口英文名：getresult
+        """接口英文名：getresult.
 
         该接口用于获取异步任务结果。
 
-        :param job_id: 提交任务时接口返回的任务 ID。
-        :type job_id: str
-        :returns: GetResultResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResultResponse
+        Args:
+            job_id (str): 提交任务时接口返回的任务 ID。
 
-        https://developer.work.weixin.qq.com/document/path/91882
+        Returns:
+            GetResultResponse: 包含 status、type、result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91882
         """
         return await self._arequest(
             "GET",
@@ -37,16 +43,18 @@ class BatchAPI(WorkAPI):
     async def user_id_to_open_user_id(
         self, **fields: Unpack[UserIdToOpenUserIdBody]
     ) -> UserIdToOpenUserIdResponse:
-        """接口英文名：userid_to_openuserid
+        """接口英文名：userid_to_openuserid.
 
         该接口用于批量将成员 userid 转为服务商的 open_userid。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UserIdToOpenUserIdBody]
-        :returns: UserIdToOpenUserIdResponse 对象，保留微信返回的业务字段。
-        :rtype: UserIdToOpenUserIdResponse
+        Args:
+            **fields (Unpack[UserIdToOpenUserIdBody]): 必填参数为 open_user_id_list、source_bot_id。按 UserIdToOpenUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97062
+        Returns:
+            UserIdToOpenUserIdResponse: 包含 items、open_corp_id、invalid_open_user_id_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97062
         """
         return await self._arequest(
             "POST",

@@ -1,3 +1,5 @@
+"""小程序城市服务基础服务接口."""
+
 from typing import List, Optional
 
 from pydantic import Field
@@ -18,6 +20,8 @@ from ...models.city_service.basic import (
 
 
 class BasicAPI(MiniAppAPI):
+    """小程序城市服务基础服务接口."""
+
     @renamed_keywords(openid="open_id")
     @validate_request
     def check_real_name_info(
@@ -28,27 +32,25 @@ class BasicAPI(MiniAppAPI):
         cred_type: str = "1",
         code: str = Field(default=None, validate_default=True),
     ) -> CheckRealNameInfoResponse:
-        """接口英文名：checkrealnameinfo
+        """接口英文名：checkrealnameinfo.
 
         该接口用于校验实名信息。
 
-        :param open_id: 用户在业务方下的openid，与申请权限时提供的业务方的小程序appid保持一致。
-        :type open_id: str
-        :param real_name: 需要校验的姓名。
-        :type real_name: str
-        :param cred_id: 需要校验的证件号。
-        :type cred_id: str
-        :param cred_type: 默认为1，即身份证，目前暂只支持身份证。
-        :type cred_type: str
-        :param code: 必填，通过小程序回跳获取的 code。
-        :type code: str
-        :returns: CheckRealNameInfoResponse 对象，包含 verify_open_id、verify_real_name。
-        :rtype: CheckRealNameInfoResponse
+        Args:
+            open_id (str): 用户在业务方下的openid，与申请权限时提供的业务方的小程序appid保持一致。
+            real_name (str): 需要校验的姓名。
+            cred_id (str): 需要校验的证件号。
+            cred_type (str): 默认为1，即身份证，目前暂只支持身份证。
+            code (str): 必填，通过小程序回跳获取的 code。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_checkrealnameinfo.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_checkrealnameinfo.md
+        Returns:
+            CheckRealNameInfoResponse: 包含 verify_open_id、verify_real_name。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_checkrealnameinfo.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_checkrealnameinfo.md
         """
         return self._request(
             "POST",
@@ -77,33 +79,28 @@ class BasicAPI(MiniAppAPI):
         card_style_id: Optional[str] = None,
         url: Optional[str] = None,
     ) -> CityServiceSendMsgDataResponse:
-        """接口英文名：cityservice_sendmsgdata
+        """接口英文名：cityservice_sendmsgdata.
 
         该接口用于向城市服务用户发送业务消息。
 
-        :param open_id: 用户唯一标识。
-        :type open_id: str
-        :param biz_template_id: 城市服务分配给公众号的模板id。
-        :type biz_template_id: str
-        :param order_no: 订单号，同一订单号的办事记录会合并。
-        :type order_no: str
-        :param data: 模板json数据，对象信息请按照模板要求，其中color字段只对服务通知有效。
-        :type data: JSON
-        :param result_page_style_id: 结果页样式id，含结果页必填。
-        :type result_page_style_id: Optional[str]
-        :param deal_msg_style_id: 办事记录样式id，含办事记录必填。
-        :type deal_msg_style_id: Optional[str]
-        :param card_style_id: 页卡样式id，含页卡必填。
-        :type card_style_id: Optional[str]
-        :param url: 跳转链接，用于服务通知、结果页、待办提醒。
-        :type url: Optional[str]
-        :returns: CityServiceSendMsgDataResponse 对象中的 result_page_url 表示需跳转至该url，替代原有的服务结果页面。
-        :rtype: CityServiceSendMsgDataResponse
+        Args:
+            open_id (str): 用户唯一标识。
+            biz_template_id (str): 城市服务分配给公众号的模板id。
+            order_no (str): 订单号，同一订单号的办事记录会合并。
+            data (JSON): 模板json数据，对象信息请按照模板要求，其中color字段只对服务通知有效。
+            result_page_style_id (Optional[str]): 结果页样式id，含结果页必填。
+            deal_msg_style_id (Optional[str]): 办事记录样式id，含办事记录必填。
+            card_style_id (Optional[str]): 页卡样式id，含页卡必填。
+            url (Optional[str]): 跳转链接，用于服务通知、结果页、待办提醒。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_cityservice_sendmsgdata.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_cityservice_sendmsgdata.md
+        Returns:
+            CityServiceSendMsgDataResponse: result_page_url 表示需跳转至该url，替代原有的服务结果页面。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_cityservice_sendmsgdata.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_cityservice_sendmsgdata.md
         """
         return self._request(
             "POST",
@@ -136,42 +133,34 @@ class BasicAPI(MiniAppAPI):
         params: Optional[str] = None,
         city_id: Optional[str] = None,
     ) -> CityServiceServiceHomePathResponse:
-        """接口英文名：cityserviceservicehomepath
+        """接口英文名：cityserviceservicehomepath.
 
         该接口用于获取城市服务限定页面链接。
 
-        :param page_type: 获取城市服务路径类型。
-        :type page_type: int
-        :param src_channel: 跳转来源渠道。
-        :type src_channel: int
-        :param need_path_type: 获取h5 URL需填写1（OpenSDK不需要填写）。
-        :type need_path_type: Optional[int]
-        :param device_type: 获取h5 URL需填写2（OpenSDK不需要填写）。
-        :type device_type: Optional[int]
-        :param city_name: 城市名称，page_type为1、3、5时必填（城市名称以地级市为准）。
-        :type city_name: Optional[str]
-        :param content_name: 专题页名称，page_type为3时必填。
-        :type content_name: Optional[str]
-        :param ext_params: 附加参数，包括关键字等其他参数，page_type为5时必填。
-            每个元素使用以下字段。
+        Args:
+            page_type (int): 获取城市服务路径类型。
+            src_channel (int): 跳转来源渠道。
+            need_path_type (Optional[int]): 获取h5 URL需填写1（OpenSDK不需要填写）。
+            device_type (Optional[int]): 获取h5 URL需填写2（OpenSDK不需要填写）。
+            city_name (Optional[str]): 城市名称，page_type为1、3、5时必填（城市名称以地级市为准）。
+            content_name (Optional[str]): 专题页名称，page_type为3时必填。
+            ext_params (Optional[List[JSON]]): 附加参数，包括关键字等其他参数，page_type为5时必填。
+                每个元素使用以下字段。
 
-            - key（str，关键字的key名称置顶位keyword）
-            - value（str，服务列表名称（以城市服务的标签名称为准））
+                - key（str，关键字的key名称置顶位keyword）
+                - value（str，服务列表名称（以城市服务的标签名称为准））
+            service_id (Optional[int]): 服务id，page_type为0时必填。
+            params (Optional[str]): page_type=0 时必填。传 JSON 数组编码后的字符串，例如 ``'[{"key":"type","value":"11"}]'``，其中 key 为透传字段名，value 为对应值。
+            city_id (Optional[str]): 用户所在城市id(需与腾讯内部要是同一套编码)，page_type为0时可传。
 
-        :type ext_params: Optional[List[JSON]]
-        :param service_id: 服务id，page_type为0时必填。
-        :type service_id: Optional[int]
-        :param params: page_type=0 时必填。传 JSON 数组编码后的字符串，例如 ``'[{"key":"type","value":"11"}]'``，其中 key 为透传字段名，value 为对应值。
-        :type params: Optional[str]
-        :param city_id: 用户所在城市id(需与腾讯内部要是同一套编码)，page_type为0时可传。
-        :type city_id: Optional[str]
-        :returns: CityServiceServiceHomePathResponse 对象，包含 path、business_type、app_id、username 等字段。
-        :rtype: CityServiceServiceHomePathResponse
+        Returns:
+            CityServiceServiceHomePathResponse: 包含 path、business_type、app_id、username 等字段。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_cityserviceservicehomepath.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_cityserviceservicehomepath.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_cityserviceservicehomepath.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_cityserviceservicehomepath.md
         """
         return self._request(
             "POST",
@@ -195,19 +184,21 @@ class BasicAPI(MiniAppAPI):
     def transport_code_get_business_view(
         self, path_type: int
     ) -> TransportCodeGetBusinessViewResponse:
-        """接口英文名：transportcode_getbusinessview
+        """接口英文名：transportcode_getbusinessview.
 
         该接口用于仿原生跳转。
 
-        :param path_type: 需要跳转的页面。
-        :type path_type: int
-        :returns: TransportCodeGetBusinessViewResponse 对象，包含 business_type、query_string、expire_at。
-        :rtype: TransportCodeGetBusinessViewResponse
+        Args:
+            path_type (int): 需要跳转的页面。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_transportcode_getbusinessview.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_transportcode_getbusinessview.md
+        Returns:
+            TransportCodeGetBusinessViewResponse: 包含 business_type、query_string、expire_at。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_transportcode_getbusinessview.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cityservice/basic/api_transportcode_getbusinessview.md
         """
         return self._request(
             "POST",

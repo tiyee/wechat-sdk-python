@@ -1,3 +1,5 @@
+"""微信小店接口管理资源管理接口."""
+
 from typing import Callable, List, Optional
 
 from .....core.request import (
@@ -31,6 +33,12 @@ from ..._api import StoreAPI, Upload
 
 
 class ResourceAPI(StoreAPI):
+    """微信小店接口管理资源管理接口.
+
+    Attributes:
+        VIDEO_HOST: 视频上传域名。
+    """
+
     VIDEO_HOST = "wxapp.tc.qq.com"
 
     @validate_request
@@ -44,26 +52,23 @@ class ResourceAPI(StoreAPI):
         img_url: Optional[str] = None,
         media: Optional[Upload] = None,
     ) -> ImgUploadResponse:
-        """接口英文名：img_upload
+        """接口英文名：img_upload.
 
         该接口用于上传图片。
 
-        :param upload_type: 传类型。0:二进制流；1:图片url（不支持301/302跳转），该参数为 URL 参数。
-        :type upload_type: int
-        :param resp_type: 返回数据类型。
-        :type resp_type: int
-        :param height: upload_type=0时必填，图片的高，单位：像素，该参数为 URL 参数。
-        :type height: Optional[int]
-        :param width: upload_type=0时必填，图片的宽，单位：像素，该参数为 URL 参数。
-        :type width: Optional[int]
-        :param img_url: upload_type=1时必填，图片url，该参数为 POST包请求参数。
-        :type img_url: Optional[str]
-        :param media: upload_type=0时必填，图片文件buffer。
-        :type media: Optional[Upload]
-        :returns: ImgUploadResponse 对象中的 pic_file 表示图片信息。
-        :rtype: ImgUploadResponse
+        Args:
+            upload_type (int): 传类型。0:二进制流；1:图片url（不支持301/302跳转），该参数为 URL 参数。
+            resp_type (int): 返回数据类型。
+            height (Optional[int]): upload_type=0时必填，图片的高，单位：像素，该参数为 URL 参数。
+            width (Optional[int]): upload_type=0时必填，图片的宽，单位：像素，该参数为 URL 参数。
+            img_url (Optional[str]): upload_type=1时必填，图片url，该参数为 POST包请求参数。
+            media (Optional[Upload]): upload_type=0时必填，图片文件buffer。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_img_upload.md
+        Returns:
+            ImgUploadResponse: pic_file 表示图片信息。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_img_upload.md
         """
         params = {
             "upload_type": upload_type,
@@ -84,16 +89,18 @@ class ResourceAPI(StoreAPI):
 
     @validate_request
     def get_data_by_media_id(self, *, media_id: str) -> bytes:
-        """接口英文名：getdatabymediaid
+        """接口英文名：getdatabymediaid.
 
         该接口用于根据 media_id 获取素材文件内容。
 
-        :param media_id: 售后单，纠纷单等接口返回的媒体 id。
-        :type media_id: str
-        :returns: 返回下载文件的原始字节。
-        :rtype: bytes
+        Args:
+            media_id (str): 售后单，纠纷单等接口返回的媒体 id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_getdatabymediaid.md
+        Returns:
+            bytes: 返回下载文件的原始字节。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_getdatabymediaid.md
         """
         return self._request(
             "GET",
@@ -105,16 +112,18 @@ class ResourceAPI(StoreAPI):
 
     @validate_request
     def qualification_upload(self, *, media: Upload) -> QualificationUploadResponse:
-        """接口英文名：qualificationupload
+        """接口英文名：qualificationupload.
 
         该接口用于上传资质图片。
 
-        :param media: 资质图片文件file。
-        :type media: Upload
-        :returns: QualificationUploadResponse 对象，业务结果位于 data，其中的字段有 file_id。
-        :rtype: QualificationUploadResponse
+        Args:
+            media (Upload): 资质图片文件file。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_qualificationupload.md
+        Returns:
+            QualificationUploadResponse: 业务结果位于 data，其中的字段有 file_id。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_qualificationupload.md
         """
         return self._upload(
             "/shop/ec/basics/qualification/upload",
@@ -132,22 +141,21 @@ class ResourceAPI(StoreAPI):
         img_url: Optional[str] = None,
         media: Optional[Upload] = None,
     ) -> ImgUploadV2Response:
-        """接口英文名：img_uploadv2
+        """接口英文名：img_uploadv2.
 
         该接口用于按使用场景上传小店图片。
 
-        :param scene_type: 场景类型。
-        :type scene_type: int
-        :param upload_type: 上传类型。
-        :type upload_type: int
-        :param img_url: upload_type=1时必填，图片url。
-        :type img_url: Optional[str]
-        :param media: upload_type=0时必填，图片文件buffer。
-        :type media: Optional[Upload]
-        :returns: 包含 img_info 的 ImgUploadV2Response 对象。
-        :rtype: ImgUploadV2Response
+        Args:
+            scene_type (int): 场景类型。
+            upload_type (int): 上传类型。
+            img_url (Optional[str]): upload_type=1时必填，图片url。
+            media (Optional[Upload]): upload_type=0时必填，图片文件buffer。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_img_uploadv2.md
+        Returns:
+            ImgUploadV2Response: 包含 img_info 的 ImgUploadV2Response 对象。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_img_uploadv2.md
         """
         params = {"scene_type": scene_type, "upload_type": upload_type}
         return self._upload_image(
@@ -163,20 +171,20 @@ class ResourceAPI(StoreAPI):
     def video_init_upload(
         self, *, scene_type: int, file_type: str, file_size: int
     ) -> VideoInitUploadResponse:
-        """接口英文名：video_initupload
+        """接口英文名：video_initupload.
 
         该接口用于申请上传视频。
 
-        :param scene_type: 上传场景类型。
-        :type scene_type: int
-        :param file_type: 文件类型。
-        :type file_type: str
-        :param file_size: 文件大小，单位：字节。
-        :type file_size: int
-        :returns: VideoInitUploadResponse 对象，业务结果位于 data，其中的字段有 video_upload_key。
-        :rtype: VideoInitUploadResponse
+        Args:
+            scene_type (int): 上传场景类型。
+            file_type (str): 文件类型。
+            file_size (int): 文件大小，单位：字节。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_initupload.md
+        Returns:
+            VideoInitUploadResponse: 业务结果位于 data，其中的字段有 video_upload_key。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_initupload.md
         """
         return self._request(
             "POST",
@@ -192,20 +200,20 @@ class ResourceAPI(StoreAPI):
     def video_upload_part(
         self, *, video_upload_key: str, part_num: int, media: Upload
     ) -> VideoUploadPartResponse:
-        """接口英文名：video_uploadpart
+        """接口英文名：video_uploadpart.
 
         该接口用于上传视频数据分块。
 
-        :param video_upload_key: 通过video_initupload接口获取。
-        :type video_upload_key: str
-        :param part_num: 块编号最大10000，从1开始。
-        :type part_num: int
-        :param media: 视频文件分块buffer。
-        :type media: Upload
-        :returns: VideoUploadPartResponse 对象，业务结果位于 data，其中的字段有 part_sha。
-        :rtype: VideoUploadPartResponse
+        Args:
+            video_upload_key (str): 通过video_initupload接口获取。
+            part_num (int): 块编号最大10000，从1开始。
+            media (Upload): 视频文件分块buffer。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_uploadpart.md
+        Returns:
+            VideoUploadPartResponse: 业务结果位于 data，其中的字段有 part_sha。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_uploadpart.md
         """
         return self._upload(
             "/shop/ec/basics/video/uploadpart",
@@ -222,23 +230,23 @@ class ResourceAPI(StoreAPI):
     def video_finish_upload(
         self, *, video_upload_key: str, finish_parts: List[JSON]
     ) -> StatusResponse:
-        """接口英文名：video_finishupload
+        """接口英文名：video_finishupload.
 
         该接口用于完成视频上传。
 
-        :param video_upload_key: 通过video_initupload接口获取。
-        :type video_upload_key: str
-        :param finish_parts: 文件分片列表，按分块偏移从小到大排列，并且上传块编号连续。
-            每个元素使用以下字段。
+        Args:
+            video_upload_key (str): 通过video_initupload接口获取。
+            finish_parts (List[JSON]): 文件分片列表，按分块偏移从小到大排列，并且上传块编号连续。
+                每个元素使用以下字段。
 
-            - partnum（数值，分块编号，从1开始）
-            - part_sha（str）
+                - partnum（数值，分块编号，从1开始）
+                - part_sha（str）
 
-        :type finish_parts: List[JSON]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_finishupload.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_finishupload.md
         """
         return self._request(
             "POST",
@@ -251,16 +259,18 @@ class ResourceAPI(StoreAPI):
 
     @validate_request
     def video_get_play_info(self, *, video_upload_key: str) -> VideoGetPlayInfoResponse:
-        """接口英文名：video_getplayinfo
+        """接口英文名：video_getplayinfo.
 
         该接口用于获取上传后的视频临时URL。
 
-        :param video_upload_key: 通过video_initupload接口获取。
-        :type video_upload_key: str
-        :returns: VideoGetPlayInfoResponse 对象，业务结果位于 data，其中的字段有 url。
-        :rtype: VideoGetPlayInfoResponse
+        Args:
+            video_upload_key (str): 通过video_initupload接口获取。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_getplayinfo.md
+        Returns:
+            VideoGetPlayInfoResponse: 业务结果位于 data，其中的字段有 url。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/apimgnt/resource/api_video_getplayinfo.md
         """
         return self._request(
             "GET",
@@ -287,6 +297,19 @@ class ResourceAPI(StoreAPI):
         img_url: Optional[str],
         result_processor: Callable[[JSON], ResultT],
     ) -> ResultT:
+        """上传微信支付所需图片.
+
+        Args:
+            path (str): 接口相对路径。
+            params (JSON): URL 查询参数。
+            upload_type (int): 上传文件类型。
+            media (Optional[Upload]): 素材文件或可读数据流。
+            img_url (Optional[str]): 图片地址。
+            result_processor (Callable[[JSON], ResultT]): 协议校验成功后调用的结果处理器。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果。
+        """
         if upload_type == 0 and media is not None and img_url is None:
             return self._upload(
                 path,

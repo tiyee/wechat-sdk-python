@@ -1,4 +1,6 @@
 # Generated from src/work/api/external_contact/resigned.py by tools/generate_aio_api.py.
+"""企业微信客户联系离职继承接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -12,19 +14,23 @@ from .. import WorkAPI
 
 
 class ResignedAPI(WorkAPI):
+    """企业微信客户联系离职继承接口."""
+
     async def transfer_customer(
         self, **fields: Unpack[TransferCustomerBody]
     ) -> TransferCustomerResponse:
-        """接口英文名：transfer_customer
+        """接口英文名：transfer_customer.
 
         该接口用于分配离职成员的客户。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[TransferCustomerBody]
-        :returns: TransferCustomerResponse 对象，保留微信返回的业务字段。
-        :rtype: TransferCustomerResponse
+        Args:
+            **fields (Unpack[TransferCustomerBody]): 必填参数为 handover_user_id、takeover_user_id、external_user_id。按 TransferCustomerBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94081
+        Returns:
+            TransferCustomerResponse: 包含 customer。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94081
         """
         return await self._arequest(
             "POST",
@@ -36,16 +42,18 @@ class ResignedAPI(WorkAPI):
     async def transfer_result(
         self, **fields: Unpack[TransferResultBody]
     ) -> TransferResultResponse:
-        """接口英文名：transfer_result
+        """接口英文名：transfer_result.
 
         该接口用于查询客户接替状态。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[TransferResultBody]
-        :returns: TransferResultResponse 对象，保留微信返回的业务字段。
-        :rtype: TransferResultResponse
+        Args:
+            **fields (Unpack[TransferResultBody]): 必填参数为 handover_user_id、takeover_user_id。按 TransferResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94082
+        Returns:
+            TransferResultResponse: 包含 customer、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94082
         """
         return await self._arequest(
             "POST",

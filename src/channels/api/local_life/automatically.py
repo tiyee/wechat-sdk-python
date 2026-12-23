@@ -1,3 +1,5 @@
+"""视频号本地生活售后单查询接口."""
+
 from ....core.request import validate_request
 from ....core.responses import response_parser
 from ...models.local_life.automatically import (
@@ -8,20 +10,24 @@ from .._api import ChannelsAPI
 
 
 class AutomaticallyAPI(ChannelsAPI):
+    """视频号本地生活售后单查询接口."""
+
     @validate_request
     def get_after_sale_order(
         self, *, after_sale_order_id: str
     ) -> GetAfterSaleOrderResponse:
-        """接口英文名：getaftersaleorder
+        """接口英文名：getaftersaleorder.
 
         该接口用于获取售后单。
 
-        :param after_sale_order_id: 售后单号。
-        :type after_sale_order_id: str
-        :returns: GetAfterSaleOrderResponse 对象中的 after_sale_order 表示售后单。
-        :rtype: GetAfterSaleOrderResponse
+        Args:
+            after_sale_order_id (str): 售后单号。
 
-        https://developers.weixin.qq.com/doc/channels/api/locallife/automatically/api_getaftersaleorder.md
+        Returns:
+            GetAfterSaleOrderResponse: after_sale_order 表示售后单。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/locallife/automatically/api_getaftersaleorder.md
         """
         return self._request(
             "POST",

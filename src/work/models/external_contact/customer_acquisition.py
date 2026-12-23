@@ -1,3 +1,5 @@
+"""企业微信客户联系获客助手的数据模型."""
+
 from typing import Annotated
 
 from pydantic import Field
@@ -8,7 +10,15 @@ from ....core.models import StatusResponse as StatusResponse
 
 
 class CreateLinkBody(TypedDict, total=False):
-    """创建获客链接的 JSON 业务字段。"""
+    """创建获客链接的 JSON 业务字段.
+
+    Attributes:
+        link_name: 链接名称。
+        range: 适用范围。
+        skip_verify: 是否跳过验证。
+        priority_option: 优先级选项。
+        mark_source: 是否标记客户来源。
+    """
 
     link_name: Required[str]
     range: JSONObject
@@ -18,26 +28,45 @@ class CreateLinkBody(TypedDict, total=False):
 
 
 class CreateLinkResponse(StatusResponse):
-    """创建获客链接的返回字段。"""
+    """创建获客链接的返回字段.
+
+    Attributes:
+        link: 链接。
+    """
 
     link: JSONValue = Field(None, description="link")
 
 
 class CreateOnceKeyBody(TypedDict, total=False):
-    """生成代支付key的 JSON 业务字段。"""
+    """生成代支付key的 JSON 业务字段.
+
+    Attributes:
+        link_id: 链接 ID。
+        key_num: 键数量。
+    """
 
     link_id: Required[str]
     key_num: int
 
 
 class CreateOnceKeyResponse(StatusResponse):
-    """生成代支付key的返回字段。"""
+    """生成代支付key的返回字段.
+
+    Attributes:
+        keys: 生成的代支付key的列表。
+    """
 
     keys: JSONValue = Field(None, description="生成的代支付key的列表")
 
 
 class CustomerBody(TypedDict, total=False):
-    """获取由获客链接添加的客户信息的 JSON 业务字段。"""
+    """获取由获客链接添加的客户信息的 JSON 业务字段.
+
+    Attributes:
+        link_id: 链接 ID。
+        limit: 每页返回数量上限。
+        cursor: 分页游标。
+    """
 
     link_id: Required[str]
     limit: int
@@ -45,7 +74,12 @@ class CustomerBody(TypedDict, total=False):
 
 
 class CustomerResponse(StatusResponse):
-    """获取由获客链接添加的客户信息的返回字段。"""
+    """获取由获客链接添加的客户信息的返回字段.
+
+    Attributes:
+        customer_list: 客户列表。
+        next_cursor: 分页游标，再下次请求时填写以获取之后分页的记录，如果已经没有更多的数据则返回空。
+    """
 
     customer_list: JSONValue = Field(None, description="customer_list")
     next_cursor: JSONValue = Field(
@@ -55,26 +89,45 @@ class CustomerResponse(StatusResponse):
 
 
 class DeleteLinkBody(TypedDict, total=False):
-    """删除获客链接的 JSON 业务字段。"""
+    """删除获客链接的 JSON 业务字段.
+
+    Attributes:
+        link_id: 链接 ID。
+    """
 
     link_id: Required[str]
 
 
 class GetBody(TypedDict, total=False):
-    """获取获客链接详情的 JSON 业务字段。"""
+    """获取获客链接详情的 JSON 业务字段.
+
+    Attributes:
+        link_id: 链接 ID。
+        extra: 附加数据，UTF-8 编码后最多 2048 字节。
+    """
 
     link_id: Required[str]
     extra: Annotated[str, max_utf8_bytes(2048)]
 
 
 class GetChatInfoBody(TypedDict, total=False):
-    """获取成员多次收消息详情的 JSON 业务字段。"""
+    """获取成员多次收消息详情的 JSON 业务字段.
+
+    Attributes:
+        chat_key: 会话标识。
+    """
 
     chat_key: Required[str]
 
 
 class GetChatInfoResponse(StatusResponse):
-    """获取成员多次收消息详情的返回字段。"""
+    """获取成员多次收消息详情的返回字段.
+
+    Attributes:
+        user_id: 成员的userid。
+        external_user_id: 客户id。协议字段为 external_userid。
+        chat_info: 会话信息。
+    """
 
     user_id: JSONValue = Field(None, alias="userid", description="成员的userid")
     external_user_id: JSONValue = Field(
@@ -84,7 +137,14 @@ class GetChatInfoResponse(StatusResponse):
 
 
 class GetCompAuthInfoResponse(StatusResponse):
-    """获取组件授权信息的返回字段。"""
+    """获取组件授权信息的返回字段.
+
+    Attributes:
+        pay_mode: 使用扣除方式。
+        price: 当扣款方式为服务商代付(pay_mode=1)时，代付单价，单位为分。
+        link_auth_mode: 链接授权方式。
+        auth_apps: 当1为关联应用创建链接时，返回对应的关联应用信息列表。
+    """
 
     pay_mode: JSONValue = Field(None, description="使用扣除方式")
     price: JSONValue = Field(
@@ -97,7 +157,13 @@ class GetCompAuthInfoResponse(StatusResponse):
 
 
 class GetResponse(StatusResponse):
-    """获取获客链接详情的返回字段。"""
+    """获取获客链接详情的返回字段.
+
+    Attributes:
+        link: 链接。
+        range: 适用范围。
+        priority_option: 优先级选项。
+    """
 
     link: JSONValue = Field(None, description="link")
     range: JSONValue = Field(None, description="range")
@@ -105,14 +171,24 @@ class GetResponse(StatusResponse):
 
 
 class ListLinkBody(TypedDict, total=False):
-    """获取获客链接列表的 JSON 业务字段。"""
+    """获取获客链接列表的 JSON 业务字段.
+
+    Attributes:
+        limit: 每页返回数量上限。
+        cursor: 分页游标。
+    """
 
     limit: int
     cursor: str
 
 
 class ListLinkResponse(StatusResponse):
-    """获取获客链接列表的返回字段。"""
+    """获取获客链接列表的返回字段.
+
+    Attributes:
+        link_id_list: link_id列表。
+        next_cursor: 分页游标，在下次请求时填写以获取之后分页的记录。
+    """
 
     link_id_list: JSONValue = Field(None, description="link_id列表")
     next_cursor: JSONValue = Field(
@@ -121,7 +197,13 @@ class ListLinkResponse(StatusResponse):
 
 
 class StatisticBody(TypedDict, total=False):
-    """查询链接使用详情的 JSON 业务字段。"""
+    """查询链接使用详情的 JSON 业务字段.
+
+    Attributes:
+        link_id: 链接 ID。
+        start_time: 开始时间。
+        end_time: 结束时间。
+    """
 
     link_id: Required[str]
     start_time: Required[int]
@@ -129,14 +211,28 @@ class StatisticBody(TypedDict, total=False):
 
 
 class StatisticResponse(StatusResponse):
-    """查询链接使用详情的返回字段。"""
+    """查询链接使用详情的返回字段.
+
+    Attributes:
+        click_link_customer_cnt: 点击链接客户数。
+        new_customer_cnt: 新增客户数。
+    """
 
     click_link_customer_cnt: JSONValue = Field(None, description="点击链接客户数")
     new_customer_cnt: JSONValue = Field(None, description="新增客户数")
 
 
 class UpdateLinkBody(TypedDict, total=False):
-    """编辑获客链接的 JSON 业务字段。"""
+    """编辑获客链接的 JSON 业务字段.
+
+    Attributes:
+        link_id: 链接 ID。
+        link_name: 链接名称。
+        range: 适用范围。
+        skip_verify: 是否跳过验证。
+        priority_option: 优先级选项。
+        mark_source: 是否标记客户来源。
+    """
 
     link_id: Required[str]
     link_name: str

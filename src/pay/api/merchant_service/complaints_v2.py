@@ -1,3 +1,5 @@
+"""微信支付商户服务消费者投诉接口."""
+
 from typing import Optional
 
 from ....core.request import (
@@ -23,6 +25,8 @@ from ...models.merchant_service.complaints_v2 import (
 
 
 class ComplaintsV2API(PayResource):
+    """微信支付商户服务消费者投诉接口."""
+
     @renamed_keywords(complainted_mchid="complainted_mch_id")
     @validate_request
     def get_complaints(
@@ -34,24 +38,22 @@ class ComplaintsV2API(PayResource):
         end_date: str,
         complainted_mch_id: Optional[str] = None,
     ) -> GetComplaintsResponse:
-        """接口英文名：GET /v3/merchant-service/complaints-v2
+        """接口英文名：GET /v3/merchant-service/complaints-v2.
 
         该接口用于查询投诉单列表。
 
-        :param limit: 分页大小。
-        :type limit: Optional[int]
-        :param offset: 分页开始位置。
-        :type offset: Optional[int]
-        :param begin_date: 开始日期。
-        :type begin_date: str
-        :param end_date: 结束日期。
-        :type end_date: str
-        :param complainted_mch_id: 被诉商户号。
-        :type complainted_mch_id: Optional[str]
-        :returns: GetComplaintsResponse 对象，包含 data、limit、offset、total_count。
-        :rtype: GetComplaintsResponse
+        Args:
+            limit (Optional[int]): 分页大小。
+            offset (Optional[int]): 分页开始位置。
+            begin_date (str): 开始日期。
+            end_date (str): 结束日期。
+            complainted_mch_id (Optional[str]): 被诉商户号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012533431.md
+        Returns:
+            GetComplaintsResponse: 包含 data、limit、offset、total_count。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012533431.md
         """
         return self._request(
             "GET",
@@ -71,16 +73,18 @@ class ComplaintsV2API(PayResource):
 
     @validate_request
     def get_complaint(self, *, complaint_id: str) -> GetComplaintResponse:
-        """接口英文名：GET /v3/merchant-service/complaints-v2/{complaint_id}
+        """接口英文名：GET /v3/merchant-service/complaints-v2/{complaint_id}.
 
         该接口用于查询投诉单详情。
 
-        :param complaint_id: 投诉单号。
-        :type complaint_id: str
-        :returns: GetComplaintResponse 对象，包含 complaint_id、complaint_time、complaint_detail、complaint_state 等字段。
-        :rtype: GetComplaintResponse
+        Args:
+            complaint_id (str): 投诉单号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012533436.md
+        Returns:
+            GetComplaintResponse: 包含 complaint_id、complaint_time、complaint_detail、complaint_state 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012533436.md
         """
         return self._request(
             "GET",
@@ -96,20 +100,20 @@ class ComplaintsV2API(PayResource):
         limit: Optional[int] = None,
         offset: Optional[int] = None,
     ) -> GetNegotiationHistoryResponse:
-        """接口英文名：GET /v3/merchant-service/complaints-v2/{complaint_id}/negotiation-historys
+        """接口英文名：GET /v3/merchant-service/complaints-v2/{complaint_id}/negotiation-historys.
 
         该接口用于查询投诉单协商历史。
 
-        :param complaint_id: 投诉单号。
-        :type complaint_id: str
-        :param limit: 分页大小。
-        :type limit: Optional[int]
-        :param offset: 分页开始位置。
-        :type offset: Optional[int]
-        :returns: GetNegotiationHistoryResponse 对象，包含 data、limit、offset、total_count。
-        :rtype: GetNegotiationHistoryResponse
+        Args:
+            complaint_id (str): 投诉单号。
+            limit (Optional[int]): 分页大小。
+            offset (Optional[int]): 分页开始位置。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012533439.md
+        Returns:
+            GetNegotiationHistoryResponse: 包含 data、limit、offset、total_count。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012533439.md
         """
         return self._request(
             "GET",
@@ -133,33 +137,28 @@ class ComplaintsV2API(PayResource):
         jump_url_text: Optional[str] = None,
         mini_program_jump_info: Optional[JSON] = None,
     ) -> EmptyResponse:
-        """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/response
+        """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/response.
 
         该接口用于回复用户。
 
-        :param complaint_id: 投诉单号。
-        :type complaint_id: str
-        :param complainted_mch_id: 被诉商户号。
-        :type complainted_mch_id: str
-        :param response_content: 回复内容。
-        :type response_content: str
-        :param response_images: 回复图片。
-        :type response_images: Optional[list]
-        :param jump_url: 跳转链接。
-        :type jump_url: Optional[str]
-        :param jump_url_text: 跳转链接文案。
-        :type jump_url_text: Optional[str]
-        :param mini_program_jump_info: 跳转小程序信息。
+        Args:
+            complaint_id (str): 投诉单号。
+            complainted_mch_id (str): 被诉商户号。
+            response_content (str): 回复内容。
+            response_images (Optional[list]): 回复图片。
+            jump_url (Optional[str]): 跳转链接。
+            jump_url_text (Optional[str]): 跳转链接文案。
+            mini_program_jump_info (Optional[JSON]): 跳转小程序信息。
 
-            - appid（str，跳转小程序APPID）
-            - path（str，跳转小程序页面PATH）
-            - text（str，跳转小程序页面名称）
+                - appid（str，跳转小程序APPID）
+                - path（str，跳转小程序页面PATH）
+                - text（str，跳转小程序页面名称）
 
-        :type mini_program_jump_info: Optional[JSON]
-        :returns: EmptyResponse 对象。微信支付成功响应没有包体。
-        :rtype: EmptyResponse
+        Returns:
+            EmptyResponse: 微信支付成功响应没有包体。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012467254.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012467254.md
         """
         return self._request(
             "POST",
@@ -178,18 +177,19 @@ class ComplaintsV2API(PayResource):
     @renamed_keywords(complainted_mchid="complainted_mch_id")
     @validate_request
     def complete(self, *, complaint_id: str, complainted_mch_id: str) -> EmptyResponse:
-        """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/complete
+        """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/complete.
 
         该接口用于反馈处理完成。
 
-        :param complaint_id: 投诉单号。
-        :type complaint_id: str
-        :param complainted_mch_id: 被诉商户号。
-        :type complainted_mch_id: str
-        :returns: EmptyResponse 对象。微信支付成功响应没有包体。
-        :rtype: EmptyResponse
+        Args:
+            complaint_id (str): 投诉单号。
+            complainted_mch_id (str): 被诉商户号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012467255.md
+        Returns:
+            EmptyResponse: 微信支付成功响应没有包体。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012467255.md
         """
         return self._request(
             "POST",
@@ -209,26 +209,23 @@ class ComplaintsV2API(PayResource):
         reject_media_list: Optional[list] = None,
         remark: Optional[str] = None,
     ) -> EmptyResponse:
-        """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/update-refund-progress
+        """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/update-refund-progress.
 
         该接口用于更新退款审批结果。
 
-        :param complaint_id: 投诉单号。
-        :type complaint_id: str
-        :param action: 审批动作。
-        :type action: str
-        :param launch_refund_day: 预计发起退款时间。
-        :type launch_refund_day: Optional[int]
-        :param reject_reason: 拒绝退款原因。
-        :type reject_reason: Optional[str]
-        :param reject_media_list: 拒绝退款的举证图片列表。
-        :type reject_media_list: Optional[list]
-        :param remark: 备注。
-        :type remark: Optional[str]
-        :returns: EmptyResponse 对象。微信支付成功响应没有包体。
-        :rtype: EmptyResponse
+        Args:
+            complaint_id (str): 投诉单号。
+            action (str): 审批动作。
+            launch_refund_day (Optional[int]): 预计发起退款时间。
+            reject_reason (Optional[str]): 拒绝退款原因。
+            reject_media_list (Optional[list]): 拒绝退款的举证图片列表。
+            remark (Optional[str]): 备注。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012467256.md
+        Returns:
+            EmptyResponse: 微信支付成功响应没有包体。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012467256.md
         """
         return self._request(
             "POST",
@@ -253,27 +250,25 @@ class ComplaintsV2API(PayResource):
         message: JSON,
         idempotent_id: str,
     ) -> RespondImmediateServiceResponse:
-        """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/response-immediate-service
+        """接口英文名：POST /v3/merchant-service/complaints-v2/{complaint_id}/response-immediate-service.
 
         该接口用于回复需要即时服务的投诉单。
 
-        :param complaint_id: 投诉单号。
-        :type complaint_id: str
-        :param complainted_mch_id: 被诉商户号。
-        :type complainted_mch_id: str
-        :param message: 消息内容。
+        Args:
+            complaint_id (str): 投诉单号。
+            complainted_mch_id (str): 被诉商户号。
+            message (JSON): 消息内容。
 
-            - blocks（对象列表，消息内容）
-            - sender_identity（str，发送者身份类别）
-            - custom_data（str，自定义透传信息）
+                - blocks（对象列表，消息内容）
+                - sender_identity（str，发送者身份类别）
+                - custom_data（str，自定义透传信息）
+            idempotent_id (str): 幂等ID。
 
-        :type message: JSON
-        :param idempotent_id: 幂等ID。
-        :type idempotent_id: str
-        :returns: RespondImmediateServiceResponse 对象中的 log_id 表示操作流水号。
-        :rtype: RespondImmediateServiceResponse
+        Returns:
+            RespondImmediateServiceResponse: log_id 表示操作流水号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4017151596.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4017151596.md
         """
         return self._request(
             "POST",

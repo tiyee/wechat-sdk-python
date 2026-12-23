@@ -1,3 +1,5 @@
+"""企业微信消息接口."""
+
 from typing import Optional
 
 from typing_extensions import Unpack
@@ -16,17 +18,21 @@ from . import WorkAPI
 
 
 class MessageAPI(WorkAPI):
+    """企业微信消息接口."""
+
     def recall(self, **fields: Unpack[RecallBody]) -> StatusResponse:
-        """接口英文名：recall
+        """接口英文名：recall.
 
         该接口用于撤回应用消息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[RecallBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[RecallBody]): 必填参数为 msg_id。按 RecallBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94867
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94867
         """
         return self._request(
             "POST",
@@ -38,18 +44,19 @@ class MessageAPI(WorkAPI):
     def send(
         self, *, debug: Optional[int] = None, **fields: Unpack[SendBody]
     ) -> SendResponse:
-        """接口英文名：send
+        """接口英文名：send.
 
         该接口用于向指定成员、部门或标签发送应用消息。
 
-        :param debug: 传 1 开启接口调试，可从错误响应获取额外的排查信息。
-        :type debug: Optional[int]
-        :param fields: 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SendBody]
-        :returns: SendResponse 对象，保留微信返回的业务字段。
-        :rtype: SendResponse
+        Args:
+            debug (Optional[int]): 传 1 开启接口调试，可从错误响应获取额外的排查信息。
+            **fields (Unpack[SendBody]): 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/90236
+        Returns:
+            SendResponse: 包含 invalid_user、invalid_party、invalid_tag、unlicensed_user 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90236
         """
         message_type = fields.get("msg_type", fields.get("msgtype"))
         recipients = ("to_user", "to_party", "to_tag")
@@ -70,16 +77,18 @@ class MessageAPI(WorkAPI):
     def update_template_card(
         self, **fields: Unpack[UpdateTemplateCardBody]
     ) -> UpdateTemplateCardResponse:
-        """接口英文名：update_template_card
+        """接口英文名：update_template_card.
 
         该接口用于更新模版卡片消息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateTemplateCardBody]
-        :returns: UpdateTemplateCardResponse 对象，保留微信返回的业务字段。
-        :rtype: UpdateTemplateCardResponse
+        Args:
+            **fields (Unpack[UpdateTemplateCardBody]): 必填参数为 agent_id、response_code。按 UpdateTemplateCardBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94888
+        Returns:
+            UpdateTemplateCardResponse: 包含 invalid_user。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94888
         """
         return self._request(
             "POST",

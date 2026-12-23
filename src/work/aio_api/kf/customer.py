@@ -1,4 +1,6 @@
 # Generated from src/work/api/kf/customer.py by tools/generate_aio_api.py.
+"""企业微信客服接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -14,17 +16,21 @@ from .. import WorkAPI
 
 
 class CustomerAPI(WorkAPI):
+    """企业微信客服接口."""
+
     async def batch_get(self, **fields: Unpack[BatchGetBody]) -> BatchGetResponse:
-        """接口英文名：batchget
+        """接口英文名：batchget.
 
         该接口用于获取客户基础信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchGetBody]
-        :returns: BatchGetResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchGetResponse
+        Args:
+            **fields (Unpack[BatchGetBody]): 必填参数为 external_user_id_list。按 BatchGetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95159
+        Returns:
+            BatchGetResponse: 包含 customer_list、invalid_external_user_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95159
         """
         return await self._arequest(
             "POST",
@@ -36,16 +42,18 @@ class CustomerAPI(WorkAPI):
     async def cancel_upgrade_service(
         self, **fields: Unpack[CancelUpgradeServiceBody]
     ) -> StatusResponse:
-        """接口英文名：cancel_upgrade_service
+        """接口英文名：cancel_upgrade_service.
 
         该接口用于为客户取消推荐。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CancelUpgradeServiceBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CancelUpgradeServiceBody]): 必填参数为 open_kf_id、external_user_id。按 CancelUpgradeServiceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94674
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94674
         """
         return await self._arequest(
             "POST",
@@ -55,14 +63,15 @@ class CustomerAPI(WorkAPI):
         )
 
     async def get_upgrade_service_config(self) -> GetUpgradeServiceConfigResponse:
-        """接口英文名：get_upgrade_service_config
+        """接口英文名：get_upgrade_service_config.
 
         该接口用于获取配置的专员与客户群。
 
-        :returns: GetUpgradeServiceConfigResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUpgradeServiceConfigResponse
+        Returns:
+            GetUpgradeServiceConfigResponse: 包含 member_range、group_chat_range。
 
-        https://developer.work.weixin.qq.com/document/path/94674
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94674
         """
         return await self._arequest(
             "GET",
@@ -73,16 +82,18 @@ class CustomerAPI(WorkAPI):
     async def upgrade_service(
         self, **fields: Unpack[UpgradeServiceBody]
     ) -> StatusResponse:
-        """接口英文名：upgrade_service
+        """接口英文名：upgrade_service.
 
         该接口用于为客户升级为专员或客户群服务。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpgradeServiceBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpgradeServiceBody]): 必填参数为 open_kf_id、external_user_id、type。按 UpgradeServiceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94674
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94674
         """
         return await self._arequest(
             "POST",

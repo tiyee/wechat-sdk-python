@@ -1,3 +1,5 @@
+"""视频号本地生活资金管理接口."""
+
 from typing import Optional
 
 from ....core.request import validate_request
@@ -12,6 +14,8 @@ from .._api import ChannelsAPI
 
 
 class FundsAPI(ChannelsAPI):
+    """视频号本地生活资金管理接口."""
+
     @validate_request
     def get_funds_flow_list(
         self,
@@ -23,26 +27,23 @@ class FundsAPI(ChannelsAPI):
         end_time: Optional[int] = None,
         transaction_id: Optional[str] = None,
     ) -> GetFundsFlowListResponse:
-        """接口英文名：getfundsflowlist
+        """接口英文名：getfundsflowlist.
 
         该接口用于获取资金流水列表。
 
-        :param page: 页码，从1开始。
-        :type page: Optional[int]
-        :param page_size: 页数，不填默认为10。
-        :type page_size: Optional[int]
-        :param next_key: 分页参数。
-        :type next_key: Optional[str]
-        :param start_time: 流水产生的开始时间，uinx时间戳。
-        :type start_time: Optional[int]
-        :param end_time: 流水产生的结束时间，unix时间戳。
-        :type end_time: Optional[int]
-        :param transaction_id: 支付单号。
-        :type transaction_id: Optional[str]
-        :returns: GetFundsFlowListResponse 对象，包含 flow_ids、has_more、next_key。
-        :rtype: GetFundsFlowListResponse
+        Args:
+            page (Optional[int]): 页码，从1开始。
+            page_size (Optional[int]): 页数，不填默认为10。
+            next_key (Optional[str]): 分页参数。
+            start_time (Optional[int]): 流水产生的开始时间，uinx时间戳。
+            end_time (Optional[int]): 流水产生的结束时间，unix时间戳。
+            transaction_id (Optional[str]): 支付单号。
 
-        https://developers.weixin.qq.com/doc/channels/api/locallife/funds/api_getfundsflowlist.md
+        Returns:
+            GetFundsFlowListResponse: 包含 flow_ids、has_more、next_key。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/locallife/funds/api_getfundsflowlist.md
         """
         return self._request(
             "POST",
@@ -62,22 +63,21 @@ class FundsAPI(ChannelsAPI):
     def get_voucher_bill_list(
         self, *, product_id: str, bill_date: str, page_size: int, page_ctx: str
     ) -> GetVoucherBillListResponse:
-        """接口英文名：getvoucherbilllist
+        """接口英文名：getvoucherbilllist.
 
         该接口用于按商品和账单日期查询团购券账单。
 
-        :param product_id: 通过本地生活api创建的商品id。
-        :type product_id: str
-        :param bill_date: 账单日期，券发起核销时间。
-        :type bill_date: str
-        :param page_size: 页大小。
-        :type page_size: int
-        :param page_ctx: 翻页上下文，第一次请求填空，后续请求值为上次请求的返回。
-        :type page_ctx: str
-        :returns: GetVoucherBillListResponse 对象，包含 bill_list、page_ctx。
-        :rtype: GetVoucherBillListResponse
+        Args:
+            product_id (str): 通过本地生活api创建的商品id。
+            bill_date (str): 账单日期，券发起核销时间。
+            page_size (int): 页大小。
+            page_ctx (str): 翻页上下文，第一次请求填空，后续请求值为上次请求的返回。
 
-        https://developers.weixin.qq.com/doc/channels/api/locallife/funds/api_getvoucherbilllist.md
+        Returns:
+            GetVoucherBillListResponse: 包含 bill_list、page_ctx。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/locallife/funds/api_getvoucherbilllist.md
         """
         return self._request(
             "POST",

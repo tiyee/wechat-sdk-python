@@ -1,3 +1,5 @@
+"""微信支付普通商户 JSAPI 支付接口."""
+
 from typing import Optional
 
 from ....core.request import validate_request
@@ -11,6 +13,8 @@ from .requests import OrderAmount, OrderDetail, OrderPayer
 
 
 class JsapiAPI(PayResource):
+    """微信支付普通商户 JSAPI 支付接口."""
+
     @validate_request
     def prepay(
         self,
@@ -28,59 +32,45 @@ class JsapiAPI(PayResource):
         scene_info: Optional[JSON] = None,
         settle_info: Optional[JSON] = None,
     ) -> JSAPIPrepayResponse:
-        """接口英文名：POST /v3/pay/transactions/jsapi
+        """接口英文名：POST /v3/pay/transactions/jsapi.
 
         该接口用于创建 JSAPI 支付订单并获取预支付凭证。
 
-        :param description: 商品描述。
-        :type description: str
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: str
-        :param time_expire: 支付结束时间。
-        :type time_expire: Optional[str]
-        :param attach: 商户数据包。
-        :type attach: Optional[str]
-        :param notify_url: 商户回调地址。
-        :type notify_url: str
-        :param goods_tag: 订单优惠标记。
-        :type goods_tag: Optional[str]
-        :param support_fapiao: 电子发票入口开放标识。
-        :type support_fapiao: Optional[bool]
-        :param amount: 订单金额。
+        Args:
+            description (str): 商品描述。
+            out_trade_no (str): 商户订单号。
+            time_expire (Optional[str]): 支付结束时间。
+            attach (Optional[str]): 商户数据包。
+            notify_url (str): 商户回调地址。
+            goods_tag (Optional[str]): 订单优惠标记。
+            support_fapiao (Optional[bool]): 电子发票入口开放标识。
+            amount (OrderAmount): 订单金额。
 
-            - total（int，总金额）
-            - currency（str，货币类型）
+                - total（int，总金额）
+                - currency（str，货币类型）
+            payer (OrderPayer): 支付者信息。
 
-        :type amount: OrderAmount
-        :param payer: 支付者信息。
+                - openid（str，用户标识）
+            detail (Optional[OrderDetail]): 商品详情。
 
-            - openid（str，用户标识）
+                - cost_price（int，订单原价）
+                - invoice_id（str，商品小票ID）
+                - goods_detail（对象列表，单品列表）
+            scene_info (Optional[JSON]): 场景信息。
 
-        :type payer: OrderPayer
-        :param detail: 商品详情。
+                - payer_client_ip（str，用户终端IP）
+                - device_id（str，商户端设备号）
+                - store_info（对象，商户门店信息）
+            settle_info (Optional[JSON]): 结算信息。
 
-            - cost_price（int，订单原价）
-            - invoice_id（str，商品小票ID）
-            - goods_detail（对象列表，单品列表）
+                - profit_sharing（bool，分账标识）
 
-        :type detail: Optional[OrderDetail]
-        :param scene_info: 场景信息。
+        Returns:
+            JSAPIPrepayResponse: prepay_id 表示预支付交易会话标识。
 
-            - payer_client_ip（str，用户终端IP）
-            - device_id（str，商户端设备号）
-            - store_info（对象，商户门店信息）
-
-        :type scene_info: Optional[JSON]
-        :param settle_info: 结算信息。
-
-            - profit_sharing（bool，分账标识）
-
-        :type settle_info: Optional[JSON]
-        :returns: JSAPIPrepayResponse 对象中的 prepay_id 表示预支付交易会话标识。
-        :rtype: JSAPIPrepayResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4012791856.md
-        https://pay.weixin.qq.com/doc/v3/merchant/4012791897.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012791856.md
+            https://pay.weixin.qq.com/doc/v3/merchant/4012791897.md
         """
         return self._request(
             "POST",

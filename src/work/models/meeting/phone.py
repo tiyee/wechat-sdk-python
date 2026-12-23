@@ -1,3 +1,5 @@
+"""企业微信会议电话的数据模型."""
+
 from typing import Annotated, Optional
 
 from pydantic import Field
@@ -7,14 +9,24 @@ from ....core.models import JSONObject, StatusResponse
 
 
 class CallOutBody(TypedDict, total=False):
-    """批量外呼的 JSON 业务字段。"""
+    """批量外呼的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        phone_numbers: 电话号码列表。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     phone_numbers: Required[list[JSONObject]]
 
 
 class CallOutResponse(StatusResponse):
-    """批量外呼的返回字段。"""
+    """批量外呼的返回字段.
+
+    Attributes:
+        phone_numbers: 成功外呼的电话号码对象数组。
+        invalid_phone_numbers: 不合法的外呼电话号码对象数组。
+    """
 
     phone_numbers: Optional[list[JSONObject]] = Field(
         None, description="成功外呼的电话号码对象数组"
@@ -25,7 +37,13 @@ class CallOutResponse(StatusResponse):
 
 
 class GetCallOutStatusBody(TypedDict, total=False):
-    """获取会议的外呼状态的 JSON 业务字段。"""
+    """获取会议的外呼状态的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     cursor: str
@@ -33,7 +51,13 @@ class GetCallOutStatusBody(TypedDict, total=False):
 
 
 class GetCallOutStatusResponse(StatusResponse):
-    """获取会议的外呼状态的返回字段。"""
+    """获取会议的外呼状态的返回字段.
+
+    Attributes:
+        phone_numbers: 电话号码对象数组。
+        next_cursor: 分页用，下一次拉取列表将该字段填入cursor字段。
+        has_more: 是否还有下一页。
+    """
 
     phone_numbers: Optional[list[JSONObject]] = Field(
         None, description="电话号码对象数组"
@@ -45,14 +69,23 @@ class GetCallOutStatusResponse(StatusResponse):
 
 
 class GetTmpOpenIdBody(TypedDict, total=False):
-    """获取电话入会的成员ID的 JSON 业务字段。"""
+    """获取电话入会的成员ID的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        phone_numbers: 电话号码列表。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     phone_numbers: Required[list[JSONObject]]
 
 
 class GetTmpOpenIdResponse(StatusResponse):
-    """获取电话入会的成员ID的返回字段。"""
+    """获取电话入会的成员ID的返回字段.
+
+    Attributes:
+        tmp_open_id_list: 返回的 tmp_openid 对象数组。协议字段为 tmp_openid_list。
+    """
 
     tmp_open_id_list: Optional[list[JSONObject]] = Field(
         None, alias="tmp_openid_list", description="返回的 tmp_openid 对象数组"

@@ -1,3 +1,5 @@
+"""小程序调用凭据接口."""
+
 from ...core.request import (
     parse_query,
     validate_request,
@@ -12,20 +14,23 @@ from ..models.mp_access_token import (
 
 
 class MpAccessTokenAPI(MiniAppAPI):
+    """小程序调用凭据接口."""
+
     @validate_request
     def get_access_token(
         self,
     ) -> AccessTokenResponse:
-        """接口英文名：getAccessToken
+        """接口英文名：getAccessToken.
 
         该接口用于获取接口调用凭据。
 
-        :returns: AccessTokenResponse 对象，包含调用凭据 access_token 和剩余有效期 expires_in（秒）。
-        :rtype: AccessTokenResponse
+        Returns:
+            AccessTokenResponse: 包含调用凭据 access_token 和剩余有效期 expires_in（秒）。
 
-        适用账号：小程序、公众号、服务号、小游戏、微信小店、联盟带货机构、带货助手、小店供货商、移动应用、网站应用、视频号助手、多端应用。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getaccesstoken.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getaccesstoken.md
+        Notes:
+            适用账号：小程序、公众号、服务号、小游戏、微信小店、联盟带货机构、带货助手、小店供货商、移动应用、网站应用、视频号助手、多端应用。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getaccesstoken.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getaccesstoken.md
         """
         return self._request(
             "GET",
@@ -47,18 +52,20 @@ class MpAccessTokenAPI(MiniAppAPI):
     def get_stable_access_token(
         self, *, force_refresh: bool = False
     ) -> AccessTokenResponse:
-        """接口英文名：getStableAccessToken
+        """接口英文名：getStableAccessToken.
 
         该接口用于获取稳定版接口调用凭据。
 
-        :param force_refresh: 默认使用 false。
-        :type force_refresh: bool
-        :returns: AccessTokenResponse 对象，包含调用凭据 access_token 和剩余有效期 expires_in（秒）。
-        :rtype: AccessTokenResponse
+        Args:
+            force_refresh (bool): 默认使用 false。
 
-        适用账号：小程序、公众号、服务号、小游戏、微信小店、联盟带货机构、带货助手、小店供货商、移动应用、网站应用、视频号助手、多端应用。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getstableaccesstoken.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getstableaccesstoken.md
+        Returns:
+            AccessTokenResponse: 包含调用凭据 access_token 和剩余有效期 expires_in（秒）。
+
+        Notes:
+            适用账号：小程序、公众号、服务号、小游戏、微信小店、联盟带货机构、带货助手、小店供货商、移动应用、网站应用、视频号助手、多端应用。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getstableaccesstoken.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getstableaccesstoken.md
         """
         return self._request(
             "POST",

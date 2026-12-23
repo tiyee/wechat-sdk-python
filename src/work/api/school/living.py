@@ -1,3 +1,5 @@
+"""企业微信学校直播接口."""
+
 from typing_extensions import Unpack
 
 from ....core.request import renamed_keywords
@@ -18,18 +20,22 @@ from .. import WorkAPI
 
 
 class LivingAPI(WorkAPI):
+    """企业微信学校直播接口."""
+
     @renamed_keywords(livingid="living_id")
     def get_living_info(self, *, living_id: str) -> GetLivingInfoResponse:
-        """接口英文名：get_living_info
+        """接口英文名：get_living_info.
 
         该接口用于获取直播详情。
 
-        :param living_id: 待查询直播的 ID。
-        :type living_id: str
-        :returns: GetLivingInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetLivingInfoResponse
+        Args:
+            living_id (str): 待查询直播的 ID。
 
-        https://developer.work.weixin.qq.com/document/path/93740
+        Returns:
+            GetLivingInfoResponse: 包含 living_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93740
         """
         return self._request(
             "GET",
@@ -41,16 +47,18 @@ class LivingAPI(WorkAPI):
     def get_unwatch_stat(
         self, **fields: Unpack[GetUnwatchStatBody]
     ) -> GetUnwatchStatResponse:
-        """接口英文名：get_unwatch_stat
+        """接口英文名：get_unwatch_stat.
 
         该接口用于获取未观看直播统计。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUnwatchStatBody]
-        :returns: GetUnwatchStatResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUnwatchStatResponse
+        Args:
+            **fields (Unpack[GetUnwatchStatBody]): 必填参数为 living_id。按 GetUnwatchStatBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93742
+        Returns:
+            GetUnwatchStatResponse: 包含 ending、next_key、stat_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93742
         """
         return self._request(
             "POST",
@@ -62,16 +70,18 @@ class LivingAPI(WorkAPI):
     def get_unwatch_stat_v2(
         self, **fields: Unpack[GetUnwatchStatV2Body]
     ) -> GetUnwatchStatV2Response:
-        """接口英文名：get_unwatch_stat_v2
+        """接口英文名：get_unwatch_stat_v2.
 
         该接口用于获取未观看直播统计V2。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUnwatchStatV2Body]
-        :returns: GetUnwatchStatV2Response 对象，保留微信返回的业务字段。
-        :rtype: GetUnwatchStatV2Response
+        Args:
+            **fields (Unpack[GetUnwatchStatV2Body]): 必填参数为 living_id。按 GetUnwatchStatV2Body 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95795
+        Returns:
+            GetUnwatchStatV2Response: 包含 has_more、next_cursor、stat_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95795
         """
         return self._request(
             "POST",
@@ -83,16 +93,18 @@ class LivingAPI(WorkAPI):
     def get_watch_stat(
         self, **fields: Unpack[GetWatchStatBody]
     ) -> GetWatchStatResponse:
-        """接口英文名：get_watch_stat
+        """接口英文名：get_watch_stat.
 
         该接口用于获取观看直播统计。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetWatchStatBody]
-        :returns: GetWatchStatResponse 对象，保留微信返回的业务字段。
-        :rtype: GetWatchStatResponse
+        Args:
+            **fields (Unpack[GetWatchStatBody]): 必填参数为 living_id。按 GetWatchStatBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93741
+        Returns:
+            GetWatchStatResponse: 包含 ending、next_key、stat_infoes。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93741
         """
         return self._request(
             "POST",
@@ -104,16 +116,18 @@ class LivingAPI(WorkAPI):
     def get_watch_stat_v2(
         self, **fields: Unpack[GetWatchStatV2Body]
     ) -> GetWatchStatV2Response:
-        """接口英文名：get_watch_stat_v2
+        """接口英文名：get_watch_stat_v2.
 
         该接口用于获取观看直播统计V2。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetWatchStatV2Body]
-        :returns: GetWatchStatV2Response 对象，保留微信返回的业务字段。
-        :rtype: GetWatchStatV2Response
+        Args:
+            **fields (Unpack[GetWatchStatV2Body]): 必填参数为 living_id。按 GetWatchStatV2Body 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95793
+        Returns:
+            GetWatchStatV2Response: 包含 has_more、next_cursor、stat_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95793
         """
         return self._request(
             "POST",

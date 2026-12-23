@@ -1,5 +1,5 @@
 # Generated from src/official_account/api/public.py by tools/generate_aio_api.py.
-"""微信公众号 public 接口。"""
+"""公众号发布管理接口."""
 
 from typing import Optional
 
@@ -21,6 +21,8 @@ from ._base import OfficialAccountAPI
 
 
 class PublicAPI(OfficialAccountAPI):
+    """公众号发布管理接口."""
+
     @validate_request
     async def free_publish_batch_get(
         self,
@@ -29,24 +31,24 @@ class PublicAPI(OfficialAccountAPI):
         *,
         no_content: Optional[int] = 0,
     ) -> FreePublishBatchGetResponse:
-        """接口英文名：freepublish_batchget
+        """接口英文名：freepublish_batchget.
 
         该接口用于分页获取已经成功发布的消息列表。
 
-        :param offset: 从全部素材的该偏移位置开始返回，0表示从第一个素材返回。
-        :type offset: int
-        :param count: 返回素材的数量，取值在1到20之间。
-        :type count: int
-        :param no_content: 1 表示不返回content字段，0表示正常返回，默认为0。
-        :type no_content: Optional[int]
-        :returns: FreePublishBatchGetResponse 对象，包含 total_count、item_count、item。
-        :rtype: FreePublishBatchGetResponse
+        Args:
+            offset (int): 从全部素材的该偏移位置开始返回，0表示从第一个素材返回。
+            count (int): 返回素材的数量，取值在1到20之间。
+            no_content (Optional[int]): 1 表示不返回content字段，0表示正常返回，默认为0。
 
-        适用账号：公众号（仅认证）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_batchget.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_batchget.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_batchget.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_batchget.md
+        Returns:
+            FreePublishBatchGetResponse: 包含 total_count、item_count、item。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_batchget.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_batchget.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_batchget.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_batchget.md
         """
         return await self._arequest(
             "POST",
@@ -59,20 +61,22 @@ class PublicAPI(OfficialAccountAPI):
 
     @validate_request
     async def free_publish_get(self, publish_id: str) -> FreePublishGetResponse:
-        """接口英文名：freepublish_get
+        """接口英文名：freepublish_get.
 
         该接口用于根据发布任务 ID 查询状态和发布结果。
 
-        :param publish_id: 发布任务id。
-        :type publish_id: str
-        :returns: FreePublishGetResponse 对象，包含 publish_id、publish_status、article_id、article_detail 等字段。
-        :rtype: FreePublishGetResponse
+        Args:
+            publish_id (str): 发布任务id。
 
-        适用账号：公众号（仅认证）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_get.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_get.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_get.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_get.md
+        Returns:
+            FreePublishGetResponse: 包含 publish_id、publish_status、article_id、article_detail 等字段。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_get.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_get.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_get.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_get.md
         """
         return await self._arequest(
             "POST",
@@ -83,21 +87,23 @@ class PublicAPI(OfficialAccountAPI):
 
     @validate_request
     async def free_publish_submit(self, media_id: str) -> FreePublishSubmitResponse:
-        """接口英文名：freepublish_submit
+        """接口英文名：freepublish_submit.
 
         该接口用于将指定草稿提交发布并获取发布任务 ID。
 
-        :param media_id: 要发布的草稿的media_id。
-        :type media_id: str
-        :returns: FreePublishSubmitResponse 对象，包含 publish_id、msg_data_id。
-        :rtype: FreePublishSubmitResponse
+        Args:
+            media_id (str): 要发布的草稿的media_id。
 
-        适用账号：公众号（仅认证）、服务号（可调用）。
-        提交后使用 public.freepublish_get 查询 publish_id 的状态。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_submit.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_submit.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_submit.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_submit.md
+        Returns:
+            FreePublishSubmitResponse: 包含 publish_id、msg_data_id。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（可调用）。
+            提交后使用 public.freepublish_get 查询 publish_id 的状态。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_submit.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_submit.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_submit.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_submit.md
         """
         return await self._arequest(
             "POST",
@@ -113,22 +119,23 @@ class PublicAPI(OfficialAccountAPI):
         *,
         index: Optional[int] = 0,
     ) -> StatusResponse:
-        """接口英文名：freepublishDelete
+        """接口英文名：freepublishDelete.
 
         该接口用于删除已发布的文章。
 
-        :param article_id: 成功发布时返回的 article_id。
-        :type article_id: str
-        :param index: 要删除的文章在图文消息中的位置，第一篇编号为1，该字段不填或填0会删除全部文章。
-        :type index: Optional[int]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            article_id (str): 成功发布时返回的 article_id。
+            index (Optional[int]): 要删除的文章在图文消息中的位置，第一篇编号为1，该字段不填或填0会删除全部文章。
 
-        适用账号：公众号（仅认证）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublishdelete.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublishdelete.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublishdelete.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublishdelete.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublishdelete.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublishdelete.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublishdelete.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublishdelete.md
         """
         return await self._arequest(
             "POST",
@@ -143,20 +150,22 @@ class PublicAPI(OfficialAccountAPI):
     async def free_publish_get_article(
         self, article_id: str
     ) -> FreePublishGetArticleResponse:
-        """接口英文名：freepublishGetarticle
+        """接口英文名：freepublishGetarticle.
 
         该接口用于根据文章 ID 获取已发布的图文内容。
 
-        :param article_id: 要获取的草稿的article_id。
-        :type article_id: str
-        :returns: FreePublishGetArticleResponse 对象中的 news_item 表示图文信息集合。
-        :rtype: FreePublishGetArticleResponse
+        Args:
+            article_id (str): 要获取的草稿的article_id。
 
-        适用账号：公众号（仅认证）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublishgetarticle.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublishgetarticle.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublishgetarticle.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublishgetarticle.md
+        Returns:
+            FreePublishGetArticleResponse: news_item 表示图文信息集合。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublishgetarticle.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublishgetarticle.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/public/api_freepublishgetarticle.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/public/api_freepublishgetarticle.md
         """
         return await self._arequest(
             "POST",

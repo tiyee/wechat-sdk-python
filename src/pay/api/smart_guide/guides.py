@@ -1,3 +1,5 @@
+"""微信支付智慧导购员接口."""
+
 from typing import Optional
 
 from ....core.request import (
@@ -19,6 +21,8 @@ from ...models.smart_guide.guides import (
 
 
 class GuidesAPI(PayResource):
+    """微信支付智慧导购员接口."""
+
     @renamed_keywords(userid="user_id")
     @validate_request
     def get_guides(
@@ -31,26 +35,23 @@ class GuidesAPI(PayResource):
         limit: Optional[int] = None,
         offset: Optional[int] = None,
     ) -> GetGuidesResponse:
-        """接口英文名：GET /v3/smartguide/guides
+        """接口英文名：GET /v3/smartguide/guides.
 
         该接口用于服务人员查询。
 
-        :param store_id: 门店ID。
-        :type store_id: int
-        :param user_id: 企业微信的员工ID。
-        :type user_id: Optional[str]
-        :param mobile: 手机号码。传入明文，由 Client 加密后发送。
-        :type mobile: Optional[str]
-        :param work_id: 工号。
-        :type work_id: Optional[str]
-        :param limit: 最大资源条数。
-        :type limit: Optional[int]
-        :param offset: 请求资源起始位置。
-        :type offset: Optional[int]
-        :returns: GetGuidesResponse 对象，包含 data、total_count、limit、offset。
-        :rtype: GetGuidesResponse
+        Args:
+            store_id (int): 门店ID。
+            user_id (Optional[str]): 企业微信的员工ID。
+            mobile (Optional[str]): 手机号码。传入明文，由 Client 加密后发送。
+            work_id (Optional[str]): 工号。
+            limit (Optional[int]): 最大资源条数。
+            offset (Optional[int]): 请求资源起始位置。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012535123.md
+        Returns:
+            GetGuidesResponse: 包含 data、total_count、limit、offset。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012535123.md
         """
         return self.client._sensitive_request(
             "GET",
@@ -84,30 +85,25 @@ class GuidesAPI(PayResource):
         avatar: str,
         group_qr_code: Optional[str] = None,
     ) -> CreateGuideResponse:
-        """接口英文名：POST /v3/smartguide/guides
+        """接口英文名：POST /v3/smartguide/guides.
 
         该接口用于服务人员注册。
 
-        :param corp_id: 企业ID。
-        :type corp_id: str
-        :param store_id: 门店ID。
-        :type store_id: int
-        :param user_id: 企业微信的员工ID。
-        :type user_id: str
-        :param name: 企业微信的员工姓名。传入明文，由 Client 加密后发送。
-        :type name: str
-        :param mobile: 手机号码。传入明文，由 Client 加密后发送。
-        :type mobile: str
-        :param qr_code: 员工个人二维码URL。
-        :type qr_code: str
-        :param avatar: 头像URL。
-        :type avatar: str
-        :param group_qr_code: 群二维码URL。
-        :type group_qr_code: Optional[str]
-        :returns: CreateGuideResponse 对象中的 guide_id 表示服务人员ID。
-        :rtype: CreateGuideResponse
+        Args:
+            corp_id (str): 企业ID。
+            store_id (int): 门店ID。
+            user_id (str): 企业微信的员工ID。
+            name (str): 企业微信的员工姓名。传入明文，由 Client 加密后发送。
+            mobile (str): 手机号码。传入明文，由 Client 加密后发送。
+            qr_code (str): 员工个人二维码URL。
+            avatar (str): 头像URL。
+            group_qr_code (Optional[str]): 群二维码URL。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012535138.md
+        Returns:
+            CreateGuideResponse: guide_id 表示服务人员ID。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012535138.md
         """
         return self.client._sensitive_request(
             "POST",
@@ -138,26 +134,23 @@ class GuidesAPI(PayResource):
         avatar: Optional[str] = None,
         group_qr_code: Optional[str] = None,
     ) -> EmptyResponse:
-        """接口英文名：PATCH /v3/smartguide/guides/{guide_id}
+        """接口英文名：PATCH /v3/smartguide/guides/{guide_id}.
 
         该接口用于服务人员更新。
 
-        :param guide_id: 服务人员ID。
-        :type guide_id: str
-        :param name: 服务人员姓名。传入明文，由 Client 加密后发送。
-        :type name: Optional[str]
-        :param mobile: 服务人员手机号码。传入明文，由 Client 加密后发送。
-        :type mobile: Optional[str]
-        :param qr_code: 服务人员二维码URL。
-        :type qr_code: Optional[str]
-        :param avatar: 服务人员头像URL。
-        :type avatar: Optional[str]
-        :param group_qr_code: 群二维码URL。
-        :type group_qr_code: Optional[str]
-        :returns: EmptyResponse 对象。微信支付成功响应没有包体。
-        :rtype: EmptyResponse
+        Args:
+            guide_id (str): 服务人员ID。
+            name (Optional[str]): 服务人员姓名。传入明文，由 Client 加密后发送。
+            mobile (Optional[str]): 服务人员手机号码。传入明文，由 Client 加密后发送。
+            qr_code (Optional[str]): 服务人员二维码URL。
+            avatar (Optional[str]): 服务人员头像URL。
+            group_qr_code (Optional[str]): 群二维码URL。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012535160.md
+        Returns:
+            EmptyResponse: 微信支付成功响应没有包体。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012535160.md
         """
         return self.client._sensitive_request(
             "PATCH",
@@ -175,18 +168,19 @@ class GuidesAPI(PayResource):
 
     @validate_request
     def assign(self, *, guide_id: str, out_trade_no: str) -> EmptyResponse:
-        """接口英文名：POST /v3/smartguide/guides/{guide_id}/assign
+        """接口英文名：POST /v3/smartguide/guides/{guide_id}/assign.
 
         该接口用于为订单分配服务人员。
 
-        :param guide_id: 服务人员ID。
-        :type guide_id: str
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: str
-        :returns: EmptyResponse 对象。微信支付成功响应没有包体。
-        :rtype: EmptyResponse
+        Args:
+            guide_id (str): 服务人员ID。
+            out_trade_no (str): 商户订单号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012535161.md
+        Returns:
+            EmptyResponse: 微信支付成功响应没有包体。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012535161.md
         """
         return self._request(
             "POST",

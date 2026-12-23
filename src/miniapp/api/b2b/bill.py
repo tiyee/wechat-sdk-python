@@ -1,3 +1,5 @@
+"""小程序 B2B 支付账单接口."""
+
 from typing import Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -54,6 +56,12 @@ from ...models.b2b.bill import (
 
 
 class BillAPI(MiniAppAPI):
+    """小程序 B2B 支付账单接口.
+
+    Attributes:
+        DOWNLOAD_HOSTS: 允许下载的主机名。
+    """
+
     DOWNLOAD_HOSTS = (
         "api.weixin.qq.com",
         "api.mch.weixin.qq.com",
@@ -71,27 +79,25 @@ class BillAPI(MiniAppAPI):
         payee_id: str,
         payee_name: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：addProfitSharingAccount
+        """接口英文名：addProfitSharingAccount.
 
         该接口用于添加分账方。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param profit_sharing_relation_type: 分账接收方关系类型。
-        :type profit_sharing_relation_type: str
-        :param payee_type: 分账接收方类型。
-        :type payee_type: str
-        :param payee_id: 分账接收方标识。
-        :type payee_id: str
-        :param payee_name: 分账接收方名称（分账接收方为商户号时必填）。
-        :type payee_name: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            profit_sharing_relation_type (str): 分账接收方关系类型。
+            payee_type (str): 分账接收方类型。
+            payee_id (str): 分账接收方标识。
+            payee_name (Optional[str]): 分账接收方名称（分账接收方为商户号时必填）。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_addprofitsharingaccount.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_addprofitsharingaccount.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_addprofitsharingaccount.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_addprofitsharingaccount.md
         """
         return self.client._b2b_request(
             type(self),
@@ -114,23 +120,23 @@ class BillAPI(MiniAppAPI):
         out_trade_no: Optional[str] = None,
         order_id: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：closeB2bOrder
+        """接口英文名：closeB2bOrder.
 
         该接口用于关闭订单。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: Optional[str]
-        :param order_id: B2b支付订单号。
-        :type order_id: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            out_trade_no (Optional[str]): 商户订单号。
+            order_id (Optional[str]): B2b支付订单号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_closeb2border.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_closeb2border.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_closeb2border.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_closeb2border.md
         """
         return self.client._b2b_request(
             type(self),
@@ -157,29 +163,26 @@ class BillAPI(MiniAppAPI):
         receiver_type: str,
         receiver_account: str,
     ) -> StatusResponse:
-        """接口英文名：createProfitSharingOrder
+        """接口英文名：createProfitSharingOrder.
 
         该接口用于请求分账。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param mch_id: 子商户id。
-        :type mch_id: str
-        :param out_trade_no: 支付单 id。
-        :type out_trade_no: str
-        :param profit_fee: 分账费用。
-        :type profit_fee: int
-        :param receiver_type: 分账接收方类型。
-        :type receiver_type: str
-        :param receiver_account: 分账接收方账号。
-        :type receiver_account: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            mch_id (str): 子商户id。
+            out_trade_no (str): 支付单 id。
+            profit_fee (int): 分账费用。
+            receiver_type (str): 分账接收方类型。
+            receiver_account (str): 分账接收方账号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_createprofitsharingorder.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_createprofitsharingorder.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_createprofitsharingorder.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_createprofitsharingorder.md
         """
         return self.client._b2b_request(
             type(self),
@@ -197,19 +200,21 @@ class BillAPI(MiniAppAPI):
 
     @validate_request
     def create_wqf_link(self, request_no: str) -> CreateWqfLinkResponse:
-        """接口英文名：createWqfLink
+        """接口英文名：createWqfLink.
 
         该接口用于跳转银行转账页面。
 
-        :param request_no: 银行转账开通单号。
-        :type request_no: str
-        :returns: CreateWqfLinkResponse 对象，包含 url、expire_time。
-        :rtype: CreateWqfLinkResponse
+        Args:
+            request_no (str): 银行转账开通单号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_createwqflink.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_createwqflink.md
+        Returns:
+            CreateWqfLinkResponse: 包含 url、expire_time。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_createwqflink.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_createwqflink.md
         """
         return self._request(
             "POST",
@@ -223,23 +228,23 @@ class BillAPI(MiniAppAPI):
     def del_profit_sharing_account(
         self, pay_sig: Optional[str] = None, *, payee_type: str, payee_id: str
     ) -> StatusResponse:
-        """接口英文名：delProfitSharingAccount
+        """接口英文名：delProfitSharingAccount.
 
         该接口用于删除分账方。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param payee_type: 分账接收方类型。
-        :type payee_type: str
-        :param payee_id: 分账接收方标识。
-        :type payee_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            payee_type (str): 分账接收方类型。
+            payee_id (str): 分账接收方标识。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_delprofitsharingaccount.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_delprofitsharingaccount.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_delprofitsharingaccount.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_delprofitsharingaccount.md
         """
         return self.client._b2b_request(
             type(self),
@@ -256,21 +261,22 @@ class BillAPI(MiniAppAPI):
     def download_bill(
         self, pay_sig: Optional[str] = None, *, bill_date: str
     ) -> DownloadBillResponse:
-        """接口英文名：downLoadBill
+        """接口英文名：downLoadBill.
 
         该接口用于下载交易账单与资金账单。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param bill_date: 账单日期，格式:yyyymmdd。
-        :type bill_date: str
-        :returns: DownloadBillResponse 对象，包含 success_bill_url、refund_bill_url、all_bill_url、fund_bill_url 等字段。
-        :rtype: DownloadBillResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            bill_date (str): 账单日期，格式:yyyymmdd。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_downloadbill.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_downloadbill.md
+        Returns:
+            DownloadBillResponse: 包含 success_bill_url、refund_bill_url、all_bill_url、fund_bill_url 等字段。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_downloadbill.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_downloadbill.md
         """
         return self.client._b2b_request(
             type(self),
@@ -297,23 +303,23 @@ class BillAPI(MiniAppAPI):
     def finish_profit_sharing_order(
         self, pay_sig: Optional[str] = None, *, mch_id: str, out_trade_no: str
     ) -> StatusResponse:
-        """接口英文名：finishProfitSharingOrder
+        """接口英文名：finishProfitSharingOrder.
 
         该接口用于完成分账。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param mch_id: 子商户id。
-        :type mch_id: str
-        :param out_trade_no: 订单 id。
-        :type out_trade_no: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            mch_id (str): 子商户id。
+            out_trade_no (str): 订单 id。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_finishprofitsharingorder.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_finishprofitsharingorder.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_finishprofitsharingorder.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_finishprofitsharingorder.md
         """
         return self.client._b2b_request(
             type(self),
@@ -327,17 +333,18 @@ class BillAPI(MiniAppAPI):
 
     @validate_request
     def get_app_key(self) -> GetAppKeyResponse:
-        """接口英文名：getAppKey
+        """接口英文名：getAppKey.
 
         该接口用于获取密钥AppKey。
 
-        :returns: GetAppKeyResponse 对象，包含 app_key、sandbox_app_key。
-        :rtype: GetAppKeyResponse
+        Returns:
+            GetAppKeyResponse: 包含 app_key、sandbox_app_key。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getappkey.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getappkey.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getappkey.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getappkey.md
         """
         return self._request(
             "POST",
@@ -350,19 +357,21 @@ class BillAPI(MiniAppAPI):
 
     @validate_request
     def get_mch_balance(self, pay_sig: Optional[str] = None) -> GetMchBalanceResponse:
-        """接口英文名：getMchBalance
+        """接口英文名：getMchBalance.
 
         该接口用于查询账户余额。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :returns: GetMchBalanceResponse 对象中的 balance_list 表示账户资金。
-        :rtype: GetMchBalanceResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getmchbalance.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getmchbalance.md
+        Returns:
+            GetMchBalanceResponse: balance_list 表示账户资金。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getmchbalance.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getmchbalance.md
         """
         return self.client._b2b_request(
             type(self),
@@ -376,17 +385,18 @@ class BillAPI(MiniAppAPI):
 
     @validate_request
     def get_mch_info(self) -> GetMchInfoResponse:
-        """接口英文名：getMchInfo
+        """接口英文名：getMchInfo.
 
         该接口用于获取小程序下所有商户的信息。
 
-        :returns: GetMchInfoResponse 对象，包含 mch_list、total。
-        :rtype: GetMchInfoResponse
+        Returns:
+            GetMchInfoResponse: 包含 mch_list、total。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getmchinfo.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getmchinfo.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getmchinfo.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getmchinfo.md
         """
         return self._request(
             "POST",
@@ -402,23 +412,23 @@ class BillAPI(MiniAppAPI):
         out_trade_no: Optional[str] = None,
         order_id: Optional[str] = None,
     ) -> GetOrderResponse:
-        """接口英文名：getOrder
+        """接口英文名：getOrder.
 
         该接口用于按微信 B2B 订单号或商户订单号查询指定订单。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param out_trade_no: 商户订单号（6 至 32 个字符），与 order_id 二选一。
-        :type out_trade_no: Optional[str]
-        :param order_id: B2B 支付订单号（1 至 32 个字符），与 out_trade_no 二选一。
-        :type order_id: Optional[str]
-        :returns: GetOrderResponse 对象，包含 mch_id、out_trade_no、order_id、pay_status 等字段。
-        :rtype: GetOrderResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            out_trade_no (Optional[str]): 商户订单号（6 至 32 个字符），与 order_id 二选一。
+            order_id (Optional[str]): B2B 支付订单号（1 至 32 个字符），与 out_trade_no 二选一。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getorder.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getorder.md
+        Returns:
+            GetOrderResponse: 包含 mch_id、out_trade_no、order_id、pay_status 等字段。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getorder.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getorder.md
         """
         return self.client._b2b_request(
             type(self),
@@ -441,23 +451,23 @@ class BillAPI(MiniAppAPI):
         out_refund_no: str,
         refund_id: Optional[str] = None,
     ) -> GetRefundResponse:
-        """接口英文名：getRefund
+        """接口英文名：getRefund.
 
         该接口用于查询退款。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param out_refund_no: 商户退款单号。
-        :type out_refund_no: str
-        :param refund_id: B2b支付退款单号。
-        :type refund_id: Optional[str]
-        :returns: GetRefundResponse 对象，包含 refund_id、out_refund_no、order_id、out_trade_no 等字段。
-        :rtype: GetRefundResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            out_refund_no (str): 商户退款单号。
+            refund_id (Optional[str]): B2b支付退款单号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getrefund.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getrefund.md
+        Returns:
+            GetRefundResponse: 包含 refund_id、out_refund_no、order_id、out_trade_no 等字段。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getrefund.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getrefund.md
         """
         return self.client._b2b_request(
             type(self),
@@ -474,19 +484,21 @@ class BillAPI(MiniAppAPI):
     @renamed_keywords(sub_mchid="sub_mch_id")
     @validate_request
     def get_wqf_charge_fee(self, sub_mch_id: str) -> GetWqfChargeFeeResponse:
-        """接口英文名：getWqfChargeFee
+        """接口英文名：getWqfChargeFee.
 
         该接口用于查询银行转账的技术服务费率。
 
-        :param sub_mch_id: 商户号。
-        :type sub_mch_id: str
-        :returns: GetWqfChargeFeeResponse 对象，包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。
-        :rtype: GetWqfChargeFeeResponse
+        Args:
+            sub_mch_id (str): 商户号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getwqfchargefee.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getwqfchargefee.md
+        Returns:
+            GetWqfChargeFeeResponse: 包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getwqfchargefee.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_getwqfchargefee.md
         """
         return self._request(
             "POST",
@@ -504,23 +516,23 @@ class BillAPI(MiniAppAPI):
         withdraw_amount: int,
         out_withdraw_no: str,
     ) -> StatusResponse:
-        """接口英文名：manualWithdraw
+        """接口英文名：manualWithdraw.
 
         该接口用于发起手动提现。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param withdraw_amount: 提现金额，单位为分，金额需大于0。
-        :type withdraw_amount: int
-        :param out_withdraw_no: 外部提现单号。
-        :type out_withdraw_no: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            withdraw_amount (int): 提现金额，单位为分，金额需大于0。
+            out_withdraw_no (str): 外部提现单号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_manualwithdraw.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_manualwithdraw.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_manualwithdraw.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_manualwithdraw.md
         """
         return self.client._b2b_request(
             type(self),
@@ -542,23 +554,23 @@ class BillAPI(MiniAppAPI):
         offset: Optional[int] = 0,
         limit: Optional[int] = 10,
     ) -> QueryProfitSharingAccountResponse:
-        """接口英文名：queryprofitsharingaccount
+        """接口英文名：queryprofitsharingaccount.
 
         该接口用于查询分账方。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param offset: 分账方数据起始位置的偏移量，默认值为0。
-        :type offset: Optional[int]
-        :param limit: 返回分账方数据的最大条数，默认值为10。
-        :type limit: Optional[int]
-        :returns: QueryProfitSharingAccountResponse 对象中的 account_list 表示包含多个RetailProfitSharingAccountInfo对象。
-        :rtype: QueryProfitSharingAccountResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            offset (Optional[int]): 分账方数据起始位置的偏移量，默认值为0。
+            limit (Optional[int]): 返回分账方数据的最大条数，默认值为10。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingaccount.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingaccount.md
+        Returns:
+            QueryProfitSharingAccountResponse: account_list 表示包含多个RetailProfitSharingAccountInfo对象。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingaccount.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingaccount.md
         """
         return self.client._b2b_request(
             type(self),
@@ -580,25 +592,24 @@ class BillAPI(MiniAppAPI):
         receiver_type: str,
         receiver_account: str,
     ) -> QueryProfitSharingOrderResponse:
-        """接口英文名：queryProfitSharingOrder
+        """接口英文名：queryProfitSharingOrder.
 
         该接口用于查询分账结果。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param out_trade_no: 支付单 id。
-        :type out_trade_no: str
-        :param receiver_type: 分账接收方类型。
-        :type receiver_type: str
-        :param receiver_account: 分账接收方账号。
-        :type receiver_account: str
-        :returns: QueryProfitSharingOrderResponse 对象中的 order_status 表示分帐状态。
-        :rtype: QueryProfitSharingOrderResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            out_trade_no (str): 支付单 id。
+            receiver_type (str): 分账接收方类型。
+            receiver_account (str): 分账接收方账号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingorder.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingorder.md
+        Returns:
+            QueryProfitSharingOrderResponse: order_status 表示分帐状态。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingorder.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingorder.md
         """
         return self.client._b2b_request(
             type(self),
@@ -619,23 +630,23 @@ class BillAPI(MiniAppAPI):
     def query_profit_sharing_remain_amt(
         self, pay_sig: Optional[str] = None, *, mch_id: str, out_trade_no: str
     ) -> QueryProfitSharingRemainAmtResponse:
-        """接口英文名：queryProfitSharingRemainamt
+        """接口英文名：queryProfitSharingRemainamt.
 
         该接口用于查询分账剩余金额。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param mch_id: 子商户id。
-        :type mch_id: str
-        :param out_trade_no: 订单 id。
-        :type out_trade_no: str
-        :returns: QueryProfitSharingRemainAmtResponse 对象中的 remain_amt 表示冻结金额，单位：分。
-        :rtype: QueryProfitSharingRemainAmtResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            mch_id (str): 子商户id。
+            out_trade_no (str): 订单 id。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingremainamt.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingremainamt.md
+        Returns:
+            QueryProfitSharingRemainAmtResponse: remain_amt 表示冻结金额，单位：分。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingremainamt.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryprofitsharingremainamt.md
         """
         return self.client._b2b_request(
             type(self),
@@ -660,29 +671,26 @@ class BillAPI(MiniAppAPI):
         payee_type: str,
         payee_id: str,
     ) -> QueryRefundProfitSharingOrderResponse:
-        """接口英文名：queryRefundProfitSharingOrder
+        """接口英文名：queryRefundProfitSharingOrder.
 
         该接口用于查询分账回退结果。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param out_trade_no: 订单 id。
-        :type out_trade_no: str
-        :param out_refund_no: 退款单 id。
-        :type out_refund_no: str
-        :param mch_id: 商户号 id。
-        :type mch_id: str
-        :param payee_type: 退款分账方类型。
-        :type payee_type: str
-        :param payee_id: 退款分账方 id。
-        :type payee_id: str
-        :returns: QueryRefundProfitSharingOrderResponse 对象中的 order_status 表示订单状态。
-        :rtype: QueryRefundProfitSharingOrderResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            out_trade_no (str): 订单 id。
+            out_refund_no (str): 退款单 id。
+            mch_id (str): 商户号 id。
+            payee_type (str): 退款分账方类型。
+            payee_id (str): 退款分账方 id。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryrefundprofitsharingorder.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryrefundprofitsharingorder.md
+        Returns:
+            QueryRefundProfitSharingOrderResponse: order_status 表示订单状态。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryrefundprofitsharingorder.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_queryrefundprofitsharingorder.md
         """
         return self.client._b2b_request(
             type(self),
@@ -703,21 +711,22 @@ class BillAPI(MiniAppAPI):
     def query_withdraw(
         self, pay_sig: Optional[str] = None, *, out_withdraw_no: str
     ) -> QueryWithdrawResponse:
-        """接口英文名：queryWithdraw
+        """接口英文名：queryWithdraw.
 
         该接口用于查询提现状态。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param out_withdraw_no: 外部提现单号。
-        :type out_withdraw_no: str
-        :returns: QueryWithdrawResponse 对象，包含 out_withdraw_no、withdraw_amount、status、fail_reason。
-        :rtype: QueryWithdrawResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            out_withdraw_no (str): 外部提现单号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_querywithdraw.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_querywithdraw.md
+        Returns:
+            QueryWithdrawResponse: 包含 out_withdraw_no、withdraw_amount、status、fail_reason。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_querywithdraw.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_querywithdraw.md
         """
         return self.client._b2b_request(
             type(self),
@@ -744,33 +753,28 @@ class BillAPI(MiniAppAPI):
         refund_reason: Optional[int] = None,
         description: Optional[str] = None,
     ) -> RefundOrderResponse:
-        """接口英文名：refundOrder
+        """接口英文名：refundOrder.
 
         该接口用于为指定门店订单申请退款。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param out_refund_no: 商户退款单号。
-        :type out_refund_no: str
-        :param refund_amount: 退款金额。
-        :type refund_amount: int
-        :param refund_from: 退款来源，枚举值 1：人工客服退款 2：用户自己退款 3：其他。
-        :type refund_from: int
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: Optional[str]
-        :param order_id: B2b支付订单号。
-        :type order_id: Optional[str]
-        :param refund_reason: 退款原因：0 暂无描述，1 产品问题，2 售后问题，3 用户意愿，4 价格问题，5 其他。
-        :type refund_reason: Optional[int]
-        :param description: 退款商品描述。
-        :type description: Optional[str]
-        :returns: RefundOrderResponse 对象，包含 refund_id、out_refund_no、order_id、out_trade_no。
-        :rtype: RefundOrderResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            out_refund_no (str): 商户退款单号。
+            refund_amount (int): 退款金额。
+            refund_from (int): 退款来源，枚举值 1：人工客服退款 2：用户自己退款 3：其他。
+            out_trade_no (Optional[str]): 商户订单号。
+            order_id (Optional[str]): B2b支付订单号。
+            refund_reason (Optional[int]): 退款原因：0 暂无描述，1 产品问题，2 售后问题，3 用户意愿，4 价格问题，5 其他。
+            description (Optional[str]): 退款商品描述。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_refundorder.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_refundorder.md
+        Returns:
+            RefundOrderResponse: 包含 refund_id、out_refund_no、order_id、out_trade_no。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_refundorder.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_refundorder.md
         """
         return self.client._b2b_request(
             type(self),
@@ -803,31 +807,27 @@ class BillAPI(MiniAppAPI):
         mch_id: str,
         refund_amt: int,
     ) -> StatusResponse:
-        """接口英文名：refundProfitSharing
+        """接口英文名：refundProfitSharing.
 
         该接口用于请求分账回退。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param out_trade_no: 订单 id。
-        :type out_trade_no: str
-        :param out_refund_no: 退款单 id。
-        :type out_refund_no: str
-        :param payee_type: 退款分账方类型。
-        :type payee_type: str
-        :param payee_id: 退款分账方 id。
-        :type payee_id: str
-        :param mch_id: 商户号 id。
-        :type mch_id: str
-        :param refund_amt: 退款金额。
-        :type refund_amt: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            out_trade_no (str): 订单 id。
+            out_refund_no (str): 退款单 id。
+            payee_type (str): 退款分账方类型。
+            payee_id (str): 退款分账方 id。
+            mch_id (str): 商户号 id。
+            refund_amt (int): 退款金额。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_refundprofitsharing.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_refundprofitsharing.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_refundprofitsharing.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_refundprofitsharing.md
         """
         return self.client._b2b_request(
             type(self),
@@ -846,19 +846,21 @@ class BillAPI(MiniAppAPI):
 
     @validate_request
     def register_only_wqf(self, out_registration_id: str) -> StatusResponse:
-        """接口英文名：registerOnlyWqf
+        """接口英文名：registerOnlyWqf.
 
         该接口用于申请开通银行转账。
 
-        :param out_registration_id: 订单号，原有进件订单号。
-        :type out_registration_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            out_registration_id (str): 订单号，原有进件订单号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_registeronlywqf.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_registeronlywqf.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_registeronlywqf.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_registeronlywqf.md
         """
         return self._request(
             "POST",
@@ -877,23 +879,23 @@ class BillAPI(MiniAppAPI):
         page_index: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> RetailGetMchOrderResponse:
-        """接口英文名：retailGetMchOrder
+        """接口英文名：retailGetMchOrder.
 
         该接口用于查询商户号开通状态。
 
-        :param out_registration_id: 订单号，某个特定的进件订单号（不填则表示拉出当前小程序的所有进件单）。
-        :type out_registration_id: Optional[str]
-        :param page_index: 分页拉取偏移。
-        :type page_index: Optional[int]
-        :param page_size: 分页拉取总量限制。
-        :type page_size: Optional[int]
-        :returns: RetailGetMchOrderResponse 对象，包含 list、total。
-        :rtype: RetailGetMchOrderResponse
+        Args:
+            out_registration_id (Optional[str]): 订单号，某个特定的进件订单号（不填则表示拉出当前小程序的所有进件单）。
+            page_index (Optional[int]): 分页拉取偏移。
+            page_size (Optional[int]): 分页拉取总量限制。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailgetmchorder.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailgetmchorder.md
+        Returns:
+            RetailGetMchOrderResponse: 包含 list、total。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailgetmchorder.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailgetmchorder.md
         """
         return self._request(
             "POST",
@@ -928,109 +930,89 @@ class BillAPI(MiniAppAPI):
         launch_poll_task: Optional[bool] = None,
         ignore_same_entity: Optional[bool] = None,
     ) -> RetailRegisterMchResponse:
-        """接口英文名：retailRegisterMch
+        """接口英文名：retailRegisterMch.
 
         该接口用于商户号进件。
 
-        :param id_doc_type_num: 法人证件类型：0 或 1 大陆身份证，2 护照，3 香港居民来往内地通行证，4 澳门居民来往内地通行证，5 台湾居民来往大陆通行证。仅 open_type=0 另支持 6 外国人居留证、7 港澳居民证、8 台湾居民证。
-        :type id_doc_type_num: int
-        :param account_info: 结算银行账户。
+        Args:
+            id_doc_type_num (int): 法人证件类型：0 或 1 大陆身份证，2 护照，3 香港居民来往内地通行证，4 澳门居民来往内地通行证，5 台湾居民来往大陆通行证。仅 open_type=0 另支持 6 外国人居留证、7 港澳居民证、8 台湾居民证。
+            account_info (JSON): 结算银行账户。
 
-            - bank_account_type（str）
-            - account_bank（str，开户银行，比如"工商银行"）
-            - account_name（str，开户名称）
-            - bank_address_code（str，开户银行省市编码，例如"110000"）
-            - bank_branch_id（str，开户银行联行号，开户银行全称（含支行）和开户银行联行号二选一）
-            - bank_name（str，开户银行全称（含支行））
-            - account_number（str，银行帐号）
+                - bank_account_type（str）
+                - account_bank（str，开户银行，比如"工商银行"）
+                - account_name（str，开户名称）
+                - bank_address_code（str，开户银行省市编码，例如"110000"）
+                - bank_branch_id（str，开户银行联行号，开户银行全称（含支行）和开户银行联行号二选一）
+                - bank_name（str，开户银行全称（含支行））
+                - account_number（str，银行帐号）
+            contact_info (JSON): 超级管理员信息。
 
-        :type account_info: JSON
-        :param contact_info: 超级管理员信息。
+                - contact_type（str）
+                - contact_name（str，超级管理员姓名）
+                - contact_id_doc_type（str，超级管理员证件类型 当超级管理员类型是经办人时，请上传超级管理员证件类型）
+                - contact_id_card_number（str，超级管理员身份证件号码）
+                - contact_id_doc_copy（str）
+                - contact_id_doc_copy_back（str，超级管理员证件反面照片,当超级管理员类型是经办人时，请上传超级管理员证件的反面照片）
+                - contact_id_doc_period_begin（str，超级管理员证件有效期开始时间 当超级管理员类型是经办人时，请上传证件有效期开始时间）
+                - contact_id_doc_period_end（str，级管理员证件有效期结束时间 当超级管理员类型是经办人时，请上传证件有效期结束时间）
+                - business_authorization_letter（str，业务办理授权函）
+                - mobile_phone（str，超级管理员手机,）
+                - contact_email（str，超级管理员邮箱,主体类型为"小微商户/个人卖家"可选填，其他主体需必填）
+            business_license (JSON): 营业执照。
 
-            - contact_type（str）
-            - contact_name（str，超级管理员姓名）
-            - contact_id_doc_type（str，超级管理员证件类型 当超级管理员类型是经办人时，请上传超级管理员证件类型）
-            - contact_id_card_number（str，超级管理员身份证件号码）
-            - contact_id_doc_copy（str）
-            - contact_id_doc_copy_back（str，超级管理员证件反面照片,当超级管理员类型是经办人时，请上传超级管理员证件的反面照片）
-            - contact_id_doc_period_begin（str，超级管理员证件有效期开始时间 当超级管理员类型是经办人时，请上传证件有效期开始时间）
-            - contact_id_doc_period_end（str，级管理员证件有效期结束时间 当超级管理员类型是经办人时，请上传证件有效期结束时间）
-            - business_authorization_letter（str，业务办理授权函）
-            - mobile_phone（str，超级管理员手机,）
-            - contact_email（str，超级管理员邮箱,主体类型为"小微商户/个人卖家"可选填，其他主体需必填）
+                - business_license_copy（str）
+                - business_license_number（str，证件注册号）
+                - merchant_name（str，商户名称）
+                - legal_person（str，经营者/法定代表人姓名）
+                - company_address（str，注册地址，主体为"党政、机关及事业单位/其他组织"时必填，请填写登记证书的注册地址）
+                - business_time（str，营业期限，主体为"党政、机关及事业单位/其他组织"时必填）
+                - cert_type（str，1、主体为"政府机关/事业单位/社会组织"时，请上传登记证书类型）
+            merchant_short_name (str): 商户名缩写。
+            organization_type (bool): 主体类型。
+            qualification (JSON): 行业特殊资质资料。
 
-        :type contact_info: JSON
-        :param business_license: 营业执照。
+                - qualification_type（str）
+                - qualifications（str）
+            open_type (int): 开通支付方式。
+            ext_register_info (JSON): 补充信息。
 
-            - business_license_copy（str）
-            - business_license_number（str，证件注册号）
-            - merchant_name（str，商户名称）
-            - legal_person（str，经营者/法定代表人姓名）
-            - company_address（str，注册地址，主体为"党政、机关及事业单位/其他组织"时必填，请填写登记证书的注册地址）
-            - business_time（str，营业期限，主体为"党政、机关及事业单位/其他组织"时必填）
-            - cert_type（str，1、主体为"政府机关/事业单位/社会组织"时，请上传登记证书类型）
+                - door_head_file_id（str）
+                - store_file_id（str）
+                - online_pay_file_id（str）
+                - merchant_scale（str，企业规模，枚举值）
+                - authorization_letter_file_id（str）
+            client_ip (str): 商户 ip 地址。
+            id_card_info (Optional[JSON]): 经营者/法人身份证信息。
 
-        :type business_license: JSON
-        :param merchant_short_name: 商户名缩写。
-        :type merchant_short_name: str
-        :param organization_type: 主体类型。
-        :type organization_type: bool
-        :param qualification: 行业特殊资质资料。
+                - id_card_copy（str）
+                - id_card_national（str）
+                - id_card_name（str，身份证姓名）
+                - id_card_number（str，身份证号码）
+                - id_card_valid_time（str，身份证有效期限, 格式如"2026-06-06"、"长期"）
+                - id_card_address（str，身份证地址）
+                - id_card_valid_time_begin（str，身份证有效期开始日期, 格式如"2026-06-06"）
+            id_doc_info (Optional[JSON]): 经营者/法人其他类型证件信息。
 
-            - qualification_type（str）
-            - qualifications（str）
+                - id_doc_name（str，证件姓名）
+                - id_doc_number（str，证件号码）
+                - id_doc_copy（str）
+                - doc_period_end（str，证件结束日期，格式如"2022-06-06"、"长期"）
+                - doc_period_begin（str，证件有效期开始时间，格式如"2022-06-06"）
+                - id_doc_address（str，证件居住地址）
+                - id_doc_copy_back（str）
+            business_addition_desc (Optional[str]): 补充说明。
+            business_addition_pics (Optional[str]): 补充材料的图片 ID，可通过上传商户图片接口获取。
+            launch_poll_task (Optional[bool]): 是否启动轮询任务。
+            ignore_same_entity (Optional[bool]): 是否忽略同主体校验。
 
-        :type qualification: JSON
-        :param open_type: 开通支付方式。
-        :type open_type: int
-        :param ext_register_info: 补充信息。
+        Returns:
+            RetailRegisterMchResponse: order_no 表示进件申请单号 可用于查询进件状态。
 
-            - door_head_file_id（str）
-            - store_file_id（str）
-            - online_pay_file_id（str）
-            - merchant_scale（str，企业规模，枚举值）
-            - authorization_letter_file_id（str）
-
-        :type ext_register_info: JSON
-        :param client_ip: 商户 ip 地址。
-        :type client_ip: str
-        :param id_card_info: 经营者/法人身份证信息。
-
-            - id_card_copy（str）
-            - id_card_national（str）
-            - id_card_name（str，身份证姓名）
-            - id_card_number（str，身份证号码）
-            - id_card_valid_time（str，身份证有效期限, 格式如"2026-06-06"、"长期"）
-            - id_card_address（str，身份证地址）
-            - id_card_valid_time_begin（str，身份证有效期开始日期, 格式如"2026-06-06"）
-
-        :type id_card_info: Optional[JSON]
-        :param id_doc_info: 经营者/法人其他类型证件信息。
-
-            - id_doc_name（str，证件姓名）
-            - id_doc_number（str，证件号码）
-            - id_doc_copy（str）
-            - doc_period_end（str，证件结束日期，格式如"2022-06-06"、"长期"）
-            - doc_period_begin（str，证件有效期开始时间，格式如"2022-06-06"）
-            - id_doc_address（str，证件居住地址）
-            - id_doc_copy_back（str）
-
-        :type id_doc_info: Optional[JSON]
-        :param business_addition_desc: 补充说明。
-        :type business_addition_desc: Optional[str]
-        :param business_addition_pics: 补充材料的图片 ID，可通过上传商户图片接口获取。
-        :type business_addition_pics: Optional[str]
-        :param launch_poll_task: 是否启动轮询任务。
-        :type launch_poll_task: Optional[bool]
-        :param ignore_same_entity: 是否忽略同主体校验。
-        :type ignore_same_entity: Optional[bool]
-        :returns: RetailRegisterMchResponse 对象中的 order_no 表示进件申请单号 可用于查询进件状态。
-        :rtype: RetailRegisterMchResponse
-
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailregistermch.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailregistermch.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailregistermch.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailregistermch.md
         """
         return self._request(
             "POST",
@@ -1060,21 +1042,22 @@ class BillAPI(MiniAppAPI):
     def retail_upload_mch_file(
         self, file_name: str, file: str
     ) -> RetailUploadMchFileResponse:
-        """接口英文名：retailUploadMchFile
+        """接口英文名：retailUploadMchFile.
 
         该接口用于上传商户图片。
 
-        :param file_name: 文件名。
-        :type file_name: str
-        :param file: 文件二进制流的 Base64 编码。
-        :type file: str
-        :returns: RetailUploadMchFileResponse 对象中的 file_id 表示文件 id。
-        :rtype: RetailUploadMchFileResponse
+        Args:
+            file_name (str): 文件名。
+            file (str): 文件二进制流的 Base64 编码。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailuploadmchfile.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailuploadmchfile.md
+        Returns:
+            RetailUploadMchFileResponse: file_id 表示文件 id。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailuploadmchfile.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_retailuploadmchfile.md
         """
         return self._request(
             "POST",
@@ -1093,23 +1076,23 @@ class BillAPI(MiniAppAPI):
         status: Optional[int] = None,
         retain_amt: Optional[int] = None,
     ) -> StatusResponse:
-        """接口英文名：setautoWithdraw
+        """接口英文名：setautoWithdraw.
 
         该接口用于发起微信支付自动提现。
 
-        :param pay_sig: 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
-        :type pay_sig: Optional[str]
-        :param status: 自动提现状态。
-        :type status: Optional[int]
-        :param retain_amt: 留存额。
-        :type retain_amt: Optional[int]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            pay_sig (Optional[str]): 支付签名，省略时由 Client 使用 B2B 商户密钥计算。
+            status (Optional[int]): 自动提现状态。
+            retain_amt (Optional[int]): 留存额。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_setautowithdraw.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_setautowithdraw.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_setautowithdraw.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_setautowithdraw.md
         """
         return self.client._b2b_request(
             type(self),
@@ -1126,21 +1109,22 @@ class BillAPI(MiniAppAPI):
     @renamed_keywords(sub_mchid="sub_mch_id")
     @validate_request
     def set_mch_profit_rate(self, sub_mch_id: str, profit_rate: int) -> StatusResponse:
-        """接口英文名：setMchProfitrate
+        """接口英文名：setMchProfitrate.
 
         该接口用于报名微信支付技术服务费优惠活动。
 
-        :param sub_mch_id: 商户号。
-        :type sub_mch_id: str
-        :param profit_rate: 费率 万分比，比如 40 指的是 0.40%。
-        :type profit_rate: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            sub_mch_id (str): 商户号。
+            profit_rate (int): 费率 万分比，比如 40 指的是 0.40%。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_setmchprofitrate.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_setmchprofitrate.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_setmchprofitrate.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_setmchprofitrate.md
         """
         return self._request(
             "POST",
@@ -1156,21 +1140,22 @@ class BillAPI(MiniAppAPI):
     def update_wqf_charge_fee(
         self, sub_mch_id: str, certified_charge_fee_numerator: int
     ) -> UpdateWqfChargeFeeResponse:
-        """接口英文名：updateWqfChargeFee
+        """接口英文名：updateWqfChargeFee.
 
         该接口用于报名银行转账技术服务费优惠活动。
 
-        :param sub_mch_id: 商户号。
-        :type sub_mch_id: str
-        :param certified_charge_fee_numerator: 认证费率分子 认证门店的费率分子，分母统一为10000，certified_charge_fee_numerator 取值范围应该大于等于22，小于等于40。
-        :type certified_charge_fee_numerator: int
-        :returns: UpdateWqfChargeFeeResponse 对象，包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。
-        :rtype: UpdateWqfChargeFeeResponse
+        Args:
+            sub_mch_id (str): 商户号。
+            certified_charge_fee_numerator (int): 认证费率分子 认证门店的费率分子，分母统一为10000，certified_charge_fee_numerator 取值范围应该大于等于22，小于等于40。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_updatewqfchargefee.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_updatewqfchargefee.md
+        Returns:
+            UpdateWqfChargeFeeResponse: 包含 merchant_name、certified_charge_fee_numerator、uncertified_charge_fee_numerator。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_updatewqfchargefee.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/bill/api_updatewqfchargefee.md
         """
         return self._request(
             "POST",

@@ -1,4 +1,6 @@
 # Generated from src/pay/v2/api/mch/new_customs.py by tools/generate_aio_api.py.
+"""微信支付 V2 商户重新报关接口."""
+
 from typing import Any, Callable, Optional, Union, overload
 
 import httpx
@@ -14,6 +16,8 @@ from ...models.mch.new_customs import (
 
 
 class NewCustomsAPI(V2Resource):
+    """微信支付 V2 商户重新报关接口."""
+
     @overload
     async def custom_declare_redeclare(
         self,
@@ -73,24 +77,22 @@ class NewCustomsAPI(V2Resource):
         out_trade_no: Optional[str] = None,
         **options: Any,
     ) -> Union[CustomDeclareRedeclareResponse, ResultT, DecodedT]:
-        """接口英文名：POST /cgi-bin/mch/newcustoms/customdeclareredeclare
+        """接口英文名：POST /cgi-bin/mch/newcustoms/customdeclareredeclare.
 
         该接口用于重推报关。
 
-        :param customs: 海关。
-        :type customs: str
-        :param mch_customs_no: 商户海关备案号。
-        :type mch_customs_no: Optional[str]
-        :param transaction_id: 微信支付订单号。
-        :type transaction_id: Optional[str]
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: Optional[str]
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回 CustomDeclareRedeclareResponse 对象，包含 state、transaction_id、sub_order_no、sub_order_id 等字段。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[CustomDeclareRedeclareResponse, ResultT, DecodedT]
+        Args:
+            customs (str): 海关。
+            mch_customs_no (Optional[str]): 商户海关备案号。
+            transaction_id (Optional[str]): 微信支付订单号。
+            out_trade_no (Optional[str]): 商户订单号。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011985318.md
+        Returns:
+            Union[CustomDeclareRedeclareResponse, ResultT, DecodedT]: 默认返回 CustomDeclareRedeclareResponse 对象，包含 state、transaction_id、sub_order_no、sub_order_id 等字段。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011985318.md
         """
         if not any((transaction_id, out_trade_no)):
             raise ValueError(

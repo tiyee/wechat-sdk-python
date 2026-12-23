@@ -1,3 +1,5 @@
+"""微信小店首页店铺橱窗接口."""
+
 from typing import Optional
 
 from .....core.request import validate_request
@@ -14,22 +16,25 @@ from ..._api import StoreAPI
 
 
 class StoreWindowAPI(StoreAPI):
+    """微信小店首页店铺橱窗接口."""
+
     @validate_request
     def get_store_window_product_list(
         self, *, page_size: int = 10, next_key: Optional[str] = None
     ) -> GetStoreWindowProductListResponse:
-        """接口英文名：getstorewindowproductlist
+        """接口英文名：getstorewindowproductlist.
 
         该接口用于获取主页展示商品列表。
 
-        :param page_size: 每页数量（默认 10，不超过 30）。
-        :type page_size: int
-        :param next_key: 翻页上下文，由上次请求返回。
-        :type next_key: Optional[str]
-        :returns: GetStoreWindowProductListResponse 对象，包含 products、next_key、total_num。
-        :rtype: GetStoreWindowProductListResponse
+        Args:
+            page_size (int): 每页数量（默认 10，不超过 30）。
+            next_key (Optional[str]): 翻页上下文，由上次请求返回。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_getstorewindowproductlist.md
+        Returns:
+            GetStoreWindowProductListResponse: 包含 products、next_key、total_num。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_getstorewindowproductlist.md
         """
         return self._request(
             "POST",
@@ -44,18 +49,19 @@ class StoreWindowAPI(StoreAPI):
     def reorder_store_window_product(
         self, *, product_id: str, index_num: int
     ) -> StatusResponse:
-        """接口英文名：reorderstorewindowproduct
+        """接口英文名：reorderstorewindowproduct.
 
         该接口用于重新排序主页展示商品。
 
-        :param product_id: 商品 ID。
-        :type product_id: str
-        :param index_num: 商品重新排序后的新序号，最大移动步长为 500。
-        :type index_num: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 商品 ID。
+            index_num (int): 商品重新排序后的新序号，最大移动步长为 500。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_reorderstorewindowproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_reorderstorewindowproduct.md
         """
         return self._request(
             "POST",
@@ -70,18 +76,19 @@ class StoreWindowAPI(StoreAPI):
     def hide_store_window_product(
         self, *, product_id: str, is_set_hide: int
     ) -> StatusResponse:
-        """接口英文名：hidestorewindowproduct
+        """接口英文名：hidestorewindowproduct.
 
         该接口用于隐藏小店主页商品。
 
-        :param product_id: 商品 ID。
-        :type product_id: str
-        :param is_set_hide: 是否隐藏。1=隐藏，0=取消隐藏。
-        :type is_set_hide: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 商品 ID。
+            is_set_hide (int): 是否隐藏。1=隐藏，0=取消隐藏。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_hidestorewindowproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_hidestorewindowproduct.md
         """
         return self._request(
             "POST",
@@ -96,18 +103,19 @@ class StoreWindowAPI(StoreAPI):
     def set_top_store_window_product(
         self, *, product_id: str, is_set_top: int
     ) -> StatusResponse:
-        """接口英文名：settopstorewindowproduct
+        """接口英文名：settopstorewindowproduct.
 
         该接口用于置顶小店主页商品。
 
-        :param product_id: 商品 ID。
-        :type product_id: str
-        :param is_set_top: 是否置顶。1=置顶，0=取消置顶。
-        :type is_set_top: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 商品 ID。
+            is_set_top (int): 是否置顶。1=置顶，0=取消置顶。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_settopstorewindowproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/homepage/storewindow/api_settopstorewindowproduct.md
         """
         return self._request(
             "POST",

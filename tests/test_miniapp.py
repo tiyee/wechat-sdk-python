@@ -191,7 +191,7 @@ def test_public_route(case):
     with mock_account(MiniAppClient, handler, **config) as client:
         method = bind_route(client, entry)
         header, purpose, details = inspect.getdoc(method).split("\n\n", 2)
-        assert header == "接口英文名：" + official
+        assert header == f"接口英文名：{official}."
         assert purpose.startswith("该接口用于") and purpose.endswith("。")
         assert SERVER + doc in details and SERVER + doc[:-3] + ".html" in details
         assert "access_token" not in inspect.signature(method).parameters
@@ -702,5 +702,5 @@ def test_bind_transfer_account_preserves_legacy_python_name_and_wire_spelling():
         is VirtualPaymentAPI.bind_transfer_accout
     )
     assert VirtualPaymentAPI.bind_transfer_account.__doc__.startswith(
-        "接口英文名：bind_transfer_accout"
+        "接口英文名：bind_transfer_accout."
     )

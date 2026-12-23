@@ -1,5 +1,5 @@
 # Generated from src/official_account/api/web_dev/access.py by tools/generate_aio_api.py.
-"""微信公众号 web_dev/access 接口。"""
+"""公众号网页授权接口."""
 
 from typing import Optional
 
@@ -23,21 +23,25 @@ from .._base import OfficialAccountAPI
 
 
 class AccessAPI(OfficialAccountAPI):
+    """公众号网页授权接口."""
+
     @validate_request
     async def sns_access_token(self, code: str) -> SnsAccessTokenResponse:
-        """接口英文名：snsAccessToken
+        """接口英文名：snsAccessToken.
 
         该接口用于使用网页授权码换取用户的网页授权 access_token 和 OpenID。
 
-        :param code: 填写第一步获取的 code 参数。
-        :type code: str
-        :returns: SnsAccessTokenResponse 对象，包含 access_token、expires_in、refresh_token、open_id 等字段。
-        :rtype: SnsAccessTokenResponse
+        Args:
+            code (str): 填写第一步获取的 code 参数。
 
-        适用账号：服务号（仅认证）。
-        每个授权码只能兑换一次。客户端按 AppID 和 OpenID 保存返回的用户凭据。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsaccesstoken.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsaccesstoken.md
+        Returns:
+            SnsAccessTokenResponse: 包含 access_token、expires_in、refresh_token、open_id 等字段。
+
+        Notes:
+            适用账号：服务号（仅认证）。
+            每个授权码只能兑换一次。客户端按 AppID 和 OpenID 保存返回的用户凭据。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsaccesstoken.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsaccesstoken.md
         """
         result = await self._arequest(
             "GET",
@@ -62,19 +66,21 @@ class AccessAPI(OfficialAccountAPI):
     @renamed_keywords(openid="open_id")
     @validate_request
     async def sns_auth(self, open_id: str) -> StatusResponse:
-        """接口英文名：snsAuth
+        """接口英文名：snsAuth.
 
         该接口用于检验指定用户的网页授权 access_token 是否有效。
 
-        :param open_id: 用户的唯一标识。
-        :type open_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            open_id (str): 用户的唯一标识。
 
-        适用账号：服务号（仅认证）。
-        使用网页授权得到的用户 access_token 和对应的 OpenID。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsauth.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsauth.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：服务号（仅认证）。
+            使用网页授权得到的用户 access_token 和对应的 OpenID。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsauth.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsauth.md
         """
         return await self._arequest(
             "GET",
@@ -89,19 +95,21 @@ class AccessAPI(OfficialAccountAPI):
 
     @validate_request
     async def sns_refresh_token(self, refresh_token: str) -> SnsRefreshTokenResponse:
-        """接口英文名：snsRefreshToken
+        """接口英文名：snsRefreshToken.
 
         该接口用于使用 refresh_token 刷新用户的网页授权 access_token。
 
-        :param refresh_token: 填写通过access_token获取到的refresh_token参数。
-        :type refresh_token: str
-        :returns: SnsRefreshTokenResponse 对象，包含 access_token、expires_in、refresh_token、open_id 等字段。
-        :rtype: SnsRefreshTokenResponse
+        Args:
+            refresh_token (str): 填写通过access_token获取到的refresh_token参数。
 
-        适用账号：服务号（仅认证）。
-        使用网页授权返回的 refresh_token 刷新用户凭据。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsrefreshtoken.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsrefreshtoken.md
+        Returns:
+            SnsRefreshTokenResponse: 包含 access_token、expires_in、refresh_token、open_id 等字段。
+
+        Notes:
+            适用账号：服务号（仅认证）。
+            使用网页授权返回的 refresh_token 刷新用户凭据。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsrefreshtoken.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsrefreshtoken.md
         """
         result = await self._arequest(
             "GET",
@@ -127,21 +135,22 @@ class AccessAPI(OfficialAccountAPI):
     async def sns_user_info(
         self, open_id: str, *, lang: Optional[str] = None
     ) -> SnsUserInfoResponse:
-        """接口英文名：snsUserInfo
+        """接口英文名：snsUserInfo.
 
         该接口用于使用网页授权 access_token 和 OpenID 获取已授权用户的资料。
 
-        :param open_id: 用户的唯一标识。
-        :type open_id: str
-        :param lang: 返回国家地区语言版本，zh_CN 简体，zh_TW 繁体，en 英语。
-        :type lang: Optional[str]
-        :returns: SnsUserInfoResponse 对象，包含 open_id、nickname、sex、head_img_url 等字段。
-        :rtype: SnsUserInfoResponse
+        Args:
+            open_id (str): 用户的唯一标识。
+            lang (Optional[str]): 返回国家地区语言版本，zh_CN 简体，zh_TW 繁体，en 英语。
 
-        适用账号：服务号（仅认证）。
-        使用 snsapi_userinfo 授权的用户凭据和对应的 OpenID。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsuserinfo.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsuserinfo.md
+        Returns:
+            SnsUserInfoResponse: 包含 open_id、nickname、sex、head_img_url 等字段。
+
+        Notes:
+            适用账号：服务号（仅认证）。
+            使用 snsapi_userinfo 授权的用户凭据和对应的 OpenID。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsuserinfo.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/webdev/access/api_snsuserinfo.md
         """
         return await self._arequest(
             "GET",

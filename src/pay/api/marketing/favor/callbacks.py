@@ -1,3 +1,5 @@
+"""微信支付代金券回调接口."""
+
 from typing import Optional
 
 from .....core.request import parse_query, validate_request
@@ -12,16 +14,19 @@ from ....models.marketing.favor.callbacks import (
 
 
 class CallbacksAPI(PayResource):
+    """微信支付代金券回调接口."""
+
     @validate_request
     def get_callback(self) -> GetCallbackResponse:
-        """接口英文名：GET /v3/marketing/favor/callbacks
+        """接口英文名：GET /v3/marketing/favor/callbacks.
 
         该接口用于查询代金券消息通知地址。
 
-        :returns: GetCallbackResponse 对象，包含 notify_url、mch_id。
-        :rtype: GetCallbackResponse
+        Returns:
+            GetCallbackResponse: 包含 notify_url、mch_id。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012464070.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012464070.md
         """
         return self._request(
             "GET",
@@ -39,18 +44,19 @@ class CallbacksAPI(PayResource):
         notify_url: str,
         switch: Optional[bool] = None,
     ) -> UpdateCallbackResponse:
-        """接口英文名：POST /v3/marketing/favor/callbacks
+        """接口英文名：POST /v3/marketing/favor/callbacks.
 
         该接口用于设置代金券消息通知地址。
 
-        :param notify_url: 接收代金券营销事件通知的回调地址，须为可访问且不含查询参数的 HTTPS URL。
-        :type notify_url: str
-        :param switch: 营销事件推送开关，传 True 开启。关闭推送须在商户平台操作。
-        :type switch: Optional[bool]
-        :returns: UpdateCallbackResponse 对象，包含 update_time、notify_url。
-        :rtype: UpdateCallbackResponse
+        Args:
+            notify_url (str): 接收代金券营销事件通知的回调地址，须为可访问且不含查询参数的 HTTPS URL。
+            switch (Optional[bool]): 营销事件推送开关，传 True 开启。关闭推送须在商户平台操作。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012464198.md
+        Returns:
+            UpdateCallbackResponse: 包含 update_time、notify_url。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012464198.md
         """
         return self._request(
             "POST",

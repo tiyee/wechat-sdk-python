@@ -1,4 +1,6 @@
 # Generated from src/work/api/exmail/vip.py by tools/generate_aio_api.py.
+"""企业微信邮箱高级功能账号接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -15,17 +17,21 @@ from .. import WorkAPI
 
 
 class VipAPI(WorkAPI):
+    """企业微信邮箱高级功能账号接口."""
+
     async def batch_add(self, **fields: Unpack[BatchAddBody]) -> BatchAddResponse:
-        """接口英文名：batch_add
+        """接口英文名：batch_add.
 
         该接口用于分配高级功能账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchAddBody]
-        :returns: BatchAddResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchAddResponse
+        Args:
+            **fields (Unpack[BatchAddBody]): 必填参数为 user_id_list。按 BatchAddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99316
+        Returns:
+            BatchAddResponse: 包含 succ_user_id_list、fail_user_id_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99316
         """
         return await self._arequest(
             "POST",
@@ -35,16 +41,18 @@ class VipAPI(WorkAPI):
         )
 
     async def batch_del(self, **fields: Unpack[BatchDelBody]) -> BatchDelResponse:
-        """接口英文名：batch_del
+        """接口英文名：batch_del.
 
         该接口用于取消高级功能账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchDelBody]
-        :returns: BatchDelResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchDelResponse
+        Args:
+            **fields (Unpack[BatchDelBody]): 必填参数为 user_id_list。按 BatchDelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99317
+        Returns:
+            BatchDelResponse: 包含 succ_user_id_list、fail_user_id_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99317
         """
         return await self._arequest(
             "POST",
@@ -54,16 +62,18 @@ class VipAPI(WorkAPI):
         )
 
     async def list(self, **fields: Unpack[ListBody]) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取高级功能账号列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListBody]
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99318
+        Returns:
+            ListResponse: 包含 has_more、next_cursor、user_id_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99318
         """
         return await self._arequest(
             "POST",

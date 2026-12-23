@@ -1,3 +1,5 @@
+"""企业微信联系规则接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import JSONValue, StatusResponse, validate_json_object
@@ -14,17 +16,21 @@ from . import WorkAPI
 
 
 class ContactRuleAPI(WorkAPI):
+    """企业微信联系规则接口."""
+
     def create(self, **fields: Unpack[CreateBody]) -> CreateResponse:
-        """接口英文名：create
+        """接口英文名：create.
 
         该接口用于创建规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateBody]
-        :returns: CreateResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateResponse
+        Args:
+            **fields (Unpack[CreateBody]): 必填参数为 rules。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101536
+        Returns:
+            CreateResponse: 包含 rule_ids。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101536
         """
         return self._request(
             "POST",
@@ -34,16 +40,18 @@ class ContactRuleAPI(WorkAPI):
         )
 
     def delete(self, **fields: Unpack[DeleteBody]) -> StatusResponse:
-        """接口英文名：delete
+        """接口英文名：delete.
 
         该接口用于删除规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeleteBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DeleteBody]): 必填参数为 rule_ids。按 DeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101540
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101540
         """
         return self._request(
             "POST",
@@ -53,16 +61,18 @@ class ContactRuleAPI(WorkAPI):
         )
 
     def list(self, **fields: JSONValue) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于读取规则列表。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/101537
+        Returns:
+            ListResponse: 包含 rules。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101537
         """
         return self._request(
             "POST",
@@ -72,16 +82,18 @@ class ContactRuleAPI(WorkAPI):
         )
 
     def update(self, **fields: Unpack[UpdateBody]) -> UpdateResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于修改规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: UpdateResponse 对象，保留微信返回的业务字段。
-        :rtype: UpdateResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 rules。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101539
+        Returns:
+            UpdateResponse: 包含 rules。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101539
         """
         return self._request(
             "POST",

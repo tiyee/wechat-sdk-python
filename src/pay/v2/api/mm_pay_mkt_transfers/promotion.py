@@ -1,3 +1,5 @@
+"""微信支付 V2 员工付款接口."""
+
 from typing import Optional, Union
 
 from .....core.request import renamed_keywords
@@ -12,6 +14,8 @@ from ...models.mm_pay_mkt_transfers.promotion import (
 
 
 class PromotionAPI(V2Resource):
+    """微信支付 V2 员工付款接口."""
+
     @renamed_keywords(openid="open_id", spbill_create_ip="sp_bill_create_ip")
     def pay_ww_sp_trans_to_pocket(
         self,
@@ -29,38 +33,29 @@ class PromotionAPI(V2Resource):
         approval_type: Optional[Union[int, str]] = None,
         **options: Union[int, str],
     ) -> EmployeePaymentResponse:
-        """接口英文名：paywwsptrans2pocket
+        """接口英文名：paywwsptrans2pocket.
 
         该接口用于向员工微信零钱付款。
 
-        :param partner_trade_no: 商户生成的员工付款订单号。
-        :type partner_trade_no: str
-        :param open_id: 收款员工在应用下的 OpenID。
-        :type open_id: str
-        :param amount: 向员工支付的金额，单位为分。
-        :type amount: Union[int, str]
-        :param desc: 本次付款的说明。
-        :type desc: str
-        :param check_name: 收款人姓名校验方式，FORCE_CHECK 要求校验，NO_CHECK 跳过校验。
-        :type check_name: str
-        :param sp_bill_create_ip: 发起付款请求的机器 IP 地址。
-        :type sp_bill_create_ip: str
-        :param ww_msg_type: 员工收到的付款消息类型，NORMAL_MSG 为普通付款，APPROVAL_MSG 为审批付款。
-        :type ww_msg_type: str
-        :param act_name: 此次发放款项的项目名称。
-        :type act_name: str
-        :param re_user_name: 收款人真实姓名，FORCE_CHECK 时必填。
-        :type re_user_name: Optional[str]
-        :param approval_number: 审批单号，审批付款时必填。
-        :type approval_number: Optional[str]
-        :param approval_type: 审批付款时填 1。
-        :type approval_type: Optional[Union[int, str]]
-        :param options: 按微信支付 V2 协议字段名传入的其他业务参数。
-        :type options: Union[int, str]
-        :returns: EmployeePaymentResponse 对象，包含付款单号和付款时间。
-        :rtype: EmployeePaymentResponse
+        Args:
+            partner_trade_no (str): 商户生成的员工付款订单号。
+            open_id (str): 收款员工在应用下的 OpenID。
+            amount (Union[int, str]): 向员工支付的金额，单位为分。
+            desc (str): 本次付款的说明。
+            check_name (str): 收款人姓名校验方式，FORCE_CHECK 要求校验，NO_CHECK 跳过校验。
+            sp_bill_create_ip (str): 发起付款请求的机器 IP 地址。
+            ww_msg_type (str): 员工收到的付款消息类型，NORMAL_MSG 为普通付款，APPROVAL_MSG 为审批付款。
+            act_name (str): 此次发放款项的项目名称。
+            re_user_name (Optional[str]): 收款人真实姓名，FORCE_CHECK 时必填。
+            approval_number (Optional[str]): 审批单号，审批付款时必填。
+            approval_type (Optional[Union[int, str]]): 审批付款时填 1。
+            **options (Union[int, str]): 按微信支付 V2 协议字段名传入的其他业务参数。
 
-        https://developer.work.weixin.qq.com/document/path/90278
+        Returns:
+            EmployeePaymentResponse: 包含付款单号和付款时间。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90278
         """
         return self._call(
             "/mmpaymkttransfers/promotion/paywwsptrans2pocket",
@@ -85,16 +80,18 @@ class PromotionAPI(V2Resource):
     def query_ww_sp_trans_to_pocket(
         self, *, partner_trade_no: str
     ) -> EmployeePaymentQueryResponse:
-        """接口英文名：querywwsptrans2pocket
+        """接口英文名：querywwsptrans2pocket.
 
         该接口用于查询给员工付款的订单状态。
 
-        :param partner_trade_no: 商户生成的员工付款订单号。
-        :type partner_trade_no: str
-        :returns: EmployeePaymentQueryResponse 对象，包含单号和付款状态。
-        :rtype: EmployeePaymentQueryResponse
+        Args:
+            partner_trade_no (str): 商户生成的员工付款订单号。
 
-        https://developer.work.weixin.qq.com/document/path/90279
+        Returns:
+            EmployeePaymentQueryResponse: 包含单号和付款状态。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90279
         """
         return self._call(
             "/mmpaymkttransfers/promotion/querywwsptrans2pocket",

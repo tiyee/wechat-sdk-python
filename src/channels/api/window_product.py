@@ -1,3 +1,5 @@
+"""视频号橱窗商品接口."""
+
 from typing import Optional, Union
 
 from ...core.request import renamed_keywords, validate_request
@@ -15,6 +17,8 @@ from ._api import ChannelsAPI
 
 
 class WindowProductAPI(ChannelsAPI):
+    """视频号橱窗商品接口."""
+
     @renamed_keywords(appid="app_id")
     @validate_request
     def add_window_product(
@@ -24,20 +28,20 @@ class WindowProductAPI(ChannelsAPI):
         app_id: str,
         is_hide_for_window: Optional[bool] = False,
     ) -> StatusResponse:
-        """接口英文名：addwindowproduct
+        """接口英文名：addwindowproduct.
 
         该接口用于上架商品到橱窗。
 
-        :param product_id: 橱窗商品ID。
-        :type product_id: Union[int, str]
-        :param app_id: 商品来源店铺的appid。
-        :type app_id: str
-        :param is_hide_for_window: 是否需要在个人橱窗页隐藏 (默认为false)。
-        :type is_hide_for_window: Optional[bool]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (Union[int, str]): 橱窗商品ID。
+            app_id (str): 商品来源店铺的appid。
+            is_hide_for_window (Optional[bool]): 是否需要在个人橱窗页隐藏 (默认为false)。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_addwindowproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_addwindowproduct.md
         """
         return self._request(
             "POST",
@@ -55,20 +59,20 @@ class WindowProductAPI(ChannelsAPI):
     def get_window_product(
         self, *, product_id: str, app_id: str, need_cps_product: Optional[bool] = None
     ) -> GetWindowProductResponse:
-        """接口英文名：getwindowproduct
+        """接口英文名：getwindowproduct.
 
         该接口用于获取橱窗商品详情。
 
-        :param product_id: 橱窗商品ID。
-        :type product_id: str
-        :param app_id: 商品来源店铺的appid，调用时须显式传入；need_cps_product 为 True 时可传空字符串。
-        :type app_id: str
-        :param need_cps_product: 是否查询带货商品。
-        :type need_cps_product: Optional[bool]
-        :returns: GetWindowProductResponse 对象，包含 product、cps_products。
-        :rtype: GetWindowProductResponse
+        Args:
+            product_id (str): 橱窗商品ID。
+            app_id (str): 商品来源店铺的appid，调用时须显式传入；need_cps_product 为 True 时可传空字符串。
+            need_cps_product (Optional[bool]): 是否查询带货商品。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_getwindowproduct.md
+        Returns:
+            GetWindowProductResponse: 包含 product、cps_products。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_getwindowproduct.md
         """
         return self._request(
             "POST",
@@ -92,28 +96,24 @@ class WindowProductAPI(ChannelsAPI):
         need_total_num: Optional[bool] = None,
         query_cps_product: Optional[bool] = None,
     ) -> GetWindowProductListResponse:
-        """接口英文名：getwindowproductlist
+        """接口英文名：getwindowproductlist.
 
         该接口用于获取已添加到橱窗的商品列表。
 
-        :param page_size: 单页商品数（不超过200）。
-        :type page_size: int
-        :param app_id: 用于指定查询某个店铺来源的商品。
-        :type app_id: Optional[str]
-        :param branch_id: 用于指定查询属于某个分店ID下的商品。
-        :type branch_id: Optional[int]
-        :param page_index: 页面下标，下标从1开始，默认为1。
-        :type page_index: Optional[int]
-        :param last_buffer: 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页（填了该值后page_index不生效）。
-        :type last_buffer: Optional[str]
-        :param need_total_num: 是否需要返回满足筛选条件的商品总数。
-        :type need_total_num: Optional[bool]
-        :param query_cps_product: 是否仅查询橱窗中的带货商品。
-        :type query_cps_product: Optional[bool]
-        :returns: GetWindowProductListResponse 对象，包含 products、last_buffer、total_num。
-        :rtype: GetWindowProductListResponse
+        Args:
+            page_size (int): 单页商品数（不超过200）。
+            app_id (Optional[str]): 用于指定查询某个店铺来源的商品。
+            branch_id (Optional[int]): 用于指定查询属于某个分店ID下的商品。
+            page_index (Optional[int]): 页面下标，下标从1开始，默认为1。
+            last_buffer (Optional[str]): 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页（填了该值后page_index不生效）。
+            need_total_num (Optional[bool]): 是否需要返回满足筛选条件的商品总数。
+            query_cps_product (Optional[bool]): 是否仅查询橱窗中的带货商品。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_getwindowproductlist.md
+        Returns:
+            GetWindowProductListResponse: 包含 products、last_buffer、total_num。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_getwindowproductlist.md
         """
         return self._request(
             "POST",
@@ -133,18 +133,19 @@ class WindowProductAPI(ChannelsAPI):
     @renamed_keywords(appid="app_id")
     @validate_request
     def off_window_product(self, *, product_id: str, app_id: str) -> StatusResponse:
-        """接口英文名：offwindowproduct
+        """接口英文名：offwindowproduct.
 
         该接口用于下架橱窗商品。
 
-        :param product_id: 橱窗商品ID。
-        :type product_id: str
-        :param app_id: 商品来源店铺的appid。
-        :type app_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 橱窗商品ID。
+            app_id (str): 商品来源店铺的appid。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_offwindowproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/windowproduct/api_offwindowproduct.md
         """
         return self._request(
             "POST",

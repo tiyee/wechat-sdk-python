@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/operation.py by tools/generate_aio_api.py.
+"""小程序运维接口."""
+
 from typing import Optional
 
 from ...core.request import (
@@ -29,24 +31,28 @@ from ._base import MiniAppAPI
 
 
 class OperationAPI(MiniAppAPI):
+    """小程序运维接口."""
+
     @validate_request
     async def get_domain_info(
         self, *, action: Optional[str] = None
     ) -> GetDomainInfoResponse:
-        """接口英文名：getDomainInfo
+        """接口英文名：getDomainInfo.
 
         该接口用于查询域名配置。
 
-        :param action: 查询配置域名的类型, 可选值如下： 1. getbizdomain 返回业务域名 2. getserverdomain 返回服务器域名 3. 不指明返回全部。
-        :type action: Optional[str]
-        :returns: GetDomainInfoResponse 对象，包含 request_domain、ws_request_domain、upload_domain、download_domain 等字段。
-        :rtype: GetDomainInfoResponse
+        Args:
+            action (Optional[str]): 查询配置域名的类型, 可选值如下： 1. getbizdomain 返回业务域名 2. getserverdomain 返回服务器域名 3. 不指明返回全部。
 
-        适用账号：小程序、小游戏。
-        调用凭据：authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getdomaininfo.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getdomaininfo.md
+        Returns:
+            GetDomainInfoResponse: 包含 request_domain、ws_request_domain、upload_domain、download_domain 等字段。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getdomaininfo.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getdomaininfo.md
         """
         return await self._encryptable_request(
             "POST",
@@ -64,23 +70,23 @@ class OperationAPI(MiniAppAPI):
         *,
         feedback_type: Optional[int] = None,
     ) -> GetFeedbackResponse:
-        """接口英文名：getFeedback
+        """接口英文名：getFeedback.
 
         该接口用于获取用户反馈列表。
 
-        :param page: 分页的页数，从1开始。
-        :type page: int
-        :param num: 分页拉取的数据数量。
-        :type num: int
-        :param feedback_type: 反馈类型，默认拉取全部类型，详细定义见下面。
-        :type feedback_type: Optional[int]
-        :returns: GetFeedbackResponse 对象，包含 list、total_num。
-        :rtype: GetFeedbackResponse
+        Args:
+            page (int): 分页的页数，从1开始。
+            num (int): 分页拉取的数据数量。
+            feedback_type (Optional[int]): 反馈类型，默认拉取全部类型，详细定义见下面。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getfeedback.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getfeedback.md
+        Returns:
+            GetFeedbackResponse: 包含 list、total_num。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getfeedback.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getfeedback.md
         """
         return await self._arequest(
             "GET",
@@ -93,21 +99,22 @@ class OperationAPI(MiniAppAPI):
 
     @validate_request
     async def get_feedback_media(self, record_id: int, media_id: str) -> bytes:
-        """接口英文名：getFeedbackmedia
+        """接口英文名：getFeedbackmedia.
 
         该接口用于获取mediaId图片。
 
-        :param record_id: 用户反馈信息的 record_id, 可通过 getFeedback 获取。
-        :type record_id: int
-        :param media_id: 图片的 mediaId。
-        :type media_id: str
-        :returns: 返回下载文件的原始字节。
-        :rtype: bytes
+        Args:
+            record_id (int): 用户反馈信息的 record_id, 可通过 getFeedback 获取。
+            media_id (str): 图片的 mediaId。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getfeedbackmedia.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getfeedbackmedia.md
+        Returns:
+            bytes: 返回下载文件的原始字节。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getfeedbackmedia.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getfeedbackmedia.md
         """
         return await self._arequest(
             "GET",
@@ -121,17 +128,18 @@ class OperationAPI(MiniAppAPI):
 
     @validate_request
     async def get_gray_release_plan(self) -> GetGrayReleasePlanResponse:
-        """接口英文名：getGrayReleasePlan
+        """接口英文名：getGrayReleasePlan.
 
         该接口用于获取分阶段发布详情。
 
-        :returns: GetGrayReleasePlanResponse 对象中的 gray_release_plan 表示分阶段发布计划详情。
-        :rtype: GetGrayReleasePlanResponse
+        Returns:
+            GetGrayReleasePlanResponse: gray_release_plan 表示分阶段发布计划详情。
 
-        适用账号：获得授权的第三方平台。
-        调用凭据：authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getgrayreleaseplan.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getgrayreleaseplan.md
+        Notes:
+            适用账号：获得授权的第三方平台。
+            调用凭据：authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getgrayreleaseplan.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getgrayreleaseplan.md
         """
         return await self._arequest(
             "GET",
@@ -166,42 +174,33 @@ class OperationAPI(MiniAppAPI):
         limit: int,
         desc: str,
     ) -> GetJsErrDetailResponse:
-        """接口英文名：getJsErrDetail
+        """接口英文名：getJsErrDetail.
 
         该接口用于查询js错误详情。
 
-        :param start_time: 开始时间， 格式 "xxxx-xx-xx"。
-        :type start_time: str
-        :param end_time: 结束时间，格式 “xxxx-xx-xx”。
-        :type end_time: str
-        :param error_msg_md5: 错误信息的md5。
-        :type error_msg_md5: str
-        :param error_stack_md5: errorStack的Md5信息。
-        :type error_stack_md5: str
-        :param app_version: 小程序版本 "0"代表全部， 例如：“2.0.18”。
-        :type app_version: str
-        :param sdk_version: 基础库版本 "0"表示所有版本，例如 "2.14.1"。
-        :type sdk_version: str
-        :param os_name: 系统类型 "0"【全部】，"1" 【安卓】，"2" 【IOS】，"3"【其他】。
-        :type os_name: str
-        :param client_version: 客户端版本 "0"表示所有版本， 例如 "7.0.22"。
-        :type client_version: str
-        :param open_id: 发生错误的用户 openId。
-        :type open_id: str
-        :param offset: 分页起始值。
-        :type offset: int
-        :param limit: 一次拉取最大值。
-        :type limit: int
-        :param desc: 排序规则 "0" 升序, "1" 降序。
-        :type desc: str
-        :returns: GetJsErrDetailResponse 对象，包含 data、total_count。
-        :rtype: GetJsErrDetailResponse
+        Args:
+            start_time (str): 开始时间， 格式 "xxxx-xx-xx"。
+            end_time (str): 结束时间，格式 “xxxx-xx-xx”。
+            error_msg_md5 (str): 错误信息的md5。
+            error_stack_md5 (str): errorStack的Md5信息。
+            app_version (str): 小程序版本 "0"代表全部， 例如：“2.0.18”。
+            sdk_version (str): 基础库版本 "0"表示所有版本，例如 "2.14.1"。
+            os_name (str): 系统类型 "0"【全部】，"1" 【安卓】，"2" 【IOS】，"3"【其他】。
+            client_version (str): 客户端版本 "0"表示所有版本， 例如 "7.0.22"。
+            open_id (str): 发生错误的用户 openId。
+            offset (int): 分页起始值。
+            limit (int): 一次拉取最大值。
+            desc (str): 排序规则 "0" 升序, "1" 降序。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getjserrdetail.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getjserrdetail.md
+        Returns:
+            GetJsErrDetailResponse: 包含 data、total_count。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getjserrdetail.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getjserrdetail.md
         """
         return await self._encryptable_request(
             "POST",
@@ -245,38 +244,31 @@ class OperationAPI(MiniAppAPI):
         offset: int,
         limit: int,
     ) -> GetJsErrListResponse:
-        """接口英文名：getJsErrList
+        """接口英文名：getJsErrList.
 
         该接口用于查询错误列表。
 
-        :param app_version: 小程序版本 "0"代表全部， 例如：“2.0.18”。
-        :type app_version: str
-        :param err_type: 错误类型 "0"【全部】，"1"【业务代码错误】，"2"【插件错误】，"3"【系统框架错误】。
-        :type err_type: str
-        :param start_time: 开始时间， 格式 "xxxx-xx-xx"。
-        :type start_time: str
-        :param end_time: 结束时间，格式 “xxxx-xx-xx”。
-        :type end_time: str
-        :param keyword: 从错误中搜索关键词，关键词过滤。
-        :type keyword: str
-        :param open_id: 发生错误的用户 openId。
-        :type open_id: str
-        :param order_by: 排序字段 "uv", "pv" 二选一。
-        :type order_by: str
-        :param desc: 排序规则 "1" orderby字段降序，"2" orderby字段升序。
-        :type desc: str
-        :param offset: 分页起始值。
-        :type offset: int
-        :param limit: 一次拉取最大值， 最大 30。
-        :type limit: int
-        :returns: GetJsErrListResponse 对象，包含 data、total_count。
-        :rtype: GetJsErrListResponse
+        Args:
+            app_version (str): 小程序版本 "0"代表全部， 例如：“2.0.18”。
+            err_type (str): 错误类型 "0"【全部】，"1"【业务代码错误】，"2"【插件错误】，"3"【系统框架错误】。
+            start_time (str): 开始时间， 格式 "xxxx-xx-xx"。
+            end_time (str): 结束时间，格式 “xxxx-xx-xx”。
+            keyword (str): 从错误中搜索关键词，关键词过滤。
+            open_id (str): 发生错误的用户 openId。
+            order_by (str): 排序字段 "uv", "pv" 二选一。
+            desc (str): 排序规则 "1" orderby字段降序，"2" orderby字段升序。
+            offset (int): 分页起始值。
+            limit (int): 一次拉取最大值， 最大 30。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getjserrlist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getjserrlist.md
+        Returns:
+            GetJsErrListResponse: 包含 data、total_count。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getjserrlist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getjserrlist.md
         """
         return await self._encryptable_request(
             "POST",
@@ -308,32 +300,28 @@ class OperationAPI(MiniAppAPI):
         scene: str,
         network_type: str,
     ) -> GetPerformanceResponse:
-        """接口英文名：getPerformance
+        """接口英文名：getPerformance.
 
         该接口用于获取性能数据。
 
-        :param cost_time_type: 可选值 1（启动总耗时）， 2（下载耗时），3（初次渲染耗时）。
-        :type cost_time_type: int
-        :param default_start_time: 查询开始时间。
-        :type default_start_time: int
-        :param default_end_time: 查询结束时间。
-        :type default_end_time: int
-        :param device: 系统平台，可选值 "@_all:"（全部），1（IOS）， 2（android）。
-        :type device: str
-        :param is_download_code: 是否下载代码包，当 type 为 1 的时候才生效，可选值 "@_all:"（全部），1（是）， 2（否）。
-        :type is_download_code: str
-        :param scene: 访问来源，当 type 为 1 或者 2 的时候才生效，通过 getSceneList 接口获取。
-        :type scene: str
-        :param network_type: 网络环境, 当 type 为 2 的时候才生效，可选值 "@_all:"，wifi, 4g, 3g, 2g。
-        :type network_type: str
-        :returns: GetPerformanceResponse 对象，包含 default_time_data、compare_time_data。
-        :rtype: GetPerformanceResponse
+        Args:
+            cost_time_type (int): 可选值 1（启动总耗时）， 2（下载耗时），3（初次渲染耗时）。
+            default_start_time (int): 查询开始时间。
+            default_end_time (int): 查询结束时间。
+            device (str): 系统平台，可选值 "@_all:"（全部），1（IOS）， 2（android）。
+            is_download_code (str): 是否下载代码包，当 type 为 1 的时候才生效，可选值 "@_all:"（全部），1（是）， 2（否）。
+            scene (str): 访问来源，当 type 为 1 或者 2 的时候才生效，通过 getSceneList 接口获取。
+            network_type (str): 网络环境, 当 type 为 2 的时候才生效，可选值 "@_all:"，wifi, 4g, 3g, 2g。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getperformance.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getperformance.md
+        Returns:
+            GetPerformanceResponse: 包含 default_time_data、compare_time_data。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getperformance.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getperformance.md
         """
         return await self._encryptable_request(
             "POST",
@@ -352,17 +340,18 @@ class OperationAPI(MiniAppAPI):
 
     @validate_request
     async def get_scene_list(self) -> GetSceneListResponse:
-        """接口英文名：getSceneList
+        """接口英文名：getSceneList.
 
         该接口用于获取访问来源。
 
-        :returns: GetSceneListResponse 对象中的 scene 表示访问来源。
-        :rtype: GetSceneListResponse
+        Returns:
+            GetSceneListResponse: scene 表示访问来源。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getscenelist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getscenelist.md
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getscenelist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getscenelist.md
         """
         return await self._arequest(
             "GET",
@@ -372,17 +361,18 @@ class OperationAPI(MiniAppAPI):
 
     @validate_request
     async def get_version_list(self) -> GetVersionListResponse:
-        """接口英文名：getVersionList
+        """接口英文名：getVersionList.
 
         该接口用于获取客户端版本。
 
-        :returns: GetVersionListResponse 对象中的 cv_list 表示版本列表。
-        :rtype: GetVersionListResponse
+        Returns:
+            GetVersionListResponse: cv_list 表示版本列表。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getversionlist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getversionlist.md
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getversionlist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_getversionlist.md
         """
         return await self._arequest(
             "GET",
@@ -412,37 +402,30 @@ class OperationAPI(MiniAppAPI):
         filter_msg: Optional[str] = None,
         level: Optional[int] = None,
     ) -> RealTimeLogSearchResponse:
-        """接口英文名：realtimelogSearch
+        """接口英文名：realtimelogSearch.
 
         该接口用于查询实时日志。
 
-        :param date: YYYYMMDD格式的日期，仅支持最近7天。
-        :type date: str
-        :param begin_time: 开始时间，必须是 date 指定日期的时间。
-        :type begin_time: int
-        :param end_time: 结束时间，必须是 date 指定日期的时间。
-        :type end_time: int
-        :param start: 开始返回的数据下标，用作分页，默认为0。
-        :type start: Optional[int]
-        :param limit: 返回的数据条数，用作分页，默认为20。
-        :type limit: Optional[int]
-        :param trace_id: 小程序启动的唯一ID，按 TraceId 查询会展示该次小程序启动过程的所有页面的日志。
-        :type trace_id: Optional[str]
-        :param url: 小程序页面路径，例如pages/index/index。
-        :type url: Optional[str]
-        :param user_id: 用户微信号或者OpenId。
-        :type user_id: Optional[str]
-        :param filter_msg: 开发者通过setFileterMsg/addFilterMsg指定的 filterMsg 字段。
-        :type filter_msg: Optional[str]
-        :param level: 日志等级。
-        :type level: Optional[int]
-        :returns: RealTimeLogSearchResponse 对象，业务结果位于 data，其中的字段有 list、total。
-        :rtype: RealTimeLogSearchResponse
+        Args:
+            date (str): YYYYMMDD格式的日期，仅支持最近7天。
+            begin_time (int): 开始时间，必须是 date 指定日期的时间。
+            end_time (int): 结束时间，必须是 date 指定日期的时间。
+            start (Optional[int]): 开始返回的数据下标，用作分页，默认为0。
+            limit (Optional[int]): 返回的数据条数，用作分页，默认为20。
+            trace_id (Optional[str]): 小程序启动的唯一ID，按 TraceId 查询会展示该次小程序启动过程的所有页面的日志。
+            url (Optional[str]): 小程序页面路径，例如pages/index/index。
+            user_id (Optional[str]): 用户微信号或者OpenId。
+            filter_msg (Optional[str]): 开发者通过setFileterMsg/addFilterMsg指定的 filterMsg 字段。
+            level (Optional[int]): 日志等级。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_realtimelogsearch.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_realtimelogsearch.md
+        Returns:
+            RealTimeLogSearchResponse: 业务结果位于 data，其中的字段有 list、total。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_realtimelogsearch.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/operation/api_realtimelogsearch.md
         """
         return await self._arequest(
             "GET",

@@ -1,4 +1,6 @@
 # Generated from src/work/api/media/media.py by tools/generate_aio_api.py.
+"""企业微信素材接口."""
+
 from typing import Literal, Optional, Union, overload
 
 from typing_extensions import Unpack
@@ -20,6 +22,8 @@ from .. import Upload, WorkAPI
 
 
 class MediaAPI(WorkAPI):
+    """企业微信素材接口."""
+
     @overload
     async def get(
         self,
@@ -51,20 +55,20 @@ class MediaAPI(WorkAPI):
         byte_range: Optional[str] = None,
         with_metadata: bool = False,
     ) -> Union[bytes, MediaDownload]:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于下载指定的临时素材。
 
-        :param media_id: 微信为待下载素材分配的媒体 ID。
-        :type media_id: str
-        :param byte_range: 要下载的字节范围，按 HTTP Range 请求头格式填写，例如 bytes=0-1023。
-        :type byte_range: Optional[str]
-        :param with_metadata: 传 True 时同时返回 HTTP 状态码与响应头，可读取 Content-Range。
-        :type with_metadata: bool
-        :returns: 下载文件的原始字节，或带响应信息的 MediaDownload。
-        :rtype: Union[bytes, MediaDownload]
+        Args:
+            media_id (str): 微信为待下载素材分配的媒体 ID。
+            byte_range (Optional[str]): 要下载的字节范围，按 HTTP Range 请求头格式填写，例如 bytes=0-1023。
+            with_metadata (bool): 传 True 时同时返回 HTTP 状态码与响应头，可读取 Content-Range。
 
-        https://developer.work.weixin.qq.com/document/path/90254
+        Returns:
+            Union[bytes, MediaDownload]: 下载文件的原始字节，或带响应信息的 MediaDownload。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90254
         """
         return await self._arequest(
             "GET",
@@ -83,16 +87,18 @@ class MediaAPI(WorkAPI):
     async def get_upload_by_url_result(
         self, **fields: Unpack[GetUploadByUrlResultBody]
     ) -> GetUploadByUrlResultResponse:
-        """接口英文名：get_upload_by_url_result
+        """接口英文名：get_upload_by_url_result.
 
         该接口用于查询异步任务结果。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUploadByUrlResultBody]
-        :returns: GetUploadByUrlResultResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUploadByUrlResultResponse
+        Args:
+            **fields (Unpack[GetUploadByUrlResultBody]): 必填参数为 job_id。按 GetUploadByUrlResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96219
+        Returns:
+            GetUploadByUrlResultResponse: 包含 status、detail。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96219
         """
         return await self._arequest(
             "POST",
@@ -104,18 +110,19 @@ class MediaAPI(WorkAPI):
     @renamed_keywords(type="media_type")
     @validate_request
     async def upload(self, *, media_type: str, media: Upload) -> MediaUploadResponse:
-        """接口英文名：upload
+        """接口英文名：upload.
 
         该接口用于上传临时素材。
 
-        :param media_type: 上传素材的类型，按此接口支持的微信素材类型填写。
-        :type media_type: str
-        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
-        :type media: Upload
-        :returns: MediaUploadResponse 对象，保留微信返回的业务字段。
-        :rtype: MediaUploadResponse
+        Args:
+            media_type (str): 上传素材的类型，按此接口支持的微信素材类型填写。
+            media (Upload): 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
 
-        https://developer.work.weixin.qq.com/document/path/90253
+        Returns:
+            MediaUploadResponse: 保留微信返回的业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90253
         """
         return await self._upload(
             "/cgi-bin/media/upload",
@@ -128,20 +135,20 @@ class MediaAPI(WorkAPI):
     async def upload_attachment(
         self, *, media_type: str, attachment_type: int, media: Upload
     ) -> MediaUploadResponse:
-        """接口英文名：upload_attachment
+        """接口英文名：upload_attachment.
 
         该接口用于上传附件资源。
 
-        :param media_type: 上传素材的类型，按此接口支持的微信素材类型填写。
-        :type media_type: str
-        :param attachment_type: 附件用途，1 表示客户朋友圈，2 表示商品图册。
-        :type attachment_type: int
-        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
-        :type media: Upload
-        :returns: MediaUploadResponse 对象，保留微信返回的业务字段。
-        :rtype: MediaUploadResponse
+        Args:
+            media_type (str): 上传素材的类型，按此接口支持的微信素材类型填写。
+            attachment_type (int): 附件用途，1 表示客户朋友圈，2 表示商品图册。
+            media (Upload): 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
 
-        https://developer.work.weixin.qq.com/document/path/95098
+        Returns:
+            MediaUploadResponse: 保留微信返回的业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95098
         """
         return await self._upload(
             "/cgi-bin/media/upload_attachment",
@@ -155,16 +162,18 @@ class MediaAPI(WorkAPI):
     async def upload_by_url(
         self, **fields: Unpack[UploadByUrlBody]
     ) -> UploadByUrlResponse:
-        """接口英文名：upload_by_url
+        """接口英文名：upload_by_url.
 
         该接口用于生成异步上传任务。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UploadByUrlBody]
-        :returns: UploadByUrlResponse 对象，保留微信返回的业务字段。
-        :rtype: UploadByUrlResponse
+        Args:
+            **fields (Unpack[UploadByUrlBody]): 必填参数为 scene、type、file_name、url、md5。按 UploadByUrlBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96219
+        Returns:
+            UploadByUrlResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96219
         """
         return await self._arequest(
             "POST",
@@ -175,16 +184,18 @@ class MediaAPI(WorkAPI):
 
     @validate_request
     async def upload_img(self, *, media: Upload) -> UploadImgResponse:
-        """接口英文名：uploadimg
+        """接口英文名：uploadimg.
 
         该接口用于上传图片。
 
-        :param media: 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
-        :type media: Upload
-        :returns: UploadImgResponse 对象，保留微信返回的业务字段。
-        :rtype: UploadImgResponse
+        Args:
+            media (Upload): 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
 
-        https://developer.work.weixin.qq.com/document/path/90256
+        Returns:
+            UploadImgResponse: 包含 url。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90256
         """
         return await self._upload(
             "/cgi-bin/media/uploadimg",

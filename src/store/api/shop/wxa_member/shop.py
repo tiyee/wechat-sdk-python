@@ -1,3 +1,5 @@
+"""微信小店小程序会员接口."""
+
 from .....core.request import validate_request
 from .....core.responses import response_parser
 from ....models.shop.wxa_member.shop import V3GetWxaInfoResponse
@@ -5,16 +7,19 @@ from ..._api import StoreAPI
 
 
 class ShopAPI(StoreAPI):
+    """微信小店小程序会员接口."""
+
     @validate_request
     def v3_get_wxa_info(self) -> V3GetWxaInfoResponse:
-        """接口英文名：v3_getwxainfo
+        """接口英文名：v3_getwxainfo.
 
         该接口用于小店获取关联小程序信息。
 
-        :returns: V3GetWxaInfoResponse 对象，包含 wxa_app_id、info、state。
-        :rtype: V3GetWxaInfoResponse
+        Returns:
+            V3GetWxaInfoResponse: 包含 wxa_app_id、info、state。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/wxamember/shop/api_v3_getwxainfo.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/wxamember/shop/api_v3_getwxainfo.md
         """
         return self._request(
             "POST",

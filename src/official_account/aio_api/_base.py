@@ -10,6 +10,16 @@ from ...core.responses import ResultT
 
 
 def _read_bounded(stream: BinaryIO, maximum: int, message: str) -> bytes:
+    """按字节上限读取文件内容.
+
+    Args:
+        stream (BinaryIO): 可读二进制流。
+        maximum (int): 允许的最大值。
+        message (str): 消息内容。
+
+    Returns:
+        bytes: 未超过大小限制的文件内容。
+    """
     content = bytearray()
     while len(content) <= maximum:
         chunk = stream.read(maximum + 1 - len(content))
@@ -20,6 +30,8 @@ def _read_bounded(stream: BinaryIO, maximum: int, message: str) -> bytes:
 
 
 class OfficialAccountAPI(BaseWeChatAPI):
+    """公众号接口共用的请求和响应处理逻辑."""
+
     async def _upload(
         self,
         path: str,
@@ -31,6 +43,20 @@ class OfficialAccountAPI(BaseWeChatAPI):
         maximum_bytes: Optional[int] = None,
         result_processor: Callable[[JSON], ResultT],
     ) -> ResultT:
+        """上传素材并处理接口响应.
+
+        Args:
+            path (str): 接口相对路径。
+            field (str): 目标字段名。
+            media (File): 素材文件或可读数据流。
+            params (JSON): URL 查询参数。
+            data (Optional[JSON]): 待处理的数据。
+            maximum_bytes (Optional[int]): 允许的最大字节数。
+            result_processor (Callable[[JSON], ResultT]): 协议校验成功后调用的结果处理器。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果。
+        """
         with open_media(media) as stream:
             file = stream
             if maximum_bytes is not None:
@@ -56,6 +82,15 @@ class OfficialAccountAPI(BaseWeChatAPI):
     async def _upload_article_image(
         self, media: File, *, result_processor: Callable[[JSON], ResultT]
     ) -> ResultT:
+        """上传图文消息中的图片.
+
+        Args:
+            media (File): 素材文件或可读数据流。
+            result_processor (Callable[[JSON], ResultT]): 协议校验成功后调用的结果处理器。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果。
+        """
         with open_media(media) as stream:
             content = _read_bounded(
                 stream, 1024 * 1024 - 1, "Article images must be smaller than 1 MiB"
@@ -87,6 +122,18 @@ class OfficialAccountAPI(BaseWeChatAPI):
         ratios: Optional[str] = None,
         result_processor: Callable[[JSON], ResultT],
     ) -> ResultT:
+        """发送图片处理请求.
+
+        Args:
+            path (str): 接口相对路径。
+            img (Optional[File]): 图片内容。
+            params (JSON): URL 查询参数。
+            ratios (Optional[str]): 图片裁剪比例。
+            result_processor (Callable[[JSON], ResultT]): 协议校验成功后调用的结果处理器。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果。
+        """
         if img is None and params.get("img_url") is None:
             raise ValueError("Supply either img or img_url")
         if img is not None:

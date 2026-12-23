@@ -1,3 +1,5 @@
+"""微信支付营销合作关系接口."""
+
 from typing import Optional
 
 from ....core.request import parse_query, validate_request
@@ -12,33 +14,33 @@ from ...models.marketing.partnerships import (
 
 
 class PartnershipsAPI(PayResource):
+    """微信支付营销合作关系接口."""
+
     @validate_request
     def build(
         self, *, idempotency_key: str, partner: JSON, authorized_data: JSON
     ) -> BuildResponse:
-        """接口英文名：POST /v3/marketing/partnerships/build
+        """接口英文名：POST /v3/marketing/partnerships/build.
 
         该接口用于建立合作关系。
 
-        :param idempotency_key: 标识同一次业务请求的幂等键。
-        :type idempotency_key: str
-        :param partner: 合作方信息。
+        Args:
+            idempotency_key (str): 标识同一次业务请求的幂等键。
+            partner (JSON): 合作方信息。
 
-            - type（str，合作方类别）
-            - appid（str，合作方Appid）
-            - merchant_id（str，合作方商户ID）
+                - type（str，合作方类别）
+                - appid（str，合作方Appid）
+                - merchant_id（str，合作方商户ID）
+            authorized_data (JSON): 被授权数据。
 
-        :type partner: JSON
-        :param authorized_data: 被授权数据。
+                - business_type（str，授权业务类别）
+                - stock_id（str，授权批次ID）
 
-            - business_type（str，授权业务类别）
-            - stock_id（str，授权批次ID）
+        Returns:
+            BuildResponse: 包含 partner、authorized_data、state、build_time 等字段。
 
-        :type authorized_data: JSON
-        :returns: BuildResponse 对象，包含 partner、authorized_data、state、build_time 等字段。
-        :rtype: BuildResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4012380498.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012380498.md
         """
         return self._request(
             "POST",
@@ -59,31 +61,28 @@ class PartnershipsAPI(PayResource):
         partner: Optional[JSON] = None,
         authorized_data: JSON,
     ) -> GetPartnershipsResponse:
-        """接口英文名：GET /v3/marketing/partnerships
+        """接口英文名：GET /v3/marketing/partnerships.
 
         该接口用于查询合作关系列表。
 
-        :param limit: 分页大小。
-        :type limit: Optional[int]
-        :param offset: 分页页码。
-        :type offset: Optional[int]
-        :param partner: 合作方信息。
+        Args:
+            limit (Optional[int]): 分页大小。
+            offset (Optional[int]): 分页页码。
+            partner (Optional[JSON]): 合作方信息。
 
-            - type（str，合作方类别）
-            - appid（str，合作方Appid）
-            - merchant_id（str，合作方商户ID）
+                - type（str，合作方类别）
+                - appid（str，合作方Appid）
+                - merchant_id（str，合作方商户ID）
+            authorized_data (JSON): 被授权数据。
 
-        :type partner: Optional[JSON]
-        :param authorized_data: 被授权数据。
+                - business_type（str，授权业务类别）
+                - stock_id（str，授权批次ID）
 
-            - business_type（str，授权业务类别）
-            - stock_id（str，授权批次ID）
+        Returns:
+            GetPartnershipsResponse: 包含 data、offset、limit、total_count。
 
-        :type authorized_data: JSON
-        :returns: GetPartnershipsResponse 对象，包含 data、offset、limit、total_count。
-        :rtype: GetPartnershipsResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4012380536.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012380536.md
         """
         return self._request(
             "GET",

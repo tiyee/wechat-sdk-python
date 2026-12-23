@@ -1,4 +1,6 @@
 # Generated from src/work/api/meeting/statistics.py by tools/generate_aio_api.py.
+"""企业微信会议统计接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -10,19 +12,23 @@ from .. import WorkAPI
 
 
 class StatisticsAPI(WorkAPI):
+    """企业微信会议统计接口."""
+
     async def get_start_list(
         self, **fields: Unpack[GetStartListBody]
     ) -> GetStartListResponse:
-        """接口英文名：get_start_list
+        """接口英文名：get_start_list.
 
         该接口用于获取会议发起记录。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetStartListBody]
-        :returns: GetStartListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetStartListResponse
+        Args:
+            **fields (Unpack[GetStartListBody]): 必填参数为 type、begin_time、end_time。按 GetStartListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99651
+        Returns:
+            GetStartListResponse: 包含 next_cursor、meeting_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99651
         """
         return await self._arequest(
             "POST",

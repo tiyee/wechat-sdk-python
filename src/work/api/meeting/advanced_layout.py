@@ -1,3 +1,5 @@
+"""企业微信会议高级布局接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -17,17 +19,21 @@ from .. import WorkAPI
 
 
 class AdvancedLayoutAPI(WorkAPI):
+    """企业微信会议高级布局接口."""
+
     def add(self, **fields: Unpack[AddBody]) -> AddResponse:
-        """接口英文名：add
+        """接口英文名：add.
 
         该接口用于添加会议高级布局。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddBody]
-        :returns: AddResponse 对象，保留微信返回的业务字段。
-        :rtype: AddResponse
+        Args:
+            **fields (Unpack[AddBody]): 必填参数为 meeting_id、layout_list。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98861
+        Returns:
+            AddResponse: 包含 layout_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98861
         """
         return self._request(
             "POST",
@@ -37,16 +43,18 @@ class AdvancedLayoutAPI(WorkAPI):
         )
 
     def apply(self, **fields: Unpack[ApplyBody]) -> StatusResponse:
-        """接口英文名：apply
+        """接口英文名：apply.
 
         该接口用于设置高级布局。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ApplyBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[ApplyBody]): 必填参数为 meeting_id、layout_id。按 ApplyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98869
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98869
         """
         return self._request(
             "POST",
@@ -56,16 +64,18 @@ class AdvancedLayoutAPI(WorkAPI):
         )
 
     def batch_delete(self, **fields: Unpack[BatchDeleteBody]) -> StatusResponse:
-        """接口英文名：batch_delete
+        """接口英文名：batch_delete.
 
         该接口用于批量删除布局。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchDeleteBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[BatchDeleteBody]): 必填参数为 meeting_id、layout_id_list。按 BatchDeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98866
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98866
         """
         return self._request(
             "POST",
@@ -77,16 +87,18 @@ class AdvancedLayoutAPI(WorkAPI):
     def get_user_layout(
         self, **fields: Unpack[GetUserLayoutBody]
     ) -> GetUserLayoutResponse:
-        """接口英文名：get_user_layout
+        """接口英文名：get_user_layout.
 
         该接口用于获取用户布局。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserLayoutBody]
-        :returns: GetUserLayoutResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserLayoutResponse
+        Args:
+            **fields (Unpack[GetUserLayoutBody]): 必填参数为 meeting_id、tmp_open_id、instance_id。按 GetUserLayoutBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98865
+        Returns:
+            GetUserLayoutResponse: 包含 selected_layout_id、layout_name、layout_type、page_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98865
         """
         return self._request(
             "POST",
@@ -96,16 +108,18 @@ class AdvancedLayoutAPI(WorkAPI):
         )
 
     def list(self, **fields: Unpack[ListBody]) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取会议布局列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListBody]
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (Unpack[ListBody]): 必填参数为 meeting_id。按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98862
+        Returns:
+            ListResponse: 包含 selected_layout_id、layout_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98862
         """
         return self._request(
             "POST",
@@ -115,16 +129,18 @@ class AdvancedLayoutAPI(WorkAPI):
         )
 
     def update(self, **fields: Unpack[UpdateBody]) -> StatusResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于修改会议高级布局。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 meeting_id、layout_id、page_list。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98868
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98868
         """
         return self._request(
             "POST",

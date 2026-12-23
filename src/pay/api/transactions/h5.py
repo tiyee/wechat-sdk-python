@@ -1,3 +1,5 @@
+"""微信支付普通商户 H5 支付接口."""
+
 from typing import Optional
 
 from ....core.request import validate_request
@@ -11,6 +13,8 @@ from .requests import OrderAmount, OrderDetail
 
 
 class H5API(PayResource):
+    """微信支付普通商户 H5 支付接口."""
+
     @validate_request
     def prepay(
         self,
@@ -27,54 +31,42 @@ class H5API(PayResource):
         scene_info: JSON,
         settle_info: Optional[JSON] = None,
     ) -> H5PrepayResponse:
-        """接口英文名：POST /v3/pay/transactions/h5
+        """接口英文名：POST /v3/pay/transactions/h5.
 
         该接口用于创建 H5 支付订单并获取支付跳转链接。
 
-        :param description: 商品描述。
-        :type description: str
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: str
-        :param time_expire: 交易结束时间。
-        :type time_expire: Optional[str]
-        :param attach: 商户数据包。
-        :type attach: Optional[str]
-        :param notify_url: 商户回调地址。
-        :type notify_url: str
-        :param goods_tag: 订单优惠标记。
-        :type goods_tag: Optional[str]
-        :param support_fapiao: 电子发票入口开放标识。
-        :type support_fapiao: Optional[bool]
-        :param amount: 订单金额。
+        Args:
+            description (str): 商品描述。
+            out_trade_no (str): 商户订单号。
+            time_expire (Optional[str]): 交易结束时间。
+            attach (Optional[str]): 商户数据包。
+            notify_url (str): 商户回调地址。
+            goods_tag (Optional[str]): 订单优惠标记。
+            support_fapiao (Optional[bool]): 电子发票入口开放标识。
+            amount (OrderAmount): 订单金额。
 
-            - total（int，总金额）
-            - currency（str，货币类型）
+                - total（int，总金额）
+                - currency（str，货币类型）
+            detail (Optional[OrderDetail]): 商品详情。
 
-        :type amount: OrderAmount
-        :param detail: 商品详情。
+                - cost_price（int，订单原价）
+                - invoice_id（str，商品小票ID）
+                - goods_detail（对象列表，单品列表）
+            scene_info (JSON): 场景信息。
 
-            - cost_price（int，订单原价）
-            - invoice_id（str，商品小票ID）
-            - goods_detail（对象列表，单品列表）
+                - payer_client_ip（str，用户终端IP）
+                - device_id（str，商户端设备号）
+                - store_info（对象，商户门店信息）
+                - h5_info（对象，H5场景信息）
+            settle_info (Optional[JSON]): 结算信息。
 
-        :type detail: Optional[OrderDetail]
-        :param scene_info: 场景信息。
+                - profit_sharing（bool，分账标识）
 
-            - payer_client_ip（str，用户终端IP）
-            - device_id（str，商户端设备号）
-            - store_info（对象，商户门店信息）
-            - h5_info（对象，H5场景信息）
+        Returns:
+            H5PrepayResponse: h5_url 表示支付跳转链接。
 
-        :type scene_info: JSON
-        :param settle_info: 结算信息。
-
-            - profit_sharing（bool，分账标识）
-
-        :type settle_info: Optional[JSON]
-        :returns: H5PrepayResponse 对象中的 h5_url 表示支付跳转链接。
-        :rtype: H5PrepayResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4012791834.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012791834.md
         """
         return self._request(
             "POST",

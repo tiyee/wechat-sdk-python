@@ -1,4 +1,6 @@
 # Generated from src/work/api/ai_bot/topic.py by tools/generate_aio_api.py.
+"""企业微信智能机器人话题接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -31,15 +33,34 @@ from .. import WorkAPI
 
 
 class TopicAPI(WorkAPI):
+    """企业微信智能机器人话题接口.
+
+    Attributes:
+        DOWNLOAD_HOSTS: 允许下载的主机名。
+    """
+
     DOWNLOAD_HOSTS = (
         *WorkAPI.DOWNLOAD_HOSTS,
         "ww-aibot-img-1258476243.cos.ap-guangzhou.myqcloud.com",
     )
 
     def _parse_chat_record(self, data: object) -> GetChatRecordResponse:
+        """解析企业微信聊天记录.
+
+        Args:
+            data (object): 待处理的数据。
+
+        Returns:
+            GetChatRecordResponse: 解析后的聊天记录。
+        """
         record = response_parser(GetChatRecordResponse)(data)
 
         def check_messages(container):
+            """检查消息列表中的元素.
+
+            Args:
+                container: 包含消息列表的业务对象。
+            """
             messages = container.get("msg_item")
             if not isinstance(messages, list):
                 return
@@ -61,16 +82,18 @@ class TopicAPI(WorkAPI):
         return record
 
     async def edit(self, **fields: Unpack[EditBody]) -> StatusResponse:
-        """接口英文名：edit
+        """接口英文名：edit.
 
         该接口用于编辑帖子/评论。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[EditBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[EditBody]): 必填参数为 topic_id、post_id、content。按 EditBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101924
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101924
         """
         return await self._arequest(
             "POST",
@@ -83,16 +106,18 @@ class TopicAPI(WorkAPI):
     async def get_chat_record(
         self, **fields: Unpack[GetChatRecordBody]
     ) -> GetChatRecordResponse:
-        """接口英文名：get_chat_record
+        """接口英文名：get_chat_record.
 
         该接口用于获取聊天记录内容。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetChatRecordBody]
-        :returns: GetChatRecordResponse 对象，保留微信返回的业务字段。
-        :rtype: GetChatRecordResponse
+        Args:
+            **fields (Unpack[GetChatRecordBody]): 必填参数为 chat_record_id、topic_id、post_id。按 GetChatRecordBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101959
+        Returns:
+            GetChatRecordResponse: 包含 status、msg_type、merged_msg。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101959
         """
         return await self._arequest(
             "POST",
@@ -105,16 +130,18 @@ class TopicAPI(WorkAPI):
     async def get_post_list(
         self, **fields: Unpack[GetPostListBody]
     ) -> GetPostListResponse:
-        """接口英文名：get_post_list
+        """接口英文名：get_post_list.
 
         该接口用于获取指定的帖子列表和内容。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetPostListBody]
-        :returns: GetPostListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPostListResponse
+        Args:
+            **fields (Unpack[GetPostListBody]): 必填参数为 topic_id。按 GetPostListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101913
+        Returns:
+            GetPostListResponse: 包含 post_list、has_more、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101913
         """
         return await self._arequest(
             "POST",
@@ -129,16 +156,18 @@ class TopicAPI(WorkAPI):
     async def get_reply_list(
         self, **fields: Unpack[GetReplyListBody]
     ) -> GetReplyListResponse:
-        """接口英文名：get_reply_list
+        """接口英文名：get_reply_list.
 
         该接口用于获取指定的评论列表和内容。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetReplyListBody]
-        :returns: GetReplyListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetReplyListResponse
+        Args:
+            **fields (Unpack[GetReplyListBody]): 必填参数为 topic_id、post_id。按 GetReplyListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101913
+        Returns:
+            GetReplyListResponse: 包含 reply_list、has_more、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101913
         """
         return await self._arequest(
             "POST",
@@ -153,16 +182,18 @@ class TopicAPI(WorkAPI):
     async def get_search_result(
         self, **fields: Unpack[GetSearchResultBody]
     ) -> GetSearchResultResponse:
-        """接口英文名：get_search_result
+        """接口英文名：get_search_result.
 
         该接口用于获取搜索结果详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetSearchResultBody]
-        :returns: GetSearchResultResponse 对象，保留微信返回的业务字段。
-        :rtype: GetSearchResultResponse
+        Args:
+            **fields (Unpack[GetSearchResultBody]): 必填参数为 job_id、topic_id。按 GetSearchResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101923
+        Returns:
+            GetSearchResultResponse: 包含 result_list、has_more、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101923
         """
         return await self._arequest(
             "POST",
@@ -175,16 +206,18 @@ class TopicAPI(WorkAPI):
     async def get_topic_list(
         self, **fields: Unpack[GetTopicListBody]
     ) -> GetTopicListResponse:
-        """接口英文名：get_topic_list
+        """接口英文名：get_topic_list.
 
         该接口用于获取频道列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetTopicListBody]
-        :returns: GetTopicListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetTopicListResponse
+        Args:
+            **fields (Unpack[GetTopicListBody]): 按 GetTopicListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101925
+        Returns:
+            GetTopicListResponse: 包含 topic_list、has_more、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101925
         """
         return await self._arequest(
             "POST",
@@ -197,16 +230,18 @@ class TopicAPI(WorkAPI):
     async def get_topic_member_list(
         self, **fields: Unpack[GetTopicMemberListBody]
     ) -> GetTopicMemberListResponse:
-        """接口英文名：get_topic_member_list
+        """接口英文名：get_topic_member_list.
 
         该接口用于获取频道成员列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetTopicMemberListBody]
-        :returns: GetTopicMemberListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetTopicMemberListResponse
+        Args:
+            **fields (Unpack[GetTopicMemberListBody]): 必填参数为 topic_id。按 GetTopicMemberListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101925
+        Returns:
+            GetTopicMemberListResponse: 包含 member_list、has_more、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101925
         """
         return await self._arequest(
             "POST",
@@ -217,16 +252,18 @@ class TopicAPI(WorkAPI):
         )
 
     async def post_emoji(self, **fields: Unpack[PostEmojiBody]) -> StatusResponse:
-        """接口英文名：post_emoji
+        """接口英文名：post_emoji.
 
         该接口用于贴表情/取消贴表情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[PostEmojiBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[PostEmojiBody]): 必填参数为 topic_id、post_id、emoji_type、action。按 PostEmojiBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101915
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101915
         """
         return await self._arequest(
             "POST",
@@ -237,16 +274,18 @@ class TopicAPI(WorkAPI):
         )
 
     async def recall(self, **fields: Unpack[RecallBody]) -> StatusResponse:
-        """接口英文名：recall
+        """接口英文名：recall.
 
         该接口用于撤回帖子/评论。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[RecallBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[RecallBody]): 必填参数为 topic_id、post_id。按 RecallBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101924
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101924
         """
         return await self._arequest(
             "POST",
@@ -257,16 +296,18 @@ class TopicAPI(WorkAPI):
         )
 
     async def search(self, **fields: Unpack[SearchBody]) -> SearchResponse:
-        """接口英文名：search
+        """接口英文名：search.
 
         该接口用于搜索频道列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SearchBody]
-        :returns: SearchResponse 对象，保留微信返回的业务字段。
-        :rtype: SearchResponse
+        Args:
+            **fields (Unpack[SearchBody]): 必填参数为 keyword_list。按 SearchBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101923
+        Returns:
+            SearchResponse: 包含 job_id、topic_list、has_more、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101923
         """
         return await self._arequest(
             "POST",
@@ -277,16 +318,18 @@ class TopicAPI(WorkAPI):
         )
 
     async def send_post(self, **fields: Unpack[SendPostBody]) -> SendPostResponse:
-        """接口英文名：send_post
+        """接口英文名：send_post.
 
         该接口用于发送帖子。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SendPostBody]
-        :returns: SendPostResponse 对象，保留微信返回的业务字段。
-        :rtype: SendPostResponse
+        Args:
+            **fields (Unpack[SendPostBody]): 必填参数为 topic_id、content。按 SendPostBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101924
+        Returns:
+            SendPostResponse: 包含 post_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101924
         """
         return await self._arequest(
             "POST",
@@ -297,16 +340,18 @@ class TopicAPI(WorkAPI):
         )
 
     async def send_reply(self, **fields: Unpack[SendReplyBody]) -> SendReplyResponse:
-        """接口英文名：send_reply
+        """接口英文名：send_reply.
 
         该接口用于发送评论。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SendReplyBody]
-        :returns: SendReplyResponse 对象，保留微信返回的业务字段。
-        :rtype: SendReplyResponse
+        Args:
+            **fields (Unpack[SendReplyBody]): 必填参数为 topic_id、post_id、content。按 SendReplyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101915
+        Returns:
+            SendReplyResponse: 包含 reply_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101915
         """
         return await self._arequest(
             "POST",

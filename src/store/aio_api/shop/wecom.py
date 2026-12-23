@@ -1,4 +1,6 @@
 # Generated from src/store/api/shop/wecom.py by tools/generate_aio_api.py.
+"""微信小店企业微信接口."""
+
 from typing import Optional
 
 from ....core.request import validate_request
@@ -11,22 +13,25 @@ from .._api import StoreAPI
 
 
 class WeComAPI(StoreAPI):
+    """微信小店企业微信接口."""
+
     @validate_request
     async def shop_get_wecom_open_id(
         self, *, corp_id: str, user_id: Optional[str] = None
     ) -> ShopGetWeComOpenIDResponse:
-        """接口英文名：shop_get_wecom_openid
+        """接口英文名：shop_get_wecom_openid.
 
         该接口用于获取关联账号企微id。
 
-        :param corp_id: 见企微文档基本概念介绍corpid小节。
-        :type corp_id: str
-        :param user_id: 见企微文档基本概念介绍userid小节, 需要保证user_id属于corp_id。
-        :type user_id: Optional[str]
-        :returns: ShopGetWeComOpenIDResponse 对象，业务结果位于 data，其中的字段有 wecom_corp_id、wecom_user_id。
-        :rtype: ShopGetWeComOpenIDResponse
+        Args:
+            corp_id (str): 见企微文档基本概念介绍corpid小节。
+            user_id (Optional[str]): 见企微文档基本概念介绍userid小节, 需要保证user_id属于corp_id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/wecom/api_shop_get_wecom_openid.md
+        Returns:
+            ShopGetWeComOpenIDResponse: 业务结果位于 data，其中的字段有 wecom_corp_id、wecom_user_id。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/wecom/api_shop_get_wecom_openid.md
         """
         return await self._arequest(
             "POST",

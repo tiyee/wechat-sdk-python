@@ -1,3 +1,5 @@
+"""企业微信微文档接口."""
+
 from typing import Optional
 
 from typing_extensions import Unpack
@@ -13,21 +15,24 @@ from .. import WorkAPI
 
 
 class DocumentAPI(WorkAPI):
+    """企业微信微文档接口."""
+
     def batch_update(
         self, *, verison: Optional[int] = None, **fields: Unpack[BatchUpdateBody]
     ) -> StatusResponse:
-        """接口英文名：batch_update
+        """接口英文名：batch_update.
 
         该接口用于编辑文档内容。
 
-        :param verison: 兼容旧版 SDK 的文档版本参数，等同于 version。
-        :type verison: Optional[int]
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchUpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            verison (Optional[int]): 兼容旧版 SDK 的文档版本参数，等同于 version。
+            **fields (Unpack[BatchUpdateBody]): 必填参数为 doc_id、requests。按 BatchUpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97626
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97626
         """
         if verison is not None:
             if "version" in fields and fields["version"] != verison:
@@ -43,16 +48,18 @@ class DocumentAPI(WorkAPI):
         )
 
     def get(self, **fields: Unpack[GetBody]) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取文档数据。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetBody]
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            **fields (Unpack[GetBody]): 必填参数为 doc_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101161
+        Returns:
+            GetResponse: 包含 version、document。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101161
         """
         return self._request(
             "POST",

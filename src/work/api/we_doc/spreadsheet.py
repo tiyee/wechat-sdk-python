@@ -1,3 +1,5 @@
+"""企业微信微文档电子表格接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -13,17 +15,21 @@ from .. import WorkAPI
 
 
 class SpreadsheetAPI(WorkAPI):
+    """企业微信微文档电子表格接口."""
+
     def batch_update(self, **fields: Unpack[BatchUpdateBody]) -> BatchUpdateResponse:
-        """接口英文名：batch_update
+        """接口英文名：batch_update.
 
         该接口用于编辑表格内容。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchUpdateBody]
-        :returns: BatchUpdateResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchUpdateResponse
+        Args:
+            **fields (Unpack[BatchUpdateBody]): 必填参数为 doc_id、requests。按 BatchUpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101168
+        Returns:
+            BatchUpdateResponse: 包含 data。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101168
         """
         return self._request(
             "POST",
@@ -35,16 +41,18 @@ class SpreadsheetAPI(WorkAPI):
     def get_sheet_properties(
         self, **fields: Unpack[GetSheetPropertiesBody]
     ) -> GetSheetPropertiesResponse:
-        """接口英文名：get_sheet_properties
+        """接口英文名：get_sheet_properties.
 
         该接口用于获取表格行列信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetSheetPropertiesBody]
-        :returns: GetSheetPropertiesResponse 对象，保留微信返回的业务字段。
-        :rtype: GetSheetPropertiesResponse
+        Args:
+            **fields (Unpack[GetSheetPropertiesBody]): 必填参数为 doc_id。按 GetSheetPropertiesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97711
+        Returns:
+            GetSheetPropertiesResponse: 包含 properties。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97711
         """
         return self._request(
             "POST",
@@ -56,16 +64,18 @@ class SpreadsheetAPI(WorkAPI):
     def get_sheet_range_data(
         self, **fields: Unpack[GetSheetRangeDataBody]
     ) -> GetSheetRangeDataResponse:
-        """接口英文名：get_sheet_range_data
+        """接口英文名：get_sheet_range_data.
 
         该接口用于获取表格数据。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetSheetRangeDataBody]
-        :returns: GetSheetRangeDataResponse 对象，保留微信返回的业务字段。
-        :rtype: GetSheetRangeDataResponse
+        Args:
+            **fields (Unpack[GetSheetRangeDataBody]): 必填参数为 doc_id、sheet_id、range。按 GetSheetRangeDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97661
+        Returns:
+            GetSheetRangeDataResponse: 包含 data。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97661
         """
         return self._request(
             "POST",

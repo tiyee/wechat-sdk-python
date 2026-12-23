@@ -1,4 +1,4 @@
-"""处理公众号消息推送的 GET 验证和 POST 收发。"""
+"""处理公众号消息推送的 GET 验证和 POST 收发."""
 
 import time
 from dataclasses import dataclass, field
@@ -22,7 +22,11 @@ CallbackMode = Literal["plain", "compatible", "secure"]
 
 @dataclass(frozen=True)
 class Incoming:
-    """一次已验签的来信，回复时将此对象传回同一客户端。"""
+    """一次已验签的来信，回复时将此对象传回同一客户端.
+
+    Attributes:
+        message: 消息内容。
+    """
 
     message: Message
     _nonce: str = field(repr=False)
@@ -30,6 +34,14 @@ class Incoming:
 
 
 def _parse_message(fields: JSON) -> Message:
+    """根据消息类型构造公众号消息对象.
+
+    Args:
+        fields (JSON): 业务字段及其取值。
+
+    Returns:
+        Message: 与来信类型对应的消息对象。
+    """
     kind = fields.get("MsgType")
     if not isinstance(kind, str) or not kind:
         raise ValueError("Missing or invalid MsgType")
@@ -45,7 +57,7 @@ def _parse_message(fields: JSON) -> Message:
 
 
 class Callback:
-    """公众号客户端持有的消息回调处理器。"""
+    """公众号客户端持有的消息回调处理器."""
 
     def __init__(
         self,
@@ -56,6 +68,15 @@ class Callback:
         mode: Optional[CallbackMode],
         callback_max_skew_seconds: int = DEFAULT_CALLBACK_MAX_SKEW_SECONDS,
     ):
+        """配置当前账号的消息回调校验方式.
+
+        Args:
+            token (str): 访问凭据。
+            app_id (Optional[str]): 当前应用的 AppID。
+            encoding_aes_key (Optional[str]): 微信后台配置的 EncodingAESKey。
+            mode (Optional[CallbackMode]): 处理模式。
+            callback_max_skew_seconds (int): 回调时间戳允许的最大偏差秒数。
+        """
         if mode is None:
             mode = "secure" if encoding_aes_key is not None else "plain"
         if mode not in ("plain", "compatible", "secure"):
@@ -79,7 +100,17 @@ class Callback:
     def verify_url(
         self, *, signature: str, timestamp: str, nonce: str, echo_str: str
     ) -> bytes:
-        """校验微信接入请求，返回可直接写入 HTTP 响应的 echostr。"""
+        """校验微信接入请求，返回可直接写入 HTTP 响应的 echostr.
+
+        Args:
+            signature (str): 待校验或传入的签名。
+            timestamp (str): 参与校验或签名的时间戳。
+            nonce (str): 参与签名的随机串。
+            echo_str (str): 微信发送的验证字符串。
+
+        Returns:
+            bytes: 用于响应接入验证的字节串。
+        """
         if not timestamp or not nonce:
             raise ValueError("Missing callback timestamp or nonce")
         self._protocol.verify(timestamp, nonce, signature)
@@ -95,7 +126,19 @@ class Callback:
         msg_signature: str = "",
         encrypt_type: Optional[str] = None,
     ) -> Incoming:
-        """验签并解析原始 POST 请求体，兼容模式使用已验证的密文内容。"""
+        """验签并解析原始 POST 请求体，兼容模式使用已验证的密文内容.
+
+        Args:
+            body (bytes): 请求或回调的消息体。
+            timestamp (str): 参与校验或签名的时间戳。
+            nonce (str): 参与签名的随机串。
+            signature (str): 待校验或传入的签名。
+            msg_signature (str): 微信提供的加密消息签名。
+            encrypt_type (Optional[str]): 消息加密类型。
+
+        Returns:
+            Incoming: 通过验证的推送消息。
+        """
         if not timestamp or not nonce:
             raise ValueError("Missing callback timestamp or nonce")
         try:
@@ -123,7 +166,15 @@ class Callback:
         return Incoming(_parse_message(fields), nonce, self)
 
     def reply(self, incoming: Incoming, reply: Reply) -> bytes:
-        """按来信的收发方构造被动回复，兼容和安全模式返回签名密文。"""
+        """按来信的收发方构造被动回复，兼容和安全模式返回签名密文.
+
+        Args:
+            incoming (Incoming): 已验签的来信。
+            reply (Reply): 要发送的回复内容。
+
+        Returns:
+            bytes: 可直接写入回调响应的消息字节。
+        """
         if incoming._callback is not self:
             raise ValueError("Reply using the client that received this message")
         message = incoming.message
@@ -142,5 +193,9 @@ class Callback:
 
     @staticmethod
     def ack() -> bytes:
-        """返回无业务回复时的微信确认正文。"""
+        """返回无业务回复时的微信确认正文.
+
+        Returns:
+            bytes: 微信要求的成功确认字节串。
+        """
         return b"success"

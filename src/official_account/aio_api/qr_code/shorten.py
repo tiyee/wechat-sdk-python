@@ -1,5 +1,5 @@
 # Generated from src/official_account/api/qr_code/shorten.py by tools/generate_aio_api.py.
-"""微信公众号 qr_code/shorten 接口。"""
+"""公众号二维码短链接接口."""
 
 from ....core.request import validate_request
 from ....core.responses import response_parser
@@ -13,20 +13,24 @@ from .._base import OfficialAccountAPI
 
 
 class ShortenAPI(OfficialAccountAPI):
+    """公众号二维码短链接接口."""
+
     @validate_request
     async def fetch_shorten(self, short_key: str) -> FetchShortenResponse:
-        """接口英文名：fetchShorten
+        """接口英文名：fetchShorten.
 
         该接口用于根据短 key 取回此前托管的原始长信息。
 
-        :param short_key: 短key。
-        :type short_key: str
-        :returns: FetchShortenResponse 对象，包含 long_data、create_time、expire_seconds。
-        :rtype: FetchShortenResponse
+        Args:
+            short_key (str): 短key。
 
-        适用账号：服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/qrcode/shorten/api_fetchshorten.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/qrcode/shorten/api_fetchshorten.md
+        Returns:
+            FetchShortenResponse: 包含 long_data、create_time、expire_seconds。
+
+        Notes:
+            适用账号：服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/qrcode/shorten/api_fetchshorten.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/qrcode/shorten/api_fetchshorten.md
         """
         return await self._arequest(
             "POST",
@@ -39,20 +43,21 @@ class ShortenAPI(OfficialAccountAPI):
     async def gen_short_key(
         self, long_data: str, expire_seconds: int = 2592000
     ) -> GenShortKeyResponse:
-        """接口英文名：genShortKey
+        """接口英文名：genShortKey.
 
         该接口用于将长信息保存到微信并生成对应的短 key。
 
-        :param long_data: 需要转换的长信息，不超过4KB。
-        :type long_data: str
-        :param expire_seconds: 过期秒数，最大值为2592000（即30天），默认为2592000。
-        :type expire_seconds: int
-        :returns: GenShortKeyResponse 对象中的 short_key 表示短key，15字节，base62编码(0-9/a-z/A-Z)。
-        :rtype: GenShortKeyResponse
+        Args:
+            long_data (str): 需要转换的长信息，不超过4KB。
+            expire_seconds (int): 过期秒数，最大值为2592000（即30天），默认为2592000。
 
-        适用账号：服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/service/api/qrcode/shorten/api_genshortkey.html
-        官方 Markdown：https://developers.weixin.qq.com/doc/service/api/qrcode/shorten/api_genshortkey.md
+        Returns:
+            GenShortKeyResponse: short_key 表示短key，15字节，base62编码(0-9/a-z/A-Z)。
+
+        Notes:
+            适用账号：服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/service/api/qrcode/shorten/api_genshortkey.html
+            官方 Markdown：https://developers.weixin.qq.com/doc/service/api/qrcode/shorten/api_genshortkey.md
         """
         return await self._arequest(
             "POST",

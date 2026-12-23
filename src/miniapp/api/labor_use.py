@@ -1,3 +1,5 @@
+"""小程序用工接口."""
+
 from typing import Any, List
 
 from ...core.request import renamed_keywords, validate_request
@@ -11,30 +13,31 @@ from ..models.labor_use import (
 
 
 class LaborUseAPI(MiniAppAPI):
+    """小程序用工接口."""
+
     @renamed_keywords(touser="to_user")
     @validate_request
     def send_employee_relation_msg(
         self, template_id: str, page: str, to_user: str, data: str
     ) -> StatusResponse:
-        """接口英文名：SendEmployeeRelationMsg
+        """接口英文名：SendEmployeeRelationMsg.
 
         该接口用于推送用工消息。
 
-        :param template_id: 消息模版id。
-        :type template_id: str
-        :param page: 跳转路径。
-        :type page: str
-        :param to_user: 被推送用户openid。
-        :type to_user: str
-        :param data: 消息内容。
-        :type data: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            template_id (str): 消息模版id。
+            page (str): 跳转路径。
+            to_user (str): 被推送用户openid。
+            data (str): 消息内容。
 
-        适用账号：小程序。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/laboruse/api_sendemployeerelationmsg.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/laboruse/api_sendemployeerelationmsg.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/laboruse/api_sendemployeerelationmsg.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/laboruse/api_sendemployeerelationmsg.md
         """
         return self._request(
             "POST",
@@ -48,19 +51,21 @@ class LaborUseAPI(MiniAppAPI):
     @renamed_keywords(openid_list="open_id_list")
     @validate_request
     def unbind_user_b2c_auth_info(self, open_id_list: List[Any]) -> StatusResponse:
-        """接口英文名：UnbindUserB2CAuthInfo
+        """接口英文名：UnbindUserB2CAuthInfo.
 
         该接口用于解绑用工关系。
 
-        :param open_id_list: 被解绑用户的openid列表。
-        :type open_id_list: List[Any]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            open_id_list (List[Any]): 被解绑用户的openid列表。
 
-        适用账号：小程序。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/laboruse/api_unbinduserb2cauthinfo.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/laboruse/api_unbinduserb2cauthinfo.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/laboruse/api_unbinduserb2cauthinfo.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/laboruse/api_unbinduserb2cauthinfo.md
         """
         return self._request(
             "POST",

@@ -1,3 +1,5 @@
+"""企业微信服务商学校接口."""
+
 from ....core.responses import response_parser
 from ...models.query import CodeParams
 from ...models.service.school import GetUserInfo3rdResponse
@@ -5,17 +7,21 @@ from .. import WorkAPI
 
 
 class SchoolAPI(WorkAPI):
+    """企业微信服务商学校接口."""
+
     def get_user_info_3rd(self, *, code: str) -> GetUserInfo3rdResponse:
-        """接口英文名：getuserinfo3rd
+        """接口英文名：getuserinfo3rd.
 
         该接口用于获取家校访问用户身份。
 
-        :param code: 用户完成网页授权后取得的临时授权码。
-        :type code: str
-        :returns: GetUserInfo3rdResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserInfo3rdResponse
+        Args:
+            code (str): 用户完成网页授权后取得的临时授权码。
 
-        https://developer.work.weixin.qq.com/document/path/95790
+        Returns:
+            GetUserInfo3rdResponse: 包含 parents、students、device_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95790
         """
         return self._request(
             "GET",

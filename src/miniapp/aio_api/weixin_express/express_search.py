@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/weixin_express/express_search.py by tools/generate_aio_api.py.
+"""小程序微信物流查询接口."""
+
 from typing import Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -16,19 +18,22 @@ from .._base import MiniAppAPI
 
 
 class ExpressSearchAPI(MiniAppAPI):
+    """小程序微信物流查询接口."""
+
     @validate_request
     async def get_delivery_list(self) -> GetDeliveryListResponse:
-        """接口英文名：get_delivery_list
+        """接口英文名：get_delivery_list.
 
         该接口用于获取运力id列表。
 
-        :returns: GetDeliveryListResponse 对象，包含 delivery_list、count。
-        :rtype: GetDeliveryListResponse
+        Returns:
+            GetDeliveryListResponse: 包含 delivery_list、count。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_get_delivery_list.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_get_delivery_list.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_get_delivery_list.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_get_delivery_list.md
         """
         return await self._arequest(
             "POST",
@@ -44,21 +49,22 @@ class ExpressSearchAPI(MiniAppAPI):
         *,
         open_id: Optional[str] = None,
     ) -> QueryTraceResponse:
-        """接口英文名：query_trace
+        """接口英文名：query_trace.
 
         该接口用于查询运单。
 
-        :param waybill_token: 查询id。
-        :type waybill_token: str
-        :param open_id: 用户openid。
-        :type open_id: Optional[str]
-        :returns: QueryTraceResponse 对象，包含 waybill_info、shop_info、delivery_info。
-        :rtype: QueryTraceResponse
+        Args:
+            waybill_token (str): 查询id。
+            open_id (Optional[str]): 用户openid。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_query_trace.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_query_trace.md
+        Returns:
+            QueryTraceResponse: 包含 waybill_info、shop_info、delivery_info。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_query_trace.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_query_trace.md
         """
         return await self._arequest(
             "POST",
@@ -83,36 +89,30 @@ class ExpressSearchAPI(MiniAppAPI):
         sender_phone: Optional[str] = None,
         delivery_id: Optional[str] = None,
     ) -> TraceWaybillResponse:
-        """接口英文名：trace_waybill
+        """接口英文名：trace_waybill.
 
         该接口用于向微信物流服务上传运单信息。
 
-        :param open_id: 用户openid。
-        :type open_id: str
-        :param receiver_phone: 收件人手机号，部分运力需要用户手机号作为查单依据。
-        :type receiver_phone: str
-        :param waybill_id: 运单号。
-        :type waybill_id: str
-        :param goods_info: 商品信息。
+        Args:
+            open_id (str): 用户openid。
+            receiver_phone (str): 收件人手机号，部分运力需要用户手机号作为查单依据。
+            waybill_id (str): 运单号。
+            goods_info (JSON): 商品信息。
 
-            - detail_list（对象列表，商品信息）
+                - detail_list（对象列表，商品信息）
+            trans_id (str): 交易单号（微信支付生成的交易单号，一般以420开头）。
+            order_detail_path (Optional[str]): 点击落地页商品卡片跳转路径（建议为订单详情页path），不传默认跳转小程序首页。
+            sender_phone (Optional[str]): 寄件人手机号。
+            delivery_id (Optional[str]): 运力id（运单号所属运力公司id），该字段从 get_delivery_list获取。
 
-        :type goods_info: JSON
-        :param trans_id: 交易单号（微信支付生成的交易单号，一般以420开头）。
-        :type trans_id: str
-        :param order_detail_path: 点击落地页商品卡片跳转路径（建议为订单详情页path），不传默认跳转小程序首页。
-        :type order_detail_path: Optional[str]
-        :param sender_phone: 寄件人手机号。
-        :type sender_phone: Optional[str]
-        :param delivery_id: 运力id（运单号所属运力公司id），该字段从 get_delivery_list获取。
-        :type delivery_id: Optional[str]
-        :returns: TraceWaybillResponse 对象中的 waybill_token 表示查询id。
-        :rtype: TraceWaybillResponse
+        Returns:
+            TraceWaybillResponse: waybill_token 表示查询id。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_trace_waybill.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_trace_waybill.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_trace_waybill.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_trace_waybill.md
         """
         return await self._arequest(
             "POST",
@@ -139,26 +139,25 @@ class ExpressSearchAPI(MiniAppAPI):
         *,
         open_id: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：update_waybill_goods
+        """接口英文名：update_waybill_goods.
 
         该接口用于更新物流信息。
 
-        :param waybill_token: 查询id。
-        :type waybill_token: str
-        :param goods_info: 商品信息。
+        Args:
+            waybill_token (str): 查询id。
+            goods_info (JSON): 商品信息。
 
-            - detail_list（对象列表，商品信息）
+                - detail_list（对象列表，商品信息）
+            open_id (Optional[str]): 当前用户的 OpenID。
 
-        :type goods_info: JSON
-        :param open_id: 当前用户的 OpenID。
-        :type open_id: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_update_waybill_goods.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_update_waybill_goods.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_update_waybill_goods.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/weixin-express/express-search/api_update_waybill_goods.md
         """
         return await self._arequest(
             "POST",

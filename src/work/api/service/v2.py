@@ -1,3 +1,5 @@
+"""企业微信服务商 V2 接口."""
+
 from ....core.models import JSONValue
 from ....core.responses import response_parser
 from ...models.service.service import GetPermanentCodeRequestBody
@@ -9,15 +11,18 @@ from .. import WorkAPI
 
 
 class V2API(WorkAPI):
+    """企业微信服务商 V2 接口."""
+
     def get_auth_info(self) -> GetAuthInfoResponse:
-        """接口英文名：get_auth_info
+        """接口英文名：get_auth_info.
 
         该接口用于查询授权企业的应用授权信息。
 
-        :returns: GetAuthInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAuthInfoResponse
+        Returns:
+            GetAuthInfoResponse: 包含 dealer_corp_info、auth_corp_info、auth_info。
 
-        https://developer.work.weixin.qq.com/document/path/100779
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100779
         """
         self.client._require_role("third-party")
         return self._request(
@@ -31,18 +36,19 @@ class V2API(WorkAPI):
     def get_permanent_code(
         self, *, auth_code: str, **fields: JSONValue
     ) -> GetPermanentCodeResponse:
-        """接口英文名：get_permanent_code
+        """接口英文名：get_permanent_code.
 
         该接口用于用临时授权码换取企业永久授权码及授权信息。
 
-        :param auth_code: 企业完成授权后供服务商换取永久授权码的临时授权码。
-        :type auth_code: str
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: GetPermanentCodeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPermanentCodeResponse
+        Args:
+            auth_code (str): 企业完成授权后供服务商换取永久授权码的临时授权码。
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/100776
+        Returns:
+            GetPermanentCodeResponse: 包含 permanent_code、auth_corp_info、auth_user_info、register_code_info 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100776
         """
         return self._request(
             "POST",

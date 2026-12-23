@@ -1,3 +1,5 @@
+"""微信支付有礼满额赠送活动接口."""
+
 from typing import Optional
 
 from .....core.request import validate_request
@@ -10,6 +12,8 @@ from ....models.marketing.pay_gift_activity.unique_threshold_activity import (
 
 
 class UniqueThresholdActivityAPI(PayResource):
+    """微信支付有礼满额赠送活动接口."""
+
     @validate_request
     def create_activity(
         self,
@@ -18,48 +22,45 @@ class UniqueThresholdActivityAPI(PayResource):
         award_send_rule: JSON,
         advanced_setting: Optional[JSON] = None,
     ) -> CreateActivityResponse:
-        """接口英文名：POST /v3/marketing/paygiftactivity/unique-threshold-activity
+        """接口英文名：POST /v3/marketing/paygiftactivity/unique-threshold-activity.
 
         该接口用于创建全场满额送活动。
 
-        :param activity_base_info: 活动基本信息。
+        Args:
+            activity_base_info (JSON): 活动基本信息。
 
-            - activity_name（str，活动名称）
-            - activity_second_title（str，活动副标题）
-            - merchant_logo_url（str，商户logo）
-            - background_color（str，背景颜色）
-            - begin_time（str，活动开始时间）
-            - end_time（str，活动结束时间）
-            - available_periods（对象，可用时间段）
-            - out_request_no（str，商户请求单号）
-            - delivery_purpose（str，投放目的）
-            - mini_programs_appid（str，商家小程序appid）
-            - mini_programs_path（str，商家小程序path）
+                - activity_name（str，活动名称）
+                - activity_second_title（str，活动副标题）
+                - merchant_logo_url（str，商户logo）
+                - background_color（str，背景颜色）
+                - begin_time（str，活动开始时间）
+                - end_time（str，活动结束时间）
+                - available_periods（对象，可用时间段）
+                - out_request_no（str，商户请求单号）
+                - delivery_purpose（str，投放目的）
+                - mini_programs_appid（str，商家小程序appid）
+                - mini_programs_path（str，商家小程序path）
+            award_send_rule (JSON): 活动奖品发放规则。
 
-        :type activity_base_info: JSON
-        :param award_send_rule: 活动奖品发放规则。
+                - transaction_amount_minimum（int，消费金额门槛）
+                - send_content（str，发放内容）
+                - award_type（str，奖品类型）
+                - award_list（对象列表，奖品基本信息列表）
+                - merchant_option（str，发券商户号选项）
+                - merchant_id_list（list[str]，发券商户号）
+            advanced_setting (Optional[JSON]): 活动高级设置。
 
-            - transaction_amount_minimum（int，消费金额门槛）
-            - send_content（str，发放内容）
-            - award_type（str，奖品类型）
-            - award_list（对象列表，奖品基本信息列表）
-            - merchant_option（str，发券商户号选项）
-            - merchant_id_list（list[str]，发券商户号）
+                - delivery_user_category（str，投放用户类别）
+                - merchant_member_appid（str，商家会员appid）
+                - payment_mode（对象，支付模式）
+                - payment_method_information（对象，支付方式信息）
+                - goods_tags（list[str]，订单优惠标记）
 
-        :type award_send_rule: JSON
-        :param advanced_setting: 活动高级设置。
+        Returns:
+            CreateActivityResponse: 包含 activity_id、create_time。
 
-            - delivery_user_category（str，投放用户类别）
-            - merchant_member_appid（str，商家会员appid）
-            - payment_mode（对象，支付模式）
-            - payment_method_information（对象，支付方式信息）
-            - goods_tags（list[str]，订单优惠标记）
-
-        :type advanced_setting: Optional[JSON]
-        :returns: CreateActivityResponse 对象，包含 activity_id、create_time。
-        :rtype: CreateActivityResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4012487898.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012487898.md
         """
         return self._request(
             "POST",

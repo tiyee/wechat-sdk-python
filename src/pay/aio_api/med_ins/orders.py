@@ -1,4 +1,6 @@
 # Generated from src/pay/api/med_ins/orders.py by tools/generate_aio_api.py.
+"""微信支付医保支付订单接口."""
+
 from typing import Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -12,6 +14,8 @@ from ...models.med_ins.orders import (
 
 
 class OrdersAPI(PayResource):
+    """微信支付医保支付订单接口."""
+
     @renamed_keywords(openid="open_id")
     @validate_request
     async def create_order(
@@ -48,94 +52,63 @@ class OrdersAPI(PayResource):
         channel_no: Optional[str] = None,
         med_ins_test_env: Optional[bool] = None,
     ) -> CreateOrderResponse:
-        """接口英文名：POST /v3/med-ins/orders
+        """接口英文名：POST /v3/med-ins/orders.
 
         该接口用于创建医保混合收款订单并取得混合订单号。
 
-        :param mix_pay_type: 混合支付类型。
-        :type mix_pay_type: str
-        :param order_type: 订单类型。
-        :type order_type: str
-        :param open_id: 用户在appid下的唯一标识。
-        :type open_id: str
-        :param payer: 支付人身份信息。其中 name、id_digest 填加密前的值，由 Client 加密后发送。
+        Args:
+            mix_pay_type (str): 混合支付类型。
+            order_type (str): 订单类型。
+            open_id (str): 用户在appid下的唯一标识。
+            payer (JSON): 支付人身份信息。其中 name、id_digest 填加密前的值，由 Client 加密后发送。
 
-            - name（str，真实姓名）
-            - id_digest（str，个人身份ID摘要）
-            - card_type（str，证件类型）
+                - name（str，真实姓名）
+                - id_digest（str，个人身份ID摘要）
+                - card_type（str，证件类型）
+            pay_for_relatives (Optional[bool]): 是否代亲属支付。
+            relative (Optional[JSON]): 亲属身份信息。其中 name、id_digest 填加密前的值，由 Client 加密后发送。
 
-        :type payer: JSON
-        :param pay_for_relatives: 是否代亲属支付。
-        :type pay_for_relatives: Optional[bool]
-        :param relative: 亲属身份信息。其中 name、id_digest 填加密前的值，由 Client 加密后发送。
+                - name（str，真实姓名）
+                - id_digest（str，个人身份ID摘要）
+                - card_type（str，证件类型）
+            out_trade_no (str): 商户订单号。
+            serial_no (str): 医疗机构订单号。
+            pay_order_id (Optional[str]): 医保局返回的支付单ID。
+            pay_auth_no (Optional[str]): 医保局返回的支付授权码。
+            geo_location (Optional[str]): 用户定位信息。
+            city_id (str): 城市ID。
+            med_inst_name (str): 医疗机构名称。
+            med_inst_no (str): 医疗机构编码。
+            med_ins_order_create_time (Optional[str]): 医保下单时间。
+            total_fee (int): 使用该接口下单的总金额，单位为分。
+            med_ins_gov_fee (Optional[int]): 医保局结算后，医保统筹支付金额，单位为分。
+            med_ins_self_fee (Optional[int]): 医保局结算后，医保个账支付金额，单位为分。
+            med_ins_other_fee (Optional[int]): 医保局结算后，医保其他支付金额，单位为分。
+            med_ins_cash_fee (Optional[int]): 医保局结算后，需要自费的金额，单位为分。
+            wechat_pay_cash_fee (Optional[int]): 实际需要用户微信支付的金额，单位为分。
+            cash_add_detail (Optional[list]): 现金补充列表。
+                每个元素使用以下字段。
 
-            - name（str，真实姓名）
-            - id_digest（str，个人身份ID摘要）
-            - card_type（str，证件类型）
+                - cash_add_fee（int，现金补充金额）
+                - cash_add_type（str，现金补充类型）
+            cash_reduce_detail (Optional[list]): 现金减免列表。
+                每个元素使用以下字段。
 
-        :type relative: Optional[JSON]
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: str
-        :param serial_no: 医疗机构订单号。
-        :type serial_no: str
-        :param pay_order_id: 医保局返回的支付单ID。
-        :type pay_order_id: Optional[str]
-        :param pay_auth_no: 医保局返回的支付授权码。
-        :type pay_auth_no: Optional[str]
-        :param geo_location: 用户定位信息。
-        :type geo_location: Optional[str]
-        :param city_id: 城市ID。
-        :type city_id: str
-        :param med_inst_name: 医疗机构名称。
-        :type med_inst_name: str
-        :param med_inst_no: 医疗机构编码。
-        :type med_inst_no: str
-        :param med_ins_order_create_time: 医保下单时间。
-        :type med_ins_order_create_time: Optional[str]
-        :param total_fee: 使用该接口下单的总金额，单位为分。
-        :type total_fee: int
-        :param med_ins_gov_fee: 医保局结算后，医保统筹支付金额，单位为分。
-        :type med_ins_gov_fee: Optional[int]
-        :param med_ins_self_fee: 医保局结算后，医保个账支付金额，单位为分。
-        :type med_ins_self_fee: Optional[int]
-        :param med_ins_other_fee: 医保局结算后，医保其他支付金额，单位为分。
-        :type med_ins_other_fee: Optional[int]
-        :param med_ins_cash_fee: 医保局结算后，需要自费的金额，单位为分。
-        :type med_ins_cash_fee: Optional[int]
-        :param wechat_pay_cash_fee: 实际需要用户微信支付的金额，单位为分。
-        :type wechat_pay_cash_fee: Optional[int]
-        :param cash_add_detail: 现金补充列表。
-            每个元素使用以下字段。
+                - cash_reduce_fee（int，现金减免金额）
+                - cash_reduce_type（str，现金减免类型）
+            callback_url (str): 回调通知URL。
+            prepay_id (Optional[str]): 自费预下单ID。
+            passthrough_request_content (Optional[str]): 医疗机构透传给医保的数据。
+            extends (Optional[str]): 扩展字段。
+            attach (Optional[str]): 附加数据。
+            channel_no (Optional[str]): 渠道号。
+            med_ins_test_env (Optional[bool]): 是否到医保局测试环境下单。
 
-            - cash_add_fee（int，现金补充金额）
-            - cash_add_type（str，现金补充类型）
+        Returns:
+            CreateOrderResponse: 包含 mix_trade_no、mix_pay_status、self_pay_status、med_ins_pay_status 等字段。
 
-        :type cash_add_detail: Optional[list]
-        :param cash_reduce_detail: 现金减免列表。
-            每个元素使用以下字段。
-
-            - cash_reduce_fee（int，现金减免金额）
-            - cash_reduce_type（str，现金减免类型）
-
-        :type cash_reduce_detail: Optional[list]
-        :param callback_url: 回调通知URL。
-        :type callback_url: str
-        :param prepay_id: 自费预下单ID。
-        :type prepay_id: Optional[str]
-        :param passthrough_request_content: 医疗机构透传给医保的数据。
-        :type passthrough_request_content: Optional[str]
-        :param extends: 扩展字段。
-        :type extends: Optional[str]
-        :param attach: 附加数据。
-        :type attach: Optional[str]
-        :param channel_no: 渠道号。
-        :type channel_no: Optional[str]
-        :param med_ins_test_env: 是否到医保局测试环境下单。
-        :type med_ins_test_env: Optional[bool]
-        :returns: CreateOrderResponse 对象，包含 mix_trade_no、mix_pay_status、self_pay_status、med_ins_pay_status 等字段。
-        :rtype: CreateOrderResponse
-
-        https://pay.weixin.qq.com/doc/v3/merchant/4016781466.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4016781466.md
         """
         if mix_pay_type == "INSURANCE_ONLY" and prepay_id is not None:
             raise ValueError("Omit prepay_id for an insurance-only order")
@@ -191,20 +164,21 @@ class OrdersAPI(PayResource):
     async def get_order(
         self, *, out_trade_no: Optional[str] = None, mix_trade_no: Optional[str] = None
     ) -> GetOrderResponse:
-        """接口英文名：GET /v3/med-ins/orders/out-trade-no/{out_trade_no}
+        """接口英文名：GET /v3/med-ins/orders/out-trade-no/{out_trade_no}.
 
         该接口用于按商户订单号或医保混合订单号查询医保混合收款结果。
 
-        :param out_trade_no: 从业机构订单号。
-        :type out_trade_no: Optional[str]
-        :param mix_trade_no: 医保自费混合订单号。
-        :type mix_trade_no: Optional[str]
-        :returns: GetOrderResponse 对象，包含 mix_trade_no、mix_pay_status、self_pay_status、med_ins_pay_status 等字段。
-        :rtype: GetOrderResponse
+        Args:
+            out_trade_no (Optional[str]): 从业机构订单号。
+            mix_trade_no (Optional[str]): 医保自费混合订单号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4016781490.md
-        传入 mix_trade_no 时使用 GET /v3/med-ins/orders/mix-trade-no/{mix_trade_no}。
-        https://pay.weixin.qq.com/doc/v3/merchant/4016781479.md
+        Returns:
+            GetOrderResponse: 包含 mix_trade_no、mix_pay_status、self_pay_status、med_ins_pay_status 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4016781490.md
+            传入 mix_trade_no 时使用 GET /v3/med-ins/orders/mix-trade-no/{mix_trade_no}。
+            https://pay.weixin.qq.com/doc/v3/merchant/4016781479.md
         """
         selected = one_id(out_trade_no=out_trade_no, mix_trade_no=mix_trade_no)
         if "out_trade_no" in selected:

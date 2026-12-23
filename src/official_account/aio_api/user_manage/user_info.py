@@ -1,5 +1,5 @@
 # Generated from src/official_account/api/user_manage/user_info.py by tools/generate_aio_api.py.
-"""微信公众号 user_manage/user_info 接口。"""
+"""公众号用户管理用户信息接口."""
 
 from typing import Optional
 
@@ -28,23 +28,27 @@ from .._base import OfficialAccountAPI
 
 
 class UserInfoAPI(OfficialAccountAPI):
+    """公众号用户管理用户信息接口."""
+
     @renamed_keywords(openid_list="open_id_list")
     @validate_request
     async def batch_blacklist(self, open_id_list: list[str]) -> StatusResponse:
-        """接口英文名：batchBlacklist
+        """接口英文名：batchBlacklist.
 
         该接口用于按 OpenID 批量将用户加入账号黑名单。
 
-        :param open_id_list: 需要拉黑的openid列表。
-        :type open_id_list: list[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            open_id_list (list[str]): 需要拉黑的openid列表。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchblacklist.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchblacklist.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchblacklist.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchblacklist.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchblacklist.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchblacklist.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchblacklist.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchblacklist.md
         """
         return await self._arequest(
             "POST",
@@ -56,20 +60,22 @@ class UserInfoAPI(OfficialAccountAPI):
     @renamed_keywords(openid_list="open_id_list")
     @validate_request
     async def batch_unblacklist(self, open_id_list: list[str]) -> StatusResponse:
-        """接口英文名：batchUnblacklist
+        """接口英文名：batchUnblacklist.
 
         该接口用于按 OpenID 批量将用户移出账号黑名单。
 
-        :param open_id_list: 需要取消拉黑的openid列表。
-        :type open_id_list: list[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            open_id_list (list[str]): 需要取消拉黑的openid列表。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchunblacklist.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchunblacklist.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchunblacklist.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchunblacklist.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchunblacklist.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchunblacklist.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchunblacklist.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchunblacklist.md
         """
         return await self._arequest(
             "POST",
@@ -80,25 +86,26 @@ class UserInfoAPI(OfficialAccountAPI):
 
     @validate_request
     async def batch_user_info(self, user_list: list[JSON]) -> BatchUserInfoResponse:
-        """接口英文名：batchUserinfo
+        """接口英文名：batchUserinfo.
 
         该接口用于根据一组 OpenID 批量查询用户基本信息。
 
-        :param user_list: 用户列表。
-            每个元素使用以下字段。
+        Args:
+            user_list (list[JSON]): 用户列表。
+                每个元素使用以下字段。
 
-            - openid（str，用户的标识，对当前公众号唯一；必须是已关注的用户的 openid）
-            - lang（str，国家地区语言版本，zh_CN 简体，zh_TW 繁体，en 英语，默认为zh-CN）
+                - openid（str，用户的标识，对当前公众号唯一；必须是已关注的用户的 openid）
+                - lang（str，国家地区语言版本，zh_CN 简体，zh_TW 繁体，en 英语，默认为zh-CN）
 
-        :type user_list: list[JSON]
-        :returns: BatchUserInfoResponse 对象中的 user_info_list 表示用户列表。
-        :rtype: BatchUserInfoResponse
+        Returns:
+            BatchUserInfoResponse: user_info_list 表示用户列表。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchuserinfo.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchuserinfo.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchuserinfo.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchuserinfo.md
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchuserinfo.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_batchuserinfo.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchuserinfo.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_batchuserinfo.md
         """
         return await self._arequest(
             "POST",
@@ -112,20 +119,22 @@ class UserInfoAPI(OfficialAccountAPI):
     async def get_blacklist(
         self, *, begin_open_id: Optional[str] = None
     ) -> GetBlacklistResponse:
-        """接口英文名：getBlacklist
+        """接口英文名：getBlacklist.
 
         该接口用于分页获取账号黑名单中的用户 OpenID。
 
-        :param begin_open_id: 起始OpenID，为空时从开头拉取。
-        :type begin_open_id: Optional[str]
-        :returns: GetBlacklistResponse 对象，包含 total、count、data、next_open_id。
-        :rtype: GetBlacklistResponse
+        Args:
+            begin_open_id (Optional[str]): 起始OpenID，为空时从开头拉取。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getblacklist.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getblacklist.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getblacklist.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getblacklist.md
+        Returns:
+            GetBlacklistResponse: 包含 total、count、data、next_open_id。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getblacklist.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getblacklist.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getblacklist.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getblacklist.md
         """
         return await self._arequest(
             "POST",
@@ -137,20 +146,22 @@ class UserInfoAPI(OfficialAccountAPI):
     @renamed_keywords(next_openid="next_open_id")
     @validate_request
     async def get_fans(self, *, next_open_id: Optional[str] = None) -> GetFansResponse:
-        """接口英文名：getFans
+        """接口英文名：getFans.
 
         该接口用于分页获取关注当前账号的用户 OpenID。
 
-        :param next_open_id: 上一批列表的最后一个OPENID，不填默认从头开始拉取。
-        :type next_open_id: Optional[str]
-        :returns: GetFansResponse 对象，包含 total、count、data、next_open_id。
-        :rtype: GetFansResponse
+        Args:
+            next_open_id (Optional[str]): 上一批列表的最后一个OPENID，不填默认从头开始拉取。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getfans.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getfans.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getfans.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getfans.md
+        Returns:
+            GetFansResponse: 包含 total、count、data、next_open_id。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getfans.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_getfans.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getfans.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_getfans.md
         """
         return await self._arequest(
             "GET",
@@ -162,23 +173,24 @@ class UserInfoAPI(OfficialAccountAPI):
     @renamed_keywords(openid="open_id")
     @validate_request
     async def update_remark(self, open_id: str, remark: str) -> StatusResponse:
-        """接口英文名：updateRemark
+        """接口英文名：updateRemark.
 
         该接口用于为指定关注者设置备注名。
 
-        :param open_id: 用户标识。
-        :type open_id: str
-        :param remark: 新的备注名，长度必须小于30字节。
-        :type remark: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            open_id (str): 用户标识。
+            remark (str): 新的备注名，长度必须小于30字节。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        权限表列出已认证公众号及服务号，正文仅列出已认证服务号。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_updateremark.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_updateremark.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_updateremark.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_updateremark.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            权限表列出已认证公众号及服务号，正文仅列出已认证服务号。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_updateremark.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_updateremark.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_updateremark.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_updateremark.md
         """
         return await self._arequest(
             "POST",
@@ -195,22 +207,23 @@ class UserInfoAPI(OfficialAccountAPI):
         *,
         lang: Optional[str] = None,
     ) -> UserInfoResponse:
-        """接口英文名：userInfo
+        """接口英文名：userInfo.
 
         该接口用于根据 OpenID 查询用户的关注状态和基本信息。
 
-        :param open_id: 普通用户的标识，对当前公众号唯一。
-        :type open_id: str
-        :param lang: 返回国家地区语言版本。
-        :type lang: Optional[str]
-        :returns: UserInfoResponse 对象，包含 subscribe、open_id、language、subscribe_time 等字段。
-        :rtype: UserInfoResponse
+        Args:
+            open_id (str): 普通用户的标识，对当前公众号唯一。
+            lang (Optional[str]): 返回国家地区语言版本。
 
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_userinfo.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_userinfo.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_userinfo.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_userinfo.md
+        Returns:
+            UserInfoResponse: 包含 subscribe、open_id、language、subscribe_time 等字段。
+
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_userinfo.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/usermanage/userinfo/api_userinfo.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_userinfo.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/usermanage/userinfo/api_userinfo.md
         """
         return await self._arequest(
             "GET",

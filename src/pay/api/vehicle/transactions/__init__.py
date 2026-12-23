@@ -1,3 +1,5 @@
+"""微信支付车主服务支付交易接口."""
+
 from .....core.request import validate_request
 from .....core.responses import response_parser
 from ...._resource import JSON as JSON
@@ -6,18 +8,22 @@ from ....models.vehicle.transactions import GetOrderResponse
 
 
 class TransactionsAPI(PayResource):
+    """微信支付车主服务支付交易接口."""
+
     @validate_request
     def get_order(self, *, out_trade_no: str) -> GetOrderResponse:
-        """接口英文名：GET /v3/vehicle/transactions/out-trade-no/{out_trade_no}
+        """接口英文名：GET /v3/vehicle/transactions/out-trade-no/{out_trade_no}.
 
         该接口用于查询订单。
 
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: str
-        :returns: GetOrderResponse 对象，包含 sp_mch_id、description、create_time、out_trade_no 等字段。
-        :rtype: GetOrderResponse
+        Args:
+            out_trade_no (str): 商户订单号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012534308.md
+        Returns:
+            GetOrderResponse: 包含 sp_mch_id、description、create_time、out_trade_no 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012534308.md
         """
         return self._request(
             "GET",

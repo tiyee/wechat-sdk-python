@@ -1,3 +1,5 @@
+"""微信支付账单接口."""
+
 from typing import Optional
 
 from ...core.request import parse_query, validate_request
@@ -12,6 +14,8 @@ from ..models.bill import (
 
 
 class BillAPI(PayResource):
+    """微信支付账单接口."""
+
     @validate_request
     def get_trade_bill(
         self,
@@ -20,20 +24,20 @@ class BillAPI(PayResource):
         bill_type: Optional[str] = None,
         tar_type: Optional[str] = None,
     ) -> GetTradeBillResponse:
-        """接口英文名：GET /v3/bill/tradebill
+        """接口英文名：GET /v3/bill/tradebill.
 
         该接口用于申请交易账单。
 
-        :param bill_date: 账单日期。
-        :type bill_date: str
-        :param bill_type: 账单类型。
-        :type bill_type: Optional[str]
-        :param tar_type: 压缩类型。
-        :type tar_type: Optional[str]
-        :returns: GetTradeBillResponse 对象，包含 hash_type、hash_value、download_url。
-        :rtype: GetTradeBillResponse
+        Args:
+            bill_date (str): 账单日期。
+            bill_type (Optional[str]): 账单类型。
+            tar_type (Optional[str]): 压缩类型。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4013071227.md
+        Returns:
+            GetTradeBillResponse: 包含 hash_type、hash_value、download_url。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4013071227.md
         """
         return self._request(
             "GET",
@@ -59,20 +63,20 @@ class BillAPI(PayResource):
         account_type: Optional[str] = None,
         tar_type: Optional[str] = None,
     ) -> GetFundFlowBillResponse:
-        """接口英文名：GET /v3/bill/fundflowbill
+        """接口英文名：GET /v3/bill/fundflowbill.
 
         该接口用于申请资金账单。
 
-        :param bill_date: 账单日期。
-        :type bill_date: str
-        :param account_type: 资金账户类型。
-        :type account_type: Optional[str]
-        :param tar_type: 压缩类型。
-        :type tar_type: Optional[str]
-        :returns: GetFundFlowBillResponse 对象，包含 hash_type、hash_value、download_url。
-        :rtype: GetFundFlowBillResponse
+        Args:
+            bill_date (str): 账单日期。
+            account_type (Optional[str]): 资金账户类型。
+            tar_type (Optional[str]): 压缩类型。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4013071235.md
+        Returns:
+            GetFundFlowBillResponse: 包含 hash_type、hash_value、download_url。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4013071235.md
         """
         return self._request(
             "GET",
@@ -92,20 +96,20 @@ class BillAPI(PayResource):
 
     @validate_request
     def download(self, *, download_url: str, hash_type: str, hash_value: str) -> bytes:
-        """接口英文名：GET {download_url}
+        """接口英文名：GET {download_url}.
 
         该接口用于下载账单。
 
-        :param download_url: 微信返回的文件下载地址。
-        :type download_url: str
-        :param hash_type: 申请下载时返回的摘要算法。
-        :type hash_type: str
-        :param hash_value: 申请下载时返回的文件摘要。
-        :type hash_value: str
-        :returns: 下载文件的原始字节。
-        :rtype: bytes
+        Args:
+            download_url (str): 微信返回的文件下载地址。
+            hash_type (str): 申请下载时返回的摘要算法。
+            hash_value (str): 申请下载时返回的文件摘要。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4013071238.md
+        Returns:
+            bytes: 下载文件的原始字节。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4013071238.md
         """
         return self.client._download(
             self._download_url(download_url), hash_type, hash_value, bill=True

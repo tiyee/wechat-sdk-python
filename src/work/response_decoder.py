@@ -6,8 +6,18 @@ from .models.media.media import MediaDownload
 
 
 class ResponseDecoder(JSONResponseDecoder):
+    """企业微信的HTTP响应解码器."""
+
     @staticmethod
     def download(response):
+        """解码下载结果并识别接口错误.
+
+        Args:
+            response: 原始 HTTP 响应。
+
+        Returns:
+            下载的文件字节或结构化响应。
+        """
         if not response.is_success:
             return response.json()
         content = response.content
@@ -31,6 +41,14 @@ class ResponseDecoder(JSONResponseDecoder):
         return content
 
     def media(self, response):
+        """解码素材响应并识别结构化错误.
+
+        Args:
+            response: 原始 HTTP 响应。
+
+        Returns:
+            素材字节、下载对象或结构化响应。
+        """
         data = self.download(response)
         if isinstance(data, bytes):
             return MediaDownload(data, response.status_code, response.headers)

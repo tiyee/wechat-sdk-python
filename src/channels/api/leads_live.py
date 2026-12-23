@@ -1,3 +1,5 @@
+"""视频号直播线索接口."""
+
 from typing import Optional
 
 from ...core.models import EmptyRequest
@@ -14,16 +16,19 @@ from ._api import ChannelsAPI
 
 
 class LeadsLiveAPI(ChannelsAPI):
+    """视频号直播线索接口."""
+
     @validate_request
     def get_finder_attr_by_app_id(self) -> GetFinderAttrByAppIDResponse:
-        """接口英文名：getfinderattrbyappid
+        """接口英文名：getfinderattrbyappid.
 
         该接口用于获取视频号账号信息。
 
-        :returns: GetFinderAttrByAppIDResponse 对象中的 finder_attr 表示视频号信息。
-        :rtype: GetFinderAttrByAppIDResponse
+        Returns:
+            GetFinderAttrByAppIDResponse: finder_attr 表示视频号信息。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/leadslive/api_getfinderattrbyappid.md
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/leadslive/api_getfinderattrbyappid.md
         """
         return self._request(
             "POST",
@@ -40,20 +45,20 @@ class LeadsLiveAPI(ChannelsAPI):
         end_time: Optional[int] = None,
         last_buffer: Optional[str] = None,
     ) -> GetFinderLiveDataListResponse:
-        """接口英文名：getfinderlivedatalist
+        """接口英文名：getfinderlivedatalist.
 
         该接口用于获取留资直播数据详情。
 
-        :param start_time: 查询范围的开始时间（与关播时间对比）。
-        :type start_time: Optional[int]
-        :param end_time: 查询范围的结束时间（与关播时间对比）。
-        :type end_time: Optional[int]
-        :param last_buffer: 顺序翻页，传入上次请求返回的last_buffer, 会从上次返回的结果往后翻一页。
-        :type last_buffer: Optional[str]
-        :returns: GetFinderLiveDataListResponse 对象，包含 last_buffer、continue_flag、item。
-        :rtype: GetFinderLiveDataListResponse
+        Args:
+            start_time (Optional[int]): 查询范围的开始时间（与关播时间对比）。
+            end_time (Optional[int]): 查询范围的结束时间（与关播时间对比）。
+            last_buffer (Optional[str]): 顺序翻页，传入上次请求返回的last_buffer, 会从上次返回的结果往后翻一页。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/leadslive/api_getfinderlivedatalist.md
+        Returns:
+            GetFinderLiveDataListResponse: 包含 last_buffer、continue_flag、item。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/leadslive/api_getfinderlivedatalist.md
         """
         return self._request(
             "POST",
@@ -68,20 +73,20 @@ class LeadsLiveAPI(ChannelsAPI):
     def get_finder_live_leads_data(
         self, *, start_time: int, end_time: int, source_type: Optional[int] = None
     ) -> GetFinderLiveLeadsDataResponse:
-        """接口英文名：getfinderliveleadsdata
+        """接口英文名：getfinderliveleadsdata.
 
         该接口用于获取账号收集的留资数量。
 
-        :param start_time: 查询范围的开始时间（与用户留资时间对比）。
-        :type start_time: int
-        :param end_time: 查询范围的结束时间（与用户留资时间对比）。
-        :type end_time: int
-        :param source_type: 留资来源类型，0 表示直播。
-        :type source_type: Optional[int]
-        :returns: GetFinderLiveLeadsDataResponse 对象中的 item 表示留资详情。
-        :rtype: GetFinderLiveLeadsDataResponse
+        Args:
+            start_time (int): 查询范围的开始时间（与用户留资时间对比）。
+            end_time (int): 查询范围的结束时间（与用户留资时间对比）。
+            source_type (Optional[int]): 留资来源类型，0 表示直播。
 
-        https://developers.weixin.qq.com/doc/channels/api/channels/leadslive/api_getfinderliveleadsdata.md
+        Returns:
+            GetFinderLiveLeadsDataResponse: item 表示留资详情。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/channels/api/channels/leadslive/api_getfinderliveleadsdata.md
         """
         return self._request(
             "POST",

@@ -1,3 +1,5 @@
+"""微信小店物流商户的数据模型."""
+
 from .....core.models import StatusResponse as StatusResponse
 from ..._freight import (
     AddFreightTemplateResponse as AddFreightTemplateResponse,

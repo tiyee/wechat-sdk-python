@@ -1,3 +1,5 @@
+"""小程序用户手机号接口."""
+
 from typing import Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -10,6 +12,8 @@ from ...models.user_info.phone_number import (
 
 
 class PhoneNumberAPI(MiniAppAPI):
+    """小程序用户手机号接口."""
+
     @renamed_keywords(openid="open_id")
     @validate_request
     def get_phone_number(
@@ -18,22 +22,23 @@ class PhoneNumberAPI(MiniAppAPI):
         *,
         open_id: Optional[str] = None,
     ) -> GetPhoneNumberResponse:
-        """接口英文名：getPhoneNumber
+        """接口英文名：getPhoneNumber.
 
         该接口用于获取手机号。
 
-        :param code: 手机号获取凭证。
-        :type code: str
-        :param open_id: 用户openid， 填入后会校验openid和code的绑定关系，并在不匹配时报错。
-        :type open_id: Optional[str]
-        :returns: GetPhoneNumberResponse 对象中的 phone_info 表示用户手机号信息。
-        :rtype: GetPhoneNumberResponse
+        Args:
+            code (str): 手机号获取凭证。
+            open_id (Optional[str]): 用户openid， 填入后会校验openid和code的绑定关系，并在不匹配时报错。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        支持服务通信二次加密与签名。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/phone-number/api_getphonenumber.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/phone-number/api_getphonenumber.md
+        Returns:
+            GetPhoneNumberResponse: phone_info 表示用户手机号信息。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            支持服务通信二次加密与签名。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/phone-number/api_getphonenumber.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/phone-number/api_getphonenumber.md
         """
         return self._encryptable_request(
             "POST",

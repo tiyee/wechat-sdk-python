@@ -1,3 +1,5 @@
+"""企业微信学校接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -24,15 +26,18 @@ from .. import WorkAPI
 
 
 class SchoolAPI(WorkAPI):
+    """企业微信学校接口."""
+
     def get_chat_create_mode(self) -> GetChatCreateModeResponse:
-        """接口英文名：get_chat_create_mode
+        """接口英文名：get_chat_create_mode.
 
         该接口用于获取创建方式。
 
-        :returns: GetChatCreateModeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetChatCreateModeResponse
+        Returns:
+            GetChatCreateModeResponse: 包含 create_mode。
 
-        https://developer.work.weixin.qq.com/document/path/92430
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92430
         """
         return self._request(
             "GET",
@@ -43,16 +48,18 @@ class SchoolAPI(WorkAPI):
     def get_payment_result(
         self, **fields: Unpack[GetPaymentResultBody]
     ) -> GetPaymentResultResponse:
-        """接口英文名：get_payment_result
+        """接口英文名：get_payment_result.
 
         该接口用于获取学生付款结果。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetPaymentResultBody]
-        :returns: GetPaymentResultResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPaymentResultResponse
+        Args:
+            **fields (Unpack[GetPaymentResultBody]): 必填参数为 payment_id。按 GetPaymentResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94470
+        Returns:
+            GetPaymentResultResponse: 包含 project_name、amount、payment_result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94470
         """
         return self._request(
             "POST",
@@ -62,14 +69,15 @@ class SchoolAPI(WorkAPI):
         )
 
     def get_teacher_view_mode(self) -> GetTeacherViewModeResponse:
-        """接口英文名：get_teacher_view_mode
+        """接口英文名：get_teacher_view_mode.
 
         该接口用于获取「老师可查看班级」的模式。
 
-        :returns: GetTeacherViewModeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetTeacherViewModeResponse
+        Returns:
+            GetTeacherViewModeResponse: 包含 view_mode。
 
-        https://developer.work.weixin.qq.com/document/path/92652
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92652
         """
         return self._request(
             "GET",
@@ -78,16 +86,18 @@ class SchoolAPI(WorkAPI):
         )
 
     def get_trade(self, **fields: Unpack[GetTradeBody]) -> GetTradeResponse:
-        """接口英文名：get_trade
+        """接口英文名：get_trade.
 
         该接口用于获取订单详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetTradeBody]
-        :returns: GetTradeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetTradeResponse
+        Args:
+            **fields (Unpack[GetTradeBody]): 必填参数为 payment_id、trade_no。按 GetTradeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94471
+        Returns:
+            GetTradeResponse: 包含 transaction_id、pay_time。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94471
         """
         return self._request(
             "POST",
@@ -97,16 +107,18 @@ class SchoolAPI(WorkAPI):
         )
 
     def get_user_info(self, *, code: str) -> GetUserInfoResponse:
-        """接口英文名：getuserinfo
+        """接口英文名：getuserinfo.
 
         该接口用于获取家校访问用户身份。
 
-        :param code: 用户完成网页授权后取得的临时授权码。
-        :type code: str
-        :returns: GetUserInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserInfoResponse
+        Args:
+            code (str): 用户完成网页授权后取得的临时授权码。
 
-        https://developer.work.weixin.qq.com/document/path/95791
+        Returns:
+            GetUserInfoResponse: 包含 device_id、parent_user_id、student_user_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95791
         """
         return self._request(
             "GET",
@@ -119,16 +131,18 @@ class SchoolAPI(WorkAPI):
     def set_arch_sync_mode(
         self, **fields: Unpack[SetArchSyncModeBody]
     ) -> StatusResponse:
-        """接口英文名：set_arch_sync_mode
+        """接口英文名：set_arch_sync_mode.
 
         该接口用于设置家校通讯录自动同步模式。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetArchSyncModeBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetArchSyncModeBody]): 必填参数为 arch_sync_mode。按 SetArchSyncModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92345
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92345
         """
         return self._request(
             "POST",
@@ -140,16 +154,18 @@ class SchoolAPI(WorkAPI):
     def set_chat_create_mode(
         self, **fields: Unpack[SetChatCreateModeBody]
     ) -> StatusResponse:
-        """接口英文名：set_chat_create_mode
+        """接口英文名：set_chat_create_mode.
 
         该接口用于设置创建方式。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetChatCreateModeBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetChatCreateModeBody]): 必填参数为 create_mode。按 SetChatCreateModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92430
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92430
         """
         return self._request(
             "POST",
@@ -161,16 +177,18 @@ class SchoolAPI(WorkAPI):
     def set_parent_visible_agent(
         self, **fields: Unpack[SetParentVisibleAgentBody]
     ) -> SetParentVisibleAgentResponse:
-        """接口英文名：set_parent_visible_agent
+        """接口英文名：set_parent_visible_agent.
 
         该接口用于设置家长可使用的应用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetParentVisibleAgentBody]
-        :returns: SetParentVisibleAgentResponse 对象，保留微信返回的业务字段。
-        :rtype: SetParentVisibleAgentResponse
+        Args:
+            **fields (Unpack[SetParentVisibleAgentBody]): 必填参数为 agent_ids、parent_visible。按 SetParentVisibleAgentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92822
+        Returns:
+            SetParentVisibleAgentResponse: 包含 invalid_agent_ids。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92822
         """
         return self._request(
             "POST",
@@ -182,16 +200,18 @@ class SchoolAPI(WorkAPI):
     def set_teacher_view_mode(
         self, **fields: Unpack[SetTeacherViewModeBody]
     ) -> StatusResponse:
-        """接口英文名：set_teacher_view_mode
+        """接口英文名：set_teacher_view_mode.
 
         该接口用于设置「老师可查看班级」的模式。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetTeacherViewModeBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetTeacherViewModeBody]): 必填参数为 view_mode。按 SetTeacherViewModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92652
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92652
         """
         return self._request(
             "POST",
@@ -203,16 +223,18 @@ class SchoolAPI(WorkAPI):
     def set_upgrade_info(
         self, **fields: Unpack[SetUpgradeInfoBody]
     ) -> SetUpgradeInfoResponse:
-        """接口英文名：set_upgrade_info
+        """接口英文名：set_upgrade_info.
 
         该接口用于修改自动升年级的配置。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetUpgradeInfoBody]
-        :returns: SetUpgradeInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: SetUpgradeInfoResponse
+        Args:
+            **fields (Unpack[SetUpgradeInfoBody]): 按 SetUpgradeInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/92949
+        Returns:
+            SetUpgradeInfoResponse: 包含 next_upgrade_time。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92949
         """
         return self._request(
             "POST",

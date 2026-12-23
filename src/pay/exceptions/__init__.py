@@ -17,6 +17,14 @@ class PayAPIError(WeChatBusinessError, PayError):
     """The Pay API reported a business error."""
 
     def __init__(self, status_code: int, code: str, message: str, **context) -> None:
+        """记录支付接口返回的错误和请求上下文.
+
+        Args:
+            status_code (int): HTTP 状态码。
+            code (str): 微信返回的错误码。
+            message (str): 错误说明。
+            **context: 本次调用的上下文。
+        """
         super().__init__(code, message, status_code=status_code, **context)
 
 

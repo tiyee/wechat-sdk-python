@@ -1,3 +1,5 @@
+"""企业微信邮箱邮件组接口."""
+
 from typing import Optional
 
 from typing_extensions import Unpack
@@ -17,17 +19,21 @@ from .. import WorkAPI
 
 
 class GroupAPI(WorkAPI):
+    """企业微信邮箱邮件组接口."""
+
     def create(self, **fields: Unpack[CreateBody]) -> StatusResponse:
-        """接口英文名：create
+        """接口英文名：create.
 
         该接口用于创建邮件群组。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CreateBody]): 必填参数为 group_id、group_name。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95510
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95510
         """
         return self._request(
             "POST",
@@ -37,16 +43,18 @@ class GroupAPI(WorkAPI):
         )
 
     def delete(self, **fields: Unpack[DeleteBody]) -> StatusResponse:
-        """接口英文名：delete
+        """接口英文名：delete.
 
         该接口用于删除邮件群组。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeleteBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DeleteBody]): 必填参数为 group_id。按 DeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97996
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97996
         """
         return self._request(
             "POST",
@@ -57,16 +65,18 @@ class GroupAPI(WorkAPI):
 
     @renamed_keywords(groupid="group_id")
     def get(self, *, group_id: str) -> GetResponse:
-        """接口英文名：get
+        """接口英文名：get.
 
         该接口用于获取邮件群组详情。
 
-        :param group_id: 邮件群组的邮箱地址，用作群组 ID。
-        :type group_id: str
-        :returns: GetResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResponse
+        Args:
+            group_id (str): 邮件群组的邮箱地址，用作群组 ID。
 
-        https://developer.work.weixin.qq.com/document/path/97997
+        Returns:
+            GetResponse: 包含 group_id、group_name、email_list、tag_list 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97997
         """
         return self._request(
             "GET",
@@ -77,18 +87,19 @@ class GroupAPI(WorkAPI):
 
     @renamed_keywords(groupid="group_id")
     def search(self, *, fuzzy: int, group_id: Optional[str] = None) -> SearchResponse:
-        """接口英文名：search
+        """接口英文名：search.
 
         该接口用于模糊搜索邮件群组。
 
-        :param fuzzy: 搜索模式，1 表示模糊搜索，0 表示获取全部。
-        :type fuzzy: int
-        :param group_id: 模糊搜索邮件群组时用于匹配邮箱地址的搜索词。
-        :type group_id: Optional[str]
-        :returns: SearchResponse 对象，保留微信返回的业务字段。
-        :rtype: SearchResponse
+        Args:
+            fuzzy (int): 搜索模式，1 表示模糊搜索，0 表示获取全部。
+            group_id (Optional[str]): 模糊搜索邮件群组时用于匹配邮箱地址的搜索词。
 
-        https://developer.work.weixin.qq.com/document/path/97998
+        Returns:
+            SearchResponse: 包含 count、groups。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97998
         """
         return self._request(
             "GET",
@@ -98,16 +109,18 @@ class GroupAPI(WorkAPI):
         )
 
     def update(self, **fields: Unpack[UpdateBody]) -> StatusResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于更新邮件群组。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 group_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97995
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97995
         """
         return self._request(
             "POST",

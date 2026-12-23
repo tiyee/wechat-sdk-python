@@ -1,4 +1,4 @@
-"""微信公众号 api_manage 接口。"""
+"""公众号接口管理接口."""
 
 from ...core.request import validate_request
 from ...core.responses import response_parser
@@ -16,23 +16,27 @@ from ..models.api_manage import (
 
 
 class APIManageAPI(OfficialAccountAPI):
+    """公众号接口管理接口."""
+
     @validate_request
     def clear_api_quota(self, cgi_path: str) -> StatusResponse:
-        """接口英文名：clearApiQuota
+        """接口英文名：clearApiQuota.
 
         该接口用于使用 access_token 重置指定接口的每日调用次数。
 
-        :param cgi_path: api的请求地址，cgi_path 必须以"/channels/ec/"开头，不要前缀"。
-        :type cgi_path: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            cgi_path (str): api的请求地址，cgi_path 必须以"/channels/ec/"开头，不要前缀"。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        指定接口清零，每账号每月 50 次。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearapiquota.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearapiquota.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearapiquota.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearapiquota.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            指定接口清零，每账号每月 50 次。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearapiquota.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearapiquota.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearapiquota.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearapiquota.md
         """
         return self._request(
             "POST",
@@ -43,19 +47,20 @@ class APIManageAPI(OfficialAccountAPI):
 
     @validate_request
     def clear_quota(self) -> StatusResponse:
-        """接口英文名：clearQuota
+        """接口英文名：clearQuota.
 
         该接口用于使用 access_token 重置账号的每日接口调用次数。
 
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        与 clearquotabyappsecret 共享每月 10 次清零额度。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearquota.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearquota.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearquota.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearquota.md
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            与 clearquotabyappsecret 共享每月 10 次清零额度。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearquota.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearquota.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearquota.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearquota.md
         """
         return self._request(
             "POST",
@@ -70,19 +75,20 @@ class APIManageAPI(OfficialAccountAPI):
     def clear_quota_by_app_secret(
         self,
     ) -> StatusResponse:
-        """接口英文名：clearQuotaByAppSecret
+        """接口英文名：clearQuotaByAppSecret.
 
         该接口用于使用 AppSecret 重置账号的每日接口调用次数。
 
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        按参数表以 JSON 提交 appid 和 appsecret，跳过 token 注入。与 clearquota 共享每月 10 次清零额度。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearquotabyappsecret.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearquotabyappsecret.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearquotabyappsecret.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearquotabyappsecret.md
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            按参数表以 JSON 提交 appid 和 appsecret，跳过 token 注入。与 clearquota 共享每月 10 次清零额度。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearquotabyappsecret.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_clearquotabyappsecret.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearquotabyappsecret.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_clearquotabyappsecret.md
         """
         return self._request(
             "POST",
@@ -97,20 +103,22 @@ class APIManageAPI(OfficialAccountAPI):
 
     @validate_request
     def get_api_quota(self, cgi_path: str) -> ApiQuotaResponse:
-        """接口英文名：getApiQuota
+        """接口英文名：getApiQuota.
 
         该接口用于查询指定接口的调用额度、已用次数和频率限制。
 
-        :param cgi_path: api的请求地址，例如"/cgi-bin/message/custom/send";不要前缀“。
-        :type cgi_path: str
-        :returns: ApiQuotaResponse 对象，包含 quota、rate_limit、component_rate_limit。
-        :rtype: ApiQuotaResponse
+        Args:
+            cgi_path (str): api的请求地址，例如"/cgi-bin/message/custom/send";不要前缀“。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getapiquota.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getapiquota.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_getapiquota.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_getapiquota.md
+        Returns:
+            ApiQuotaResponse: 包含 quota、rate_limit、component_rate_limit。
+
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getapiquota.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getapiquota.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_getapiquota.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_getapiquota.md
         """
         return self._request(
             "POST",
@@ -121,20 +129,22 @@ class APIManageAPI(OfficialAccountAPI):
 
     @validate_request
     def get_rid_info(self, rid: str) -> RidInfoResponse:
-        """接口英文名：getRidInfo
+        """接口英文名：getRidInfo.
 
         该接口用于根据错误响应中的 rid 查询请求详情，辅助排查调用失败的原因。
 
-        :param rid: 调用接口报错返回的rid。
-        :type rid: str
-        :returns: RidInfoResponse 对象中的 request 表示该rid对应的请求详情。
-        :rtype: RidInfoResponse
+        Args:
+            rid (str): 调用接口报错返回的rid。
 
-        适用账号：公众号（可调用）、服务号（可调用）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getridinfo.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getridinfo.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_getridinfo.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_getridinfo.md
+        Returns:
+            RidInfoResponse: request 表示该rid对应的请求详情。
+
+        Notes:
+            适用账号：公众号（可调用）、服务号（可调用）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getridinfo.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/apimanage/api_getridinfo.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/apimanage/api_getridinfo.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/apimanage/api_getridinfo.md
         """
         return self._request(
             "POST",

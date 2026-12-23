@@ -1,3 +1,5 @@
+"""微信支付安全接口."""
+
 from typing import Optional
 
 from ...core.request import validate_request
@@ -7,6 +9,8 @@ from ..models.security import EchoRequest, EchoResponse
 
 
 class SecurityAPI(PayResource):
+    """微信支付安全接口."""
+
     @validate_request
     def echo(
         self,
@@ -15,20 +19,20 @@ class SecurityAPI(PayResource):
         echo_message: str,
         encrypted_echo_message: Optional[str] = None,
     ) -> EchoResponse:
-        """接口英文名：POST /v3/security/echo
+        """接口英文名：POST /v3/security/echo.
 
         该接口用于测试商户签名、验签和敏感字段加解密。
 
-        :param notify_url: 商户回调地址。
-        :type notify_url: Optional[str]
-        :param echo_message: 回显信息。
-        :type echo_message: str
-        :param encrypted_echo_message: 待加密的回显原文，由 Client 使用微信支付平台公钥或证书公钥加密。
-        :type encrypted_echo_message: Optional[str]
-        :returns: EchoResponse 对象，包含 echo_message、encrypted_echo_message。
-        :rtype: EchoResponse
+        Args:
+            notify_url (Optional[str]): 商户回调地址。
+            echo_message (str): 回显信息。
+            encrypted_echo_message (Optional[str]): 待加密的回显原文，由 Client 使用微信支付平台公钥或证书公钥加密。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4014551946.md
+        Returns:
+            EchoResponse: 包含 echo_message、encrypted_echo_message。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4014551946.md
         """
         return self.client._sensitive_request(
             "POST",

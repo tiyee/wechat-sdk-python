@@ -1,4 +1,6 @@
 # Generated from src/work/api/service/auth.py by tools/generate_aio_api.py.
+"""企业微信服务商授权接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -12,19 +14,23 @@ from .. import WorkAPI
 
 
 class AuthAPI(WorkAPI):
+    """企业微信服务商授权接口."""
+
     async def get_user_detail_3rd(
         self, **fields: Unpack[GetUserDetail3rdBody]
     ) -> GetUserDetail3rdResponse:
-        """接口英文名：getuserdetail3rd
+        """接口英文名：getuserdetail3rd.
 
         该接口用于获取访问用户敏感信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUserDetail3rdBody]
-        :returns: GetUserDetail3rdResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserDetail3rdResponse
+        Args:
+            **fields (Unpack[GetUserDetail3rdBody]): 必填参数为 user_ticket。按 GetUserDetail3rdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91122
+        Returns:
+            GetUserDetail3rdResponse: 包含 corp_id、user_id、name、gender 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91122
         """
         return await self._arequest(
             "POST",
@@ -35,16 +41,18 @@ class AuthAPI(WorkAPI):
         )
 
     async def get_user_info_3rd(self, *, code: str) -> GetUserInfo3rdResponse:
-        """接口英文名：getuserinfo3rd
+        """接口英文名：getuserinfo3rd.
 
         该接口用于获取访问用户身份。
 
-        :param code: 用户完成网页授权后取得的临时授权码。
-        :type code: str
-        :returns: GetUserInfo3rdResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUserInfo3rdResponse
+        Args:
+            code (str): 用户完成网页授权后取得的临时授权码。
 
-        https://developer.work.weixin.qq.com/document/path/91121
+        Returns:
+            GetUserInfo3rdResponse: 包含 corp_id、user_id、user_ticket、expires_in 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91121
         """
         return await self._arequest(
             "GET",

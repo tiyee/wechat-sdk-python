@@ -1,3 +1,5 @@
+"""微信小店达人橱窗接口."""
+
 from typing import Optional, Union
 
 from ....core.request import validate_request
@@ -12,6 +14,8 @@ from .._api import StoreAPI
 
 
 class WindowAPI(StoreAPI):
+    """微信小店达人橱窗接口."""
+
     @validate_request
     def get_product_list(
         self,
@@ -20,20 +24,20 @@ class WindowAPI(StoreAPI):
         page_index: Optional[int] = None,
         last_buffer: Optional[str] = None,
     ) -> GetProductListResponse:
-        """接口英文名：get_product_list
+        """接口英文名：get_product_list.
 
         该接口用于获取达人橱窗商品列表。
 
-        :param page_size: 单页商品数（不超过500）。
-        :type page_size: int
-        :param page_index: 页面下标，下标从1开始 (不可以与last_buffer一起填写)。
-        :type page_index: Optional[int]
-        :param last_buffer: 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页（不可以与page_index一起填写）。
-        :type last_buffer: Optional[str]
-        :returns: GetProductListResponse 对象，包含 products、last_buffer。
-        :rtype: GetProductListResponse
+        Args:
+            page_size (int): 单页商品数（不超过500）。
+            page_index (Optional[int]): 页面下标，下标从1开始 (不可以与last_buffer一起填写)。
+            last_buffer (Optional[str]): 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页（不可以与page_index一起填写）。
 
-        https://developers.weixin.qq.com/doc/store/talent/openapi/window/api_get_product_list.md
+        Returns:
+            GetProductListResponse: 包含 products、last_buffer。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/talent/openapi/window/api_get_product_list.md
         """
         return self._request(
             "POST",
@@ -48,16 +52,18 @@ class WindowAPI(StoreAPI):
     def get_product_detail(
         self, *, product_id: Union[str, int]
     ) -> GetProductDetailResponse:
-        """接口英文名：get_product_detail
+        """接口英文名：get_product_detail.
 
         该接口用于获取达人橱窗商品详情。
 
-        :param product_id: 橱窗商品ID(可以从"获取达人橱窗商品列表"接口获取)。
-        :type product_id: Union[str, int]
-        :returns: GetProductDetailResponse 对象中的 product 表示橱窗商品详情。
-        :rtype: GetProductDetailResponse
+        Args:
+            product_id (Union[str, int]): 橱窗商品ID(可以从"获取达人橱窗商品列表"接口获取)。
 
-        https://developers.weixin.qq.com/doc/store/talent/openapi/window/api_get_product_detail.md
+        Returns:
+            GetProductDetailResponse: product 表示橱窗商品详情。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/talent/openapi/window/api_get_product_detail.md
         """
         return self._request(
             "POST",

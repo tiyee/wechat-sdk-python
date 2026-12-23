@@ -1,4 +1,9 @@
-"""WeCom transport and per-identity credential caching."""
+"""WeCom transport and per-identity credential caching.
+
+Attributes:
+    TOKEN_PARAMS: 各类凭据对应的协议参数名。
+    TOKEN_ERRORS: 表示凭据失效的错误码集合。
+"""
 
 import hashlib
 import json
@@ -46,6 +51,18 @@ TOKEN_ERRORS = {
 
 
 class WorkSession(ClientSession):
+    """管理企业微信不同身份的凭据缓存和请求会话.
+
+    Attributes:
+        api_class: 请求使用的默认资源类。
+        api_error: 微信返回业务错误时使用的异常类型。
+        network_error: 网络传输失败时使用的异常类型。
+        system_error: 系统错误对应的异常类型。
+        system_codes: 按系统异常处理的微信错误码。
+        response_decoder: 响应解码器。
+        result_processor: 处理协议校验后的业务数据的对象。
+    """
+
     api_class = WorkAPI
     api_error = WorkAPIError
     network_error = WorkNetworkError
@@ -53,6 +70,12 @@ class WorkSession(ClientSession):
     system_codes = (-1,)
 
     def __init__(self, *, token_store=None, **options):
+        """为企业微信会话配置请求连接和凭据缓存.
+
+        Args:
+            token_store: 缓存访问凭据的存储后端。
+            **options: 超时、同步 HTTP 客户端、凭据存储和重试配置。
+        """
         super().__init__(
             token_store=token_store if token_store is not None else MemoryTokenStore(),
             **options,
@@ -63,13 +86,31 @@ class WorkSession(ClientSession):
         self._refresh_locks = {kind: RefreshLock() for kind in TOKEN_PARAMS}
 
     def _require_role(self, *roles):
+        """校验当前客户端是否具有所需角色.
+
+        Args:
+            *roles: 允许访问的客户端角色。
+        """
         if self.role not in roles:
             raise ValueError(f"This WeCom API requires a {' or '.join(roles)} client")
 
     def _token_source(self, kind):
+        """拒绝当前身份不支持的凭据类型.
+
+        Args:
+            kind: 凭据类型。
+        """
         raise ValueError(f"{type(self).__name__} cannot supply a {kind} credential")
 
     def _lookup_token(self, kind):
+        """查询指定身份的凭据缓存和刷新方式.
+
+        Args:
+            kind: 凭据类型。
+
+        Returns:
+            缓存键、可用记录和刷新函数组成的元组。
+        """
         if self.role in ("self-built", "customized") and (
             kind == "corp"
             or (kind == "downstream" and not self.app_id and not self.secret_id)
@@ -89,6 +130,11 @@ class WorkSession(ClientSession):
 
     @contextmanager
     def _token_errors(self):
+        """将凭据响应校验错误转换为微信系统异常.
+
+        Yields:
+            None: 允许在上下文内请求并解析凭据。
+        """
         try:
             yield
         except ValidationError:
@@ -97,6 +143,16 @@ class WorkSession(ClientSession):
             ) from None
 
     def _save_token(self, kind, key, result):
+        """保存企业微信凭据及其过期信息.
+
+        Args:
+            kind: 凭据类型。
+            key: 键名。
+            result: 业务处理结果。
+
+        Returns:
+            缓存键、缓存记录及凭据字符串。
+        """
         token = getattr(result, TOKEN_PARAMS[kind])
         ttl = result.expires_in
         record = json.dumps(
@@ -107,6 +163,14 @@ class WorkSession(ClientSession):
         return key, record, token
 
     def _token_record(self, kind):
+        """读取企业微信凭据，必要时刷新缓存.
+
+        Args:
+            kind: 凭据类型。
+
+        Returns:
+            缓存键、缓存记录及凭据字符串。
+        """
         with self._refresh_locks[kind]:
             key, cached, fetch = self._lookup_token(kind)
             if cached is not None:
@@ -115,6 +179,14 @@ class WorkSession(ClientSession):
                 return self._save_token(kind, key, fetch())
 
     async def _atoken_record(self, kind):
+        """异步读取凭据，必要时刷新缓存.
+
+        Args:
+            kind: 凭据类型。
+
+        Returns:
+            缓存键、缓存记录及凭据字符串。
+        """
         async with self._refresh_locks[kind]:
             key, cached, fetch = self._lookup_token(kind)
             if cached is not None:
@@ -123,6 +195,12 @@ class WorkSession(ClientSession):
                 return self._save_token(kind, key, await fetch(asynchronous=True))
 
     def _discard_token(self, key, rejected):
+        """仅在缓存值与失效凭据一致时删除记录.
+
+        Args:
+            key: 键名。
+            rejected: 微信拒绝的凭据。
+        """
         with self._token_lock:
             discard = getattr(self.token_store, "discard_if_equal", None)
             if discard is not None:
@@ -161,6 +239,26 @@ class WorkSession(ClientSession):
         result_processor=None,
         **options,
     ):
+        """向微信接口发送请求并处理响应.
+
+        Args:
+            method: HTTP 请求方法。
+            path: 接口相对路径。
+            api: 提供域名和路径校验的资源类。
+            inject_access_token: 是否自动补充访问凭据。
+            credential: 请求所用的凭据类型。
+            token_param: 承载凭据的查询参数名。
+            unsupported: 无法处理的数据类型。
+            allow_retry: 是否允许重试。
+            allow_binary: 是否接受二进制响应。
+            allow_csv: 是否接受 CSV 账单或报表。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+            **options: 本次请求的查询参数、正文、请求头等选项。
+
+        Returns:
+            解码后的响应或结果处理器返回的对象。
+        """
         url, kind, params, name = self._prepare_request(
             self._client,
             api,
@@ -214,6 +312,26 @@ class WorkSession(ClientSession):
         result_processor=None,
         **options,
     ):
+        """异步发送接口请求并处理响应.
+
+        Args:
+            method: HTTP 请求方法。
+            path: 接口相对路径。
+            api: 提供域名和路径校验的资源类。
+            inject_access_token: 是否自动补充访问凭据。
+            credential: 请求所用的凭据类型。
+            token_param: 承载凭据的查询参数名。
+            unsupported: 无法处理的数据类型。
+            allow_retry: 是否允许重试。
+            allow_binary: 是否接受二进制响应。
+            allow_csv: 是否接受 CSV 账单或报表。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+            **options: 本次请求的查询参数、正文、请求头等选项。
+
+        Returns:
+            解码后的响应或结果处理器返回的对象。
+        """
         url, kind, params, name = self._prepare_request(
             self._async_client,
             api,
@@ -261,6 +379,21 @@ class WorkSession(ClientSession):
         token_param,
         unsupported,
     ):
+        """准备请求地址及身份凭据参数.
+
+        Args:
+            http_client: 执行请求的 HTTP 客户端。
+            api: 提供域名和路径校验的资源类。
+            path: 接口相对路径。
+            options: 传递给下层调用的选项。
+            inject_access_token: 是否自动补充访问凭据。
+            credential: 请求所用的凭据类型。
+            token_param: 承载凭据的查询参数名。
+            unsupported: 无法处理的数据类型。
+
+        Returns:
+            请求地址、凭据类型、查询参数和凭据参数名。
+        """
         url = (api or self.api_class)._url(path)
         if options.pop("follow_redirects", False):
             raise ValueError("WeChat API requests cannot follow redirects")
@@ -305,6 +438,21 @@ class WorkSession(ClientSession):
         response_decoder,
         result_processor,
     ):
+        """绑定本次请求的响应处理选项.
+
+        Args:
+            options: 传递给下层调用的选项。
+            params: URL 查询参数。
+            method: HTTP 请求方法。
+            url: 请求地址。
+            allow_binary: 是否接受二进制响应。
+            allow_csv: 是否接受 CSV 账单或报表。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+
+        Returns:
+            绑定请求上下文的响应处理函数。
+        """
         if params or "params" in options:
             options["params"] = params
         return partial(
@@ -318,6 +466,16 @@ class WorkSession(ClientSession):
         )
 
     def _parse_response(self, response: httpx.Response, path, **options):
+        """解码响应正文并检查协议错误.
+
+        Args:
+            response (httpx.Response): 原始 HTTP 响应。
+            path: 接口相对路径。
+            **options: 传递给下层调用的选项。
+
+        Returns:
+            协议校验通过后的业务数据。
+        """
         data = self._decode_body(response, **options)
         if isinstance(data, dict):
             self._check_errcode(data, response.status_code)

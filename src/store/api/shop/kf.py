@@ -1,3 +1,5 @@
+"""微信小店客服接口."""
+
 from typing import Optional
 
 from ....core.request import JSON, validate_request
@@ -12,26 +14,32 @@ from .._api import StoreAPI, Upload
 
 
 class KfAPI(StoreAPI):
+    """微信小店客服接口.
+
+    Attributes:
+        DOWNLOAD_HOST: 允许下载的主机名。
+    """
+
     DOWNLOAD_HOST = "channels.weixin.qq.com"
 
     @validate_request
     def cos_upload(
         self, *, msg_type: str, open_id: str, file: Upload
     ) -> CosUploadResponse:
-        """接口英文名：cosupload
+        """接口英文名：cosupload.
 
         该接口用于上传客服消息使用的多媒体文件。
 
-        :param msg_type: 文件类型，目前支持的文件类型有（video/file/image）。
-        :type msg_type: str
-        :param open_id: 用户的 open_id，用于标识上传资源的用户。
-        :type open_id: str
-        :param file: 需要上传的视频/图片/文件。
-        :type file: Upload
-        :returns: CosUploadResponse 对象中的 cos_url 表示多媒体cos_url。
-        :rtype: CosUploadResponse
+        Args:
+            msg_type (str): 文件类型，目前支持的文件类型有（video/file/image）。
+            open_id (str): 用户的 open_id，用于标识上传资源的用户。
+            file (Upload): 需要上传的视频/图片/文件。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/kf/api_cosupload.md
+        Returns:
+            CosUploadResponse: cos_url 表示多媒体cos_url。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/kf/api_cosupload.md
         """
         return self._upload(
             "/channels/ec/commkf/cosupload",
@@ -57,50 +65,38 @@ class KfAPI(StoreAPI):
         order_share: Optional[JSON] = None,
         file: Optional[JSON] = None,
     ) -> SendMsgResponse:
-        """接口英文名：sendmsg
+        """接口英文名：sendmsg.
 
         该接口用于向用户发送微信小店客服消息。
 
-        :param open_id: 用户的 open_id，用于标识上传资源的用户。
-        :type open_id: str
-        :param msg_type: 文件类型。
-        :type msg_type: str
-        :param request_id: 唯一任务ID，如果填写则以该任务ID进行去重。
-        :type request_id: Optional[str]
-        :param text: msg_type 为 text 时必填，包含消息内容。
+        Args:
+            open_id (str): 用户的 open_id，用于标识上传资源的用户。
+            msg_type (str): 文件类型。
+            request_id (Optional[str]): 唯一任务ID，如果填写则以该任务ID进行去重。
+            text (Optional[JSON]): msg_type 为 text 时必填，包含消息内容。
 
-            - content（str，msg_type 为 text 时，必填写的消息）
+                - content（str，msg_type 为 text 时，必填写的消息）
+            image (Optional[JSON]): msg_type 为 image 时必填，包含消息内容。
 
-        :type text: Optional[JSON]
-        :param image: msg_type 为 image 时必填，包含消息内容。
+                - cos_url（str，msg_type 为 image 时，必填写的消息）
+            video (Optional[JSON]): msg_type 为 video 时必填，包含消息内容。
 
-            - cos_url（str，msg_type 为 image 时，必填写的消息）
+                - cos_url（str，msg_type 为 video时，必填写的消息）
+            product_share (Optional[JSON]): msg_type 为 product_share 时必填，包含消息内容。
 
-        :type image: Optional[JSON]
-        :param video: msg_type 为 video 时必填，包含消息内容。
+                - product_id（str，msg_type 为 product_share 时，必填写的消息）
+            order_share (Optional[JSON]): msg_type 为 order_share 时必填，包含消息内容。
 
-            - cos_url（str，msg_type 为 video时，必填写的消息）
+                - order_id（str，msg_type 为 order_share 时，必填写的消息）
+            file (Optional[JSON]): msg_type 为 file 时必填，包含消息内容。
 
-        :type video: Optional[JSON]
-        :param product_share: msg_type 为 product_share 时必填，包含消息内容。
+                - cos_url（str，msg_type 为 file 时，必填写的消息）
 
-            - product_id（str，msg_type 为 product_share 时，必填写的消息）
+        Returns:
+            SendMsgResponse: msg_id 表示消息的单调自增msg_id。
 
-        :type product_share: Optional[JSON]
-        :param order_share: msg_type 为 order_share 时必填，包含消息内容。
-
-            - order_id（str，msg_type 为 order_share 时，必填写的消息）
-
-        :type order_share: Optional[JSON]
-        :param file: msg_type 为 file 时必填，包含消息内容。
-
-            - cos_url（str，msg_type 为 file 时，必填写的消息）
-
-        :type file: Optional[JSON]
-        :returns: SendMsgResponse 对象中的 msg_id 表示消息的单调自增msg_id。
-        :rtype: SendMsgResponse
-
-        https://developers.weixin.qq.com/doc/store/shop/API/kf/api_sendmsg.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/kf/api_sendmsg.md
         """
         return self._request(
             "POST",

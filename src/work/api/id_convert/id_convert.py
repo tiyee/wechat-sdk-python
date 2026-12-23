@@ -1,3 +1,5 @@
+"""企业微信身份标识转换接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -18,22 +20,23 @@ from .. import WorkAPI
 
 
 class IdConvertAPI(WorkAPI):
+    """企业微信身份标识转换接口."""
+
     def apply_to_upgrade_chat_id(
         self, **fields: Unpack[ApplyToUpgradeChatIdBody]
     ) -> StatusResponse:
-        """接口英文名：apply_to_upgrade_chatid
+        """接口英文名：apply_to_upgrade_chatid.
 
         该接口用于申请群ID的升级。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ApplyToUpgradeChatIdBody]
+        Args:
+            **fields (Unpack[ApplyToUpgradeChatIdBody]): 必填参数为 upgrade_time。按 ApplyToUpgradeChatIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        自建应用、第三方应用暂不支持此接口。
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
-
-        https://developer.work.weixin.qq.com/document/path/99601
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99601
         """
         return self._request(
             "POST",
@@ -44,19 +47,18 @@ class IdConvertAPI(WorkAPI):
         )
 
     def chat_id(self, **fields: Unpack[ChatIdBody]) -> ChatIdResponse:
-        """接口英文名：chatid
+        """接口英文名：chatid.
 
         该接口用于批量转换升级后的客户群 ID。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ChatIdBody]
+        Args:
+            **fields (Unpack[ChatIdBody]): 必填参数为 chat_id_list。按 ChatIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        自建应用、第三方应用暂不支持此接口。
+        Returns:
+            ChatIdResponse: 包含 items、invalid_chat_id_list。
 
-        :returns: ChatIdResponse 对象，保留微信返回的业务字段。
-        :rtype: ChatIdResponse
-
-        https://developer.work.weixin.qq.com/document/path/99601
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99601
         """
         return self._request(
             "POST",
@@ -69,16 +71,18 @@ class IdConvertAPI(WorkAPI):
     def convert_tmp_external_user_id(
         self, **fields: Unpack[ConvertTmpExternalUserIdBody]
     ) -> ConvertTmpExternalUserIdResponse:
-        """接口英文名：convert_tmp_external_userid
+        """接口英文名：convert_tmp_external_userid.
 
         该接口用于tmp_external_userid的转换。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ConvertTmpExternalUserIdBody]
-        :returns: ConvertTmpExternalUserIdResponse 对象，保留微信返回的业务字段。
-        :rtype: ConvertTmpExternalUserIdResponse
+        Args:
+            **fields (Unpack[ConvertTmpExternalUserIdBody]): 必填参数为 business_type、user_type、tmp_external_user_id_list。按 ConvertTmpExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98729
+        Returns:
+            ConvertTmpExternalUserIdResponse: 包含 results、invalid_tmp_external_user_id_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98729
         """
         return self._request(
             "POST",
@@ -90,18 +94,20 @@ class IdConvertAPI(WorkAPI):
     def external_tag_id(
         self, **fields: Unpack[ExternalTagIdBody]
     ) -> ExternalTagIdResponse:
-        """接口英文名：external_tagid
+        """接口英文名：external_tagid.
 
         该接口用于客户标签ID的转换。
 
         仅第三方应用或代开发应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ExternalTagIdBody]
-        :returns: ExternalTagIdResponse 对象，保留微信返回的业务字段。
-        :rtype: ExternalTagIdResponse
+        Args:
+            **fields (Unpack[ExternalTagIdBody]): 必填参数为 external_tag_id_list。按 ExternalTagIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96169
+        Returns:
+            ExternalTagIdResponse: 包含 external_tag_id、open_external_tag_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96169
         """
         return self._request(
             "POST",
@@ -112,18 +118,20 @@ class IdConvertAPI(WorkAPI):
         )
 
     def open_kf_id(self, **fields: Unpack[OpenKfIdBody]) -> OpenKfIdResponse:
-        """接口英文名：open_kfid
+        """接口英文名：open_kfid.
 
         该接口用于微信客服ID的转换。
 
         仅第三方应用或代开发应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[OpenKfIdBody]
-        :returns: OpenKfIdResponse 对象，保留微信返回的业务字段。
-        :rtype: OpenKfIdResponse
+        Args:
+            **fields (Unpack[OpenKfIdBody]): 必填参数为 open_kf_id_list。按 OpenKfIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97064
+        Returns:
+            OpenKfIdResponse: 包含 open_kf_id、new_open_kf_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97064
         """
         return self._request(
             "POST",
@@ -136,18 +144,20 @@ class IdConvertAPI(WorkAPI):
     def union_id_to_external_user_id(
         self, **fields: Unpack[UnionIdToExternalUserIdBody]
     ) -> StatusResponse:
-        """接口英文名：unionid_to_external_userid
+        """接口英文名：unionid_to_external_userid.
 
         该接口用于unionid转换为第三方external_userid。
 
         仅第三方应用或代开发应用可调用。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UnionIdToExternalUserIdBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UnionIdToExternalUserIdBody]): 必填参数为 union_id、open_id。按 UnionIdToExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95900
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95900
         """
         return self._request(
             "POST",
@@ -158,14 +168,15 @@ class IdConvertAPI(WorkAPI):
         )
 
     def upgrade_chat_id_for_new_corp(self) -> StatusResponse:
-        """接口英文名：upgrade_chatid_for_new_corp
+        """接口英文名：upgrade_chatid_for_new_corp.
 
         该接口用于为代开发模板新授权的企业升级群 ID。
 
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
-        https://developer.work.weixin.qq.com/document/path/99601
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99601
         """
         return self._request(
             "GET",

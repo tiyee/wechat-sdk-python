@@ -1,3 +1,5 @@
+"""企业微信办公汇报接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -15,21 +17,25 @@ from .. import WorkAPI
 
 
 class JournalAPI(WorkAPI):
+    """企业微信办公汇报接口."""
+
     def download_we_drive_file(
         self, **fields: Unpack[DownloadWeDriveFileBody]
     ) -> DownloadWeDriveFileResponse:
-        """接口英文名：download_wedrive_file
+        """接口英文名：download_wedrive_file.
 
         该接口用于下载微盘文件。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DownloadWeDriveFileBody]
-        :returns: DownloadWeDriveFileResponse 对象，保留微信返回的业务字段。
-        :rtype: DownloadWeDriveFileResponse
+        Args:
+            **fields (Unpack[DownloadWeDriveFileBody]): 必填参数为 journal_uuid、file_id。按 DownloadWeDriveFileBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98021
+        Returns:
+            DownloadWeDriveFileResponse: 包含 download_url、cookie_name、cookie_value。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98021
         """
         return self._request(
             "POST",
@@ -44,18 +50,20 @@ class JournalAPI(WorkAPI):
     def get_record_detail(
         self, **fields: Unpack[GetRecordDetailBody]
     ) -> GetRecordDetailResponse:
-        """接口英文名：get_record_detail
+        """接口英文名：get_record_detail.
 
         该接口用于获取汇报记录详情。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetRecordDetailBody]
-        :returns: GetRecordDetailResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRecordDetailResponse
+        Args:
+            **fields (Unpack[GetRecordDetailBody]): 必填参数为 journal_uuid。按 GetRecordDetailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93394
+        Returns:
+            GetRecordDetailResponse: 包含 info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93394
         """
         return self._request(
             "POST",
@@ -68,18 +76,20 @@ class JournalAPI(WorkAPI):
     def get_record_list(
         self, **fields: Unpack[GetRecordListBody]
     ) -> GetRecordListResponse:
-        """接口英文名：get_record_list
+        """接口英文名：get_record_list.
 
         该接口用于批量获取汇报记录单号。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetRecordListBody]
-        :returns: GetRecordListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRecordListResponse
+        Args:
+            **fields (Unpack[GetRecordListBody]): 必填参数为 start_time、end_time、cursor、limit。按 GetRecordListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93393
+        Returns:
+            GetRecordListResponse: 包含 journal_uuid_list、next_cursor、end_flag。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93393
         """
         return self._request(
             "POST",
@@ -90,18 +100,20 @@ class JournalAPI(WorkAPI):
         )
 
     def get_stat_list(self, **fields: Unpack[GetStatListBody]) -> GetStatListResponse:
-        """接口英文名：get_stat_list
+        """接口英文名：get_stat_list.
 
         该接口用于获取汇报统计数据。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetStatListBody]
-        :returns: GetStatListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetStatListResponse
+        Args:
+            **fields (Unpack[GetStatListBody]): 必填参数为 template_id、start_time、end_time。按 GetStatListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/93395
+        Returns:
+            GetStatListResponse: 包含 stat_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/93395
         """
         return self._request(
             "POST",

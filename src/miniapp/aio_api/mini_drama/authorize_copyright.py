@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/mini_drama/authorize_copyright.py by tools/generate_aio_api.py.
+"""小程序短剧版权授权接口."""
+
 from typing import List, Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -17,6 +19,8 @@ from .._base import MiniAppAPI
 
 
 class AuthorizeCopyrightAPI(MiniAppAPI):
+    """小程序短剧版权授权接口."""
+
     @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     async def authorize_copyright(
@@ -28,27 +32,25 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
         drama_ids: Optional[List[int]] = None,
         expire_time: Optional[int] = 0,
     ) -> AuthorizeCopyrightResponse:
-        """接口英文名：authorizeCopyright
+        """接口英文名：authorizeCopyright.
 
         该接口用于增加版权授权。
 
-        :param authorization_type: 授权类型：1. 授权给主体；2. 授权给小程序。
-        :type authorization_type: int
-        :param authorized_app_id: 被授权方小程序id，INLINECODE_2 为 2 时必填。
-        :type authorized_app_id: Optional[str]
-        :param authorized_subject_cert_no: 被授权方主体证件号，必须为统一社会信用代码，INLINECODE_3 为 1 时必填。
-        :type authorized_subject_cert_no: Optional[str]
-        :param drama_ids: 要授权的受版权保护的剧目 id，最多 100 个。
-        :type drama_ids: Optional[List[int]]
-        :param expire_time: 不传或者传 0，表示永久有效。
-        :type expire_time: Optional[int]
-        :returns: AuthorizeCopyrightResponse 对象中的 result 表示授权的结果。
-        :rtype: AuthorizeCopyrightResponse
+        Args:
+            authorization_type (int): 授权类型：1. 授权给主体；2. 授权给小程序。
+            authorized_app_id (Optional[str]): 被授权方小程序id，INLINECODE_2 为 2 时必填。
+            authorized_subject_cert_no (Optional[str]): 被授权方主体证件号，必须为统一社会信用代码，INLINECODE_3 为 1 时必填。
+            drama_ids (Optional[List[int]]): 要授权的受版权保护的剧目 id，最多 100 个。
+            expire_time (Optional[int]): 不传或者传 0，表示永久有效。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_authorizecopyright.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_authorizecopyright.md
+        Returns:
+            AuthorizeCopyrightResponse: result 表示授权的结果。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_authorizecopyright.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_authorizecopyright.md
         """
         return await self._arequest(
             "POST",
@@ -73,25 +75,24 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
         authorized_subject_cert_no: Optional[str] = None,
         drama_ids: Optional[List[int]] = None,
     ) -> DeauthorizeCopyrightResponse:
-        """接口英文名：deauthorizeCopyright
+        """接口英文名：deauthorizeCopyright.
 
         该接口用于解除版权授权。
 
-        :param authorization_type: 被授权方授权类型：1. 主体；2. 小程序。
-        :type authorization_type: int
-        :param authorized_app_id: 被授权方小程序id，INLINECODE_2 为 2 时必填。
-        :type authorized_app_id: Optional[str]
-        :param authorized_subject_cert_no: 被授权方主体证件号，必须为统一社会信用代码，INLINECODE_3 为 1 时必填。
-        :type authorized_subject_cert_no: Optional[str]
-        :param drama_ids: 要解除授权的受版权保护的剧目 id，最多 100 个。
-        :type drama_ids: Optional[List[int]]
-        :returns: DeauthorizeCopyrightResponse 对象中的 result 表示解除授权的结果。
-        :rtype: DeauthorizeCopyrightResponse
+        Args:
+            authorization_type (int): 被授权方授权类型：1. 主体；2. 小程序。
+            authorized_app_id (Optional[str]): 被授权方小程序id，INLINECODE_2 为 2 时必填。
+            authorized_subject_cert_no (Optional[str]): 被授权方主体证件号，必须为统一社会信用代码，INLINECODE_3 为 1 时必填。
+            drama_ids (Optional[List[int]]): 要解除授权的受版权保护的剧目 id，最多 100 个。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_deauthorizecopyright.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_deauthorizecopyright.md
+        Returns:
+            DeauthorizeCopyrightResponse: result 表示解除授权的结果。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_deauthorizecopyright.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_deauthorizecopyright.md
         """
         return await self._arequest(
             "POST",
@@ -117,29 +118,26 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
     ) -> GetCopyrightAuthorizationListResponse:
-        """接口英文名：getCopyrightAuthorizationList
+        """接口英文名：getCopyrightAuthorizationList.
 
         该接口用于查询版权授权信息。
 
-        :param authorization_type: 授权类型：1. 授权给主体；2. 授权给小程序。不填默认值为 0，表示查询全部。
-        :type authorization_type: Optional[int]
-        :param authorized_app_id: 被授权方小程序id，authorization_type 为 2 时必填。
-        :type authorized_app_id: Optional[str]
-        :param authorized_subject_cert_no: 被授权方主体证件号，必须为统一社会信用代码，authorization_type 为 1 时必填。
-        :type authorized_subject_cert_no: Optional[str]
-        :param drama_id: 授权剧目 id。
-        :type drama_id: Optional[int]
-        :param offset: 偏移值，分页请求用。
-        :type offset: Optional[int]
-        :param limit: 分页大小，默认 100，最大值为 1000。
-        :type limit: Optional[int]
-        :returns: GetCopyrightAuthorizationListResponse 对象，包含 list、total_count。
-        :rtype: GetCopyrightAuthorizationListResponse
+        Args:
+            authorization_type (Optional[int]): 授权类型：1. 授权给主体；2. 授权给小程序。不填默认值为 0，表示查询全部。
+            authorized_app_id (Optional[str]): 被授权方小程序id，authorization_type 为 2 时必填。
+            authorized_subject_cert_no (Optional[str]): 被授权方主体证件号，必须为统一社会信用代码，authorization_type 为 1 时必填。
+            drama_id (Optional[int]): 授权剧目 id。
+            offset (Optional[int]): 偏移值，分页请求用。
+            limit (Optional[int]): 分页大小，默认 100，最大值为 1000。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_getcopyrightauthorizationlist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_getcopyrightauthorizationlist.md
+        Returns:
+            GetCopyrightAuthorizationListResponse: 包含 list、total_count。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_getcopyrightauthorizationlist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_getcopyrightauthorizationlist.md
         """
         return await self._arequest(
             "POST",
@@ -164,23 +162,23 @@ class AuthorizeCopyrightAPI(MiniAppAPI):
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
     ) -> GetCopyrightAuthorizedListResponse:
-        """接口英文名：getCopyrightAuthorizedList
+        """接口英文名：getCopyrightAuthorizedList.
 
         该接口用于查询被版权授权信息。
 
-        :param authorizer_app_id: 授权方小程序id，不填表示查全部。
-        :type authorizer_app_id: Optional[str]
-        :param offset: 偏移值，分页请求用。
-        :type offset: Optional[int]
-        :param limit: 分页大小，默认 100，最大值为 1000。
-        :type limit: Optional[int]
-        :returns: GetCopyrightAuthorizedListResponse 对象，包含 list、total_count。
-        :rtype: GetCopyrightAuthorizedListResponse
+        Args:
+            authorizer_app_id (Optional[str]): 授权方小程序id，不填表示查全部。
+            offset (Optional[int]): 偏移值，分页请求用。
+            limit (Optional[int]): 分页大小，默认 100，最大值为 1000。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_getcopyrightauthorizedlist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_getcopyrightauthorizedlist.md
+        Returns:
+            GetCopyrightAuthorizedListResponse: 包含 list、total_count。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_getcopyrightauthorizedlist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizecopyright/api_getcopyrightauthorizedlist.md
         """
         return await self._arequest(
             "POST",

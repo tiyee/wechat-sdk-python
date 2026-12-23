@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/cloud_base/storage.py by tools/generate_aio_api.py.
+"""小程序云开发云存储接口."""
+
 from typing import Any, List
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -15,6 +17,13 @@ from .._base import MiniAppAPI
 
 
 class StorageAPI(MiniAppAPI):
+    """小程序云开发云存储接口.
+
+    Attributes:
+        DOWNLOAD_HOSTS: 允许下载的主机名。
+        DOWNLOAD_SUBDOMAINS: 允许下载的子域后缀。
+    """
+
     DOWNLOAD_HOSTS = ("tcb.qcloud.la",)
     DOWNLOAD_SUBDOMAINS = ("tcb.qcloud.la",)
 
@@ -23,21 +32,22 @@ class StorageAPI(MiniAppAPI):
     async def delete_tcb_cloud_file(
         self, env: str, file_id_list: List[Any]
     ) -> DeleteTcbCloudFileResponse:
-        """接口英文名：deleteTcbCloudFile
+        """接口英文名：deleteTcbCloudFile.
 
         该接口用于删除文件。
 
-        :param env: 云环境ID。
-        :type env: str
-        :param file_id_list: 文件 ID 列表。
-        :type file_id_list: List[Any]
-        :returns: DeleteTcbCloudFileResponse 对象中的 delete_list 表示文件列表。
-        :rtype: DeleteTcbCloudFileResponse
+        Args:
+            env (str): 云环境ID。
+            file_id_list (List[Any]): 文件 ID 列表。
 
-        适用账号：获得授权的第三方平台。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_deletetcbcloudfile.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_deletetcbcloudfile.md
+        Returns:
+            DeleteTcbCloudFileResponse: delete_list 表示文件列表。
+
+        Notes:
+            适用账号：获得授权的第三方平台。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_deletetcbcloudfile.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_deletetcbcloudfile.md
         """
         return await self._arequest(
             "POST",
@@ -52,26 +62,26 @@ class StorageAPI(MiniAppAPI):
     async def get_download_tcb_file_link(
         self, env: str, file_list: List[JSON]
     ) -> GetDownloadTcbFileLinkResponse:
-        """接口英文名：getDownloadTcbFileLink
+        """接口英文名：getDownloadTcbFileLink.
 
         该接口用于获取文件下载链接。
 
-        :param env: 环境id。
-        :type env: str
-        :param file_list: 文件列表。
-            每个元素使用以下字段。
+        Args:
+            env (str): 环境id。
+            file_list (List[JSON]): 文件列表。
+                每个元素使用以下字段。
 
-            - fileid（str，文件id）
-            - max_age（数值，下载链接有效期）
+                - fileid（str，文件id）
+                - max_age（数值，下载链接有效期）
 
-        :type file_list: List[JSON]
-        :returns: GetDownloadTcbFileLinkResponse 对象中的 file_list 表示文件列表。
-        :rtype: GetDownloadTcbFileLinkResponse
+        Returns:
+            GetDownloadTcbFileLinkResponse: file_list 表示文件列表。
 
-        适用账号：获得授权的第三方平台。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_getdownloadtcbfilelink.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_getdownloadtcbfilelink.md
+        Notes:
+            适用账号：获得授权的第三方平台。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_getdownloadtcbfilelink.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_getdownloadtcbfilelink.md
         """
         return await self._arequest(
             "POST",
@@ -89,21 +99,22 @@ class StorageAPI(MiniAppAPI):
     async def get_upload_tcb_file_link(
         self, env: str, path: str
     ) -> GetUploadTcbFileLinkResponse:
-        """接口英文名：getUploadTcbFileLink
+        """接口英文名：getUploadTcbFileLink.
 
         该接口用于获取文件上传链接。
 
-        :param env: 云环境ID。
-        :type env: str
-        :param path: 上传路径。
-        :type path: str
-        :returns: GetUploadTcbFileLinkResponse 对象，包含 url、token、authorization、file_id 等字段。
-        :rtype: GetUploadTcbFileLinkResponse
+        Args:
+            env (str): 云环境ID。
+            path (str): 上传路径。
 
-        适用账号：获得授权的第三方平台。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_getuploadtcbfilelink.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_getuploadtcbfilelink.md
+        Returns:
+            GetUploadTcbFileLinkResponse: 包含 url、token、authorization、file_id 等字段。
+
+        Notes:
+            适用账号：获得授权的第三方平台。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_getuploadtcbfilelink.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/cloudbase/storage/api_getuploadtcbfilelink.md
         """
         return await self._arequest(
             "POST",

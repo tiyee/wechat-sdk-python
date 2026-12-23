@@ -1,3 +1,5 @@
+"""微信支付分账回退接口."""
+
 from typing import Optional
 
 from ....core.request import (
@@ -16,6 +18,8 @@ from ...models.profit_sharing.return_orders import (
 
 
 class ReturnOrdersAPI(PayResource):
+    """微信支付分账回退接口."""
+
     @renamed_keywords(return_mchid="return_mch_id")
     @validate_request
     def create_return_order(
@@ -28,26 +32,23 @@ class ReturnOrdersAPI(PayResource):
         amount: int,
         description: str,
     ) -> CreateReturnOrderResponse:
-        """接口英文名：POST /v3/profitsharing/return-orders
+        """接口英文名：POST /v3/profitsharing/return-orders.
 
         该接口用于请求分账回退。
 
-        :param order_id: 微信分账单号，与 out_order_no 二选一。
-        :type order_id: Optional[str]
-        :param out_order_no: 商户分账单号，与 order_id 二选一。
-        :type out_order_no: Optional[str]
-        :param out_return_no: 商户回退单号。
-        :type out_return_no: str
-        :param return_mch_id: 回退商户号。
-        :type return_mch_id: str
-        :param amount: 回退金额，单位为分。
-        :type amount: int
-        :param description: 回退描述。
-        :type description: str
-        :returns: CreateReturnOrderResponse 对象，包含 order_id、out_order_no、out_return_no、return_id 等字段。
-        :rtype: CreateReturnOrderResponse
+        Args:
+            order_id (Optional[str]): 微信分账单号，与 out_order_no 二选一。
+            out_order_no (Optional[str]): 商户分账单号，与 order_id 二选一。
+            out_return_no (str): 商户回退单号。
+            return_mch_id (str): 回退商户号。
+            amount (int): 回退金额，单位为分。
+            description (str): 回退描述。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012525287.md
+        Returns:
+            CreateReturnOrderResponse: 包含 order_id、out_order_no、out_return_no、return_id 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012525287.md
         """
         return self._request(
             "POST",
@@ -67,18 +68,19 @@ class ReturnOrdersAPI(PayResource):
     def get_return_order(
         self, *, out_return_no: str, out_order_no: str
     ) -> GetReturnOrderResponse:
-        """接口英文名：GET /v3/profitsharing/return-orders/{out_return_no}
+        """接口英文名：GET /v3/profitsharing/return-orders/{out_return_no}.
 
         该接口用于查询分账回退结果。
 
-        :param out_return_no: 商户回退单号。
-        :type out_return_no: str
-        :param out_order_no: 商户分账单号。
-        :type out_order_no: str
-        :returns: GetReturnOrderResponse 对象，包含 order_id、out_order_no、out_return_no、return_id 等字段。
-        :rtype: GetReturnOrderResponse
+        Args:
+            out_return_no (str): 商户回退单号。
+            out_order_no (str): 商户分账单号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012526279.md
+        Returns:
+            GetReturnOrderResponse: 包含 order_id、out_order_no、out_return_no、return_id 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012526279.md
         """
         return self._request(
             "GET",

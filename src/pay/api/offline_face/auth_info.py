@@ -1,3 +1,5 @@
+"""微信支付线下刷脸授权信息接口."""
+
 from typing import Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -10,6 +12,8 @@ from ...models.offline_face.auth_info import (
 
 
 class AuthInfoAPI(PayResource):
+    """微信支付线下刷脸授权信息接口."""
+
     @renamed_keywords(sub_mchid="sub_mch_id", sub_appid="sub_app_id")
     @validate_request
     def get_auth_info(
@@ -21,24 +25,22 @@ class AuthInfoAPI(PayResource):
         organization_id: str,
         sub_app_id: Optional[str] = None,
     ) -> GetAuthInfoResponse:
-        """接口英文名：POST /v3/offlineface/authinfo
+        """接口英文名：POST /v3/offlineface/authinfo.
 
         该接口用于获取校园终端刷脸凭证。
 
-        :param sub_mch_id: 子商户号。
-        :type sub_mch_id: str
-        :param device_id: 设备id。
-        :type device_id: str
-        :param raw_data: 微信人脸 SDK 返回的终端初始化数据，按原字符串传入。
-        :type raw_data: str
-        :param organization_id: 机构id。
-        :type organization_id: str
-        :param sub_app_id: 子appid。
-        :type sub_app_id: Optional[str]
-        :returns: GetAuthInfoResponse 对象中的 auth_info 表示授权信息。
-        :rtype: GetAuthInfoResponse
+        Args:
+            sub_mch_id (str): 子商户号。
+            device_id (str): 设备id。
+            raw_data (str): 微信人脸 SDK 返回的终端初始化数据，按原字符串传入。
+            organization_id (str): 机构id。
+            sub_app_id (Optional[str]): 子appid。
 
-        https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
+        Returns:
+            GetAuthInfoResponse: auth_info 表示授权信息。
+
+        Notes:
+            https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
         """
         return self._request(
             "POST",

@@ -1,3 +1,5 @@
+"""企业微信身份标识转换批量操作的数据模型."""
+
 from typing import Annotated
 
 from pydantic import Field
@@ -7,14 +9,24 @@ from ....core.models import JSONValue, StatusResponse
 
 
 class ExternalUserIdToPendingIdBody(TypedDict, total=False):
-    """external_userid查询pending_id的 JSON 业务字段。"""
+    """external_userid查询pending_id的 JSON 业务字段.
+
+    Attributes:
+        chat_id: 会话 ID。
+        external_user_id: 外部联系人 ID。协议字段为 external_userid。
+    """
 
     chat_id: str
     external_user_id: Required[Annotated[list[str], Field(alias="external_userid")]]
 
 
 class ExternalUserIdToPendingIdResponse(StatusResponse):
-    """external_userid查询pending_id的返回字段。"""
+    """external_userid查询pending_id的返回字段.
+
+    Attributes:
+        external_user_id: 该企业的外部联系人ID。协议字段为 external_userid。
+        pending_id: 该微信账号还未成为企业客户时，unionid_to_external_userid接口返回的临时外部联系人ID。
+    """
 
     external_user_id: JSONValue = Field(
         None, alias="external_userid", description="该企业的外部联系人ID"

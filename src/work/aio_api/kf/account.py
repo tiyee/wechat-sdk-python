@@ -1,4 +1,6 @@
 # Generated from src/work/api/kf/account.py by tools/generate_aio_api.py.
+"""企业微信客服账号接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -16,17 +18,21 @@ from .. import WorkAPI
 
 
 class AccountAPI(WorkAPI):
+    """企业微信客服账号接口."""
+
     async def add(self, **fields: Unpack[AddBody]) -> AddResponse:
-        """接口英文名：add
+        """接口英文名：add.
 
         该接口用于添加客服账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddBody]
-        :returns: AddResponse 对象，保留微信返回的业务字段。
-        :rtype: AddResponse
+        Args:
+            **fields (Unpack[AddBody]): 必填参数为 name、media_id。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94662
+        Returns:
+            AddResponse: 包含 open_kf_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94662
         """
         return await self._arequest(
             "POST",
@@ -36,16 +42,18 @@ class AccountAPI(WorkAPI):
         )
 
     async def del_(self, **fields: Unpack[DelBody]) -> StatusResponse:
-        """接口英文名：del
+        """接口英文名：del.
 
         该接口用于删除客服账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DelBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DelBody]): 必填参数为 open_kf_id。按 DelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94663
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94663
         """
         return await self._arequest(
             "POST",
@@ -55,16 +63,18 @@ class AccountAPI(WorkAPI):
         )
 
     async def list(self, **fields: Unpack[ListBody]) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取客服账号列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListBody]
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94661
+        Returns:
+            ListResponse: 包含 account_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94661
         """
         return await self._arequest(
             "POST",
@@ -74,16 +84,18 @@ class AccountAPI(WorkAPI):
         )
 
     async def update(self, **fields: Unpack[UpdateBody]) -> StatusResponse:
-        """接口英文名：update
+        """接口英文名：update.
 
         该接口用于修改客服账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateBody]): 必填参数为 open_kf_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94664
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94664
         """
         return await self._arequest(
             "POST",

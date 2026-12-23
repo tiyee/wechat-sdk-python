@@ -1,4 +1,4 @@
-"""微信公众号 notify/subscribe 接口。"""
+"""公众号通知订阅接口."""
 
 from typing import Optional
 
@@ -12,6 +12,8 @@ from ...models.notify.subscribe import (
 
 
 class SubscribeAPI(OfficialAccountAPI):
+    """公众号通知订阅接口."""
+
     @renamed_keywords(touser="to_user", miniprogram="mini_program")
     @validate_request
     def template_subscribe(
@@ -25,39 +27,33 @@ class SubscribeAPI(OfficialAccountAPI):
         url: Optional[str] = None,
         mini_program: Optional[JSON] = None,
     ) -> StatusResponse:
-        """接口英文名：templateSubscribe
+        """接口英文名：templateSubscribe.
 
         该接口用于向已授权的用户发送一次性订阅消息。
 
-        :param to_user: 接收消息的用户openid。
-        :type to_user: str
-        :param template_id: 订阅消息模板ID。
-        :type template_id: str
-        :param scene: 订阅场景值。
-        :type scene: str
-        :param title: 消息标题(15字以内)。
-        :type title: str
-        :param data: 消息内容。
+        Args:
+            to_user (str): 接收消息的用户openid。
+            template_id (str): 订阅消息模板ID。
+            scene (str): 订阅场景值。
+            title (str): 消息标题(15字以内)。
+            data (JSON): 消息内容。
 
-            - content（对象，内容信息）
+                - content（对象，内容信息）
+            url (Optional[str]): 点击消息跳转链接(需ICP备案)。
+            mini_program (Optional[JSON]): 跳小程序配置。
 
-        :type data: JSON
-        :param url: 点击消息跳转链接(需ICP备案)。
-        :type url: Optional[str]
-        :param mini_program: 跳小程序配置。
+                - appid（str，小程序appid）
+                - pagepath（str，小程序页面路径）
 
-            - appid（str，小程序appid）
-            - pagepath（str，小程序页面路径）
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        :type mini_program: Optional[JSON]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
-
-        适用账号：公众号（仅认证）、服务号（仅认证）。
-        官方页面：https://developers.weixin.qq.com/doc/subscription/api/notify/subscribe/api_templatesubscribe.html
-        Markdown：https://developers.weixin.qq.com/doc/subscription/api/notify/subscribe/api_templatesubscribe.md
-        服务号页面：https://developers.weixin.qq.com/doc/service/api/notify/subscribe/api_templatesubscribe.html
-        服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/notify/subscribe/api_templatesubscribe.md
+        Notes:
+            适用账号：公众号（仅认证）、服务号（仅认证）。
+            官方页面：https://developers.weixin.qq.com/doc/subscription/api/notify/subscribe/api_templatesubscribe.html
+            Markdown：https://developers.weixin.qq.com/doc/subscription/api/notify/subscribe/api_templatesubscribe.md
+            服务号页面：https://developers.weixin.qq.com/doc/service/api/notify/subscribe/api_templatesubscribe.html
+            服务号 Markdown：https://developers.weixin.qq.com/doc/service/api/notify/subscribe/api_templatesubscribe.md
         """
         return self._request(
             "POST",

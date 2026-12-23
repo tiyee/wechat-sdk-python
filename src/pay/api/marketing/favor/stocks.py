@@ -1,3 +1,5 @@
+"""微信支付代金券批次接口."""
+
 from typing import Optional
 
 from .....core.request import (
@@ -28,21 +30,24 @@ from ....models.marketing.favor.stocks import (
 
 
 class StocksAPI(PayResource):
+    """微信支付代金券批次接口."""
+
     @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
     def start(self, *, stock_id: str, stock_creator_mch_id: str) -> StartResponse:
-        """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/start
+        """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/start.
 
         该接口用于激活代金券批次。
 
-        :param stock_id: 批次号。
-        :type stock_id: str
-        :param stock_creator_mch_id: 创建批次的商户号。
-        :type stock_creator_mch_id: str
-        :returns: StartResponse 对象，包含 start_time、stock_id。
-        :rtype: StartResponse
+        Args:
+            stock_id (str): 批次号。
+            stock_creator_mch_id (str): 创建批次的商户号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012460137.md
+        Returns:
+            StartResponse: 包含 start_time、stock_id。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012460137.md
         """
         return self._request(
             "POST",
@@ -54,18 +59,19 @@ class StocksAPI(PayResource):
     @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
     def pause(self, *, stock_id: str, stock_creator_mch_id: str) -> PauseResponse:
-        """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/pause
+        """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/pause.
 
         该接口用于暂停代金券批次。
 
-        :param stock_id: 批次号。
-        :type stock_id: str
-        :param stock_creator_mch_id: 创建批次的商户号。
-        :type stock_creator_mch_id: str
-        :returns: PauseResponse 对象，包含 pause_time、stock_id。
-        :rtype: PauseResponse
+        Args:
+            stock_id (str): 批次号。
+            stock_creator_mch_id (str): 创建批次的商户号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012460305.md
+        Returns:
+            PauseResponse: 包含 pause_time、stock_id。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012460305.md
         """
         return self._request(
             "POST",
@@ -77,18 +83,19 @@ class StocksAPI(PayResource):
     @renamed_keywords(stock_creator_mchid="stock_creator_mch_id")
     @validate_request
     def restart(self, *, stock_id: str, stock_creator_mch_id: str) -> RestartResponse:
-        """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/restart
+        """接口英文名：POST /v3/marketing/favor/stocks/{stock_id}/restart.
 
         该接口用于重启代金券批次。
 
-        :param stock_id: 批次号。
-        :type stock_id: str
-        :param stock_creator_mch_id: 创建批次的商户号。
-        :type stock_creator_mch_id: str
-        :returns: RestartResponse 对象，包含 restart_time、stock_id。
-        :rtype: RestartResponse
+        Args:
+            stock_id (str): 批次号。
+            stock_creator_mch_id (str): 创建批次的商户号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012460411.md
+        Returns:
+            RestartResponse: 包含 restart_time、stock_id。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012460411.md
         """
         return self._request(
             "POST",
@@ -109,26 +116,23 @@ class StocksAPI(PayResource):
         create_end_time: Optional[str] = None,
         status: Optional[str] = None,
     ) -> GetStocksResponse:
-        """接口英文名：GET /v3/marketing/favor/stocks
+        """接口英文名：GET /v3/marketing/favor/stocks.
 
         该接口用于条件查询批次列表。
 
-        :param offset: 分页页码。
-        :type offset: int
-        :param limit: 分页大小。
-        :type limit: int
-        :param stock_creator_mch_id: 创建批次的商户号。
-        :type stock_creator_mch_id: str
-        :param create_start_time: 起始时间。
-        :type create_start_time: Optional[str]
-        :param create_end_time: 终止时间。
-        :type create_end_time: Optional[str]
-        :param status: 批次状态。
-        :type status: Optional[str]
-        :returns: GetStocksResponse 对象，包含 total_count、data、limit、offset。
-        :rtype: GetStocksResponse
+        Args:
+            offset (int): 分页页码。
+            limit (int): 分页大小。
+            stock_creator_mch_id (str): 创建批次的商户号。
+            create_start_time (Optional[str]): 起始时间。
+            create_end_time (Optional[str]): 终止时间。
+            status (Optional[str]): 批次状态。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012460489.md
+        Returns:
+            GetStocksResponse: 包含 total_count、data、limit、offset。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012460489.md
         """
         return self._request(
             "GET",
@@ -152,18 +156,19 @@ class StocksAPI(PayResource):
     def get_stock(
         self, *, stock_id: str, stock_creator_mch_id: str
     ) -> GetStockResponse:
-        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}
+        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}.
 
         该接口用于查询批次详情。
 
-        :param stock_id: 批次号。
-        :type stock_id: str
-        :param stock_creator_mch_id: 创建批次的商户号。
-        :type stock_creator_mch_id: str
-        :returns: GetStockResponse 对象，包含 stock_id、stock_creator_mch_id、stock_name、status 等字段。
-        :rtype: GetStockResponse
+        Args:
+            stock_id (str): 批次号。
+            stock_creator_mch_id (str): 创建批次的商户号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012460564.md
+        Returns:
+            GetStockResponse: 包含 stock_id、stock_creator_mch_id、stock_name、status 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012460564.md
         """
         return self._request(
             "GET",
@@ -179,22 +184,21 @@ class StocksAPI(PayResource):
     def get_merchants(
         self, *, stock_id: str, offset: int, limit: int, stock_creator_mch_id: str
     ) -> GetMerchantsResponse:
-        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/merchants
+        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/merchants.
 
         该接口用于查询代金券可用商户。
 
-        :param stock_id: 批次号。
-        :type stock_id: str
-        :param offset: 分页页码。
-        :type offset: int
-        :param limit: 分页大小。
-        :type limit: int
-        :param stock_creator_mch_id: 创建批次的商户号。
-        :type stock_creator_mch_id: str
-        :returns: GetMerchantsResponse 对象，包含 total_count、data、offset、limit 等字段。
-        :rtype: GetMerchantsResponse
+        Args:
+            stock_id (str): 批次号。
+            offset (int): 分页页码。
+            limit (int): 分页大小。
+            stock_creator_mch_id (str): 创建批次的商户号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012463358.md
+        Returns:
+            GetMerchantsResponse: 包含 total_count、data、offset、limit 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012463358.md
         """
         return self._request(
             "GET",
@@ -215,22 +219,21 @@ class StocksAPI(PayResource):
     def get_items(
         self, *, stock_id: str, offset: int, limit: int, stock_creator_mch_id: str
     ) -> GetItemsResponse:
-        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/items
+        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/items.
 
         该接口用于查询代金券可用单品。
 
-        :param stock_id: 批次号。
-        :type stock_id: str
-        :param offset: 分页页码。
-        :type offset: int
-        :param limit: 分页大小。
-        :type limit: int
-        :param stock_creator_mch_id: 创建批次的商户号。
-        :type stock_creator_mch_id: str
-        :returns: GetItemsResponse 对象，包含 total_count、data、offset、limit 等字段。
-        :rtype: GetItemsResponse
+        Args:
+            stock_id (str): 批次号。
+            offset (int): 分页页码。
+            limit (int): 分页大小。
+            stock_creator_mch_id (str): 创建批次的商户号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012463442.md
+        Returns:
+            GetItemsResponse: 包含 total_count、data、offset、limit 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012463442.md
         """
         return self._request(
             "GET",
@@ -248,16 +251,18 @@ class StocksAPI(PayResource):
 
     @validate_request
     def get_refund_flow(self, *, stock_id: str) -> GetRefundFlowResponse:
-        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/refund-flow
+        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/refund-flow.
 
         该接口用于下载批次退款明细。
 
-        :param stock_id: 由当前商户创建的代金券批次 ID，支持全场券、单品券、立减券和折扣券。
-        :type stock_id: str
-        :returns: GetRefundFlowResponse 对象，包含 url、hash_value、hash_type。
-        :rtype: GetRefundFlowResponse
+        Args:
+            stock_id (str): 由当前商户创建的代金券批次 ID，支持全场券、单品券、立减券和折扣券。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012463523.md
+        Returns:
+            GetRefundFlowResponse: 包含 url、hash_value、hash_type。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012463523.md
         """
         return self.client._send(
             "GET",
@@ -270,16 +275,18 @@ class StocksAPI(PayResource):
 
     @validate_request
     def get_use_flow(self, *, stock_id: str) -> GetUseFlowResponse:
-        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/use-flow
+        """接口英文名：GET /v3/marketing/favor/stocks/{stock_id}/use-flow.
 
         该接口用于下载批次核销明细。
 
-        :param stock_id: 由当前商户创建的代金券批次 ID，支持全场券、单品券、立减券和折扣券。
-        :type stock_id: str
-        :returns: GetUseFlowResponse 对象，包含 url、hash_value、hash_type。
-        :rtype: GetUseFlowResponse
+        Args:
+            stock_id (str): 由当前商户创建的代金券批次 ID，支持全场券、单品券、立减券和折扣券。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012463585.md
+        Returns:
+            GetUseFlowResponse: 包含 url、hash_value、hash_type。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012463585.md
         """
         return self.client._send(
             "GET",

@@ -1,3 +1,5 @@
+"""微信支付线下刷脸签约接口."""
+
 from typing import Optional
 
 from ....core.request import (
@@ -16,6 +18,8 @@ from ...models.offline_face.contracts import (
 
 
 class ContractsAPI(PayResource):
+    """微信支付线下刷脸签约接口."""
+
     @renamed_keywords(facepay_user="face_pay_user")
     @validate_request
     def presign(
@@ -26,22 +30,21 @@ class ContractsAPI(PayResource):
         limit_bank_card: Optional[JSON] = None,
         contract_mode: Optional[str] = None,
     ) -> PresignResponse:
-        """接口英文名：POST /v3/offlineface/contracts/presign
+        """接口英文名：POST /v3/offlineface/contracts/presign.
 
         该接口用于申请校园刷脸预签约。
 
-        :param business_name: 业务类型。
-        :type business_name: str
-        :param face_pay_user: 刷脸用户信息。其中 identification_name、phone、identification.identification_number 填加密前的值，由 Client 加密后发送。
-        :type face_pay_user: JSON
-        :param limit_bank_card: 签约指定银行卡。其中 bank_card_number、identification_name、identification.identification_number、phone 填加密前的值，由 Client 加密后发送。
-        :type limit_bank_card: Optional[JSON]
-        :param contract_mode: 签约模式。
-        :type contract_mode: Optional[str]
-        :returns: PresignResponse 对象中的 presign_token 表示会话id。
-        :rtype: PresignResponse
+        Args:
+            business_name (str): 业务类型。
+            face_pay_user (JSON): 刷脸用户信息。其中 identification_name、phone、identification.identification_number 填加密前的值，由 Client 加密后发送。
+            limit_bank_card (Optional[JSON]): 签约指定银行卡。其中 bank_card_number、identification_name、identification.identification_number、phone 填加密前的值，由 Client 加密后发送。
+            contract_mode (Optional[str]): 签约模式。
 
-        https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
+        Returns:
+            PresignResponse: presign_token 表示会话id。
+
+        Notes:
+            https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
         """
         return self.client._sensitive_request(
             "POST",
@@ -70,16 +73,18 @@ class ContractsAPI(PayResource):
         *,
         contract_id: str,
     ) -> GetContractResponse:
-        """接口英文名：GET /v3/offlineface/contracts/{contract_id}
+        """接口英文名：GET /v3/offlineface/contracts/{contract_id}.
 
         该接口用于查询校园刷脸签约状态。
 
-        :param contract_id: 签约id。
-        :type contract_id: str
-        :returns: GetContractResponse 对象，包含 contract_id、mch_id、organization_id、user_id 等字段。
-        :rtype: GetContractResponse
+        Args:
+            contract_id (str): 签约id。
 
-        https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
+        Returns:
+            GetContractResponse: 包含 contract_id、mch_id、organization_id、user_id 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
         """
         return self._request(
             "GET",

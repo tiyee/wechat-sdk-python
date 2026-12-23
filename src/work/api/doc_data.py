@@ -1,3 +1,5 @@
+"""企业微信文档数据接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import JSONValue, validate_json_object
@@ -12,19 +14,23 @@ from . import WorkAPI
 
 
 class DocDataAPI(WorkAPI):
+    """企业微信文档数据接口."""
+
     def get_auth_info(self, **fields: JSONValue) -> GetAuthInfoResponse:
-        """接口英文名：get_auth_info
+        """接口英文名：get_auth_info.
 
         该接口用于获取文件内容存档授权信息。
 
         自建应用、代开发应用暂不支持此接口。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: JSONValue
-        :returns: GetAuthInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAuthInfoResponse
+        Args:
+            **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        https://developer.work.weixin.qq.com/document/path/101488
+        Returns:
+            GetAuthInfoResponse: 包含 status、auth_scope、begin_time、end_time 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101488
         """
         return self._request(
             "POST",
@@ -37,16 +43,18 @@ class DocDataAPI(WorkAPI):
     def get_auth_user_list(
         self, **fields: Unpack[GetAuthUserListBody]
     ) -> GetAuthUserListResponse:
-        """接口英文名：get_auth_user_list
+        """接口英文名：get_auth_user_list.
 
         该接口用于获取文件内容存档授权成员列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAuthUserListBody]
-        :returns: GetAuthUserListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAuthUserListResponse
+        Args:
+            **fields (Unpack[GetAuthUserListBody]): 按 GetAuthUserListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/101873
+        Returns:
+            GetAuthUserListResponse: 包含 auth_user_list、next_cursor、has_more。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/101873
         """
         return self._request(
             "POST",

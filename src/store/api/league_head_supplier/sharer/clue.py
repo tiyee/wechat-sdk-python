@@ -1,3 +1,5 @@
+"""微信小店分享员线索接口."""
+
 from typing import Optional
 
 from .....core.request import JSON, renamed_keywords, validate_request
@@ -12,20 +14,23 @@ from ..._api import StoreAPI
 
 
 class ClueAPI(StoreAPI):
+    """微信小店分享员线索接口."""
+
     @validate_request
     def get_clue(self, *, order_id: str, sku_id: str) -> GetClueResponse:
-        """接口英文名：getclue
+        """接口英文名：getclue.
 
         该接口用于推客机构获取内容推广的自营商品订单详情。
 
-        :param order_id: 订单号，可从推客机构获取内容推广的自营商品订单列表获得。
-        :type order_id: str
-        :param sku_id: 商品skuid，可从推客机构获取内容推广的自营商品订单列表获得。
-        :type sku_id: str
-        :returns: GetClueResponse 对象中的 commssion_clue 表示线索订单结构。
-        :rtype: GetClueResponse
+        Args:
+            order_id (str): 订单号，可从推客机构获取内容推广的自营商品订单列表获得。
+            sku_id (str): 商品skuid，可从推客机构获取内容推广的自营商品订单列表获得。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/clue/api_getclue.md
+        Returns:
+            GetClueResponse: commssion_clue 表示线索订单结构。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/clue/api_getclue.md
         """
         return self._request(
             "POST",
@@ -45,28 +50,25 @@ class ClueAPI(StoreAPI):
         sharer_app_id: Optional[str] = None,
         next_key: Optional[str] = None,
     ) -> GetClueListResponse:
-        """接口英文名：getcluelist
+        """接口英文名：getcluelist.
 
         该接口用于推客机构获取内容推广的自营商品订单列表。
 
-        :param create_time_range: 佣金单创建时间范围。
+        Args:
+            create_time_range (JSON): 佣金单创建时间范围。
 
-            - start_time（数值，开始时间，秒级时间戳）
-            - end_time（数值，结束时间，秒级时间戳）
+                - start_time（数值，开始时间，秒级时间戳）
+                - end_time（数值，结束时间，秒级时间戳）
+            page_size (int): 单页数量（不超过100）。
+            app_id (Optional[str]): 线索订单所属小店appid。
+            sharer_app_id (Optional[str]): 用于查询推客，或者达人平台产生的订单数据。
+            next_key (Optional[str]): 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。
 
-        :type create_time_range: JSON
-        :param page_size: 单页数量（不超过100）。
-        :type page_size: int
-        :param app_id: 线索订单所属小店appid。
-        :type app_id: Optional[str]
-        :param sharer_app_id: 用于查询推客，或者达人平台产生的订单数据。
-        :type sharer_app_id: Optional[str]
-        :param next_key: 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。
-        :type next_key: Optional[str]
-        :returns: GetClueListResponse 对象，包含 list、next_key、has_more。
-        :rtype: GetClueListResponse
+        Returns:
+            GetClueListResponse: 包含 list、next_key、has_more。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/clue/api_getcluelist.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/clue/api_getcluelist.md
         """
         return self._request(
             "POST",

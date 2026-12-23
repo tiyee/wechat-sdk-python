@@ -1,3 +1,5 @@
+"""微信支付 V2 企业红包接口."""
+
 from typing import Any, Callable, Optional, Union, overload
 
 import httpx
@@ -24,6 +26,8 @@ from ...models.mm_pay_mkt_transfers.mm_pay_mkt_transfers import (
 
 
 class MmPayMktTransfersAPI(V2Resource):
+    """微信支付 V2 企业红包接口."""
+
     @overload
     def send_red_pack(
         self,
@@ -109,34 +113,27 @@ class MmPayMktTransfersAPI(V2Resource):
         remark: str,
         **options: Any,
     ) -> Union[SendRedPackResponse, ResultT, DecodedT]:
-        """接口英文名：POST /mmpaymkttransfers/sendredpack
+        """接口英文名：POST /mmpaymkttransfers/sendredpack.
 
         该接口用于发放红包。
 
-        :param mch_bill_no: 商户订单号。
-        :type mch_bill_no: str
-        :param re_open_id: 用户openid。
-        :type re_open_id: str
-        :param total_amount: 付款金额。
-        :type total_amount: Union[int, str]
-        :param total_num: 红包发放总人数。
-        :type total_num: Union[int, str]
-        :param send_name: 商户名称。
-        :type send_name: str
-        :param wishing: 红包祝福语。
-        :type wishing: str
-        :param client_ip: Ip地址。
-        :type client_ip: str
-        :param act_name: 活动名称。
-        :type act_name: str
-        :param remark: 备注。
-        :type remark: str
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回 SendRedPackResponse 对象，包含 mch_bill_no、wx_app_id、re_open_id、total_amount 等字段。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[SendRedPackResponse, ResultT, DecodedT]
+        Args:
+            mch_bill_no (str): 商户订单号。
+            re_open_id (str): 用户openid。
+            total_amount (Union[int, str]): 付款金额。
+            total_num (Union[int, str]): 红包发放总人数。
+            send_name (str): 商户名称。
+            wishing (str): 红包祝福语。
+            client_ip (str): Ip地址。
+            act_name (str): 活动名称。
+            remark (str): 备注。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011974053.md
+        Returns:
+            Union[SendRedPackResponse, ResultT, DecodedT]: 默认返回 SendRedPackResponse 对象，包含 mch_bill_no、wx_app_id、re_open_id、total_amount 等字段。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011974053.md
         """
         return self._call(
             "/mmpaymkttransfers/sendredpack",
@@ -202,20 +199,20 @@ class MmPayMktTransfersAPI(V2Resource):
     def get_hb_info(
         self, *, mch_bill_no: str, bill_type: str, **options: Any
     ) -> Union[GetHbInfoResponse, ResultT, DecodedT]:
-        """接口英文名：POST /mmpaymkttransfers/gethbinfo
+        """接口英文名：POST /mmpaymkttransfers/gethbinfo.
 
         该接口用于查询红包记录。
 
-        :param mch_bill_no: 商户订单号。
-        :type mch_bill_no: str
-        :param bill_type: 订单类型。
-        :type bill_type: str
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回 GetHbInfoResponse 对象，包含 mch_bill_no、detail_id、status、send_type 等字段。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[GetHbInfoResponse, ResultT, DecodedT]
+        Args:
+            mch_bill_no (str): 商户订单号。
+            bill_type (str): 订单类型。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011981612.md
+        Returns:
+            Union[GetHbInfoResponse, ResultT, DecodedT]: 默认返回 GetHbInfoResponse 对象，包含 mch_bill_no、detail_id、status、send_type 等字段。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011981612.md
         """
         return self._call(
             "/mmpaymkttransfers/gethbinfo",
@@ -241,34 +238,27 @@ class MmPayMktTransfersAPI(V2Resource):
         scene_id: Optional[str] = None,
         **options: Union[int, str],
     ) -> SendRedPackResponse:
-        """接口英文名：sendworkwxredpack
+        """接口英文名：sendworkwxredpack.
 
         该接口用于向企业成员发放企业红包。
 
-        :param mch_bill_no: 商户生成的红包订单号，用于标识本次发放。
-        :type mch_bill_no: str
-        :param re_open_id: 领取红包的员工在应用下的 OpenID。
-        :type re_open_id: str
-        :param total_amount: 本次红包的金额，单位为分。
-        :type total_amount: Union[int, str]
-        :param wishing: 向领取红包的员工展示的祝福语。
-        :type wishing: str
-        :param act_name: 此次发放款项的项目名称。
-        :type act_name: str
-        :param remark: 发放红包的备注信息。
-        :type remark: str
-        :param sender_name: 个人名义发放时使用的发送者名称，与 agent_id 互斥。
-        :type sender_name: Optional[str]
-        :param agent_id: 企业应用名义发放时使用的应用 ID。
-        :type agent_id: Optional[Union[int, str]]
-        :param scene_id: 红包场景，金额低于 100 分或高于 20000 分时必填。
-        :type scene_id: Optional[str]
-        :param options: 按微信支付 V2 协议字段名传入的其他业务参数。
-        :type options: Union[int, str]
-        :returns: SendRedPackResponse 对象，包含商户订单号、收款人和金额。
-        :rtype: SendRedPackResponse
+        Args:
+            mch_bill_no (str): 商户生成的红包订单号，用于标识本次发放。
+            re_open_id (str): 领取红包的员工在应用下的 OpenID。
+            total_amount (Union[int, str]): 本次红包的金额，单位为分。
+            wishing (str): 向领取红包的员工展示的祝福语。
+            act_name (str): 此次发放款项的项目名称。
+            remark (str): 发放红包的备注信息。
+            sender_name (Optional[str]): 个人名义发放时使用的发送者名称，与 agent_id 互斥。
+            agent_id (Optional[Union[int, str]]): 企业应用名义发放时使用的应用 ID。
+            scene_id (Optional[str]): 红包场景，金额低于 100 分或高于 20000 分时必填。
+            **options (Union[int, str]): 按微信支付 V2 协议字段名传入的其他业务参数。
 
-        https://developer.work.weixin.qq.com/document/path/90275
+        Returns:
+            SendRedPackResponse: 包含商户订单号、收款人和金额。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90275
         """
         if sender_name == "":
             sender_name = None
@@ -294,16 +284,18 @@ class MmPayMktTransfersAPI(V2Resource):
 
     @renamed_keywords(mch_billno="mch_bill_no")
     def query_work_wx_red_pack(self, *, mch_bill_no: str) -> WorkRedPackQueryResponse:
-        """接口英文名：queryworkwxredpack
+        """接口英文名：queryworkwxredpack.
 
         该接口用于查询企业红包订单的领取状态。
 
-        :param mch_bill_no: 商户生成的红包订单号，用于标识本次发放。
-        :type mch_bill_no: str
-        :returns: WorkRedPackQueryResponse 对象，包含红包单号和状态。
-        :rtype: WorkRedPackQueryResponse
+        Args:
+            mch_bill_no (str): 商户生成的红包订单号，用于标识本次发放。
 
-        https://developer.work.weixin.qq.com/document/path/90276
+        Returns:
+            WorkRedPackQueryResponse: 包含红包单号和状态。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/90276
         """
         return self._call(
             "/mmpaymkttransfers/queryworkwxredpack",

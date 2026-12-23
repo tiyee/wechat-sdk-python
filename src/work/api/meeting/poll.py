@@ -1,3 +1,5 @@
+"""企业微信会议投票接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -21,17 +23,21 @@ from .. import WorkAPI
 
 
 class PollAPI(WorkAPI):
+    """企业微信会议投票接口."""
+
     def create_theme(self, **fields: Unpack[CreateThemeBody]) -> CreateThemeResponse:
-        """接口英文名：create_theme
+        """接口英文名：create_theme.
 
         该接口用于创建会议投票主题。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateThemeBody]
-        :returns: CreateThemeResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateThemeResponse
+        Args:
+            **fields (Unpack[CreateThemeBody]): 必填参数为 operator_user_id、instance_id、meeting_id、poll_topic、poll_desc、poll_questions。按 CreateThemeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98834
+        Returns:
+            CreateThemeResponse: 包含 poll_theme_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98834
         """
         return self._request(
             "POST",
@@ -41,16 +47,18 @@ class PollAPI(WorkAPI):
         )
 
     def delete(self, **fields: Unpack[DeleteBody]) -> StatusResponse:
-        """接口英文名：delete
+        """接口英文名：delete.
 
         该接口用于删除会议投票。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeleteBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DeleteBody]): 必填参数为 operator_user_id、instance_id、meeting_id。按 DeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98839
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98839
         """
         return self._request(
             "POST",
@@ -60,16 +68,18 @@ class PollAPI(WorkAPI):
         )
 
     def finish(self, **fields: Unpack[FinishBody]) -> StatusResponse:
-        """接口英文名：finish
+        """接口英文名：finish.
 
         该接口用于结束会议投票。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FinishBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FinishBody]): 必填参数为 operator_user_id、instance_id、meeting_id、poll_theme_id、poll_id。按 FinishBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98841
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98841
         """
         return self._request(
             "POST",
@@ -81,16 +91,18 @@ class PollAPI(WorkAPI):
     def get_poll_detail(
         self, **fields: Unpack[GetPollDetailBody]
     ) -> GetPollDetailResponse:
-        """接口英文名：get_poll_detail
+        """接口英文名：get_poll_detail.
 
         该接口用于获取会议投票详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetPollDetailBody]
-        :returns: GetPollDetailResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPollDetailResponse
+        Args:
+            **fields (Unpack[GetPollDetailBody]): 必填参数为 operator_user_id、instance_id、meeting_id、poll_id。按 GetPollDetailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98838
+        Returns:
+            GetPollDetailResponse: 包含 poll_theme_id、poll_topic、poll_desc、is_anony 等业务字段。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98838
         """
         return self._request(
             "POST",
@@ -100,16 +112,18 @@ class PollAPI(WorkAPI):
         )
 
     def get_poll_list(self, **fields: Unpack[GetPollListBody]) -> GetPollListResponse:
-        """接口英文名：get_poll_list
+        """接口英文名：get_poll_list.
 
         该接口用于获取会议投票列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetPollListBody]
-        :returns: GetPollListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetPollListResponse
+        Args:
+            **fields (Unpack[GetPollListBody]): 必填参数为 operator_user_id、instance_id、meeting_id。按 GetPollListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98836
+        Returns:
+            GetPollListResponse: 包含 polls_theme_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98836
         """
         return self._request(
             "POST",
@@ -121,16 +135,18 @@ class PollAPI(WorkAPI):
     def get_theme_info(
         self, **fields: Unpack[GetThemeInfoBody]
     ) -> GetThemeInfoResponse:
-        """接口英文名：get_theme_info
+        """接口英文名：get_theme_info.
 
         该接口用于获取会议投票主题信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetThemeInfoBody]
-        :returns: GetThemeInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetThemeInfoResponse
+        Args:
+            **fields (Unpack[GetThemeInfoBody]): 必填参数为 operator_user_id、instance_id、poll_theme_id。按 GetThemeInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98837
+        Returns:
+            GetThemeInfoResponse: 包含 poll_topic、poll_desc、is_anony、poll_question_data。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98837
         """
         return self._request(
             "POST",
@@ -140,16 +156,18 @@ class PollAPI(WorkAPI):
         )
 
     def start(self, **fields: Unpack[StartBody]) -> StartResponse:
-        """接口英文名：start
+        """接口英文名：start.
 
         该接口用于发起会议投票。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[StartBody]
-        :returns: StartResponse 对象，保留微信返回的业务字段。
-        :rtype: StartResponse
+        Args:
+            **fields (Unpack[StartBody]): 必填参数为 operator_user_id、instance_id、meeting_id、poll_theme_id。按 StartBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98840
+        Returns:
+            StartResponse: 包含 poll_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98840
         """
         return self._request(
             "POST",
@@ -159,16 +177,18 @@ class PollAPI(WorkAPI):
         )
 
     def update_theme(self, **fields: Unpack[UpdateThemeBody]) -> StatusResponse:
-        """接口英文名：update_theme
+        """接口英文名：update_theme.
 
         该接口用于修改会议投票主题。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateThemeBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateThemeBody]): 必填参数为 operator_user_id、instance_id、meeting_id、poll_theme_id、poll_topic、poll_desc、poll_questions。按 UpdateThemeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98835
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98835
         """
         return self._request(
             "POST",

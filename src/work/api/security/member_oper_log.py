@@ -1,3 +1,5 @@
+"""企业微信安全成员操作日志接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -9,17 +11,21 @@ from .. import WorkAPI
 
 
 class MemberOperLogAPI(WorkAPI):
+    """企业微信安全成员操作日志接口."""
+
     def list(self, **fields: Unpack[ListBody]) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取成员操作记录。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListBody]
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (Unpack[ListBody]): 必填参数为 start_time、end_time。按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100178
+        Returns:
+            ListResponse: 包含 has_more、next_cursor、record_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100178
         """
         return self._request(
             "POST",

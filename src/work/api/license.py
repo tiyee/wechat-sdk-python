@@ -1,3 +1,5 @@
+"""企业微信许可接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -56,17 +58,21 @@ from . import WorkAPI
 
 
 class LicenseAPI(WorkAPI):
+    """企业微信许可接口."""
+
     def active_account(self, **fields: Unpack[ActiveAccountBody]) -> StatusResponse:
-        """接口英文名：active_account
+        """接口英文名：active_account.
 
         该接口用于激活账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ActiveAccountBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[ActiveAccountBody]): 必填参数为 active_code、corp_id、user_id。按 ActiveAccountBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95553
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95553
         """
         return self._request(
             "POST",
@@ -79,16 +85,18 @@ class LicenseAPI(WorkAPI):
     def active_account_by_type(
         self, **fields: Unpack[ActiveAccountByTypeBody]
     ) -> StatusResponse:
-        """接口英文名：active_account_by_type
+        """接口英文名：active_account_by_type.
 
         该接口用于指定账号类型激活。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ActiveAccountByTypeBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[ActiveAccountByTypeBody]): 必填参数为 type、corp_id、user_id。按 ActiveAccountByTypeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95553
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95553
         """
         return self._request(
             "POST",
@@ -101,16 +109,18 @@ class LicenseAPI(WorkAPI):
     def batch_active_account(
         self, **fields: Unpack[BatchActiveAccountBody]
     ) -> BatchActiveAccountResponse:
-        """接口英文名：batch_active_account
+        """接口英文名：batch_active_account.
 
         该接口用于批量激活账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchActiveAccountBody]
-        :returns: BatchActiveAccountResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchActiveAccountResponse
+        Args:
+            **fields (Unpack[BatchActiveAccountBody]): 必填参数为 corp_id、active_list。按 BatchActiveAccountBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95553
+        Returns:
+            BatchActiveAccountResponse: 包含 active_result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95553
         """
         return self._request(
             "POST",
@@ -123,16 +133,18 @@ class LicenseAPI(WorkAPI):
     def batch_get_active_info_by_code(
         self, **fields: Unpack[BatchGetActiveInfoByCodeBody]
     ) -> BatchGetActiveInfoByCodeResponse:
-        """接口英文名：batch_get_active_info_by_code
+        """接口英文名：batch_get_active_info_by_code.
 
         该接口用于批量获取激活码详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchGetActiveInfoByCodeBody]
-        :returns: BatchGetActiveInfoByCodeResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchGetActiveInfoByCodeResponse
+        Args:
+            **fields (Unpack[BatchGetActiveInfoByCodeBody]): 必填参数为 corp_id、active_code_list。按 BatchGetActiveInfoByCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95552
+        Returns:
+            BatchGetActiveInfoByCodeResponse: 包含 active_info_list、invalid_active_code_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95552
         """
         return self._request(
             "POST",
@@ -145,16 +157,18 @@ class LicenseAPI(WorkAPI):
     def batch_share_active_code(
         self, **fields: Unpack[BatchShareActiveCodeBody]
     ) -> BatchShareActiveCodeResponse:
-        """接口英文名：batch_share_active_code
+        """接口英文名：batch_share_active_code.
 
         该接口用于分配激活码给下游/下级企业。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchShareActiveCodeBody]
-        :returns: BatchShareActiveCodeResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchShareActiveCodeResponse
+        Args:
+            **fields (Unpack[BatchShareActiveCodeBody]): 必填参数为 from_corp_id、to_corp_id、share_list。按 BatchShareActiveCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96059
+        Returns:
+            BatchShareActiveCodeResponse: 包含 share_result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96059
         """
         return self._request(
             "POST",
@@ -167,16 +181,18 @@ class LicenseAPI(WorkAPI):
     def batch_transfer_license(
         self, **fields: Unpack[BatchTransferLicenseBody]
     ) -> BatchTransferLicenseResponse:
-        """接口英文名：batch_transfer_license
+        """接口英文名：batch_transfer_license.
 
         该接口用于账号继承。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[BatchTransferLicenseBody]
-        :returns: BatchTransferLicenseResponse 对象，保留微信返回的业务字段。
-        :rtype: BatchTransferLicenseResponse
+        Args:
+            **fields (Unpack[BatchTransferLicenseBody]): 必填参数为 corp_id、transfer_list。按 BatchTransferLicenseBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95673
+        Returns:
+            BatchTransferLicenseResponse: 包含 transfer_result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95673
         """
         return self._request(
             "POST",
@@ -187,16 +203,18 @@ class LicenseAPI(WorkAPI):
         )
 
     def cancel_order(self, **fields: Unpack[CancelOrderBody]) -> StatusResponse:
-        """接口英文名：cancel_order
+        """接口英文名：cancel_order.
 
         该接口用于取消订单。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CancelOrderBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[CancelOrderBody]): 必填参数为 order_id。按 CancelOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96106
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96106
         """
         return self._request(
             "POST",
@@ -209,16 +227,18 @@ class LicenseAPI(WorkAPI):
     def create_new_order(
         self, **fields: Unpack[CreateNewOrderBody]
     ) -> CreateNewOrderResponse:
-        """接口英文名：create_new_order
+        """接口英文名：create_new_order.
 
         该接口用于下单购买账号。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateNewOrderBody]
-        :returns: CreateNewOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateNewOrderResponse
+        Args:
+            **fields (Unpack[CreateNewOrderBody]): 必填参数为 corp_id、buyer_user_id、account_count、account_duration。按 CreateNewOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95644
+        Returns:
+            CreateNewOrderResponse: 包含 order_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95644
         """
         return self._request(
             "POST",
@@ -231,16 +251,18 @@ class LicenseAPI(WorkAPI):
     def create_new_order_job(
         self, **fields: Unpack[CreateNewOrderJobBody]
     ) -> CreateNewOrderJobResponse:
-        """接口英文名：create_new_order_job
+        """接口英文名：create_new_order_job.
 
         该接口用于创建多企业新购任务。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateNewOrderJobBody]
-        :returns: CreateNewOrderJobResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateNewOrderJobResponse
+        Args:
+            **fields (Unpack[CreateNewOrderJobBody]): 必填参数为 buy_list。按 CreateNewOrderJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98892
+        Returns:
+            CreateNewOrderJobResponse: 包含 job_id、invalid_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98892
         """
         return self._request(
             "POST",
@@ -253,16 +275,18 @@ class LicenseAPI(WorkAPI):
     def create_renew_order_job(
         self, **fields: Unpack[CreateRenewOrderJobBody]
     ) -> CreateRenewOrderJobResponse:
-        """接口英文名：create_renew_order_job
+        """接口英文名：create_renew_order_job.
 
         该接口用于创建续期任务。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateRenewOrderJobBody]
-        :returns: CreateRenewOrderJobResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateRenewOrderJobResponse
+        Args:
+            **fields (Unpack[CreateRenewOrderJobBody]): 必填参数为 corp_id、account_list。按 CreateRenewOrderJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95646
+        Returns:
+            CreateRenewOrderJobResponse: 包含 job_id、invalid_account_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95646
         """
         return self._request(
             "POST",
@@ -275,16 +299,18 @@ class LicenseAPI(WorkAPI):
     def get_active_info_by_code(
         self, **fields: Unpack[GetActiveInfoByCodeBody]
     ) -> GetActiveInfoByCodeResponse:
-        """接口英文名：get_active_info_by_code
+        """接口英文名：get_active_info_by_code.
 
         该接口用于获取激活码详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetActiveInfoByCodeBody]
-        :returns: GetActiveInfoByCodeResponse 对象，保留微信返回的业务字段。
-        :rtype: GetActiveInfoByCodeResponse
+        Args:
+            **fields (Unpack[GetActiveInfoByCodeBody]): 必填参数为 corp_id、active_code。按 GetActiveInfoByCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95552
+        Returns:
+            GetActiveInfoByCodeResponse: 包含 active_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95552
         """
         return self._request(
             "POST",
@@ -297,16 +323,18 @@ class LicenseAPI(WorkAPI):
     def get_active_info_by_user(
         self, **fields: Unpack[GetActiveInfoByUserBody]
     ) -> GetActiveInfoByUserResponse:
-        """接口英文名：get_active_info_by_user
+        """接口英文名：get_active_info_by_user.
 
         该接口用于获取成员的激活详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetActiveInfoByUserBody]
-        :returns: GetActiveInfoByUserResponse 对象，保留微信返回的业务字段。
-        :rtype: GetActiveInfoByUserResponse
+        Args:
+            **fields (Unpack[GetActiveInfoByUserBody]): 必填参数为 corp_id、user_id。按 GetActiveInfoByUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95555
+        Returns:
+            GetActiveInfoByUserResponse: 包含 active_status、active_info_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95555
         """
         return self._request(
             "POST",
@@ -319,16 +347,18 @@ class LicenseAPI(WorkAPI):
     def get_app_license_info(
         self, **fields: Unpack[GetAppLicenseInfoBody]
     ) -> GetAppLicenseInfoResponse:
-        """接口英文名：get_app_license_info
+        """接口英文名：get_app_license_info.
 
         该接口用于获取应用的接口许可状态。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAppLicenseInfoBody]
-        :returns: GetAppLicenseInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAppLicenseInfoResponse
+        Args:
+            **fields (Unpack[GetAppLicenseInfoBody]): 必填参数为 corp_id、suite_id。按 GetAppLicenseInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95844
+        Returns:
+            GetAppLicenseInfoResponse: 包含 license_status、trail_info、license_check_time。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95844
         """
         return self._request(
             "POST",
@@ -341,16 +371,18 @@ class LicenseAPI(WorkAPI):
     def get_auto_active_status(
         self, **fields: Unpack[GetAutoActiveStatusBody]
     ) -> GetAutoActiveStatusResponse:
-        """接口英文名：get_auto_active_status
+        """接口英文名：get_auto_active_status.
 
         该接口用于查询企业的许可自动激活状态。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetAutoActiveStatusBody]
-        :returns: GetAutoActiveStatusResponse 对象，保留微信返回的业务字段。
-        :rtype: GetAutoActiveStatusResponse
+        Args:
+            **fields (Unpack[GetAutoActiveStatusBody]): 必填参数为 corp_id。按 GetAutoActiveStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95874
+        Returns:
+            GetAutoActiveStatusResponse: 包含 auto_active_status。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95874
         """
         return self._request(
             "POST",
@@ -361,16 +393,18 @@ class LicenseAPI(WorkAPI):
         )
 
     def get_order(self, **fields: Unpack[GetOrderBody]) -> GetOrderResponse:
-        """接口英文名：get_order
+        """接口英文名：get_order.
 
         该接口用于获取订单详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetOrderBody]
-        :returns: GetOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: GetOrderResponse
+        Args:
+            **fields (Unpack[GetOrderBody]): 必填参数为 order_id。按 GetOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95648
+        Returns:
+            GetOrderResponse: 包含 order。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95648
         """
         return self._request(
             "POST",
@@ -383,16 +417,18 @@ class LicenseAPI(WorkAPI):
     def get_union_order(
         self, **fields: Unpack[GetUnionOrderBody]
     ) -> GetUnionOrderResponse:
-        """接口英文名：get_union_order
+        """接口英文名：get_union_order.
 
         该接口用于获取多企业订单详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetUnionOrderBody]
-        :returns: GetUnionOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: GetUnionOrderResponse
+        Args:
+            **fields (Unpack[GetUnionOrderBody]): 必填参数为 order_id。按 GetUnionOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98893
+        Returns:
+            GetUnionOrderResponse: 包含 order、has_more、next_cursor、buy_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98893
         """
         return self._request(
             "POST",
@@ -405,16 +441,18 @@ class LicenseAPI(WorkAPI):
     def list_actived_account(
         self, **fields: Unpack[ListActivedAccountBody]
     ) -> ListActivedAccountResponse:
-        """接口英文名：list_actived_account
+        """接口英文名：list_actived_account.
 
         该接口用于获取企业的账号列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListActivedAccountBody]
-        :returns: ListActivedAccountResponse 对象，保留微信返回的业务字段。
-        :rtype: ListActivedAccountResponse
+        Args:
+            **fields (Unpack[ListActivedAccountBody]): 必填参数为 corp_id。按 ListActivedAccountBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95544
+        Returns:
+            ListActivedAccountResponse: 包含 next_cursor、has_more、account_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95544
         """
         return self._request(
             "POST",
@@ -425,16 +463,18 @@ class LicenseAPI(WorkAPI):
         )
 
     def list_order(self, **fields: Unpack[ListOrderBody]) -> ListOrderResponse:
-        """接口英文名：list_order
+        """接口英文名：list_order.
 
         该接口用于获取订单列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListOrderBody]
-        :returns: ListOrderResponse 对象，保留微信返回的业务字段。
-        :rtype: ListOrderResponse
+        Args:
+            **fields (Unpack[ListOrderBody]): 按 ListOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95647
+        Returns:
+            ListOrderResponse: 包含 next_cursor、has_more、order_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95647
         """
         return self._request(
             "POST",
@@ -447,16 +487,18 @@ class LicenseAPI(WorkAPI):
     def list_order_account(
         self, **fields: Unpack[ListOrderAccountBody]
     ) -> ListOrderAccountResponse:
-        """接口英文名：list_order_account
+        """接口英文名：list_order_account.
 
         该接口用于获取订单中的账号列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListOrderAccountBody]
-        :returns: ListOrderAccountResponse 对象，保留微信返回的业务字段。
-        :rtype: ListOrderAccountResponse
+        Args:
+            **fields (Unpack[ListOrderAccountBody]): 必填参数为 order_id。按 ListOrderAccountBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95649
+        Returns:
+            ListOrderAccountResponse: 包含 next_cursor、has_more、account_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95649
         """
         return self._request(
             "POST",
@@ -469,16 +511,18 @@ class LicenseAPI(WorkAPI):
     def new_order_job_result(
         self, **fields: Unpack[NewOrderJobResultBody]
     ) -> NewOrderJobResultResponse:
-        """接口英文名：new_order_job_result
+        """接口英文名：new_order_job_result.
 
         该接口用于获取多企业新购订单提交结果。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[NewOrderJobResultBody]
-        :returns: NewOrderJobResultResponse 对象，保留微信返回的业务字段。
-        :rtype: NewOrderJobResultResponse
+        Args:
+            **fields (Unpack[NewOrderJobResultBody]): 必填参数为 job_id。按 NewOrderJobResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98892
+        Returns:
+            NewOrderJobResultResponse: 包含 status、order_id、fail_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98892
         """
         return self._request(
             "POST",
@@ -491,16 +535,18 @@ class LicenseAPI(WorkAPI):
     def pay_job_result(
         self, **fields: Unpack[PayJobResultBody]
     ) -> PayJobResultResponse:
-        """接口英文名：pay_job_result
+        """接口英文名：pay_job_result.
 
         该接口用于获取订单支付结果。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[PayJobResultBody]
-        :returns: PayJobResultResponse 对象，保留微信返回的业务字段。
-        :rtype: PayJobResultResponse
+        Args:
+            **fields (Unpack[PayJobResultBody]): 必填参数为 job_id。按 PayJobResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99415
+        Returns:
+            PayJobResultResponse: 包含 status、pay_job_result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99415
         """
         return self._request(
             "POST",
@@ -513,16 +559,18 @@ class LicenseAPI(WorkAPI):
     def set_auto_active_status(
         self, **fields: Unpack[SetAutoActiveStatusBody]
     ) -> StatusResponse:
-        """接口英文名：set_auto_active_status
+        """接口英文名：set_auto_active_status.
 
         该接口用于设置企业的许可自动激活状态。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetAutoActiveStatusBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetAutoActiveStatusBody]): 必填参数为 corp_id、auto_active_status。按 SetAutoActiveStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95873
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95873
         """
         return self._request(
             "POST",
@@ -535,16 +583,18 @@ class LicenseAPI(WorkAPI):
     def submit_new_order_job(
         self, **fields: Unpack[SubmitNewOrderJobBody]
     ) -> StatusResponse:
-        """接口英文名：submit_new_order_job
+        """接口英文名：submit_new_order_job.
 
         该接口用于提交多企业新购订单。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SubmitNewOrderJobBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SubmitNewOrderJobBody]): 必填参数为 job_id、buyer_user_id。按 SubmitNewOrderJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98892
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98892
         """
         return self._request(
             "POST",
@@ -557,16 +607,18 @@ class LicenseAPI(WorkAPI):
     def submit_order_job(
         self, **fields: Unpack[SubmitOrderJobBody]
     ) -> SubmitOrderJobResponse:
-        """接口英文名：submit_order_job
+        """接口英文名：submit_order_job.
 
         该接口用于提交续期订单。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SubmitOrderJobBody]
-        :returns: SubmitOrderJobResponse 对象，保留微信返回的业务字段。
-        :rtype: SubmitOrderJobResponse
+        Args:
+            **fields (Unpack[SubmitOrderJobBody]): 必填参数为 job_id、buyer_user_id、account_duration。按 SubmitOrderJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95646
+        Returns:
+            SubmitOrderJobResponse: 包含 order_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95646
         """
         return self._request(
             "POST",
@@ -579,16 +631,18 @@ class LicenseAPI(WorkAPI):
     def submit_pay_job(
         self, **fields: Unpack[SubmitPayJobBody]
     ) -> SubmitPayJobResponse:
-        """接口英文名：submit_pay_job
+        """接口英文名：submit_pay_job.
 
         该接口用于提交余额支付订单任务。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SubmitPayJobBody]
-        :returns: SubmitPayJobResponse 对象，保留微信返回的业务字段。
-        :rtype: SubmitPayJobResponse
+        Args:
+            **fields (Unpack[SubmitPayJobBody]): 必填参数为 payer_user_id、order_id。按 SubmitPayJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99415
+        Returns:
+            SubmitPayJobResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99415
         """
         return self._request(
             "POST",
@@ -601,16 +655,18 @@ class LicenseAPI(WorkAPI):
     def support_policy_query(
         self, **fields: Unpack[SupportPolicyQueryBody]
     ) -> SupportPolicyQueryResponse:
-        """接口英文名：support_policy_query
+        """接口英文名：support_policy_query.
 
         该接口用于民生优惠条件查询。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SupportPolicyQueryBody]
-        :returns: SupportPolicyQueryResponse 对象，保留微信返回的业务字段。
-        :rtype: SupportPolicyQueryResponse
+        Args:
+            **fields (Unpack[SupportPolicyQueryBody]): 必填参数为 corp_id。按 SupportPolicyQueryBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96515
+        Returns:
+            SupportPolicyQueryResponse: 包含 query_result、unsatisfied_reason。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96515
         """
         return self._request(
             "POST",

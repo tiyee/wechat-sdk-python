@@ -1,3 +1,5 @@
+"""微信小店供货类目的数据模型."""
+
 from typing import List, Optional
 
 from pydantic import Field
@@ -53,6 +55,27 @@ CancelAuditCategoryRequest = category.CancelAuditCategoryRequest
 
 
 class GetCategoryDetailAttr(BaseResponse):
+    """属性信息.
+
+    Attributes:
+        shop_no_shipment: 是否支持虚拟发货。
+        access_permit_required: 是否定向准入。
+        pre_sale: 是否支持预售。
+        seven_day_return: 是否必须支持7天无理由退货。
+        brand_list: 定准类目品牌。
+        deposit: 类目关联的保证金，单位分。
+        product_attr_list: 产品属性，建议使用最新接口获取类目下商品发布规则。
+        sale_attr_list: 销售属性，建议使用最新接口获取类目下商品发布规则。
+        transaction_fee_info: 交易费信息。协议字段为 transactionfee_info。
+        coupon_rule: 折扣规则。
+        floor_price: 价格下限，单位分，商品售价不可低于此价格。
+        confirm_receipt_days: 收货时间选项。
+        is_limit_brand: 是否品牌定向准入，即该类目一定要有品牌。
+        product_requirement: 商品编辑要求。
+        size_chart: 尺码表。
+        is_confidence_require_bad_must_pay: 放心买必须打开坏损包赔。
+    """
+
     shop_no_shipment: Optional[bool] = Field(None, description="是否支持虚拟发货")
     access_permit_required: Optional[bool] = Field(None, description="是否定向准入")
     pre_sale: Optional[bool] = Field(None, description="是否支持预售")
@@ -96,6 +119,14 @@ class GetCategoryDetailAttr(BaseResponse):
 
 
 class GetCategoryDetailResponse(BaseResponse):
+    """获取类目信息的响应数据.
+
+    Attributes:
+        info: 类目信息。
+        attr: 属性信息。
+        product_qua_list: 资质信息。
+    """
+
     info: Optional[GetCategoryDetailInfo] = Field(None, description="类目信息")
     attr: Optional[GetCategoryDetailAttr] = Field(None, description="属性信息")
     product_qua_list: Optional[list[GetAllCategoryCatsV2CatAndQuaProductQuaList]] = (
@@ -106,11 +137,26 @@ class GetCategoryDetailResponse(BaseResponse):
 class GetCategoryRelationDetailAuditInfoLicenseGroupListLicenseLicenseFieldList(
     BaseResponse
 ):
+    """证照填写字段条目.
+
+    Attributes:
+        key: 证照填写字段 key。
+        value: 证照填写字段 value。
+    """
+
     key: Optional[str] = Field(None, description="证照填写字段 key")
     value: Optional[str] = Field(None, description="证照填写字段 value")
 
 
 class GetCategoryRelationDetailAuditInfoLicenseGroupListLicense(BaseResponse):
+    """证照详情.
+
+    Attributes:
+        license_id: 证照 ID。
+        file_id_list: 证照材料。
+        license_field_list: 证照填写字段列表。
+    """
+
     license_id: Optional[int] = Field(None, description="证照 ID")
     file_id_list: Optional[list[str]] = Field(None, description="证照材料")
     license_field_list: Optional[
@@ -119,6 +165,13 @@ class GetCategoryRelationDetailAuditInfoLicenseGroupListLicense(BaseResponse):
 
 
 class GetCategoryRelationDetailAuditInfoLicenseGroupList(BaseResponse):
+    """证照信息条目.
+
+    Attributes:
+        license_group_id: 证照组 ID。
+        license: 证照详情。
+    """
+
     license_group_id: Optional[int] = Field(None, description="证照组 ID")
     license: Optional[GetCategoryRelationDetailAuditInfoLicenseGroupListLicense] = (
         Field(None, description="证照详情")
@@ -126,6 +179,26 @@ class GetCategoryRelationDetailAuditInfoLicenseGroupList(BaseResponse):
 
 
 class GetCategoryRelationDetailAuditInfo(BaseResponse):
+    """审核材料的字段.
+
+    Attributes:
+        level3: 类目 ID。
+        certificate: 资质资料。
+        brand_list: 品牌列表。
+        baobei_han: 报备函。协议字段为 baobeihan。
+        jingying_zhengming: 经营证明。协议字段为 jingyingzhengming。
+        jingying_pingtai: 经营平台。协议字段为 jingyingpingtai。
+        zhanghao_mingcheng: 帐号名称。协议字段为 zhanghaomingcheng。
+        ruzhu_zhizhi: 入驻证明。协议字段为 ruzhuzhizhi。
+        daihuo_koubei: 带货口碑。协议字段为 daihuokoubei。
+        jingying_liushui: 经营流水。协议字段为 jingyingliushui。
+        buchong_cailiao: 补充材料。协议字段为 buchongcailiao。
+        license_group_list: 证照信息。
+        commitment_letter_list: 承诺函。
+        account_link: 账号链接。
+        is_new_apply_cat: 是否为新版证照组申请流程。
+    """
+
     level3: Optional[JSONNumber] = Field(None, description="类目 ID")
     certificate: Optional[list[str]] = Field(None, description="资质资料")
     brand_list: Optional[list[GetCategoryDetailAttrBrandList]] = Field(
@@ -168,6 +241,18 @@ class GetCategoryRelationDetailAuditInfo(BaseResponse):
 
 
 class GetCategoryRelationDetailResponse(BaseResponse):
+    """获取店铺的类目权限详情的响应数据.
+
+    Attributes:
+        category_id: 类目 ID。
+        status: 类目状态。1=生效中，2=已失效。
+        uneffective_reason: 失效原因。
+        audit_info: 审核材料。
+        effective_time: 生效时间。
+        uneffective_time: 失效时间。
+        qua_id: 类目资质 ID。
+    """
+
     category_id: Optional[int] = Field(None, description="类目 ID")
     status: Optional[int] = Field(None, description="类目状态。1=生效中，2=已失效")
     uneffective_reason: Optional[str] = Field(None, description="失效原因")
@@ -180,6 +265,27 @@ class GetCategoryRelationDetailResponse(BaseResponse):
 
 
 class GetBizCatFlowListListAuditInfo(BaseResponse):
+    """审核材料的字段.
+
+    Attributes:
+        level3: 类目id。
+        certificate: 资质资料。
+        brand_list: 品牌列表。
+        baobei_han: 报备函。协议字段为 baobeihan。
+        jingying_zhengming: 经营证明。协议字段为 jingyingzhengming。
+        jingying_pingtai: 经营平台。协议字段为 jingyingpingtai。
+        zhanghao_mingcheng: 帐号名称。协议字段为 zhanghaomingcheng。
+        ruzhu_zhizhi: 入驻证明。协议字段为 ruzhuzhizhi。
+        daihuo_koubei: 带货口碑。协议字段为 daihuokoubei。
+        jingying_liushui: 营流水。协议字段为 jingyingliushui。
+        buchong_cailiao: 补充材料。协议字段为 buchongcailiao。
+        license_group_list: 证照信息。
+        commitment_letter_list: 承诺函。
+        account_link: 账号链接。
+        is_new_apply_cat: 是否为新版证照组申请流程。
+        cats_v2: 商品类目信息。
+    """
+
     level3: Optional[JSONNumber] = Field(None, description="类目id")
     certificate: Optional[list[JSONValue]] = Field(None, description="资质资料")
     brand_list: Optional[list[GetCategoryDetailAttrBrandList]] = Field(
@@ -223,6 +329,20 @@ class GetBizCatFlowListListAuditInfo(BaseResponse):
 
 
 class GetBizCatFlowListList(BaseResponse):
+    """结果条目.
+
+    Attributes:
+        cat_id: 类目id。
+        status: 审核单状态，1审核中，2审核驳回，3审核成功，4取消审核单。
+        audit_id: 审核单id。
+        qua_id: 资质id。
+        create_time: 创建时间。
+        update_time: 更新时间。
+        audit_info: 审核材料。
+        audit_time: 审核时间。
+        audit_reason: 驳回原因。
+    """
+
     cat_id: Optional[int] = Field(None, description="类目id")
     status: Optional[int] = Field(
         None, description="审核单状态，1审核中，2审核驳回，3审核成功，4取消审核单"
@@ -239,10 +359,30 @@ class GetBizCatFlowListList(BaseResponse):
 
 
 class GetBizCatFlowListResponse(BaseResponse):
+    """获取店铺的类目审核单列表的响应数据.
+
+    Attributes:
+        list: 结果列表。
+    """
+
     list: Optional[List[GetBizCatFlowListList]] = Field(None, description="结果列表")
 
 
 class GetBizCatFlowDetailInfo(BaseResponse):
+    """类目审核单详情.
+
+    Attributes:
+        cat_id: 类目id。
+        status: 审核单状态，1审核中，2审核驳回，3审核成功，4取消审核单。
+        audit_id: 审核单id。
+        qua_id: 资质id。
+        create_time: 创建时间。
+        update_time: 更新时间。
+        audit_info: 审核材料。
+        audit_time: 审核时间。
+        audit_reason: 驳回原因。
+    """
+
     cat_id: Optional[int] = Field(None, description="类目id")
     status: Optional[int] = Field(
         None, description="审核单状态，1审核中，2审核驳回，3审核成功，4取消审核单"
@@ -259,4 +399,10 @@ class GetBizCatFlowDetailInfo(BaseResponse):
 
 
 class GetBizCatFlowDetailResponse(BaseResponse):
+    """获取店铺的类目审核单详情的响应数据.
+
+    Attributes:
+        info: 类目审核单详情。
+    """
+
     info: Optional[GetBizCatFlowDetailInfo] = Field(None, description="类目审核单详情")

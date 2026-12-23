@@ -1,3 +1,5 @@
+"""企业微信办公审批接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -13,20 +15,21 @@ from .. import WorkAPI
 
 
 class ApprovalAPI(WorkAPI):
+    """企业微信办公审批接口."""
+
     def copy_template(self, **fields: Unpack[CopyTemplateBody]) -> CopyTemplateResponse:
-        """接口英文名：copytemplate
+        """接口英文名：copytemplate.
 
         该接口用于复制/更新模板到企业。
 
-        :param fields: 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
-        :type fields: Unpack[CopyTemplateBody]
+        Args:
+            **fields (Unpack[CopyTemplateBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
-        自建应用、代开发应用暂不支持此接口。
+        Returns:
+            CopyTemplateResponse: 包含 template_id。
 
-        :returns: CopyTemplateResponse 对象，保留微信返回的业务字段。
-        :rtype: CopyTemplateResponse
-
-        https://developer.work.weixin.qq.com/document/path/92630
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/92630
         """
         return self._request(
             "POST",
@@ -39,18 +42,20 @@ class ApprovalAPI(WorkAPI):
     def create_template(
         self, **fields: Unpack[CreateTemplateBody]
     ) -> CreateTemplateResponse:
-        """接口英文名：create_template
+        """接口英文名：create_template.
 
         该接口用于创建审批模板。
 
         第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CreateTemplateBody]
-        :returns: CreateTemplateResponse 对象，保留微信返回的业务字段。
-        :rtype: CreateTemplateResponse
+        Args:
+            **fields (Unpack[CreateTemplateBody]): 必填参数为 template_name、template_content。按 CreateTemplateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97437
+        Returns:
+            CreateTemplateResponse: 包含 template_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97437
         """
         return self._request(
             "POST",
@@ -61,18 +66,20 @@ class ApprovalAPI(WorkAPI):
         )
 
     def update_template(self, **fields: Unpack[UpdateTemplateBody]) -> StatusResponse:
-        """接口英文名：update_template
+        """接口英文名：update_template.
 
         该接口用于更新审批模板。
 
         第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UpdateTemplateBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[UpdateTemplateBody]): 必填参数为 template_id、template_name、template_content。按 UpdateTemplateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/97438
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/97438
         """
         return self._request(
             "POST",

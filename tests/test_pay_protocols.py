@@ -333,11 +333,12 @@ def test_v2_contract(entry, path, cert, params, omitted):
             cert_http_client=mtls,
         ) as client:
             method = bind_route(client, entry)
-            assert method.__doc__.splitlines()[0] == "接口英文名：" + (
+            identifier = (
                 "get_wxpayface_authinfo"
                 if entry.startswith("face.")
                 else "POST " + path
             )
+            assert method.__doc__.splitlines()[0] == f"接口英文名：{identifier}."
             result = method(**params)
             if ".download" in entry:
                 assert result == b"date,amount\n"

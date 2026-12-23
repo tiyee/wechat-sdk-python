@@ -1,3 +1,5 @@
+"""小程序 B2B 支付门店助手接口."""
+
 from typing import Any, List, Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -16,41 +18,44 @@ from ...models.b2b.store_assistant import (
 
 
 class StoreAssistantAPI(MiniAppAPI):
+    """小程序 B2B 支付门店助手接口."""
+
     @validate_request
     def batch_create_retail(
         self, retail_info_list: List[JSON]
     ) -> BatchCreateRetailResponse:
-        """接口英文名：batchcreateretail
+        """接口英文名：batchcreateretail.
 
         该接口用于预录入门店信息。
 
-        :param retail_info_list: 门店信息列表。
-            每个元素使用以下字段。
+        Args:
+            retail_info_list (List[JSON]): 门店信息列表。
+                每个元素使用以下字段。
 
-            - mobile_phone（str，手机号）
-            - retail_name（str，门店名称）
-            - retail_type（str，一级门店类型）
-            - sub_retail_type（str，二级门店类型）
-            - address_province（str，门店地址，省）
-            - address_city（str，门店地址，市）
-            - address_region（str，门店地址，区县）
-            - address_street（str，门店地址，街道详细地址）
-            - registration_number（str，营业执照注册号）
-            - biz_name（str，企业名称）
-            - corporation_name（str，法人姓名）
-            - latitude（数值，纬度）
-            - longitude（数值，经度）
-            - business_type（列表，一级主营商品）
-            - other_business_type（str，二级主营商品）
+                - mobile_phone（str，手机号）
+                - retail_name（str，门店名称）
+                - retail_type（str，一级门店类型）
+                - sub_retail_type（str，二级门店类型）
+                - address_province（str，门店地址，省）
+                - address_city（str，门店地址，市）
+                - address_region（str，门店地址，区县）
+                - address_street（str，门店地址，街道详细地址）
+                - registration_number（str，营业执照注册号）
+                - biz_name（str，企业名称）
+                - corporation_name（str，法人姓名）
+                - latitude（数值，纬度）
+                - longitude（数值，经度）
+                - business_type（列表，一级主营商品）
+                - other_business_type（str，二级主营商品）
 
-        :type retail_info_list: List[JSON]
-        :returns: BatchCreateRetailResponse 对象，包含 num_success、num_failure、failure_record_list。
-        :rtype: BatchCreateRetailResponse
+        Returns:
+            BatchCreateRetailResponse: 包含 num_success、num_failure、failure_record_list。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_batchcreateretail.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_batchcreateretail.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_batchcreateretail.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_batchcreateretail.md
         """
         return self._request(
             "POST",
@@ -69,21 +74,22 @@ class StoreAssistantAPI(MiniAppAPI):
         open_id: Optional[str] = None,
         mobile_phone: Optional[str] = None,
     ) -> GetRetailInfoResponse:
-        """接口英文名：getRetailInfo
+        """接口英文名：getRetailInfo.
 
         该接口用于门店信息查询。
 
-        :param open_id: 门店管理员/员工 openid。与手机号二选一，若都填写，优先使用 openid。
-        :type open_id: Optional[str]
-        :param mobile_phone: 手机号。
-        :type mobile_phone: Optional[str]
-        :returns: GetRetailInfoResponse 对象，包含 mobile_phone、retail_type、sub_retail_type、retail_address 等字段。
-        :rtype: GetRetailInfoResponse
+        Args:
+            open_id (Optional[str]): 门店管理员/员工 openid。与手机号二选一，若都填写，优先使用 openid。
+            mobile_phone (Optional[str]): 手机号。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailinfo.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailinfo.md
+        Returns:
+            GetRetailInfoResponse: 包含 mobile_phone、retail_type、sub_retail_type、retail_address 等字段。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailinfo.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailinfo.md
         """
         return self._request(
             "POST",
@@ -98,21 +104,22 @@ class StoreAssistantAPI(MiniAppAPI):
     def get_retail_open_id_list(
         self, limit: int, page_context: str
     ) -> GetRetailOpenIDListResponse:
-        """接口英文名：getRetailOpenidList
+        """接口英文名：getRetailOpenidList.
 
         该接口用于全量授权门店查询。
 
-        :param limit: 分页拉取最大返回结果数。
-        :type limit: int
-        :param page_context: 分页上下文。
-        :type page_context: str
-        :returns: GetRetailOpenIDListResponse 对象，包含 open_id_list、page_context。
-        :rtype: GetRetailOpenIDListResponse
+        Args:
+            limit (int): 分页拉取最大返回结果数。
+            page_context (str): 分页上下文。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailopenidlist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailopenidlist.md
+        Returns:
+            GetRetailOpenIDListResponse: 包含 open_id_list、page_context。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailopenidlist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_getretailopenidlist.md
         """
         return self._request(
             "POST",
@@ -135,33 +142,28 @@ class StoreAssistantAPI(MiniAppAPI):
         contact_phone: str,
         contact_email: str,
     ) -> StatusResponse:
-        """接口英文名：retailBusinessApply
+        """接口英文名：retailBusinessApply.
 
         该接口用于提交小程序 B2B 门店助手功能的开通申请。
 
-        :param goods_type_list: 主营商品类型。
-        :type goods_type_list: List[Any]
-        :param goods_sale_list: 主要线下销售渠道。
-        :type goods_sale_list: List[Any]
-        :param cover_num: 门店覆盖数。
-        :type cover_num: str
-        :param service_list: 所需服务类型。
-        :type service_list: List[Any]
-        :param description: 小程序方案概述。
-        :type description: str
-        :param contact_name: 联系人姓名。
-        :type contact_name: str
-        :param contact_phone: 联系人手机号。
-        :type contact_phone: str
-        :param contact_email: 联系人邮箱。
-        :type contact_email: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            goods_type_list (List[Any]): 主营商品类型。
+            goods_sale_list (List[Any]): 主要线下销售渠道。
+            cover_num (str): 门店覆盖数。
+            service_list (List[Any]): 所需服务类型。
+            description (str): 小程序方案概述。
+            contact_name (str): 联系人姓名。
+            contact_phone (str): 联系人手机号。
+            contact_email (str): 联系人邮箱。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_retailbusinessapply.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_retailbusinessapply.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_retailbusinessapply.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/B2b/store_assistant/api_retailbusinessapply.md
         """
         return self._request(
             "POST",

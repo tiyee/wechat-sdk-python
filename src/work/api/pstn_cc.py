@@ -1,3 +1,5 @@
+"""企业微信电话客服接口."""
+
 from typing_extensions import Unpack
 
 from ...core.responses import response_parser
@@ -11,19 +13,23 @@ from . import WorkAPI
 
 
 class PstnCcAPI(WorkAPI):
+    """企业微信电话客服接口."""
+
     def call(self, **fields: Unpack[CallBody]) -> CallResponse:
-        """接口英文名：call
+        """接口英文名：call.
 
         该接口用于发起语音电话。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[CallBody]
-        :returns: CallResponse 对象，保留微信返回的业务字段。
-        :rtype: CallResponse
+        Args:
+            **fields (Unpack[CallBody]): 必填参数为 callee_user_id。按 CallBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91627
+        Returns:
+            CallResponse: 包含 states。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91627
         """
         return self._request(
             "POST",
@@ -34,18 +40,20 @@ class PstnCcAPI(WorkAPI):
         )
 
     def get_states(self, **fields: Unpack[GetStatesBody]) -> GetStatesResponse:
-        """接口英文名：getstates
+        """接口英文名：getstates.
 
         该接口用于获取接听状态。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetStatesBody]
-        :returns: GetStatesResponse 对象，保留微信返回的业务字段。
-        :rtype: GetStatesResponse
+        Args:
+            **fields (Unpack[GetStatesBody]): 必填参数为 callee_user_id、call_id。按 GetStatesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/91628
+        Returns:
+            GetStatesResponse: 包含 is_talked、call_time、talk_time、reason。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/91628
         """
         return self._request(
             "POST",

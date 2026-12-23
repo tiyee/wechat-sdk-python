@@ -1,4 +1,6 @@
 # Generated from src/miniapp/api/qr_code_link/url_scheme.py by tools/generate_aio_api.py.
+"""小程序链接与二维码 URL 跳转接口."""
+
 from typing import Optional
 
 from ....core.request import JSON, validate_request
@@ -15,6 +17,8 @@ from .._base import MiniAppAPI
 
 
 class UrlSchemeAPI(MiniAppAPI):
+    """小程序链接与二维码 URL 跳转接口."""
+
     @validate_request
     async def generate_nfc_scheme(
         self,
@@ -23,28 +27,27 @@ class UrlSchemeAPI(MiniAppAPI):
         jump_wxa: Optional[JSON] = None,
         sn: Optional[str] = None,
     ) -> GenerateNfcSchemeResponse:
-        """接口英文名：generateNFCScheme
+        """接口英文名：generateNFCScheme.
 
         该接口用于获取NFC的小程序scheme。
 
-        :param model_id: scheme对应的设备model_id。
-        :type model_id: str
-        :param jump_wxa: 跳转到的目标小程序信息。
+        Args:
+            model_id (str): scheme对应的设备model_id。
+            jump_wxa (Optional[JSON]): 跳转到的目标小程序信息。
 
-            - path（str）
-            - query（str）
-            - env_version（str，要打开的小程序版本）
+                - path（str）
+                - query（str）
+                - env_version（str，要打开的小程序版本）
+            sn (Optional[str]): scheme对应的设备sn，仅一机一码时填写。
 
-        :type jump_wxa: Optional[JSON]
-        :param sn: scheme对应的设备sn，仅一机一码时填写。
-        :type sn: Optional[str]
-        :returns: GenerateNfcSchemeResponse 对象中的 open_link 表示生成的小程序 scheme 码。
-        :rtype: GenerateNfcSchemeResponse
+        Returns:
+            GenerateNfcSchemeResponse: open_link 表示生成的小程序 scheme 码。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_generatenfcscheme.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_generatenfcscheme.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_generatenfcscheme.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_generatenfcscheme.md
         """
         return await self._arequest(
             "POST",
@@ -65,32 +68,29 @@ class UrlSchemeAPI(MiniAppAPI):
         expire_interval: Optional[int] = None,
         is_expire: Optional[bool] = None,
     ) -> GenerateSchemeResponse:
-        """接口英文名：generateScheme
+        """接口英文名：generateScheme.
 
         该接口用于获取加密scheme码。
 
-        :param jump_wxa: 跳转到的目标小程序信息。
+        Args:
+            jump_wxa (Optional[JSON]): 跳转到的目标小程序信息。
 
-            - path（str）
-            - query（str）
-            - env_version（str，默认值"release"）
+                - path（str）
+                - query（str）
+                - env_version（str，默认值"release"）
+            expire_time (Optional[int]): 到期失效的 scheme 码的失效时间，为 Unix 时间戳。
+            expire_type (Optional[int]): 默认值0，到期失效的 scheme 码失效类型，失效时间：0，失效间隔天数：1。
+            expire_interval (Optional[int]): 到期失效的 scheme 码的失效间隔天数。
+            is_expire (Optional[bool]): 是否设置链接的失效时间。
 
-        :type jump_wxa: Optional[JSON]
-        :param expire_time: 到期失效的 scheme 码的失效时间，为 Unix 时间戳。
-        :type expire_time: Optional[int]
-        :param expire_type: 默认值0，到期失效的 scheme 码失效类型，失效时间：0，失效间隔天数：1。
-        :type expire_type: Optional[int]
-        :param expire_interval: 到期失效的 scheme 码的失效间隔天数。
-        :type expire_interval: Optional[int]
-        :param is_expire: 是否设置链接的失效时间。
-        :type is_expire: Optional[bool]
-        :returns: GenerateSchemeResponse 对象中的 open_link 表示生成的小程序 scheme 码。
-        :rtype: GenerateSchemeResponse
+        Returns:
+            GenerateSchemeResponse: open_link 表示生成的小程序 scheme 码。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_generatescheme.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_generatescheme.md
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_generatescheme.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_generatescheme.md
         """
         return await self._arequest(
             "POST",
@@ -112,21 +112,22 @@ class UrlSchemeAPI(MiniAppAPI):
         scheme: Optional[str] = None,
         query_type: Optional[int] = None,
     ) -> QuerySchemeResponse:
-        """接口英文名：queryScheme
+        """接口英文名：queryScheme.
 
         该接口用于查询scheme码。
 
-        :param scheme: 小程序 scheme 码。
-        :type scheme: Optional[str]
-        :param query_type: 查询类型。
-        :type query_type: Optional[int]
-        :returns: QuerySchemeResponse 对象，包含 scheme_info、quota_info。
-        :rtype: QuerySchemeResponse
+        Args:
+            scheme (Optional[str]): 小程序 scheme 码。
+            query_type (Optional[int]): 查询类型。
 
-        适用账号：小程序、小游戏。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_queryscheme.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_queryscheme.md
+        Returns:
+            QuerySchemeResponse: 包含 scheme_info、quota_info。
+
+        Notes:
+            适用账号：小程序、小游戏。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_queryscheme.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/qrcode-link/url-scheme/api_queryscheme.md
         """
         return await self._arequest(
             "POST",

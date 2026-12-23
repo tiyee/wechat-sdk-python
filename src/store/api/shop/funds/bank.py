@@ -1,3 +1,5 @@
+"""微信小店资金管理银行接口."""
+
 from typing import Optional
 
 from .....core.request import validate_request
@@ -17,18 +19,22 @@ from ..._api import StoreAPI
 
 
 class BankAPI(StoreAPI):
+    """微信小店资金管理银行接口."""
+
     @validate_request
     def ec_get_bank_by_num(self, *, account_number: str) -> EcGetBankByNumResponse:
-        """接口英文名：ecgetbankbynum
+        """接口英文名：ecgetbankbynum.
 
         该接口用于根据卡号查银行信息。
 
-        :param account_number: 银行卡号。
-        :type account_number: str
-        :returns: EcGetBankByNumResponse 对象，包含 data、total_count。
-        :rtype: EcGetBankByNumResponse
+        Args:
+            account_number (str): 银行卡号。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetbankbynum.md
+        Returns:
+            EcGetBankByNumResponse: 包含 data、total_count。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetbankbynum.md
         """
         return self._request(
             "POST",
@@ -46,22 +52,21 @@ class BankAPI(StoreAPI):
         key_words: Optional[str] = None,
         bank_type: Optional[int] = 2,
     ) -> EcGetBankListResponse:
-        """接口英文名：ecgetbanklist
+        """接口英文名：ecgetbanklist.
 
         该接口用于搜索银行列表。
 
-        :param offset: 偏移量。
-        :type offset: Optional[int]
-        :param limit: 每页数据大小。
-        :type limit: Optional[int]
-        :param key_words: 银行关键字。
-        :type key_words: Optional[str]
-        :param bank_type: 银行类型(1:对私银行,2:对公银行; 默认对公)。
-        :type bank_type: Optional[int]
-        :returns: EcGetBankListResponse 对象，业务结果位于 data，其中的字段有 bank_code、bank_id、bank_name。
-        :rtype: EcGetBankListResponse
+        Args:
+            offset (Optional[int]): 偏移量。
+            limit (Optional[int]): 每页数据大小。
+            key_words (Optional[str]): 银行关键字。
+            bank_type (Optional[int]): 银行类型(1:对私银行,2:对公银行; 默认对公)。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetbanklist.md
+        Returns:
+            EcGetBankListResponse: 业务结果位于 data，其中的字段有 bank_code、bank_id、bank_name。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetbanklist.md
         """
         return self._request(
             "POST",
@@ -74,16 +79,18 @@ class BankAPI(StoreAPI):
 
     @validate_request
     def ec_get_city(self, *, province_code: int) -> EcGetCityResponse:
-        """接口英文名：ecgetcity
+        """接口英文名：ecgetcity.
 
         该接口用于查询城市列表。
 
-        :param province_code: 省份编码。
-        :type province_code: int
-        :returns: EcGetCityResponse 对象，包含 data、total_count。
-        :rtype: EcGetCityResponse
+        Args:
+            province_code (int): 省份编码。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetcity.md
+        Returns:
+            EcGetCityResponse: 包含 data、total_count。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetcity.md
         """
         return self._request(
             "POST",
@@ -94,14 +101,15 @@ class BankAPI(StoreAPI):
 
     @validate_request
     def ec_get_province(self) -> EcGetProvinceResponse:
-        """接口英文名：ecgetprovince
+        """接口英文名：ecgetprovince.
 
         该接口用于查询大陆银行省份列表。
 
-        :returns: EcGetProvinceResponse 对象，包含 data、total_count。
-        :rtype: EcGetProvinceResponse
+        Returns:
+            EcGetProvinceResponse: 包含 data、total_count。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetprovince.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetprovince.md
         """
         return self._request(
             "POST",
@@ -118,22 +126,21 @@ class BankAPI(StoreAPI):
         offset: Optional[int] = None,
         limit: Optional[int] = None,
     ) -> EcGetSubBranchResponse:
-        """接口英文名：ecgetsubbranch
+        """接口英文名：ecgetsubbranch.
 
         该接口用于查询支行列表。
 
-        :param bank_code: 银行编码,通过查询银行信息或者搜索银行信息获取。
-        :type bank_code: str
-        :param city_code: 城市编号,通过查询城市列表获取。
-        :type city_code: int
-        :param offset: 偏移量。
-        :type offset: Optional[int]
-        :param limit: 限制个数。
-        :type limit: Optional[int]
-        :returns: EcGetSubBranchResponse 对象，包含 data、total_count、count、account_bank_code 等字段。
-        :rtype: EcGetSubBranchResponse
+        Args:
+            bank_code (str): 银行编码,通过查询银行信息或者搜索银行信息获取。
+            city_code (int): 城市编号,通过查询城市列表获取。
+            offset (Optional[int]): 偏移量。
+            limit (Optional[int]): 限制个数。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetsubbranch.md
+        Returns:
+            EcGetSubBranchResponse: 包含 data、total_count、count、account_bank_code 等字段。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/funds/bank/api_ecgetsubbranch.md
         """
         return self._request(
             "POST",

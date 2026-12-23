@@ -27,11 +27,23 @@ class TokenStore(Protocol):
     """Credential stores implement get and set and control expiry and persistence."""
 
     def get(self, key: str) -> Optional[str]:
-        """Return a stored value or None."""
+        """Return a stored value or None.
+
+        Args:
+            key (str): 键名。
+
+        Returns:
+            Optional[str]: 有效的凭据字符串，未找到时为 None。
+        """
         ...
 
     def set(self, key: str, value: str) -> None:
-        """Save a value."""
+        """Save a value.
+
+        Args:
+            key (str): 键名。
+            value (str): 存储的凭据字符串。
+        """
         ...
 
 
@@ -39,12 +51,14 @@ class MemoryTokenStore:
     """Thread-safe process-local storage with optional per-key expiration."""
 
     def __init__(self) -> None:
+        """创建空的进程内凭据缓存和过期队列."""
         self._values: Dict[str, str] = {}
         self._deadlines: dict[str, float] = {}
         self._expirations: list[tuple[float, str]] = []
         self._lock = Lock()
 
     def _expire(self) -> None:
+        """清理已经过期的凭据."""
         if not self._expirations:
             return
         now = time()
@@ -54,18 +68,38 @@ class MemoryTokenStore:
                 del self._values[key], self._deadlines[key]
 
     def get(self, key: str) -> Optional[str]:
+        """读取指定键对应的有效凭据.
+
+        Args:
+            key (str): 键名。
+
+        Returns:
+            Optional[str]: 有效的凭据字符串，未找到时为 None。
+        """
         with self._lock:
             self._expire()
             return self._values.get(key)
 
     def set(self, key: str, value: str) -> None:
+        """保存凭据并移除原有过期限制.
+
+        Args:
+            key (str): 键名。
+            value (str): 存储的凭据字符串。
+        """
         with self._lock:
             self._expire()
             self._deadlines.pop(key, None)
             self._values[key] = value
 
     def set_with_expiry(self, key: str, value: str, expires_at: float) -> None:
-        """Store a value until the given Unix timestamp."""
+        """Store a value until the given Unix timestamp.
+
+        Args:
+            key (str): 键名。
+            value (str): 存储的凭据字符串。
+            expires_at (float): 过期时刻的 Unix 时间戳。
+        """
         if not isfinite(expires_at):
             raise ValueError("expires_at must be a finite Unix timestamp")
         with self._lock:
@@ -75,7 +109,12 @@ class MemoryTokenStore:
             self._expire()
 
     def discard_if_equal(self, key: str, value: str) -> None:
-        """Remove the rejected credential only if it is still current."""
+        """Remove the rejected credential only if it is still current.
+
+        Args:
+            key (str): 键名。
+            value (str): 存储的凭据字符串。
+        """
         with self._lock:
             if self._values.get(key) == value:
                 del self._values[key]
@@ -83,6 +122,14 @@ class MemoryTokenStore:
 
 
 def _cached_access_token(client: "ClientSession") -> Optional[str]:
+    """读取仍在有效期内的账号访问凭据.
+
+    Args:
+        client ('ClientSession'): 绑定的客户端实例。
+
+    Returns:
+        Optional[str]: 有效的缓存凭据，缓存未命中时为 None。
+    """
     store = client.token_store
     assert store is not None
     external = store.get("access_token")
@@ -104,6 +151,13 @@ def _cached_access_token(client: "ClientSession") -> Optional[str]:
 
 
 def _store_access_token(client, data: AccessTokenResponse, now: float) -> None:
+    """保存账号访问凭据和过期信息.
+
+    Args:
+        client: 绑定的客户端实例。
+        data (AccessTokenResponse): 待处理的数据。
+        now (float): 当前 Unix 时间戳。
+    """
     key = f"stable_access_token:{client.app_id}"
     token = data.access_token
     ttl = data.expires_in
@@ -114,7 +168,17 @@ def _store_access_token(client, data: AccessTokenResponse, now: float) -> None:
 
 
 def _token_params(url: httpx.URL, options: dict, http_client, inject: bool):
-    """Merge parameters and return them only when an SDK token should be injected."""
+    """Merge parameters and return them only when an SDK token should be injected.
+
+    Args:
+        url (httpx.URL): 请求地址。
+        options (dict): 传递给下层调用的选项。
+        http_client: 执行请求的 HTTP 客户端。
+        inject (bool): 是否自动注入访问凭据。
+
+    Returns:
+        需注入凭据的查询参数，无需注入时为 None。
+    """
     params = url.params.merge(options.get("params") or {})
     if url.query:
         options["params"] = params
@@ -135,7 +199,18 @@ def add_access_token(
     *,
     inject: bool = True,
 ) -> Optional[str]:
-    """Merge path and call parameters, returning the SDK-injected token if any."""
+    """Merge path and call parameters, returning the SDK-injected token if any.
+
+    Args:
+        client ('ClientSession'): 绑定的客户端实例。
+        url (httpx.URL): 请求地址。
+        options (dict): 传递给下层调用的选项。
+        fetch (Optional[Callable[[], str]]): 获取新凭据的函数。
+        inject (bool): 是否自动注入访问凭据。
+
+    Returns:
+        Optional[str]: 注入的访问凭据，未注入时为 None。
+    """
     params = _token_params(url, options, client._client, inject)
     if params is None:
         return None

@@ -1,3 +1,5 @@
+"""微信小店供货商品接口."""
+
 from typing import Any, List, Optional
 
 from .....core.request import JSON, renamed_keywords, validate_request
@@ -28,24 +30,26 @@ from ..._api import StoreAPI
 
 
 class SupplyProductAPI(StoreAPI):
+    """微信小店供货商品接口."""
+
     @validate_request
     def get_category_product_rule(
         self, *, cat_id: int, release_mode: int, brand_id: Optional[int] = None
     ) -> GetCategoryProductRuleResponse:
-        """接口英文名：getcategoryproductrule
+        """接口英文名：getcategoryproductrule.
 
         该接口用于获取类目下商品发布规则。
 
-        :param cat_id: 类目ID。
-        :type cat_id: int
-        :param release_mode: 发布模式。0: 普通模式；1: 极简模式。
-        :type release_mode: int
-        :param brand_id: 品牌ID。
-        :type brand_id: Optional[int]
-        :returns: GetCategoryProductRuleResponse 对象，包含 info、product_attr_list、sale_attr_list、product_qua_list 等字段。
-        :rtype: GetCategoryProductRuleResponse
+        Args:
+            cat_id (int): 类目ID。
+            release_mode (int): 发布模式。0: 普通模式；1: 极简模式。
+            brand_id (Optional[int]): 品牌ID。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getcategoryproductrule.md
+        Returns:
+            GetCategoryProductRuleResponse: 包含 info、product_attr_list、sale_attr_list、product_qua_list 等字段。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getcategoryproductrule.md
         """
         return self._request(
             "POST",
@@ -81,98 +85,72 @@ class SupplyProductAPI(StoreAPI):
         size_chart: Optional[JSON] = None,
         listing: Optional[int] = 0,
     ) -> AddSupplyProductResponse:
-        """接口英文名：addsupplyproduct
+        """接口英文名：addsupplyproduct.
 
         该接口用于添加货品。
 
-        :param title: 货品标题，至少3个字符，最长120个字符。
-        :type title: str
-        :param head_imgs: 货品头图，至少3张，最多9张（部分类目至少4张）。
-        :type head_imgs: List[Any]
-        :param cats: 三级类目信息，必须选到第三级类目。
-            每个元素使用以下字段。
+        Args:
+            title (str): 货品标题，至少3个字符，最长120个字符。
+            head_imgs (List[Any]): 货品头图，至少3张，最多9张（部分类目至少4张）。
+            cats (List[JSON]): 三级类目信息，必须选到第三级类目。
+                每个元素使用以下字段。
 
-            - cat_id（数值）
+                - cat_id（数值）
+            skus (List[JSON]): SKU列表，长度最少为1，最大为500。
+                每个元素使用以下字段。
 
-        :type cats: List[JSON]
-        :param skus: SKU列表，长度最少为1，最大为500。
-            每个元素使用以下字段。
+                - out_sku_id（str，商家自定义sku ID）
+                - thumb_img（str，sku缩略图）
+                - price_info（对象，价格信息）
+                - stock_num（数值，库存数量）
+                - sku_code（str，sku编码）
+                - bar_code（str，条形码）
+                - sku_attrs（对象列表，sku规格属性列表）
+            short_title (Optional[str]): 货品短标题。
+            out_product_id (Optional[str]): 商家自定义货品ID。
+            after_sale_desc (Optional[str]): 售后描述。
+            head_videos (Optional[List[JSON]]): 视频头图，目前仅支持一个。
+                每个元素使用以下字段。
 
-            - out_sku_id（str，商家自定义sku ID）
-            - thumb_img（str，sku缩略图）
-            - price_info（对象，价格信息）
-            - stock_num（数值，库存数量）
-            - sku_code（str，sku编码）
-            - bar_code（str，条形码）
-            - sku_attrs（对象列表，sku规格属性列表）
+                - video_url（str，原始视频url）
+            desc_info (Optional[JSON]): 货品详情。
 
-        :type skus: List[JSON]
-        :param short_title: 货品短标题。
-        :type short_title: Optional[str]
-        :param out_product_id: 商家自定义货品ID。
-        :type out_product_id: Optional[str]
-        :param after_sale_desc: 售后描述。
-        :type after_sale_desc: Optional[str]
-        :param head_videos: 视频头图，目前仅支持一个。
-            每个元素使用以下字段。
+                - imgs（列表，详情图片（至少1张，最多20张），url需以mmecimage.cn/p/开头）
+                - desc（str，详情文本描述）
+            attrs (Optional[List[JSON]]): 货品参数属性。
+                每个元素使用以下字段。
 
-            - video_url（str，原始视频url）
+                - attr_key（str，属性键名（同一个货品不能重复））
+                - attr_value（str，属性值）
+            spu_code (Optional[str]): 货品编码。
+            brand_id (Optional[int]): 品牌ID，无品牌则不填。
+            product_qua_infos (Optional[List[JSON]]): 货品资质信息。
+                每个元素使用以下字段。
 
-        :type head_videos: Optional[List[JSON]]
-        :param desc_info: 货品详情。
+                - qua_id（数值，资质ID）
+                - qua_url（列表，资质图片url列表）
+            deliver_method (Optional[int]): 发货方式。0=快递发货（默认），1=无需快递。
+            express_info (Optional[JSON]): 运费信息。
 
-            - imgs（列表，详情图片（至少1张，最多20张），url需以mmecimage.cn/p/开头）
-            - desc（str，详情文本描述）
+                - template_id（数值，运费模板ID（deliver_method=1时不用填写））
+                - weight（数值）
+            extra_service (Optional[JSON]): 额外的售后服务。
 
-        :type desc_info: Optional[JSON]
-        :param attrs: 货品参数属性。
-            每个元素使用以下字段。
+                - seven_day_return（数值，是否支持七天无理由退货）
+            after_sale_info (Optional[JSON]): 售后/退货地址。
 
-            - attr_key（str，属性键名（同一个货品不能重复））
-            - attr_value（str，属性值）
+                - after_sale_address_id（数值）
+            size_chart (Optional[JSON]): 尺码表信息。
 
-        :type attrs: Optional[List[JSON]]
-        :param spu_code: 货品编码。
-        :type spu_code: Optional[str]
-        :param brand_id: 品牌ID，无品牌则不填。
-        :type brand_id: Optional[int]
-        :param product_qua_infos: 货品资质信息。
-            每个元素使用以下字段。
+                - enable（bool，是否启用尺码表）
+                - specification_list（对象列表，具体的尺码规格列表）
+            listing (Optional[int]): 添加完成后是否立即上架。0=否（默认），1=是。
 
-            - qua_id（数值，资质ID）
-            - qua_url（列表，资质图片url列表）
+        Returns:
+            AddSupplyProductResponse: 业务结果位于 data，其中的字段有 product_id、create_time。
 
-        :type product_qua_infos: Optional[List[JSON]]
-        :param deliver_method: 发货方式。0=快递发货（默认），1=无需快递。
-        :type deliver_method: Optional[int]
-        :param express_info: 运费信息。
-
-            - template_id（数值，运费模板ID（deliver_method=1时不用填写））
-            - weight（数值）
-
-        :type express_info: Optional[JSON]
-        :param extra_service: 额外的售后服务。
-
-            - seven_day_return（数值，是否支持七天无理由退货）
-
-        :type extra_service: Optional[JSON]
-        :param after_sale_info: 售后/退货地址。
-
-            - after_sale_address_id（数值）
-
-        :type after_sale_info: Optional[JSON]
-        :param size_chart: 尺码表信息。
-
-            - enable（bool，是否启用尺码表）
-            - specification_list（对象列表，具体的尺码规格列表）
-
-        :type size_chart: Optional[JSON]
-        :param listing: 添加完成后是否立即上架。0=否（默认），1=是。
-        :type listing: Optional[int]
-        :returns: AddSupplyProductResponse 对象，业务结果位于 data，其中的字段有 product_id、create_time。
-        :rtype: AddSupplyProductResponse
-
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_addsupplyproduct.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_addsupplyproduct.md
         """
         return self._request(
             "POST",
@@ -226,99 +204,73 @@ class SupplyProductAPI(StoreAPI):
         size_chart: Optional[JSON] = None,
         listing: Optional[int] = 0,
     ) -> UpdateSupplyProductResponse:
-        """接口英文名：updatesupplyproduct
+        """接口英文名：updatesupplyproduct.
 
         该接口用于更新货品。
 
-        :param product_id: 货品ID。
-        :type product_id: str
-        :param title: 货品标题，至少3个字符，最长120个字符。
-        :type title: str
-        :param head_imgs: 货品头图，至少3张，最多9张（部分类目至少4张）。
-        :type head_imgs: List[Any]
-        :param cats: 三级类目信息，必须选到第三级类目。
-            每个元素使用以下字段。
+        Args:
+            product_id (str): 货品ID。
+            title (str): 货品标题，至少3个字符，最长120个字符。
+            head_imgs (List[Any]): 货品头图，至少3张，最多9张（部分类目至少4张）。
+            cats (List[JSON]): 三级类目信息，必须选到第三级类目。
+                每个元素使用以下字段。
 
-            - cat_id（数值）
+                - cat_id（数值）
+            skus (List[JSON]): SKU列表，长度最少为1，最大为500。
+                每个元素使用以下字段。
 
-        :type cats: List[JSON]
-        :param skus: SKU列表，长度最少为1，最大为500。
-            每个元素使用以下字段。
+                - sku_id（数值，若填了已存在sku_id，则进行更新sku操作，否则新增sku）
+                - thumb_img（str，sku缩略图）
+                - price_info（对象，价格信息）
+                - stock_num（数值，库存数量）
+                - stock_diff（对象，库存增减信息）
+                - sku_code（str，sku编码）
+                - bar_code（str，条形码）
+                - sku_attrs（对象列表，sku规格属性列表）
+            short_title (Optional[str]): 货品短标题。
+            after_sale_desc (Optional[str]): 售后描述。
+            head_videos (Optional[List[JSON]]): 视频头图，目前仅支持一个。
+                每个元素使用以下字段。
 
-            - sku_id（数值，若填了已存在sku_id，则进行更新sku操作，否则新增sku）
-            - thumb_img（str，sku缩略图）
-            - price_info（对象，价格信息）
-            - stock_num（数值，库存数量）
-            - stock_diff（对象，库存增减信息）
-            - sku_code（str，sku编码）
-            - bar_code（str，条形码）
-            - sku_attrs（对象列表，sku规格属性列表）
+                - video_url（str，原始视频url）
+            desc_info (Optional[JSON]): 货品详情。
 
-        :type skus: List[JSON]
-        :param short_title: 货品短标题。
-        :type short_title: Optional[str]
-        :param after_sale_desc: 售后描述。
-        :type after_sale_desc: Optional[str]
-        :param head_videos: 视频头图，目前仅支持一个。
-            每个元素使用以下字段。
+                - imgs（列表，详情图片（至少1张，最多20张），url需以mmecimage.cn/p/开头）
+                - desc（str，详情文本描述）
+            attrs (Optional[List[JSON]]): 货品参数属性。
+                每个元素使用以下字段。
 
-            - video_url（str，原始视频url）
+                - attr_key（str，属性键名（同一个货品不能重复））
+                - attr_value（str，属性值）
+            spu_code (Optional[str]): 货品编码。
+            brand_id (Optional[int]): 品牌ID，无品牌则不填。
+            product_qua_infos (Optional[List[JSON]]): 货品资质信息。
+                每个元素使用以下字段。
 
-        :type head_videos: Optional[List[JSON]]
-        :param desc_info: 货品详情。
+                - qua_id（数值，资质ID）
+                - qua_url（列表，资质图片url列表）
+            deliver_method (Optional[int]): 发货方式。0=快递发货（默认），1=无需快递。
+            express_info (Optional[JSON]): 运费信息。
 
-            - imgs（列表，详情图片（至少1张，最多20张），url需以mmecimage.cn/p/开头）
-            - desc（str，详情文本描述）
+                - template_id（数值，运费模板ID（deliver_method=1时不用填写））
+                - weight（数值）
+            extra_service (Optional[JSON]): 额外的售后服务。
 
-        :type desc_info: Optional[JSON]
-        :param attrs: 货品参数属性。
-            每个元素使用以下字段。
+                - seven_day_return（数值，是否支持七天无理由退货）
+            after_sale_info (Optional[JSON]): 售后/退货地址。
 
-            - attr_key（str，属性键名（同一个货品不能重复））
-            - attr_value（str，属性值）
+                - after_sale_address_id（数值）
+            size_chart (Optional[JSON]): 尺码表信息。
 
-        :type attrs: Optional[List[JSON]]
-        :param spu_code: 货品编码。
-        :type spu_code: Optional[str]
-        :param brand_id: 品牌ID，无品牌则不填。
-        :type brand_id: Optional[int]
-        :param product_qua_infos: 货品资质信息。
-            每个元素使用以下字段。
+                - enable（bool，是否启用尺码表）
+                - specification_list（对象列表，具体的尺码规格列表）
+            listing (Optional[int]): 更新完成后是否立即上架。0=否（默认），1=是。
 
-            - qua_id（数值，资质ID）
-            - qua_url（列表，资质图片url列表）
+        Returns:
+            UpdateSupplyProductResponse: 业务结果位于 data，其中的字段有 product_id、update_time。
 
-        :type product_qua_infos: Optional[List[JSON]]
-        :param deliver_method: 发货方式。0=快递发货（默认），1=无需快递。
-        :type deliver_method: Optional[int]
-        :param express_info: 运费信息。
-
-            - template_id（数值，运费模板ID（deliver_method=1时不用填写））
-            - weight（数值）
-
-        :type express_info: Optional[JSON]
-        :param extra_service: 额外的售后服务。
-
-            - seven_day_return（数值，是否支持七天无理由退货）
-
-        :type extra_service: Optional[JSON]
-        :param after_sale_info: 售后/退货地址。
-
-            - after_sale_address_id（数值）
-
-        :type after_sale_info: Optional[JSON]
-        :param size_chart: 尺码表信息。
-
-            - enable（bool，是否启用尺码表）
-            - specification_list（对象列表，具体的尺码规格列表）
-
-        :type size_chart: Optional[JSON]
-        :param listing: 更新完成后是否立即上架。0=否（默认），1=是。
-        :type listing: Optional[int]
-        :returns: UpdateSupplyProductResponse 对象，业务结果位于 data，其中的字段有 product_id、update_time。
-        :rtype: UpdateSupplyProductResponse
-
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_updatesupplyproduct.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_updatesupplyproduct.md
         """
         return self._request(
             "POST",
@@ -351,18 +303,19 @@ class SupplyProductAPI(StoreAPI):
     def get_supply_product(
         self, *, product_id: str, data_type: Optional[int] = 1
     ) -> GetSupplyProductResponse:
-        """接口英文名：getsupplyproduct
+        """接口英文名：getsupplyproduct.
 
         该接口用于获取货品详情。
 
-        :param product_id: 货品ID。
-        :type product_id: str
-        :param data_type: 默认取1 1:获取线上数据 2:获取草稿数据 3:同时获取线上和草稿数据（注意：上架过的货品才有线上数据）。
-        :type data_type: Optional[int]
-        :returns: GetSupplyProductResponse 对象，包含 product、edit_product。
-        :rtype: GetSupplyProductResponse
+        Args:
+            product_id (str): 货品ID。
+            data_type (Optional[int]): 默认取1 1:获取线上数据 2:获取草稿数据 3:同时获取线上和草稿数据（注意：上架过的货品才有线上数据）。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getsupplyproduct.md
+        Returns:
+            GetSupplyProductResponse: 包含 product、edit_product。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getsupplyproduct.md
         """
         return self._request(
             "POST",
@@ -381,20 +334,20 @@ class SupplyProductAPI(StoreAPI):
         status: Optional[int] = None,
         next_key: Optional[str] = None,
     ) -> GetSupplyProductListResponse:
-        """接口英文名：getsupplyproductlist
+        """接口英文名：getsupplyproductlist.
 
         该接口用于获取货品列表。
 
-        :param page_size: 每页数量（默认10，不超过30）。
-        :type page_size: int
-        :param status: 货品状态，不填默认拉全部货品。
-        :type status: Optional[int]
-        :param next_key: 由上次请求返回，记录翻页的上下文。
-        :type next_key: Optional[str]
-        :returns: GetSupplyProductListResponse 对象，包含 product_ids、next_key、total_num。
-        :rtype: GetSupplyProductListResponse
+        Args:
+            page_size (int): 每页数量（默认10，不超过30）。
+            status (Optional[int]): 货品状态，不填默认拉全部货品。
+            next_key (Optional[str]): 由上次请求返回，记录翻页的上下文。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getsupplyproductlist.md
+        Returns:
+            GetSupplyProductListResponse: 包含 product_ids、next_key、total_num。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_getsupplyproductlist.md
         """
         return self._request(
             "POST",
@@ -407,16 +360,18 @@ class SupplyProductAPI(StoreAPI):
 
     @validate_request
     def delete_supply_product(self, *, product_id: str) -> StatusResponse:
-        """接口英文名：deletesupplyproduct
+        """接口英文名：deletesupplyproduct.
 
         该接口用于删除货品。
 
-        :param product_id: 货品ID。
-        :type product_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 货品ID。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_deletesupplyproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_deletesupplyproduct.md
         """
         return self._request(
             "POST",
@@ -427,16 +382,18 @@ class SupplyProductAPI(StoreAPI):
 
     @validate_request
     def listing_supply_product(self, *, product_id: str) -> StatusResponse:
-        """接口英文名：listingsupplyproduct
+        """接口英文名：listingsupplyproduct.
 
         该接口用于上架货品。
 
-        :param product_id: 货品ID。
-        :type product_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 货品ID。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_listingsupplyproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_listingsupplyproduct.md
         """
         return self._request(
             "POST",
@@ -447,16 +404,18 @@ class SupplyProductAPI(StoreAPI):
 
     @validate_request
     def delisting_supply_product(self, *, product_id: str) -> StatusResponse:
-        """接口英文名：delistingsupplyproduct
+        """接口英文名：delistingsupplyproduct.
 
         该接口用于下架货品。
 
-        :param product_id: 货品ID。
-        :type product_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 货品ID。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_delistingsupplyproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_delistingsupplyproduct.md
         """
         return self._request(
             "POST",
@@ -467,16 +426,18 @@ class SupplyProductAPI(StoreAPI):
 
     @validate_request
     def cancel_audit_supply_product(self, *, product_id: str) -> StatusResponse:
-        """接口英文名：cancelauditsupplyproduct
+        """接口英文名：cancelauditsupplyproduct.
 
         该接口用于撤回货品审核。
 
-        :param product_id: 货品ID。
-        :type product_id: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 货品ID。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_cancelauditsupplyproduct.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_cancelauditsupplyproduct.md
         """
         return self._request(
             "POST",
@@ -497,47 +458,39 @@ class SupplyProductAPI(StoreAPI):
         deliver_method: Optional[int] = 0,
         after_sale_info: Optional[JSON] = None,
     ) -> StatusResponse:
-        """接口英文名：updatesupplyproductauditfree
+        """接口英文名：updatesupplyproductauditfree.
 
         该接口用于免审更新货品。
 
-        :param product_id: 货品ID。
-        :type product_id: int
-        :param skus: 需要进行更新的sku。
-            每个元素使用以下字段。
+        Args:
+            product_id (int): 货品ID。
+            skus (List[JSON]): 需要进行更新的sku。
+                每个元素使用以下字段。
 
-            - sku_id（数值，更新时必填sku_id）
-            - sku_code（str，sku编码）
-            - stock_diff（对象，库存增减信息）
-            - price_info（对象，价格信息）
-            - is_delete（数值，是否要删除当前sku）
-            - status（数值，更新sku状态）
+                - sku_id（数值，更新时必填sku_id）
+                - sku_code（str，sku编码）
+                - stock_diff（对象，库存增减信息）
+                - price_info（对象，价格信息）
+                - is_delete（数值，是否要删除当前sku）
+                - status（数值，更新sku状态）
+            spu_code (Optional[str]): 货品编码。
+            express_info (Optional[JSON]): 运费信息。
 
-        :type skus: List[JSON]
-        :param spu_code: 货品编码。
-        :type spu_code: Optional[str]
-        :param express_info: 运费信息。
+                - template_id（数值，运费模板ID）
+                - weight（数值，货品重量，单位克）
+            extra_service (Optional[JSON]): 额外服务。
 
-            - template_id（数值，运费模板ID）
-            - weight（数值，货品重量，单位克）
+                - seven_day_return（数值，是否支持七天无理由退货）
+            deliver_method (Optional[int]): 发货方式：0-快递发货（默认），1-无需快递。
+            after_sale_info (Optional[JSON]): 售后/退货地址。
 
-        :type express_info: Optional[JSON]
-        :param extra_service: 额外服务。
+                - after_sale_address_id（数值，售后/退货地址id）
 
-            - seven_day_return（数值，是否支持七天无理由退货）
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        :type extra_service: Optional[JSON]
-        :param deliver_method: 发货方式：0-快递发货（默认），1-无需快递。
-        :type deliver_method: Optional[int]
-        :param after_sale_info: 售后/退货地址。
-
-            - after_sale_address_id（数值，售后/退货地址id）
-
-        :type after_sale_info: Optional[JSON]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
-
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_updatesupplyproductauditfree.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_updatesupplyproductauditfree.md
         """
         return self._request(
             "POST",
@@ -563,22 +516,21 @@ class SupplyProductAPI(StoreAPI):
         title: Optional[str] = None,
         cat_id: Optional[str] = None,
     ) -> ProductClassifyResponse:
-        """接口英文名：product_classify
+        """接口英文名：product_classify.
 
         该接口用于根据商品信息推荐类目。
 
-        :param req_type: 请求类型。1=基于标题和主图推断商品类目，2=基于商品内容判断是否类目错放。
-        :type req_type: int
-        :param head_imgs: 货品主图, 至少传入一个有效的头图 url。
-        :type head_imgs: List[Any]
-        :param title: 货品标题。
-        :type title: Optional[str]
-        :param cat_id: 类目 id, 请求类型为 2 时必填。
-        :type cat_id: Optional[str]
-        :returns: ProductClassifyResponse 对象，包含 categories、wrong_cat。
-        :rtype: ProductClassifyResponse
+        Args:
+            req_type (int): 请求类型。1=基于标题和主图推断商品类目，2=基于商品内容判断是否类目错放。
+            head_imgs (List[Any]): 货品主图, 至少传入一个有效的头图 url。
+            title (Optional[str]): 货品标题。
+            cat_id (Optional[str]): 类目 id, 请求类型为 2 时必填。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_product_classify.md
+        Returns:
+            ProductClassifyResponse: 包含 categories、wrong_cat。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_product_classify.md
         """
         return self._request(
             "POST",
@@ -600,31 +552,27 @@ class SupplyProductAPI(StoreAPI):
         detail_imgs: Optional[List[Any]] = None,
         external_attributes: Optional[List[JSON]] = None,
     ) -> ExternalProductMapPingNewResponse:
-        """接口英文名：externalproductmappingnew
+        """接口英文名：externalproductmappingnew.
 
         该接口用于映射并推荐商品属性。
 
-        :param cat_id: 叶子类目 id。
-        :type cat_id: int
-        :param head_imgs: 主图，至少传一张。
-        :type head_imgs: List[Any]
-        :param title: 货品标题。
-        :type title: str
-        :param external_category_name: 外部货品类目名称。
-        :type external_category_name: Optional[str]
-        :param detail_imgs: 详情图。
-        :type detail_imgs: Optional[List[Any]]
-        :param external_attributes: 属性列表。
-            每个元素使用以下字段。
+        Args:
+            cat_id (int): 叶子类目 id。
+            head_imgs (List[Any]): 主图，至少传一张。
+            title (str): 货品标题。
+            external_category_name (Optional[str]): 外部货品类目名称。
+            detail_imgs (Optional[List[Any]]): 详情图。
+            external_attributes (Optional[List[JSON]]): 属性列表。
+                每个元素使用以下字段。
 
-            - key（str，外部属性 key）
-            - value（str，外部属性值）
+                - key（str，外部属性 key）
+                - value（str，外部属性值）
 
-        :type external_attributes: Optional[List[JSON]]
-        :returns: ExternalProductMapPingNewResponse 对象中的 attributes 表示映射属性结果。
-        :rtype: ExternalProductMapPingNewResponse
+        Returns:
+            ExternalProductMapPingNewResponse: attributes 表示映射属性结果。
 
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_externalproductmappingnew.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product/api_externalproductmappingnew.md
         """
         return self._request(
             "POST",

@@ -1,4 +1,6 @@
 # Generated from src/store/api/_stock.py by tools/generate_aio_api.py.
+"""微信小店库存接口."""
+
 from typing import Any, List, Optional
 
 from ...core.request import validate_request
@@ -17,21 +19,24 @@ from ._api import StoreAPI
 
 
 class ProductStockAPI(StoreAPI):
+    """微信小店库存接口."""
+
     @validate_request
     async def get_stock(self, *, product_id: str, sku_id: str) -> GetStockResponse:
-        """接口英文名：getstock
+        """接口英文名：getstock.
 
         该接口用于按商品 ID 和 SKU ID 查询该规格的库存。
 
-        :param product_id: 内部商品 ID。
-        :type product_id: str
-        :param sku_id: 内部 sku_id。
-        :type sku_id: str
-        :returns: GetStockResponse 对象。data.normal_stock_num 为通用库存数量，data.total_stock_num 为总库存数量，分仓库存见 data.warehouse_stocks。
-        :rtype: GetStockResponse
+        Args:
+            product_id (str): 内部商品 ID。
+            sku_id (str): 内部 sku_id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_getstock.md
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_getstock.md
+        Returns:
+            GetStockResponse: data.normal_stock_num 为通用库存数量，data.total_stock_num 为总库存数量，分仓库存见 data.warehouse_stocks。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_getstock.md
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_getstock.md
         """
         return await self._arequest(
             "POST",
@@ -49,23 +54,22 @@ class ProductStockAPI(StoreAPI):
         finder_id: Optional[str] = None,
         stock_type_id: Optional[str] = None,
     ) -> BatchGetStockResponse:
-        """接口英文名：batchgetstock
+        """接口英文名：batchgetstock.
 
         该接口用于批量获取库存信息。
 
-        :param product_id: 商品 ID 列表，上限为 50。
-        :type product_id: List[Any]
-        :param stock_type: 不填默认为 0。
-        :type stock_type: Optional[int]
-        :param finder_id: 达人的视频号 finder_id ，若 StockType 为 1 则必填。
-        :type finder_id: Optional[str]
-        :param stock_type_id: 库存类型 id ，若 StockType 不为 0 且不为 1 则必填。
-        :type stock_type_id: Optional[str]
-        :returns: BatchGetStockResponse 对象，业务结果位于 data，其中的字段有 spu_stock_list。
-        :rtype: BatchGetStockResponse
+        Args:
+            product_id (List[Any]): 商品 ID 列表，上限为 50。
+            stock_type (Optional[int]): 不填默认为 0。
+            finder_id (Optional[str]): 达人的视频号 finder_id ，若 StockType 为 1 则必填。
+            stock_type_id (Optional[str]): 库存类型 id ，若 StockType 不为 0 且不为 1 则必填。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_batchgetstock.md
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_batchgetstock.md
+        Returns:
+            BatchGetStockResponse: 业务结果位于 data，其中的字段有 spu_stock_list。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_batchgetstock.md
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_batchgetstock.md
         """
         return await self._arequest(
             "POST",
@@ -94,35 +98,28 @@ class ProductStockAPI(StoreAPI):
         next_key: Optional[str] = None,
         stock_type_id: Optional[str] = None,
     ) -> GetStockFlowResponse:
-        """接口英文名：getstockflow
+        """接口英文名：getstockflow.
 
         该接口用于获取库存流水。
 
-        :param product_id: 内部商品 ID。
-        :type product_id: int
-        :param sku_id: 内部 sku_id。
-        :type sku_id: int
-        :param stock_type: 库存类型。
-        :type stock_type: int
-        :param begin_time: 时间范围开始时间戳，秒级。
-        :type begin_time: int
-        :param end_time: 时间范围结束时间戳，秒级。
-        :type end_time: int
-        :param page_size: 每页数量。
-        :type page_size: int
-        :param finder_id: 达人的视频号 finder_id ，若 StockType 为 1 则必填。
-        :type finder_id: Optional[str]
-        :param op_type_list: 库存事件类型。
-        :type op_type_list: Optional[List[int]]
-        :param next_key: 由上次请求返回，记录翻页的上下文。
-        :type next_key: Optional[str]
-        :param stock_type_id: 库存类型 id ，若 StockType 不为 0 且不为 1 则必填。
-        :type stock_type_id: Optional[str]
-        :returns: GetStockFlowResponse 对象，业务结果位于 data，其中的字段有 next_key、stock_flow_info_list。
-        :rtype: GetStockFlowResponse
+        Args:
+            product_id (int): 内部商品 ID。
+            sku_id (int): 内部 sku_id。
+            stock_type (int): 库存类型。
+            begin_time (int): 时间范围开始时间戳，秒级。
+            end_time (int): 时间范围结束时间戳，秒级。
+            page_size (int): 每页数量。
+            finder_id (Optional[str]): 达人的视频号 finder_id ，若 StockType 为 1 则必填。
+            op_type_list (Optional[List[int]]): 库存事件类型。
+            next_key (Optional[str]): 由上次请求返回，记录翻页的上下文。
+            stock_type_id (Optional[str]): 库存类型 id ，若 StockType 不为 0 且不为 1 则必填。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_getstockflow.md
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_getstockflow.md
+        Returns:
+            GetStockFlowResponse: 业务结果位于 data，其中的字段有 next_key、stock_flow_info_list。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_getstockflow.md
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_getstockflow.md
         """
         return await self._arequest(
             "POST",
@@ -146,23 +143,22 @@ class ProductStockAPI(StoreAPI):
     async def update_stock(
         self, *, product_id: str, sku_id: str, diff_type: int, num: int
     ) -> StatusResponse:
-        """接口英文名：updatestock
+        """接口英文名：updatestock.
 
         该接口用于快速更新库存。
 
-        :param product_id: 内部商品 ID。
-        :type product_id: str
-        :param sku_id: 内部 sku_id。
-        :type sku_id: str
-        :param diff_type: 修改类型。 1=增加，2=减少，3=设置。 建议使用 1 或 2 ，不建议使用 3 ，因为使用 3 在高并发场景可能会出现预期外表现。
-        :type diff_type: int
-        :param num: 增加、减少或者设置的库存值。
-        :type num: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            product_id (str): 内部商品 ID。
+            sku_id (str): 内部 sku_id。
+            diff_type (int): 修改类型。 1=增加，2=减少，3=设置。 建议使用 1 或 2 ，不建议使用 3 ，因为使用 3 在高并发场景可能会出现预期外表现。
+            num (int): 增加、减少或者设置的库存值。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_updatestock.md
-        https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_updatestock.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/channels-shop-product/stock/api_updatestock.md
+            https://developers.weixin.qq.com/doc/store/supplier/api/supply/supply-product-stock/api_updatestock.md
         """
         return await self._arequest(
             "POST",

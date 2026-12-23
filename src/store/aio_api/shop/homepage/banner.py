@@ -1,4 +1,6 @@
 # Generated from src/store/api/shop/homepage/banner.py by tools/generate_aio_api.py.
+"""微信小店首页横幅接口."""
+
 from .....core.request import JSON, validate_request
 from .....core.responses import response_parser
 from ....models.shop.homepage.banner import (
@@ -12,23 +14,26 @@ from ..._api import StoreAPI
 
 
 class BannerAPI(StoreAPI):
+    """微信小店首页横幅接口."""
+
     @validate_request
     async def submit_banner_apply(self, *, banner: JSON) -> SubmitBannerApplyResponse:
-        """接口英文名：submitbannerapply
+        """接口英文名：submitbannerapply.
 
         该接口用于提交精选展示位申请。
 
-        :param banner: 精选展示位。
+        Args:
+            banner (JSON): 精选展示位。
 
-            - banner（对象列表，精选展示位）
-            - scale（数值，展示位的展示样式）
-            - title（str，模块标题）
+                - banner（对象列表，精选展示位）
+                - scale（数值，展示位的展示样式）
+                - title（str，模块标题）
 
-        :type banner: JSON
-        :returns: SubmitBannerApplyResponse 对象中的 apply_id 表示申请编号。
-        :rtype: SubmitBannerApplyResponse
+        Returns:
+            SubmitBannerApplyResponse: apply_id 表示申请编号。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_submitbannerapply.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_submitbannerapply.md
         """
         return await self._arequest(
             "POST",
@@ -39,14 +44,15 @@ class BannerAPI(StoreAPI):
 
     @validate_request
     async def get_banner(self) -> GetBannerResponse:
-        """接口英文名：getbanner
+        """接口英文名：getbanner.
 
         该接口用于查询精选展示位。
 
-        :returns: GetBannerResponse 对象，包含 banner、apply。
-        :rtype: GetBannerResponse
+        Returns:
+            GetBannerResponse: 包含 banner、apply。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_getbanner.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_getbanner.md
         """
         return await self._arequest(
             "POST",
@@ -56,14 +62,15 @@ class BannerAPI(StoreAPI):
 
     @validate_request
     async def remove_banner(self) -> StatusResponse:
-        """接口英文名：removebanner
+        """接口英文名：removebanner.
 
         该接口用于清空精选展示位并撤销流程中的申请。
 
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_removebanner.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_removebanner.md
         """
         return await self._arequest(
             "POST",
@@ -73,16 +80,18 @@ class BannerAPI(StoreAPI):
 
     @validate_request
     async def cancel_banner_apply(self, *, apply_id: int) -> StatusResponse:
-        """接口英文名：cancelbannerapply
+        """接口英文名：cancelbannerapply.
 
         该接口用于撤销精选展示位申请。
 
-        :param apply_id: 申请编号。
-        :type apply_id: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            apply_id (int): 申请编号。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_cancelbannerapply.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/homepage/banner/api_cancelbannerapply.md
         """
         return await self._arequest(
             "POST",

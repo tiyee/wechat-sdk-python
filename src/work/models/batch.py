@@ -1,3 +1,5 @@
+"""企业微信批量操作的数据模型."""
+
 from typing import Annotated
 
 from pydantic import Field
@@ -7,7 +9,15 @@ from ...core.models import JSONObject, JSONValue, StatusResponse
 
 
 class GetResultResponse(StatusResponse):
-    """获取异步任务结果的返回字段。"""
+    """获取异步任务结果的返回字段.
+
+    Attributes:
+        status: 任务状态，整型，1表示任务开始，2表示任务进行中，3表示任务已完成。
+        type: 操作类型，字节串，目前分别有：1. sync_user(增量更新成员) 2. replace_user(全量覆盖成员)3. replace_party(全量覆盖部门)。
+        total: 任务运行总条数。
+        percentage: 目前运行百分比，当任务完成时为100。
+        result: 详细的处理结果，具体格式参考下面说明。
+    """
 
     status: JSONValue = Field(
         None,
@@ -23,7 +33,13 @@ class GetResultResponse(StatusResponse):
 
 
 class InviteBody(TypedDict, total=False):
-    """邀请成员的 JSON 业务字段。"""
+    """邀请成员的 JSON 业务字段.
+
+    Attributes:
+        user: 用户信息。
+        party: 部门。
+        tag: 标签。
+    """
 
     user: list[str]
     party: list[int]
@@ -31,7 +47,13 @@ class InviteBody(TypedDict, total=False):
 
 
 class InviteResponse(StatusResponse):
-    """邀请成员的返回字段。"""
+    """邀请成员的返回字段.
+
+    Attributes:
+        invalid_user: 非法成员列表。协议字段为 invaliduser。
+        invalid_party: 非法部门列表。协议字段为 invalidparty。
+        invalid_tag: 非法标签列表。协议字段为 invalidtag。
+    """
 
     invalid_user: JSONValue = Field(
         None, alias="invaliduser", description="非法成员列表"
@@ -43,14 +65,24 @@ class InviteResponse(StatusResponse):
 
 
 class OpenUserIdToUserIdBody(TypedDict, total=False):
-    """将服务商或机器人的密文成员 ID 转为企业 userid的 JSON 业务字段。"""
+    """将服务商或机器人的密文成员 ID 转为企业 userid的 JSON 业务字段.
+
+    Attributes:
+        open_user_id_list: 用户开放标识列表。协议字段为 open_userid_list。
+        source_agent_id: 来源应用 ID。协议字段为 source_agentid。
+    """
 
     open_user_id_list: Required[Annotated[list[str], Field(alias="open_userid_list")]]
     source_agent_id: Annotated[int, Field(alias="source_agentid")]
 
 
 class OpenUserIdToUserIdResponse(StatusResponse):
-    """将服务商或机器人的密文成员 ID 转为企业 userid的返回字段。"""
+    """将服务商或机器人的密文成员 ID 转为企业 userid的返回字段.
+
+    Attributes:
+        user_id_list: 明文userid。协议字段为 userid_list。
+        invalid_open_user_id_list: 不合法的open_userid列表。协议字段为 invalid_open_userid_list。
+    """
 
     user_id_list: JSONValue = Field(None, alias="userid_list", description="明文userid")
     invalid_open_user_id_list: JSONValue = Field(
@@ -59,14 +91,23 @@ class OpenUserIdToUserIdResponse(StatusResponse):
 
 
 class ReplacePartyBody(TypedDict, total=False):
-    """全量覆盖部门的 JSON 业务字段。"""
+    """全量覆盖部门的 JSON 业务字段.
+
+    Attributes:
+        media_id: 素材 ID。
+        callback: 微信推送回调处理器。
+    """
 
     media_id: Required[str]
     callback: JSONObject
 
 
 class ReplacePartyResponse(StatusResponse):
-    """全量覆盖部门的返回字段。"""
+    """全量覆盖部门的返回字段.
+
+    Attributes:
+        job_id: 异步任务id，最大长度为64字节。协议字段为 jobid。
+    """
 
     job_id: JSONValue = Field(
         None, alias="jobid", description="异步任务id，最大长度为64字节"
@@ -74,7 +115,13 @@ class ReplacePartyResponse(StatusResponse):
 
 
 class ReplaceUserBody(TypedDict, total=False):
-    """全量覆盖成员的 JSON 业务字段。"""
+    """全量覆盖成员的 JSON 业务字段.
+
+    Attributes:
+        media_id: 素材 ID。
+        to_invite: 是否向新成员发送邀请。
+        callback: 微信推送回调处理器。
+    """
 
     media_id: Required[str]
     to_invite: bool
@@ -82,7 +129,11 @@ class ReplaceUserBody(TypedDict, total=False):
 
 
 class ReplaceUserResponse(StatusResponse):
-    """全量覆盖成员的返回字段。"""
+    """全量覆盖成员的返回字段.
+
+    Attributes:
+        job_id: 异步任务id，最大长度为64字节。协议字段为 jobid。
+    """
 
     job_id: JSONValue = Field(
         None, alias="jobid", description="异步任务id，最大长度为64字节"
@@ -90,7 +141,13 @@ class ReplaceUserResponse(StatusResponse):
 
 
 class SyncUserBody(TypedDict, total=False):
-    """增量更新成员的 JSON 业务字段。"""
+    """增量更新成员的 JSON 业务字段.
+
+    Attributes:
+        media_id: 素材 ID。
+        to_invite: 是否向新成员发送邀请。
+        callback: 微信推送回调处理器。
+    """
 
     media_id: Required[str]
     to_invite: bool
@@ -98,7 +155,11 @@ class SyncUserBody(TypedDict, total=False):
 
 
 class SyncUserResponse(StatusResponse):
-    """增量更新成员的返回字段。"""
+    """增量更新成员的返回字段.
+
+    Attributes:
+        job_id: 异步任务id，最大长度为64字节。协议字段为 jobid。
+    """
 
     job_id: JSONValue = Field(
         None, alias="jobid", description="异步任务id，最大长度为64字节"
@@ -106,13 +167,22 @@ class SyncUserResponse(StatusResponse):
 
 
 class UserIdToOpenUserIdBody(TypedDict, total=False):
-    """将企业 userid 转为服务商的 open_userid的 JSON 业务字段。"""
+    """将企业 userid 转为服务商的 open_userid的 JSON 业务字段.
+
+    Attributes:
+        user_id_list: 用户 ID 列表。协议字段为 userid_list。
+    """
 
     user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
 
 
 class UserIdToOpenUserIdResponse(StatusResponse):
-    """将企业 userid 转为服务商的 open_userid的返回字段。"""
+    """将企业 userid 转为服务商的 open_userid的返回字段.
+
+    Attributes:
+        open_user_id_list: 该服务商第三方应用下的成员ID。协议字段为 open_userid_list。
+        invalid_user_id_list: 转换失败的userid列表。协议字段为 invalid_userid_list。
+    """
 
     open_user_id_list: JSONValue = Field(
         None, alias="open_userid_list", description="该服务商第三方应用下的成员ID"

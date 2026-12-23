@@ -1,4 +1,6 @@
 # Generated from src/work/api/security/security.py by tools/generate_aio_api.py.
+"""企业微信安全接口."""
+
 from typing_extensions import Unpack
 
 from ....core.responses import response_parser
@@ -13,21 +15,25 @@ from .. import WorkAPI
 
 
 class SecurityAPI(WorkAPI):
+    """企业微信安全接口."""
+
     async def get_file_oper_record(
         self, **fields: Unpack[GetFileOperRecordBody]
     ) -> GetFileOperRecordResponse:
-        """接口英文名：get_file_oper_record
+        """接口英文名：get_file_oper_record.
 
         该接口用于查询成员的文件操作记录。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetFileOperRecordBody]
-        :returns: GetFileOperRecordResponse 对象，保留微信返回的业务字段。
-        :rtype: GetFileOperRecordResponse
+        Args:
+            **fields (Unpack[GetFileOperRecordBody]): 必填参数为 start_time、end_time。按 GetFileOperRecordBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98079
+        Returns:
+            GetFileOperRecordResponse: 包含 has_more、next_cursor、record_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98079
         """
         return await self._arequest(
             "POST",
@@ -40,18 +46,20 @@ class SecurityAPI(WorkAPI):
     async def get_screen_oper_record(
         self, **fields: Unpack[GetScreenOperRecordBody]
     ) -> GetScreenOperRecordResponse:
-        """接口英文名：get_screen_oper_record
+        """接口英文名：get_screen_oper_record.
 
         该接口用于查询成员的截屏及录屏操作记录。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetScreenOperRecordBody]
-        :returns: GetScreenOperRecordResponse 对象，保留微信返回的业务字段。
-        :rtype: GetScreenOperRecordResponse
+        Args:
+            **fields (Unpack[GetScreenOperRecordBody]): 必填参数为 start_time、end_time。按 GetScreenOperRecordBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/100128
+        Returns:
+            GetScreenOperRecordResponse: 包含 has_more、next_cursor、record_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100128
         """
         return await self._arequest(
             "POST",
@@ -62,14 +70,15 @@ class SecurityAPI(WorkAPI):
         )
 
     async def get_server_domain_ip(self) -> GetServerDomainIpResponse:
-        """接口英文名：get_server_domain_ip
+        """接口英文名：get_server_domain_ip.
 
         该接口用于获取企业微信域名IP信息。
 
-        :returns: GetServerDomainIpResponse 对象，保留微信返回的业务字段。
-        :rtype: GetServerDomainIpResponse
+        Returns:
+            GetServerDomainIpResponse: 包含 domain_list、ip_list。
 
-        https://developer.work.weixin.qq.com/document/path/100079
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/100079
         """
         return await self._arequest(
             "GET",

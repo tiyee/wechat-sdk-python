@@ -1,4 +1,6 @@
 # Generated from src/work/api/corp_group/rule.py by tools/generate_aio_api.py.
+"""企业微信上下游规则接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -17,17 +19,21 @@ from .. import WorkAPI
 
 
 class RuleAPI(WorkAPI):
+    """企业微信上下游规则接口."""
+
     async def add_rule(self, **fields: Unpack[AddRuleBody]) -> AddRuleResponse:
-        """接口英文名：add_rule
+        """接口英文名：add_rule.
 
         该接口用于新增对接规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[AddRuleBody]
-        :returns: AddRuleResponse 对象，保留微信返回的业务字段。
-        :rtype: AddRuleResponse
+        Args:
+            **fields (Unpack[AddRuleBody]): 必填参数为 chain_id、rule_info。按 AddRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95634
+        Returns:
+            AddRuleResponse: 包含 rule_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95634
         """
         return await self._arequest(
             "POST",
@@ -37,16 +43,18 @@ class RuleAPI(WorkAPI):
         )
 
     async def delete_rule(self, **fields: Unpack[DeleteRuleBody]) -> StatusResponse:
-        """接口英文名：delete_rule
+        """接口英文名：delete_rule.
 
         该接口用于删除对接规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeleteRuleBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DeleteRuleBody]): 必填参数为 chain_id、rule_id。按 DeleteRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95632
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95632
         """
         return await self._arequest(
             "POST",
@@ -58,16 +66,18 @@ class RuleAPI(WorkAPI):
     async def get_rule_info(
         self, **fields: Unpack[GetRuleInfoBody]
     ) -> GetRuleInfoResponse:
-        """接口英文名：get_rule_info
+        """接口英文名：get_rule_info.
 
         该接口用于获取对接规则详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetRuleInfoBody]
-        :returns: GetRuleInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetRuleInfoResponse
+        Args:
+            **fields (Unpack[GetRuleInfoBody]): 必填参数为 chain_id、rule_id。按 GetRuleInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95633
+        Returns:
+            GetRuleInfoResponse: 包含 rule_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95633
         """
         return await self._arequest(
             "POST",
@@ -77,16 +87,18 @@ class RuleAPI(WorkAPI):
         )
 
     async def list_ids(self, **fields: Unpack[ListIdsBody]) -> ListIdsResponse:
-        """接口英文名：list_ids
+        """接口英文名：list_ids.
 
         该接口用于获取对接规则id列表。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListIdsBody]
-        :returns: ListIdsResponse 对象，保留微信返回的业务字段。
-        :rtype: ListIdsResponse
+        Args:
+            **fields (Unpack[ListIdsBody]): 必填参数为 chain_id。按 ListIdsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95631
+        Returns:
+            ListIdsResponse: 包含 rule_ids。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95631
         """
         return await self._arequest(
             "POST",
@@ -96,16 +108,18 @@ class RuleAPI(WorkAPI):
         )
 
     async def modify_rule(self, **fields: Unpack[ModifyRuleBody]) -> StatusResponse:
-        """接口英文名：modify_rule
+        """接口英文名：modify_rule.
 
         该接口用于更新对接规则。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ModifyRuleBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[ModifyRuleBody]): 必填参数为 chain_id、rule_id、rule_info。按 ModifyRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/95635
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/95635
         """
         return await self._arequest(
             "POST",

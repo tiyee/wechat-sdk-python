@@ -1,4 +1,6 @@
 # Generated from src/work/api/security/trust_device.py by tools/generate_aio_api.py.
+"""企业微信安全可信设备接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -20,17 +22,21 @@ from .. import WorkAPI
 
 
 class TrustDeviceAPI(WorkAPI):
+    """企业微信安全可信设备接口."""
+
     async def approve(self, **fields: Unpack[ApproveBody]) -> ApproveResponse:
-        """接口英文名：approve
+        """接口英文名：approve.
 
         该接口用于确认为可信设备。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ApproveBody]
-        :returns: ApproveResponse 对象，保留微信返回的业务字段。
-        :rtype: ApproveResponse
+        Args:
+            **fields (Unpack[ApproveBody]): 必填参数为 device_code_list。按 ApproveBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98920
+        Returns:
+            ApproveResponse: 包含 success_list、fail_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98920
         """
         return await self._arequest(
             "POST",
@@ -40,16 +46,18 @@ class TrustDeviceAPI(WorkAPI):
         )
 
     async def delete(self, **fields: Unpack[DeleteBody]) -> StatusResponse:
-        """接口英文名：delete
+        """接口英文名：delete.
 
         该接口用于删除设备信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DeleteBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[DeleteBody]): 必填参数为 type、device_code_list。按 DeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98920
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98920
         """
         return await self._arequest(
             "POST",
@@ -59,16 +67,18 @@ class TrustDeviceAPI(WorkAPI):
         )
 
     async def get_by_user(self, **fields: Unpack[GetByUserBody]) -> GetByUserResponse:
-        """接口英文名：get_by_user
+        """接口英文名：get_by_user.
 
         该接口用于获取成员使用设备。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetByUserBody]
-        :returns: GetByUserResponse 对象，保留微信返回的业务字段。
-        :rtype: GetByUserResponse
+        Args:
+            **fields (Unpack[GetByUserBody]): 必填参数为 last_login_user_id、type。按 GetByUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98920
+        Returns:
+            GetByUserResponse: 包含 device_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98920
         """
         return await self._arequest(
             "POST",
@@ -78,16 +88,18 @@ class TrustDeviceAPI(WorkAPI):
         )
 
     async def import_(self, **fields: Unpack[ImportBody]) -> ImportResponse:
-        """接口英文名：import
+        """接口英文名：import.
 
         该接口用于导入可信企业设备。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ImportBody]
-        :returns: ImportResponse 对象，保留微信返回的业务字段。
-        :rtype: ImportResponse
+        Args:
+            **fields (Unpack[ImportBody]): 必填参数为 device_list。按 ImportBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98920
+        Returns:
+            ImportResponse: 包含 result。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98920
         """
         return await self._arequest(
             "POST",
@@ -97,16 +109,18 @@ class TrustDeviceAPI(WorkAPI):
         )
 
     async def list(self, **fields: Unpack[ListBody]) -> ListResponse:
-        """接口英文名：list
+        """接口英文名：list.
 
         该接口用于获取设备信息。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[ListBody]
-        :returns: ListResponse 对象，保留微信返回的业务字段。
-        :rtype: ListResponse
+        Args:
+            **fields (Unpack[ListBody]): 必填参数为 type。按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98920
+        Returns:
+            ListResponse: 包含 device_list、next_cursor。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98920
         """
         return await self._arequest(
             "POST",
@@ -116,16 +130,18 @@ class TrustDeviceAPI(WorkAPI):
         )
 
     async def reject(self, **fields: Unpack[RejectBody]) -> RejectResponse:
-        """接口英文名：reject
+        """接口英文名：reject.
 
         该接口用于驳回可信设备申请。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[RejectBody]
-        :returns: RejectResponse 对象，保留微信返回的业务字段。
-        :rtype: RejectResponse
+        Args:
+            **fields (Unpack[RejectBody]): 必填参数为 device_code_list。按 RejectBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/98920
+        Returns:
+            RejectResponse: 包含 success_list、fail_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/98920
         """
         return await self._arequest(
             "POST",

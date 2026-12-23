@@ -1,3 +1,5 @@
+"""企业微信客服服务状态的数据模型."""
+
 from typing import Annotated, Optional
 
 from pydantic import Field
@@ -7,14 +9,24 @@ from ....core.models import StatusResponse
 
 
 class GetBody(TypedDict, total=False):
-    """获取会话状态的 JSON 业务字段。"""
+    """获取会话状态的 JSON 业务字段.
+
+    Attributes:
+        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
+        external_user_id: 外部联系人 ID。协议字段为 external_userid。
+    """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
     external_user_id: Required[Annotated[str, Field(alias="external_userid")]]
 
 
 class GetResponse(StatusResponse):
-    """获取会话状态的返回字段。"""
+    """获取会话状态的返回字段.
+
+    Attributes:
+        service_state: 当前的会话状态，状态定义参考概述中的表格。
+        servicer_user_id: 接待人员的userid。协议字段为 servicer_userid。
+    """
 
     service_state: Optional[int] = Field(
         None, description="当前的会话状态，状态定义参考概述中的表格"
@@ -25,7 +37,14 @@ class GetResponse(StatusResponse):
 
 
 class TransBody(TypedDict, total=False):
-    """变更会话状态的 JSON 业务字段。"""
+    """变更会话状态的 JSON 业务字段.
+
+    Attributes:
+        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
+        external_user_id: 外部联系人 ID。协议字段为 external_userid。
+        service_state: 服务状态。
+        servicer_user_id: 接待人员用户 ID。协议字段为 servicer_userid。
+    """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
     external_user_id: Required[Annotated[str, Field(alias="external_userid")]]
@@ -34,7 +53,11 @@ class TransBody(TypedDict, total=False):
 
 
 class TransResponse(StatusResponse):
-    """变更会话状态的返回字段。"""
+    """变更会话状态的返回字段.
+
+    Attributes:
+        msg_code: 用于发送响应事件消息的code，将会话初次变更为service_state为2和3时，返回回复语code，service_state为4时，返回结束语code。
+    """
 
     msg_code: Optional[str] = Field(
         None,

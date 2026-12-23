@@ -11,26 +11,32 @@ from ._resource import V2Resource
 
 
 class PayV2Frontend(V2Resource):
+    """构造微信支付V2前端调起参数.
+
+    Attributes:
+        BASE_URL: 接口请求的基础地址。
+    """
+
     BASE_URL = "https://action.weixin.qq.com/"
 
     @validate_request
     def score_detail(
         self, *, channel: str, service_id: str, out_order_no: str
     ) -> ScoreParams:
-        """接口英文名：wx.openBusinessView
+        """接口英文名：wx.openBusinessView.
 
         该接口用于使用 V2 商户密钥签署支付分服务订单详情页参数。
 
-        :param channel: 调起支付页面的客户端渠道。
-        :type channel: str
-        :param service_id: 支付分服务 ID。
-        :type service_id: str
-        :param out_order_no: 商户服务订单号。
-        :type out_order_no: str
-        :returns: ScoreParams 字典。支付分订单详情页的跳转参数，包含按当前渠道编码的签名业务字段。
-        :rtype: ScoreParams
+        Args:
+            channel (str): 调起支付页面的客户端渠道。
+            service_id (str): 支付分服务 ID。
+            out_order_no (str): 商户服务订单号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012587983.md
+        Returns:
+            ScoreParams: 字典。支付分订单详情页的跳转参数，包含按当前渠道编码的签名业务字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012587983.md
         """
         values = {
             "mch_id": self.client.mch_id,
@@ -45,16 +51,18 @@ class PayV2Frontend(V2Resource):
 
     @validate_request
     def coupon_plugin(self, *, coupons: list[Coupon]) -> CouponLaunch:
-        """接口英文名：send-coupon
+        """接口英文名：send-coupon.
 
         该接口用于生成小程序发券插件所需的券列表和签名。
 
-        :param coupons: 参与本次发券的券批次和发券请求号。
-        :type coupons: list[Coupon]
-        :returns: CouponLaunch 字典。发券商户号、原始券列表 send_coupon_params 和商户签名 sign。
-        :rtype: CouponLaunch
+        Args:
+            coupons (list[Coupon]): 参与本次发券的券批次和发券请求号。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012285674.md
+        Returns:
+            CouponLaunch: 字典。发券商户号、原始券列表 send_coupon_params 和商户签名 sign。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012285674.md
         """
         signing = {"send_coupon_merchant": self.client.mch_id}
         if not coupons:
@@ -92,24 +100,22 @@ class PayV2Frontend(V2Resource):
         coupon_code: Optional[str] = None,
         customize_send_time: Optional[str] = None,
     ) -> str:
-        """接口英文名：GET /busifavor/getcouponinfo
+        """接口英文名：GET /busifavor/getcouponinfo.
 
         该接口用于生成 H5 领券链接和发券签名。
 
-        :param stock_id: 微信支付券批次ID。
-        :type stock_id: str
-        :param out_request_no: 发券凭证， 可包含英文字母、数字、竖线、下划线、星号和连字符，不允许出现其他不合法符号，需在单个批次单个用户下确保唯一性。
-        :type out_request_no: str
-        :param open_id: 目标发券的用户OpenID。
-        :type open_id: str
-        :param coupon_code: 如果批次配置了 code 模式为“商户发放时接口指定券 code”，则必填，其他模式无需填写。
-        :type coupon_code: Optional[str]
-        :param customize_send_time: 自定义发券时间。
-        :type customize_send_time: Optional[str]
-        :returns: 含签名和发券参数的 H5 领券链接。
-        :rtype: str
+        Args:
+            stock_id (str): 微信支付券批次ID。
+            out_request_no (str): 发券凭证， 可包含英文字母、数字、竖线、下划线、星号和连字符，不允许出现其他不合法符号，需在单个批次单个用户下确保唯一性。
+            open_id (str): 目标发券的用户OpenID。
+            coupon_code (Optional[str]): 如果批次配置了 code 模式为“商户发放时接口指定券 code”，则必填，其他模式无需填写。
+            customize_send_time (Optional[str]): 自定义发券时间。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012285783.md
+        Returns:
+            str: 含签名和发券参数的 H5 领券链接。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012285783.md
         """
         values = {
             "stock_id": stock_id,

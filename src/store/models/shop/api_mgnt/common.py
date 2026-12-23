@@ -1,3 +1,5 @@
+"""微信小店接口管理通用能力的数据模型."""
+
 from pydantic import Field
 
 from .....core.models import AccessTokenResponse as AccessTokenResponse
@@ -12,4 +14,10 @@ from .....core.models.account import ServerIPResponse as ServerIPResponse
 
 
 class GetRidInfoRequest(BaseRequest):
+    """查询rid信息的请求参数.
+
+    Attributes:
+        rid: 调用接口报错返回的rid。
+    """
+
     rid: str = Field(description="调用接口报错返回的rid。")

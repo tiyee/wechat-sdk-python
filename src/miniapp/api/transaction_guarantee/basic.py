@@ -1,3 +1,5 @@
+"""小程序交易保障基础服务接口."""
+
 from ....core.request import parse_query, validate_request
 from ....core.responses import response_parser
 from ...base_api import MiniAppAPI
@@ -9,19 +11,22 @@ from ...models.transaction_guarantee.basic import (
 
 
 class BasicAPI(MiniAppAPI):
+    """小程序交易保障基础服务接口."""
+
     @validate_request
     def get_guarantee_status(self) -> GetGuaranteeStatusResponse:
-        """接口英文名：GetGuaranteeStatus
+        """接口英文名：GetGuaranteeStatus.
 
         该接口用于获取交易保障标状态。
 
-        :returns: GetGuaranteeStatusResponse 对象，包含 is_actived、msg、reasons。
-        :rtype: GetGuaranteeStatusResponse
+        Returns:
+            GetGuaranteeStatusResponse: 包含 is_actived、msg、reasons。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/transaction-guarantee/basic/api_getguaranteestatus.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/transaction-guarantee/basic/api_getguaranteestatus.md
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/transaction-guarantee/basic/api_getguaranteestatus.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/transaction-guarantee/basic/api_getguaranteestatus.md
         """
         return self._request(
             "GET",
@@ -31,21 +36,22 @@ class BasicAPI(MiniAppAPI):
 
     @validate_request
     def get_penalty_list(self, offset: int, limit: int) -> GetPenaltyListResponse:
-        """接口英文名：GetPenaltyList
+        """接口英文名：GetPenaltyList.
 
         该接口用于获取小程序交易体验分违规记录。
 
-        :param offset: 获取从第offset条开始的limit条记录（序号从 0 开始），最大不超过总记录数。
-        :type offset: int
-        :param limit: 获取从第offset条开始的limit条记录（序号从 0 开始），最大不超过 100。
-        :type limit: int
-        :returns: GetPenaltyListResponse 对象，包含 appeal_list、current_score、total_num。
-        :rtype: GetPenaltyListResponse
+        Args:
+            offset (int): 获取从第offset条开始的limit条记录（序号从 0 开始），最大不超过总记录数。
+            limit (int): 获取从第offset条开始的limit条记录（序号从 0 开始），最大不超过 100。
 
-        适用账号：小程序。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/transaction-guarantee/basic/api_getpenaltylist.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/transaction-guarantee/basic/api_getpenaltylist.md
+        Returns:
+            GetPenaltyListResponse: 包含 appeal_list、current_score、total_num。
+
+        Notes:
+            适用账号：小程序。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/transaction-guarantee/basic/api_getpenaltylist.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/transaction-guarantee/basic/api_getpenaltylist.md
         """
         return self._request(
             "GET",

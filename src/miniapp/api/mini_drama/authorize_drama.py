@@ -1,3 +1,5 @@
+"""小程序短剧授权接口."""
+
 from typing import List, Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -16,6 +18,8 @@ from ...models.mini_drama.authorize_drama import (
 
 
 class AuthorizeDramaAPI(MiniAppAPI):
+    """小程序短剧授权接口."""
+
     @renamed_keywords(authorized_appid="authorized_app_id")
     @validate_request
     def authorize_drama(
@@ -26,25 +30,24 @@ class AuthorizeDramaAPI(MiniAppAPI):
         authz_expire_time: Optional[int] = 0,
         authorized_app_id: Optional[str] = None,
     ) -> AuthorizeDramaResponse:
-        """接口英文名：authorizedRama
+        """接口英文名：authorizedRama.
 
         该接口用于增加剧目授权。
 
-        :param drama_id: 授权的剧目ID。
-        :type drama_id: List[int]
-        :param authorized: 被授权方小程序id。
-        :type authorized: Optional[str]
-        :param authz_expire_time: 不传或者传0，表示永久有效。
-        :type authz_expire_time: Optional[int]
-        :param authorized_app_id: 被授权的小程序 AppID。
-        :type authorized_app_id: Optional[str]
-        :returns: AuthorizeDramaResponse 对象中的 result 表示剧目的授权结果。
-        :rtype: AuthorizeDramaResponse
+        Args:
+            drama_id (List[int]): 授权的剧目ID。
+            authorized (Optional[str]): 被授权方小程序id。
+            authz_expire_time (Optional[int]): 不传或者传0，表示永久有效。
+            authorized_app_id (Optional[str]): 被授权的小程序 AppID。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_authorizedrama.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_authorizedrama.md
+        Returns:
+            AuthorizeDramaResponse: result 表示剧目的授权结果。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_authorizedrama.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_authorizedrama.md
         """
         return self._request(
             "GET",
@@ -64,21 +67,22 @@ class AuthorizeDramaAPI(MiniAppAPI):
     def deauthorize_drama(
         self, drama_id: List[int], authorized_app_id: str
     ) -> DeauthorizeDramaResponse:
-        """接口英文名：deauthorizeDrama
+        """接口英文名：deauthorizeDrama.
 
         该接口用于解除剧目授权。
 
-        :param drama_id: 解除授权剧目ID。
-        :type drama_id: List[int]
-        :param authorized_app_id: 被授权方小程序id。
-        :type authorized_app_id: str
-        :returns: DeauthorizeDramaResponse 对象中的 result 表示剧目的解除授权结果。
-        :rtype: DeauthorizeDramaResponse
+        Args:
+            drama_id (List[int]): 解除授权剧目ID。
+            authorized_app_id (str): 被授权方小程序id。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_deauthorizedrama.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_deauthorizedrama.md
+        Returns:
+            DeauthorizeDramaResponse: result 表示剧目的解除授权结果。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_deauthorizedrama.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_deauthorizedrama.md
         """
         return self._request(
             "POST",
@@ -98,23 +102,23 @@ class AuthorizeDramaAPI(MiniAppAPI):
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
     ) -> GetAuthorizedObjectsResponse:
-        """接口英文名：getAuthorizedObjects
+        """接口英文名：getAuthorizedObjects.
 
         该接口用于查询被授权信息。
 
-        :param authorizer_app_id: 授权方小程序id。
-        :type authorizer_app_id: Optional[str]
-        :param offset: 偏移值，分页请求用。
-        :type offset: Optional[int]
-        :param limit: 分页大小，默认100，最大值为1000。
-        :type limit: Optional[int]
-        :returns: GetAuthorizedObjectsResponse 对象，包含 total_count、objects。
-        :rtype: GetAuthorizedObjectsResponse
+        Args:
+            authorizer_app_id (Optional[str]): 授权方小程序id。
+            offset (Optional[int]): 偏移值，分页请求用。
+            limit (Optional[int]): 分页大小，默认100，最大值为1000。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_getauthorizedobjects.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_getauthorizedobjects.md
+        Returns:
+            GetAuthorizedObjectsResponse: 包含 total_count、objects。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_getauthorizedobjects.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_getauthorizedobjects.md
         """
         return self._request(
             "POST",
@@ -135,25 +139,24 @@ class AuthorizeDramaAPI(MiniAppAPI):
         offset: Optional[int] = None,
         limit: Optional[int] = 100,
     ) -> GetAuthorizeObjectsResponse:
-        """接口英文名：getAuthorizeObjects
+        """接口英文名：getAuthorizeObjects.
 
         该接口用于查询授权信息。
 
-        :param drama_id: 查询的剧目ID。
-        :type drama_id: Optional[int]
-        :param authorized_app_id: 查询的被授权方小程序id。
-        :type authorized_app_id: Optional[str]
-        :param offset: 偏移值，分页请求用。
-        :type offset: Optional[int]
-        :param limit: 分页大小，默认100，最大值为1000。
-        :type limit: Optional[int]
-        :returns: GetAuthorizeObjectsResponse 对象，包含 total_count、objects。
-        :rtype: GetAuthorizeObjectsResponse
+        Args:
+            drama_id (Optional[int]): 查询的剧目ID。
+            authorized_app_id (Optional[str]): 查询的被授权方小程序id。
+            offset (Optional[int]): 偏移值，分页请求用。
+            limit (Optional[int]): 分页大小，默认100，最大值为1000。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token 或 authorizer_access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_getauthorizeobjects.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_getauthorizeobjects.md
+        Returns:
+            GetAuthorizeObjectsResponse: 包含 total_count、objects。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token 或 authorizer_access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_getauthorizeobjects.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/minidrama/authorizedrama/api_getauthorizeobjects.md
         """
         return self._request(
             "POST",

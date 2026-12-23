@@ -82,6 +82,16 @@ _FACE = "/face/get_wxpayface_authinfo"
 
 
 def sign_fields(values, key: str, algorithm: str) -> str:
+    """计算微信支付 V2 字段签名.
+
+    Args:
+        values: 待处理的字段值。
+        key (str): 签名或加密所用的密钥。
+        algorithm (str): 签名算法。
+
+    Returns:
+        str: 按指定算法计算的签名。
+    """
     pairs = [
         f"{k}={v}"
         for k, v in sorted(values.items())
@@ -96,6 +106,14 @@ def sign_fields(values, key: str, algorithm: str) -> str:
 
 
 def _encode(values):
+    """将支付字段编码为 XML 字节串.
+
+    Args:
+        values: 待处理的字段值。
+
+    Returns:
+        编码后的消息字节。
+    """
     root = ET.Element("xml")
     for name, value in values.items():
         if not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", name):
@@ -105,7 +123,22 @@ def _encode(values):
 
 
 class PayV2Client(ClientSession):
-    """Inject a separate certificate-configured HTTP client or PEM certificate/key paths."""
+    """Inject a separate certificate-configured HTTP client or PEM certificate/key paths.
+
+    Attributes:
+        api_class: 请求使用的默认资源类。
+        api_error: 微信返回业务错误时使用的异常类型。
+        system_codes: 按系统异常处理的微信错误码。
+        network_error: 网络传输失败时使用的异常类型。
+        system_error: 系统错误对应的异常类型。
+        secret_id: 当前账号的应用密钥。
+        app_id: 应用 AppID。
+        mch_id: 商户号。
+        response_decoder: 响应解码器。
+        result_processor: 处理协议校验后的业务数据的对象。
+        appid: 应用 AppID。
+        mchid: 商户号。
+    """
 
     api_class = V2Resource
     api_error = PayV2APIError
@@ -128,6 +161,20 @@ class PayV2Client(ClientSession):
         cert=None,
         timeout: float = 10,
     ):
+        """配置 PayV2Client 的调用凭据和 HTTP 连接.
+
+        Args:
+            app_id (str): 当前应用的 AppID。
+            mch_id (str): 商户号。
+            api_key (str): 商户配置的 API 密钥。
+            secret_id (Optional[str]): 当前账号的应用密钥。
+            http_client: 执行请求的 HTTP 客户端。
+            async_http_client: 供异步请求复用的 HTTP 客户端。
+            cert_http_client: 配置商户证书的同步 HTTP 客户端。
+            async_cert_http_client: 配置商户证书的异步 HTTP 客户端。
+            cert: 商户证书配置。
+            timeout (float): HTTP 请求超时配置。
+        """
         if not app_id or not mch_id or not api_key:
             raise ValueError("V2 app_id, mch_id and api_key are required")
         if cert is not None and (
@@ -186,6 +233,19 @@ class PayV2Client(ClientSession):
 
         Known certificate endpoints use merchant TLS automatically. Set
         require_cert for an additional endpoint that requires a certificate.
+
+        Args:
+            method (str): HTTP 请求方法。
+            path (str): 接口相对路径。
+            api: 提供域名和路径校验的资源类。
+            data (Optional[Mapping[str, Any]]): 待处理的数据。
+            json_body (Optional[Mapping[str, Any]]): 以 JSON 形式提供的业务字段。
+            require_cert (bool): 是否使用商户证书。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+
+        Returns:
+            解码后的响应或结果处理器返回的对象。
         """
         return self._payment_request(
             False,
@@ -201,6 +261,16 @@ class PayV2Client(ClientSession):
 
     @renamed_keywords(json="json_body")
     async def _arequest(self, method, path, **options):
+        """异步发送接口请求并处理响应.
+
+        Args:
+            method: HTTP 请求方法。
+            path: 接口相对路径。
+            **options: 本次请求的查询参数、正文、请求头等选项。
+
+        Returns:
+            解码后的响应或结果处理器返回的对象。
+        """
         self._ensure_open()
         return await self._payment_request(True, method, path, **options)
 
@@ -217,6 +287,22 @@ class PayV2Client(ClientSession):
         response_decoder=None,
         result_processor=None,
     ):
+        """构造支付请求并校验返回结果.
+
+        Args:
+            asynchronous: 是否使用异步请求。
+            method (str): HTTP 请求方法。
+            path (str): 接口相对路径。
+            api: 提供域名和路径校验的资源类。
+            data (Optional[Mapping[str, Any]]): 待处理的数据。
+            json_body (Optional[Mapping[str, Any]]): 以 JSON 形式提供的业务字段。
+            require_cert (bool): 是否使用商户证书。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+
+        Returns:
+            处理器转换后的业务结果，异步调用时为相应的可等待对象。
+        """
         if method.upper() != "POST":
             raise ValueError("WeChat Pay V2 XML requests require POST")
         if data is not None and json_body is not None:
@@ -239,18 +325,38 @@ class PayV2Client(ClientSession):
 
     @property
     def appid(self):
+        """读取兼容字段对应的应用 ID.
+
+        Returns:
+            应用 ID 字符串。
+        """
         return self.app_id
 
     @property
     def mchid(self):
+        """读取兼容字段对应的商户号.
+
+        Returns:
+            商户号字符串。
+        """
         return self.mch_id
 
     def close(self):
+        """关闭客户端持有的连接资源."""
         super().close()
         if self._owns_cert:
             self._cert_client.close()
 
     def sign(self, fields, algorithm: str = "HMAC-SHA256") -> str:
+        """使用商户凭据生成签名.
+
+        Args:
+            fields: 业务字段及其取值。
+            algorithm (str): 签名算法。
+
+        Returns:
+            str: 商户签名字符串。
+        """
         return sign_fields(fields, self._key, algorithm)
 
     def _post_xml(
@@ -263,6 +369,19 @@ class PayV2Client(ClientSession):
         response_decoder,
         result_processor,
     ):
+        """发送已签名的 XML 请求.
+
+        Args:
+            url: 请求地址。
+            values: 待处理的字段值。
+            asynchronous: 是否使用异步请求。
+            require_cert: 是否使用商户证书。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+            result_processor: 协议校验成功后调用的结果处理器。
+
+        Returns:
+            处理器转换后的业务结果，异步调用时为相应的可等待对象。
+        """
         path = url.path
         if require_cert or path in _CERT_PATHS:
             if asynchronous and self._cert_context and self._async_cert_client is None:
@@ -348,6 +467,12 @@ class PayV2Client(ClientSession):
         )
 
     def _check_return_code(self, data, response):
+        """检查支付 V2 的通信结果.
+
+        Args:
+            data: 待处理的数据。
+            response: 原始 HTTP 响应。
+        """
         status = response.status_code
         if not data.get("return_code"):
             if not response.is_success:
@@ -365,6 +490,13 @@ class PayV2Client(ClientSession):
             )
 
     def _check_result_code(self, data, status, *, require_result):
+        """检查支付 V2 的业务结果.
+
+        Args:
+            data: 待处理的数据。
+            status: HTTP 状态码。
+            require_result: 是否要求返回业务结果码。
+        """
         if require_result and not data.get("result_code"):
             raise PayV2SystemError("Missing V2 result_code", status_code=status)
         if data.get("result_code", "SUCCESS") != "SUCCESS":
@@ -376,6 +508,17 @@ class PayV2Client(ClientSession):
             )
 
     def _parse_response(self, response, path, *, algorithm, response_decoder=None):
+        """解码响应正文并检查协议错误.
+
+        Args:
+            response: 原始 HTTP 响应。
+            path: 接口相对路径。
+            algorithm: 签名算法。
+            response_decoder: 将 HTTP 响应解码为业务数据的函数。
+
+        Returns:
+            协议校验通过后的业务数据。
+        """
         status = response.status_code
         content = response.content
         if (
@@ -430,16 +573,18 @@ class PayV2Client(ClientSession):
     def decrypt_refund_notification(
         self, body: bytes
     ) -> DecryptRefundNotificationResponse:
-        """接口英文名：POST {notify_url}
+        """接口英文名：POST {notify_url}.
 
         该接口用于解密商户收到的 V2 退款结果并返回退款单号和状态。
 
-        :param body: 原始通知报文字节。
-        :type body: bytes
-        :returns: DecryptRefundNotificationResponse 对象，包含 transaction_id、out_trade_no、refund_id、out_refund_no 等字段。
-        :rtype: DecryptRefundNotificationResponse
+        Args:
+            body (bytes): 原始通知报文字节。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011940955.md
+        Returns:
+            DecryptRefundNotificationResponse: 包含 transaction_id、out_trade_no、refund_id、out_refund_no 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011940955.md
         """
         envelope = _xml_fields(body, "xml")
         if (
@@ -468,6 +613,14 @@ class PayV2Client(ClientSession):
 
     @staticmethod
     def refund_acknowledgement(error: Optional[str] = None) -> bytes:
+        """构造退款通知的 XML 应答.
+
+        Args:
+            error (Optional[str]): 要报告的异常。
+
+        Returns:
+            bytes: 退款通知的确认正文。
+        """
         return _encode(
             {
                 "return_code": "SUCCESS" if error is None else "FAIL",

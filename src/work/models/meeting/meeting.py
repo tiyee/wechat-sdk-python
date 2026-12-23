@@ -1,3 +1,5 @@
+"""企业微信会议的数据模型."""
+
 from typing import Annotated, Optional
 
 from pydantic import Field
@@ -8,14 +10,25 @@ from ....core.models import StatusResponse as StatusResponse
 
 
 class CancelBody(TypedDict, total=False):
-    """取消预约会议的 JSON 业务字段。"""
+    """取消预约会议的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     sub_meeting_id: Annotated[str, Field(alias="sub_meetingid")]
 
 
 class CheckDeviceInMeetingBody(TypedDict, total=False):
-    """获取成员设备是否入会的 JSON 业务字段。"""
+    """获取成员设备是否入会的 JSON 业务字段.
+
+    Attributes:
+        user_id: 用户 ID。协议字段为 userid。
+        instance_id_list: 实例 ID 列表。
+        meeting_id_list: 会议 ID 列表。协议字段为 meetingid_list。
+    """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
     instance_id_list: list[int]
@@ -23,13 +36,32 @@ class CheckDeviceInMeetingBody(TypedDict, total=False):
 
 
 class CheckDeviceInMeetingResponse(StatusResponse):
-    """获取成员设备是否入会的返回字段。"""
+    """获取成员设备是否入会的返回字段.
+
+    Attributes:
+        result_list: 结果列表。
+    """
 
     result_list: JSONValue = Field(None, description="result_list")
 
 
 class CreateBody(TypedDict, total=False):
-    """创建预约会议的 JSON 业务字段。"""
+    """创建预约会议的 JSON 业务字段.
+
+    Attributes:
+        admin_user_id: 管理员用户 ID。协议字段为 admin_userid。
+        title: 标题。
+        meeting_start: 会议开始时间。
+        meeting_duration: 会议时长。
+        description: 描述。
+        location: 位置信息。
+        agent_id: 企业应用 ID。协议字段为 agentid。
+        invitees: 受邀人列表。
+        settings: 配置项。
+        cal_id: 日历 ID。
+        reminders: 提醒列表。
+        guests: 嘉宾列表。
+    """
 
     admin_user_id: Required[Annotated[str, Field(alias="admin_userid")]]
     title: Required[str]
@@ -46,14 +78,23 @@ class CreateBody(TypedDict, total=False):
 
 
 class CreateCustomerShortUrlBody(TypedDict, total=False):
-    """创建用户专属参会链接的 JSON 业务字段。"""
+    """创建用户专属参会链接的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        customer_data: 客户数据。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     customer_data: Required[str]
 
 
 class CreateCustomerShortUrlResponse(StatusResponse):
-    """创建用户专属参会链接的返回字段。"""
+    """创建用户专属参会链接的返回字段.
+
+    Attributes:
+        meeting_short_url_customer_data: 用户专属参会链接对象。
+    """
 
     meeting_short_url_customer_data: JSONValue = Field(
         None, description="用户专属参会链接对象"
@@ -61,7 +102,14 @@ class CreateCustomerShortUrlResponse(StatusResponse):
 
 
 class CreateResponse(StatusResponse):
-    """创建预约会议的返回字段。"""
+    """创建预约会议的返回字段.
+
+    Attributes:
+        meeting_id: 会议id，通过此id可调用“进入会议”接口(包括小程序接口和JS-SDK接口)，以向参会人提供便捷入会入口。协议字段为 meetingid。
+        excess_users: 参会人中包含无效会议账号的userid，仅在购买会议专业版企业由于部分参会人无有效会议账号时返回。
+        meeting_code: 会议号。
+        meeting_link: 入会链接。
+    """
 
     meeting_id: JSONValue = Field(
         None,
@@ -77,7 +125,16 @@ class CreateResponse(StatusResponse):
 
 
 class GetAttendeeListBody(TypedDict, total=False):
-    """获取已参会成员列表的 JSON 业务字段。"""
+    """获取已参会成员列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
+        start_time: 开始时间。
+        end_time: 结束时间。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     sub_meeting_id: Annotated[str, Field(alias="sub_meetingid")]
@@ -88,7 +145,13 @@ class GetAttendeeListBody(TypedDict, total=False):
 
 
 class GetAttendeeListResponse(StatusResponse):
-    """获取已参会成员列表的返回字段。"""
+    """获取已参会成员列表的返回字段.
+
+    Attributes:
+        has_more: 是否还有待拉取的成员列表。
+        next_cursor: 分页用，下一次拉取列表将该字段填入cursor字段。
+        attendees: 参会人列表，详见Attendee。
+    """
 
     has_more: Optional[bool] = Field(None, description="是否还有待拉取的成员列表")
     next_cursor: Optional[str] = Field(
@@ -100,13 +163,21 @@ class GetAttendeeListResponse(StatusResponse):
 
 
 class GetCustomerShortUrlBody(TypedDict, total=False):
-    """获取用户专属参会链接的 JSON 业务字段。"""
+    """获取用户专属参会链接的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class GetCustomerShortUrlResponse(StatusResponse):
-    """获取用户专属参会链接的返回字段。"""
+    """获取用户专属参会链接的返回字段.
+
+    Attributes:
+        meeting_short_url_customer_data_list: 用户专属参会链接对象列表。
+    """
 
     meeting_short_url_customer_data_list: Optional[list[JSONObject]] = Field(
         None, description="用户专属参会链接对象列表"
@@ -114,13 +185,24 @@ class GetCustomerShortUrlResponse(StatusResponse):
 
 
 class GetGuestsBody(TypedDict, total=False):
-    """获取会议嘉宾列表的 JSON 业务字段。"""
+    """获取会议嘉宾列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
 
 
 class GetGuestsResponse(StatusResponse):
-    """获取会议嘉宾列表的返回字段。"""
+    """获取会议嘉宾列表的返回字段.
+
+    Attributes:
+        meeting_id: 会议ID。协议字段为 meetingid。
+        meeting_code: 入会码。
+        title: 会议主题。
+        guests: 嘉宾列表，详见Guest。
+    """
 
     meeting_id: Optional[str] = Field(None, alias="meetingid", description="会议ID")
     meeting_code: Optional[str] = Field(None, description="入会码")
@@ -129,7 +211,13 @@ class GetGuestsResponse(StatusResponse):
 
 
 class GetInfoBody(TypedDict, total=False):
-    """获取会议详情的 JSON 业务字段。"""
+    """获取会议详情的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_code: 会议号。
+        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
+    """
 
     meeting_id: Annotated[str, Field(alias="meetingid")]
     meeting_code: str
@@ -137,7 +225,25 @@ class GetInfoBody(TypedDict, total=False):
 
 
 class GetInfoResponse(StatusResponse):
-    """获取会议详情的返回字段。"""
+    """获取会议详情的返回字段.
+
+    Attributes:
+        admin_user_id: 会议管理员的userId。协议字段为 admin_userid。
+        title: 会议的标题，最大60个字节。
+        meeting_start: 会议开始时间的unix时间戳。
+        meeting_duration: 会议时长。
+        description: 会议的描述，最大600字节。
+        location: 会议地点,最多128个字符。
+        main_department: 发起人所在部门。
+        status: 会议的状态，1：待开始，2：会议中，3：已结束，4：已取消，5：已过期。
+        agent_id: 企业应用 ID。协议字段为 agentid。
+        attendees: 会议成员。
+        settings: 会议配置，详见Settings。
+        cal_id: 日历 ID。
+        reminders: 重复会议相关配置，详见Reminders。
+        meeting_code: 会议号。
+        meeting_link: 入会链接。
+    """
 
     admin_user_id: JSONValue = Field(
         None, alias="admin_userid", description="会议管理员的userId"
@@ -162,14 +268,25 @@ class GetInfoResponse(StatusResponse):
 
 
 class GetInviteesBody(TypedDict, total=False):
-    """获取会议受邀成员列表的 JSON 业务字段。"""
+    """获取会议受邀成员列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        cursor: 分页游标。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     cursor: str
 
 
 class GetInviteesResponse(StatusResponse):
-    """获取会议受邀成员列表的返回字段。"""
+    """获取会议受邀成员列表的返回字段.
+
+    Attributes:
+        has_more: 是否还有尚未拉取的成员列表。
+        next_cursor: 当“has_more”为 true 时，下次查询时输入参数“cursor”的值。
+        invitees: 受邀成员列表，详见Invitee。
+    """
 
     has_more: Optional[bool] = Field(None, description="是否还有尚未拉取的成员列表")
     next_cursor: Optional[str] = Field(
@@ -181,7 +298,15 @@ class GetInviteesResponse(StatusResponse):
 
 
 class GetQualityBody(TypedDict, total=False):
-    """获取会议健康度的 JSON 业务字段。"""
+    """获取会议健康度的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
+        start_time: 开始时间。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     sub_meeting_id: Annotated[str, Field(alias="sub_meetingid")]
@@ -191,7 +316,19 @@ class GetQualityBody(TypedDict, total=False):
 
 
 class GetQualityResponse(StatusResponse):
-    """获取会议健康度的返回字段。"""
+    """获取会议健康度的返回字段.
+
+    Attributes:
+        quality: 健康度。
+        audio_quality: 音频质量。
+        video_quality: 视频质量。
+        screen_share_quality: 共享屏幕质量。
+        network_quality: 网络质量。
+        problems: 告警的具体问题列表。
+        attendees: 参会人员健康度列表（按成员入会时间正序排列，入会越早的在越上面）。
+        next_cursor: 分页用，下一次拉取列表将该字段填入cursor字段。
+        has_more: 是否还有下一页。
+    """
 
     quality: Optional[int] = Field(None, description="健康度：")
     audio_quality: Optional[int] = Field(None, description="音频质量：")
@@ -210,7 +347,14 @@ class GetQualityResponse(StatusResponse):
 
 
 class GetRealTimeAttendeeListBody(TypedDict, total=False):
-    """获取实时会中成员列表的 JSON 业务字段。"""
+    """获取实时会中成员列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     sub_meeting_id: Annotated[str, Field(alias="sub_meetingid")]
@@ -219,7 +363,14 @@ class GetRealTimeAttendeeListBody(TypedDict, total=False):
 
 
 class GetRealTimeAttendeeListResponse(StatusResponse):
-    """获取实时会中成员列表的返回字段。"""
+    """获取实时会中成员列表的返回字段.
+
+    Attributes:
+        status: 状态。
+        has_more: 是否还有更多的成员列表。
+        next_cursor: 分页用，下一次拉取列表将该字段填入cursor字段。
+        attendees: 参会人列表，详见Attendee。
+    """
 
     status: JSONValue = Field(None, description="status")
     has_more: Optional[bool] = Field(None, description="是否还有更多的成员列表")
@@ -232,7 +383,15 @@ class GetRealTimeAttendeeListResponse(StatusResponse):
 
 
 class GetUserMeetingIdBody(TypedDict, total=False):
-    """获取成员会议ID列表的 JSON 业务字段。"""
+    """获取成员会议ID列表的 JSON 业务字段.
+
+    Attributes:
+        user_id: 用户 ID。协议字段为 userid。
+        cursor: 分页游标。
+        begin_time: 开始时间。
+        end_time: 结束时间。
+        limit: 每页返回数量上限。
+    """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
     cursor: str
@@ -242,7 +401,12 @@ class GetUserMeetingIdBody(TypedDict, total=False):
 
 
 class GetUserMeetingIdResponse(StatusResponse):
-    """获取成员会议ID列表的返回字段。"""
+    """获取成员会议ID列表的返回字段.
+
+    Attributes:
+        next_cursor: 当前数据最后一个key值，如果下次调用带上该值则从该key值往后拉，用于实现分页拉取，next_cursor为未返回或者为空字符串表示数据已取完。
+        meeting_id_list: 会议ID列表，可能为空。协议字段为 meetingid_list。
+    """
 
     next_cursor: Optional[str] = Field(
         None,
@@ -254,21 +418,44 @@ class GetUserMeetingIdResponse(StatusResponse):
 
 
 class SetGuestsBody(TypedDict, total=False):
-    """更新会议嘉宾列表的 JSON 业务字段。"""
+    """更新会议嘉宾列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        guests: 嘉宾列表。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     guests: Required[list[JSONObject]]
 
 
 class SetInviteesBody(TypedDict, total=False):
-    """更新会议受邀成员列表的 JSON 业务字段。"""
+    """更新会议受邀成员列表的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        invitees: 受邀人列表。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     invitees: list[JSONObject]
 
 
 class UpdateBody(TypedDict, total=False):
-    """修改预约会议的 JSON 业务字段。"""
+    """修改预约会议的 JSON 业务字段.
+
+    Attributes:
+        meeting_id: 会议 ID。协议字段为 meetingid。
+        title: 标题。
+        meeting_start: 会议开始时间。
+        meeting_duration: 会议时长。
+        description: 描述。
+        location: 位置信息。
+        invitees: 受邀人列表。
+        settings: 配置项。
+        cal_id: 日历 ID。
+        reminders: 提醒列表。
+    """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     title: str
@@ -283,7 +470,11 @@ class UpdateBody(TypedDict, total=False):
 
 
 class UpdateResponse(StatusResponse):
-    """修改预约会议的返回字段。"""
+    """修改预约会议的返回字段.
+
+    Attributes:
+        excess_users: 参会人中包含无效会议账号的userid，仅在购买会议专业版企业由于部分参会人无有效会议账号时返回。
+    """
 
     excess_users: JSONValue = Field(
         None,

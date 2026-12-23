@@ -1,4 +1,6 @@
 # Generated from src/work/api/export.py by tools/generate_aio_api.py.
+"""企业微信数据导出接口."""
+
 from typing_extensions import Unpack
 
 from ...core.request import renamed_keywords
@@ -19,17 +21,21 @@ from . import WorkAPI
 
 
 class ExportAPI(WorkAPI):
+    """企业微信数据导出接口."""
+
     async def department(self, **fields: Unpack[DepartmentBody]) -> DepartmentResponse:
-        """接口英文名：department
+        """接口英文名：department.
 
         该接口用于导出部门。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[DepartmentBody]
-        :returns: DepartmentResponse 对象，保留微信返回的业务字段。
-        :rtype: DepartmentResponse
+        Args:
+            **fields (Unpack[DepartmentBody]): 必填参数为 encoding_aes_key。按 DepartmentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94852
+        Returns:
+            DepartmentResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94852
         """
         return await self._arequest(
             "POST",
@@ -40,16 +46,18 @@ class ExportAPI(WorkAPI):
 
     @renamed_keywords(jobid="job_id")
     async def get_result(self, *, job_id: str) -> GetResultResponse:
-        """接口英文名：get_result
+        """接口英文名：get_result.
 
         该接口用于获取导出结果。
 
-        :param job_id: 提交任务时接口返回的任务 ID。
-        :type job_id: str
-        :returns: GetResultResponse 对象，保留微信返回的业务字段。
-        :rtype: GetResultResponse
+        Args:
+            job_id (str): 提交任务时接口返回的任务 ID。
 
-        https://developer.work.weixin.qq.com/document/path/94854
+        Returns:
+            GetResultResponse: 包含 status、data_list。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94854
         """
         return await self._arequest(
             "GET",
@@ -59,16 +67,18 @@ class ExportAPI(WorkAPI):
         )
 
     async def simple_user(self, **fields: Unpack[SimpleUserBody]) -> SimpleUserResponse:
-        """接口英文名：simple_user
+        """接口英文名：simple_user.
 
         该接口用于导出成员。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SimpleUserBody]
-        :returns: SimpleUserResponse 对象，保留微信返回的业务字段。
-        :rtype: SimpleUserResponse
+        Args:
+            **fields (Unpack[SimpleUserBody]): 必填参数为 encoding_aes_key。按 SimpleUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94849
+        Returns:
+            SimpleUserResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94849
         """
         return await self._arequest(
             "POST",
@@ -78,16 +88,18 @@ class ExportAPI(WorkAPI):
         )
 
     async def tag_user(self, **fields: Unpack[TagUserBody]) -> TagUserResponse:
-        """接口英文名：taguser
+        """接口英文名：taguser.
 
         该接口用于导出标签成员。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[TagUserBody]
-        :returns: TagUserResponse 对象，保留微信返回的业务字段。
-        :rtype: TagUserResponse
+        Args:
+            **fields (Unpack[TagUserBody]): 必填参数为 tag_id、encoding_aes_key。按 TagUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94853
+        Returns:
+            TagUserResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94853
         """
         return await self._arequest(
             "POST",
@@ -97,16 +109,18 @@ class ExportAPI(WorkAPI):
         )
 
     async def user(self, **fields: Unpack[UserBody]) -> UserResponse:
-        """接口英文名：user
+        """接口英文名：user.
 
         该接口用于导出成员详情。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UserBody]
-        :returns: UserResponse 对象，保留微信返回的业务字段。
-        :rtype: UserResponse
+        Args:
+            **fields (Unpack[UserBody]): 必填参数为 encoding_aes_key。按 UserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/94851
+        Returns:
+            UserResponse: 包含 job_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/94851
         """
         return await self._arequest(
             "POST",

@@ -1,4 +1,6 @@
 # Generated from src/pay/api/business_circle/users/points.py by tools/generate_aio_api.py.
+"""微信支付用户积分接口."""
+
 from typing import Optional
 
 from .....core.request import (
@@ -15,25 +17,27 @@ from ....models.business_circle.users.points import (
 
 
 class PointsAPI(PayResource):
+    """微信支付用户积分接口."""
+
     @renamed_keywords(openid="open_id", sub_mchid="sub_mch_id", brandid="brand_id")
     @validate_request
     async def get_commit_status(
         self, *, open_id: str, sub_mch_id: Optional[str] = None, brand_id: int
     ) -> GetCommitStatusResponse:
-        """接口英文名：GET /v3/businesscircle/users/{openid}/points/commit_status
+        """接口英文名：GET /v3/businesscircle/users/{openid}/points/commit_status.
 
         该接口用于商圈会员待积分状态查询。
 
-        :param open_id: 用户标识。
-        :type open_id: str
-        :param sub_mch_id: 子商户号。
-        :type sub_mch_id: Optional[str]
-        :param brand_id: 品牌ID。
-        :type brand_id: int
-        :returns: GetCommitStatusResponse 对象中的 points_commit_status 表示商圈会员待积分状态。
-        :rtype: GetCommitStatusResponse
+        Args:
+            open_id (str): 用户标识。
+            sub_mch_id (Optional[str]): 子商户号。
+            brand_id (int): 品牌ID。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012534994.md
+        Returns:
+            GetCommitStatusResponse: points_commit_status 表示商圈会员待积分状态。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012534994.md
         """
         return await self._arequest(
             "GET",

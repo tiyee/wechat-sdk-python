@@ -1,4 +1,4 @@
-"""小程序虚拟支付模型，沿用原模块的公开导入路径。"""
+"""小程序虚拟支付模型，沿用原模块的公开导入路径."""
 
 from ....core.models import StatusResponse as StatusResponse
 from .bills import CreateFundsBillRequest as CreateFundsBillRequest

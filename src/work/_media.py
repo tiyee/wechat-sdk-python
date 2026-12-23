@@ -16,7 +16,14 @@ Upload = Union[
 
 
 def payment_image(media: Upload) -> Upload:
-    """Give unnamed payment images the filename extension required by WeCom."""
+    """Give unnamed payment images the filename extension required by WeCom.
+
+    Args:
+        media (Upload): 素材文件或可读数据流。
+
+    Returns:
+        Upload: 带文件名的支付图片上传对象。
+    """
     if isinstance(media, tuple):
         filename, source, *_ = media
     else:
@@ -53,6 +60,14 @@ def payment_image(media: Upload) -> Upload:
 
 
 def multipart_media(media: Upload):
+    """构造包含文件长度的企业微信上传表单.
+
+    Args:
+        media (Upload): 素材文件或可读数据流。
+
+    Returns:
+        包含表单请求头及内容的字典。
+    """
     mime = None
     if isinstance(media, tuple):
         filename, source, *content_types = media
@@ -88,6 +103,11 @@ def multipart_media(media: Upload):
     suffix = f"\r\n--{boundary}--\r\n".encode()
 
     def chunks():
+        """依次读取上传表单的各段内容.
+
+        Yields:
+            bytes: 表单的分隔符、头部或文件数据。
+        """
         yield prefix
         if isinstance(source, bytes):
             yield source

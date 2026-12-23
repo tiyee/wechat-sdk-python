@@ -1,3 +1,5 @@
+"""微信支付商户服务投诉通知接口."""
+
 from ....core.request import validate_request
 from ....core.responses import response_parser
 from ..._resource import PayResource
@@ -12,18 +14,22 @@ from ...models.merchant_service.complaint_notifications import (
 
 
 class ComplaintNotificationsAPI(PayResource):
+    """微信支付商户服务投诉通知接口."""
+
     @validate_request
     def create_callback(self, *, url: str) -> CreateCallbackResponse:
-        """接口英文名：POST /v3/merchant-service/complaint-notifications
+        """接口英文名：POST /v3/merchant-service/complaint-notifications.
 
         该接口用于创建投诉通知回调地址。
 
-        :param url: 通知地址。
-        :type url: str
-        :returns: CreateCallbackResponse 对象，包含 mch_id、url。
-        :rtype: CreateCallbackResponse
+        Args:
+            url (str): 通知地址。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012458679.md
+        Returns:
+            CreateCallbackResponse: 包含 mch_id、url。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012458679.md
         """
         return self._request(
             "POST",
@@ -34,14 +40,15 @@ class ComplaintNotificationsAPI(PayResource):
 
     @validate_request
     def get_callback(self) -> GetCallbackResponse:
-        """接口英文名：GET /v3/merchant-service/complaint-notifications
+        """接口英文名：GET /v3/merchant-service/complaint-notifications.
 
         该接口用于查询投诉通知回调地址。
 
-        :returns: GetCallbackResponse 对象，包含 mch_id、url。
-        :rtype: GetCallbackResponse
+        Returns:
+            GetCallbackResponse: 包含 mch_id、url。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012459014.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012459014.md
         """
         return self._request(
             "GET",
@@ -51,16 +58,18 @@ class ComplaintNotificationsAPI(PayResource):
 
     @validate_request
     def update_callback(self, *, url: str) -> UpdateCallbackResponse:
-        """接口英文名：PUT /v3/merchant-service/complaint-notifications
+        """接口英文名：PUT /v3/merchant-service/complaint-notifications.
 
         该接口用于更新投诉通知回调地址。
 
-        :param url: 通知地址。
-        :type url: str
-        :returns: UpdateCallbackResponse 对象，包含 mch_id、url。
-        :rtype: UpdateCallbackResponse
+        Args:
+            url (str): 通知地址。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012459282.md
+        Returns:
+            UpdateCallbackResponse: 包含 mch_id、url。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012459282.md
         """
         return self._request(
             "PUT",
@@ -71,14 +80,15 @@ class ComplaintNotificationsAPI(PayResource):
 
     @validate_request
     def delete_callback(self) -> EmptyResponse:
-        """接口英文名：DELETE /v3/merchant-service/complaint-notifications
+        """接口英文名：DELETE /v3/merchant-service/complaint-notifications.
 
         该接口用于删除投诉通知回调地址。
 
-        :returns: EmptyResponse 对象。微信支付成功响应没有包体。
-        :rtype: EmptyResponse
+        Returns:
+            EmptyResponse: 微信支付成功响应没有包体。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012460452.md
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012460452.md
         """
         return self._request(
             "DELETE",

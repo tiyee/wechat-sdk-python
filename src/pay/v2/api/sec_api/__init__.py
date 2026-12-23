@@ -1,3 +1,5 @@
+"""微信支付 V2 证书认证接口."""
+
 from typing import Any, Callable, Optional, Union, overload
 
 import httpx
@@ -11,6 +13,8 @@ from ...models.sec_api import ReverseRequest, ReverseResponse
 
 
 class SecApiAPI(V2Resource):
+    """微信支付 V2 证书认证接口."""
+
     @overload
     def reverse(
         self,
@@ -60,20 +64,20 @@ class SecApiAPI(V2Resource):
         out_trade_no: Optional[str] = None,
         **options: Any,
     ) -> Union[ReverseResponse, ResultT, DecodedT]:
-        """接口英文名：POST /secapi/pay/reverse
+        """接口英文名：POST /secapi/pay/reverse.
 
         该接口用于撤销订单。
 
-        :param transaction_id: 微信订单号。
-        :type transaction_id: Optional[str]
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: Optional[str]
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回 ReverseResponse 对象，其中的 recall 表示是否重调。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[ReverseResponse, ResultT, DecodedT]
+        Args:
+            transaction_id (Optional[str]): 微信订单号。
+            out_trade_no (Optional[str]): 商户订单号。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011937361.md
+        Returns:
+            Union[ReverseResponse, ResultT, DecodedT]: 默认返回 ReverseResponse 对象，其中的 recall 表示是否重调。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011937361.md
         """
         if not any((transaction_id, out_trade_no)):
             raise ValueError(

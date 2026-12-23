@@ -1,4 +1,6 @@
 # Generated from src/work/api/service/external_contact.py by tools/generate_aio_api.py.
+"""企业微信服务商客户联系接口."""
+
 from typing_extensions import Unpack
 
 from ....core.models import StatusResponse
@@ -13,19 +15,23 @@ from .. import WorkAPI
 
 
 class ExternalContactAPI(WorkAPI):
+    """企业微信服务商客户联系接口."""
+
     async def finish_external_user_id_migration(
         self, **fields: Unpack[FinishExternalUserIdMigrationBody]
     ) -> StatusResponse:
-        """接口英文名：finish_external_userid_migration
+        """接口英文名：finish_external_userid_migration.
 
         该接口用于设置迁移完成。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[FinishExternalUserIdMigrationBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[FinishExternalUserIdMigrationBody]): 必填参数为 corp_id。按 FinishExternalUserIdMigrationBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96516
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96516
         """
         return await self._arequest(
             "POST",
@@ -38,18 +44,20 @@ class ExternalContactAPI(WorkAPI):
     async def union_id_to_external_user_id_3rd(
         self, **fields: Unpack[UnionIdToExternalUserId3rdBody]
     ) -> UnionIdToExternalUserId3rdResponse:
-        """接口英文名：unionid_to_external_userid_3rd
+        """接口英文名：unionid_to_external_userid_3rd.
 
         该接口用于unionid查询external_userid。
 
         此方法为兼容入口，当前公开文档正文未列出此路由。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[UnionIdToExternalUserId3rdBody]
-        :returns: UnionIdToExternalUserId3rdResponse 对象，保留微信返回的业务字段。
-        :rtype: UnionIdToExternalUserId3rdResponse
+        Args:
+            **fields (Unpack[UnionIdToExternalUserId3rdBody]): 按 UnionIdToExternalUserId3rdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/96516
+        Returns:
+            UnionIdToExternalUserId3rdResponse: 包含 corp_id、external_user_id。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/96516
         """
         return await self._arequest(
             "POST",

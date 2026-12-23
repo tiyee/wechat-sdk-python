@@ -1,4 +1,6 @@
 # Generated from src/store/api/league_head_supplier/order.py by tools/generate_aio_api.py.
+"""微信小店团长与供货商订单接口."""
+
 from typing import Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -13,20 +15,23 @@ from .._api import StoreAPI
 
 
 class OrderAPI(StoreAPI):
+    """微信小店团长与供货商订单接口."""
+
     @validate_request
     async def get_order(self, *, order_id: int, sku_id: int) -> GetOrderResponse:
-        """接口英文名：getorder
+        """接口英文名：getorder.
 
         该接口用于获取佣金单详情。
 
-        :param order_id: 订单号，可从获取佣金单列表接口获得。
-        :type order_id: int
-        :param sku_id: 商品skuid，可从获取佣金单列表接口获得。
-        :type sku_id: int
-        :returns: GetOrderResponse 对象中的 commssion_order 表示佣金单结构。
-        :rtype: GetOrderResponse
+        Args:
+            order_id (int): 订单号，可从获取佣金单列表接口获得。
+            sku_id (int): 商品skuid，可从获取佣金单列表接口获得。
 
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/order/api_getorder.md
+        Returns:
+            GetOrderResponse: commssion_order 表示佣金单结构。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/order/api_getorder.md
         """
         return await self._arequest(
             "POST",
@@ -52,40 +57,32 @@ class OrderAPI(StoreAPI):
         open_finder_id: Optional[str] = None,
         sharer_app_id: Optional[str] = None,
     ) -> GetOrderListResponse:
-        """接口英文名：getorderlist
+        """接口英文名：getorderlist.
 
         该接口用于获取佣金单列表。
 
-        :param page_size: 单页佣金单数（不超过30）。
-        :type page_size: int
-        :param app_id: 佣金单所属小店appid。
-        :type app_id: Optional[str]
-        :param finder_id: 视频号finder_id。
-        :type finder_id: Optional[str]
-        :param next_key: 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。
-        :type next_key: Optional[str]
-        :param create_time_range: 佣金单创建时间范围，填了佣金单更新时间范围则不填该时间，创建时间和更新时间必填一个。
+        Args:
+            page_size (int): 单页佣金单数（不超过30）。
+            app_id (Optional[str]): 佣金单所属小店appid。
+            finder_id (Optional[str]): 视频号finder_id。
+            next_key (Optional[str]): 由上次请求返回，顺序翻页时需要传入, 会从上次返回的结果往后翻一页。
+            create_time_range (Optional[JSON]): 佣金单创建时间范围，填了佣金单更新时间范围则不填该时间，创建时间和更新时间必填一个。
 
-            - start_time（数值，开始时间，秒级时间戳）
-            - end_time（数值，结束时间，秒级时间戳）
+                - start_time（数值，开始时间，秒级时间戳）
+                - end_time（数值，结束时间，秒级时间戳）
+            update_time_range (Optional[JSON]): 佣金单更新时间范围，填了佣金单创建时间范围则不填该时间，创建时间和更新时间必填一个。
 
-        :type create_time_range: Optional[JSON]
-        :param update_time_range: 佣金单更新时间范围，填了佣金单创建时间范围则不填该时间，创建时间和更新时间必填一个。
+                - start_time（数值，开始时间，秒级时间戳）
+                - end_time（数值，结束时间，秒级时间戳）
+            order_id (Optional[str]): 订单ID，填此参数后其他过滤参数无。
+            open_finder_id (Optional[str]): 视频号openfinderid。
+            sharer_app_id (Optional[str]): 用于查询推客，或者达人平台产生的订单数据。
 
-            - start_time（数值，开始时间，秒级时间戳）
-            - end_time（数值，结束时间，秒级时间戳）
+        Returns:
+            GetOrderListResponse: 包含 list、next_key、has_more。
 
-        :type update_time_range: Optional[JSON]
-        :param order_id: 订单ID，填此参数后其他过滤参数无。
-        :type order_id: Optional[str]
-        :param open_finder_id: 视频号openfinderid。
-        :type open_finder_id: Optional[str]
-        :param sharer_app_id: 用于查询推客，或者达人平台产生的订单数据。
-        :type sharer_app_id: Optional[str]
-        :returns: GetOrderListResponse 对象，包含 list、next_key、has_more。
-        :rtype: GetOrderListResponse
-
-        https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/order/api_getorderlist.md
+        Notes:
+            https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/order/api_getorderlist.md
         """
         return await self._arequest(
             "POST",

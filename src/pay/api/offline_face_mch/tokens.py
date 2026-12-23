@@ -1,3 +1,5 @@
+"""微信支付刷脸商户令牌接口."""
+
 from typing import Optional
 
 from ....core.request import validate_request
@@ -10,22 +12,25 @@ from ...models.offline_face_mch.tokens import (
 
 
 class TokensAPI(PayResource):
+    """微信支付刷脸商户令牌接口."""
+
     @validate_request
     def create_token(
         self, *, scene: str, web_init_data: Optional[JSON] = None
     ) -> CreateTokenResponse:
-        """接口英文名：POST /v3/offlinefacemch/tokens
+        """接口英文名：POST /v3/offlinefacemch/tokens.
 
         该接口用于获取校园刷脸授权凭证。
 
-        :param scene: 使用场景。
-        :type scene: str
-        :param web_init_data: 小程序/h5鉴权场景初始化数据。
-        :type web_init_data: Optional[JSON]
-        :returns: CreateTokenResponse 对象中的 token 表示授权凭证。
-        :rtype: CreateTokenResponse
+        Args:
+            scene (str): 使用场景。
+            web_init_data (Optional[JSON]): 小程序/h5鉴权场景初始化数据。
 
-        https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
+        Returns:
+            CreateTokenResponse: token 表示授权凭证。
+
+        Notes:
+            https://pay.weixin.qq.com/wiki/doc/wxfacepay/develop/k12-development-guidelines.html
         """
         return self._request(
             "POST",

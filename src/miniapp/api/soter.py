@@ -1,3 +1,5 @@
+"""小程序生物认证接口."""
+
 from ...core.request import renamed_keywords, validate_request
 from ...core.responses import response_parser
 from ..base_api import MiniAppAPI
@@ -8,28 +10,30 @@ from ..models.soter import (
 
 
 class SoterAPI(MiniAppAPI):
+    """小程序生物认证接口."""
+
     @renamed_keywords(openid="open_id")
     @validate_request
     def verify_signature(
         self, open_id: str, json_string: str, json_signature: str
     ) -> VerifySignatureResponse:
-        """接口英文名：verifySignature
+        """接口英文名：verifySignature.
 
         该接口用于校验用户的 SOTER 生物认证签名。
 
-        :param open_id: 用户 openid。
-        :type open_id: str
-        :param json_string: 通过 wx.startSoterAuthentication 成功回调获得的 resultJSON 字段。
-        :type json_string: str
-        :param json_signature: 通过wx.startSoterAuthentication 成功回调获得的 resultJSONSignature 字段。
-        :type json_signature: str
-        :returns: VerifySignatureResponse 对象中的 is_ok 表示验证结果。
-        :rtype: VerifySignatureResponse
+        Args:
+            open_id (str): 用户 openid。
+            json_string (str): 通过 wx.startSoterAuthentication 成功回调获得的 resultJSON 字段。
+            json_signature (str): 通过wx.startSoterAuthentication 成功回调获得的 resultJSONSignature 字段。
 
-        适用账号：小程序、公众号、服务号。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/soter/api_verifysignature.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/soter/api_verifysignature.md
+        Returns:
+            VerifySignatureResponse: is_ok 表示验证结果。
+
+        Notes:
+            适用账号：小程序、公众号、服务号。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/soter/api_verifysignature.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/soter/api_verifysignature.md
         """
         return self._request(
             "POST",

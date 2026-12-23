@@ -1,4 +1,6 @@
 # Generated from src/pay/api/business_circle/parkings.py by tools/generate_aio_api.py.
+"""微信支付智慧商圈停车接口."""
+
 from typing import Optional
 
 from ....core.request import renamed_keywords, validate_request
@@ -11,6 +13,8 @@ from ...models.business_circle.parkings import (
 
 
 class ParkingsAPI(PayResource):
+    """微信支付智慧商圈停车接口."""
+
     @renamed_keywords(
         time="event_time", sub_mchid="sub_mch_id", brandid="brand_id", openid="open_id"
     )
@@ -25,26 +29,23 @@ class ParkingsAPI(PayResource):
         state: str,
         event_time: str,
     ) -> EmptyResponse:
-        """接口英文名：POST /v3/businesscircle/parkings
+        """接口英文名：POST /v3/businesscircle/parkings.
 
         该接口用于商圈会员停车状态同步。
 
-        :param sub_mch_id: 子商户号。
-        :type sub_mch_id: Optional[str]
-        :param brand_id: 品牌ID。
-        :type brand_id: int
-        :param open_id: 用户标识。
-        :type open_id: str
-        :param plate_number: 车牌号。
-        :type plate_number: str
-        :param state: 状态。
-        :type state: str
-        :param event_time: 时间。
-        :type event_time: str
-        :returns: EmptyResponse 对象。微信支付成功响应没有包体。
-        :rtype: EmptyResponse
+        Args:
+            sub_mch_id (Optional[str]): 子商户号。
+            brand_id (int): 品牌ID。
+            open_id (str): 用户标识。
+            plate_number (str): 车牌号。
+            state (str): 状态。
+            event_time (str): 时间。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012535502.md
+        Returns:
+            EmptyResponse: 微信支付成功响应没有包体。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012535502.md
         """
         return await self._arequest(
             "POST",

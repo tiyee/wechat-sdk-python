@@ -1,3 +1,5 @@
+"""微信小店优选联盟推广员接口."""
+
 from typing import Optional
 
 from .....core.request import renamed_keywords, validate_request
@@ -16,6 +18,8 @@ from ..._api import StoreAPI
 
 
 class PromoterAPI(StoreAPI):
+    """微信小店优选联盟推广员接口."""
+
     @renamed_keywords(talent_appid="talent_app_id")
     @validate_request
     def get_promoter(
@@ -24,18 +28,19 @@ class PromoterAPI(StoreAPI):
         talent_app_id: Optional[str] = None,
         talent_search_key: Optional[str] = None,
     ) -> GetPromoterResponse:
-        """接口英文名：getpromoter
+        """接口英文名：getpromoter.
 
         该接口用于获取带货者详情信息。
 
-        :param talent_app_id: 带货者appid。
-        :type talent_app_id: Optional[str]
-        :param talent_search_key: 带货者搜索参数，支持带货者appid和 视频号finder_id。
-        :type talent_search_key: Optional[str]
-        :returns: GetPromoterResponse 对象中的 talent 表示带货者信息。
-        :rtype: GetPromoterResponse
+        Args:
+            talent_app_id (Optional[str]): 带货者appid。
+            talent_search_key (Optional[str]): 带货者搜索参数，支持带货者appid和 视频号finder_id。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_getpromoter.md
+        Returns:
+            GetPromoterResponse: talent 表示带货者信息。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_getpromoter.md
         """
         return self._request(
             "POST",
@@ -50,18 +55,19 @@ class PromoterAPI(StoreAPI):
     def get_promoter_list(
         self, *, page_size: int, page_index: Optional[int] = 1
     ) -> GetPromoterListResponse:
-        """接口英文名：getpromoterlist
+        """接口英文名：getpromoterlist.
 
         该接口用于获取带货者列表。
 
-        :param page_size: 单页带货者数（不超过20）。
-        :type page_size: int
-        :param page_index: 页面下标，下标从1开始，默认为1。
-        :type page_index: Optional[int]
-        :returns: GetPromoterListResponse 对象，包含 total_num、continue_flag、list。
-        :rtype: GetPromoterListResponse
+        Args:
+            page_size (int): 单页带货者数（不超过20）。
+            page_index (Optional[int]): 页面下标，下标从1开始，默认为1。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_getpromoterlist.md
+        Returns:
+            GetPromoterListResponse: 包含 total_num、continue_flag、list。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_getpromoterlist.md
         """
         return self._request(
             "POST",
@@ -82,22 +88,21 @@ class PromoterAPI(StoreAPI):
         page_size: int,
         talent_app_id: str,
     ) -> GetTalentProductDataResponse:
-        """接口英文名：gettalentproductdata
+        """接口英文名：gettalentproductdata.
 
         该接口用于获取带货者商品数据列表。
 
-        :param get_data_type: 获取的商品数据类型。
-        :type get_data_type: int
-        :param page_index: 页面下标，下标从1开始，默认为1。
-        :type page_index: int
-        :param page_size: 单页带货者数（不超过20）。
-        :type page_size: int
-        :param talent_app_id: 带货者appid。
-        :type talent_app_id: str
-        :returns: GetTalentProductDataResponse 对象，包含 total_num、continue_flag、list。
-        :rtype: GetTalentProductDataResponse
+        Args:
+            get_data_type (int): 获取的商品数据类型。
+            page_index (int): 页面下标，下标从1开始，默认为1。
+            page_size (int): 单页带货者数（不超过20）。
+            talent_app_id (str): 带货者appid。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_gettalentproductdata.md
+        Returns:
+            GetTalentProductDataResponse: 包含 total_num、continue_flag、list。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_gettalentproductdata.md
         """
         return self._request(
             "POST",
@@ -116,18 +121,19 @@ class PromoterAPI(StoreAPI):
     def update_talent(
         self, *, talent_app_id: str, upd_talent_type: int
     ) -> StatusResponse:
-        """接口英文名：updatetalent
+        """接口英文名：updatetalent.
 
         该接口用于编辑带货者。
 
-        :param talent_app_id: 带货者appid。
-        :type talent_app_id: str
-        :param upd_talent_type: 编辑操作类型。
-        :type upd_talent_type: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            talent_app_id (str): 带货者appid。
+            upd_talent_type (int): 编辑操作类型。
 
-        https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_updatetalent.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            https://developers.weixin.qq.com/doc/store/shop/API/league/promoter/api_updatetalent.md
         """
         return self._request(
             "POST",

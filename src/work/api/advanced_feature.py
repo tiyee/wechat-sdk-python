@@ -1,3 +1,5 @@
+"""企业微信高级功能接口."""
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -13,21 +15,25 @@ from . import WorkAPI
 
 
 class AdvancedFeatureAPI(WorkAPI):
+    """企业微信高级功能接口."""
+
     def get_apply_id_list(
         self, **fields: Unpack[GetApplyIdListBody]
     ) -> GetApplyIdListResponse:
-        """接口英文名：get_apply_id_list
+        """接口英文名：get_apply_id_list.
 
         该接口用于批量获取申请单ID。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetApplyIdListBody]
-        :returns: GetApplyIdListResponse 对象，保留微信返回的业务字段。
-        :rtype: GetApplyIdListResponse
+        Args:
+            **fields (Unpack[GetApplyIdListBody]): 必填参数为 business_type。按 GetApplyIdListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99883
+        Returns:
+            GetApplyIdListResponse: 包含 next_cursor、apply_id_list、has_more。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99883
         """
         return self._request(
             "POST",
@@ -40,18 +46,20 @@ class AdvancedFeatureAPI(WorkAPI):
     def get_approval_info(
         self, **fields: Unpack[GetApprovalInfoBody]
     ) -> GetApprovalInfoResponse:
-        """接口英文名：get_approval_info
+        """接口英文名：get_approval_info.
 
         该接口用于获取申请单详细信息。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[GetApprovalInfoBody]
-        :returns: GetApprovalInfoResponse 对象，保留微信返回的业务字段。
-        :rtype: GetApprovalInfoResponse
+        Args:
+            **fields (Unpack[GetApprovalInfoBody]): 必填参数为 apply_id。按 GetApprovalInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99885
+        Returns:
+            GetApprovalInfoResponse: 包含 approval_info。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99885
         """
         return self._request(
             "POST",
@@ -64,18 +72,20 @@ class AdvancedFeatureAPI(WorkAPI):
     def set_approval_detail(
         self, **fields: Unpack[SetApprovalDetailBody]
     ) -> StatusResponse:
-        """接口英文名：set_approval_detail
+        """接口英文名：set_approval_detail.
 
         该接口用于设置审批单审批信息。
 
         代开发应用、第三方应用暂不支持此接口。
 
-        :param fields: 已声明的关键字参数使用蛇形命名，嵌套字典使用微信协议字段名。
-        :type fields: Unpack[SetApprovalDetailBody]
-        :returns: StatusResponse 对象，保留微信返回的业务字段。
-        :rtype: StatusResponse
+        Args:
+            **fields (Unpack[SetApprovalDetailBody]): 必填参数为 approval_id、approval_status、apply_id、approval_url。按 SetApprovalDetailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
 
-        https://developer.work.weixin.qq.com/document/path/99880
+        Returns:
+            StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Notes:
+            https://developer.work.weixin.qq.com/document/path/99880
         """
         return self._request(
             "POST",

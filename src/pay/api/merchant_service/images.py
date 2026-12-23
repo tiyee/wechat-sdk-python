@@ -1,3 +1,5 @@
+"""微信支付商户服务图片接口."""
+
 from ....core.request import validate_request
 from ....core.responses import response_parser
 from ..._resource import PayResource, segment
@@ -5,20 +7,23 @@ from ...models.merchant_service.images import UploadResponse
 
 
 class ImagesAPI(PayResource):
+    """微信支付商户服务图片接口."""
+
     @validate_request
     def upload(self, *, filename: str, file: bytes) -> UploadResponse:
-        """接口英文名：POST /v3/merchant-service/images/upload
+        """接口英文名：POST /v3/merchant-service/images/upload.
 
         该接口用于上传投诉反馈图片并获取媒体标识。
 
-        :param filename: 含扩展名的文件名。
-        :type filename: str
-        :param file: 图片文件。
-        :type file: bytes
-        :returns: UploadResponse 对象中的 media_id 表示媒体文件标识Id。
-        :rtype: UploadResponse
+        Args:
+            filename (str): 含扩展名的文件名。
+            file (bytes): 图片文件。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012467250.md
+        Returns:
+            UploadResponse: media_id 表示媒体文件标识Id。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012467250.md
         """
         return self.client._upload_image(
             self._url("/v3/merchant-service/images/upload"),
@@ -29,16 +34,18 @@ class ImagesAPI(PayResource):
 
     @validate_request
     def get_image(self, *, media_id: str) -> bytes:
-        """接口英文名：GET /v3/merchant-service/images/{media_id}
+        """接口英文名：GET /v3/merchant-service/images/{media_id}.
 
         该接口用于按媒体标识下载投诉图片。
 
-        :param media_id: 媒体文件标识ID。
-        :type media_id: str
-        :returns: 投诉图片的原始字节。
-        :rtype: bytes
+        Args:
+            media_id (str): 媒体文件标识ID。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012467251.md
+        Returns:
+            bytes: 投诉图片的原始字节。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012467251.md
         """
         return self._request(
             "GET",

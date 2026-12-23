@@ -1,4 +1,6 @@
 # Generated from src/pay/v2/api/pay_itil.py by tools/generate_aio_api.py.
+"""微信支付 V2 支付保障接口."""
+
 from typing import Any, Callable, Union, overload
 
 import httpx
@@ -11,6 +13,8 @@ from ..models.pay_itil import ReportRequest, ReportResponse
 
 
 class PayItilAPI(V2Resource):
+    """微信支付 V2 支付保障接口."""
+
     @overload
     async def report(
         self,
@@ -65,22 +69,21 @@ class PayItilAPI(V2Resource):
         trades: Union[str, list],
         **options: Any,
     ) -> Union[ReportResponse, ResultT, DecodedT]:
-        """接口英文名：POST /payitil/report
+        """接口英文名：POST /payitil/report.
 
         该接口用于交易保障上报。
 
-        :param interface_url: 接口URL。
-        :type interface_url: str
-        :param user_ip: 访问接口IP。
-        :type user_ip: str
-        :param trades: 上报数据包。
-        :type trades: Union[str, list]
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回记录上报状态的 ReportResponse 对象。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[ReportResponse, ResultT, DecodedT]
+        Args:
+            interface_url (str): 接口URL。
+            user_ip (str): 访问接口IP。
+            trades (Union[str, list]): 上报数据包。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011939966.md
+        Returns:
+            Union[ReportResponse, ResultT, DecodedT]: 默认返回记录上报状态的 ReportResponse 对象。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011939966.md
         """
         return await self._call(
             "/payitil/report",

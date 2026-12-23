@@ -13,6 +13,14 @@ from ..core.models import JSONObject, validate_json_object
 
 @lru_cache(maxsize=None)
 def _wire_names(schema: type) -> dict[str, str]:
+    """读取 Python 字段名与企业微信协议名的映射.
+
+    Args:
+        schema (type): 用于校验业务字段的类型。
+
+    Returns:
+        dict[str, str]: 从 Python 属性名到协议字段名的映射。
+    """
     names = {}
     for name, annotation in get_type_hints(schema, include_extras=True).items():
         if get_origin(annotation) is Required:
@@ -25,19 +33,45 @@ def _wire_names(schema: type) -> dict[str, str]:
 
 
 def wire_key(schema: type, name: str) -> str:
-    """Return the protocol spelling of a declared Python field."""
+    """Return the protocol spelling of a declared Python field.
+
+    Args:
+        schema (type): 用于校验业务字段的类型。
+        name (str): 名称。
+
+    Returns:
+        str: 对应的协议字段名。
+    """
     return _wire_names(schema).get(name, name)
 
 
 @lru_cache(maxsize=None)
 def _body_adapter(schema: type) -> TypeAdapter:
+    """获取业务请求体的类型适配器.
+
+    Args:
+        schema (type): 用于校验业务字段的类型。
+
+    Returns:
+        TypeAdapter: 用于校验请求体的适配器。
+    """
     return TypeAdapter(with_config(ConfigDict(hide_input_in_errors=True))(schema))
 
 
 def wire_body(
     schema: type, fields: JSONObject, *, required=(), any_of=()
 ) -> JSONObject:
-    """Translate declared top-level keys and keep extra fields and nested data intact."""
+    """Translate declared top-level keys and keep extra fields and nested data intact.
+
+    Args:
+        schema (type): 用于校验业务字段的类型。
+        fields (JSONObject): 业务字段及其取值。
+        required: 需要提供的字段。
+        any_of: 允许使用的候选字段。
+
+    Returns:
+        JSONObject: 按协议字段名导出的业务数据。
+    """
     body = {}
     aliases = _wire_names(schema)
     for name, value in fields.items():

@@ -1,3 +1,5 @@
+"""微信支付普通商户 Native 支付的数据模型."""
+
 from typing import Optional
 
 from pydantic import Field
@@ -11,10 +13,34 @@ from .requests import OrderAmount, OrderDetail, SceneInfoFields, SettleInfoField
 
 
 class NativePrepayResponse(BaseResponse):
+    """创建 Native 支付订单并获取二维码链接的响应数据.
+
+    Attributes:
+        code_url: 二维码链接。
+    """
+
     code_url: str = Field(max_length=64, description="二维码链接")
 
 
 class NativePrepayRequest(BaseRequest):
+    """创建 Native 支付订单并获取二维码链接的请求参数.
+
+    Attributes:
+        app_id: 调用账号的 AppID。协议字段为 appid。
+        mch_id: 调用账号的商户号。协议字段为 mchid。
+        description: 商品描述。
+        out_trade_no: 商户订单号。
+        time_expire: 支付结束时间。
+        attach: 商户数据包。
+        notify_url: 商户回调地址。
+        goods_tag: 订单优惠标记。
+        support_fapiao: 电子发票入口开放标识。
+        amount: 订单金额。
+        detail: 商品详情。
+        scene_info: 场景信息。
+        settle_info: 结算信息。
+    """
+
     app_id: str = Field(alias="appid", description="调用账号的 AppID")
     mch_id: str = Field(alias="mchid", description="调用账号的商户号")
     description: str = Field(description="商品描述。")

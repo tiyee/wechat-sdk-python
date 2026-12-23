@@ -1,3 +1,5 @@
+"""小程序快递服务商接口."""
+
 from typing import Optional
 
 from ....core.request import JSON, renamed_keywords, validate_request
@@ -21,23 +23,26 @@ from ...models.express.express_by_provider import (
 
 
 class ExpressByProviderAPI(MiniAppAPI):
+    """小程序快递服务商接口."""
+
     @validate_request
     def get_contact(self, token: str, waybill_id: str) -> GetContactResponse:
-        """接口英文名：getContact
+        """接口英文名：getContact.
 
         该接口用于获取面单联系人信息。
 
-        :param token: 商户侧下单事件中推送的 Token 字段。
-        :type token: str
-        :param waybill_id: 运单 ID。
-        :type waybill_id: str
-        :returns: GetContactResponse 对象，包含 waybill_id、sender、receiver。
-        :rtype: GetContactResponse
+        Args:
+            token (str): 商户侧下单事件中推送的 Token 字段。
+            waybill_id (str): 运单 ID。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_getcontact.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_getcontact.md
+        Returns:
+            GetContactResponse: 包含 waybill_id、sender、receiver。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_getcontact.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_getcontact.md
         """
         return self._request(
             "POST",
@@ -50,43 +55,41 @@ class ExpressByProviderAPI(MiniAppAPI):
     def preview_template(
         self, waybill_id: str, waybill_template: str, waybill_data: str, custom: JSON
     ) -> PreviewTemplateResponse:
-        """接口英文名：previewTemplate
+        """接口英文名：previewTemplate.
 
         该接口用于预览面单模板。
 
-        :param waybill_id: 运单 ID。
-        :type waybill_id: str
-        :param waybill_template: 面单 HTML 模板内容（需经 Base64 编码）。
-        :type waybill_template: str
-        :param waybill_data: 面单数据。
-        :type waybill_data: str
-        :param custom: 商户下单数据，格式是商户侧下单addOrder 接口中的请求体。
+        Args:
+            waybill_id (str): 运单 ID。
+            waybill_template (str): 面单 HTML 模板内容（需经 Base64 编码）。
+            waybill_data (str): 面单数据。
+            custom (JSON): 商户下单数据，格式是商户侧下单addOrder 接口中的请求体。
 
-            - order_id（str，订单ID，须保证全局唯一，不超过512字节）
-            - openid（str，用户openid，当add_source=2时无需填写（不发送物流服务通知））
-            - delivery_id（str）
-            - biz_id（str，快递客户编码或者现付编码）
-            - custom_remark（str，快递备注信息，比如"易碎物品"，不超过1024字节）
-            - tagid（数值）
-            - add_source（数值，订单来源，0为小程序订单，2为App或H5订单，填2则不发送物流服务通知）
-            - wx_appid（str）
-            - sender（对象，发件人信息）
-            - receiver（对象，收件人信息）
-            - cargo（对象，包裹信息，将传递给快递公司）
-            - shop（对象，商品信息，会展示到物流服务通知和电子面单中）
-            - insured（对象，保价信息）
-            - service（对象，服务类型）
-            - expect_time（数值，Unix 时间戳, 单位秒，顺丰必须传）
-            - take_mode（数值）
+                - order_id（str，订单ID，须保证全局唯一，不超过512字节）
+                - openid（str，用户openid，当add_source=2时无需填写（不发送物流服务通知））
+                - delivery_id（str）
+                - biz_id（str，快递客户编码或者现付编码）
+                - custom_remark（str，快递备注信息，比如"易碎物品"，不超过1024字节）
+                - tagid（数值）
+                - add_source（数值，订单来源，0为小程序订单，2为App或H5订单，填2则不发送物流服务通知）
+                - wx_appid（str）
+                - sender（对象，发件人信息）
+                - receiver（对象，收件人信息）
+                - cargo（对象，包裹信息，将传递给快递公司）
+                - shop（对象，商品信息，会展示到物流服务通知和电子面单中）
+                - insured（对象，保价信息）
+                - service（对象，服务类型）
+                - expect_time（数值，Unix 时间戳, 单位秒，顺丰必须传）
+                - take_mode（数值）
 
-        :type custom: JSON
-        :returns: PreviewTemplateResponse 对象，包含 waybill_id、rendered_waybill_template。
-        :rtype: PreviewTemplateResponse
+        Returns:
+            PreviewTemplateResponse: 包含 waybill_id、rendered_waybill_template。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_previewtemplate.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_previewtemplate.md
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_previewtemplate.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_previewtemplate.md
         """
         return self._request(
             "POST",
@@ -103,21 +106,22 @@ class ExpressByProviderAPI(MiniAppAPI):
     @renamed_keywords(type="bill_type")
     @validate_request
     def scatter_get_bill(self, date: str, bill_type: str) -> StatusResponse:
-        """接口英文名：scatter_get_bill
+        """接口英文名：scatter_get_bill.
 
         该接口用于对账单下载。
 
-        :param date: 下载对账单的时间，格式为YYYYMMDD。
-        :type date: str
-        :param bill_type: 下载对账单的类型 ALL-所以账单 SUCCESS-成功支付账单 REFUND-退款账单。
-        :type bill_type: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            date (str): 下载对账单的时间，格式为YYYYMMDD。
+            bill_type (str): 下载对账单的类型 ALL-所以账单 SUCCESS-成功支付账单 REFUND-退款账单。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatter_get_bill.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatter_get_bill.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatter_get_bill.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatter_get_bill.md
         """
         return self._request(
             "POST",
@@ -128,21 +132,22 @@ class ExpressByProviderAPI(MiniAppAPI):
 
     @validate_request
     def scatter_delivery_cancel(self, token: str, reason: str) -> StatusResponse:
-        """接口英文名：scatterdeliverycancel
+        """接口英文名：scatterdeliverycancel.
 
         该接口用于运力取消订单。
 
-        :param token: 商户侧下单事件中推送的 Token 字段。
-        :type token: str
-        :param reason: 取消的原因。
-        :type reason: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            token (str): 商户侧下单事件中推送的 Token 字段。
+            reason (str): 取消的原因。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterdeliverycancel.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterdeliverycancel.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterdeliverycancel.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterdeliverycancel.md
         """
         return self._request(
             "POST",
@@ -153,21 +158,22 @@ class ExpressByProviderAPI(MiniAppAPI):
 
     @validate_request
     def scatter_delivery_refund(self, token: str, fee: int) -> StatusResponse:
-        """接口英文名：scatterdeliveryrefund
+        """接口英文名：scatterdeliveryrefund.
 
         该接口用于运力公司退款。
 
-        :param token: 下单时的Token字段。
-        :type token: str
-        :param fee: 退款金额，单位分。
-        :type fee: int
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            token (str): 下单时的Token字段。
+            fee (int): 退款金额，单位分。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterdeliveryrefund.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterdeliveryrefund.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterdeliveryrefund.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterdeliveryrefund.md
         """
         return self._request(
             "POST",
@@ -180,25 +186,24 @@ class ExpressByProviderAPI(MiniAppAPI):
     def scatter_update_complain_result(
         self, token: str, waybill_id: str, result: str, desc: str
     ) -> StatusResponse:
-        """接口英文名：scatterupdatecomplainresult
+        """接口英文名：scatterupdatecomplainresult.
 
         该接口用于运力返回用户投诉处理结果。
 
-        :param token: 商户侧下单事件中推送的 Token 字段。
-        :type token: str
-        :param waybill_id: 运单 ID。
-        :type waybill_id: str
-        :param result: 处理结果。
-        :type result: str
-        :param desc: 处理结果说明。
-        :type desc: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            token (str): 商户侧下单事件中推送的 Token 字段。
+            waybill_id (str): 运单 ID。
+            result (str): 处理结果。
+            desc (str): 处理结果说明。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdatecomplainresult.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdatecomplainresult.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdatecomplainresult.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdatecomplainresult.md
         """
         return self._request(
             "POST",
@@ -224,37 +229,30 @@ class ExpressByProviderAPI(MiniAppAPI):
         remark: Optional[int] = None,
         pay_goods_name: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：scatterupdateorderfee
+        """接口英文名：scatterupdateorderfee.
 
         该接口用于运力更新需支付的运费。
 
-        :param token: 商户侧下单事件中推送的 Token 字段。
-        :type token: str
-        :param waybill_id: 运单 ID。
-        :type waybill_id: str
-        :param need_pay: 是否需要用户在线支付， 0不需要，1需要，2需要(支付分)。
-        :type need_pay: int
-        :param fee: 需要支付的金额（一般等于original_fee，如有优惠则填最终需要支付的金额），单位分。
-        :type fee: int
-        :param original_fee: 原价（base_fee+insured_fee+other_fee），单位分。
-        :type original_fee: int
-        :param base_fee: 运费，单位分。
-        :type base_fee: int
-        :param insured_fee: 保价费，单位分。
-        :type insured_fee: Optional[int]
-        :param other_fee: 其他费用，单位分。
-        :type other_fee: Optional[int]
-        :param remark: 其他费用备注。
-        :type remark: Optional[int]
-        :param pay_goods_name: 商品名称（对应微信支付商品详情页上的商品名称）。
-        :type pay_goods_name: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            token (str): 商户侧下单事件中推送的 Token 字段。
+            waybill_id (str): 运单 ID。
+            need_pay (int): 是否需要用户在线支付， 0不需要，1需要，2需要(支付分)。
+            fee (int): 需要支付的金额（一般等于original_fee，如有优惠则填最终需要支付的金额），单位分。
+            original_fee (int): 原价（base_fee+insured_fee+other_fee），单位分。
+            base_fee (int): 运费，单位分。
+            insured_fee (Optional[int]): 保价费，单位分。
+            other_fee (Optional[int]): 其他费用，单位分。
+            remark (Optional[int]): 其他费用备注。
+            pay_goods_name (Optional[str]): 商品名称（对应微信支付商品详情页上的商品名称）。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdateorderfee.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdateorderfee.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdateorderfee.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdateorderfee.md
         """
         return self._request(
             "POST",
@@ -288,35 +286,29 @@ class ExpressByProviderAPI(MiniAppAPI):
         *,
         waybill_id: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：scatterupdateorderstatus
+        """接口英文名：scatterupdateorderstatus.
 
         该接口用于运力更新订单状态。
 
-        :param token: 商户侧下单事件中推送的Token字段。
-        :type token: str
-        :param action_time: 轨迹变化Unix时间戳。
-        :type action_time: int
-        :param action_type: 轨迹变化类型，例如 100001 表示揽件成功。完整枚举见本接口官方页面的 Body.action_type 表。
-        :type action_type: int
-        :param action_msg: 轨迹变化具体信息说明，展示在快递轨迹详情页中。
-        :type action_msg: str
-        :param pickup_courier_name: 取件员姓名。
-        :type pickup_courier_name: str
-        :param pickup_courier_phone: 取件员电话。
-        :type pickup_courier_phone: str
-        :param delivery_courier_name: 派件员姓名。
-        :type delivery_courier_name: str
-        :param delivery_courier_phone: 派件员电话。
-        :type delivery_courier_phone: str
-        :param waybill_id: 运单ID。
-        :type waybill_id: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            token (str): 商户侧下单事件中推送的Token字段。
+            action_time (int): 轨迹变化Unix时间戳。
+            action_type (int): 轨迹变化类型，例如 100001 表示揽件成功。完整枚举见本接口官方页面的 Body.action_type 表。
+            action_msg (str): 轨迹变化具体信息说明，展示在快递轨迹详情页中。
+            pickup_courier_name (str): 取件员姓名。
+            pickup_courier_phone (str): 取件员电话。
+            delivery_courier_name (str): 派件员姓名。
+            delivery_courier_phone (str): 派件员电话。
+            waybill_id (Optional[str]): 运单ID。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdateorderstatus.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdateorderstatus.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdateorderstatus.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_scatterupdateorderstatus.md
         """
         return self._request(
             "POST",
@@ -344,25 +336,24 @@ class ExpressByProviderAPI(MiniAppAPI):
         *,
         result_msg: Optional[str] = None,
     ) -> StatusResponse:
-        """接口英文名：updateBusiness
+        """接口英文名：updateBusiness.
 
         该接口用于更新商户审核结果。
 
-        :param shop_app_id: 商户的小程序AppID，即审核商户事件中的 ShopAppID。
-        :type shop_app_id: str
-        :param biz_id: 商户账户。
-        :type biz_id: str
-        :param result_code: 审核结果，0 表示审核通过，其他表示审核失败。
-        :type result_code: int
-        :param result_msg: 审核错误原因，仅 result_code 不等于 0 时需要设置。
-        :type result_msg: Optional[str]
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            shop_app_id (str): 商户的小程序AppID，即审核商户事件中的 ShopAppID。
+            biz_id (str): 商户账户。
+            result_code (int): 审核结果，0 表示审核通过，其他表示审核失败。
+            result_msg (Optional[str]): 审核错误原因，仅 result_code 不等于 0 时需要设置。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_updatebusiness.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_updatebusiness.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_updatebusiness.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_updatebusiness.md
         """
         return self._request(
             "POST",
@@ -385,27 +376,25 @@ class ExpressByProviderAPI(MiniAppAPI):
         action_type: int,
         action_msg: str,
     ) -> StatusResponse:
-        """接口英文名：updatePath
+        """接口英文名：updatePath.
 
         该接口用于更新运单轨迹。
 
-        :param token: 商户侧下单事件中推送的 Token 字段。
-        :type token: str
-        :param waybill_id: 运单 ID。
-        :type waybill_id: str
-        :param action_time: 轨迹变化 Unix 时间戳。
-        :type action_time: int
-        :param action_type: 轨迹变化类型，例如 200001 表示更新运输轨迹。完整枚举见本接口官方页面的“action_type 轨迹变化类型的合法值”。
-        :type action_type: int
-        :param action_msg: 轨迹变化具体信息说明，展示在快递轨迹详情页中。
-        :type action_msg: str
-        :returns: StatusResponse 对象，记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
-        :rtype: StatusResponse
+        Args:
+            token (str): 商户侧下单事件中推送的 Token 字段。
+            waybill_id (str): 运单 ID。
+            action_time (int): 轨迹变化 Unix 时间戳。
+            action_type (int): 轨迹变化类型，例如 200001 表示更新运输轨迹。完整枚举见本接口官方页面的“action_type 轨迹变化类型的合法值”。
+            action_msg (str): 轨迹变化具体信息说明，展示在快递轨迹详情页中。
 
-        适用账号：以微信实际开通的业务权限为准。
-        调用凭据：access_token。
-        官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_updatepath.html
-        Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_updatepath.md
+        Returns:
+            StatusResponse: 记录微信返回的操作状态。errcode 为非零值时，客户端抛出接口异常。
+
+        Notes:
+            适用账号：以微信实际开通的业务权限为准。
+            调用凭据：access_token。
+            官方页面：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_updatepath.html
+            Markdown：https://developers.weixin.qq.com/miniprogram/dev/server/API/express/express-by-provider/api_updatepath.md
         """
         return self._request(
             "POST",

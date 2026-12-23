@@ -1,4 +1,4 @@
-"""微信小程序客户端。"""
+"""微信小程序客户端."""
 
 import hashlib
 import hmac
@@ -22,7 +22,22 @@ from .security import _json
 
 
 class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
-    """管理小程序的账号凭据、连接池和请求签名。"""
+    """管理小程序的账号凭据、连接池和请求签名.
+
+    Attributes:
+        response_decoder: 响应解码器。
+        api_class: 请求使用的默认资源类。
+        system_codes: 按系统异常处理的微信错误码。
+        api_error: 微信返回业务错误时使用的异常类型。
+        network_error: 网络传输失败时使用的异常类型。
+        system_error: 系统错误对应的异常类型。
+        callback: 微信推送回调处理器。
+        app_key: 应用签名密钥。
+        app_id: 应用 AppID。
+        secret_id: 当前账号的应用密钥。
+        mch_id: 商户号。
+        result_processor: 处理协议校验后的业务数据的对象。
+    """
 
     response_decoder: ResponseDecoder
     api_class = MiniAppAPI
@@ -50,6 +65,25 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         encoding_aes_key: Optional[str] = None,
         encryption: Optional[EncryptionConfig] = None,
     ):
+        """配置 MiniAppClient 的调用凭据和 HTTP 连接.
+
+        Args:
+            app_id (Optional[str]): 当前应用的 AppID。
+            secret_id (Optional[str]): 当前账号的应用密钥。
+            mch_id (Optional[str]): 商户号。
+            timeout (float): HTTP 请求超时配置。
+            http_client (Optional[httpx.Client]): 执行请求的 HTTP 客户端。
+            async_http_client (Optional[httpx.AsyncClient]): 供异步请求复用的 HTTP 客户端。
+            token_store (Optional[TokenStore]): 缓存访问凭据的存储后端。
+            max_retries (int): 最大重试次数。
+            app_key (Optional[str]): 应用签名密钥。
+            b2b_app_key (Optional[str]): 小程序 B2B 支付密钥。
+            delivery_secrets (Optional[Mapping[str, str]]): 按配送服务商区分的密钥。
+            callback_token (Optional[str]): 微信回调配置中的 Token。
+            callback_max_skew_seconds (int): 回调时间戳允许的最大偏差秒数。
+            encoding_aes_key (Optional[str]): 微信后台配置的 EncodingAESKey。
+            encryption (Optional[EncryptionConfig]): 接口加密所需的密钥和证书配置。
+        """
         if encoding_aes_key is not None and not callback_token:
             raise ValueError("Configure callback_token with encoding_aes_key")
         self.callback = (
@@ -80,6 +114,14 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         self.result_processor = ResultProcessor(self.system_error)
 
     def _check_response_error(self, path, data, status, *, managed_token=None):
+        """检查当前接口的业务错误并处理失效凭据.
+
+        Args:
+            path: 接口相对路径。
+            data: 待处理的数据。
+            status: HTTP 状态码。
+            managed_token: 当前请求由客户端注入的凭据。
+        """
         super()._check_response_error(path, data, status, managed_token=managed_token)
         if path.startswith("/cgi-bin/express/local/"):
             self._check_error_code(
@@ -98,6 +140,15 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
 
     @staticmethod
     def _session_signature(session_key: Optional[str], signature: Optional[str]) -> str:
+        """取得当前用户的会话签名.
+
+        Args:
+            session_key (Optional[str]): 用户会话密钥。
+            signature (Optional[str]): 待校验或传入的签名。
+
+        Returns:
+            str: 用户会话签名字符串。
+        """
         if signature is not None:
             return signature
         if not session_key:
@@ -107,6 +158,16 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
     def _delivery_signature(
         self, shop_id: str, shop_order_id: str, signature: Optional[str]
     ) -> str:
+        """生成配送服务签名.
+
+        Args:
+            shop_id (str): 店铺 ID。
+            shop_order_id (str): 店铺订单号。
+            signature (Optional[str]): 待校验或传入的签名。
+
+        Returns:
+            str: 配送签名字符串。
+        """
         if signature is not None:
             return signature
         secret = self._delivery_secrets.get(shop_id)
@@ -118,6 +179,16 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
 
     @staticmethod
     def _payment_signature(key: str, path: bytes, content: bytes) -> str:
+        """生成支付请求签名.
+
+        Args:
+            key (str): 键名。
+            path (bytes): 接口相对路径。
+            content (bytes): 响应正文。
+
+        Returns:
+            str: 支付签名字符串。
+        """
         return hmac.digest(key.encode(), path + b"&" + content, "sha256").hex()
 
     def _b2b_request(
@@ -130,6 +201,19 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         pay_sig: Optional[str],
         result_processor: Callable[[JSON], ResultT],
     ) -> ResultT:
+        """发送小程序 B2B 支付请求.
+
+        Args:
+            api: 提供域名和路径校验的资源类。
+            path (str): 接口相对路径。
+            asynchronous: 是否使用异步请求。
+            payload (JSON): 待发送的业务数据。
+            pay_sig (Optional[str]): 支付签名。
+            result_processor (Callable[[JSON], ResultT]): 协议校验成功后调用的结果处理器。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果，异步调用时为相应的可等待对象。
+        """
         content = _json(payload)
         if pay_sig is None:
             if not self._b2b_app_key:
@@ -161,6 +245,22 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         request_parser: Optional[RequestParser] = None,
         result_processor: Callable[[JSON], ResultT],
     ) -> ResultT:
+        """发送小程序虚拟支付请求.
+
+        Args:
+            api: 提供域名和路径校验的资源类。
+            path (str): 接口相对路径。
+            payload (JSON): 待发送的业务数据。
+            params (JSON): URL 查询参数。
+            asynchronous: 是否使用异步请求。
+            session_key (Optional[str]): 用户会话密钥。
+            user_signature (bool): 用户签名。
+            request_parser (Optional[RequestParser]): 用于校验和转换请求体的函数。
+            result_processor (Callable[[JSON], ResultT]): 协议校验成功后调用的结果处理器。
+
+        Returns:
+            ResultT: 处理器转换后的业务结果，异步调用时为相应的可等待对象。
+        """
         if request_parser is not None:
             payload = parse_body(payload, request_parser)
         content = _json(payload)
@@ -186,6 +286,14 @@ class MiniAppClient(_APIEncryptionMixin, AccountTokenSession):
         )
 
     def _fetch_access_token(self, *, asynchronous=False):
+        """向微信获取新的稳定访问凭据.
+
+        Args:
+            asynchronous: 是否使用异步请求。
+
+        Returns:
+            微信返回的凭据响应，异步调用时为对应的可等待对象。
+        """
         if asynchronous:
             from .aio_api.mp_access_token import MpAccessTokenAPI
         else:

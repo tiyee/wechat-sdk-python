@@ -1,3 +1,5 @@
+"""微信支付 V2 退款申请接口."""
+
 from typing import Any, Callable, Optional, Union, overload
 
 import httpx
@@ -10,6 +12,8 @@ from ...models.sec_api.refund import CreateRefundRequest, CreateRefundResponse
 
 
 class RefundAPI(V2Resource):
+    """微信支付 V2 退款申请接口."""
+
     @overload
     def create_refund(
         self,
@@ -74,26 +78,23 @@ class RefundAPI(V2Resource):
         out_trade_no: Optional[str] = None,
         **options: Any,
     ) -> Union[CreateRefundResponse, ResultT, DecodedT]:
-        """接口英文名：POST /secapi/pay/refund
+        """接口英文名：POST /secapi/pay/refund.
 
         该接口用于申请退款。
 
-        :param out_refund_no: 商户退款单号。
-        :type out_refund_no: str
-        :param total_fee: 订单金额。
-        :type total_fee: Union[int, str]
-        :param refund_fee: 退款金额。
-        :type refund_fee: Union[int, str]
-        :param transaction_id: 微信支付订单号。
-        :type transaction_id: Optional[str]
-        :param out_trade_no: 商户订单号。
-        :type out_trade_no: Optional[str]
-        :param options: 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
-        :type options: Any
-        :returns: 默认返回 CreateRefundResponse 对象，包含 transaction_id、refund_id、refund_fee、settlement_refund_fee 等字段。明细键名按微信协议附带从 0 开始的序号，XML 字段值为字符串。自定义处理时返回最后一个回调的结果。
-        :rtype: Union[CreateRefundResponse, ResultT, DecodedT]
+        Args:
+            out_refund_no (str): 商户退款单号。
+            total_fee (Union[int, str]): 订单金额。
+            refund_fee (Union[int, str]): 退款金额。
+            transaction_id (Optional[str]): 微信支付订单号。
+            out_trade_no (Optional[str]): 商户订单号。
+            **options (Any): 其他业务字段。response_decoder 可自定义解码，result_processor 接收解码结果。
 
-        https://pay.weixin.qq.com/doc/v2/merchant/4011937624.md
+        Returns:
+            Union[CreateRefundResponse, ResultT, DecodedT]: 默认返回 CreateRefundResponse 对象，包含 transaction_id、refund_id、refund_fee、settlement_refund_fee 等字段。明细键名按微信协议附带从 0 开始的序号，XML 字段值为字符串。自定义处理时返回最后一个回调的结果。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v2/merchant/4011937624.md
         """
         if not any((transaction_id, out_trade_no)):
             raise ValueError(

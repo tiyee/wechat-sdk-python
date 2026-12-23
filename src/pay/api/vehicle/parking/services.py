@@ -1,3 +1,5 @@
+"""微信支付停车服务管理接口."""
+
 from .....core.request import (
     parse_query,
     renamed_keywords,
@@ -12,25 +14,27 @@ from ....models.vehicle.parking.services import (
 
 
 class ServicesAPI(PayResource):
+    """微信支付停车服务管理接口."""
+
     @renamed_keywords(openid="open_id")
     @validate_request
     def find(
         self, *, plate_number: str, open_id: str, plate_color: str
     ) -> FindResponse:
-        """接口英文名：GET /v3/vehicle/parking/services/find
+        """接口英文名：GET /v3/vehicle/parking/services/find.
 
         该接口用于查询车牌服务开通信息。
 
-        :param plate_number: 车牌号。
-        :type plate_number: str
-        :param open_id: 用户标识。
-        :type open_id: str
-        :param plate_color: 车牌颜色。
-        :type plate_color: str
-        :returns: FindResponse 对象，包含 plate_number、plate_color、service_open_time、open_id 等字段。
-        :rtype: FindResponse
+        Args:
+            plate_number (str): 车牌号。
+            open_id (str): 用户标识。
+            plate_color (str): 车牌颜色。
 
-        https://pay.weixin.qq.com/doc/v3/merchant/4012534043.md
+        Returns:
+            FindResponse: 包含 plate_number、plate_color、service_open_time、open_id 等字段。
+
+        Notes:
+            https://pay.weixin.qq.com/doc/v3/merchant/4012534043.md
         """
         return self._request(
             "GET",

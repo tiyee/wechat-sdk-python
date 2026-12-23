@@ -1,3 +1,5 @@
+"""企业微信设备数据的数据模型."""
+
 from typing import Annotated
 
 from pydantic import Field
@@ -8,7 +10,14 @@ from ...core.models import StatusResponse as StatusResponse
 
 
 class AddAccessControlRuleBody(TypedDict, total=False):
-    """写入门禁通行规则的 JSON 业务字段。"""
+    """写入门禁通行规则的 JSON 业务字段.
+
+    Attributes:
+        device_sn_list: 设备序列号列表。
+        rule_name: 规则名称。
+        pass_rule: 通过规则。
+        remote_pass_rule: 远程通过规则。
+    """
 
     device_sn_list: Required[list[str]]
     rule_name: Required[str]
@@ -17,7 +26,12 @@ class AddAccessControlRuleBody(TypedDict, total=False):
 
 
 class AddAccessControlRuleResponse(StatusResponse):
-    """写入门禁通行规则的返回字段。"""
+    """写入门禁通行规则的返回字段.
+
+    Attributes:
+        rule_id: 写入门禁规则成功后返回本条规则的rule_id。
+        invalid_list: 非法的open_userid列表，errcode不为0时此字段有效。
+    """
 
     rule_id: JSONValue = Field(
         None, description="写入门禁规则成功后返回本条规则的rule_id"
@@ -28,13 +42,29 @@ class AddAccessControlRuleResponse(StatusResponse):
 
 
 class DelAccessControlRuleBody(TypedDict, total=False):
-    """删除门禁通行规则的 JSON 业务字段。"""
+    """删除门禁通行规则的 JSON 业务字段.
+
+    Attributes:
+        rule_id: 规则 ID。
+    """
 
     rule_id: Required[str]
 
 
 class GetAccessControlDataBody(TypedDict, total=False):
-    """获取门禁通行原始数据的 JSON 业务字段。"""
+    """获取门禁通行原始数据的 JSON 业务字段.
+
+    Attributes:
+        user_type: 用户类型。
+        begin_time: 开始时间。
+        end_time: 结束时间。
+        data_filter_type: 数据过滤类型。
+        device_sn_list: 设备序列号列表。
+        open_user_id_list: 用户开放标识列表。协议字段为 open_userid_list。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+        agent_id: 企业应用 ID。协议字段为 agentid。
+    """
 
     user_type: Required[int]
     begin_time: Required[int]
@@ -48,7 +78,12 @@ class GetAccessControlDataBody(TypedDict, total=False):
 
 
 class GetAccessControlDataResponse(StatusResponse):
-    """获取门禁通行原始数据的返回字段。"""
+    """获取门禁通行原始数据的返回字段.
+
+    Attributes:
+        access_control_data: 门禁通行数据。协议字段为 accesscontrol_data。
+        next_cursor: 分页游标，用于实现分页拉取，拉取下一页数据时需将前一页next_cursor填入请求cursor。
+    """
 
     access_control_data: JSONValue = Field(
         None, alias="accesscontrol_data", description="门禁通行数据"
@@ -60,13 +95,22 @@ class GetAccessControlDataResponse(StatusResponse):
 
 
 class GetAccessControlRuleBody(TypedDict, total=False):
-    """读取门禁通行规则的 JSON 业务字段。"""
+    """读取门禁通行规则的 JSON 业务字段.
+
+    Attributes:
+        device_sn: 设备序列号。
+    """
 
     device_sn: Required[str]
 
 
 class GetAccessControlRuleResponse(StatusResponse):
-    """读取门禁通行规则的返回字段。"""
+    """读取门禁通行规则的返回字段.
+
+    Attributes:
+        pass_rule: 门禁规则列表。
+        remote_pass_rule: 远程开门规则列表，object内各字段含义与 pass_rule_list相同。
+    """
 
     pass_rule: JSONValue = Field(None, description="门禁规则列表")
     remote_pass_rule: JSONValue = Field(
@@ -75,19 +119,38 @@ class GetAccessControlRuleResponse(StatusResponse):
 
 
 class GetAuthInfoBody(TypedDict, total=False):
-    """获取硬件授权结果的 JSON 业务字段。"""
+    """获取硬件授权结果的 JSON 业务字段.
+
+    Attributes:
+        agent_id: 企业应用 ID。协议字段为 agentid。
+    """
 
     agent_id: Annotated[int, Field(alias="agentid")]
 
 
 class GetAuthInfoResponse(StatusResponse):
-    """获取硬件授权结果的返回字段。"""
+    """获取硬件授权结果的返回字段.
+
+    Attributes:
+        device_list: 授权读取数据的设备列表。
+    """
 
     device_list: JSONValue = Field(None, description="授权读取数据的设备列表")
 
 
 class GetCheckInDataBody(TypedDict, total=False):
-    """获取考勤打卡原始数据的 JSON 业务字段。"""
+    """获取考勤打卡原始数据的 JSON 业务字段.
+
+    Attributes:
+        user_type: 用户类型。
+        begin_time: 开始时间。
+        end_time: 结束时间。
+        data_filter_type: 数据过滤类型。
+        device_sn_list: 设备序列号列表。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+        agent_id: 企业应用 ID。协议字段为 agentid。
+    """
 
     user_type: Required[int]
     begin_time: Required[int]
@@ -100,7 +163,12 @@ class GetCheckInDataBody(TypedDict, total=False):
 
 
 class GetCheckInDataResponse(StatusResponse):
-    """获取考勤打卡原始数据的返回字段。"""
+    """获取考勤打卡原始数据的返回字段.
+
+    Attributes:
+        check_in_data: 打卡数据。协议字段为 checkindata。
+        next_cursor: 分页游标，用于实现分页拉取，拉取下一页数据时需将前一页next_cursor填入请求cursor。
+    """
 
     check_in_data: JSONValue = Field(None, alias="checkindata", description="打卡数据")
     next_cursor: JSONValue = Field(
@@ -110,7 +178,19 @@ class GetCheckInDataResponse(StatusResponse):
 
 
 class GetTemperatureDataBody(TypedDict, total=False):
-    """获取温度检测原始数据的 JSON 业务字段。"""
+    """获取温度检测原始数据的 JSON 业务字段.
+
+    Attributes:
+        user_type: 用户类型。
+        begin_time: 开始时间。
+        end_time: 结束时间。
+        data_filter_type: 数据过滤类型。
+        device_sn_list: 设备序列号列表。
+        open_user_id_list: 用户开放标识列表。协议字段为 open_userid_list。
+        cursor: 分页游标。
+        limit: 每页返回数量上限。
+        agent_id: 企业应用 ID。协议字段为 agentid。
+    """
 
     user_type: Required[int]
     begin_time: Required[int]
@@ -124,7 +204,12 @@ class GetTemperatureDataBody(TypedDict, total=False):
 
 
 class GetTemperatureDataResponse(StatusResponse):
-    """获取温度检测原始数据的返回字段。"""
+    """获取温度检测原始数据的返回字段.
+
+    Attributes:
+        temperature_data: 测温检测数据。
+        next_cursor: 分页游标，用于实现分页拉取，拉取下一页数据时需将前一页next_cursor填入请求cursor。
+    """
 
     temperature_data: JSONValue = Field(None, description="测温检测数据")
     next_cursor: JSONValue = Field(
@@ -134,7 +219,15 @@ class GetTemperatureDataResponse(StatusResponse):
 
 
 class ModAccessControlRuleBody(TypedDict, total=False):
-    """修改门禁通行规则的 JSON 业务字段。"""
+    """修改门禁通行规则的 JSON 业务字段.
+
+    Attributes:
+        rule_id: 规则 ID。
+        device_sn_list: 设备序列号列表。
+        rule_name: 规则名称。
+        pass_rule: 通过规则。
+        remote_pass_rule: 远程通过规则。
+    """
 
     rule_id: Required[str]
     device_sn_list: Required[list[str]]
@@ -144,7 +237,11 @@ class ModAccessControlRuleBody(TypedDict, total=False):
 
 
 class ModAccessControlRuleResponse(StatusResponse):
-    """修改门禁通行规则的返回字段。"""
+    """修改门禁通行规则的返回字段.
+
+    Attributes:
+        invalid_list: 非法的open_userid列表，errcode不为0时此字段有效。
+    """
 
     invalid_list: JSONValue = Field(
         None, description="非法的open_userid列表，errcode不为0时此字段有效"
