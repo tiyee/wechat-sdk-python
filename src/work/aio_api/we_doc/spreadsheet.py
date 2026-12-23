@@ -26,10 +26,17 @@ class SpreadsheetAPI(WorkAPI):
         该接口用于编辑表格内容。
 
         Args:
-            **fields (Unpack[BatchUpdateBody]): 必填参数为 doc_id、requests。按 BatchUpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchUpdateBody]): BatchUpdateBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                requests: 必填。更新操作列表。
+                    每项可传 add_sheet_request、delete_sheet_request、update_range_request 等。
 
         Returns:
             BatchUpdateResponse: 包含 data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101168
@@ -49,10 +56,15 @@ class SpreadsheetAPI(WorkAPI):
         该接口用于获取表格行列信息。
 
         Args:
-            **fields (Unpack[GetSheetPropertiesBody]): 必填参数为 doc_id。按 GetSheetPropertiesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetSheetPropertiesBody]): GetSheetPropertiesBody 定义的关键字参数。
+                doc_id: 必填。在线表格的docid，协议字段 docid。
 
         Returns:
             GetSheetPropertiesResponse: 包含 properties。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97711
@@ -72,10 +84,17 @@ class SpreadsheetAPI(WorkAPI):
         该接口用于获取表格数据。
 
         Args:
-            **fields (Unpack[GetSheetRangeDataBody]): 必填参数为 doc_id、sheet_id、range。按 GetSheetRangeDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetSheetRangeDataBody]): GetSheetRangeDataBody 定义的关键字参数。
+                doc_id: 必填。在线表格唯一标识，协议字段 docid。
+                sheet_id: 必填。工作表ID，工作表的唯一标识。
+                range: 必填。查询的范围，格式遵循。
 
         Returns:
             GetSheetRangeDataResponse: 包含 data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97661

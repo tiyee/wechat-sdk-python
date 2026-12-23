@@ -21,10 +21,18 @@ class DialAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetDialRecordBody]): 按 GetDialRecordBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetDialRecordBody]): GetDialRecordBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 查询的起始时间戳。
+                end_time: 查询的结束时间戳。
+                offset: 分页查询的偏移量。
+                limit: 分页查询的每页大小,默认为100条，如该参数大于100则按100处理。
 
         Returns:
             GetDialRecordResponse: 包含 record。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93662

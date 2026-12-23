@@ -12,7 +12,7 @@ class GetUserDetail3rdBody(TypedDict, total=False):
     """获取访问用户敏感信息的 JSON 业务字段.
 
     Attributes:
-        user_ticket: 用户票据。
+        user_ticket: 成员票据，必填。
     """
 
     user_ticket: Required[str]
@@ -77,5 +77,9 @@ class GetUserInfo3rdResponse(StatusResponse):
 
 
 Getuserdetail3rdBody = GetUserDetail3rdBody
+
+
 Getuserdetail3rdResponse = GetUserDetail3rdResponse
+
+
 Getuserinfo3rdResponse = GetUserInfo3rdResponse

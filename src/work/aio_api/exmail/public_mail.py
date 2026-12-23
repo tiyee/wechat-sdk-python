@@ -33,10 +33,23 @@ class PublicMailAPI(WorkAPI):
         该接口用于创建公共邮箱。
 
         Args:
-            **fields (Unpack[CreateBody]): 必填参数为 email、name。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateBody]): CreateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                email: 必填。公共邮箱地址。
+                name: 必填。公共邮箱名称，不多于64个字符或32个汉字，不得与其他公共邮箱重名。
+                user_id_list: 有权限使用公共邮箱的成员列表。
+                    userid_list、department_list、taglist不能同时为空，协议字段 userid_list。可传 list。
+                department_list: 有权限使用公共邮箱的列表。可传 list。
+                tag_list: 有权限使用公共邮箱的列表。可传 list。
+                create_auth_code: 是否创建客户端专用密码，0表示否，1表示是，默认0。
+                    客户端专用密码只会显示一次，请在客户端中输入该密码进行验证，每次生成的密码皆可使用，请勿告诉他人。
+                auth_code_info: 公共邮箱授权码配置。可传 remark。
 
         Returns:
             CreateResponse: 包含 id、auth_code_id、auth_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95511
@@ -54,10 +67,15 @@ class PublicMailAPI(WorkAPI):
         该接口用于删除公共邮箱。
 
         Args:
-            **fields (Unpack[DeleteBody]): 必填参数为 id。按 DeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteBody]): DeleteBody 定义的关键字参数。
+                id: 必填。公共邮箱ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98001
@@ -77,10 +95,16 @@ class PublicMailAPI(WorkAPI):
         该接口用于删除客户端专用密码。
 
         Args:
-            **fields (Unpack[DeleteAuthCodeBody]): 必填参数为 id、auth_code_id。按 DeleteAuthCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteAuthCodeBody]): DeleteAuthCodeBody 定义的关键字参数。
+                id: 必填。公共邮箱ID。
+                auth_code_id: 必填。客户端专用密码ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100184
@@ -98,10 +122,15 @@ class PublicMailAPI(WorkAPI):
         该接口用于获取公共邮箱详情。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 id_list。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。
+                id_list: 必填。公共邮箱ID列表。
 
         Returns:
             GetResponse: 包含 list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98002
@@ -121,10 +150,15 @@ class PublicMailAPI(WorkAPI):
         该接口用于获取客户端专用密码列表。
 
         Args:
-            **fields (Unpack[GetAuthCodeListBody]): 必填参数为 id。按 GetAuthCodeListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetAuthCodeListBody]): GetAuthCodeListBody 定义的关键字参数。
+                id: 必填。公共邮箱ID。
 
         Returns:
             GetAuthCodeListResponse: 包含 auth_code_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100183
@@ -150,6 +184,10 @@ class PublicMailAPI(WorkAPI):
         Returns:
             SearchResponse: 包含 list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/98003
         """
@@ -166,10 +204,25 @@ class PublicMailAPI(WorkAPI):
         该接口用于更新公共邮箱。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                id: 必填。公共邮箱ID。
+                name: 公共邮箱名称，不多于64个字符或32个汉字，不得与其他公共邮箱重名。
+                user_id_list: 有权限使用公共邮箱的成员列表，不传则不变，传空为清空。
+                    userid_list、department_list、tag_list不能同时为空（使用成员不允许全部清空），
+                    协议字段 userid_list。可传 list。
+                department_list: 有权限使用公共邮箱的部门列表，不传则不变，传空为清空。可传 list。
+                tag_list: 有权限使用公共邮箱的标签列表，不传则不变，传空为清空。可传 list。
+                alias_list: 邮箱别名。长度6~64个字节，且为有效的企业邮箱格式。企业内必须唯一，最多可设置5个别名。更新时为覆盖式更新。
+                    传空结构或传空数组会清空当前邮箱别名。可传 list。
+                create_auth_code: 是否为公共邮箱创建授权码。
+                auth_code_info: 公共邮箱授权码配置。可传 remark。
 
         Returns:
             UpdateResponse: 包含 auth_code_id、auth_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98000

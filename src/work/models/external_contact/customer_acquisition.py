@@ -5,25 +5,38 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue, max_utf8_bytes
+from ....core.models import JSONValue, RequestFields, max_utf8_bytes
 from ....core.models import StatusResponse as StatusResponse
+from .content import MemberScope
+
+
+class PriorityOption(RequestFields, total=False):
+    """获客链接优先分配策略.
+
+    Attributes:
+        priority_type: 分配方式。
+        priority_userid_list: 优先接待成员的 UserID 列表。
+    """
+
+    priority_type: int
+    priority_userid_list: list[str]
 
 
 class CreateLinkBody(TypedDict, total=False):
     """创建获客链接的 JSON 业务字段.
 
     Attributes:
-        link_name: 链接名称。
-        range: 适用范围。
-        skip_verify: 是否跳过验证。
-        priority_option: 优先级选项。
-        mark_source: 是否标记客户来源。
+        link_name: 链接名称,最长为30个字符，必填。
+        range: 业务规则适用的成员或部门范围。
+        skip_verify: 是否无需验证，默认为true。
+        priority_option: 获客链接的优先分配选项。
+        mark_source: 是否标记客户添加来源为该应用创建的获客链接, 默认值为true; 仅对「营销获客」应用生效。
     """
 
     link_name: Required[str]
-    range: JSONObject
+    range: MemberScope
     skip_verify: bool
-    priority_option: JSONObject
+    priority_option: PriorityOption
     mark_source: bool
 
 
@@ -41,8 +54,8 @@ class CreateOnceKeyBody(TypedDict, total=False):
     """生成代支付key的 JSON 业务字段.
 
     Attributes:
-        link_id: 链接 ID。
-        key_num: 键数量。
+        link_id: 获客链接id，必填。
+        key_num: 生成的代支付key数量，默认100，最大可填写1000。
     """
 
     link_id: Required[str]
@@ -63,9 +76,9 @@ class CustomerBody(TypedDict, total=False):
     """获取由获客链接添加的客户信息的 JSON 业务字段.
 
     Attributes:
-        link_id: 链接 ID。
-        limit: 每页返回数量上限。
-        cursor: 分页游标。
+        link_id: 获客链接id。需要是当前应用创建，必填。
+        limit: 返回的最大记录数，整型，最大值1000。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
     """
 
     link_id: Required[str]
@@ -92,7 +105,7 @@ class DeleteLinkBody(TypedDict, total=False):
     """删除获客链接的 JSON 业务字段.
 
     Attributes:
-        link_id: 链接 ID。
+        link_id: 获客链接id。需要是当前应用创建，必填。
     """
 
     link_id: Required[str]
@@ -102,8 +115,8 @@ class GetBody(TypedDict, total=False):
     """获取获客链接详情的 JSON 业务字段.
 
     Attributes:
-        link_id: 链接 ID。
-        extra: 附加数据，UTF-8 编码后最多 2048 字节。
+        link_id: 获客链接id。需要是当前应用创建，必填。
+        extra: 需要额外获取的获客信息。
     """
 
     link_id: Required[str]
@@ -114,7 +127,7 @@ class GetChatInfoBody(TypedDict, total=False):
     """获取成员多次收消息详情的 JSON 业务字段.
 
     Attributes:
-        chat_key: 会话标识。
+        chat_key: 中回调的会话信息凭据ChatKey，回调后30分钟内有效，必填。
     """
 
     chat_key: Required[str]
@@ -174,8 +187,8 @@ class ListLinkBody(TypedDict, total=False):
     """获取获客链接列表的 JSON 业务字段.
 
     Attributes:
-        limit: 每页返回数量上限。
-        cursor: 分页游标。
+        limit: 返回的最大记录数，整型，最大值100。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
     """
 
     limit: int
@@ -200,9 +213,9 @@ class StatisticBody(TypedDict, total=False):
     """查询链接使用详情的 JSON 业务字段.
 
     Attributes:
-        link_id: 链接 ID。
-        start_time: 开始时间。
-        end_time: 结束时间。
+        link_id: 获客链接的id，必填。
+        start_time: 统计起始时间戳，必填。
+        end_time: 统计结束时间戳，必填。
     """
 
     link_id: Required[str]
@@ -226,17 +239,17 @@ class UpdateLinkBody(TypedDict, total=False):
     """编辑获客链接的 JSON 业务字段.
 
     Attributes:
-        link_id: 链接 ID。
-        link_name: 链接名称。
-        range: 适用范围。
-        skip_verify: 是否跳过验证。
-        priority_option: 优先级选项。
-        mark_source: 是否标记客户来源。
+        link_id: 获客链接id。需要是当前应用创建，必填。
+        link_name: 链接名称,最长为30个字符。
+        range: 业务规则适用的成员或部门范围。
+        skip_verify: 是否无需验证，默认为true。
+        priority_option: 获客链接的优先分配选项。
+        mark_source: 是否标记客户添加来源为该应用创建的获客链接, 默认值为true; 仅对「营销获客」应用生效。
     """
 
     link_id: Required[str]
     link_name: str
-    range: JSONObject
+    range: MemberScope
     skip_verify: bool
-    priority_option: JSONObject
+    priority_option: PriorityOption
     mark_source: bool

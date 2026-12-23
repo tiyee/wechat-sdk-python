@@ -23,10 +23,16 @@ class ApprovalAPI(WorkAPI):
         该接口用于复制/更新模板到企业。
 
         Args:
-            **fields (Unpack[CopyTemplateBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+            **fields (Unpack[CopyTemplateBody]): CopyTemplateBody 定义的关键字参数。
+                open_template_id: 必填。服务商审批模板的唯一标识id。
+                    可在“获取审批单据详情”、“审批状态变化回调通知”中获得，也可在服务商后台-应用管理-审批模板的模板编辑页面中获得。
 
         Returns:
             CopyTemplateResponse: 包含 template_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92630
@@ -49,10 +55,16 @@ class ApprovalAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[CreateTemplateBody]): 必填参数为 template_name、template_content。按 CreateTemplateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateTemplateBody]): CreateTemplateBody 定义的关键字参数。
+                template_name: 必填。模版名称数组。每项须含 text、lang。
+                template_content: 必填。审批模版控件设置，由多个表单控件及其内容组成，其中包含需要对控件赋值的信息。须含 controls。
 
         Returns:
             CreateTemplateResponse: 包含 template_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97437
@@ -73,10 +85,17 @@ class ApprovalAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[UpdateTemplateBody]): 必填参数为 template_id、template_name、template_content。按 UpdateTemplateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateTemplateBody]): UpdateTemplateBody 定义的关键字参数。
+                template_id: 必填。模版id。
+                template_name: 必填。模版名称数组。每项须含 text、lang。
+                template_content: 必填。审批模版控件设置，可以参考一节 template_content 参数说明。须含 controls。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97438

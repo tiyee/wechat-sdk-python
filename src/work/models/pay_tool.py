@@ -1,12 +1,94 @@
 """企业微信支付工具的数据模型."""
 
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject, max_utf8_bytes
+from ...core.models import (
+    BinaryFlag,
+    IntOption,
+    JSONObject,
+    RequestFields,
+    max_utf8_bytes,
+)
 from ...core.models import StatusResponse as StatusResponse
+
+
+class Discount(RequestFields, total=False):
+    """应用购买优惠.
+
+    Attributes:
+        discount_type: 优惠方式。
+        discount_amount: 固定优惠金额，单位为分。
+        discount_ratio: 折后比例，单位为百分比。
+        discount_remarks: 优惠说明。
+    """
+
+    discount_type: int
+    discount_amount: int
+    discount_ratio: int
+    discount_remarks: str
+
+
+class PurchaseItem(RequestFields, total=False):
+    """应用购买明细.
+
+    Attributes:
+        suiteid: 套件标识。
+        appid: 旧套件中的应用标识。
+        edition_id: 版本标识。
+        duration_days: 购买天数。
+        take_effect_date: 生效日期，格式为 YYYYMMDD。
+        user_count: 购买人数。
+        total_price: 应用总价，单位为分。
+        discount_info: 优惠配置。
+    """
+
+    suiteid: str
+    appid: int
+    edition_id: str
+    duration_days: int
+    take_effect_date: str
+    user_count: int
+    total_price: int
+    discount_info: Discount
+
+
+class ApplicationPurchase(RequestFields, total=False):
+    """按应用或推广方案购买.
+
+    Attributes:
+        order_type: 购买类型。
+        buy_info_list: 购买明细。
+        notify_custom_corp: 是否通知客户企业。
+        case_id: 推广方案标识。
+        promotion_edition_name: 推广版本名称。
+        duration_days: 购买天数。
+        take_effect_date: 生效日期。
+    """
+
+    order_type: int
+    buy_info_list: list[PurchaseItem]
+    notify_custom_corp: BinaryFlag
+    case_id: str
+    promotion_edition_name: str
+    duration_days: int
+    take_effect_date: str
+
+
+class ProductList(RequestFields, total=False):
+    """按业务类型选择的商品详情.
+
+    Attributes:
+        third_app: 普通第三方应用。
+        customized_app: 代开发应用。
+        promotion_case: 推广方案。
+    """
+
+    third_app: ApplicationPurchase
+    customized_app: ApplicationPurchase
+    promotion_case: ApplicationPurchase
 
 
 class GetInvoiceListResponse(StatusResponse):
@@ -55,8 +137,8 @@ class OrderSignatureFields(TypedDict, total=False):
     """订单签名使用的业务字段.
 
     Attributes:
-        nonce_str: 随机串。
-        ts: 时间戳。
+        nonce_str: 订单签名随机串。
+        ts: 订单签名时间戳。
     """
 
     nonce_str: str
@@ -67,20 +149,20 @@ class OpenOrderBody(OrderSignatureFields, total=False):
     """收款订单的顶层业务参数，商品明细沿用对应产品的协议字段.
 
     Attributes:
-        business_type: 业务类型。
-        custom_corp_id: 自定义企业 ID。协议字段为 custom_corpid。
-        pay_type: 支付类型。
-        bank_receipt_media_id: 银行回单素材 ID。
-        creator: 创建人。
-        product_list: 商品列表。
+        business_type: 订单业务类型。
+        custom_corp_id: 客户企业corpid。可以不指定不多于64字节，协议字段 custom_corpid。
+        pay_type: 支付方式取值范围：0-客户支付；1-服务商代支付；2-免支付。
+        bank_receipt_media_id: 银行回单的素材标识。
+        creator: 订单创建人的userid，设置的创建人需要有收银台收款的权限设置后，如果有「企业取消应用订单」、「应用订单确认失败提醒」的消息会推送给创建人，如果没有设置，则消息默认推送给服务商所有超管。
+        product_list: 具体购买商品。
     """
 
     business_type: int
     custom_corp_id: Annotated[str, Field(alias="custom_corpid")]
-    pay_type: int
+    pay_type: IntOption[Literal[0, 1, 2]]
     bank_receipt_media_id: str
     creator: str
-    product_list: JSONObject
+    product_list: ProductList
 
 
 class OpenOrderResponse(StatusResponse):
@@ -111,7 +193,7 @@ class OrderIdBody(OrderSignatureFields):
     """取消收款订单的请求体.
 
     Attributes:
-        order_id: 订单 ID。
+        order_id: 订单号。
     """
 
     order_id: str
@@ -121,10 +203,10 @@ class GetInvoiceListBody(TypedDict, total=False):
     """获取发票列表的请求体.
 
     Attributes:
-        start_time: 开始时间。
-        end_time: 结束时间。
-        cursor: 分页游标。
-        limit: 每页返回数量上限，最小值为 0，最大值为 100。
+        start_time: 开始时间, 申请时间。可不填。但是不能单独指定该字段，start_time跟end_time必须同时指定。
+        end_time: 结束时间, 申请时间。可不填。但是不能单独指定该字段，start_time跟end_time必须同时指定。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+        limit: 返回的最大记录数，整型，最大值100，默认值50。
     """
 
     start_time: int
@@ -137,11 +219,11 @@ class GetOrderListBody(OrderSignatureFields, total=False):
     """获取收款订单列表的请求体.
 
     Attributes:
-        business_type: 业务类型。
-        start_time: 开始时间。
+        business_type: 订单业务类型。
+        start_time: 起始时间。
         end_time: 结束时间。
-        cursor: 分页游标。
-        limit: 每页返回数量上限，最小值为 1，最大值为 2000。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用不填。
+        limit: 分页，预期请求的数据量，取值范围 1 ~ 2000，必填。
     """
 
     business_type: int
@@ -155,10 +237,10 @@ class MarkInvoiceStatusRequestBody(TypedDict):
     """标记订单的开票状态的请求体.
 
     Attributes:
-        order_id: 订单 ID，最小长度为 1。
-        oper_user_id: 操作人用户 ID，最小长度为 1。协议字段为 oper_userid。
-        invoice_status: 发票状态，最小值为 1，最大值为 3。
-        invoice_note: 发票备注，UTF-8 编码后最多 200 字节。
+        order_id: 要标记开票状态的订单号，最短长度 1。
+        oper_user_id: 标记开票状态的操作人，操作人需要有「收银台-发票管理」的权限，协议字段 oper_userid，最短长度 1。
+        invoice_status: 要标记的开票状态。1-已开具纸质发票，并邮寄给客户2-已开具电子发票，并发送至客户邮箱3-取消开具发票，取消后企业可再次申请若订单对应开票状态为已开票，此次标记将不生效。
+        invoice_note: 填写开票备注，例如发票邮寄单号等，客户侧可见。不超过200字节。
     """
 
     order_id: Annotated[str, Field(min_length=1)]

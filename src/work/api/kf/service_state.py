@@ -21,10 +21,16 @@ class ServiceStateAPI(WorkAPI):
         该接口用于获取会话状态。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 open_kf_id、external_user_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。
+                open_kf_id: 必填。客服账号ID，协议字段 open_kfid。
+                external_user_id: 必填。微信客户的external_userid，协议字段 external_userid。
 
         Returns:
             GetResponse: 包含 service_state、servicer_user_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94669
@@ -42,10 +48,19 @@ class ServiceStateAPI(WorkAPI):
         该接口用于变更会话状态。
 
         Args:
-            **fields (Unpack[TransBody]): 必填参数为 open_kf_id、external_user_id、service_state。按 TransBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[TransBody]): TransBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_kf_id: 必填。客服账号ID，协议字段 open_kfid。
+                external_user_id: 必填。微信客户的external_userid，协议字段 external_userid。
+                service_state: 必填。当前的会话状态，状态定义参考概述中的表格。
+                servicer_user_id: 接待人员的userid。第三方应用为密文userid，即open_userid。
+                    仅当state=3时有效，协议字段 servicer_userid。
 
         Returns:
             TransResponse: 包含 msg_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94669

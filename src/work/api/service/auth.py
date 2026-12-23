@@ -23,10 +23,15 @@ class AuthAPI(WorkAPI):
         该接口用于获取访问用户敏感信息。
 
         Args:
-            **fields (Unpack[GetUserDetail3rdBody]): 必填参数为 user_ticket。按 GetUserDetail3rdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserDetail3rdBody]): GetUserDetail3rdBody 定义的关键字参数。
+                user_ticket: 必填。成员票据。
 
         Returns:
             GetUserDetail3rdResponse: 包含 corp_id、user_id、name、gender 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91122
@@ -49,6 +54,10 @@ class AuthAPI(WorkAPI):
 
         Returns:
             GetUserInfo3rdResponse: 包含 corp_id、user_id、user_ticket、expires_in 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91121

@@ -112,7 +112,7 @@ def multipart_media(media: Upload):
         if isinstance(source, bytes):
             yield source
         else:
-            for chunk in iter(lambda: source.read(65536), b""):
+            while chunk := source.read(65536):
                 yield chunk
         yield suffix
 

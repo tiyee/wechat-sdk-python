@@ -37,10 +37,15 @@ class LivingAPI(WorkAPI):
         该接口用于取消预约直播。
 
         Args:
-            **fields (Unpack[CancelBody]): 必填参数为 living_id。按 CancelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CancelBody]): CancelBody 定义的关键字参数。
+                living_id: 必填。直播id，仅允许取消预约状态下的直播id，协议字段 livingid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93638
@@ -58,10 +63,29 @@ class LivingAPI(WorkAPI):
         该接口用于创建预约直播。
 
         Args:
-            **fields (Unpack[CreateBody]): 必填参数为 anchor_user_id、theme、living_start、living_duration。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateBody]): CreateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                anchor_user_id: 必填。直播发起者的userid，协议字段 anchor_userid。
+                theme: 必填。直播的标题，最多支持20个utf8字符。
+                living_start: 必填。直播开始时间的unix时间戳。
+                living_duration: 必填。直播持续时长。
+                description: 直播的简介，最多支持100个utf8字符，仅对“通用直播”、“小班课”、“大班课”和“企业培训”生效，
+                    “活动直播”简介通过activity_detail.description控制。
+                type: 直播的类型，0：通用直播，1：小班课，2：大班课，3：企业培训，4：活动直播，默认 0。
+                    其中大班课和小班课仅k12学校和IT行业类型能够发起。
+                agent_id: 企业应用标识，协议字段 agentid。
+                remind_time: 指定直播开始前多久提醒用户，相对于living_start前的秒数，默认为0。
+                activity_cover_media_id: 活动直播特定参数，直播间封面图的mediaId，
+                    协议字段 activity_cover_mediaid。
+                activity_share_media_id: 活动直播特定参数，直播分享卡片图的mediaId，
+                    协议字段 activity_share_mediaid。
+                activity_detail: 活动直播特定参数，活动直播详情信息。可传 description、image_list。
 
         Returns:
             CreateResponse: 包含 living_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93637
@@ -81,10 +105,15 @@ class LivingAPI(WorkAPI):
         该接口用于删除直播回放。
 
         Args:
-            **fields (Unpack[DeleteReplayDataBody]): 必填参数为 living_id。按 DeleteReplayDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteReplayDataBody]): DeleteReplayDataBody 定义的关键字参数。
+                living_id: 必填。直播id，协议字段 livingid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93743
@@ -104,10 +133,16 @@ class LivingAPI(WorkAPI):
         该接口用于获取在微信中观看直播及回放的凭证。
 
         Args:
-            **fields (Unpack[GetLivingCodeBody]): 必填参数为 living_id、open_id。按 GetLivingCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetLivingCodeBody]): GetLivingCodeBody 定义的关键字参数。
+                living_id: 必填。直播id，协议字段 livingid。
+                open_id: 必填。微信用户的openid，协议字段 openid。
 
         Returns:
             GetLivingCodeResponse: 包含 living_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93641
@@ -131,6 +166,10 @@ class LivingAPI(WorkAPI):
         Returns:
             GetLivingInfoResponse: 包含 living_info。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/93635
         """
@@ -149,10 +188,16 @@ class LivingAPI(WorkAPI):
         该接口用于获取跳转小程序商城的直播观众信息。
 
         Args:
-            **fields (Unpack[GetLivingShareInfoBody]): 必填参数为 ww_share_code。按 GetLivingShareInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetLivingShareInfoBody]): GetLivingShareInfoBody 定义的关键字参数。
+                ww_share_code: 必填。“推广产品”直播观众跳转小程序商城时会在小程序path中带上ww_share_code=xxxxx参数，
+                    ww_share_code五分钟内有效。
 
         Returns:
             GetLivingShareInfoResponse: 包含 living_id、viewer_user_id、viewer_external_user_id、invitor_user_id 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94442
@@ -172,10 +217,17 @@ class LivingAPI(WorkAPI):
         该接口用于获取老师直播ID列表。
 
         Args:
-            **fields (Unpack[GetUserAllLivingIdBody]): 必填参数为 user_id。按 GetUserAllLivingIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserAllLivingIdBody]): GetUserAllLivingIdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                cursor: 上一次调用时返回的next_cursor，第一次拉取可以不填。
+                limit: 每次拉取的数据量，默认值和最大值都为100。
 
         Returns:
             GetUserAllLivingIdResponse: 包含 next_cursor、living_id_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93739
@@ -195,10 +247,19 @@ class LivingAPI(WorkAPI):
         该接口用于获取成员直播ID列表。
 
         Args:
-            **fields (Unpack[GetUserLivingIdBody]): 必填参数为 user_id、begin_time、end_time。按 GetUserLivingIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserLivingIdBody]): GetUserLivingIdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                begin_time: 必填。开始时间，最长只能拉取180天前数据。只能取到2020-04-23日后数据。
+                end_time: 必填。结束时间，时间跨度不超过180天。
+                next_key: 上一次调用时返回的next_key，初次调用可以填"0"。
+                limit: 每次拉取的数据量，默认值和最大值都为100。
 
         Returns:
             GetUserLivingIdResponse: 包含 ending、next_key、living_id_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92735
@@ -218,10 +279,16 @@ class LivingAPI(WorkAPI):
         该接口用于获取直播观看明细。
 
         Args:
-            **fields (Unpack[GetWatchStatBody]): 必填参数为 living_id。按 GetWatchStatBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetWatchStatBody]): GetWatchStatBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                living_id: 必填。直播的id，协议字段 livingid。
+                next_key: 上一次调用时返回的next_key，初次调用可以填"0"。
 
         Returns:
             GetWatchStatResponse: 包含 ending、next_key、stat_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93636
@@ -239,10 +306,21 @@ class LivingAPI(WorkAPI):
         该接口用于修改预约直播。
 
         Args:
-            **fields (Unpack[ModifyBody]): 必填参数为 living_id。按 ModifyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ModifyBody]): ModifyBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                living_id: 必填。直播id，仅允许修改预约状态下的直播id，协议字段 livingid。
+                theme: 直播的标题，最多支持60个字节。
+                living_start: 直播开始时间的unix时间戳。
+                living_duration: 直播持续时长。
+                description: 直播的简介，最多支持300个字节。
+                type: 直播的类型，0：通用直播，1：小班课，2：大班课，3：企业培训，4：活动直播。其中大班课和小班课仅k12学校和IT行业类型能够发起。
+                remind_time: 指定直播开始前多久提醒用户，相对于living_start前的秒数，默认为0。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93640

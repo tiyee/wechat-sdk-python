@@ -30,10 +30,10 @@
 | --- | --- | --- |
 | 企业自建应用 | `WorkClient` | `app_id` 填企业 corpid，`secret_id` 填应用 secret |
 | 服务商代开发的自建应用 | `WorkCustomizedClient` | `app_id` 填授权企业 corpid，`secret_id` 填模板授权取得的 permanent_code |
-| 第三方应用或代开发模板 | `WorkThirdPartyClient` | `suite_id`、`suite_secret`、`suite_ticket`。第三方应用代企业调用时另传 `auth_corp_id` 和 `permanent_code` |
+| 第三方应用或代开发模板 | `WorkThirdPartyClient` | `suite_id`、`suite_secret`，以及 `suite_ticket` 或 `ticket_store`。第三方应用代企业调用时另传 `auth_corp_id` 和 `permanent_code` |
 | 服务商 | `WorkProviderClient` | 服务商 `corp_id` 和 `provider_secret`。调用收银台订单接口时另配 `pay_key` |
 | 智能机器人 | `WorkBotClient` | `bot_id` 和 `secret_id` |
-| 智能硬件 | `WorkHardwareClient` | `model_id`、`model_secret`、`model_ticket`。调用设备接口时另传 `device_sn` 和 `device_secret` |
+| 智能硬件 | `WorkHardwareClient` | `model_id`、`model_secret`，以及 `model_ticket` 或 `ticket_store`。调用设备接口时另传 `device_sn` 和 `device_secret` |
 
 ```python
 from os import environ
@@ -62,7 +62,13 @@ with WorkProviderClient(
     order = LicenseAPI(provider).get_order(order_id=environ["ORDER_ID"])
 ```
 
-将回调收到的最新 ticket 写入自己的存储。`suite_ticket` 和 `model_ticket` 可以传字符串，也可以传每次取证时读取最新值的无参函数。未绑定企业时可先用 `V2API(suite).get_permanent_code(auth_code=...)` 换取永久授权码。各 Client 按企业、应用和凭据种类缓存 token，临近到期时续取。自建应用也可使用独立的 `token_store` 注入已有 `access_token`。
+已有票据来源时，`suite_ticket` 和 `model_ticket` 可以传字符串或读取最新值的无参函数。需要自动更新时，改传 `ticket_store`，并使用同一客户端创建套件或型号回调。详见[回调接入与票据存储](work-callback.md)。未绑定企业时可先用 `V2API(suite).get_permanent_code(auth_code=...)` 换取永久授权码。
+
+各 Client 按身份、企业、应用和凭据种类缓存访问令牌。缓存键新增了应用身份，升级后首次访问可能重新取证。更新票据后，下次刷新令牌时读取新票据。自建应用也可用独立的 `token_store` 注入已有 `access_token`。请为各账号分别配置手动注入的令牌。
+
+运行 [work_member.py](../examples/work_member.py) 前请设置 `CORPID`、`APP_SECRET` 和 `USER_ID`。默认同步读取成员，传入 `--async` 切换为异步调用。无需真实账号时，运行 `uv run python examples/work_offline.py`，可[模拟消息收发和自动取证](../examples/work_offline.py)。
+
+请求体的顶层关键字采用蛇形命名，嵌套字典使用协议拼写。传入的扩展字段会原样保留。已声明字段的类型、消息内容与类型的对应关系、互斥字段和数量限制在请求发出前校验。
 
 人事助手要求自建应用已加入“人事助手 → 可调用接口的应用”。第三方及代开发应用调用花名册接口时，SDK 会在发请求前报错。群机器人 Webhook 使用目标群的 `key`，无需配置企业凭据。注册推广产生的通讯录同步方法使用 `get_register_info` 返回的临时 `contact_sync.access_token`。
 

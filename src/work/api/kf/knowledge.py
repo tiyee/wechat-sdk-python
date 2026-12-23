@@ -30,10 +30,15 @@ class KnowledgeAPI(WorkAPI):
         该接口用于添加分组。
 
         Args:
-            **fields (Unpack[AddGroupBody]): 必填参数为 name。按 AddGroupBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddGroupBody]): AddGroupBody 定义的关键字参数。
+                name: 必填。分组名。不超过12个字。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95971
@@ -51,10 +56,18 @@ class KnowledgeAPI(WorkAPI):
         该接口用于添加问答。
 
         Args:
-            **fields (Unpack[AddIntentBody]): 必填参数为 group_id、question、answers。按 AddIntentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddIntentBody]): AddIntentBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                group_id: 必填。分组ID。
+                question: 必填。主问题。须含 text。
+                answers: 必填。回答列表。目前仅支持1个。每项可传 text、attachments。
+                similar_questions: 相似问题。可传 items。
 
         Returns:
             AddIntentResponse: 包含 intent_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95972
@@ -72,10 +85,15 @@ class KnowledgeAPI(WorkAPI):
         该接口用于删除分组。
 
         Args:
-            **fields (Unpack[DelGroupBody]): 必填参数为 group_id。按 DelGroupBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelGroupBody]): DelGroupBody 定义的关键字参数。
+                group_id: 必填。分组ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95971
@@ -93,10 +111,15 @@ class KnowledgeAPI(WorkAPI):
         该接口用于删除问答。
 
         Args:
-            **fields (Unpack[DelIntentBody]): 必填参数为 intent_id。按 DelIntentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelIntentBody]): DelIntentBody 定义的关键字参数。
+                intent_id: 必填。问答ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95972
@@ -114,10 +137,17 @@ class KnowledgeAPI(WorkAPI):
         该接口用于获取分组列表。
 
         Args:
-            **fields (Unpack[ListGroupBody]): 按 ListGroupBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListGroupBody]): ListGroupBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 上一次调用时返回的`next_cursor`，第一次拉取可以不填。
+                limit: 每次拉取的数据量，默认值500，最大值为1000。
+                group_id: 分组ID。
 
         Returns:
             ListGroupResponse: 包含 next_cursor、group_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95971
@@ -135,10 +165,18 @@ class KnowledgeAPI(WorkAPI):
         该接口用于获取问答列表。
 
         Args:
-            **fields (Unpack[ListIntentBody]): 按 ListIntentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListIntentBody]): ListIntentBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 上一次调用时返回的`next_cursor`，第一次拉取可以不填。
+                limit: 每次拉取的数据量，默认值500，最大值为1000。
+                group_id: 分组ID。
+                intent_id: 问答ID。
 
         Returns:
             ListIntentResponse: 包含 next_cursor、has_more、intent_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95972
@@ -156,10 +194,16 @@ class KnowledgeAPI(WorkAPI):
         该接口用于修改分组。
 
         Args:
-            **fields (Unpack[ModGroupBody]): 必填参数为 group_id、name。按 ModGroupBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ModGroupBody]): ModGroupBody 定义的关键字参数。
+                group_id: 必填。分组ID。
+                name: 必填。分组名。不超过12个字。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95971
@@ -177,10 +221,18 @@ class KnowledgeAPI(WorkAPI):
         该接口用于修改问答。
 
         Args:
-            **fields (Unpack[ModIntentBody]): 必填参数为 intent_id。按 ModIntentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ModIntentBody]): ModIntentBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                intent_id: 必填。问答ID。
+                question: 主问题。须含 text。
+                similar_questions: 相似问题。可传 items。
+                answers: 回答列表。目前仅支持1个。每项可传 text、attachments。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95972

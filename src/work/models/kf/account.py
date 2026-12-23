@@ -13,8 +13,8 @@ class AddBody(TypedDict, total=False):
     """添加客服账号的 JSON 业务字段.
 
     Attributes:
-        name: 名称。
-        media_id: 素材 ID。
+        name: 客服名称不多于16个字符，必填。
+        media_id: 客服头像临时素材。可以调用接口获取。不多于128个字节，必填。
     """
 
     name: Required[str]
@@ -37,7 +37,7 @@ class DelBody(TypedDict, total=False):
     """删除客服账号的 JSON 业务字段.
 
     Attributes:
-        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
+        open_kf_id: 客服账号ID。不多于64字节，协议字段 open_kfid，必填。
     """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
@@ -47,8 +47,8 @@ class ListBody(TypedDict, total=False):
     """获取客服账号列表的 JSON 业务字段.
 
     Attributes:
-        offset: 分页偏移量。
-        limit: 每页返回数量上限。
+        offset: 分页，偏移量, 默认为0。
+        limit: 分页，预期请求的数据量，默认为100，取值范围 1 ~ 100。
     """
 
     offset: int
@@ -69,9 +69,9 @@ class UpdateBody(TypedDict, total=False):
     """修改客服账号的 JSON 业务字段.
 
     Attributes:
-        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
-        name: 名称。
-        media_id: 素材 ID。
+        open_kf_id: 要修改的客服账号ID。不多于64字节，协议字段 open_kfid，必填。
+        name: 新的客服名称，如不需要修改可不填。不多于16个字符。
+        media_id: 新的客服头像临时素材，如不需要修改可不填。可以调用接口获取。不多于128个字节。
     """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]

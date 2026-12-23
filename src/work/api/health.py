@@ -30,10 +30,15 @@ class HealthAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetHealthReportStatBody]): 必填参数为 date。按 GetHealthReportStatBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetHealthReportStatBody]): GetHealthReportStatBody 定义的关键字参数。
+                date: 必填。具体某天的使用统计，最长支持获取30天前数据。
 
         Returns:
             GetHealthReportStatResponse: 包含 pv、uv。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93676
@@ -56,10 +61,18 @@ class HealthAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetReportAnswerBody]): 必填参数为 job_id、date。按 GetReportAnswerBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetReportAnswerBody]): GetReportAnswerBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                job_id: 必填。任务ID，协议字段 jobid。
+                date: 必填。具体某天任务的填写答案，仅支持获取最近14天数据。
+                offset: 数据偏移量。
+                limit: 拉取的数据量，最大值100。
 
         Returns:
             GetReportAnswerResponse: 包含 answers。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93679
@@ -82,10 +95,16 @@ class HealthAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetReportJobInfoBody]): 必填参数为 job_id、date。按 GetReportJobInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetReportJobInfoBody]): GetReportJobInfoBody 定义的关键字参数。
+                job_id: 必填。任务ID，协议字段 jobid。
+                date: 必填。具体某天任务详情，仅支持获取最近14天数据。
 
         Returns:
             GetReportJobInfoResponse: 包含 job_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93678
@@ -108,10 +127,16 @@ class HealthAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetReportJobIdsBody]): 按 GetReportJobIdsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetReportJobIdsBody]): GetReportJobIdsBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                offset: 分页，偏移量, 默认为0。
+                limit: 分页，预期请求的数据量，默认为100，取值范围 1 ~ 100。
 
         Returns:
             GetReportJobIdsResponse: 包含 ending、job_ids。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93677

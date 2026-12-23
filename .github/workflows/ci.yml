@@ -33,12 +33,26 @@ jobs:
           uv run --python "$(command -v python)" --locked --group dev ruff check . .github/scripts
           uv run --python "$(command -v python)" --locked --group dev ruff check --select D src wechat_sdk
           uv run --python "$(command -v python)" --locked --group dev ruff format --check . .github/scripts
+      - name: Check generated resources and Work documentation
+        if: matrix.python-version == '3.11'
+        run: |
+          for script in generate_work_field_docs generate_work_callback_models generate_work_api_index generate_aio_api; do
+            uv run --python "$(command -v python)" --locked --group dev python "tools/$script.py" --check
+          done
+      - name: Check Work types against an installed package
+        if: matrix.python-version == '3.11'
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/work-types
+        run: uv run --python "$(command -v python)" --no-editable --locked --group typing pyright --pythonversion 3.9 src/work tests/work/typing
       - name: Run test suite
         run: uv run --python "$(command -v python)" --locked --group dev python -m pytest -q
 
   wheel-smoke:
-    name: Test installed wheel
+    name: Test installed ${{ matrix.distribution }}
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        distribution: ['whl', 'tar.gz']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -46,17 +60,19 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
-      - name: Build wheel
+      - name: Build source and wheel distributions
         run: |
           python -m pip install build
-          python -m build --wheel
-      - name: Smoke test the installed wheel
+          python -m build
+      - name: Smoke test the installed package
         working-directory: ${{ runner.temp }}
         run: |
-          python -m venv wheel-smoke
-          wheel-smoke/bin/python -Im pip install "$GITHUB_WORKSPACE"/dist/*.whl
-          wheel-smoke/bin/python -Im pip check
-          wheel-smoke/bin/python -I - <<'PY'
+          python -m venv smoke
+          smoke/bin/python -Im pip install "$GITHUB_WORKSPACE"/dist/*.${{ matrix.distribution }}
+          smoke/bin/python -Im pip check
+          smoke/bin/python -I "$GITHUB_WORKSPACE/examples/work_offline.py"
+          smoke/bin/python -I - <<'PY'
+          import sys
           from wechat_sdk_python.channels import ChannelsClient
           from wechat_sdk_python.miniapp import MiniAppClient
           from wechat_sdk_python.miniapp.api.virtual_payment.orders import OrdersAPI
@@ -70,4 +86,9 @@ jobs:
               WorkBotClient, WorkClient, WorkCustomizedClient,
               WorkHardwareClient, WorkProviderClient, WorkThirdPartyClient,
           )
+          assert "wechat_sdk_python.work.callback.models" not in sys.modules
+          from wechat_sdk.work import WorkClient as LegacyClient
+          from wechat_sdk.work.callback import Callback as LegacyCallback
+          from wechat_sdk_python.work.callback import Callback
+          assert LegacyClient is WorkClient and LegacyCallback is Callback
           PY

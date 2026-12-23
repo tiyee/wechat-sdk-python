@@ -21,10 +21,15 @@ class MenuAPI(WorkAPI):
 
         Args:
             agent_id (int): 目标企业应用的 AgentID。
-            **fields (Unpack[CreateBody]): 必填参数为 button。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateBody]): CreateBody 定义的关键字参数。
+                button: 必填。一级菜单数组，个数应为1~3个。每项须含 name。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90231
@@ -49,6 +54,10 @@ class MenuAPI(WorkAPI):
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90233
         """
@@ -71,6 +80,10 @@ class MenuAPI(WorkAPI):
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90232

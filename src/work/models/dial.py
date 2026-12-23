@@ -10,10 +10,10 @@ class GetDialRecordBody(TypedDict, total=False):
     """获取公费电话拨打记录的 JSON 业务字段.
 
     Attributes:
-        start_time: 开始时间。
-        end_time: 结束时间。
-        offset: 分页偏移量。
-        limit: 每页返回数量上限。
+        start_time: 查询的起始时间戳。
+        end_time: 查询的结束时间戳。
+        offset: 分页查询的偏移量。
+        limit: 分页查询的每页大小,默认为100条，如该参数大于100则按100处理。
     """
 
     start_time: int

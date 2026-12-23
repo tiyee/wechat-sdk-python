@@ -33,10 +33,15 @@ class VipAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[BatchAddJobResultBody]): 必填参数为 job_id。按 BatchAddJobResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchAddJobResultBody]): BatchAddJobResultBody 定义的关键字参数。
+                job_id: 必填。批量分配高级功能的任务id，协议字段 jobid。
 
         Returns:
             BatchAddJobResultResponse: 包含 job_result。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99508
@@ -59,10 +64,15 @@ class VipAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[BatchDelJobResultBody]): 必填参数为 job_id。按 BatchDelJobResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchDelJobResultBody]): BatchDelJobResultBody 定义的关键字参数。
+                job_id: 必填。批量取消高级功能的任务id，协议字段 jobid。
 
         Returns:
             BatchDelJobResultResponse: 包含 job_result。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99509
@@ -83,10 +93,16 @@ class VipAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListBody]): ListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 每页记录数。
 
         Returns:
             ListResponse: 包含 has_more、next_cursor、user_id_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99510
@@ -109,10 +125,15 @@ class VipAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[SubmitBatchAddJobBody]): 必填参数为 user_id_list。按 SubmitBatchAddJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SubmitBatchAddJobBody]): SubmitBatchAddJobBody 定义的关键字参数。
+                user_id_list: 必填。要分配高级功能的企业成员userid列表，单次操作最大限制100个，协议字段 userid_list。
 
         Returns:
             SubmitBatchAddJobResponse: job_id 标识已受理的任务。用 batch_add_job_result 查询处理结果。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99508
@@ -135,10 +156,15 @@ class VipAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[SubmitBatchDelJobBody]): 必填参数为 user_id_list。按 SubmitBatchDelJobBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SubmitBatchDelJobBody]): SubmitBatchDelJobBody 定义的关键字参数。
+                user_id_list: 必填。要撤销分配高级功能的企业成员userid列表，单次操作最多限制100个，协议字段 userid_list。
 
         Returns:
             SubmitBatchDelJobResponse: job_id 标识已受理的任务。用 batch_del_job_result 查询处理结果。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99509

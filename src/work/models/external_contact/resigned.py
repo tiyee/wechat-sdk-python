@@ -12,9 +12,9 @@ class TransferCustomerBody(TypedDict, total=False):
     """分配离职成员的客户的 JSON 业务字段.
 
     Attributes:
-        handover_user_id: 移交人用户 ID。协议字段为 handover_userid。
-        takeover_user_id: 接管人用户 ID。协议字段为 takeover_userid。
-        external_user_id: 外部联系人 ID。协议字段为 external_userid。
+        handover_user_id: 原跟进成员的userid，协议字段 handover_userid，必填。
+        takeover_user_id: 接替成员的userid，协议字段 takeover_userid，必填。
+        external_user_id: 客户的external_userid列表，最多一次转移100个客户，协议字段 external_userid，必填。
     """
 
     handover_user_id: Required[Annotated[str, Field(alias="handover_userid")]]
@@ -36,9 +36,9 @@ class TransferResultBody(TypedDict, total=False):
     """查询客户接替状态的 JSON 业务字段.
 
     Attributes:
-        handover_user_id: 移交人用户 ID。协议字段为 handover_userid。
-        takeover_user_id: 接管人用户 ID。协议字段为 takeover_userid。
-        cursor: 分页游标。
+        handover_user_id: 原添加成员的userid，协议字段 handover_userid，必填。
+        takeover_user_id: 接替成员的userid，协议字段 takeover_userid，必填。
+        cursor: 分页查询的cursor，每个分页返回的数据不会超过1000条；不填或为空表示获取第一个分页。
     """
 
     handover_user_id: Required[Annotated[str, Field(alias="handover_userid")]]

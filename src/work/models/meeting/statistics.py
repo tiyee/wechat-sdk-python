@@ -1,25 +1,25 @@
 """企业微信会议统计的数据模型."""
 
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, StatusResponse
+from ....core.models import IntOption, JSONObject, StatusResponse
 
 
 class GetStartListBody(TypedDict, total=False):
     """获取会议发起记录的 JSON 业务字段.
 
     Attributes:
-        type: 类型。
-        begin_time: 开始时间。
-        end_time: 结束时间。
-        limit: 每页返回数量上限。
-        cursor: 分页游标。
+        type: 查询会议记录，1 表示成功发起，2 表示因企业并发会议数达到上限而发起失败，必填。
+        begin_time: 查询范围起始时间戳，单位为秒，必填。
+        end_time: 查询范围结束时间戳，单位为秒，必填。
+        limit: 每次拉取的数据量，默认值200，最大值1000。
+        cursor: 用于分页查询的游标，由上一次调用返回，首次调用可不填。
     """
 
-    type: Required[int]
+    type: Required[IntOption[Literal[1, 2]]]
     begin_time: Required[int]
     end_time: Required[int]
     limit: int

@@ -22,10 +22,15 @@ class MailAPI(WorkAPI):
         该接口用于获取邮件未读数。
 
         Args:
-            **fields (Unpack[GetNewCountBody]): 必填参数为 user_id。按 GetNewCountBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetNewCountBody]): GetNewCountBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
 
         Returns:
             GetNewCountResponse: 包含 count。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95514

@@ -1,25 +1,26 @@
 """企业微信网络研讨会报名的数据模型."""
 
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from .....core.models import JSONObject, StatusResponse
+from .....core.models import IntOption, JSONObject, StatusResponse
+from ..participants import Enrollee, EnrollmentId, RegistrationQuestion
 
 
 class ApproveBody(TypedDict, total=False):
     """审批网络研讨会报名信息的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        enroll_id_list: 报名 ID 列表。
-        action: 操作。
+        meeting_id: 网络研讨会 ID，协议字段 meetingid，必填。
+        enroll_id_list: 报名 ID 列表，必填。
+        action: 1 取消批准并恢复为待审批，2 拒绝，3 批准，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     enroll_id_list: Required[list[str]]
-    action: Required[int]
+    action: Required[IntOption[Literal[1, 2, 3]]]
 
 
 class ApproveResponse(StatusResponse):
@@ -36,12 +37,12 @@ class DeleteBody(TypedDict, total=False):
     """删除网络研讨会报名信息的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        enroll_id_list: 报名 ID 列表。
+        meeting_id: 网络研讨会ID，协议字段 meetingid，必填。
+        enroll_id_list: 报名ID列表，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    enroll_id_list: Required[list[JSONObject]]
+    enroll_id_list: Required[list[EnrollmentId]]
 
 
 class DeleteResponse(StatusResponse):
@@ -58,7 +59,7 @@ class GetConfigBody(TypedDict, total=False):
     """获取网络研讨会报名配置的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_id: 网络研讨会ID，协议字段 meetingid，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -88,12 +89,12 @@ class ImportBody(TypedDict, total=False):
     """导入网络研讨会报名信息的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        enroll_list: 报名列表。
+        meeting_id: 网络研讨会ID，协议字段 meetingid，必填。
+        enroll_list: 报名成员列表，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    enroll_list: Required[list[JSONObject]]
+    enroll_list: Required[list[Enrollee]]
 
 
 class ImportResponse(StatusResponse):
@@ -112,14 +113,14 @@ class ListBody(TypedDict, total=False):
     """获取网络研讨会报名信息的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        status: 状态。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        meeting_id: 网络研讨会 ID，协议字段 meetingid，必填。
+        status: 审批状态筛选字段，默认返回全部。审批状态：0：全部。1：待审批。2：已拒绝。3：已批准。
+        cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+        limit: 分页大小，最大50条。默认值为50。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    status: int
+    status: IntOption[Literal[0, 1, 2, 3]]
     cursor: str
     limit: int
 
@@ -146,13 +147,13 @@ class QueryByTmpOpenIdBody(TypedDict, total=False):
     """获取网络研讨会成员报名 ID的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        sorting_rules: 排序规则。
-        tmp_open_id_list: 临时 OpenID 列表。协议字段为 tmp_openid_list。
+        meeting_id: 网络研讨会ID，协议字段 meetingid，必填。
+        sorting_rules: 查询报名 ID 的排序规则。当该账号存在多条报名记录（手机号导入、手动报名等）时，该接口返回的顺序。1：优先查询手机号导入报名，再查询成员手动报名，默认值。2：优先查询成员手动报名，再查手机号导入。
+        tmp_open_id_list: 当场会议的成员临时 ID（适用于所有成员）数组，单次最多支持500条，协议字段 tmp_openid_list，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    sorting_rules: int
+    sorting_rules: IntOption[Literal[1, 2]]
     tmp_open_id_list: Required[Annotated[list[str], Field(alias="tmp_openid_list")]]
 
 
@@ -173,18 +174,18 @@ class SetConfigBody(TypedDict, total=False):
     """修改网络研讨会报名配置的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        approve_type: 审批类型。
-        is_collect_question: 是否收集问题。
-        no_registration_needed_for_staff: 内部成员是否免报名。
-        question_list: 问题列表。
+        meeting_id: 网络研讨会 ID，协议字段 meetingid，必填。
+        approve_type: 报名审批方式，1 自动审批（默认），2 手动审批。
+        is_collect_question: 是否收集问题，1 不收集（默认），2 收集。
+        no_registration_needed_for_staff: 传 True 免除本企业成员报名。默认 False，所有成员均须报名。
+        question_list: 报名问题列表。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    approve_type: int
-    is_collect_question: int
+    approve_type: IntOption[Literal[1, 2]]
+    is_collect_question: IntOption[Literal[1, 2]]
     no_registration_needed_for_staff: bool
-    question_list: list[JSONObject]
+    question_list: list[RegistrationQuestion]
 
 
 class SetConfigResponse(StatusResponse):
@@ -200,4 +201,6 @@ class SetConfigResponse(StatusResponse):
 
 
 QueryByTmpOpenidBody = QueryByTmpOpenIdBody
+
+
 QueryByTmpOpenidResponse = QueryByTmpOpenIdResponse

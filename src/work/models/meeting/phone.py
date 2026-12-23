@@ -5,19 +5,33 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, StatusResponse
+from ....core.models import JSONObject, RequestFields, StatusResponse
+
+
+class DialNumber(RequestFields, total=False):
+    """电话呼叫对象.
+
+    Attributes:
+        area: 必填。国家或地区代码。
+        phone: 必填。电话号码。
+        extension_number: 分机号。
+    """
+
+    area: Required[int]
+    phone: Required[str]
+    extension_number: str
 
 
 class CallOutBody(TypedDict, total=False):
     """批量外呼的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        phone_numbers: 电话号码列表。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        phone_numbers: 外呼的电话号码对象数组，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    phone_numbers: Required[list[JSONObject]]
+    phone_numbers: Required[list[DialNumber]]
 
 
 class CallOutResponse(StatusResponse):
@@ -40,9 +54,9 @@ class GetCallOutStatusBody(TypedDict, total=False):
     """获取会议的外呼状态的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+        limit: 分页大小，默认20，最大100。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -72,12 +86,12 @@ class GetTmpOpenIdBody(TypedDict, total=False):
     """获取电话入会的成员ID的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        phone_numbers: 电话号码列表。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        phone_numbers: 外呼的电话号码对象数组，上限20个，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    phone_numbers: Required[list[JSONObject]]
+    phone_numbers: Required[list[DialNumber]]
 
 
 class GetTmpOpenIdResponse(StatusResponse):
@@ -93,8 +107,18 @@ class GetTmpOpenIdResponse(StatusResponse):
 
 
 CalloutBody = CallOutBody
+
+
 CalloutResponse = CallOutResponse
+
+
 GetCalloutStatusBody = GetCallOutStatusBody
+
+
 GetCalloutStatusResponse = GetCallOutStatusResponse
+
+
 GetTmpOpenidBody = GetTmpOpenIdBody
+
+
 GetTmpOpenidResponse = GetTmpOpenIdResponse

@@ -5,18 +5,68 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import JSONValue, RequestFields
 from ....core.models import StatusResponse as StatusResponse
+
+
+class Child(RequestFields, total=False):
+    """家长关联的学生.
+
+    Attributes:
+        student_userid: 必填。学生 UserID。
+        relation: 与学生的关系。
+    """
+
+    student_userid: Required[str]
+    relation: str
+
+
+class Parent(RequestFields, total=False):
+    """批量维护的家长信息.
+
+    Attributes:
+        parent_userid: 必填。家长 UserID。
+        new_parent_userid: 更新后的家长标识。
+        mobile: 家长手机号。
+        to_invite: 是否发送邀请。
+        children: 关联学生及关系。
+    """
+
+    parent_userid: Required[str]
+    new_parent_userid: str
+    mobile: str
+    to_invite: bool
+    children: list[Child]
+
+
+class Student(RequestFields, total=False):
+    """批量维护的学生信息.
+
+    Attributes:
+        student_userid: 必填。学生 UserID。
+        new_student_userid: 更新后的学生标识。
+        mobile: 学生手机号。
+        to_invite: 是否邀请。
+        name: 姓名。
+        department: 所在部门标识列表。
+    """
+
+    student_userid: Required[str]
+    new_student_userid: str
+    mobile: str
+    to_invite: bool
+    name: str
+    department: list[int]
 
 
 class BatchCreateParentBody(TypedDict, total=False):
     """批量创建家长的 JSON 业务字段.
 
     Attributes:
-        parents: 家长列表。
+        parents: 家长列表，每次最多100个，必填。
     """
 
-    parents: Required[list[JSONObject]]
+    parents: Required[list[Parent]]
 
 
 class BatchCreateParentResponse(StatusResponse):
@@ -33,10 +83,10 @@ class BatchCreateStudentBody(TypedDict, total=False):
     """批量创建学生的 JSON 业务字段.
 
     Attributes:
-        students: 学生列表。
+        students: 学生列表，每次最多100个学生，必填。
     """
 
-    students: Required[list[JSONObject]]
+    students: Required[list[Student]]
 
 
 class BatchCreateStudentResponse(StatusResponse):
@@ -53,7 +103,7 @@ class BatchDeleteParentBody(TypedDict, total=False):
     """批量删除家长的 JSON 业务字段.
 
     Attributes:
-        user_id_list: 用户 ID 列表。协议字段为 useridlist。
+        user_id_list: 家长的userid列表，每次最多100个，协议字段 useridlist，必填。
     """
 
     user_id_list: Required[Annotated[list[str], Field(alias="useridlist")]]
@@ -73,7 +123,7 @@ class BatchDeleteStudentBody(TypedDict, total=False):
     """批量删除学生的 JSON 业务字段.
 
     Attributes:
-        user_id_list: 用户 ID 列表。协议字段为 useridlist。
+        user_id_list: 学生的userid列表，每次最多100个，协议字段 useridlist，必填。
     """
 
     user_id_list: Required[Annotated[list[str], Field(alias="useridlist")]]
@@ -93,10 +143,10 @@ class BatchUpdateParentBody(TypedDict, total=False):
     """批量更新家长的 JSON 业务字段.
 
     Attributes:
-        parents: 家长列表。
+        parents: 家长列表，每次最多100个，必填。
     """
 
-    parents: Required[list[JSONObject]]
+    parents: Required[list[Parent]]
 
 
 class BatchUpdateParentResponse(StatusResponse):
@@ -113,10 +163,10 @@ class BatchUpdateStudentBody(TypedDict, total=False):
     """批量更新学生的 JSON 业务字段.
 
     Attributes:
-        students: 学生列表。
+        students: 学生列表，每次最多100个，必填。
     """
 
-    students: Required[list[JSONObject]]
+    students: Required[list[Student]]
 
 
 class BatchUpdateStudentResponse(StatusResponse):
@@ -133,27 +183,27 @@ class CreateParentBody(TypedDict, total=False):
     """创建家长的 JSON 业务字段.
 
     Attributes:
-        parent_user_id: 家长用户 ID。协议字段为 parent_userid。
-        mobile: 手机号。
-        to_invite: 是否向新成员发送邀请。
-        children: 子项。
+        parent_user_id: 家长UserID。学校内必须唯一，可以与企业通讯录内成员UserID相同。不区分大小写，长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母，协议字段 parent_userid，必填。
+        mobile: 家长手机号，必填。
+        to_invite: 是否发起邀请，默认为true，仅验证的学校才能发起邀请。
+        children: 家长的孩子列表，最多10，必填。
     """
 
     parent_user_id: Required[Annotated[str, Field(alias="parent_userid")]]
     mobile: Required[str]
     to_invite: bool
-    children: Required[list[JSONObject]]
+    children: Required[list[Child]]
 
 
 class CreateStudentBody(TypedDict, total=False):
     """创建学生的 JSON 业务字段.
 
     Attributes:
-        student_user_id: 学生用户 ID。协议字段为 student_userid。
-        mobile: 手机号。
-        to_invite: 是否向新成员发送邀请。
-        name: 名称。
-        department: 部门。
+        student_user_id: 学生UserID。学校内必须唯一，可以与企业通讯录内成员UserID相同。不区分大小写，长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母，协议字段 student_userid，必填。
+        mobile: 学生手机号。
+        to_invite: 是否发起邀请，默认为true，仅验证的学校才能发起邀请。
+        name: 学生姓名，长度为1~32个字符，必填。
+        department: 学生所在的班级id列表,不超过20个，必填。
     """
 
     student_user_id: Required[Annotated[str, Field(alias="student_userid")]]
@@ -167,8 +217,8 @@ class GetHealthQrCodeBody(TypedDict, total=False):
     """获取企业成员健康码的 JSON 业务字段.
 
     Attributes:
-        type: 类型。
-        user_ids: 用户 ID 集合。协议字段为 userids。
+        type: 此处固定填1，必填。
+        user_ids: 企业成员的userid列表，协议字段 userids，必填。
     """
 
     type: Required[int]
@@ -203,9 +253,9 @@ class GetTeacherCustomizeHealthInfoBody(TypedDict, total=False):
     """获取企业成员健康信息的 JSON 业务字段.
 
     Attributes:
-        date: 日期。
-        next_key: 下一页查询键。
-        limit: 每页返回数量上限。
+        date: 具体某天的健康信息，最久只能拉取当前时间起13天前的数据，必填。
+        next_key: 上一次调用时返回的next_key，初次调用可以填"0"。
+        limit: 每次拉取的数据量，默认值和最大值都为100。
     """
 
     date: Required[str]
@@ -260,27 +310,27 @@ class UpdateParentBody(TypedDict, total=False):
     """更新家长的 JSON 业务字段.
 
     Attributes:
-        parent_user_id: 家长用户 ID。协议字段为 parent_userid。
-        new_parent_user_id: 新家长用户 ID。协议字段为 new_parent_userid。
-        mobile: 手机号。
-        children: 子项。
+        parent_user_id: 家长UserID。学校内必须唯一。不区分大小写，长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母，协议字段 parent_userid，必填。
+        new_parent_user_id: 更新的家长UserID。不能与已经存在的家长UserID相同。每个家长仅能更新一次，协议字段 new_parent_userid。
+        mobile: 家长手机号。
+        children: 家长的孩子列表，该字段是全量更新，如果孩子列表为空则忽略该字段，最多10个。
     """
 
     parent_user_id: Required[Annotated[str, Field(alias="parent_userid")]]
     new_parent_user_id: Annotated[str, Field(alias="new_parent_userid")]
     mobile: str
-    children: list[JSONObject]
+    children: list[Child]
 
 
 class UpdateStudentBody(TypedDict, total=False):
     """更新学生的 JSON 业务字段.
 
     Attributes:
-        student_user_id: 学生用户 ID。协议字段为 student_userid。
-        mobile: 手机号。
-        new_student_user_id: 新学生用户 ID。协议字段为 new_student_userid。
-        name: 名称。
-        department: 部门。
+        student_user_id: 学生UserID。学校内必须唯一。不区分大小写，长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母，协议字段 student_userid，必填。
+        mobile: 学生手机号。
+        new_student_user_id: 要变更的学生UserID,不能与已存在的UserID相同。每个学生仅能修改一次，协议字段 new_student_userid。
+        name: 学生姓名，长度为1~32个字符。
+        department: 学生所在的班级id列表,不超过20个。
     """
 
     student_user_id: Required[Annotated[str, Field(alias="student_userid")]]
@@ -291,4 +341,6 @@ class UpdateStudentBody(TypedDict, total=False):
 
 
 GetHealthQrcodeBody = GetHealthQrCodeBody
+
+
 GetHealthQrcodeResponse = GetHealthQrCodeResponse

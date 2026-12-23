@@ -1,32 +1,42 @@
 """企业微信会议 MRA 连接的数据模型."""
 
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject
+from ....core.models import IntOption, RequestFields
 from ....core.models import StatusResponse as StatusResponse
+
+
+class MraParticipant(RequestFields, total=False):
+    """会议中的硬件终端.
+
+    Attributes:
+        tmp_openid: 必填。终端参会时的临时标识。
+    """
+
+    tmp_openid: Required[str]
 
 
 class HangUpBody(TypedDict, total=False):
     """挂断 MRA 呼叫的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        mra: 会议室连接配置。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        mra: 会议终端的接入信息。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    mra: JSONObject
+    mra: MraParticipant
 
 
 class QueryStatusBody(TypedDict, total=False):
     """获取 MRA 状态信息的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        tmp_open_id: 临时 OpenID。协议字段为 tmp_openid。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        tmp_open_id: 被查询成员临时身份 ID，协议字段 tmp_openid，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -69,30 +79,32 @@ class SetDefaultLayoutBody(TypedDict, total=False):
     """切换 MRA 默认布局的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        default_layout: 默认布局。
-        default_no_video_user: 默认无视频用户设置。协议字段为 default_novideo_user。
-        mra: 会议室连接配置。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        default_layout: 成员默认分屏布局，1 等分，2 全屏，3 为 1+N，必填。
+        default_no_video_user: 非视频参会者的显示方式，1 显示，2 隐藏，协议字段 default_novideo_user，必填。
+        mra: 会议终端的接入信息。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    default_layout: Required[int]
-    default_no_video_user: Required[Annotated[int, Field(alias="default_novideo_user")]]
-    mra: JSONObject
+    default_layout: Required[IntOption[Literal[1, 2, 3]]]
+    default_no_video_user: Required[
+        Annotated[IntOption[Literal[1, 2]], Field(alias="default_novideo_user")]
+    ]
+    mra: MraParticipant
 
 
 class SetRaiseHandBody(TypedDict, total=False):
     """设置 MRA 举手或手放下的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        raise_hand: 是否举手。
-        mra: 会议室连接配置。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        raise_hand: 传 True 让 MRA 设备举手，传 False 放下手，必填。
+        mra: 会议终端的接入信息。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     raise_hand: Required[bool]
-    mra: JSONObject
+    mra: MraParticipant
 
 
 HangupBody = HangUpBody

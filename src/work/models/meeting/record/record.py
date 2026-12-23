@@ -5,16 +5,38 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from .....core.models import JSONObject, JSONValue
+from .....core.models import JSONObject, JSONValue, RequestFields
 from .....core.models import StatusResponse as StatusResponse
+
+
+class RecordingSharing(RequestFields, total=False):
+    """会议录制文件的分享策略.
+
+    Attributes:
+        enable_sharing: 启用分享。
+        sharing_auth_type: 访问权限类型。
+        enable_password: 开启密码保护。
+        password: 分享密码。
+        enable_sharing_expire: 设置分享有效期。
+        sharing_expire: 分享过期时间。
+        allow_download: 允许下载录制文件。
+    """
+
+    enable_sharing: bool
+    sharing_auth_type: int
+    enable_password: bool
+    password: str
+    enable_sharing_expire: bool
+    sharing_expire: int
+    allow_download: bool
 
 
 class DeleteBody(TypedDict, total=False):
     """删除会议录制的 JSON 业务字段.
 
     Attributes:
-        meeting_record_id: 会议记录 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_record_id: 会议录制ID，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
     """
 
     meeting_record_id: Required[str]
@@ -25,8 +47,8 @@ class DeleteFileBody(TypedDict, total=False):
     """删除单个录制文件的 JSON 业务字段.
 
     Attributes:
-        record_file_id: 录制文件 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        record_file_id: 录制文件ID，必填。
+        meeting_id: 会议D，协议字段 meetingid，必填。
     """
 
     record_file_id: Required[str]
@@ -37,8 +59,8 @@ class GetFileBody(TypedDict, total=False):
     """获取单个录制文件详情的 JSON 业务字段.
 
     Attributes:
-        record_file_id: 录制文件 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        record_file_id: 会议录制ID，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
     """
 
     record_file_id: Required[str]
@@ -49,8 +71,8 @@ class GetFileListBody(TypedDict, total=False):
     """获取会议录制地址的 JSON 业务字段.
 
     Attributes:
-        meeting_record_id: 会议记录 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_record_id: 会议录制ID，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
     """
 
     meeting_record_id: Required[str]
@@ -127,10 +149,10 @@ class GetStatisticsBody(TypedDict, total=False):
     """获取录制文件访问统计的 JSON 业务字段.
 
     Attributes:
-        meeting_record_id: 会议记录 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        start_time: 开始时间。
-        end_time: 结束时间。
+        meeting_record_id: 会议录制ID，必填。
+        meeting_id: 会议标识，协议字段 meetingid。
+        start_time: 查询起始时间戳，UNIX 时间戳（单位秒）。说明：默认展示最近31天的数据，时间区间不允许超过31天。
+        end_time: 查询结束时间戳，UNIX 时间戳（单位秒）。说明：默认展示最近31天的数据，时间区间不允许超过31天。
     """
 
     meeting_record_id: Required[str]
@@ -153,13 +175,13 @@ class ListBody(TypedDict, total=False):
     """获取会议录制列表的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        meeting_code: 会议号。
-        start_time: 开始时间。
-        end_time: 结束时间。
-        user_id: 用户 ID。协议字段为 userid。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        meeting_id: 会议 ID，不为空时优先根据会议 ID 查询，协议字段 meetingid。
+        meeting_code: 会议 code。
+        start_time: 查询起始时间戳，UNIX 时间戳（单位秒）。说明：查询时间区间跨度不允许超过31天，必填。
+        end_time: 查询结束时间戳，UNIX 时间戳（单位秒）。说明：查询时间区间跨度不允许超过31天，必填。
+        user_id: 成员标识，协议字段 userid。
+        cursor: 上一次调用时返回的next_cursor，初次调用可不传。
+        limit: 单次查询返回的最大数量限制，默认为10，最大20。
     """
 
     meeting_id: Annotated[str, Field(alias="meetingid")]
@@ -185,11 +207,11 @@ class UpdateSharingConfigBody(TypedDict, total=False):
     """修改会议录制共享设置的 JSON 业务字段.
 
     Attributes:
-        meeting_record_id: 会议记录 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        sharing_config: 分享配置。
+        meeting_record_id: 会议录制ID，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        sharing_config: 共享配置。
     """
 
     meeting_record_id: Required[str]
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    sharing_config: JSONObject
+    sharing_config: RecordingSharing

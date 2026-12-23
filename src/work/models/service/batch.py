@@ -31,8 +31,8 @@ class UserIdToOpenUserIdBody(TypedDict, total=False):
     """批量将成员 userid 转为服务商的 open_userid的 JSON 业务字段.
 
     Attributes:
-        open_user_id_list: 用户开放标识列表。协议字段为 open_userid_list。
-        source_bot_id: 来源机器人 ID。协议字段为 source_botid。
+        open_user_id_list: 该服务商主体下的密文userid，协议字段 open_userid_list，必填。
+        source_bot_id: 企业智能机器人ID，协议字段 source_botid，必填。
     """
 
     open_user_id_list: Required[Annotated[list[str], Field(alias="open_userid_list")]]
@@ -58,5 +58,9 @@ class UserIdToOpenUserIdResponse(StatusResponse):
 
 
 GetresultResponse = GetResultResponse
+
+
 UseridToOpenuseridBody = UserIdToOpenUserIdBody
+
+
 UseridToOpenuseridResponse = UserIdToOpenUserIdResponse

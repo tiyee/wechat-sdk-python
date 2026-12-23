@@ -24,6 +24,9 @@ class VacationAPI(WorkAPI):
         Returns:
             GetCorpConfResponse: 包含 lists。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/93375
         """
@@ -41,10 +44,15 @@ class VacationAPI(WorkAPI):
         该接口用于获取成员假期余额。
 
         Args:
-            **fields (Unpack[GetUserVacationQuotaBody]): 必填参数为 user_id。按 GetUserVacationQuotaBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserVacationQuotaBody]): GetUserVacationQuotaBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
 
         Returns:
             GetUserVacationQuotaResponse: 包含 lists。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93376
@@ -64,10 +72,20 @@ class VacationAPI(WorkAPI):
         该接口用于修改成员假期余额。
 
         Args:
-            **fields (Unpack[SetOneUserQuotaBody]): 必填参数为 user_id、vacation_id、left_duration、time_attr。按 SetOneUserQuotaBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetOneUserQuotaBody]): SetOneUserQuotaBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                vacation_id: 必填。假期id。
+                left_duration: 必填。设置的假期余额,单位为秒不能大于1000天或24000小时，当假期时间刻度为按小时请假时，
+                    必须为360整倍数，即0.1小时整倍数，按天请假时，必须为8640整倍数，即0.1天整倍数，协议字段 leftduration。
+                time_attr: 必填。假期时间刻度：0-按天请假；1-按小时请假 主要用于校验，必须等于企业假期管理配置中设置的假期时间刻度类型。
+                remarks: 修改备注，用于显示在假期余额的修改记录当中，可对修改行为作说明，不超过200字符。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93377

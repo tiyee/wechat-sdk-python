@@ -24,10 +24,15 @@ class PstnCcAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[CallBody]): 必填参数为 callee_user_id。按 CallBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CallBody]): CallBody 定义的关键字参数。
+                callee_user_id: 必填。需要呼叫的列表，协议字段 callee_userid。
 
         Returns:
             CallResponse: 包含 states。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91627
@@ -48,10 +53,16 @@ class PstnCcAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetStatesBody]): 必填参数为 callee_user_id、call_id。按 GetStatesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetStatesBody]): GetStatesBody 定义的关键字参数。
+                callee_user_id: 必填。用户id，协议字段 callee_userid。
+                call_id: 必填。发起自动语音来电callid，协议字段 callid。
 
         Returns:
             GetStatesResponse: 包含 is_talked、call_time、talk_time、reason。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91628

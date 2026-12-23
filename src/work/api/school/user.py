@@ -45,10 +45,15 @@ class UserAPI(WorkAPI):
         该接口用于批量创建家长。
 
         Args:
-            **fields (Unpack[BatchCreateParentBody]): 必填参数为 parents。按 BatchCreateParentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchCreateParentBody]): BatchCreateParentBody 定义的关键字参数。
+                parents: 必填。家长列表，每次最多100个。每项须含 parent_userid。
 
         Returns:
             BatchCreateParentResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92334
@@ -68,10 +73,15 @@ class UserAPI(WorkAPI):
         该接口用于批量创建学生。
 
         Args:
-            **fields (Unpack[BatchCreateStudentBody]): 必填参数为 students。按 BatchCreateStudentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchCreateStudentBody]): BatchCreateStudentBody 定义的关键字参数。
+                students: 必填。学生列表，每次最多100个学生。每项须含 student_userid。
 
         Returns:
             BatchCreateStudentResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92328
@@ -91,10 +101,15 @@ class UserAPI(WorkAPI):
         该接口用于批量删除家长。
 
         Args:
-            **fields (Unpack[BatchDeleteParentBody]): 必填参数为 user_id_list。按 BatchDeleteParentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchDeleteParentBody]): BatchDeleteParentBody 定义的关键字参数。
+                user_id_list: 必填。家长的userid列表，每次最多100个，协议字段 useridlist。
 
         Returns:
             BatchDeleteParentResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92335
@@ -114,10 +129,15 @@ class UserAPI(WorkAPI):
         该接口用于批量删除学生。
 
         Args:
-            **fields (Unpack[BatchDeleteStudentBody]): 必填参数为 user_id_list。按 BatchDeleteStudentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchDeleteStudentBody]): BatchDeleteStudentBody 定义的关键字参数。
+                user_id_list: 必填。学生的userid列表，每次最多100个，协议字段 useridlist。
 
         Returns:
             BatchDeleteStudentResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92329
@@ -137,10 +157,15 @@ class UserAPI(WorkAPI):
         该接口用于批量更新家长。
 
         Args:
-            **fields (Unpack[BatchUpdateParentBody]): 必填参数为 parents。按 BatchUpdateParentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchUpdateParentBody]): BatchUpdateParentBody 定义的关键字参数。
+                parents: 必填。家长列表，每次最多100个。每项须含 parent_userid。
 
         Returns:
             BatchUpdateParentResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92336
@@ -160,10 +185,15 @@ class UserAPI(WorkAPI):
         该接口用于批量更新学生。
 
         Args:
-            **fields (Unpack[BatchUpdateStudentBody]): 必填参数为 students。按 BatchUpdateStudentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchUpdateStudentBody]): BatchUpdateStudentBody 定义的关键字参数。
+                students: 必填。学生列表，每次最多100个。每项须含 student_userid。
 
         Returns:
             BatchUpdateStudentResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92330
@@ -181,10 +211,20 @@ class UserAPI(WorkAPI):
         该接口用于创建家长。
 
         Args:
-            **fields (Unpack[CreateParentBody]): 必填参数为 parent_user_id、mobile、children。按 CreateParentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateParentBody]): CreateParentBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                parent_user_id: 必填。家长UserID。学校内必须唯一，可以与企业通讯录内成员UserID相同。
+                    不区分大小写，长度为1~64个字节。
+                    只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母，协议字段 parent_userid。
+                mobile: 必填。家长手机号。
+                children: 必填。家长的孩子列表，最多10。每项须含 student_userid。
+                to_invite: 是否发起邀请，默认为true，仅验证的学校才能发起邀请。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92331
@@ -202,10 +242,21 @@ class UserAPI(WorkAPI):
         该接口用于创建学生。
 
         Args:
-            **fields (Unpack[CreateStudentBody]): 必填参数为 student_user_id、name、department。按 CreateStudentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateStudentBody]): CreateStudentBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                student_user_id: 必填。学生UserID。学校内必须唯一，可以与企业通讯录内成员UserID相同。
+                    不区分大小写，长度为1~64个字节。
+                    只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母，协议字段 student_userid。
+                name: 必填。学生姓名，长度为1~32个字符。
+                department: 必填。学生所在的班级id列表,不超过20个。
+                mobile: 学生手机号。
+                to_invite: 是否发起邀请，默认为true，仅验证的学校才能发起邀请。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92325
@@ -228,6 +279,10 @@ class UserAPI(WorkAPI):
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92332
@@ -252,6 +307,10 @@ class UserAPI(WorkAPI):
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92326
         """
@@ -275,6 +334,10 @@ class UserAPI(WorkAPI):
         Returns:
             GetResponse: 包含 user_type、student、parent。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92337
         """
@@ -293,10 +356,16 @@ class UserAPI(WorkAPI):
         该接口用于获取企业成员健康码。
 
         Args:
-            **fields (Unpack[GetHealthQrCodeBody]): 必填参数为 type、user_ids。按 GetHealthQrCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetHealthQrCodeBody]): GetHealthQrCodeBody 定义的关键字参数。
+                type: 必填。此处固定填1。
+                user_ids: 必填。企业成员的userid列表，协议字段 userids。
 
         Returns:
             GetHealthQrCodeResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96794
@@ -316,10 +385,17 @@ class UserAPI(WorkAPI):
         该接口用于获取企业成员健康信息。
 
         Args:
-            **fields (Unpack[GetTeacherCustomizeHealthInfoBody]): 必填参数为 date。按 GetTeacherCustomizeHealthInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetTeacherCustomizeHealthInfoBody]): GetTeacherCustomizeHealthInfoBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                date: 必填。具体某天的健康信息，最久只能拉取当前时间起13天前的数据。
+                next_key: 上一次调用时返回的next_key，初次调用可以填"0"。
+                limit: 每次拉取的数据量，默认值和最大值都为100。
 
         Returns:
             GetTeacherCustomizeHealthInfoResponse: 包含 health_infos、question_templates、template_id、ending 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96793
@@ -342,6 +418,10 @@ class UserAPI(WorkAPI):
         Returns:
             ListResponse: 包含 students。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92338
         """
@@ -363,6 +443,10 @@ class UserAPI(WorkAPI):
         Returns:
             ListParentResponse: 包含 parents。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92446
         """
@@ -379,10 +463,20 @@ class UserAPI(WorkAPI):
         该接口用于更新家长。
 
         Args:
-            **fields (Unpack[UpdateParentBody]): 必填参数为 parent_user_id。按 UpdateParentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateParentBody]): UpdateParentBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                parent_user_id: 必填。家长UserID。学校内必须唯一。不区分大小写，长度为1~64个字节。
+                    只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母，协议字段 parent_userid。
+                new_parent_user_id: 更新的家长UserID。不能与已经存在的家长UserID相同。
+                    每个家长仅能更新一次，协议字段 new_parent_userid。
+                mobile: 家长手机号。
+                children: 家长的孩子列表，该字段是全量更新，如果孩子列表为空则忽略该字段，最多10个。每项须含 student_userid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92333
@@ -400,10 +494,21 @@ class UserAPI(WorkAPI):
         该接口用于更新学生。
 
         Args:
-            **fields (Unpack[UpdateStudentBody]): 必填参数为 student_user_id。按 UpdateStudentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateStudentBody]): UpdateStudentBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                student_user_id: 必填。学生UserID。学校内必须唯一。不区分大小写，长度为1~64个字节。
+                    只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母，协议字段 student_userid。
+                mobile: 学生手机号。
+                new_student_user_id: 要变更的学生UserID,不能与已存在的UserID相同。
+                    每个学生仅能修改一次，协议字段 new_student_userid。
+                name: 学生姓名，长度为1~32个字符。
+                department: 学生所在的班级id列表,不超过20个。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92327

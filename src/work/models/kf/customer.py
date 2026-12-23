@@ -1,26 +1,50 @@
 """企业微信客服的数据模型."""
 
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import BinaryFlag, IntOption, JSONObject, JSONValue, RequestFields
 from ....core.models import StatusResponse as StatusResponse
+
+
+class ServiceMember(RequestFields, total=False):
+    """推荐的服务成员.
+
+    Attributes:
+        userid: 接待成员 UserID。
+        wording: 推荐文案。
+    """
+
+    userid: str
+    wording: str
+
+
+class ServiceGroup(RequestFields, total=False):
+    """推荐的客户群.
+
+    Attributes:
+        chat_id: 客户群标识。
+        wording: 推荐文案。
+    """
+
+    chat_id: str
+    wording: str
 
 
 class BatchGetBody(TypedDict, total=False):
     """获取客户基础信息的 JSON 业务字段.
 
     Attributes:
-        external_user_id_list: 外部联系人 ID 列表。协议字段为 external_userid_list。
-        need_enter_session_context: 是否进入会话上下文。
+        external_user_id_list: external_userid列表可填充个数：1 ~ 100。超过100个需分批调用，协议字段 external_userid_list，必填。
+        need_enter_session_context: 是否需要返回客户48小时内最后一次进入会话的上下文信息。0-不返回 1-返回。默认不返回。
     """
 
     external_user_id_list: Required[
         Annotated[list[str], Field(alias="external_userid_list")]
     ]
-    need_enter_session_context: int
+    need_enter_session_context: BinaryFlag
 
 
 class BatchGetResponse(StatusResponse):
@@ -41,8 +65,8 @@ class CancelUpgradeServiceBody(TypedDict, total=False):
     """为客户取消推荐的 JSON 业务字段.
 
     Attributes:
-        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
-        external_user_id: 外部联系人 ID。协议字段为 external_userid。
+        open_kf_id: 客服账号ID，协议字段 open_kfid，必填。
+        external_user_id: 微信客户的external_userid，协议字段 external_userid，必填。
     """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
@@ -67,19 +91,21 @@ class UpgradeServiceBody(TypedDict, total=False):
     """为客户升级为专员或客户群服务的 JSON 业务字段.
 
     Attributes:
-        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
-        external_user_id: 外部联系人 ID。协议字段为 external_userid。
-        type: 类型。
-        member: 成员信息。
-        group_chat: 群聊信息。协议字段为 groupchat。
+        open_kf_id: 客服账号ID，协议字段 open_kfid，必填。
+        external_user_id: 微信客户的external_userid，协议字段 external_userid，必填。
+        type: 表示是升级到专员服务还是客户群服务。1:专员服务。2:客户群服务，必填。
+        member: 推荐的服务专员，type等于1时有效。
+        group_chat: 推荐的客户群，type等于2时有效，协议字段 groupchat。
     """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
     external_user_id: Required[Annotated[str, Field(alias="external_userid")]]
-    type: Required[int]
-    member: JSONObject
-    group_chat: Annotated[JSONObject, Field(alias="groupchat")]
+    type: Required[IntOption[Literal[1, 2]]]
+    member: ServiceMember
+    group_chat: Annotated[ServiceGroup, Field(alias="groupchat")]
 
 
 BatchgetBody = BatchGetBody
+
+
 BatchgetResponse = BatchGetResponse

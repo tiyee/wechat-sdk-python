@@ -47,6 +47,14 @@ def check_method(node, doc, location):
     assert re.match(r"接口英文名：\S[^\n]*\.\n\n该接口用于.+。", doc), location
     for arg, key in zip(params, documented):
         assert key.lstrip("*") == f"{arg.arg} ({ast.unparse(arg.annotation)})", location
+        if (
+            location[0].parts[:2] == ("src", "work")
+            and arg is args.kwarg
+            and ast.unparse(arg.annotation).startswith("Unpack[")
+        ):
+            # Nested descriptions must not be mistaken for method parameters.
+            fields = section(doc, "Args").partition(f"    {key}: ")[2]
+            assert re.search(r"^        \w+: \S", fields, re.M), location
     assert result.startswith(f"    {ast.unparse(node.returns)}: "), location
     assert result.partition(": ")[2].strip(), location
 

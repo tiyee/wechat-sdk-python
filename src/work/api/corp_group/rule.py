@@ -26,10 +26,16 @@ class RuleAPI(WorkAPI):
         该接口用于新增对接规则。
 
         Args:
-            **fields (Unpack[AddRuleBody]): 必填参数为 chain_id、rule_info。按 AddRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddRuleBody]): AddRuleBody 定义的关键字参数。
+                chain_id: 必填。上下游id。
+                rule_info: 必填。上下游关系规则的详情。可传 owner_corp_range、member_corp_range。
 
         Returns:
             AddRuleResponse: 包含 rule_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95634
@@ -47,10 +53,16 @@ class RuleAPI(WorkAPI):
         该接口用于删除对接规则。
 
         Args:
-            **fields (Unpack[DeleteRuleBody]): 必填参数为 chain_id、rule_id。按 DeleteRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteRuleBody]): DeleteRuleBody 定义的关键字参数。
+                chain_id: 必填。上下游id。
+                rule_id: 必填。上下游规则id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95632
@@ -68,10 +80,16 @@ class RuleAPI(WorkAPI):
         该接口用于获取对接规则详情。
 
         Args:
-            **fields (Unpack[GetRuleInfoBody]): 必填参数为 chain_id、rule_id。按 GetRuleInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetRuleInfoBody]): GetRuleInfoBody 定义的关键字参数。
+                chain_id: 必填。上下游id。
+                rule_id: 必填。上下游规则id。
 
         Returns:
             GetRuleInfoResponse: 包含 rule_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95633
@@ -89,10 +107,15 @@ class RuleAPI(WorkAPI):
         该接口用于获取对接规则id列表。
 
         Args:
-            **fields (Unpack[ListIdsBody]): 必填参数为 chain_id。按 ListIdsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListIdsBody]): ListIdsBody 定义的关键字参数。
+                chain_id: 必填。上下游id。
 
         Returns:
             ListIdsResponse: 包含 rule_ids。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95631
@@ -110,10 +133,17 @@ class RuleAPI(WorkAPI):
         该接口用于更新对接规则。
 
         Args:
-            **fields (Unpack[ModifyRuleBody]): 必填参数为 chain_id、rule_id、rule_info。按 ModifyRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ModifyRuleBody]): ModifyRuleBody 定义的关键字参数。
+                chain_id: 必填。上下游id。
+                rule_id: 必填。上下游规则id。
+                rule_info: 必填。上下游关系规则的详情。可传 owner_corp_range、member_corp_range。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95635

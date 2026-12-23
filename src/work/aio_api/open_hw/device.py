@@ -50,10 +50,16 @@ class DeviceAPI(WorkAPI):
         该接口用于获取设备身份识别二维码。
 
         Args:
-            **fields (Unpack[GenIdDynamicQrCodeBody]): 按 GenIdDynamicQrCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GenIdDynamicQrCodeBody]): GenIdDynamicQrCodeBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                device_sn: 设备sn编码。
+                state: 扫码后下发透传给设备的state值。
 
         Returns:
             GenIdDynamicQrCodeResponse: 包含 qr_code_content、expires_in。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98024
@@ -74,10 +80,16 @@ class DeviceAPI(WorkAPI):
         该接口用于获取设备管理二维码。
 
         Args:
-            **fields (Unpack[GenLoginQrCodeBody]): 按 GenLoginQrCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GenLoginQrCodeBody]): GenLoginQrCodeBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                state: 扫码后下发透传给设备的state值。
+                type: 二维码类型，0 静态二维码 1 动态二维码。
 
         Returns:
             GenLoginQrCodeResponse: 包含 qr_code_content、expires_in。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98023
@@ -98,10 +110,15 @@ class DeviceAPI(WorkAPI):
         该接口用于获取设备详情。
 
         Args:
-            **fields (Unpack[GetDeviceDetailBody]): 必填参数为 device_sn。按 GetDeviceDetailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetDeviceDetailBody]): GetDeviceDetailBody 定义的关键字参数。
+                device_sn: 必填。设备SN。
 
         Returns:
             GetDeviceDetailResponse: 包含 device_detail。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95982
@@ -122,10 +139,15 @@ class DeviceAPI(WorkAPI):
         该接口用于获取打印文件。
 
         Args:
-            **fields (Unpack[GetPrinterJobDownloadUrlBody]): 必填参数为 job_id。按 GetPrinterJobDownloadUrlBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetPrinterJobDownloadUrlBody]): GetPrinterJobDownloadUrlBody 定义的关键字参数。
+                job_id: 必填。下载任务的id，协议字段 jobid。
 
         Returns:
             GetPrinterJobDownloadUrlResponse: 包含 download_url、encoding_aes_key。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96408
@@ -148,10 +170,21 @@ class DeviceAPI(WorkAPI):
         该接口用于获取打印任务列表。
 
         Args:
-            **fields (Unpack[GetPrinterJobListBody]): 必填参数为 open_user_id。按 GetPrinterJobListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetPrinterJobListBody]): GetPrinterJobListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_user_id: 必填。成员id，协议字段 open_userid。
+                status: 任务状态： 0：获取未打印的任务； 1：获取打印成功的任务；2：获取打印失败的任务；不填则获取所有任务。
+                cursor: 请求偏移量。
+                limit: 本次请求任务数，不填默认为100，最大为200。
+                begin_time: 打印任务起始时间。
+                end_time: 打印任务结束时间。
+                job_id_list: 任务id列表 ，最大支持传入200个jobid，协议字段 jobid_list。
 
         Returns:
             GetPrinterJobListResponse: 包含 printer_job_list、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96407
@@ -172,10 +205,15 @@ class DeviceAPI(WorkAPI):
         该接口用于获取设备中指定成员的信息。
 
         Args:
-            **fields (Unpack[GetUserInfoByIdsBody]): 必填参数为 user_item。按 GetUserInfoByIdsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserInfoByIdsBody]): GetUserInfoByIdsBody 定义的关键字参数。
+                user_item: 必填。获取成员的id列表，最多100条。每项须含 open_userid、user_type。
 
         Returns:
             GetUserInfoByIdsResponse: 包含 user_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96037
@@ -196,10 +234,17 @@ class DeviceAPI(WorkAPI):
         该接口用于全量获取设备成员列表。
 
         Args:
-            **fields (Unpack[GetUserInfoByPageBody]): 按 GetUserInfoByPageBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserInfoByPageBody]): GetUserInfoByPageBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 上一次调用时返回的next_cursor，初次调用可以不填。
+                limit: 返回的最大记录数，整型，最大值200，默认值100。
+                only_perm_version: 是否仅获取perm_version，若为true，会忽略输入的其他参数。
 
         Returns:
             GetUserInfoByPageResponse: 包含 next_cursor、perm_version、user_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95984
@@ -220,10 +265,20 @@ class DeviceAPI(WorkAPI):
         该接口用于上传扫描文件。
 
         Args:
-            **fields (Unpack[PushScanFileBody]): 必填参数为 open_user_id、file_name、auth_code。按 PushScanFileBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[PushScanFileBody]): PushScanFileBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_user_id: 必填。用户id，协议字段 open_userid。
+                file_name: 必填。文件名，协议字段 filename。
+                auth_code: 必填。上传扫描文件auth_code 参见 auth_code字段。
+                media_id: 上传扫描文件后取得的临时素材 ID。
+                download_url: cdn下载链接，由厂商侧提供（如有），没有cdn能力的厂商可以使用mediaid，当传入download_url时，
+                    接口会忽略mediaid字段。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96410
@@ -244,10 +299,15 @@ class DeviceAPI(WorkAPI):
         该接口用于上报门禁通行记录。
 
         Args:
-            **fields (Unpack[ReportAccessDataBody]): 必填参数为 access_data。按 ReportAccessDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportAccessDataBody]): ReportAccessDataBody 定义的关键字参数。
+                access_data: 必填。门禁数据，最多批量上报100条数据。每项须含 open_userid、user_type、timestamp。
 
         Returns:
             ReportAccessDataResponse: 包含 fail_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95997
@@ -268,10 +328,20 @@ class DeviceAPI(WorkAPI):
         该接口用于上报成员识别信息变化结果。
 
         Args:
-            **fields (Unpack[ReportBioInfoResultBody]): 必填参数为 err_code。按 ReportBioInfoResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportBioInfoResultBody]): ReportBioInfoResultBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                err_code: 必填。识别信息录入事件的操作结果：0-录入成功；1-设备离线；其他失败-厂商自定义，协议字段 errcode。
+                oper_id: 设备操作标识。
+                open_user_id: 录入成员的open_userid，oper_id不存在或者为空时生效，协议字段 open_userid。
+                user_type: 成员类型，0 企业成员，2 家校学生，oper_id不存在或者为空时生效。
+                bio_info_type: 上报生物信息结果类型，1 指纹，2 人脸，oper_id不存在或者为空时生效。
+                err_msg: 识别信息录入事件的操作结果描述，如：设备离线，找不到人脸等，协议字段 errmsg。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96000
@@ -292,10 +362,16 @@ class DeviceAPI(WorkAPI):
         该接口用于上报考勤打卡记录。
 
         Args:
-            **fields (Unpack[ReportCheckInDataBody]): 必填参数为 check_in_data。按 ReportCheckInDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportCheckInDataBody]): ReportCheckInDataBody 定义的关键字参数。
+                check_in_data: 必填。打卡数据，最多批量上报100条数据，协议字段 checkin_data。
+                    每项须含 open_userid、user_type、timestamp。
 
         Returns:
             ReportCheckInDataResponse: 包含 fail_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95985
@@ -316,10 +392,18 @@ class DeviceAPI(WorkAPI):
         该接口用于更新设备状态。
 
         Args:
-            **fields (Unpack[ReportDeviceStatusBody]): 必填参数为 online_status、cur_version。按 ReportDeviceStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportDeviceStatusBody]): ReportDeviceStatusBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                online_status: 必填。设备在线状态：1-在线，2-离线。
+                cur_version: 必填。设备当前固件版本，最长32字节。
+                upgradable_version: 当前设备可升级的固件版本，最长32字节。
+                upgradable_version_desc: 当前设备可升级固件信息的简要描述，最长256字节。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95983
@@ -340,10 +424,18 @@ class DeviceAPI(WorkAPI):
         该接口用于上报设备固件升级结果。
 
         Args:
-            **fields (Unpack[ReportFirmwareUpgradeResultBody]): 必填参数为 oper_id、cur_version、err_code。按 ReportFirmwareUpgradeResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportFirmwareUpgradeResultBody]): ReportFirmwareUpgradeResultBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                oper_id: 必填。固件升级事件中携带的操作id。
+                cur_version: 必填。设备当前固件版本。
+                err_code: 必填。固件升级结果，0-升级成功，1-设备离线，其他失败-厂商自定义，协议字段 errcode。
+                err_msg: 固件升级结果描述，升级失败时请简短描述失败原因，协议字段 errmsg。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95999
@@ -363,11 +455,21 @@ class DeviceAPI(WorkAPI):
 
         该接口用于上报打印任务状态。
 
+        status 为 1 时须提供 err_code 和 err_msg。
+
         Args:
-            **fields (Unpack[ReportPrinterJobStatusBody]): 必填参数为 job_id、status。按 ReportPrinterJobStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportPrinterJobStatusBody]): ReportPrinterJobStatusBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                job_id: 必填。下载任务的id，协议字段 jobid。
+                status: 必填。打印结果，1 失败，2 成功。
+                err_code: 打印失败时的错误码，status 为 1 时必填，协议字段 errcode。
+                err_msg: UTF-8 编码的打印失败说明，status 为 1 时必填，协议字段 errmsg。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96409
@@ -392,10 +494,16 @@ class DeviceAPI(WorkAPI):
         该接口用于上报打印机状态变更。
 
         Args:
-            **fields (Unpack[ReportPrinterStatusBody]): 必填参数为 status。按 ReportPrinterStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportPrinterStatusBody]): ReportPrinterStatusBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                status: 必填。1：打印机正常 2：打印机异常。
+                exception: 异常描述，必须是utf8编码，当status为2时必填。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96411
@@ -416,10 +524,18 @@ class DeviceAPI(WorkAPI):
         该接口用于上报远程开门结果。
 
         Args:
-            **fields (Unpack[ReportRemoteOpenResultBody]): 必填参数为 oper_id、type、err_code。按 ReportRemoteOpenResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportRemoteOpenResultBody]): ReportRemoteOpenResultBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                oper_id: 必填。远程开门指令的操作id，用户发起远程开门操作后，企业微信给厂商的回调中会携带操作id。
+                type: 必填。上报类型 remote_open_door 门禁app点击远程开门，scan_qrcode_open 扫码门禁开门。
+                err_code: 必填。远程开门事件的操作结果：门禁远程开门指令执行结果，0：成功， 1：失败，协议字段 errcode。
+                err_msg: 远程开门事件的操作结果描述，如：设备离线等，协议字段 errmsg。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96048
@@ -440,10 +556,16 @@ class DeviceAPI(WorkAPI):
         该接口用于上报体温检测记录。
 
         Args:
-            **fields (Unpack[ReportTemperatureDataBody]): 必填参数为 temperature_data。按 ReportTemperatureDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReportTemperatureDataBody]): ReportTemperatureDataBody 定义的关键字参数。
+                temperature_data: 必填。温度数据，最多批量上报100条。
+                    每项须含 open_userid、user_type、temperature、timestamp、status。
 
         Returns:
             ReportTemperatureDataResponse: 包含 fail_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95986
@@ -463,11 +585,28 @@ class DeviceAPI(WorkAPI):
 
         该接口用于返回转码后的打印文件。
 
+        type 为 1 时须提供 page。
+
         Args:
-            **fields (Unpack[SetPrinterJobTransResultBody]): 必填参数为 job_id、setting_version、page_size。按 SetPrinterJobTransResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetPrinterJobTransResultBody]): SetPrinterJobTransResultBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                job_id: 必填。转码任务id，协议字段 jobid。
+                setting_version: 必填。预览转码设置列表 版本号，当用户更改打印配置选项时，version自增，
+                    服务商只需要对接收到的最新version进行转码即可。
+                page_size: 必填。转码后的 pdf总页数 / 图片总张数。
+                type: 0: pdf , 1: jpg ，默认为0。
+                page: 当前media_id / download_url 内容图片对应的页码，仅当type为 1时有效且参数必传，页码从1开始。
+                media_id: 二进制对应的mediaid。
+                download_url: cdn下载链接，由厂商侧提供（如有），没有cdn能力的厂商可以使用mediaid，当传入download_url时，
+                    接口会忽略mediaid字段。
+                err_code: 转码失败错误码，协议字段 errcode。
+                err_msg: 转码失败错误描述，协议字段 errmsg。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96412

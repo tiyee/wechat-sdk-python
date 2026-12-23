@@ -57,10 +57,18 @@ class SmartSheetAPI(WorkAPI):
         该接口用于添加编组。
 
         Args:
-            **fields (Unpack[AddFieldGroupBody]): 必填参数为 doc_id、sheet_id、name。按 AddFieldGroupBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddFieldGroupBody]): AddFieldGroupBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。表格ID。
+                name: 必填。编组名称，不能和已有名称重复。
+                children: 编组内容。每项可传 field_id。
 
         Returns:
             AddFieldGroupResponse: 包含 field_group。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101100
@@ -78,10 +86,17 @@ class SmartSheetAPI(WorkAPI):
         该接口用于添加字段。
 
         Args:
-            **fields (Unpack[AddFieldsBody]): 必填参数为 doc_id、sheet_id、fields。按 AddFieldsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddFieldsBody]): AddFieldsBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。表格ID。
+                fields: 必填。字段详情。每项可传 field_id、field_title、field_type。
 
         Returns:
             AddFieldsResponse: 包含 fields。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99904
@@ -99,10 +114,19 @@ class SmartSheetAPI(WorkAPI):
         该接口用于添加记录。
 
         Args:
-            **fields (Unpack[AddRecordsBody]): 必填参数为 doc_id、sheet_id、records。按 AddRecordsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddRecordsBody]): AddRecordsBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。Smartsheet 子表ID。
+                records: 必填。待添加的行，例如 [{"values": {"数量": 1}}]。
+                key_type: 单元格键的类型，使用字段标题传 CELL_VALUE_KEY_TYPE_FIELD_TITLE，
+                    使用字段 ID 传 CELL_VALUE_KEY_TYPE_FIELD_ID。
 
         Returns:
             AddRecordsResponse: 包含 records。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99907
@@ -120,10 +144,16 @@ class SmartSheetAPI(WorkAPI):
         该接口用于添加子表。
 
         Args:
-            **fields (Unpack[AddSheetBody]): 必填参数为 doc_id。按 AddSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddSheetBody]): AddSheetBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                properties: 智能表属性。可传 sheet_id、title、index。
 
         Returns:
             AddSheetResponse: 包含 properties。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99896
@@ -141,10 +171,22 @@ class SmartSheetAPI(WorkAPI):
         该接口用于添加视图。
 
         Args:
-            **fields (Unpack[AddViewBody]): 必填参数为 doc_id、sheet_id、view_title、view_type。按 AddViewBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddViewBody]): AddViewBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。Smartsheet 子表ID。
+                view_title: 必填。视图标题。
+                view_type: 必填。视图类型，可选表格、看板、画册、甘特图或日历。甘特图和日历需提供对应属性。
+                property_gantt: 甘特视图属性,添加甘特图时必填。
+                    须含 start_date_field_id、end_date_field_id。
+                property_calendar: 日历视图属性，添加日历视图时必填。
+                    须含 start_date_field_id、end_date_field_id。
 
         Returns:
             AddViewResponse: 包含 view。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99900
@@ -164,10 +206,17 @@ class SmartSheetAPI(WorkAPI):
         该接口用于删除编组。
 
         Args:
-            **fields (Unpack[DeleteFieldGroupsBody]): 必填参数为 doc_id、sheet_id、field_group_ids。按 DeleteFieldGroupsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteFieldGroupsBody]): DeleteFieldGroupsBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。子表ID。
+                field_group_ids: 必填。要删除的编组 ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101102
@@ -185,10 +234,17 @@ class SmartSheetAPI(WorkAPI):
         该接口用于删除字段。
 
         Args:
-            **fields (Unpack[DeleteFieldsBody]): 必填参数为 doc_id、sheet_id、field_ids。按 DeleteFieldsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteFieldsBody]): DeleteFieldsBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。表格ID。
+                field_ids: 必填。需要删除的字段id列表。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99905
@@ -206,10 +262,17 @@ class SmartSheetAPI(WorkAPI):
         该接口用于删除记录。
 
         Args:
-            **fields (Unpack[DeleteRecordsBody]): 必填参数为 doc_id、sheet_id、record_ids。按 DeleteRecordsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteRecordsBody]): DeleteRecordsBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。Smartsheet 子表ID。
+                record_ids: 必填。要删除的记录 ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99908
@@ -227,10 +290,16 @@ class SmartSheetAPI(WorkAPI):
         该接口用于删除子表。
 
         Args:
-            **fields (Unpack[DeleteSheetBody]): 必填参数为 doc_id、sheet_id。按 DeleteSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteSheetBody]): DeleteSheetBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。删除的Smartsheet 子表 ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99899
@@ -248,10 +317,17 @@ class SmartSheetAPI(WorkAPI):
         该接口用于删除视图。
 
         Args:
-            **fields (Unpack[DeleteViewsBody]): 必填参数为 doc_id、sheet_id、view_ids。按 DeleteViewsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteViewsBody]): DeleteViewsBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。Smartsheet 子表ID。
+                view_ids: 必填。要删除的视图ID列表。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99901
@@ -271,10 +347,18 @@ class SmartSheetAPI(WorkAPI):
         该接口用于获取编组。
 
         Args:
-            **fields (Unpack[GetFieldGroupsBody]): 必填参数为 doc_id、sheet_id。按 GetFieldGroupsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetFieldGroupsBody]): GetFieldGroupsBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。表格ID。
+                offset: 偏移量，初始值为 0。
+                limit: 分页大小 , 每页返回多少条数据。
 
         Returns:
             GetFieldGroupsResponse: 包含 total、has_more、next、field_groups。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101103
@@ -292,10 +376,22 @@ class SmartSheetAPI(WorkAPI):
         该接口用于查询字段。
 
         Args:
-            **fields (Unpack[GetFieldsBody]): 必填参数为 doc_id、sheet_id。按 GetFieldsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetFieldsBody]): GetFieldsBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。表格ID。
+                offset: 偏移量，初始值为 0。
+                limit: 分页大小 , 每页返回多少条数据；当不填写该参数或将该参数设置为 0 时，如果总数大于 1000，一次性返回 1000 个字段，
+                    当总数小于 1000 时，返回全部字段；limit 最大值为 1000。
+                view_id: 视图 ID。
+                field_ids: 由字段 ID 组成的 JSON 数组。
+                field_titles: 由字段标题组成的 JSON 数组。
 
         Returns:
             GetFieldsResponse: 包含 total、fields。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101157
@@ -313,10 +409,31 @@ class SmartSheetAPI(WorkAPI):
         该接口用于查询记录。
 
         Args:
-            **fields (Unpack[GetRecordsBody]): 必填参数为 doc_id、sheet_id。按 GetRecordsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetRecordsBody]): GetRecordsBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。Smartsheet 子表ID。
+                view_id: 视图 ID。
+                record_ids: 由记录 ID 组成的 JSON 数组。
+                key_type: 单元格键的类型，使用字段标题传 CELL_VALUE_KEY_TYPE_FIELD_TITLE，
+                    使用字段 ID 传 CELL_VALUE_KEY_TYPE_FIELD_ID。
+                field_titles: 返回指定列，由字段标题组成的 JSON 数组 ，
+                    key_type 为 `CELL_VALUE_KEY_TYPE_FIELD_TITLE` 时有效。
+                field_ids: 返回指定列，由字段 ID 组成的 JSON 数组 ，
+                    key_type 为 `CELL_VALUE_KEY_TYPE_FIELD_ID` 时有效。
+                sort: 对返回记录进行排序。每项须含 field_title。
+                offset: 偏移量，初始值为 0。
+                limit: 分页大小 , 每页返回多少条数据；当不填写该参数或将该参数设置为 0 时，如果总数大于 1000，一次性返回 1000 行记录，
+                    当总数小于 1000 时，返回全部记录；limit 最大值为 1000。
+                ver: 版本号。
+                filter_spec: 过滤设置，不支持和sort一起使用。可传 conjunction、conditions。
+                need_formula_result: 是否返回公式、引用的结果。
 
         Returns:
             GetRecordsResponse: 包含 ver。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101158
@@ -334,10 +451,17 @@ class SmartSheetAPI(WorkAPI):
         该接口用于查询子表。
 
         Args:
-            **fields (Unpack[GetSheetBody]): 必填参数为 doc_id。按 GetSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetSheetBody]): GetSheetBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 指定子表ID查询。
+                need_all_type_sheet: 获取所有类型子表。为true时可获取包含仪表盘和说明页在内的所有类型的子表。
 
         Returns:
             GetSheetResponse: 包含 sheet_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101154
@@ -355,10 +479,20 @@ class SmartSheetAPI(WorkAPI):
         该接口用于查询视图。
 
         Args:
-            **fields (Unpack[GetViewsBody]): 必填参数为 doc_id、sheet_id。按 GetViewsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetViewsBody]): GetViewsBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。Smartsheet 子表ID。
+                view_ids: 需要查询的视图 ID 数组。
+                offset: 偏移量，初始值为 0。
+                limit: 分页大小 , 每页返回多少条数据；当不填写该参数或将该参数设置为 0 时，如果总数大于 1000，一次性返回 1000 个视图，
+                    当总数小于 1000 时，返回全部视图；limit 最大值为 1000。
 
         Returns:
             GetViewsResponse: 包含 total、has_more、next、views。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101155
@@ -378,10 +512,19 @@ class SmartSheetAPI(WorkAPI):
         该接口用于更新编组。
 
         Args:
-            **fields (Unpack[UpdateFieldGroupBody]): 必填参数为 doc_id、sheet_id、field_group_id。按 UpdateFieldGroupBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateFieldGroupBody]): UpdateFieldGroupBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。表格ID。
+                field_group_id: 必填。编组id。
+                name: 编组名称，不能和已有名称重复。
+                children: 编组内容。每项可传 field_id。
 
         Returns:
             UpdateFieldGroupResponse: 包含 field_group。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101101
@@ -399,10 +542,17 @@ class SmartSheetAPI(WorkAPI):
         该接口用于更新字段。
 
         Args:
-            **fields (Unpack[UpdateFieldsBody]): 必填参数为 doc_id、sheet_id、fields。按 UpdateFieldsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateFieldsBody]): UpdateFieldsBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。表格ID。
+                fields: 必填。字段详情。每项可传 field_id、field_title、field_type。
 
         Returns:
             UpdateFieldsResponse: 包含 fields。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99906
@@ -422,10 +572,19 @@ class SmartSheetAPI(WorkAPI):
         该接口用于更新记录。
 
         Args:
-            **fields (Unpack[UpdateRecordsBody]): 必填参数为 doc_id、sheet_id、records。按 UpdateRecordsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateRecordsBody]): UpdateRecordsBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。Smartsheet 子表ID。
+                records: 必填。要修改的行，例如 [{"record_id": "row", "values": {"数量": 2}}]。
+                key_type: 单元格键的类型，使用字段标题传 CELL_VALUE_KEY_TYPE_FIELD_TITLE，
+                    使用字段 ID 传 CELL_VALUE_KEY_TYPE_FIELD_ID。
 
         Returns:
             UpdateRecordsResponse: 包含 records。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99909
@@ -443,10 +602,16 @@ class SmartSheetAPI(WorkAPI):
         该接口用于更新子表。
 
         Args:
-            **fields (Unpack[UpdateSheetBody]): 必填参数为 doc_id。按 UpdateSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateSheetBody]): UpdateSheetBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                properties: 要更新的工作表属性。可传 sheet_id、title、index。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99898
@@ -464,10 +629,19 @@ class SmartSheetAPI(WorkAPI):
         该接口用于更新视图。
 
         Args:
-            **fields (Unpack[UpdateViewBody]): 必填参数为 doc_id、sheet_id、view_id。按 UpdateViewBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateViewBody]): UpdateViewBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                sheet_id: 必填。Smartsheet 子表ID。
+                view_id: 必填。视图ID。
+                view_title: 视图标题。
+                property: 视图的排序/过滤/分组/填色配置。可传 auto_sort、sort_spec、group_spec 等。
 
         Returns:
             UpdateViewResponse: 包含 view。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99902
@@ -484,12 +658,20 @@ class SmartSheetAPI(WorkAPI):
 
         该接口用于通过 Webhook 添加或更新智能表格记录。
 
+        add_records 和 update_records 至少提供一项。
+
         Args:
             key (str): 目标智能表格 Webhook 地址中的 key。
-            **fields (Unpack[WebhookBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+            **fields (Unpack[WebhookBody]): WebhookBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                add_records: 新增记录，与 update_records 至少提供一项。每项须含 values。
+                update_records: 更新记录，与 add_records 至少提供一项。每项须含 values、record_id。
 
         Returns:
             WebhookResponse: 包含 add_records、update_records。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101240

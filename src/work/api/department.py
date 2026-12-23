@@ -35,10 +35,18 @@ class DepartmentAPI(WorkAPI):
         Args:
             name (str): 新建部门的名称。
             parent_id (int): 新部门所属的上级部门 ID。
-            **fields (Unpack[CreateBody]): 按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateBody]): CreateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                name_en: 英文名称。同一个层级的部门名称不能重复。需要在管理后台开启多语言支持才能生效。
+                    长度限制为1~64个字符，字符不能包括:*?"<>｜。
+                order: 在父部门中的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)。
+                id: 部门id，32位整型，指定时必须大于1。若不填该参数，将自动生成id。
 
         Returns:
             CreateResponse: 包含 id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90205
@@ -64,6 +72,10 @@ class DepartmentAPI(WorkAPI):
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90207
         """
@@ -87,6 +99,10 @@ class DepartmentAPI(WorkAPI):
         Returns:
             GetResponse: 包含 department。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95351
         """
@@ -108,6 +124,10 @@ class DepartmentAPI(WorkAPI):
 
         Returns:
             ListResponse: 包含 department。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90208
@@ -131,6 +151,10 @@ class DepartmentAPI(WorkAPI):
         Returns:
             SimpleListResponse: 包含 department_id。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95350
         """
@@ -151,10 +175,18 @@ class DepartmentAPI(WorkAPI):
 
         Args:
             department_id (int): 要操作的通讯录部门 ID。
-            **fields (Unpack[UpdateBody]): 按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                name: 部门名称。长度限制为1~64个UTF-8字符，字符不能包括:*?"<>｜。
+                name_en: 英文名称，需要在管理后台开启多语言支持才能生效。长度限制为1~64个字符，字符不能包括:*?"<>｜。
+                parent_id: 父部门id，协议字段 parentid。
+                order: 在父部门中的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90206

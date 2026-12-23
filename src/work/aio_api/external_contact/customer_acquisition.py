@@ -37,10 +37,19 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于创建获客链接。
 
         Args:
-            **fields (Unpack[CreateLinkBody]): 必填参数为 link_name。按 CreateLinkBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateLinkBody]): CreateLinkBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                link_name: 必填。链接名称,最长为30个字符。
+                range: 业务规则适用的成员或部门范围。可传 user_list、department_list。
+                skip_verify: 是否无需验证，默认为true。
+                priority_option: 获客链接的优先分配选项。可传 priority_type、priority_userid_list。
+                mark_source: 是否标记客户添加来源为该应用创建的获客链接, 默认值为true; 仅对「营销获客」应用生效。
 
         Returns:
             CreateLinkResponse: 包含 link。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97297
@@ -60,10 +69,16 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于生成代支付key。
 
         Args:
-            **fields (Unpack[CreateOnceKeyBody]): 必填参数为 link_id。按 CreateOnceKeyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateOnceKeyBody]): CreateOnceKeyBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                link_id: 必填。获客链接id。
+                key_num: 生成的代支付key数量，默认100，最大可填写1000。
 
         Returns:
             CreateOnceKeyResponse: 包含 keys。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99603
@@ -81,10 +96,17 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于获取由获客链接添加的客户信息。
 
         Args:
-            **fields (Unpack[CustomerBody]): 必填参数为 link_id。按 CustomerBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CustomerBody]): CustomerBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                link_id: 必填。获客链接id。需要是当前应用创建。
+                limit: 返回的最大记录数，整型，最大值1000。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
 
         Returns:
             CustomerResponse: 包含 customer_list、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97298
@@ -102,10 +124,15 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于删除获客链接。
 
         Args:
-            **fields (Unpack[DeleteLinkBody]): 必填参数为 link_id。按 DeleteLinkBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteLinkBody]): DeleteLinkBody 定义的关键字参数。
+                link_id: 必填。获客链接id。需要是当前应用创建。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97297
@@ -123,10 +150,16 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于获取获客链接详情。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 link_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                link_id: 必填。获客链接id。需要是当前应用创建。
+                extra: 需要额外获取的获客信息。
 
         Returns:
             GetResponse: 包含 link、range、priority_option。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97297
@@ -146,10 +179,15 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于获取成员多次收消息详情。
 
         Args:
-            **fields (Unpack[GetChatInfoBody]): 必填参数为 chat_key。按 GetChatInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetChatInfoBody]): GetChatInfoBody 定义的关键字参数。
+                chat_key: 必填。中回调的会话信息凭据ChatKey，回调后30分钟内有效。
 
         Returns:
             GetChatInfoResponse: 包含 user_id、external_user_id、chat_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100130
@@ -172,6 +210,10 @@ class CustomerAcquisitionAPI(WorkAPI):
         Returns:
             GetCompAuthInfoResponse: 包含 pay_mode、price、link_auth_mode、auth_apps。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/99610
         """
@@ -188,10 +230,16 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于获取获客链接列表。
 
         Args:
-            **fields (Unpack[ListLinkBody]): 按 ListLinkBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListLinkBody]): ListLinkBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                limit: 返回的最大记录数，整型，最大值100。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
 
         Returns:
             ListLinkResponse: 包含 link_id_list、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97297
@@ -209,10 +257,17 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于查询链接使用详情。
 
         Args:
-            **fields (Unpack[StatisticBody]): 必填参数为 link_id、start_time、end_time。按 StatisticBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[StatisticBody]): StatisticBody 定义的关键字参数。
+                link_id: 必填。获客链接的id。
+                start_time: 必填。统计起始时间戳。
+                end_time: 必填。统计结束时间戳。
 
         Returns:
             StatisticResponse: 包含 click_link_customer_cnt、new_customer_cnt。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97375
@@ -230,10 +285,20 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于编辑获客链接。
 
         Args:
-            **fields (Unpack[UpdateLinkBody]): 必填参数为 link_id。按 UpdateLinkBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateLinkBody]): UpdateLinkBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                link_id: 必填。获客链接id。需要是当前应用创建。
+                link_name: 链接名称,最长为30个字符。
+                range: 业务规则适用的成员或部门范围。可传 user_list、department_list。
+                skip_verify: 是否无需验证，默认为true。
+                priority_option: 获客链接的优先分配选项。可传 priority_type、priority_userid_list。
+                mark_source: 是否标记客户添加来源为该应用创建的获客链接, 默认值为true; 仅对「营销获客」应用生效。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97297

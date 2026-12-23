@@ -25,10 +25,18 @@ class TranscriptAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[GetDetailBody]): 必填参数为 record_file_id、meeting_id。按 GetDetailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetDetailBody]): GetDetailBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                record_file_id: 必填。录制文件 ID。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                pid: 查询的起始段落 ID。获取 pid 后（含）的段落，默认从0开始。示例："1111"。
+                limit: 查询的段落数，默认查询全量数据。
 
         Returns:
             GetDetailResponse: 包含 has_more、transcripts。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98211
@@ -51,10 +59,16 @@ class TranscriptAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[GetParagraphListBody]): 必填参数为 record_file_id、meeting_id。按 GetParagraphListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetParagraphListBody]): GetParagraphListBody 定义的关键字参数。
+                record_file_id: 必填。录制文件 ID。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
 
         Returns:
             GetParagraphListResponse: 包含 audio_detect、paragraphs。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98212
@@ -75,10 +89,17 @@ class TranscriptAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SearchBody]): 必填参数为 record_file_id、meeting_id、text。按 SearchBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SearchBody]): SearchBody 定义的关键字参数。
+                record_file_id: 必填。会议录制文件ID。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                text: 必填。搜索的文本。
 
         Returns:
             SearchResponse: 包含 hits、timelines。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98213

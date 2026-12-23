@@ -34,8 +34,8 @@ class GetAuthUserListBody(TypedDict, total=False):
     """获取文件内容存档授权成员列表的 JSON 业务字段.
 
     Attributes:
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        cursor: 上一次调用时返回的next_cursor，第一次拉取可以不填。
+        limit: 本次查询返回的最大条数。不超过1000，默认200条。
     """
 
     cursor: str

@@ -138,6 +138,8 @@ with WorkClient(app_id=environ["CORPID"], secret_id=environ["APP_SECRET"]) as cl
 
 接入代开发应用、第三方应用、服务商、智能机器人或智能硬件时，按调用身份选择客户端。[各身份的凭据配置](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#企业微信) · [服务端接口与权限清单](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/work-api.md)
 
+接收企业微信推送时，用 `client.callback(token=..., encoding_aes_key=...)` 创建回调组件。通过 `callback.on(TextMessage)` 注册处理函数，向 `dispatch` 或 `await adispatch` 传入原始请求体和签名参数。第三方套件和硬件型号可以使用共享的 `ticket_store` 自动接收和更新票据。[回调接入与被动回复](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/work-callback.md)
+
 ## 微信支付 V3 服务商收款
 
 服务商用自己的 AppID、商户号、API 证书和私钥创建 `PayV3Client`，并配置微信支付公钥用于验签。同一个客户端可以为多个子商户收款。下单、查单和关单时，均传入原订单所属的子商户号 `sub_mch_id`。[客户端配置示例](https://github.com/tiyee/wechat-sdk-python/blob/master/docs/usage.md#微信支付)

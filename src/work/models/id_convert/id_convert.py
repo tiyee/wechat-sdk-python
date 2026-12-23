@@ -1,11 +1,11 @@
 """企业微信身份标识转换的数据模型."""
 
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import BinaryFlag, IntOption, JSONObject, JSONValue
 from ....core.models import StatusResponse as StatusResponse
 
 
@@ -13,7 +13,7 @@ class ApplyToUpgradeChatIdBody(TypedDict, total=False):
     """申请群ID的升级的 JSON 业务字段.
 
     Attributes:
-        upgrade_time: 升级时间。
+        upgrade_time: 完成升级的时间戳。不得设置早于当前时间或7天之后的时间，必填。
     """
 
     upgrade_time: Required[int]
@@ -23,7 +23,7 @@ class ChatIdBody(TypedDict, total=False):
     """客户群 ID 转换的 JSON 业务字段.
 
     Attributes:
-        chat_id_list: 会话 ID 列表。
+        chat_id_list: 需要转换的群ID列表，最多输入100个，必填。
     """
 
     chat_id_list: Required[list[str]]
@@ -48,13 +48,13 @@ class ConvertTmpExternalUserIdBody(TypedDict, total=False):
     """tmp_external_userid的转换的 JSON 业务字段.
 
     Attributes:
-        business_type: 业务类型。
-        user_type: 用户类型。
-        tmp_external_user_id_list: 临时外部联系人 ID 列表。协议字段为 tmp_external_userid_list。
+        business_type: 业务类型。1-会议 2-收集表 3-智能表，必填。
+        user_type: 转换的目标用户类型。1-客户 2-企业互联 3-上下游 4-互联企业（圈子），必填。
+        tmp_external_user_id_list: 外部用户临时id，最多不超过100个，协议字段 tmp_external_userid_list，必填。
     """
 
-    business_type: Required[int]
-    user_type: Required[int]
+    business_type: Required[IntOption[Literal[1, 2, 3]]]
+    user_type: Required[IntOption[Literal[1, 2, 3, 4]]]
     tmp_external_user_id_list: Required[
         Annotated[list[str], Field(alias="tmp_external_userid_list")]
     ]
@@ -80,7 +80,7 @@ class ExternalTagIdBody(TypedDict, total=False):
     """客户标签ID的转换的 JSON 业务字段.
 
     Attributes:
-        external_tag_id_list: 外部联系人标签 ID 列表。协议字段为 external_tagid_list。
+        external_tag_id_list: 企业主体下的客户标签ID或标签组ID列表，最多不超过1000个，协议字段 external_tagid_list，必填。
     """
 
     external_tag_id_list: Required[
@@ -108,7 +108,7 @@ class OpenKfIdBody(TypedDict, total=False):
     """微信客服ID的转换的 JSON 业务字段.
 
     Attributes:
-        open_kf_id_list: 客服账号 ID 列表。协议字段为 open_kfid_list。
+        open_kf_id_list: 微信客服ID列表，最多不超过1000个，协议字段 open_kfid_list，必填。
     """
 
     open_kf_id_list: Required[Annotated[list[str], Field(alias="open_kfid_list")]]
@@ -132,25 +132,43 @@ class UnionIdToExternalUserIdBody(TypedDict, total=False):
     """unionid转换为第三方external_userid的 JSON 业务字段.
 
     Attributes:
-        union_id: 微信开放平台用户标识。协议字段为 unionid。
-        open_id: 用户 OpenID。协议字段为 openid。
-        subject_type: 主体类型。
-        mass_call_ticket: 群呼票据。
+        union_id: 微信客户的unionid，协议字段 unionid，必填。
+        open_id: 微信客户的openid，协议字段 openid，必填。
+        subject_type: 小程序或公众号的主体类型：0表示主体名称是企业的 (默认)，1表示主体名称是服务商的。
+        mass_call_ticket: 批量调用的临时票据。
     """
 
     union_id: Required[Annotated[str, Field(alias="unionid")]]
     open_id: Required[Annotated[str, Field(alias="openid")]]
-    subject_type: int
+    subject_type: BinaryFlag
     mass_call_ticket: str
 
 
 ApplyToUpgradeChatidBody = ApplyToUpgradeChatIdBody
+
+
 ChatidBody = ChatIdBody
+
+
 ChatidResponse = ChatIdResponse
+
+
 ConvertTmpExternalUseridBody = ConvertTmpExternalUserIdBody
+
+
 ConvertTmpExternalUseridResponse = ConvertTmpExternalUserIdResponse
+
+
 ExternalTagidBody = ExternalTagIdBody
+
+
 ExternalTagidResponse = ExternalTagIdResponse
+
+
 OpenKfidBody = OpenKfIdBody
+
+
 OpenKfidResponse = OpenKfIdResponse
+
+
 UnionidToExternalUseridBody = UnionIdToExternalUserIdBody

@@ -5,7 +5,21 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject, JSONValue, StatusResponse
+from ...core.models import JSONValue, RequestFields, StatusResponse
+
+
+class BatchCallback(RequestFields, total=False):
+    """批量任务完成后的回调配置.
+
+    Attributes:
+        url: 接收回调事件的地址。
+        token: 验证回调来源的令牌。
+        encodingaeskey: 回调消息的加密密钥。
+    """
+
+    url: str
+    token: str
+    encodingaeskey: str
 
 
 class GetResultResponse(StatusResponse):
@@ -36,9 +50,9 @@ class InviteBody(TypedDict, total=False):
     """邀请成员的 JSON 业务字段.
 
     Attributes:
-        user: 用户信息。
-        party: 部门。
-        tag: 标签。
+        user: 成员ID列表, 最多支持1000个。
+        party: 部门ID列表，最多支持100个。
+        tag: 标签ID列表，最多支持100个。
     """
 
     user: list[str]
@@ -68,8 +82,8 @@ class OpenUserIdToUserIdBody(TypedDict, total=False):
     """将服务商或机器人的密文成员 ID 转为企业 userid的 JSON 业务字段.
 
     Attributes:
-        open_user_id_list: 用户开放标识列表。协议字段为 open_userid_list。
-        source_agent_id: 来源应用 ID。协议字段为 source_agentid。
+        open_user_id_list: open_userid列表，最多不超过1000个。必须是source_agentid对应的应用所获取，协议字段 open_userid_list，必填。
+        source_agent_id: 企业授权的代开发自建应用或第三方应用的agentid，协议字段 source_agentid。
     """
 
     open_user_id_list: Required[Annotated[list[str], Field(alias="open_userid_list")]]
@@ -94,12 +108,12 @@ class ReplacePartyBody(TypedDict, total=False):
     """全量覆盖部门的 JSON 业务字段.
 
     Attributes:
-        media_id: 素材 ID。
-        callback: 微信推送回调处理器。
+        media_id: 上传的csv文件的media_id，必填。
+        callback: 回调信息。如填写该项则任务完成后，通过callback推送事件给企业。具体请参考应用回调模式中的相应选项。
     """
 
     media_id: Required[str]
-    callback: JSONObject
+    callback: BatchCallback
 
 
 class ReplacePartyResponse(StatusResponse):
@@ -118,14 +132,14 @@ class ReplaceUserBody(TypedDict, total=False):
     """全量覆盖成员的 JSON 业务字段.
 
     Attributes:
-        media_id: 素材 ID。
-        to_invite: 是否向新成员发送邀请。
-        callback: 微信推送回调处理器。
+        media_id: 上传的csv文件的media_id，必填。
+        to_invite: 是否邀请新建的成员使用企业微信（将通过微信服务通知或短信或邮件下发邀请，每天自动下发一次，最多持续3个工作日），默认值为true。
+        callback: 回调信息。如填写该项则任务完成后，通过callback推送事件给企业。具体请参考应用回调模式中的相应选项。
     """
 
     media_id: Required[str]
     to_invite: bool
-    callback: JSONObject
+    callback: BatchCallback
 
 
 class ReplaceUserResponse(StatusResponse):
@@ -144,14 +158,14 @@ class SyncUserBody(TypedDict, total=False):
     """增量更新成员的 JSON 业务字段.
 
     Attributes:
-        media_id: 素材 ID。
-        to_invite: 是否向新成员发送邀请。
-        callback: 微信推送回调处理器。
+        media_id: 上传的csv文件的media_id，必填。
+        to_invite: 是否邀请新建的成员使用企业微信（将通过微信服务通知或短信或邮件下发邀请，每天自动下发一次，最多持续3个工作日），默认值为true。
+        callback: 回调信息。如填写该项则任务完成后，通过callback推送事件给企业。具体请参考应用回调模式中的相应选项。
     """
 
     media_id: Required[str]
     to_invite: bool
-    callback: JSONObject
+    callback: BatchCallback
 
 
 class SyncUserResponse(StatusResponse):
@@ -170,7 +184,7 @@ class UserIdToOpenUserIdBody(TypedDict, total=False):
     """将企业 userid 转为服务商的 open_userid的 JSON 业务字段.
 
     Attributes:
-        user_id_list: 用户 ID 列表。协议字段为 userid_list。
+        user_id_list: 获取到的成员ID列表，最多不超过1000个，协议字段 userid_list，必填。
     """
 
     user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
@@ -193,13 +207,33 @@ class UserIdToOpenUserIdResponse(StatusResponse):
 
 
 GetresultResponse = GetResultResponse
+
+
 OpenuseridToUseridBody = OpenUserIdToUserIdBody
+
+
 OpenuseridToUseridResponse = OpenUserIdToUserIdResponse
+
+
 ReplacepartyBody = ReplacePartyBody
+
+
 ReplacepartyResponse = ReplacePartyResponse
+
+
 ReplaceuserBody = ReplaceUserBody
+
+
 ReplaceuserResponse = ReplaceUserResponse
+
+
 SyncuserBody = SyncUserBody
+
+
 SyncuserResponse = SyncUserResponse
+
+
 UseridToOpenuseridBody = UserIdToOpenUserIdBody
+
+
 UseridToOpenuseridResponse = UserIdToOpenUserIdResponse

@@ -13,9 +13,9 @@ class CreateBody(TypedDict, total=False):
     """创建部门的 JSON 业务字段.
 
     Attributes:
-        name_en: 英文名称。
-        order: 顺序。
-        id: 标识符。
+        name_en: 英文名称。同一个层级的部门名称不能重复。需要在管理后台开启多语言支持才能生效。长度限制为1~64个字符，字符不能包括:*?"<>｜。
+        order: 在父部门中的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)。
+        id: 部门id，32位整型，指定时必须大于1。若不填该参数，将自动生成id。
     """
 
     name_en: Optional[str]
@@ -67,10 +67,10 @@ class UpdateBody(TypedDict, total=False):
     """更新部门的 JSON 业务字段.
 
     Attributes:
-        name: 名称。
-        name_en: 英文名称。
-        parent_id: 父级 ID。协议字段为 parentid。
-        order: 顺序。
+        name: 部门名称。长度限制为1~64个UTF-8字符，字符不能包括:*?"<>｜。
+        name_en: 英文名称，需要在管理后台开启多语言支持才能生效。长度限制为1~64个字符，字符不能包括:*?"<>｜。
+        parent_id: 父部门id，协议字段 parentid。
+        order: 在父部门中的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)。
     """
 
     name: Optional[str]
@@ -79,15 +79,12 @@ class UpdateBody(TypedDict, total=False):
     order: Optional[int]
 
 
-SimplelistResponse = SimpleListResponse
-
-
 class CreateRequestBody(CreateBody):
     """创建部门的请求体.
 
     Attributes:
-        name: 名称，最小长度为 1。
-        parent_id: 父级 ID。协议字段为 parentid。
+        name: 部门名称。同一个层级的部门名称不能重复。长度限制为1~64个UTF-8字符，字符不能包括:*?"&lt;&gt;｜，最短长度 1。
+        parent_id: 父部门id，32位整型，协议字段 parentid。
     """
 
     name: Annotated[str, Field(min_length=1)]
@@ -98,7 +95,10 @@ class UpdateRequestBody(UpdateBody):
     """更新部门的请求体.
 
     Attributes:
-        department_id: 部门 ID。协议字段为 id。
+        department_id: 部门id，协议字段 id。
     """
 
     department_id: Annotated[int, Field(alias="id")]
+
+
+SimplelistResponse = SimpleListResponse

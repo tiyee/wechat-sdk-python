@@ -5,19 +5,33 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject, JSONValue
+from ...core.models import JSONValue, RequestFields
 from ...core.models import StatusResponse as StatusResponse
+
+
+class MerchantScope(RequestFields, total=False):
+    """允许使用收款商户号的范围.
+
+    Attributes:
+        user: 成员 UserID 列表。
+        partyid: 部门 ID 列表。
+        tagid: 标签 ID 列表。
+    """
+
+    user: list[str]
+    partyid: list[int]
+    tagid: list[int]
 
 
 class GetBillListBody(TypedDict, total=False):
     """获取对外收款记录的 JSON 业务字段.
 
     Attributes:
-        begin_time: 开始时间。
-        end_time: 结束时间。
-        payee_user_id: 收款人用户 ID。协议字段为 payee_userid。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        begin_time: 收款记录开始时间戳，单位为秒，必填。
+        end_time: 收款记录结束时间戳，单位为秒，必填。
+        payee_user_id: 企业收款成员userid，不填则为全部成员，协议字段 payee_userid。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+        limit: 返回的最大记录数，整型，最大值1000。
     """
 
     begin_time: Required[int]
@@ -46,11 +60,11 @@ class GetFundFlowBody(TypedDict, total=False):
     """获取资金流水的 JSON 业务字段.
 
     Attributes:
-        begin_time: 开始时间。
-        end_time: 结束时间。
-        mch_id: 商户号。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        begin_time: 资金流水记录开始时间，必填。
+        end_time: 资金流水记录结束时间，必填。
+        mch_id: 商户号ID，若不填写则拉取所有商户号的资金流水。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+        limit: 返回的最大记录数，默认值100，最大不超过200。
     """
 
     begin_time: Required[int]
@@ -79,7 +93,7 @@ class GetPaymentInfoBody(TypedDict, total=False):
     """获取收款项目的商户单号的 JSON 业务字段.
 
     Attributes:
-        payment_id: 支付 ID。
+        payment_id: 收款项目单号。在中返回，必填。
     """
 
     payment_id: Required[str]
@@ -99,7 +113,7 @@ class GetMerchantBody(TypedDict, total=False):
     """查询商户号详情的 JSON 业务字段.
 
     Attributes:
-        mch_id: 商户号。
+        mch_id: 微信支付商户号,不超过32字节，必填。
     """
 
     mch_id: Required[str]
@@ -129,13 +143,15 @@ class SetMchUseScopeBody(TypedDict, total=False):
     """设置商户号使用范围的 JSON 业务字段.
 
     Attributes:
-        mch_id: 商户号。
-        allow_use_scope: 允许使用的范围。
+        mch_id: 微信支付商户号,不超过32字节，必填。
+        allow_use_scope: 该商户号使用范围，仅当商户号已绑定时才返回，必填。
     """
 
     mch_id: Required[str]
-    allow_use_scope: Required[JSONObject]
+    allow_use_scope: Required[MerchantScope]
 
 
 GetmerchantBody = GetMerchantBody
+
+
 GetmerchantResponse = GetMerchantResponse

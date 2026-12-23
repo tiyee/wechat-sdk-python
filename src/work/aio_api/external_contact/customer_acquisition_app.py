@@ -21,6 +21,9 @@ class CustomerAcquisitionAppAPI(WorkAPI):
         Returns:
             GetPermitResponse: 包含 user_list、department_list、tag_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/101146
         """

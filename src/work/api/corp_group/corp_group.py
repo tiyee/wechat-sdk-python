@@ -31,10 +31,15 @@ class CorpGroupAPI(WorkAPI):
         该接口用于获取下级企业加入的上下游。
 
         Args:
-            **fields (Unpack[GetCorpSharedChainListBody]): 按 GetCorpSharedChainListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCorpSharedChainListBody]): GetCorpSharedChainListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                corp_id: 已加入企业id，协议字段 corpid。
 
         Returns:
             GetCorpSharedChainListResponse: 包含 chains。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97442
@@ -58,6 +63,10 @@ class CorpGroupAPI(WorkAPI):
         Returns:
             GetResultResponse: 包含 status、result。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95823
         """
@@ -76,10 +85,17 @@ class CorpGroupAPI(WorkAPI):
         该接口用于批量导入上下游联系人。
 
         Args:
-            **fields (Unpack[ImportChainContactBody]): 必填参数为 chain_id、contact_list。按 ImportChainContactBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ImportChainContactBody]): ImportChainContactBody 定义的关键字参数。
+                chain_id: 必填。上下游id。文件中的联系人将会被导入此上下游中。
+                contact_list: 必填。上下游联系人列表。这些联系人将会被导入此上下游中。
+                    每项可传 corp_name、group_path、custom_id 等。
 
         Returns:
             ImportChainContactResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95821
@@ -99,10 +115,18 @@ class CorpGroupAPI(WorkAPI):
         该接口用于将 unionid 转换为上下游已添加客户的 external_userid。
 
         Args:
-            **fields (Unpack[UnionIdToExternalUserIdBody]): 必填参数为 union_id、open_id。按 UnionIdToExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UnionIdToExternalUserIdBody]): UnionIdToExternalUserIdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                union_id: 必填。微信客户的unionid，协议字段 unionid。
+                open_id: 必填。微信客户的openid，协议字段 openid。
+                corp_id: 需要换取的企业corpid，不填则拉取所有企业，协议字段 corpid。
+                mass_call_ticket: 数据初始化时使用的大批量调用票据，受获取和使用次数限制。
 
         Returns:
             UnionIdToExternalUserIdResponse: 包含 corp_id、external_user_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95818
@@ -122,10 +146,16 @@ class CorpGroupAPI(WorkAPI):
         该接口用于unionid查询pending_id。
 
         Args:
-            **fields (Unpack[UnionIdToPendingIdBody]): 必填参数为 union_id、open_id。按 UnionIdToPendingIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UnionIdToPendingIdBody]): UnionIdToPendingIdBody 定义的关键字参数。
+                union_id: 必填。微信客户的unionid，协议字段 unionid。
+                open_id: 必填。微信客户的openid，协议字段 openid。
 
         Returns:
             UnionIdToPendingIdResponse: 包含 pending_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97357

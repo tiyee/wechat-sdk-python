@@ -37,10 +37,16 @@ class KfAPI(WorkAPI):
         该接口用于获取客服账号链接。
 
         Args:
-            **fields (Unpack[AddContactWayBody]): 必填参数为 open_kf_id。按 AddContactWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddContactWayBody]): AddContactWayBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_kf_id: 必填。客服账号ID，协议字段 open_kfid。
+                scene: 场景值，字符串类型，由开发者自定义。不多于32字节字符串取值范围(正则表达式)：[0-9a-zA-Z_-]*。
 
         Returns:
             AddContactWayResponse: 包含 url。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94751
@@ -60,10 +66,17 @@ class KfAPI(WorkAPI):
         该接口用于获取「客户数据统计」企业汇总数据。
 
         Args:
-            **fields (Unpack[GetCorpStatisticBody]): 必填参数为 open_kf_id、start_time、end_time。按 GetCorpStatisticBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCorpStatisticBody]): GetCorpStatisticBody 定义的关键字参数。
+                open_kf_id: 必填。客服账号ID，协议字段 open_kfid。
+                start_time: 必填。起始日期的时间戳，填这一天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
+                end_time: 必填。结束日期的时间戳，填这一天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
 
         Returns:
             GetCorpStatisticResponse: 包含 statistic_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95489
@@ -83,10 +96,19 @@ class KfAPI(WorkAPI):
         该接口用于获取「客户数据统计」接待人员明细数据。
 
         Args:
-            **fields (Unpack[GetServicerStatisticBody]): 必填参数为 open_kf_id、start_time、end_time。按 GetServicerStatisticBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetServicerStatisticBody]): GetServicerStatisticBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_kf_id: 必填。客服账号ID，协议字段 open_kfid。
+                start_time: 必填。起始日期的时间戳，填当天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
+                end_time: 必填。结束日期的时间戳，填当天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
+                servicer_user_id: 接待人员的userid。
+                    第三方应用为密文userid，即open_userid，协议字段 servicer_userid。
 
         Returns:
             GetServicerStatisticResponse: 包含 statistic_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95490
@@ -106,10 +128,16 @@ class KfAPI(WorkAPI):
         该接口用于获取客服数据统计。
 
         Args:
-            **fields (Unpack[GetStatisticBody]): 必填参数为 start_time、end_time。按 GetStatisticBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetStatisticBody]): GetStatisticBody 定义的关键字参数。
+                start_time: 必填。起始日期的时间戳，填这一天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
+                end_time: 必填。结束日期的时间戳，填这一天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
 
         Returns:
             GetStatisticResponse: 包含 statistic_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99367
@@ -127,10 +155,16 @@ class KfAPI(WorkAPI):
         该接口用于撤回消息。
 
         Args:
-            **fields (Unpack[RecallMsgBody]): 必填参数为 msg_id、open_kf_id。按 RecallMsgBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[RecallMsgBody]): RecallMsgBody 定义的关键字参数。
+                msg_id: 必填。需要撤回的消息msgid，协议字段 msgid。
+                open_kf_id: 必填。客服账号ID，协议字段 open_kfid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96020
@@ -147,11 +181,34 @@ class KfAPI(WorkAPI):
 
         该接口用于发送消息。
 
+        须提供接收客户、客服账号、消息类型和对应内容。
+
         Args:
-            **fields (Unpack[SendMsgBody]): 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SendMsgBody]): SendMsgBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                to_user: 必填。指定接收消息的客户UserID，协议字段 touser。
+                open_kf_id: 必填。指定发送消息的客服账号ID，协议字段 open_kfid。
+                msg_type: 必填。消息类型，须与消息内容字段相匹配，协议字段 msgtype。
+                msg_id: 指定消息ID，协议字段 msgid。
+                text: msg_type 为 "text" 时必填。文本正文，例如 {"content": "你好"}。
+                image: msg_type 为 "image" 时必填。图片素材。须含 media_id。
+                voice: msg_type 为 "voice" 时必填。语音素材。须含 media_id。
+                video: msg_type 为 "video" 时必填。视频素材及说明。须含 media_id。
+                file: msg_type 为 "file" 时必填。文件素材。须含 media_id。
+                link: msg_type 为 "link" 时必填。链接。可传 title、desc、url 等。
+                mini_program: msg_type 为 "miniprogram" 时必填。小程序卡片，协议字段 miniprogram。
+                    可传 appid、title、thumb_media_id 等。
+                msg_menu: msg_type 为 "msgmenu" 时必填。客服菜单，协议字段 msgmenu。
+                    可传 head_content、list、tail_content。
+                location: msg_type 为 "location" 时必填。地理位置。可传 name、address、latitude 等。
+                business_card: msg_type 为 "business_card" 时必填。成员名片。可传 userid。
+                ca_link: msg_type 为 "ca_link" 时必填。获客链接。可传 link_url。
 
         Returns:
             SendMsgResponse: 包含 msg_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94744
@@ -159,7 +216,7 @@ class KfAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/kf/send_msg",
-            json=self._checked_body(SendMsgBody, fields),
+            json=self._checked_body(SendMsgBody, fields, content_key="msg_type"),
             result_processor=response_parser(SendMsgResponse),
         )
 
@@ -170,25 +227,32 @@ class KfAPI(WorkAPI):
 
         该接口用于发送欢迎语等事件响应消息。
 
+        文字消息提供 text，菜单消息提供 msg_menu。
+
         Args:
-            **fields (Unpack[SendMsgOnEventBody]): 必填参数为 code、msg_type。按 SendMsgOnEventBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SendMsgOnEventBody]): SendMsgOnEventBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                code: 必填。事件响应消息对应的code。通过事件回调下发，仅可使用一次。
+                msg_type: 必填。消息类型，须与消息内容字段相匹配，协议字段 msgtype。
+                msg_id: 消息ID。如果请求参数指定了msgid，则原样返回，否则系统自动生成并返回。
+                    不多于32字节字符串取值范围(正则表达式)：[0-9a-zA-Z_-]*，协议字段 msgid。
+                text: msg_type 为 "text" 时必填。文本正文，例如 {"content": "你好"}。
+                msg_menu: msg_type 为 "msgmenu" 时必填。客服菜单，协议字段 msgmenu。
+                    可传 head_content、list、tail_content。
 
         Returns:
             SendMsgOnEventResponse: 包含 msg_id。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95122
         """
-        msg_type = fields.get("msg_type", fields.get("msgtype"))
-        content_field = "msg_menu" if msg_type == "msgmenu" else msg_type
         return await self._arequest(
             "POST",
             "/cgi-bin/kf/send_msg_on_event",
-            json=self._checked_body(
-                SendMsgOnEventBody,
-                fields,
-                required=(content_field,) if msg_type in ("text", "msgmenu") else (),
-            ),
+            json=self._checked_body(SendMsgOnEventBody, fields, content_key="msg_type"),
             result_processor=response_parser(SendMsgOnEventResponse),
         )
 
@@ -198,10 +262,20 @@ class KfAPI(WorkAPI):
         该接口用于接收消息和事件。
 
         Args:
-            **fields (Unpack[SyncMsgBody]): 按 SyncMsgBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SyncMsgBody]): SyncMsgBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 上一次调用时返回的next_cursor，第一次拉取可以不填。不多于64字节。
+                token: 回调事件返回的`token`字段，10分钟内有效；可不填，如果不填接口有严格的频率限制。不多于128字节。
+                limit: 期望请求的数据量，默认值和最大值都为1000。
+                    注意：可能会出现返回条数少于limit的情况，需结合返回的`has_more`字段判断是否继续请求。
+                voice_format: 语音消息类型，0-Amr 1-Silk，默认0。可通过该参数控制返回的语音格式。
+                open_kf_id: 指定拉取某个客服账号的消息，否则默认返回所有客服账号的消息，协议字段 open_kfid。
 
         Returns:
             SyncMsgResponse: 包含 next_cursor、has_more、msg_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94745

@@ -1,20 +1,119 @@
 """企业微信会议的数据模型."""
 
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import BinaryFlag, IntOption, JSONObject, JSONValue, RequestFields
 from ....core.models import StatusResponse as StatusResponse
+from .participants import MeetingUser
+
+
+class MeetingMembers(RequestFields, total=False):
+    """参会成员集合.
+
+    Attributes:
+        userid: 企业成员 UserID 列表。
+    """
+
+    userid: list[str]
+
+
+class MeetingSettings(RequestFields, total=False):
+    """会议安全与音视频选项.
+
+    Attributes:
+        password: 入会密码。
+        enable_waiting_room: 开启等候室。
+        allow_enter_before_host: 允许在主持人之前入会。
+        enable_enter_mute: 0 关闭入会静音，1 开启，2 超过六人自动开启。
+        allow_unmute_self: 允许成员自行解除静音。
+        mute_all: 全体静音。
+        allow_external_user: 允许企业外部成员入会。
+        enable_screen_watermark: 开启屏幕水印。
+        watermark_type: 水印类型。
+        auto_record_type: 禁用录制、本地录制或云录制。
+        attendee_join_auto_record: 参会人入会时开启云录制。
+        enable_host_pause_auto_record: 允许主持人暂停自动录制。
+        enable_interpreter: 开启同声传译。
+        enable_enroll: 开启报名。
+        enable_host_key: 启用主持人密钥。
+        host_key: 主持人密钥。
+        hosts: 主持人列表。
+        remind_scope: 提醒范围。
+        ring_users: 响铃通知对象。
+    """
+
+    password: str
+    enable_waiting_room: bool
+    allow_enter_before_host: bool
+    enable_enter_mute: IntOption[Literal[0, 1, 2]]
+    allow_unmute_self: bool
+    mute_all: bool
+    allow_external_user: bool
+    enable_screen_watermark: bool
+    watermark_type: int
+    auto_record_type: Literal["none", "local", "cloud"]
+    attendee_join_auto_record: bool
+    enable_host_pause_auto_record: bool
+    enable_interpreter: bool
+    enable_enroll: bool
+    enable_host_key: bool
+    host_key: str
+    hosts: MeetingMembers
+    remind_scope: int
+    ring_users: MeetingMembers
+
+
+class MeetingReminders(RequestFields, total=False):
+    """周期会议及提醒设置.
+
+    Attributes:
+        is_repeat: 是否周期性重复。
+        repeat_type: 0 每日，1 每周，2 每月，7 工作日。
+        is_custom_repeat: 是否自定义重复。
+        repeat_until_type: 重复结束条件。
+        repeat_until_count: 重复次数。
+        repeat_until: 重复结束时间戳。
+        repeat_interval: 重复间隔。
+        repeat_day_of_week: 每周重复日。
+        repeat_day_of_month: 每月重复日。
+        remind_before: 会议开始前的提醒时间列表。
+    """
+
+    is_repeat: BinaryFlag
+    repeat_type: IntOption[Literal[0, 1, 2, 7]]
+    is_custom_repeat: BinaryFlag
+    repeat_until_type: int
+    repeat_until_count: int
+    repeat_until: int
+    repeat_interval: int
+    repeat_day_of_week: list[int]
+    repeat_day_of_month: list[int]
+    remind_before: list[int]
+
+
+class MeetingGuest(RequestFields, total=False):
+    """会议外部嘉宾.
+
+    Attributes:
+        area: 必填。国家或地区代码，不带加号。
+        phone_number: 必填。手机号码。
+        guest_name: 嘉宾显示名称。
+    """
+
+    area: Required[str]
+    phone_number: Required[str]
+    guest_name: str
 
 
 class CancelBody(TypedDict, total=False):
     """取消预约会议的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
+        meeting_id: 会议id，仅允许取消预约状态下的会议，协议字段 meetingid，必填。
+        sub_meeting_id: 周期会议中的单次会议标识，协议字段 sub_meetingid。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -25,9 +124,9 @@ class CheckDeviceInMeetingBody(TypedDict, total=False):
     """获取成员设备是否入会的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
-        instance_id_list: 实例 ID 列表。
-        meeting_id_list: 会议 ID 列表。协议字段为 meetingid_list。
+        user_id: 成员标识，协议字段 userid，必填。
+        instance_id_list: 需要查询的设备实例标识列表。
+        meeting_id_list: 会议 ID 列表。须为本企业创建的会议，协议字段 meetingid_list，必填。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
@@ -49,18 +148,18 @@ class CreateBody(TypedDict, total=False):
     """创建预约会议的 JSON 业务字段.
 
     Attributes:
-        admin_user_id: 管理员用户 ID。协议字段为 admin_userid。
-        title: 标题。
-        meeting_start: 会议开始时间。
-        meeting_duration: 会议时长。
-        description: 描述。
-        location: 位置信息。
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        invitees: 受邀人列表。
-        settings: 配置项。
-        cal_id: 日历 ID。
-        reminders: 提醒列表。
-        guests: 嘉宾列表。
+        admin_user_id: 会议管理员userid，协议字段 admin_userid，必填。
+        title: 会议的标题，最多支持40个字节或者20个utf8字符，必填。
+        meeting_start: 会议开始时间的unix时间戳。需大于当前时间。
+        meeting_duration: 会议持续时间（单位秒），最小300秒，最大86399秒。
+        description: 会议的描述，最多支持500个字节或者utf8字符。
+        location: 会议地点,最多128个字符。
+        agent_id: 企业应用标识，协议字段 agentid。
+        invitees: 被邀请参会的人员。
+        settings: 会议配置。
+        cal_id: 关联日历的标识，第三方应用必填。
+        reminders: 重复会议相关配置。
+        guests: 会议嘉宾列表。
     """
 
     admin_user_id: Required[Annotated[str, Field(alias="admin_userid")]]
@@ -70,19 +169,19 @@ class CreateBody(TypedDict, total=False):
     description: str
     location: str
     agent_id: Annotated[int, Field(alias="agentid")]
-    invitees: JSONObject
-    settings: JSONObject
+    invitees: MeetingMembers
+    settings: MeetingSettings
     cal_id: str
-    reminders: JSONObject
-    guests: list[JSONObject]
+    reminders: MeetingReminders
+    guests: list[MeetingGuest]
 
 
 class CreateCustomerShortUrlBody(TypedDict, total=False):
     """创建用户专属参会链接的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        customer_data: 客户数据。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        customer_data: 用户专属字段，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -128,12 +227,12 @@ class GetAttendeeListBody(TypedDict, total=False):
     """获取已参会成员列表的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
-        start_time: 开始时间。
-        end_time: 结束时间。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        meeting_id: 会议id，协议字段 meetingid，必填。
+        sub_meeting_id: 周期性会议子会议 ID。说明：可通过查询成员的会议列表、查询会议接口获取返回的子会议 ID，即 current_sub_meeting_id。如果是周期性会议，此参数必传，协议字段 sub_meetingid。
+        start_time: 查询起始时间。
+        end_time: 截止时间。
+        cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+        limit: 拉取参会成员条数，目前每页支持最大100条。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -166,7 +265,7 @@ class GetCustomerShortUrlBody(TypedDict, total=False):
     """获取用户专属参会链接的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -188,7 +287,7 @@ class GetGuestsBody(TypedDict, total=False):
     """获取会议嘉宾列表的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -214,9 +313,9 @@ class GetInfoBody(TypedDict, total=False):
     """获取会议详情的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        meeting_code: 会议号。
-        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
+        meeting_id: 会议 ID，与 meeting_code 至少提供一项，协议字段 meetingid。
+        meeting_code: 会议号，与 meeting_id 至少提供一项。
+        sub_meeting_id: 周期会议中的单次会议标识，协议字段 sub_meetingid。
     """
 
     meeting_id: Annotated[str, Field(alias="meetingid")]
@@ -271,8 +370,8 @@ class GetInviteesBody(TypedDict, total=False):
     """获取会议受邀成员列表的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        cursor: 分页游标。
+        meeting_id: 会议id，协议字段 meetingid，必填。
+        cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -301,11 +400,11 @@ class GetQualityBody(TypedDict, total=False):
     """获取会议健康度的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
-        start_time: 开始时间。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        sub_meeting_id: 周期性子会议ID说明：可通过查询成员的会议列表、查询会议接口获取返回的子会议 ID，即 current_sub_meetingid；如果是周期性会议，此参数必传，协议字段 sub_meetingid。
+        start_time: 查询起始时间，必填。
+        cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+        limit: 分页大小，默认50，最大50。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -350,10 +449,10 @@ class GetRealTimeAttendeeListBody(TypedDict, total=False):
     """获取实时会中成员列表的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        sub_meeting_id: 子会议 ID。协议字段为 sub_meetingid。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        meeting_id: 会议id，协议字段 meetingid，必填。
+        sub_meeting_id: 周期性会议子会议 ID。说明：可通过查询成员的会议列表、查询会议接口获取返回的子会议 ID，即 current_sub_meetingid。如果是周期性会议，此参数必传，协议字段 sub_meetingid。
+        cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+        limit: 单次查询返回的数量，最大50条。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -386,11 +485,11 @@ class GetUserMeetingIdBody(TypedDict, total=False):
     """获取成员会议ID列表的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
-        cursor: 分页游标。
+        user_id: 成员标识，协议字段 userid，必填。
+        cursor: 上一次调用时返回的cursor，初次调用可以填"0"。
         begin_time: 开始时间。
-        end_time: 结束时间。
-        limit: 每页返回数量上限。
+        end_time: 结束时间，时间跨度不超过180天。如果begin_time和end_time都没填的话，默认end_time为当前时间。
+        limit: 每次拉取的数据量，默认值和最大值都为100。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
@@ -421,40 +520,40 @@ class SetGuestsBody(TypedDict, total=False):
     """更新会议嘉宾列表的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        guests: 嘉宾列表。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        guests: 会议嘉宾列表，必填。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    guests: Required[list[JSONObject]]
+    guests: Required[list[MeetingGuest]]
 
 
 class SetInviteesBody(TypedDict, total=False):
     """更新会议受邀成员列表的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        invitees: 受邀人列表。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        invitees: 受邀成员列表。最大支持2000人。与企业所购在线会议室最大方数相关。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
-    invitees: list[JSONObject]
+    invitees: list[MeetingUser]
 
 
 class UpdateBody(TypedDict, total=False):
     """修改预约会议的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        title: 标题。
-        meeting_start: 会议开始时间。
-        meeting_duration: 会议时长。
-        description: 描述。
-        location: 位置信息。
-        invitees: 受邀人列表。
-        settings: 配置项。
-        cal_id: 日历 ID。
-        reminders: 提醒列表。
+        meeting_id: 会议id，仅允许修改预约状态下的会议，协议字段 meetingid，必填。
+        title: 会议的标题，最多支持40个字节或者20个utf8字符。
+        meeting_start: 会议开始时间的 Unix 时间戳。
+        meeting_duration: 会议持续时长，单位为秒。
+        description: 会议的描述，最多支持500个字节或者utf8字符。
+        location: 会议地点,最多128个字符。
+        invitees: 被邀请参会的人员。
+        settings: 会议配置。
+        cal_id: 关联的日历标识。
+        reminders: 重复会议相关配置。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -463,10 +562,10 @@ class UpdateBody(TypedDict, total=False):
     meeting_duration: int
     description: str
     location: str
-    invitees: JSONObject
-    settings: JSONObject
+    invitees: MeetingMembers
+    settings: MeetingSettings
     cal_id: str
-    reminders: JSONObject
+    reminders: MeetingReminders
 
 
 class UpdateResponse(StatusResponse):
@@ -483,6 +582,12 @@ class UpdateResponse(StatusResponse):
 
 
 GetRealtimeAttendeeListBody = GetRealTimeAttendeeListBody
+
+
 GetRealtimeAttendeeListResponse = GetRealTimeAttendeeListResponse
+
+
 GetUserMeetingidBody = GetUserMeetingIdBody
+
+
 GetUserMeetingidResponse = GetUserMeetingIdResponse

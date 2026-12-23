@@ -16,7 +16,7 @@ class GetDeviceSecretBody(TypedDict, total=False):
     """获取设备授权密钥的 JSON 业务字段.
 
     Attributes:
-        auth_code: 授权码。
+        auth_code: 企业绑定设备时，企业微信回调的授权code，长度为64至512个字节。 仅支持消费一次，必填。
     """
 
     auth_code: Required[str]

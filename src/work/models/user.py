@@ -1,19 +1,117 @@
 """企业微信用户的数据模型."""
 
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject, JSONValue
+from ...core.models import BinaryFlag, IntOption, JSONValue, RequestFields
 from ...core.models import StatusResponse as StatusResponse
+
+
+class ProfileText(RequestFields, total=False):
+    """成员文本属性.
+
+    Attributes:
+        value: 必填。属性值。
+    """
+
+    value: Required[str]
+
+
+class ProfileLink(RequestFields, total=False):
+    """成员网页属性.
+
+    Attributes:
+        url: 必填。跳转地址。
+        title: 显示标题。
+    """
+
+    url: Required[str]
+    title: str
+
+
+class ProfileMiniProgram(RequestFields, total=False):
+    """成员小程序属性.
+
+    Attributes:
+        appid: 必填。小程序标识。
+        pagepath: 页面路径。
+        title: 显示标题。
+    """
+
+    appid: Required[str]
+    pagepath: str
+    title: str
+
+
+class ProfileAttribute(RequestFields, total=False):
+    """自定义资料项.
+
+    Attributes:
+        type: 0 文本，1 网页，2 小程序。
+        name: 属性名称。
+        text: 文本属性。
+        web: 网页属性。
+        miniprogram: 对外资料中的小程序属性。
+    """
+
+    type: IntOption[Literal[0, 1, 2]]
+    name: str
+    text: ProfileText
+    web: ProfileLink
+    miniprogram: ProfileMiniProgram
+
+
+class ExtendedAttributes(RequestFields, total=False):
+    """企业内部扩展资料.
+
+    Attributes:
+        attrs: 必填。管理后台预先定义的扩展属性列表。
+    """
+
+    attrs: Required[list[ProfileAttribute]]
+
+
+class WechatChannels(RequestFields, total=False):
+    """对外展示的视频号.
+
+    Attributes:
+        nickname: 视频号昵称。
+    """
+
+    nickname: str
+
+
+class ExternalProfile(RequestFields, total=False):
+    """成员对外展示的资料.
+
+    Attributes:
+        external_corp_name: 对外显示的企业名称。
+        wechat_channels: 视频号信息。
+        external_attr: 对外属性列表。
+    """
+
+    external_corp_name: str
+    wechat_channels: WechatChannels
+    external_attr: list[ProfileAttribute]
+
+
+class MailAliases(RequestFields, total=False):
+    """企业邮箱别名.
+
+    Attributes:
+        item: 成员的邮箱别名列表。
+    """
+
+    item: list[str]
 
 
 class CheckMemberAuthBody(TypedDict, total=False):
     """查询成员用户是否已授权的 JSON 业务字段.
 
     Attributes:
-        open_user_id: 用户的开放标识。协议字段为 open_userid。
+        open_user_id: 企业成员的open_userid。全局唯一，对于同一个服务商不同的应用open_userid是相同的；同一用户，对于不同服务商open_userid是不同的，协议字段 open_userid。
     """
 
     open_user_id: Annotated[str, Field(alias="open_userid")]
@@ -57,25 +155,25 @@ class CreateBody(TypedDict, total=False):
     """创建成员的 JSON 业务字段.
 
     Attributes:
-        alias: 别名。
-        mobile: 手机号。
-        department: 部门。
-        order: 顺序。
-        position: 职位。
-        gender: 性别。
-        email: 邮箱地址。
-        biz_mail: 企业邮箱。
-        is_leader_in_dept: 是否为部门负责人。
-        direct_leader: 直属上级。
-        enable: 是否启用。
-        avatar_media_id: 头像素材 ID。协议字段为 avatar_mediaid。
-        telephone: 联系电话。
-        address: 地址。
-        main_department: 主部门。
-        ext_attr: 扩展属性。协议字段为 extattr。
-        to_invite: 是否向新成员发送邀请。
-        external_position: 对外职务。
-        external_profile: 对外信息。
+        alias: 成员别名。长度1~64个utf8字符。
+        mobile: 企业内唯一的手机号。与 email 至少提供一项，境外号码须带国际区号。
+        department: 成员所属部门id列表，不超过100个。当不填写department或id为0时，成员会放在其他（待设置部门）下，当填写的部门不存在时，会在其他（待设置部门）下新建对应部门。
+        order: 部门内的排序值，默认为0，成员次序以创建时间从小到大排列。个数必须和参数department的个数一致，数值越大排序越前面。有效的值范围是[0, 2^32)。
+        position: 职务信息。长度为0~128个字符。
+        gender: 性别。1表示男性，2表示女性。
+        email: 企业内唯一的有效邮箱地址，6 至 64 字节，与 mobile 至少提供一项。
+        biz_mail: 如果企业已开通腾讯企业邮（企业微信邮箱），设置该值可创建企业邮箱账号。长度6~64个字节，且为有效的企业邮箱格式。企业内必须唯一。未填写则系统会为用户生成默认企业邮箱（由系统生成的邮箱可修改一次）。
+        is_leader_in_dept: 个数必须和参数department的个数一致，表示在所在的部门内是否为部门负责人。1表示为部门负责人，0表示非部门负责人。审批应用可用此标识确定上级审批人。
+        direct_leader: 直属上级UserID，设置范围为企业内成员，可以设置最多1个上级。
+        enable: 启用/禁用成员。1表示启用成员，0表示禁用成员。
+        avatar_media_id: 成员头像的mediaid，通过接口上传图片获得的mediaid，协议字段 avatar_mediaid。
+        telephone: 座机。32字节以内，由纯数字、“-”、“+”或“,”组成。
+        address: 地址。长度最大128个字符。
+        main_department: 成员主部门的 ID。
+        ext_attr: 后台已配置的扩展属性，协议字段 extattr。
+        to_invite: 是否邀请该成员使用企业微信（将通过微信服务通知或短信或邮件下发邀请，每天自动下发一次，最多持续3个工作日），默认值为true。
+        external_position: 对外职务，如果设置了该值，则以此作为对外展示的职务，否则以position来展示。长度12个汉字内。
+        external_profile: 对外展示的公司名称、视频号及自定义属性。
     """
 
     alias: Optional[str]
@@ -83,20 +181,20 @@ class CreateBody(TypedDict, total=False):
     department: list[int]
     order: list[int]
     position: Optional[str]
-    gender: Optional[str]
+    gender: Optional[Literal["1", "2"]]
     email: Optional[str]
     biz_mail: Optional[str]
     is_leader_in_dept: list[int]
     direct_leader: list[str]
-    enable: Optional[int]
+    enable: Optional[BinaryFlag]
     avatar_media_id: Annotated[Optional[str], Field(alias="avatar_mediaid")]
     telephone: Optional[str]
     address: Optional[str]
     main_department: Optional[int]
-    ext_attr: Annotated[JSONObject, Field(alias="extattr")]
+    ext_attr: Annotated[ExtendedAttributes, Field(alias="extattr")]
     to_invite: Optional[bool]
     external_position: Optional[str]
-    external_profile: JSONObject
+    external_profile: ExternalProfile
 
 
 class CreateResponse(StatusResponse):
@@ -196,12 +294,12 @@ class GetUserIdByEmailBody(TypedDict, total=False):
     """邮箱获取userid的 JSON 业务字段.
 
     Attributes:
-        email: 邮箱地址。
-        email_type: 邮件类型。
+        email: 用于查找成员的邮箱地址。默认按企业邮箱查询，必填。
+        email_type: 邮箱类型：1-企业邮箱（默认）；2-个人邮箱。
     """
 
     email: Required[str]
-    email_type: int
+    email_type: IntOption[Literal[1, 2]]
 
 
 class GetUserIdByEmailResponse(StatusResponse):
@@ -218,7 +316,7 @@ class GetUserIdBody(TypedDict, total=False):
     """手机号获取userid的 JSON 业务字段.
 
     Attributes:
-        mobile: 手机号。
+        mobile: 用户在企业微信通讯录中的手机号码。长度为5~32个字节，必填。
     """
 
     mobile: Required[str]
@@ -248,8 +346,8 @@ class ListIdBody(TypedDict, total=False):
     """获取成员ID列表的 JSON 业务字段.
 
     Attributes:
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用不填。
+        limit: 分页，预期请求的数据量，取值范围 1 ~ 10000。
     """
 
     cursor: str
@@ -274,8 +372,8 @@ class ListMemberAuthBody(TypedDict, total=False):
     """获取成员授权列表的 JSON 业务字段.
 
     Attributes:
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        cursor: 上一次调用时返回的next_cursor，第一次拉取可以不填。
+        limit: 每次拉取的数据量，默认值和最大值都为1000。
     """
 
     cursor: str
@@ -311,7 +409,7 @@ class ListSelectedTicketUserBody(TypedDict, total=False):
     """获取选人ticket对应的用户的 JSON 业务字段.
 
     Attributes:
-        selected_ticket: 选中的票据。
+        selected_ticket: 选人组件返回的临时票据，必填。
     """
 
     selected_ticket: Required[str]
@@ -357,8 +455,8 @@ class TfaSuccBody(TypedDict, total=False):
     """使用二次验证的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
-        tfa_code: 双重验证代码。
+        user_id: 成员标识，协议字段 userid，必填。
+        tfa_code: 接口返回的tfa_code`tfa_code五分钟内有效且只能使用一次`，必填。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
@@ -369,26 +467,26 @@ class UpdateBody(TypedDict, total=False):
     """更新成员的 JSON 业务字段.
 
     Attributes:
-        name: 名称。
-        department: 部门。
-        order: 顺序。
-        position: 职位。
-        mobile: 手机号。
-        gender: 性别。
-        email: 邮箱地址。
-        biz_mail: 企业邮箱。
-        biz_mail_alias: 企业邮箱别名。
-        is_leader_in_dept: 是否为部门负责人。
-        direct_leader: 直属上级。
-        enable: 是否启用。
-        avatar_media_id: 头像素材 ID。协议字段为 avatar_mediaid。
-        telephone: 联系电话。
-        alias: 别名。
-        address: 地址。
-        main_department: 主部门。
-        ext_attr: 扩展属性。协议字段为 extattr。
-        external_position: 对外职务。
-        external_profile: 对外信息。
+        name: 成员名称。长度为1~64个utf8字符。
+        department: 成员所属部门id列表，不超过100个。
+        order: 部门内的排序值，默认为0。当有传入department时有效。数量必须和department一致，数值越大排序越前面。有效的值范围是[0, 2^32)。
+        position: 职务信息。长度为0~128个utf8字符。
+        mobile: 手机号码。企业内必须唯一。若成员已激活企业微信，则需成员自行修改（此情况下该参数被忽略，但不会报错） ，中国大陆手机号码可省略“+86”，其他国家或地区必须要带上国际码。
+        gender: 性别。1表示男性，2表示女性。
+        email: 邮箱。可填写企业已有的邮箱账号，方便同事获取成员的邮箱账号以发邮件。长度6~64个字节，且为有效的email格式。企业内必须唯一。境外成员可用此邮箱登录企业微信。
+        biz_mail: 如果企业已开通腾讯企业邮（企业微信邮箱），设置该值可创建企业邮箱账号。长度6~63个字节，且为有效的企业邮箱格式。企业内必须唯一。未填写则系统会为用户生成默认企业邮箱（由系统生成的邮箱可修改一次）。
+        biz_mail_alias: 企业邮箱别名。长度6~63个字节，且为有效的企业邮箱格式。企业内必须唯一，最多可设置5个别名。更新时为覆盖式更新。传空结构或传空数组会清空当前企业邮箱别名。
+        is_leader_in_dept: 部门负责人字段，个数必须和department一致，表示在所在的部门内是否为负责人。0-否，1-是。
+        direct_leader: 直属上级，可以设置企业范围内成员为直属上级，最多设置1个。
+        enable: 启用/禁用成员。1表示启用成员，0表示禁用成员。
+        avatar_media_id: 成员头像的mediaid，通过接口上传图片获得的mediaid，协议字段 avatar_mediaid。
+        telephone: 座机。由1-32位的纯数字、“-”、“+”或“,”组成。
+        alias: 别名。长度为1-64个utf8字符。
+        address: 地址。长度最大128个字符。
+        main_department: 成员主部门的 ID。
+        ext_attr: 后台已配置的扩展属性，协议字段 extattr。
+        external_position: 对外职务，如果设置了该值，则以此作为对外展示的职务，否则以position来展示。不超过12个汉字。
+        external_profile: 对外展示的公司名称、视频号及自定义属性。
     """
 
     name: str
@@ -396,38 +494,28 @@ class UpdateBody(TypedDict, total=False):
     order: list[int]
     position: Optional[str]
     mobile: Optional[str]
-    gender: Optional[str]
+    gender: Optional[Literal["1", "2"]]
     email: Optional[str]
     biz_mail: Optional[str]
-    biz_mail_alias: JSONObject
+    biz_mail_alias: MailAliases
     is_leader_in_dept: list[int]
     direct_leader: list[str]
-    enable: Optional[int]
+    enable: Optional[BinaryFlag]
     avatar_media_id: Annotated[Optional[str], Field(alias="avatar_mediaid")]
     telephone: Optional[str]
     alias: Optional[str]
     address: Optional[str]
     main_department: Optional[int]
-    ext_attr: Annotated[JSONObject, Field(alias="extattr")]
+    ext_attr: Annotated[ExtendedAttributes, Field(alias="extattr")]
     external_position: Optional[str]
-    external_profile: JSONObject
-
-
-ConvertToOpenidResponse = ConvertToOpenIdResponse
-ConvertToUseridResponse = ConvertToUserIdResponse
-GetUseridByEmailBody = GetUserIdByEmailBody
-GetUseridByEmailResponse = GetUserIdByEmailResponse
-GetuseridBody = GetUserIdBody
-GetuseridResponse = GetUserIdResponse
-GetuserinfoResponse = GetUserInfoResponse
-SimplelistResponse = SimpleListResponse
+    external_profile: ExternalProfile
 
 
 class BatchDeleteRequestBody(TypedDict):
     """批量删除成员的请求体.
 
     Attributes:
-        user_id_list: 用户 ID 列表，最小长度为 1，最大长度为 200。协议字段为 useridlist。
+        user_id_list: 成员UserID列表。对应管理端的账号。最多支持200个。若存在无效UserID，直接返回错误，协议字段 useridlist，最短长度 1。
     """
 
     user_id_list: Annotated[
@@ -439,7 +527,7 @@ class ConvertToOpenIdRequestBody(TypedDict):
     """userid转openid的请求体.
 
     Attributes:
-        user_id: 用户 ID，最小长度为 1。协议字段为 userid。
+        user_id: 成员标识，协议字段 userid，最短长度 1。
     """
 
     user_id: Annotated[str, Field(alias="userid", min_length=1)]
@@ -449,7 +537,7 @@ class ConvertToUserIdRequestBody(TypedDict):
     """openid转userid的请求体.
 
     Attributes:
-        open_id: 用户 OpenID，最小长度为 1。协议字段为 openid。
+        open_id: 企业微信成员userid对应的openid，协议字段 openid，最短长度 1。
     """
 
     open_id: Annotated[str, Field(alias="openid", min_length=1)]
@@ -459,8 +547,8 @@ class CreateRequestBody(CreateBody):
     """创建成员的请求体.
 
     Attributes:
-        user_id: 用户 ID，最小长度为 1。协议字段为 userid。
-        name: 名称，最小长度为 1。
+        user_id: 成员标识，协议字段 userid，最短长度 1。
+        name: 成员名称。长度为1~64个utf8字符，最短长度 1。
     """
 
     user_id: Annotated[str, Field(alias="userid", min_length=1)]
@@ -471,7 +559,31 @@ class UpdateRequestBody(UpdateBody):
     """更新成员的请求体.
 
     Attributes:
-        user_id: 用户 ID，最小长度为 1。协议字段为 userid。
+        user_id: 成员标识，协议字段 userid，最短长度 1。
     """
 
     user_id: Annotated[str, Field(alias="userid", min_length=1)]
+
+
+ConvertToOpenidResponse = ConvertToOpenIdResponse
+
+
+ConvertToUseridResponse = ConvertToUserIdResponse
+
+
+GetUseridByEmailBody = GetUserIdByEmailBody
+
+
+GetUseridByEmailResponse = GetUserIdByEmailResponse
+
+
+GetuseridBody = GetUserIdBody
+
+
+GetuseridResponse = GetUserIdResponse
+
+
+GetuserinfoResponse = GetUserInfoResponse
+
+
+SimplelistResponse = SimpleListResponse

@@ -34,10 +34,10 @@ class GetHardwareCheckInDataBody(TypedDict, total=False):
     """获取设备打卡数据的 JSON 业务字段.
 
     Attributes:
-        filter_type: 过滤类型。
-        start_time: 开始时间。协议字段为 starttime。
-        end_time: 结束时间。协议字段为 endtime。
-        user_id_list: 用户 ID 列表。协议字段为 useridlist。
+        filter_type: 过滤类型，1表示按打卡时间过滤，2表示按设备上传打卡记录的时间过滤，默认值是1。
+        start_time: Unix时间戳，当filter_type为1时，表示打卡的开始时间；当filter_type为2时，表示设备上传记录的开始时间，协议字段 starttime，必填。
+        end_time: Unix时间戳，当filter_type为1时，表示打卡的结束时间；当filter_type为2时，表示设备上传记录的结束时间，协议字段 endtime，必填。
+        user_id_list: 需要获取打卡记录的用户列表，协议字段 useridlist，必填。
     """
 
     filter_type: int
@@ -59,4 +59,6 @@ class GetHardwareCheckInDataResponse(StatusResponse):
 
 
 GetHardwareCheckinDataBody = GetHardwareCheckInDataBody
+
+
 GetHardwareCheckinDataResponse = GetHardwareCheckInDataResponse

@@ -6,7 +6,7 @@ from pydantic import Field
 from typing_extensions import Required, TypedDict
 
 from ....core.models import AccessTokenResponse as AccessTokenResponse
-from ....core.models import JSONValue
+from ....core.models import BinaryFlag, JSONValue
 from ....core.models import StatusResponse as StatusResponse
 
 
@@ -14,9 +14,9 @@ class GetChainCorpInfoBody(TypedDict, total=False):
     """获取企业上下游通讯录下的企业信息的 JSON 业务字段.
 
     Attributes:
-        chain_id: 上下游 ID。
-        corp_id: 企业 ID。协议字段为 corpid。
-        pending_corp_id: 待处理企业 ID。协议字段为 pending_corpid。
+        chain_id: 上下游id，必填。
+        corp_id: 已加入企业id，协议字段 corpid。
+        pending_corp_id: 待加入企业id（corpid和pending_corpid至少填一个，同时填corpid生效，协议字段 pending_corpid。
     """
 
     chain_id: Required[str]
@@ -28,11 +28,11 @@ class GetChainCorpInfoListBody(TypedDict, total=False):
     """获取企业上下游通讯录分组下的企业详情列表的 JSON 业务字段.
 
     Attributes:
-        chain_id: 上下游 ID。
-        group_id: 分组 ID。协议字段为 groupid。
-        need_pending: 是否需要待处理记录。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        chain_id: 上下游id，必填。
+        group_id: 分组id。填写此参数返回指定分组，不填则返回全部分组，协议字段 groupid。
+        need_pending: 是否需要返回未加入的企业。默认不返回。
+        cursor: 开启分页使用，传入返回值next_cursor。
+        limit: >0开启分页功能。
     """
 
     chain_id: Required[str]
@@ -86,8 +86,8 @@ class GetChainGroupBody(TypedDict, total=False):
     """获取上下游通讯录分组的 JSON 业务字段.
 
     Attributes:
-        chain_id: 上下游 ID。
-        group_id: 分组 ID。协议字段为 groupid。
+        chain_id: 上下游id，必填。
+        group_id: 分组id。填写此参数返回指定分组，不填则返回全部分组，协议字段 groupid。
     """
 
     chain_id: Required[str]
@@ -118,9 +118,9 @@ class GetChainUserCustomIdBody(TypedDict, total=False):
     """查询成员自定义id的 JSON 业务字段.
 
     Attributes:
-        chain_id: 上下游 ID。
-        corp_id: 企业 ID。协议字段为 corpid。
-        user_id: 用户 ID。协议字段为 userid。
+        chain_id: 上下游id，必填。
+        corp_id: 已加入企业id，协议字段 corpid，必填。
+        user_id: 成员标识，协议字段 userid，必填。
     """
 
     chain_id: Required[str]
@@ -142,15 +142,15 @@ class ListAppShareInfoBody(TypedDict, total=False):
     """获取应用共享信息的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        business_type: 业务类型。
-        corp_id: 企业 ID。协议字段为 corpid。
-        limit: 每页返回数量上限。
-        cursor: 分页游标。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
+        business_type: 填0则为企业互联/局校互联，填1则表示上下游企业。
+        corp_id: 下级/下游企业corpid，若指定该参数则表示拉取该下级/下游企业的应用共享信息，协议字段 corpid。
+        limit: 返回的最大记录数，整型，最大值100，默认情况或者值为0表示下拉取全量数据，建议分页拉取或者通过指定corpid参数拉取。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
-    business_type: int
+    business_type: BinaryFlag
     corp_id: Annotated[str, Field(alias="corpid")]
     limit: int
     cursor: str
@@ -177,9 +177,9 @@ class RemoveCorpBody(TypedDict, total=False):
     """移除企业的 JSON 业务字段.
 
     Attributes:
-        chain_id: 上下游 ID。
-        corp_id: 企业 ID。协议字段为 corpid。
-        pending_corp_id: 待处理企业 ID。协议字段为 pending_corpid。
+        chain_id: 上下游id，必填。
+        corp_id: 需要移除的下游企业corpid，协议字段 corpid。
+        pending_corp_id: 需要移除的未加入下游企业corpid，corpid和pending_corpid至少填一个，都填corpid生效，协议字段 pending_corpid。
     """
 
     chain_id: Required[str]
@@ -187,21 +187,27 @@ class RemoveCorpBody(TypedDict, total=False):
     pending_corp_id: Annotated[str, Field(alias="pending_corpid")]
 
 
-GetChainCorpinfoBody = GetChainCorpInfoBody
-GetChainCorpinfoListBody = GetChainCorpInfoListBody
-GetChainCorpinfoListResponse = GetChainCorpInfoListResponse
-GetChainCorpinfoResponse = GetChainCorpInfoResponse
-
-
 class GetTokenRequestBody(TypedDict):
     """获取下级或下游企业中已授权应用的调用凭据的请求体.
 
     Attributes:
-        corp_id: 企业 ID，最小长度为 1。协议字段为 corpid。
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        business_type: 业务类型。
+        corp_id: 已授权的下级/下游企业corpid，协议字段 corpid，最短长度 1。
+        agent_id: 企业应用标识，协议字段 agentid。
+        business_type: 填0则为企业互联/局校互联，填1则表示上下游企业，默认0。
     """
 
     corp_id: Annotated[str, Field(alias="corpid", min_length=1)]
     agent_id: Annotated[int, Field(alias="agentid")]
-    business_type: int
+    business_type: BinaryFlag
+
+
+GetChainCorpinfoBody = GetChainCorpInfoBody
+
+
+GetChainCorpinfoListBody = GetChainCorpInfoListBody
+
+
+GetChainCorpinfoListResponse = GetChainCorpInfoListResponse
+
+
+GetChainCorpinfoResponse = GetChainCorpInfoResponse

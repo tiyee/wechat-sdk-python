@@ -29,10 +29,16 @@ class ExportAPI(WorkAPI):
         该接口用于导出部门。
 
         Args:
-            **fields (Unpack[DepartmentBody]): 必填参数为 encoding_aes_key。按 DepartmentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DepartmentBody]): DepartmentBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                encoding_aes_key: 必填。保护通讯录导出文件的密钥，协议字段 encoding_aeskey。
+                block_size: 每块数据的部门数，支持范围[10^4^,10^6^]，默认值为10^6^。
 
         Returns:
             DepartmentResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94852
@@ -56,6 +62,10 @@ class ExportAPI(WorkAPI):
         Returns:
             GetResultResponse: 包含 status、data_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/94854
         """
@@ -72,10 +82,16 @@ class ExportAPI(WorkAPI):
         该接口用于导出成员。
 
         Args:
-            **fields (Unpack[SimpleUserBody]): 必填参数为 encoding_aes_key。按 SimpleUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SimpleUserBody]): SimpleUserBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                encoding_aes_key: 必填。保护通讯录导出文件的密钥，协议字段 encoding_aeskey。
+                block_size: 每块数据的人员数，支持范围[10^4^,10^6^]，默认值为10^6^。
 
         Returns:
             SimpleUserResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94849
@@ -93,10 +109,17 @@ class ExportAPI(WorkAPI):
         该接口用于导出标签成员。
 
         Args:
-            **fields (Unpack[TagUserBody]): 必填参数为 tag_id、encoding_aes_key。按 TagUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[TagUserBody]): TagUserBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                tag_id: 必填。需要导出的标签，协议字段 tagid。
+                encoding_aes_key: 必填。保护通讯录导出文件的密钥，协议字段 encoding_aeskey。
+                block_size: 每块数据的人员数和部门数之和，支持范围[10^4^,10^6^]，默认值为10^6^。
 
         Returns:
             TagUserResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94853
@@ -114,10 +137,16 @@ class ExportAPI(WorkAPI):
         该接口用于导出成员详情。
 
         Args:
-            **fields (Unpack[UserBody]): 必填参数为 encoding_aes_key。按 UserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UserBody]): UserBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                encoding_aes_key: 必填。保护通讯录导出文件的密钥，协议字段 encoding_aeskey。
+                block_size: 每块数据的人员数，支持范围[10^4^,10^6^]，默认值为10^6^。
 
         Returns:
             UserResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94851

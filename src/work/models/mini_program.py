@@ -30,8 +30,8 @@ class TransferSessionBody(TypedDict, total=False):
     """获取下级/下游企业小程序session的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
-        session_key: 会话密钥。
+        user_id: 成员标识，协议字段 userid，必填。
+        session_key: 用 code2Session 获取的上级或上游企业会话密钥，最多 64 字节，必填。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]

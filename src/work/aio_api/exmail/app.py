@@ -25,11 +25,27 @@ class AppAPI(WorkAPI):
 
         该接口用于发送普通邮件。
 
+        to 中的 emails 和 userids 至少提供一项。
+
         Args:
-            **fields (Unpack[ComposeSendBody]): 必填参数为 to、subject、content。按 ComposeSendBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ComposeSendBody]): ComposeSendBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                to: 必填。收件人，to.emails 和 to.userids 至少传一个。可传 emails、userids。
+                subject: 必填。邮件主题。
+                content: 必填。邮件正文，格式由 content_type 指定。
+                cc: 抄送。可传 emails、userids。
+                bcc: 密送。可传 emails、userids。
+                attachment_list: 附件相关。每项须含 file_name、content。
+                enable_id_trans: 第三方应用可传 1 转译主题、正文和附件名中的 ID，默认 0。
+                meeting: 邮件附带的会议资料。须含 meeting_admins。
+                schedule: 邮件附带的日程资料。可传 method、location、start_time 等。
+                content_type: 正文格式，"html" 为 HTML（默认），"text" 为纯文本。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97445
@@ -52,6 +68,10 @@ class AppAPI(WorkAPI):
         Returns:
             GetEmailAliasResponse: 包含 email、alias_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/97991
         """
@@ -70,10 +90,18 @@ class AppAPI(WorkAPI):
         该接口用于获取收件箱邮件列表。
 
         Args:
-            **fields (Unpack[GetMailListBody]): 必填参数为 begin_time、end_time。按 GetMailListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetMailListBody]): GetMailListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                begin_time: 必填。开始时间，unix时间戳。
+                end_time: 必填。结束时间，unix时间戳。
+                cursor: 上一次调用时返回的next_cursor，第一次拉取可以不填。
+                limit: 期望请求的数据量，默认值为100，最大值为1000。
 
         Returns:
             GetMailListResponse: 包含 next_cursor、has_more、mail_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97369
@@ -91,10 +119,15 @@ class AppAPI(WorkAPI):
         该接口用于获取邮件内容。
 
         Args:
-            **fields (Unpack[ReadMailBody]): 必填参数为 mail_id。按 ReadMailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReadMailBody]): ReadMailBody 定义的关键字参数。
+                mail_id: 必填。邮件id。
 
         Returns:
             ReadMailResponse: 包含 mail_data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97979
@@ -114,10 +147,15 @@ class AppAPI(WorkAPI):
         该接口用于更新应用邮箱账号。
 
         Args:
-            **fields (Unpack[UpdateEmailAliasBody]): 必填参数为 new_email。按 UpdateEmailAliasBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateEmailAliasBody]): UpdateEmailAliasBody 定义的关键字参数。
+                new_email: 必填。修改后的应用邮箱账号。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97373

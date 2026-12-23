@@ -3,7 +3,7 @@
 
 from typing_extensions import Unpack
 
-from ....core.models import AccessTokenResponse, JSONValue, StatusResponse
+from ....core.models import AccessTokenResponse, BinaryFlag, JSONValue, StatusResponse
 from ....core.request import renamed_keywords, validate_request
 from ....core.responses import response_parser
 from ...models.corp_group.corp import (
@@ -35,10 +35,18 @@ class CorpAPI(WorkAPI):
         该接口用于获取企业上下游通讯录下的企业信息。
 
         Args:
-            **fields (Unpack[GetChainCorpInfoBody]): 必填参数为 chain_id。按 GetChainCorpInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetChainCorpInfoBody]): GetChainCorpInfoBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                chain_id: 必填。上下游id。
+                corp_id: 已加入企业id，协议字段 corpid。
+                pending_corp_id: 待加入企业id（corpid和pending_corpid至少填一个，同时填corpid生效，
+                    协议字段 pending_corpid。
 
         Returns:
             GetChainCorpInfoResponse: 包含 corp_name、qualification_status、custom_id、group_id 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95820
@@ -58,10 +66,19 @@ class CorpAPI(WorkAPI):
         该接口用于获取企业上下游通讯录分组下的企业详情列表。
 
         Args:
-            **fields (Unpack[GetChainCorpInfoListBody]): 必填参数为 chain_id。按 GetChainCorpInfoListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetChainCorpInfoListBody]): GetChainCorpInfoListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                chain_id: 必填。上下游id。
+                group_id: 分组id。填写此参数返回指定分组，不填则返回全部分组，协议字段 groupid。
+                need_pending: 是否需要返回未加入的企业。默认不返回。
+                cursor: 开启分页使用，传入返回值next_cursor。
+                limit: >0开启分页功能。
 
         Returns:
             GetChainCorpInfoListResponse: 包含 has_more、next_cursor、group_corps。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95820
@@ -81,10 +98,16 @@ class CorpAPI(WorkAPI):
         该接口用于获取上下游通讯录分组。
 
         Args:
-            **fields (Unpack[GetChainGroupBody]): 必填参数为 chain_id。按 GetChainGroupBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetChainGroupBody]): GetChainGroupBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                chain_id: 必填。上下游id。
+                group_id: 分组id。填写此参数返回指定分组，不填则返回全部分组，协议字段 groupid。
 
         Returns:
             GetChainGroupResponse: 包含 groups。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95820
@@ -104,6 +127,9 @@ class CorpAPI(WorkAPI):
         Returns:
             GetChainListResponse: 包含 chains。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95820
         """
@@ -121,10 +147,17 @@ class CorpAPI(WorkAPI):
         该接口用于查询成员自定义id。
 
         Args:
-            **fields (Unpack[GetChainUserCustomIdBody]): 必填参数为 chain_id、corp_id、user_id。按 GetChainUserCustomIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetChainUserCustomIdBody]): GetChainUserCustomIdBody 定义的关键字参数。
+                chain_id: 必填。上下游id。
+                corp_id: 必填。已加入企业id，协议字段 corpid。
+                user_id: 必填。成员标识，协议字段 userid。
 
         Returns:
             GetChainUserCustomIdResponse: 包含 user_custom_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97441
@@ -143,7 +176,7 @@ class CorpAPI(WorkAPI):
         *,
         corp_id: str,
         agent_id: int,
-        business_type: int = 0,
+        business_type: BinaryFlag = 0,
         **fields: JSONValue,
     ) -> AccessTokenResponse:
         """接口英文名：gettoken.
@@ -153,11 +186,15 @@ class CorpAPI(WorkAPI):
         Args:
             corp_id (str): 已授权的下级或下游企业 ID。
             agent_id (int): 目标企业应用 ID。
-            business_type (int): 0 表示企业互联或局校互联，1 表示上下游企业。
+            business_type (BinaryFlag): 0 表示企业互联或局校互联，1 表示上下游企业。
             **fields (JSONValue): 传给微信的额外请求体字段，键使用协议字段名。
 
         Returns:
             AccessTokenResponse: 包含 access_token 和有效秒数。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93359
@@ -186,10 +223,19 @@ class CorpAPI(WorkAPI):
         该接口用于获取应用共享信息。
 
         Args:
-            **fields (Unpack[ListAppShareInfoBody]): 必填参数为 agent_id。按 ListAppShareInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListAppShareInfoBody]): ListAppShareInfoBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                agent_id: 必填。企业应用标识，协议字段 agentid。
+                business_type: 填0则为企业互联/局校互联，填1则表示上下游企业。
+                corp_id: 下级/下游企业corpid，若指定该参数则表示拉取该下级/下游企业的应用共享信息，协议字段 corpid。
+                limit: 返回的最大记录数，整型，最大值100，默认情况或者值为0表示下拉取全量数据，建议分页拉取或者通过指定corpid参数拉取。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
 
         Returns:
             ListAppShareInfoResponse: 包含 ending、corp_list、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93403
@@ -207,10 +253,18 @@ class CorpAPI(WorkAPI):
         该接口用于移除企业。
 
         Args:
-            **fields (Unpack[RemoveCorpBody]): 必填参数为 chain_id。按 RemoveCorpBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[RemoveCorpBody]): RemoveCorpBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                chain_id: 必填。上下游id。
+                corp_id: 需要移除的下游企业corpid，协议字段 corpid。
+                pending_corp_id: 需要移除的未加入下游企业corpid，corpid和pending_corpid至少填一个，
+                    都填corpid生效，协议字段 pending_corpid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95822

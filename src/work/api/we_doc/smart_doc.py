@@ -47,10 +47,17 @@ class SmartDocAPI(WorkAPI):
         该接口用于添加内容块。
 
         Args:
-            **fields (Unpack[AddBlocksBody]): 必填参数为 doc_id、page_id、blocks。按 AddBlocksBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBlocksBody]): AddBlocksBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，可通过 接口创建，协议字段 docid。
+                page_id: 必填。页面的id。
+                blocks: 必填。需要添加的 Block 列表。每项可传 id、type、title 等。
 
         Returns:
             AddBlocksResponse: 包含 blocks。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101623
@@ -68,10 +75,16 @@ class SmartDocAPI(WorkAPI):
         该接口用于添加页面。
 
         Args:
-            **fields (Unpack[AddPageBody]): 必填参数为 doc_id、info。按 AddPageBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddPageBody]): AddPageBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，可通过 接口创建，协议字段 docid。
+                info: 必填。需要添加的页面信息。可传 page_id、title、parent_id 等。
 
         Returns:
             AddPageResponse: 包含 info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101620
@@ -91,10 +104,16 @@ class SmartDocAPI(WorkAPI):
         该接口用于添加数据表。
 
         Args:
-            **fields (Unpack[AddSmartSheetBody]): 必填参数为 doc_id、info。按 AddSmartSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddSmartSheetBody]): AddSmartSheetBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                info: 必填。数据表信息。可传 block_id、title、after_id。
 
         Returns:
             AddSmartSheetResponse: 包含 info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101629
@@ -112,10 +131,15 @@ class SmartDocAPI(WorkAPI):
         该接口用于取消发布智能文档。
 
         Args:
-            **fields (Unpack[CancelPublishBody]): 必填参数为 doc_id。按 CancelPublishBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CancelPublishBody]): CancelPublishBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101617
@@ -133,10 +157,17 @@ class SmartDocAPI(WorkAPI):
         该接口用于删除内容块。
 
         Args:
-            **fields (Unpack[DeleteBlocksBody]): 必填参数为 doc_id、page_id、ids。按 DeleteBlocksBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteBlocksBody]): DeleteBlocksBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                page_id: 必填。页面的id。
+                ids: 必填。需要删除的 Block ID 列表。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101625
@@ -154,10 +185,16 @@ class SmartDocAPI(WorkAPI):
         该接口用于删除页面。
 
         Args:
-            **fields (Unpack[DeletePageBody]): 必填参数为 doc_id、page_id。按 DeletePageBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeletePageBody]): DeletePageBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                page_id: 必填。要删除的页面 ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101622
@@ -177,10 +214,16 @@ class SmartDocAPI(WorkAPI):
         该接口用于删除数据表。
 
         Args:
-            **fields (Unpack[DeleteSmartSheetBody]): 必填参数为 doc_id、block_id。按 DeleteSmartSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteSmartSheetBody]): DeleteSmartSheetBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                block_id: 必填。要删除的数据表 Block ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101630
@@ -198,10 +241,18 @@ class SmartDocAPI(WorkAPI):
         该接口用于提交导出任务。
 
         Args:
-            **fields (Unpack[ExportTaskBody]): 必填参数为 doc_id、content_type。按 ExportTaskBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ExportTaskBody]): ExportTaskBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                content_type: 必填。期望返回的内容格式类型：`1`-Markdown 格式（目前仅支持此格式）。
+                url: 目标资源地址。
+                page_id: 指定要导出的 Page ID。若提供，则仅导出该 Page 及其所有子 Block 的内容；若不提供，则导出整个文档。
 
         Returns:
             ExportTaskResponse: 包含 task_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101627
@@ -221,10 +272,19 @@ class SmartDocAPI(WorkAPI):
         该接口用于获取内容块列表。
 
         Args:
-            **fields (Unpack[GetBlockListBody]): 必填参数为 doc_id、page_id。按 GetBlockListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBlockListBody]): GetBlockListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                page_id: 必填。页面的 id。
+                ids: 需要获取的 Block ID 列表。
+                start: 分批起始点，最小为0。
+                limit: 分批大小，最大为200，默认为200。
 
         Returns:
             GetBlockListResponse: 包含 blocks、has_more、next_start。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101626
@@ -244,10 +304,15 @@ class SmartDocAPI(WorkAPI):
         该接口用于查询任务结果。
 
         Args:
-            **fields (Unpack[GetExportResultBody]): 必填参数为 task_id。按 GetExportResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetExportResultBody]): GetExportResultBody 定义的关键字参数。
+                task_id: 必填。异步任务 ID，用于调用 接口轮询任务状态与结果。
 
         Returns:
             GetExportResultResponse: 包含 task_done、content。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101627
@@ -267,10 +332,15 @@ class SmartDocAPI(WorkAPI):
         该接口用于获取页面结构。
 
         Args:
-            **fields (Unpack[GetPageHierarchyBody]): 必填参数为 doc_id。按 GetPageHierarchyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetPageHierarchyBody]): GetPageHierarchyBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，可通过 接口创建，协议字段 docid。
 
         Returns:
             GetPageHierarchyResponse: 包含 pages。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101619
@@ -290,10 +360,15 @@ class SmartDocAPI(WorkAPI):
         该接口用于获取数据源。
 
         Args:
-            **fields (Unpack[GetSmartSheetInfoBody]): 必填参数为 doc_id。按 GetSmartSheetInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetSmartSheetInfoBody]): GetSmartSheetInfoBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，可通过 接口创建，协议字段 docid。
 
         Returns:
             GetSmartSheetInfoResponse: 包含 ss_doc_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101628
@@ -311,10 +386,17 @@ class SmartDocAPI(WorkAPI):
         该接口用于发布智能文档。
 
         Args:
-            **fields (Unpack[PublishBody]): 必填参数为 doc_id。按 PublishBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[PublishBody]): PublishBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。智能文档的文档 id，可通过 接口创建，协议字段 docid。
+                publish_range: 发布可见范围。1：企业内可见；3：企业内外可见；4：指定成员可见。不传时默认为1（企业内可见）。
+                auth_list: 指定可见成员列表，`publish_range`为4时必填。每项须含 type。
 
         Returns:
             PublishResponse: 包含 share_code、publish_url、version、publish_time 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101616
@@ -332,10 +414,17 @@ class SmartDocAPI(WorkAPI):
         该接口用于修改发布页可查看范围。
 
         Args:
-            **fields (Unpack[PublishSettingBody]): 必填参数为 doc_id。按 PublishSettingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[PublishSettingBody]): PublishSettingBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                publish_range: 发布可见范围。1：企业内可见；3：企业内外可见；4：指定成员可见。
+                auth_list: 指定可见成员列表，`publish_range`为4时必填。每项须含 type。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101618
@@ -353,10 +442,17 @@ class SmartDocAPI(WorkAPI):
         该接口用于更新内容块。
 
         Args:
-            **fields (Unpack[UpdateBlocksBody]): 必填参数为 doc_id、page_id、blocks。按 UpdateBlocksBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBlocksBody]): UpdateBlocksBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                page_id: 必填。页面的id。
+                blocks: 必填。需要更新的 Block 列表。每项可传 id、type、title 等。
 
         Returns:
             UpdateBlocksResponse: 包含 blocks。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101624
@@ -374,10 +470,16 @@ class SmartDocAPI(WorkAPI):
         该接口用于更新页面。
 
         Args:
-            **fields (Unpack[UpdatePageBody]): 必填参数为 doc_id、info。按 UpdatePageBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdatePageBody]): UpdatePageBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                info: 必填。需要更新的页面信息。可传 page_id、title、parent_id 等。
 
         Returns:
             UpdatePageResponse: 包含 info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101621
@@ -397,10 +499,16 @@ class SmartDocAPI(WorkAPI):
         该接口用于更新数据表。
 
         Args:
-            **fields (Unpack[UpdateSmartSheetBody]): 必填参数为 doc_id、info。按 UpdateSmartSheetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateSmartSheetBody]): UpdateSmartSheetBody 定义的关键字参数。
+                doc_id: 必填。智能文档的文档 id，协议字段 docid。
+                info: 必填。数据表信息。可传 block_id、title、after_id。
 
         Returns:
             UpdateSmartSheetResponse: 包含 info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101631

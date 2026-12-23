@@ -12,7 +12,7 @@ class GetTfaInfoBody(TypedDict, total=False):
     """获取用户二次验证信息的 JSON 业务字段.
 
     Attributes:
-        code: 错误码。
+        code: 用户进入二次验证页面时，企业微信颁发的code`每次成员授权带上的code将不一样，code只能使用一次，5分钟未被使用自动过期`，必填。
     """
 
     code: Required[str]
@@ -37,7 +37,7 @@ class GetUserDetailBody(TypedDict, total=False):
     """获取访问用户敏感信息的 JSON 业务字段.
 
     Attributes:
-        user_ticket: 用户票据。
+        user_ticket: 成员票据，必填。
     """
 
     user_ticket: Required[str]
@@ -108,5 +108,9 @@ class GetUserInfoResponse(StatusResponse):
 
 
 GetuserdetailBody = GetUserDetailBody
+
+
 GetuserdetailResponse = GetUserDetailResponse
+
+
 GetuserinfoResponse = GetUserInfoResponse

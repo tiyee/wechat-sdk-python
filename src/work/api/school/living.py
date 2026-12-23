@@ -34,6 +34,10 @@ class LivingAPI(WorkAPI):
         Returns:
             GetLivingInfoResponse: 包含 living_info。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/93740
         """
@@ -52,10 +56,16 @@ class LivingAPI(WorkAPI):
         该接口用于获取未观看直播统计。
 
         Args:
-            **fields (Unpack[GetUnwatchStatBody]): 必填参数为 living_id。按 GetUnwatchStatBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUnwatchStatBody]): GetUnwatchStatBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                living_id: 必填。直播id，协议字段 livingid。
+                next_key: 上一次调用时返回的next_key，初次调用可以填"0"。
 
         Returns:
             GetUnwatchStatResponse: 包含 ending、next_key、stat_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93742
@@ -75,10 +85,16 @@ class LivingAPI(WorkAPI):
         该接口用于获取未观看直播统计V2。
 
         Args:
-            **fields (Unpack[GetUnwatchStatV2Body]): 必填参数为 living_id。按 GetUnwatchStatV2Body 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUnwatchStatV2Body]): GetUnwatchStatV2Body 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                living_id: 必填。直播id，协议字段 livingid。
+                next_cursor: 上一次调用时返回的next_cursor，初次调用可以填"0"。
 
         Returns:
             GetUnwatchStatV2Response: 包含 has_more、next_cursor、stat_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95795
@@ -98,10 +114,16 @@ class LivingAPI(WorkAPI):
         该接口用于获取观看直播统计。
 
         Args:
-            **fields (Unpack[GetWatchStatBody]): 必填参数为 living_id。按 GetWatchStatBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetWatchStatBody]): GetWatchStatBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                living_id: 必填。直播的id，协议字段 livingid。
+                next_key: 上一次调用时返回的next_key，初次调用可以填"0"。
 
         Returns:
             GetWatchStatResponse: 包含 ending、next_key、stat_infoes。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93741
@@ -121,10 +143,16 @@ class LivingAPI(WorkAPI):
         该接口用于获取观看直播统计V2。
 
         Args:
-            **fields (Unpack[GetWatchStatV2Body]): 必填参数为 living_id。按 GetWatchStatV2Body 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetWatchStatV2Body]): GetWatchStatV2Body 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                living_id: 必填。直播的id，协议字段 livingid。
+                next_cursor: 上一次调用时返回的next_cursor，初次调用可以填"0"。
 
         Returns:
             GetWatchStatV2Response: 包含 has_more、next_cursor、stat_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95793

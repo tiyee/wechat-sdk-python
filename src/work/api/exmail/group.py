@@ -27,10 +27,24 @@ class GroupAPI(WorkAPI):
         该接口用于创建邮件群组。
 
         Args:
-            **fields (Unpack[CreateBody]): 必填参数为 group_id、group_name。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateBody]): CreateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                group_id: 必填。邮件群组ID，邮箱格式，协议字段 groupid。
+                group_name: 必填。邮件群组名称，不能与其他群组重名，长度限定200字节，协议字段 groupname。
+                email_list: 邮件组包含的邮箱地址。可传 list。
+                tag_list: 邮件群组包含的标签 ID。可传 list。
+                department_list: 邮件群组包含的部门 ID。可传 list。
+                group_list: 群组内包含的群组邮箱。可传 list。
+                allow_type: 群组使用权限，0 企业成员，1 任何人，2 组内成员，3 自定义成员。
+                allow_email_list: 允许使用群组群发的成员邮箱地址，读取成员的字段，协议字段 allow_emaillist。可传 list。
+                allow_department_list: 允许使用群组群发的部门ID，协议字段 allow_departmentlist。可传 list。
+                allow_tag_list: 允许使用群组群发的标签ID，协议字段 allow_taglist。可传 list。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95510
@@ -48,10 +62,15 @@ class GroupAPI(WorkAPI):
         该接口用于删除邮件群组。
 
         Args:
-            **fields (Unpack[DeleteBody]): 必填参数为 group_id。按 DeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteBody]): DeleteBody 定义的关键字参数。
+                group_id: 必填。邮件群组ID，邮箱格式，协议字段 groupid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97996
@@ -74,6 +93,10 @@ class GroupAPI(WorkAPI):
 
         Returns:
             GetResponse: 包含 group_id、group_name、email_list、tag_list 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97997
@@ -98,6 +121,10 @@ class GroupAPI(WorkAPI):
         Returns:
             SearchResponse: 包含 count、groups。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/97998
         """
@@ -114,10 +141,28 @@ class GroupAPI(WorkAPI):
         该接口用于更新邮件群组。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 group_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                group_id: 必填。邮件群组ID，邮箱格式，协议字段 groupid。
+                group_name: 邮件群组名称，不能与其他群组重名，长度限定200字节，协议字段 groupname。
+                email_list: 群组内成员邮箱地址，读取成员的字段，不传则不变，传空则清空。
+                    成员由email_list，group_list，department_list，tag_list共同组成，不允许全部清空。
+                    可传 list。
+                tag_list: 群组内包含的，不传则不变，传空为清空。可传 list。
+                department_list: 群组内包含的，不传则不变，传空为清空。可传 list。
+                group_list: 群组内包含的群组邮箱ID，不传则不变，传空为清空。可传 list。
+                allow_type: 群组使用权限，0 企业成员，1 任何人，2 组内成员，3 自定义成员。
+                allow_email_list: 允许使用群组群发的成员邮箱地址，不传则不变，传空为清空，协议字段 allow_emaillist。
+                    可传 list。
+                allow_department_list: 允许使用群组群发的部门ID，不传则不变，传空为清空，
+                    协议字段 allow_departmentlist。可传 list。
+                allow_tag_list: 允许使用群组群发的标签ID，不传则不变，传空为清空，协议字段 allow_taglist。可传 list。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97995

@@ -1,12 +1,12 @@
 """企业微信服务商的数据模型."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
 from ....core.models import AccessTokenResponse as AccessTokenResponse
-from ....core.models import JSONObject, JSONValue
+from ....core.models import BinaryFlag, IntOption, JSONObject, JSONValue, RequestFields
 from ....core.models import StatusResponse as StatusResponse
 from ..credentials import (
     ProviderTokenResponse as ProviderTokenResponse,
@@ -16,12 +16,24 @@ from ..credentials import (
 )
 
 
+class SessionInfo(RequestFields, total=False):
+    """第三方应用授权配置.
+
+    Attributes:
+        appid: 授权的应用标识列表。
+        auth_type: 授权类型。
+    """
+
+    appid: list[int]
+    auth_type: int
+
+
 class AddDeviceBody(TypedDict, total=False):
     """添加设备实例的 JSON 业务字段.
 
     Attributes:
-        model_id: 设备型号 ID。
-        device_sn: 设备序列号。
+        model_id: 设备的型号id，在服务商管理端添加设备型号之后，可以查看型号id，必填。
+        device_sn: 硬件序列号，只能包含数字和大小写字母，长度最大为128字节，不可与之前已导入的相同，必填。
     """
 
     model_id: Required[str]
@@ -42,7 +54,7 @@ class BatchAuthBody(TypedDict, total=False):
     """安装第三方应用的 JSON 业务字段.
 
     Attributes:
-        auth_app: 授权应用。
+        auth_app: 每项为一个待安装的第三方应用授权对象，嵌套键使用协议原名，必填。
     """
 
     auth_app: Required[list[JSONObject]]
@@ -62,7 +74,7 @@ class CorpIdToOpenCorpIdBody(TypedDict, total=False):
     """corpid转换的 JSON 业务字段.
 
     Attributes:
-        corp_id: 企业 ID。协议字段为 corpid。
+        corp_id: 待获取的企业ID，协议字段 corpid，必填。
     """
 
     corp_id: Required[Annotated[str, Field(alias="corpid")]]
@@ -72,7 +84,7 @@ class DelDeviceBody(TypedDict, total=False):
     """删除设备实例的 JSON 业务字段.
 
     Attributes:
-        device_sn: 设备序列号。
+        device_sn: 硬件序列号，只能包含数字和大小写字母，长度最大为128字节，不可与之前已导入的相同，必填。
     """
 
     device_sn: Required[str]
@@ -82,8 +94,8 @@ class FetchDeviceLogBody(TypedDict, total=False):
     """上传设备日志的 JSON 业务字段.
 
     Attributes:
-        device_sn: 设备序列号。
-        hint: 提示信息。
+        device_sn: 硬件序列号，只能包含数字和大小写字母，长度最大为128字节，必填。
+        hint: 提示参数，企业微信后台会将此参数透传给设备，设备可根据此参数来决定要上传哪部分日志，服务商可根据实际业务需求来使用此参数，最长为128字节。
     """
 
     device_sn: Required[str]
@@ -94,9 +106,9 @@ class FinishOpenIdMigrationBody(TypedDict, total=False):
     """代开发应用设置迁移完成的 JSON 业务字段.
 
     Attributes:
-        corp_id: 企业 ID。协议字段为 corpid。
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        open_id_type: 用户标识类型。协议字段为 openid_type。
+        corp_id: 待获取的企业ID，协议字段 corpid，必填。
+        agent_id: 企业应用标识，协议字段 agentid。
+        open_id_type: id类型：1-userid与corpid; 3-external_userid及external_tagid，协议字段 openid_type，必填。
     """
 
     corp_id: Required[Annotated[str, Field(alias="corpid")]]
@@ -118,8 +130,8 @@ class GetAdminListBody(TypedDict, total=False):
     """获取应用的管理员列表的 JSON 业务字段.
 
     Attributes:
-        auth_corp_id: 授权企业 ID。协议字段为 auth_corpid。
-        agent_id: 企业应用 ID。协议字段为 agentid。
+        auth_corp_id: 授权方corpid，协议字段 auth_corpid，必填。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
     """
 
     auth_corp_id: Required[Annotated[str, Field(alias="auth_corpid")]]
@@ -143,16 +155,16 @@ class GetAppQrCodeBody(TypedDict, total=False):
     """获取应用二维码的 JSON 业务字段.
 
     Attributes:
-        app_id: 应用 AppID。协议字段为 appid。
-        state: 状态码。
-        style: 样式。
-        result_type: 结果类型。
+        app_id: 第三方应用id，单应用不需要该参数，多应用旧套件才需要传该参数。若不传默认为1，协议字段 appid。
+        state: state值，用于区分不同的安装渠道，可以填写a-zA-Z0-9，长度不可超过32个字节，默认为空。扫应用带参二维码授权安装后，接口会返回该state值。
+        style: 应用二维码样式。
+        result_type: 结果返回方式，默认为返回二维码图片buffer。1：二维码图片buffer，2：二维码图片url。
     """
 
     app_id: Annotated[int, Field(alias="appid")]
     state: str
     style: int
-    result_type: int
+    result_type: IntOption[Literal[1, 2]]
 
 
 class GetAuthInfoResponse(StatusResponse):
@@ -173,8 +185,8 @@ class GetCustomizedAuthUrlBody(TypedDict, total=False):
     """获取带参授权链接的 JSON 业务字段.
 
     Attributes:
-        state: 状态码。
-        template_id_list: 模板 ID 列表。协议字段为 templateid_list。
+        state: state值，可以填写a-zA-Z0-9，长度不可超过32个字节。当扫带参二维码授权代开发模版时，接口会返回该state值，必填。
+        template_id_list: 代开发自建应用模版ID列表，数量不能超过9个，协议字段 templateid_list，必填。
     """
 
     state: Required[str]
@@ -201,7 +213,7 @@ class GetDeviceAuthInfoBody(TypedDict, total=False):
     """查询设备绑定信息的 JSON 业务字段.
 
     Attributes:
-        device_sn: 设备序列号。
+        device_sn: 硬件序列号，必填。
     """
 
     device_sn: Required[str]
@@ -223,7 +235,7 @@ class GetLoginInfoBody(TypedDict, total=False):
     """获取登录服务商网站的用户信息的 JSON 业务字段.
 
     Attributes:
-        auth_code: 授权码。
+        auth_code: oauth2.0授权企业微信管理员登录产生的code，最长为512字节。只能使用一次，5分钟未被使用自动过期，必填。
     """
 
     auth_code: Required[str]
@@ -260,7 +272,7 @@ class GetOrderBody(TypedDict, total=False):
     """获取订单详情的 JSON 业务字段.
 
     Attributes:
-        order_id: 订单 ID。协议字段为 orderid。
+        order_id: 订单号，协议字段 orderid，必填。
     """
 
     order_id: Required[Annotated[str, Field(alias="orderid")]]
@@ -270,14 +282,14 @@ class GetOrderListBody(TypedDict, total=False):
     """获取订单列表的 JSON 业务字段.
 
     Attributes:
-        start_time: 开始时间。
-        end_time: 结束时间。
-        test_mode: 测试模式。
+        start_time: 起始时间，UNIX时间戳，必填。
+        end_time: 终止时间，UNIX时间戳，必填。
+        test_mode: 指定拉取正式或测试授权的订单。默认值为0，其中 0-正式授权，1-测试授权。
     """
 
     start_time: Required[int]
     end_time: Required[int]
-    test_mode: int
+    test_mode: BinaryFlag
 
 
 class GetOrderListResponse(StatusResponse):
@@ -404,12 +416,12 @@ class GetRegisterCodeBody(TypedDict, total=False):
     """获取注册码的 JSON 业务字段.
 
     Attributes:
-        template_id: 模板 ID。
+        template_id: 推广包ID，最长为128个字节。在“-应用管理-推广二维码”，创建的推广码详情可查看，必填。
         corp_name: 企业名称。
         admin_name: 管理员姓名。
         admin_mobile: 管理员手机号。
-        state: 状态码。
-        follow_user: 跟进成员。
+        state: 用户自定义的状态值。只支持英文字母和数字，最长为128字节。若指定该参数， 接口 及 会相应返回该字段值。
+        follow_user: 跟进人的userid，必须是服务商所在企业的成员。若配置该值，则由该注册码创建的企业，在服务商管理后台，该企业的报备记录会自动标注跟进人员为指定成员。
     """
 
     template_id: Required[str]
@@ -438,7 +450,7 @@ class GetRegisterInfoBody(TypedDict, total=False):
     """查询注册状态的 JSON 业务字段.
 
     Attributes:
-        register_code: 注册码。
+        register_code: 查询的注册码，register_code生成后的查询有效期为24小时。仅支持 或者返回的register_code调用，必填。
     """
 
     register_code: Required[str]
@@ -486,8 +498,8 @@ class ListDeviceBody(TypedDict, total=False):
     """获取设备列表的 JSON 业务字段.
 
     Attributes:
-        offset: 分页偏移量。
-        limit: 每页返回数量上限。
+        offset: 用于分页拉取数据，表示偏移量。
+        limit: 用于分页拉取数据，表示请求的数据条数。
     """
 
     offset: int
@@ -508,9 +520,9 @@ class ProlongTryBody(TypedDict, total=False):
     """延长试用期的 JSON 业务字段.
 
     Attributes:
-        buyer_corp_id: 购买方企业 ID。协议字段为 buyer_corpid。
-        prolong_days: 延长天数。
-        app_id: 应用 AppID。协议字段为 appid。
+        buyer_corp_id: 购买方corpid，协议字段 buyer_corpid，必填。
+        prolong_days: 延长天数，必填。
+        app_id: 仅旧套件需要填此参数，协议字段 appid。
     """
 
     buyer_corp_id: Required[Annotated[str, Field(alias="buyer_corpid")]]
@@ -534,7 +546,7 @@ class ResetSecretNoBody(TypedDict, total=False):
     """重置设备SecretNo的 JSON 业务字段.
 
     Attributes:
-        device_sn: 设备序列号。
+        device_sn: 硬件序列号，只能包含数字和大小写字母，长度最大为128字节，不可与之前已导入的相同，必填。
     """
 
     device_sn: Required[str]
@@ -544,8 +556,8 @@ class SetPrinterSupportStateBody(TypedDict, total=False):
     """设置打印机支持状态的 JSON 业务字段.
 
     Attributes:
-        device_sn: 设备序列号。
-        not_supported_printer: 不支持的打印机。
+        device_sn: 硬件序列号，只能包含数字和大小写字母，长度最大为128字节，不可与之前已导入的相同，必填。
+        not_supported_printer: 是否支持打印机，1：不支持，0：支持，必填。
     """
 
     device_sn: Required[str]
@@ -556,17 +568,17 @@ class SetSchoolConfigBody(TypedDict, total=False):
     """设置企业相关配置的 JSON 业务字段.
 
     Attributes:
-        follow_type: 跟进类型。
-        auto_subscribe: 是否自动订阅。
-        close_hongbao_invite: 是否关闭红包邀请。
-        chat_create_mode: 会话创建方式。
-        manual_edit: 是否手动编辑。
+        follow_type: 是否可以扫码填写资料加入 2：关闭 1：打开。
+        auto_subscribe: 家长是否静默关注，默认为false。
+        close_hongbao_invite: 是否关闭邀请红包，默认为false。
+        chat_create_mode: 班级群创建方式，目前支持“自动创建”或“手动创建”两种方式，取值范围： 0：自动创建，1：手动创建， 默认为0。
+        manual_edit: 是否允许手工编辑通讯录，默认为false。
     """
 
-    follow_type: int
+    follow_type: IntOption[Literal[1, 2]]
     auto_subscribe: bool
     close_hongbao_invite: bool
-    chat_create_mode: int
+    chat_create_mode: BinaryFlag
     manual_edit: bool
 
 
@@ -574,25 +586,19 @@ class SetSessionInfoBody(TypedDict, total=False):
     """设置授权配置的 JSON 业务字段.
 
     Attributes:
-        pre_auth_code: 预授权码。
-        session_info: 会话信息。
+        pre_auth_code: 预授权码，必填。
+        session_info: 本次授权过程中需要用到的会话信息，必填。
     """
 
     pre_auth_code: Required[str]
-    session_info: Required[JSONObject]
-
-
-CorpidToOpencorpidBody = CorpIdToOpenCorpIdBody
-FinishOpenidMigrationBody = FinishOpenIdMigrationBody
-GetAppQrcodeBody = GetAppQrCodeBody
-Getuserinfo3rdResponse = GetUserInfo3rdResponse
+    session_info: Required[SessionInfo]
 
 
 class GetPermanentCodeRequestBody(TypedDict):
     """获取企业永久授权码的请求体.
 
     Attributes:
-        auth_code: 授权码，最小长度为 1。
+        auth_code: ，会在授权成功时附加在redirect_uri中跳转回第三方服务商网站，或通过回调推送给服务商。长度为64至512个字节，最短长度 1。
     """
 
     auth_code: Annotated[str, Field(min_length=1)]
@@ -602,7 +608,19 @@ class GetAppQrCodeRequestBody(GetAppQrCodeBody):
     """获取应用二维码的请求体.
 
     Attributes:
-        suite_id: 第三方应用 ID。
+        suite_id: 第三方应用id（即ww或wx开头的suiteid）。
     """
 
     suite_id: str
+
+
+CorpidToOpencorpidBody = CorpIdToOpenCorpIdBody
+
+
+FinishOpenidMigrationBody = FinishOpenIdMigrationBody
+
+
+GetAppQrcodeBody = GetAppQrCodeBody
+
+
+Getuserinfo3rdResponse = GetUserInfo3rdResponse

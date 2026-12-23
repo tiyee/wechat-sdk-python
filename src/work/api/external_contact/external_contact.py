@@ -134,10 +134,31 @@ class ExternalContactAPI(WorkAPI):
         该接口用于配置客户联系「联系我」方式。
 
         Args:
-            **fields (Unpack[AddContactWayBody]): 必填参数为 type、scene。按 AddContactWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddContactWayBody]): AddContactWayBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                type: 必填。联系方式类型,1-单人, 2-多人。
+                scene: 必填。场景，1-在小程序中联系，2-通过二维码联系。
+                style: 在小程序中联系时使用的控件样式。
+                remark: 联系方式的备注信息，用于助记，不超过30个字符。
+                skip_verify: 外部客户添加时是否无需验证，默认为true。
+                state: 标识客户添加渠道的自定义字符串，最多 30 个字符。
+                user: 使用该联系方式的用户userID列表，在type为1时为必填，且只能有一个。
+                party: 使用该联系方式的部门id列表，只在type为2时有效。
+                is_temp: 是否临时会话模式，true表示使用临时会话模式，默认为false。
+                expires_in: 临时会话二维码有效期，以秒为单位。该参数仅在is_temp为true时有效，默认7天，最多为14天。
+                chat_expires_in: 临时会话有效期，以秒为单位。该参数仅在is_temp为true时有效，默认为添加好友后24小时，最多为14天。
+                union_id: 可进行临时会话的客户unionid，该参数仅在is_temp为true时有效，如不指定则不进行限制，
+                    协议字段 unionid。
+                is_exclusive: 是否开启同一外部企业客户只能添加同一个员工，默认为否，开启后，同一个企业的客户会优先添加到同一个跟进人。
+                mark_source: 是否标记客户添加来源为该应用创建的「联系我」, 默认为true; 仅对「营销获客」应用生效。
+                conclusions: 临时会话结束后自动发送给客户的结束语，仅 is_temp 为 True 时有效。
+                    可传 text、image、link 等。
 
         Returns:
             AddContactWayResponse: 包含 config_id、qr_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92228
@@ -155,10 +176,19 @@ class ExternalContactAPI(WorkAPI):
         该接口用于添加企业客户或班级标签。
 
         Args:
-            **fields (Unpack[AddCorpTagBody]): 按 AddCorpTagBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddCorpTagBody]): AddCorpTagBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                group_id: 标签组id。
+                group_name: 标签组名称，最长为30个字符。
+                order: 标签组次序值。order值大的排序靠前。有效的值范围是[0, 2^32)。
+                tag: 客户标签信息。每项须含 name。
+                agent_id: 企业应用标识，协议字段 agentid。
 
         Returns:
             AddCorpTagResponse: 包含 tag_group。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92305
@@ -178,10 +208,16 @@ class ExternalContactAPI(WorkAPI):
         该接口用于添加规则配置。
 
         Args:
-            **fields (Unpack[AddFollowRuleBody]): 必填参数为 external_subscriber_range、user_range。按 AddFollowRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddFollowRuleBody]): AddFollowRuleBody 定义的关键字参数。
+                external_subscriber_range: 必填。适用规则的家长范围对象，按协议原名填写。
+                user_range: 必填。允许家长添加好友的教师范围对象，按协议原名填写。
 
         Returns:
             AddFollowRuleResponse: 包含 rule_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92289
@@ -201,10 +237,19 @@ class ExternalContactAPI(WorkAPI):
         该接口用于新建敏感词规则。
 
         Args:
-            **fields (Unpack[AddInterceptRuleBody]): 必填参数为 rule_name、word_list、intercept_type、applicable_range。按 AddInterceptRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddInterceptRuleBody]): AddInterceptRuleBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                rule_name: 必填。规则名称，长度1~20个utf8字符。
+                word_list: 必填。敏感词列表，敏感词长度1~32个utf8字符，列表大小不能超过300个。
+                intercept_type: 必填。拦截方式，1:警告并拦截发送；2:仅发警告。
+                applicable_range: 必填。需要执行拦截规则的成员和部门。可传 user_list、department_list。
+                semantics_list: 额外的拦截语义规则，1：手机号、2：邮箱地址、3：红包。
 
         Returns:
             AddInterceptRuleResponse: 包含 rule_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95097
@@ -223,11 +268,22 @@ class ExternalContactAPI(WorkAPI):
 
         该接口用于创建发表任务。
 
+        text 和 attachments 至少提供一项。
+
         Args:
-            **fields (Unpack[AddMomentTaskBody]): 按 AddMomentTaskBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddMomentTaskBody]): AddMomentTaskBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                text: 朋友圈正文，与 attachments 至少提供一项。须含 content。
+                attachments: 与 text 至少提供一项。可选择最多 9 张图片、1 个视频或 1 个链接，类型不能混用。
+                    每项可传 msgtype、image、link 等。
+                visible_range: 指定的发表范围；若未指定，则表示执行者为应用可见范围内所有成员。
+                    可传 sender_list、external_contact_list。
 
         Returns:
             AddMomentTaskResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95094
@@ -248,11 +304,27 @@ class ExternalContactAPI(WorkAPI):
 
         该接口用于创建企业群发。
 
+        text 和 attachments 至少提供一项。
+
         Args:
-            **fields (Unpack[AddMsgTemplateBody]): 按 AddMsgTemplateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddMsgTemplateBody]): AddMsgTemplateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                chat_type: 群发任务的类型，默认为single，表示发送给客户，group表示发送给客户群。
+                external_user_id: 客户的externaluserid列表，仅在chat_type为single时有效，
+                    最多可一次指定1万个客户，协议字段 external_userid。
+                chat_id_list: 客户群id列表，仅在chat_type为group时有效，最多可一次指定2000个客户群。
+                    指定群id之后，收到任务的群主无须再选择客户群，仅对4.1.10及以上版本的企业微信终端生效。
+                tag_filter: 接收客户的标签筛选条件。可传 group_list。
+                sender: 发送企业群发消息的成员userid，当类型为发送给客户群时必填。
+                allow_select: 是否允许成员在待发送客户列表中重新进行选择，默认为false，仅支持客户群发场景。
+                text: 群发正文，与 attachments 至少提供一项。须含 content。
+                attachments: 群发附件，最多 9 个，与 text 至少提供一项。每项可传 msgtype、image、link 等。
 
         Returns:
             AddMsgTemplateResponse: 包含 fail_list、msg_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92135
@@ -274,10 +346,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于批量导入家长。
 
         Args:
-            **fields (Unpack[AddPendingSubsciberBody]): 必填参数为 pending_info。按 AddPendingSubsciberBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddPendingSubsciberBody]): AddPendingSubsciberBody 定义的关键字参数。
+                pending_info: 必填。每项为一名待导入家长的资料对象，按协议原名填写，每次最多 1000 项。
 
         Returns:
             AddPendingSubsciberResponse: 包含 fail_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92310
@@ -297,10 +374,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于创建商品图册。
 
         Args:
-            **fields (Unpack[AddProductAlbumBody]): 必填参数为 description、price、attachments。按 AddProductAlbumBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddProductAlbumBody]): AddProductAlbumBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                description: 必填。商品的名称、特色等;不超过300个字。
+                price: 必填。商品的价格，单位为分；最大不超过5万元。
+                attachments: 必填。附件类型，仅支持image，最多不超过9个附件。每项可传 type、image。
+                product_sn: 商品编码；不超过128个字节；只能输入数字和字母。
 
         Returns:
             AddProductAlbumResponse: 包含 product_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95096
@@ -320,10 +405,19 @@ class ExternalContactAPI(WorkAPI):
         该接口用于为指定规则组创建企业客户标签。
 
         Args:
-            **fields (Unpack[AddStrategyTagBody]): 必填参数为 strategy_id。按 AddStrategyTagBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddStrategyTagBody]): AddStrategyTagBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                strategy_id: 必填。规则组id。
+                group_id: 要查询的标签组id，返回该标签组以及其下的所有标签信息。
+                group_name: 标签组名称，最长为30个字符。
+                order: 标签组次序值。order值大的排序靠前。有效的值范围是[0, 2^32)。
+                tag: 客户标签信息。每项须含 name。
 
         Returns:
             AddStrategyTagResponse: 包含 tag_group。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94882
@@ -343,10 +437,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于手机号转外部联系人ID。
 
         Args:
-            **fields (Unpack[BatchToExternalUserIdBody]): 必填参数为 mobiles。按 BatchToExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchToExternalUserIdBody]): BatchToExternalUserIdBody 定义的关键字参数。
+                mobiles: 必填。家长手机号列表，最多支持100个。
 
         Returns:
             BatchToExternalUserIdResponse: 包含 success_list、fail_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92506
@@ -366,10 +465,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于停止企业群发。
 
         Args:
-            **fields (Unpack[CancelGroupMsgSendBody]): 必填参数为 msg_id。按 CancelGroupMsgSendBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CancelGroupMsgSendBody]): CancelGroupMsgSendBody 定义的关键字参数。
+                msg_id: 必填。群发消息的id，通过接口返回，协议字段 msgid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97611
@@ -389,10 +493,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于停止发表企业朋友圈。
 
         Args:
-            **fields (Unpack[CancelMomentTaskBody]): 必填参数为 moment_id。按 CancelMomentTaskBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CancelMomentTaskBody]): CancelMomentTaskBody 定义的关键字参数。
+                moment_id: 必填。朋友圈id，可通过接口获取朋友圈企业发表的列表。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97612
@@ -412,10 +521,16 @@ class ExternalContactAPI(WorkAPI):
         该接口用于检查用户是否配置了客户联系功能使用权限。
 
         Args:
-            **fields (Unpack[CheckFollowUserBody]): 按 CheckFollowUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CheckFollowUserBody]): CheckFollowUserBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 成员标识，协议字段 userid。
+                party_id: 部门id，协议字段 partyid。
 
         Returns:
             CheckFollowUserResponse: 包含 authorized、unauthorized。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96312
@@ -433,10 +548,16 @@ class ExternalContactAPI(WorkAPI):
         该接口用于结束临时会话。
 
         Args:
-            **fields (Unpack[CloseTempChatBody]): 必填参数为 user_id、external_user_id。按 CloseTempChatBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CloseTempChatBody]): CloseTempChatBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
+                external_user_id: 必填。客户的外部联系人userid，协议字段 external_userid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92228
@@ -456,10 +577,16 @@ class ExternalContactAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[ContactListBody]): 按 ContactListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ContactListBody]): ContactListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，整型，默认为1000。
 
         Returns:
             ContactListResponse: 包含 info_list、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99434
@@ -480,10 +607,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于外部联系人openid转换。
 
         Args:
-            **fields (Unpack[ConvertToOpenIdBody]): 必填参数为 external_user_id。按 ConvertToOpenIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ConvertToOpenIdBody]): ConvertToOpenIdBody 定义的关键字参数。
+                external_user_id: 必填。外部联系人的userid，注意不是企业成员的账号，协议字段 external_userid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92323
@@ -503,6 +635,9 @@ class ExternalContactAPI(WorkAPI):
         Returns:
             CustomerAcquisitionQuotaResponse: 包含 total、balance、quota_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/97375
         """
@@ -518,10 +653,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于删除企业已配置的「联系我」方式。
 
         Args:
-            **fields (Unpack[DelContactWayBody]): 必填参数为 config_id。按 DelContactWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelContactWayBody]): DelContactWayBody 定义的关键字参数。
+                config_id: 必填。新增联系方式的配置id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92228
@@ -538,11 +678,20 @@ class ExternalContactAPI(WorkAPI):
 
         该接口用于删除企业客户或班级标签。
 
+        tag_id 和 group_id 至少提供一项。
+
         Args:
-            **fields (Unpack[DelCorpTagBody]): 按 DelCorpTagBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelCorpTagBody]): DelCorpTagBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                tag_id: 要查询的标签id，如果不填则获取该学校的所有班级标签，目前暂不支持标签组id。
+                group_id: 标签组id。
+                agent_id: 企业应用标识，协议字段 agentid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92305
@@ -562,10 +711,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于删除规则配置。
 
         Args:
-            **fields (Unpack[DelFollowRuleBody]): 必填参数为 rule_id。按 DelFollowRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelFollowRuleBody]): DelFollowRuleBody 定义的关键字参数。
+                rule_id: 必填。规则id，从1开始自增。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92289
@@ -585,10 +739,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于删除敏感词规则。
 
         Args:
-            **fields (Unpack[DelInterceptRuleBody]): 必填参数为 rule_id。按 DelInterceptRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelInterceptRuleBody]): DelInterceptRuleBody 定义的关键字参数。
+                rule_id: 必填。规则id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95097
@@ -608,10 +767,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于批量删除家长。
 
         Args:
-            **fields (Unpack[DelPendingSubsciberBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+            **fields (Unpack[DelPendingSubsciberBody]): DelPendingSubsciberBody 定义的关键字参数。
+                pending_info: 必填。需要导入的信息，最多支持一次导入1000条。每项须含 student_name、mobile。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92310
@@ -628,11 +792,19 @@ class ExternalContactAPI(WorkAPI):
 
         该接口用于删除指定规则组下的企业客户标签。
 
+        tag_id 和 group_id 至少提供一项。
+
         Args:
-            **fields (Unpack[DelStrategyTagBody]): 按 DelStrategyTagBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelStrategyTagBody]): DelStrategyTagBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                tag_id: 要查询的标签id。
+                group_id: 要查询的标签组id，返回该标签组以及其下的所有标签信息。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94882
@@ -654,10 +826,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于删除商品图册。
 
         Args:
-            **fields (Unpack[DeleteProductAlbumBody]): 必填参数为 product_id。按 DeleteProductAlbumBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteProductAlbumBody]): DeleteProductAlbumBody 定义的关键字参数。
+                product_id: 必填。商品id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95096
@@ -675,10 +852,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于编辑企业客户或班级标签。
 
         Args:
-            **fields (Unpack[EditCorpTagBody]): 必填参数为 id。按 EditCorpTagBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[EditCorpTagBody]): EditCorpTagBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                id: 必填。标签或标签组的id列表。
+                name: 新的标签或标签组名称，最长为30个字符。
+                order: 标签组次序值。order值大的排序靠前。有效的值范围是[0, 2^32)。
+                agent_id: 企业应用标识，协议字段 agentid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92305
@@ -696,10 +881,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于编辑规则配置。
 
         Args:
-            **fields (Unpack[EditFollowRuleBody]): 必填参数为 rule_id。按 EditFollowRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[EditFollowRuleBody]): EditFollowRuleBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                rule_id: 必填。规则id，从1开始自增。
+                external_subscriber_range: 适用规则的家长范围对象，按协议原名填写。
+                user_range: 允许家长添加好友的教师范围对象，按协议原名填写。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92289
@@ -719,10 +911,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于编辑指定规则组下的企业客户标签。
 
         Args:
-            **fields (Unpack[EditStrategyTagBody]): 必填参数为 id。按 EditStrategyTagBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[EditStrategyTagBody]): EditStrategyTagBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                id: 必填。标签或标签组的id。
+                name: 新的标签或标签组名称，最长为30个字符。
+                order: 标签组次序值。order值大的排序靠前。有效的值范围是[0, 2^32)。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94882
@@ -740,10 +939,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于编辑已关注「学校通知」的家长。
 
         Args:
-            **fields (Unpack[EditSubscriberBody]): 必填参数为 external_user_id。按 EditSubscriberBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[EditSubscriberBody]): EditSubscriberBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                external_user_id: 必填。外部联系人userid，协议字段 external_userid。
+                tag_id: 默认标签id。
+                remark: 外部联系人的默认备注信息，最长为20个字符。
+                remark_mobiles: 外部联系人的默认备注手机号。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92308
@@ -763,10 +970,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于external_userid转换。
 
         Args:
-            **fields (Unpack[FromServiceExternalUserIdBody]): 必填参数为 external_user_id、source_agent_id。按 FromServiceExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[FromServiceExternalUserIdBody]): FromServiceExternalUserIdBody 定义的关键字参数。
+                external_user_id: 必填。服务商主体的external_userid，必须是source_agentid对应的应用所获取，
+                    协议字段 external_userid。
+                source_agent_id: 必填。企业授权的代开发自建应用或第三方应用的agentid，协议字段 source_agentid。
 
         Returns:
             FromServiceExternalUserIdResponse: 包含 external_user_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95884
@@ -794,6 +1008,10 @@ class ExternalContactAPI(WorkAPI):
         Returns:
             GetResponse: 包含 external_contact、follow_user、next_cursor。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92114
         """
@@ -814,10 +1032,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取企业已配置的「联系我」方式。
 
         Args:
-            **fields (Unpack[GetContactWayBody]): 必填参数为 config_id。按 GetContactWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetContactWayBody]): GetContactWayBody 定义的关键字参数。
+                config_id: 必填。新增联系方式的配置id。
 
         Returns:
             GetContactWayResponse: 包含 contact_way。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92228
@@ -837,10 +1060,16 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取企业客户或班级标签库。
 
         Args:
-            **fields (Unpack[GetCorpTagListBody]): 按 GetCorpTagListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCorpTagListBody]): GetCorpTagListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                tag_id: 要查询的标签id，如果不填则获取该学校的所有班级标签，目前暂不支持标签组id。
+                group_id: 标签组id。
 
         Returns:
             GetCorpTagListResponse: 包含 tag_group。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92305
@@ -860,6 +1089,9 @@ class ExternalContactAPI(WorkAPI):
         Returns:
             GetFollowUserListResponse: 包含 follow_user。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92571
         """
@@ -877,10 +1109,21 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取群发记录列表。
 
         Args:
-            **fields (Unpack[GetGroupMsgListV2Body]): 必填参数为 start_time、end_time。按 GetGroupMsgListV2Body 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetGroupMsgListV2Body]): GetGroupMsgListV2Body 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 必填。群发任务记录开始时间。
+                end_time: 必填。群发任务记录结束时间。
+                chat_type: 群发任务的类型，默认为single，表示发送给客户，group表示发送给客户群。
+                creator: 群发任务创建人企业账号id。
+                filter_type: 创建人类型。0：企业发表 1：个人发表 2：所有，包括个人创建以及企业创建，默认情况下为所有类型。
+                limit: 返回的最大记录数，整型，最大值100，默认值50，超过最大值时取默认值。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
 
         Returns:
             GetGroupMsgListV2Response: 包含 next_cursor、group_msg_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93338
@@ -900,10 +1143,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取企业群发成员执行结果。
 
         Args:
-            **fields (Unpack[GetGroupMsgSendResultBody]): 必填参数为 msg_id、user_id。按 GetGroupMsgSendResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetGroupMsgSendResultBody]): GetGroupMsgSendResultBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                msg_id: 必填。群发消息的id，通过接口返回，协议字段 msgid。
+                user_id: 必填。成员标识，协议字段 userid。
+                limit: 返回的最大记录数，整型，最大值100，默认值50，超过最大值时取默认值。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
 
         Returns:
             GetGroupMsgSendResultResponse: 包含 next_cursor、send_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93338
@@ -923,10 +1174,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取群发成员发送任务列表。
 
         Args:
-            **fields (Unpack[GetGroupMsgTaskBody]): 必填参数为 msg_id。按 GetGroupMsgTaskBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetGroupMsgTaskBody]): GetGroupMsgTaskBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                msg_id: 必填。群发消息的id，通过接口返回，协议字段 msgid。
+                limit: 返回的最大记录数，整型，最大值100，默认值50，超过最大值时取默认值。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
 
         Returns:
             GetGroupMsgTaskResponse: 包含 next_cursor、task_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93338
@@ -946,10 +1204,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取敏感词规则详情。
 
         Args:
-            **fields (Unpack[GetInterceptRuleBody]): 必填参数为 rule_id。按 GetInterceptRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetInterceptRuleBody]): GetInterceptRuleBody 定义的关键字参数。
+                rule_id: 必填。规则id。
 
         Returns:
             GetInterceptRuleResponse: 包含 rule。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95097
@@ -969,6 +1232,9 @@ class ExternalContactAPI(WorkAPI):
         Returns:
             GetInterceptRuleListResponse: 包含 rule_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95097
         """
@@ -986,10 +1252,16 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取客户朋友圈的互动数据。
 
         Args:
-            **fields (Unpack[GetMomentCommentsBody]): 必填参数为 moment_id、user_id。按 GetMomentCommentsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetMomentCommentsBody]): GetMomentCommentsBody 定义的关键字参数。
+                moment_id: 必填。朋友圈id,仅支持企业发表的朋友圈id。
+                user_id: 必填。成员标识，协议字段 userid。
 
         Returns:
             GetMomentCommentsResponse: 包含 comment_list、like_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93333
@@ -1009,10 +1281,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取客户朋友圈发表时选择的可见范围。
 
         Args:
-            **fields (Unpack[GetMomentCustomerListBody]): 必填参数为 moment_id、user_id。按 GetMomentCustomerListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetMomentCustomerListBody]): GetMomentCustomerListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                moment_id: 必填。朋友圈id,仅支持企业发表的朋友圈id。
+                user_id: 必填。成员标识，协议字段 userid。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，整型，最大值20，默认值20，超过最大值时取默认值。
 
         Returns:
             GetMomentCustomerListResponse: 包含 next_cursor、customer_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93333
@@ -1032,10 +1312,20 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取企业全部的发表列表。
 
         Args:
-            **fields (Unpack[GetMomentListBody]): 必填参数为 start_time、end_time。按 GetMomentListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetMomentListBody]): GetMomentListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 必填。朋友圈记录开始时间。Unix时间戳。
+                end_time: 必填。朋友圈记录结束时间。Unix时间戳。
+                creator: 朋友圈创建人的userid。
+                filter_type: 朋友圈类型。0：企业发表 1：个人发表 2：所有，包括个人创建以及企业创建，默认情况下为所有类型。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，整型，最大值20，默认值20，超过最大值时取默认值。
 
         Returns:
             GetMomentListResponse: 包含 next_cursor、moment_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93333
@@ -1055,10 +1345,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取客户朋友圈发表后的可见客户列表。
 
         Args:
-            **fields (Unpack[GetMomentSendResultBody]): 必填参数为 moment_id、user_id。按 GetMomentSendResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetMomentSendResultBody]): GetMomentSendResultBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                moment_id: 必填。朋友圈id,仅支持企业发表的朋友圈id。
+                user_id: 必填。成员标识，协议字段 userid。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，整型，最大值20，默认值20，超过最大值时取默认值。
 
         Returns:
             GetMomentSendResultResponse: 包含 next_cursor、customer_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93333
@@ -1078,10 +1376,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取客户朋友圈企业发表的列表。
 
         Args:
-            **fields (Unpack[GetMomentTaskBody]): 必填参数为 moment_id。按 GetMomentTaskBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetMomentTaskBody]): GetMomentTaskBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                moment_id: 必填。朋友圈id,仅支持企业发表的朋友圈id。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，整型，最大值20，默认值20，超过最大值时取默认值。
 
         Returns:
             GetMomentTaskResponse: 包含 next_cursor、task_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93333
@@ -1105,6 +1410,10 @@ class ExternalContactAPI(WorkAPI):
         Returns:
             GetMomentTaskResultResponse: 包含 status、type、result。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95094
         """
@@ -1123,10 +1432,16 @@ class ExternalContactAPI(WorkAPI):
         该接口用于转换external_userid。
 
         Args:
-            **fields (Unpack[GetNewExternalUserIdBody]): 必填参数为 external_user_id_list。按 GetNewExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetNewExternalUserIdBody]): GetNewExternalUserIdBody 定义的关键字参数。
+                external_user_id_list: 必填。旧外部联系人id列表，建议200个，最多不超过1000个，
+                    协议字段 external_userid_list。
 
         Returns:
             GetNewExternalUserIdResponse: 包含 external_user_id、new_external_user_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96516
@@ -1147,10 +1462,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取家长信息。
 
         Args:
-            **fields (Unpack[GetPendingSubsciberBody]): 必填参数为 foreign_key。按 GetPendingSubsciberBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetPendingSubsciberBody]): GetPendingSubsciberBody 定义的关键字参数。
+                foreign_key: 必填。唯一关联家长手机号的自定义标识。同一手机号须使用同一标识，不同号码不能复用。
 
         Returns:
             GetPendingSubsciberResponse: 包含 pending_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92310
@@ -1170,10 +1490,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取商品图册。
 
         Args:
-            **fields (Unpack[GetProductAlbumBody]): 必填参数为 product_id。按 GetProductAlbumBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetProductAlbumBody]): GetProductAlbumBody 定义的关键字参数。
+                product_id: 必填。商品id。
 
         Returns:
             GetProductAlbumResponse: 包含 product。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95096
@@ -1193,10 +1518,16 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取商品图册列表。
 
         Args:
-            **fields (Unpack[GetProductAlbumListBody]): 按 GetProductAlbumListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetProductAlbumListBody]): GetProductAlbumListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                limit: 返回的最大记录数，整型，最大值100，默认值50，超过最大值时取默认值。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
 
         Returns:
             GetProductAlbumListResponse: 包含 next_cursor、product_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95096
@@ -1216,10 +1547,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取指定规则组下的企业客户标签。
 
         Args:
-            **fields (Unpack[GetStrategyTagListBody]): 按 GetStrategyTagListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetStrategyTagListBody]): GetStrategyTagListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                strategy_id: 规则组id。
+                tag_id: 要查询的标签id。
+                group_id: 要查询的标签组id，返回该标签组以及其下的所有标签信息。
 
         Returns:
             GetStrategyTagListResponse: 包含 tag_group。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94882
@@ -1239,6 +1577,9 @@ class ExternalContactAPI(WorkAPI):
         Returns:
             GetSubscribeModeResponse: 包含 subscribe_mode。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92318
         """
@@ -1255,6 +1596,9 @@ class ExternalContactAPI(WorkAPI):
 
         Returns:
             GetSubscribeQrCodeResponse: 包含 qr_code_big、qr_code_middle、qr_code_thumb。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92320
@@ -1273,10 +1617,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取待分配的离职成员列表。
 
         Args:
-            **fields (Unpack[GetUnassignedListBody]): 按 GetUnassignedListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUnassignedListBody]): GetUnassignedListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 分页查询游标，字符串类型，适用于数据量较大的情况，如果使用该参数则无需填写page_id，该参数由上一次调用返回。
+                page_size: 每次返回的最大记录数，默认为1000，最大值为1000。
+                page_id: 查询待分配离职成员的分页标识。
 
         Returns:
             GetUnassignedListResponse: 包含 info、is_last、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92124
@@ -1296,10 +1647,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取「联系客户统计」数据。
 
         Args:
-            **fields (Unpack[GetUserBehaviorDataBody]): 必填参数为 start_time、end_time。按 GetUserBehaviorDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserBehaviorDataBody]): GetUserBehaviorDataBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 必填。数据起始时间。
+                end_time: 必填。数据结束时间。
+                user_id: 成员标识，协议字段 userid。
+                party_id: 部门ID列表，最多100个，协议字段 partyid。
 
         Returns:
             GetUserBehaviorDataResponse: 包含 behavior_data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92132
@@ -1323,6 +1682,10 @@ class ExternalContactAPI(WorkAPI):
         Returns:
             ListResponse: 包含 external_user_id。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92113
         """
@@ -1341,10 +1704,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取企业已配置的「联系我」列表。
 
         Args:
-            **fields (Unpack[ListContactWayBody]): 按 ListContactWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListContactWayBody]): ListContactWayBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 「联系我」创建起始时间戳, 默认为90天前。
+                end_time: 「联系我」创建结束时间戳, 默认为当前时间。
+                cursor: 分页查询使用的游标，为上次请求返回的 next_cursor。
+                limit: 每次查询的分页大小，默认为100条，最多支持1000条。
 
         Returns:
             ListContactWayResponse: 包含 contact_way、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92228
@@ -1364,6 +1735,9 @@ class ExternalContactAPI(WorkAPI):
         Returns:
             ListFollowRuleResponse: 包含 follow_rule。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92289
         """
@@ -1381,10 +1755,16 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取家长列表。
 
         Args:
-            **fields (Unpack[ListPendingSubsciberBody]): 必填参数为 offset、limit。按 ListPendingSubsciberBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListPendingSubsciberBody]): ListPendingSubsciberBody 定义的关键字参数。
+                offset: 必填。分页，偏移量。
+                limit: 必填。分页，预期请求的数据量。
 
         Returns:
             ListPendingSubsciberResponse: 包含 total、pending_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92310
@@ -1404,10 +1784,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于获取已关注「学校通知」的家长列表。
 
         Args:
-            **fields (Unpack[ListSubscriberBody]): 按 ListSubscriberBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListSubscriberBody]): ListSubscriberBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                tag_id: 用于筛选的标签 ID。标签组须先展开为具体标签。
+                offset: 分页查询的偏移量，默认为0。
+                limit: 分页查询的每页大小，默认为1000条， 最大为10000条，大于10000条则按10000处理。
 
         Returns:
             ListSubscriberResponse: 包含 external_subscriber。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92288
@@ -1425,10 +1812,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于编辑客户企业标签。
 
         Args:
-            **fields (Unpack[MarkTagBody]): 必填参数为 user_id、external_user_id。按 MarkTagBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[MarkTagBody]): MarkTagBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                external_user_id: 必填。外部联系人userid，协议字段 external_userid。
+                add_tag: 要标记的标签列表。
+                remove_tag: 要移除的标签列表。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92118
@@ -1448,10 +1843,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于客户群opengid转换。
 
         Args:
-            **fields (Unpack[OpenGidToChatIdBody]): 必填参数为 open_gid。按 OpenGidToChatIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[OpenGidToChatIdBody]): OpenGidToChatIdBody 定义的关键字参数。
+                open_gid: 必填。小程序在微信获取到的群ID，协议字段 opengid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94822
@@ -1469,10 +1869,21 @@ class ExternalContactAPI(WorkAPI):
         该接口用于修改客户备注信息。
 
         Args:
-            **fields (Unpack[RemarkBody]): 必填参数为 user_id、external_user_id。按 RemarkBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[RemarkBody]): RemarkBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                external_user_id: 必填。外部联系人userid，协议字段 external_userid。
+                remark: 此用户对外部联系人的备注，最多20个字符。
+                description: 此用户对外部联系人的描述，最多150个字符。
+                remark_company: 此用户对外部联系人备注的所属公司名称，最多20个字符。
+                remark_mobiles: 此用户对外部联系人备注的手机号。
+                remark_pic_media_id: 备注图片的mediaid，协议字段 remark_pic_mediaid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92115
@@ -1492,10 +1903,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于提醒成员群发。
 
         Args:
-            **fields (Unpack[RemindGroupMsgSendBody]): 必填参数为 msg_id。按 RemindGroupMsgSendBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[RemindGroupMsgSendBody]): RemindGroupMsgSendBody 定义的关键字参数。
+                msg_id: 必填。群发消息的id，通过接口返回，协议字段 msgid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97610
@@ -1515,10 +1931,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于移除已关注「学校通知」的家长。
 
         Args:
-            **fields (Unpack[RemoveSubscriberBody]): 必填参数为 external_user_id。按 RemoveSubscriberBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[RemoveSubscriberBody]): RemoveSubscriberBody 定义的关键字参数。
+                external_user_id: 必填。需要剔除的外部关注者id列表，最多200个，协议字段 external_userid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92309
@@ -1536,10 +1957,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于发送新客户欢迎语。
 
         Args:
-            **fields (Unpack[SendWelcomeMsgBody]): 必填参数为 welcome_code。按 SendWelcomeMsgBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SendWelcomeMsgBody]): SendWelcomeMsgBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                welcome_code: 必填。通过推送给企业的发送欢迎语的凭证，有效期为20秒。
+                text: 文本消息内容。须含 content。
+                attachments: 附件，最多可添加9个附件。每项可传 msgtype、image、link 等。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92137
@@ -1559,10 +1987,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于设置关注「学校通知」的模式。
 
         Args:
-            **fields (Unpack[SetSubscribeModeBody]): 必填参数为 subscribe_mode。按 SetSubscribeModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetSubscribeModeBody]): SetSubscribeModeBody 定义的关键字参数。
+                subscribe_mode: 必填。关注模式, 1:可扫码填写资料加入, 2:禁止扫码填写资料加入。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92318
@@ -1582,10 +2015,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于代开发应用external_userid转换。
 
         Args:
-            **fields (Unpack[ToServiceExternalUserIdBody]): 必填参数为 external_user_id。按 ToServiceExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ToServiceExternalUserIdBody]): ToServiceExternalUserIdBody 定义的关键字参数。
+                external_user_id: 必填。代开发自建应用获取到的外部联系人ID，协议字段 external_userid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95195
@@ -1603,10 +2041,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于离职成员的外部联系人再分配。
 
         Args:
-            **fields (Unpack[TransferBody]): 必填参数为 external_user_id、handover_user_id、takeover_user_id。按 TransferBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[TransferBody]): TransferBody 定义的关键字参数。
+                external_user_id: 必填。外部联系人的userid，注意不是企业成员的账号，协议字段 external_userid。
+                handover_user_id: 必填。离职成员的userid，协议字段 handover_userid。
+                takeover_user_id: 必填。接替成员的userid，协议字段 takeover_userid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92304
@@ -1626,10 +2071,19 @@ class ExternalContactAPI(WorkAPI):
         该接口用于分配在职成员的客户。
 
         Args:
-            **fields (Unpack[TransferCustomerBody]): 必填参数为 handover_user_id、takeover_user_id、external_user_id。按 TransferCustomerBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[TransferCustomerBody]): TransferCustomerBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                handover_user_id: 必填。原跟进成员的userid，协议字段 handover_userid。
+                takeover_user_id: 必填。接替成员的userid，协议字段 takeover_userid。
+                external_user_id: 必填。客户的external_userid列表，每次最多分配100个客户，
+                    协议字段 external_userid。
+                transfer_success_msg: 转移成功后发给客户的消息，最多200个字符，不填则使用默认文案。
 
         Returns:
             TransferCustomerResponse: 包含 customer。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92125
@@ -1649,10 +2103,17 @@ class ExternalContactAPI(WorkAPI):
         该接口用于查询客户接替状态。
 
         Args:
-            **fields (Unpack[TransferResultBody]): 必填参数为 handover_user_id、takeover_user_id。按 TransferResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[TransferResultBody]): TransferResultBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                handover_user_id: 必填。原添加成员的userid，协议字段 handover_userid。
+                takeover_user_id: 必填。接替成员的userid，协议字段 takeover_userid。
+                cursor: 分页查询的cursor，每个分页返回的数据不会超过1000条；不填或为空表示获取第一个分页。
 
         Returns:
             TransferResultResponse: 包含 customer、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94088
@@ -1672,10 +2133,28 @@ class ExternalContactAPI(WorkAPI):
         该接口用于更新企业已配置的「联系我」方式。
 
         Args:
-            **fields (Unpack[UpdateContactWayBody]): 必填参数为 config_id。按 UpdateContactWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateContactWayBody]): UpdateContactWayBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                config_id: 必填。新增联系方式的配置id。
+                remark: 联系方式的备注信息，用于助记，不超过30个字符。
+                skip_verify: 外部客户添加时是否无需验证，默认为true。
+                style: 在小程序中联系时使用的控件样式。
+                state: 标识客户添加渠道的自定义字符串，最多 30 个字符。
+                user: 使用该联系方式的用户userID列表，在type为1时为必填，且只能有一个。
+                party: 使用该联系方式的部门id列表，只在type为2时有效。
+                expires_in: 临时会话二维码有效期，以秒为单位。该参数仅在is_temp为true时有效，默认7天，最多为14天。
+                chat_expires_in: 临时会话有效期，以秒为单位。该参数仅在is_temp为true时有效，默认为添加好友后24小时，最多为14天。
+                union_id: 可进行临时会话的客户unionid，该参数仅在is_temp为true时有效，如不指定则不进行限制，
+                    协议字段 unionid。
+                mark_source: 是否标记客户添加来源为该应用创建的「联系我」, 默认为true; 仅对「营销获客」应用生效。
+                conclusions: 临时会话结束后自动发送给客户的结束语，仅 is_temp 为 True 时有效。
+                    可传 text、image、link 等。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92228
@@ -1695,10 +2174,21 @@ class ExternalContactAPI(WorkAPI):
         该接口用于修改敏感词规则。
 
         Args:
-            **fields (Unpack[UpdateInterceptRuleBody]): 必填参数为 rule_id。按 UpdateInterceptRuleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateInterceptRuleBody]): UpdateInterceptRuleBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                rule_id: 必填。规则id。
+                rule_name: 规则名称，长度1~20个utf8字符。
+                word_list: 敏感词列表，敏感词长度1~32个utf8字符，列表大小不能超过300个。
+                extra_rule: 额外的规则。可传 semantics_list。
+                intercept_type: 拦截方式，1:警告并拦截发送；2:仅发警告。
+                add_applicable_range: 需要新增的使用范围。可传 user_list、department_list。
+                remove_applicable_range: 需要删除的使用范围。可传 user_list、department_list。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95097
@@ -1718,10 +2208,18 @@ class ExternalContactAPI(WorkAPI):
         该接口用于修改家长信息。
 
         Args:
-            **fields (Unpack[UpdatePendingSubsciberBody]): 必填参数为 student_name、tag_id、mobile、relation。按 UpdatePendingSubsciberBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdatePendingSubsciberBody]): UpdatePendingSubsciberBody 定义的关键字参数。
+                student_name: 必填。学生名字。
+                tag_id: 必填。标签id。
+                mobile: 必填。手机号。
+                relation: 必填。与学生的关系。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92310
@@ -1741,10 +2239,19 @@ class ExternalContactAPI(WorkAPI):
         该接口用于编辑商品图册。
 
         Args:
-            **fields (Unpack[UpdateProductAlbumBody]): 必填参数为 product_id。按 UpdateProductAlbumBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateProductAlbumBody]): UpdateProductAlbumBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                product_id: 必填。商品id。
+                description: 商品的名称、特色等;不超过300个字。
+                price: 商品的价格，单位为分；最大不超过5万元。
+                product_sn: 商品编码；不超过128个字节；只能输入数字和字母。
+                attachments: 附件类型，仅支持image，最多不超过9个附件。每项可传 type、image。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95096

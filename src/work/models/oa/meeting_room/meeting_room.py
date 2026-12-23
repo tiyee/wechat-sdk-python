@@ -5,22 +5,46 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from .....core.models import JSONObject, JSONValue
+from .....core.models import BinaryFlag, JSONValue, RequestFields
 from .....core.models import StatusResponse as StatusResponse
+
+
+class Coordinates(RequestFields, total=False):
+    """会议室坐标.
+
+    Attributes:
+        latitude: 纬度字符串。
+        longitude: 经度字符串。
+    """
+
+    latitude: str
+    longitude: str
+
+
+class RoomScope(RequestFields, total=False):
+    """会议室使用范围.
+
+    Attributes:
+        user_list: 成员 UserID 列表。
+        department_list: 部门标识列表。
+    """
+
+    user_list: list[str]
+    department_list: list[int]
 
 
 class AddBody(TypedDict, total=False):
     """添加会议室的 JSON 业务字段.
 
     Attributes:
-        name: 名称。
-        capacity: 容量。
-        city: 城市。
-        building: 楼栋。
-        floor: 楼层。
-        equipment: 设备信息。
-        coordinate: 坐标。
-        range: 适用范围。
+        name: 会议室名称，最多30个字符，必填。
+        capacity: 会议室所能容纳的人数，必填。
+        city: 会议室所在城市。
+        building: 会议室所在楼宇。
+        floor: 会议室所在楼层。
+        equipment: 会议室设备的类型编号列表。
+        coordinate: 会议室地理坐标。
+        range: 业务规则适用的成员或部门范围。
     """
 
     name: Required[str]
@@ -29,8 +53,8 @@ class AddBody(TypedDict, total=False):
     building: str
     floor: str
     equipment: list[int]
-    coordinate: JSONObject
-    range: JSONObject
+    coordinate: Coordinates
+    range: RoomScope
 
 
 class AddResponse(StatusResponse):
@@ -49,12 +73,12 @@ class BookBody(TypedDict, total=False):
     """预定会议室的 JSON 业务字段.
 
     Attributes:
-        meeting_room_id: 会议室 ID。协议字段为 meetingroom_id。
-        subject: 主题。
-        start_time: 开始时间。
-        end_time: 结束时间。
-        booker: 预订人。
-        attendees: 参会人。
+        meeting_room_id: 会议室id，协议字段 meetingroom_id，必填。
+        subject: 会议主题。
+        start_time: 查询预定的起始时间，默认为当前时间，必填。
+        end_time: 查询预定的结束时间， 默认为明日0时，必填。
+        booker: 预定人的userid，必填。
+        attendees: 参与人的userid列表。
     """
 
     meeting_room_id: Required[Annotated[int, Field(alias="meetingroom_id")]]
@@ -69,9 +93,9 @@ class BookByMeetingBody(TypedDict, total=False):
     """通过会议预定会议室的 JSON 业务字段.
 
     Attributes:
-        meeting_room_id: 会议室 ID。协议字段为 meetingroom_id。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        booker: 预订人。
+        meeting_room_id: 会议室id，协议字段 meetingroom_id，必填。
+        meeting_id: 会议id，仅可使用同应用创建的会议，协议字段 meetingid，必填。
+        booker: 预定人的userid，必填。
     """
 
     meeting_room_id: Required[Annotated[int, Field(alias="meetingroom_id")]]
@@ -97,9 +121,9 @@ class BookByScheduleBody(TypedDict, total=False):
     """通过日程预定会议室的 JSON 业务字段.
 
     Attributes:
-        meeting_room_id: 会议室 ID。协议字段为 meetingroom_id。
-        schedule_id: 日程 ID。
-        booker: 预订人。
+        meeting_room_id: 会议室id，协议字段 meetingroom_id，必填。
+        schedule_id: 会议关联日程的id，必填。
+        booker: 预定人的userid，必填。
     """
 
     meeting_room_id: Required[Annotated[int, Field(alias="meetingroom_id")]]
@@ -137,13 +161,13 @@ class CancelBookBody(TypedDict, total=False):
     """取消预定会议室的 JSON 业务字段.
 
     Attributes:
-        booking_id: 预订 ID。
-        keep_schedule: 是否保留日程。
-        cancel_date: 取消日期。
+        booking_id: 会议室的预定id，必填。
+        keep_schedule: 是否保留日程，0-同步删除 1-保留，仅对非重复日程有效。
+        cancel_date: 对于重复日程，如果不填写此参数，表示取消所有重复预定；如果填写，则表示取消对应日期当天的会议室预定。
     """
 
     booking_id: Required[str]
-    keep_schedule: int
+    keep_schedule: BinaryFlag
     cancel_date: int
 
 
@@ -151,7 +175,7 @@ class DelBody(TypedDict, total=False):
     """删除会议室的 JSON 业务字段.
 
     Attributes:
-        meeting_room_id: 会议室 ID。协议字段为 meetingroom_id。
+        meeting_room_id: 会议室的id，协议字段 meetingroom_id，必填。
     """
 
     meeting_room_id: Required[Annotated[int, Field(alias="meetingroom_id")]]
@@ -161,15 +185,15 @@ class EditBody(TypedDict, total=False):
     """编辑会议室的 JSON 业务字段.
 
     Attributes:
-        meeting_room_id: 会议室 ID。协议字段为 meetingroom_id。
-        name: 名称。
-        capacity: 容量。
-        city: 城市。
-        building: 楼栋。
-        floor: 楼层。
-        equipment: 设备信息。
-        coordinate: 坐标。
-        range: 适用范围。
+        meeting_room_id: 会议室的id，协议字段 meetingroom_id，必填。
+        name: 会议室名称，最多30个字符。
+        capacity: 会议室所能容纳的人数。
+        city: 会议室所在城市。
+        building: 会议室所在楼宇。
+        floor: 会议室所在楼层。
+        equipment: 会议室设备的类型编号列表。
+        coordinate: 会议室地理坐标。
+        range: 业务规则适用的成员或部门范围。
     """
 
     meeting_room_id: Required[Annotated[int, Field(alias="meetingroom_id")]]
@@ -179,20 +203,20 @@ class EditBody(TypedDict, total=False):
     building: str
     floor: str
     equipment: list[int]
-    coordinate: JSONObject
-    range: JSONObject
+    coordinate: Coordinates
+    range: RoomScope
 
 
 class GetBookingInfoBody(TypedDict, total=False):
     """查询会议室的预定信息的 JSON 业务字段.
 
     Attributes:
-        meeting_room_id: 会议室 ID。协议字段为 meetingroom_id。
-        start_time: 开始时间。
-        end_time: 结束时间。
-        city: 城市。
-        building: 楼栋。
-        floor: 楼层。
+        meeting_room_id: 会议室id，协议字段 meetingroom_id。
+        start_time: 查询预定的起始时间，默认为当前时间。
+        end_time: 查询预定的结束时间， 默认为明日0时。
+        city: 会议室所在城市。
+        building: 会议室所在楼宇。
+        floor: 会议室所在楼层。
     """
 
     meeting_room_id: Annotated[int, Field(alias="meetingroom_id")]
@@ -217,10 +241,10 @@ class ListBody(TypedDict, total=False):
     """查询会议室的 JSON 业务字段.
 
     Attributes:
-        city: 城市。
-        building: 楼栋。
-        floor: 楼层。
-        equipment: 设备信息。
+        city: 会议室所在城市。
+        building: 会议室所在楼宇。
+        floor: 会议室所在楼层。
+        equipment: 会议室设备的类型编号列表。
     """
 
     city: str

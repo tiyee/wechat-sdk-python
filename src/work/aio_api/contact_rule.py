@@ -25,10 +25,15 @@ class ContactRuleAPI(WorkAPI):
         该接口用于创建规则。
 
         Args:
-            **fields (Unpack[CreateBody]): 必填参数为 rules。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateBody]): CreateBody 定义的关键字参数。
+                rules: 必填。要创建的规则列表，最多支持 100 条。每项可传 rule_type、rule_id、range 等。
 
         Returns:
             CreateResponse: 包含 rule_ids。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101536
@@ -46,10 +51,15 @@ class ContactRuleAPI(WorkAPI):
         该接口用于删除规则。
 
         Args:
-            **fields (Unpack[DeleteBody]): 必填参数为 rule_ids。按 DeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteBody]): DeleteBody 定义的关键字参数。
+                rule_ids: 必填。要删除的规则 ID 列表，最多支持 100 个。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101540
@@ -72,6 +82,10 @@ class ContactRuleAPI(WorkAPI):
         Returns:
             ListResponse: 包含 rules。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/101537
         """
@@ -88,10 +102,15 @@ class ContactRuleAPI(WorkAPI):
         该接口用于修改规则。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 rules。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。
+                rules: 必填。要修改的规则列表，最多支持 100 条。每项可传 rule_type、rule_id、range 等。
 
         Returns:
             UpdateResponse: 包含 rules。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101539

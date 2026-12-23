@@ -18,6 +18,10 @@ class GetAPI(WorkAPI):
         Returns:
             bytes: 下载文件的原始字节。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90255
         """

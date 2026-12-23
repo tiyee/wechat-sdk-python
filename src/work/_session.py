@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from functools import partial
 from threading import RLock
 from time import time
-from typing import Any, Callable, overload
+from typing import TYPE_CHECKING, Any, Callable, cast, overload
 
 import httpx
 from pydantic import ValidationError
@@ -23,13 +23,48 @@ from .._transport import (
     raise_http_error,
     send_with_retries,
 )
-from ..core import MemoryTokenStore
+from ..core import MemoryTokenStore, TokenStore
 from ..core.responses import ResultT
 from .api import WorkAPI
 from .exceptions import WorkAPIError, WorkNetworkError, WorkSystemError
 from .models.media.media import MediaDownload
 from .response_decoder import ResponseDecoder
 from .result_processor import ResultProcessor
+
+if TYPE_CHECKING:
+    from .client import WorkClient
+
+# Raw calls must also protect authorization codes, token grants and writes via GET.
+_NO_REPLAY = frozenset(
+    {
+        "getuserinfo",
+        "apply_mass_call_ticket",
+        "delete",
+        "gettoken",
+        "upgrade_chatid_for_new_corp",
+        "jscode2session",
+        "delete_parent",
+        "delete_student",
+        "getuserinfo3rd",
+        "del_contact_auth",
+        "get_pre_auth_code",
+        "contact_sync_success",
+        "authsucc",
+    }
+)
+
+
+def _can_retry(url: httpx.URL) -> bool:
+    """检查企业微信 GET 请求是否允许重放.
+
+    Args:
+        url: 已校验的企业微信请求地址。
+
+    Returns:
+        bool: 操作不涉及一次性凭据或写入时为真。
+    """
+    return url.path.rstrip("/").rsplit("/", 1)[-1].lower() not in _NO_REPLAY
+
 
 TOKEN_PARAMS = {
     "corp": "access_token",
@@ -54,6 +89,8 @@ class WorkSession(ClientSession):
     """管理企业微信不同身份的凭据缓存和请求会话.
 
     Attributes:
+        role: 当前客户端的调用身份。
+        default_credential: 底层请求默认使用的凭据类型。
         api_class: 请求使用的默认资源类。
         api_error: 微信返回业务错误时使用的异常类型。
         network_error: 网络传输失败时使用的异常类型。
@@ -63,6 +100,8 @@ class WorkSession(ClientSession):
         result_processor: 处理协议校验后的业务数据的对象。
     """
 
+    role: str
+    default_credential: str
     api_class = WorkAPI
     api_error = WorkAPIError
     network_error = WorkNetworkError
@@ -85,6 +124,16 @@ class WorkSession(ClientSession):
         self._token_lock = RLock()
         self._refresh_locks = {kind: RefreshLock() for kind in TOKEN_PARAMS}
 
+    @property
+    def _tokens(self) -> TokenStore:
+        """获取客户端初始化时分配的凭据存储.
+
+        Returns:
+            TokenStore: 外部注入或默认的内存存储。
+        """
+        assert self.token_store is not None
+        return self.token_store
+
     def _require_role(self, *roles):
         """校验当前客户端是否具有所需角色.
 
@@ -94,11 +143,17 @@ class WorkSession(ClientSession):
         if self.role not in roles:
             raise ValueError(f"This WeCom API requires a {' or '.join(roles)} client")
 
-    def _token_source(self, kind):
+    def _token_source(self, kind: str) -> tuple[tuple[object, ...], Callable[..., Any]]:
         """拒绝当前身份不支持的凭据类型.
 
         Args:
             kind: 凭据类型。
+
+        Returns:
+            子类提供的缓存身份和取证方法。
+
+        Raises:
+            ValueError: 当前客户端无法提供该种凭据。
         """
         raise ValueError(f"{type(self).__name__} cannot supply a {kind} credential")
 
@@ -113,15 +168,19 @@ class WorkSession(ClientSession):
         """
         if self.role in ("self-built", "customized") and (
             kind == "corp"
-            or (kind == "downstream" and not self.app_id and not self.secret_id)
+            or (
+                kind == "downstream"
+                and not cast("WorkClient", self).app_id
+                and not cast("WorkClient", self).secret_id
+            )
         ):
-            external = self.token_store.get("access_token")
+            external = self._tokens.get("access_token")
             if external:
                 return "access_token", (external, external), None
         identity, fetch = self._token_source(kind)
         digest = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
-        key = f"wecom:{kind}:{digest}"
-        record = self.token_store.get(key)
+        key = f"wecom:{self.role}:{kind}:{digest}"
+        record = self._tokens.get(key)
         if record:
             cached = json.loads(record)
             if time() < cached["refresh_at"]:
@@ -159,7 +218,7 @@ class WorkSession(ClientSession):
             {"token": token, "refresh_at": time() + ttl - min(60, ttl / 10)}
         )
         with self._token_lock:
-            self.token_store.set(key, record)
+            self._tokens.set(key, record)
         return key, record, token
 
     def _token_record(self, kind):
@@ -171,10 +230,12 @@ class WorkSession(ClientSession):
         Returns:
             缓存键、缓存记录及凭据字符串。
         """
+        self._ensure_open()
         with self._refresh_locks[kind]:
             key, cached, fetch = self._lookup_token(kind)
             if cached is not None:
                 return key, *cached
+            assert fetch is not None
             with self._token_errors():
                 return self._save_token(kind, key, fetch())
 
@@ -187,10 +248,12 @@ class WorkSession(ClientSession):
         Returns:
             缓存键、缓存记录及凭据字符串。
         """
+        self._ensure_open()
         async with self._refresh_locks[kind]:
             key, cached, fetch = self._lookup_token(kind)
             if cached is not None:
                 return key, *cached
+            assert fetch is not None
             with self._token_errors():
                 return self._save_token(kind, key, await fetch(asynchronous=True))
 
@@ -202,11 +265,11 @@ class WorkSession(ClientSession):
             rejected: 微信拒绝的凭据。
         """
         with self._token_lock:
-            discard = getattr(self.token_store, "discard_if_equal", None)
+            discard = getattr(self._tokens, "discard_if_equal", None)
             if discard is not None:
                 discard(key, rejected)
-            elif self.token_store.get(key) == rejected:
-                self.token_store.set(key, "")
+            elif self._tokens.get(key) == rejected:
+                self._tokens.set(key, "")
 
     @overload
     def request(
@@ -248,7 +311,7 @@ class WorkSession(ClientSession):
             inject_access_token: 是否自动补充访问凭据。
             credential: 请求所用的凭据类型。
             token_param: 承载凭据的查询参数名。
-            unsupported: 无法处理的数据类型。
+            unsupported: 此接口明确不支持的应用身份。
             allow_retry: 是否允许重试。
             allow_binary: 是否接受二进制响应。
             allow_csv: 是否接受 CSV 账单或报表。
@@ -269,7 +332,7 @@ class WorkSession(ClientSession):
             token_param,
             unsupported,
         )
-        record = None
+        key = record = None
         if name is not None:
             key, record, token = self._token_record(kind)
             params = params.set(name, token)
@@ -285,12 +348,21 @@ class WorkSession(ClientSession):
         )
         try:
             return send_with_retries(
-                self, method, url, handle_response, allow_retry=allow_retry, **options
+                self,
+                method,
+                url,
+                handle_response,
+                allow_retry=allow_retry and _can_retry(url),
+                **options,
             )
         except WorkAPIError as exc:
-            if record and (
-                exc.code in (40001, 40014, 42001)
-                or exc.code in TOKEN_ERRORS.get(kind, ())
+            if (
+                key is not None
+                and record
+                and (
+                    exc.code in (40001, 40014, 42001)
+                    or exc.code in TOKEN_ERRORS.get(kind, ())
+                )
             ):
                 self._discard_token(key, record)
             raise
@@ -321,7 +393,7 @@ class WorkSession(ClientSession):
             inject_access_token: 是否自动补充访问凭据。
             credential: 请求所用的凭据类型。
             token_param: 承载凭据的查询参数名。
-            unsupported: 无法处理的数据类型。
+            unsupported: 此接口明确不支持的应用身份。
             allow_retry: 是否允许重试。
             allow_binary: 是否接受二进制响应。
             allow_csv: 是否接受 CSV 账单或报表。
@@ -342,7 +414,7 @@ class WorkSession(ClientSession):
             token_param,
             unsupported,
         )
-        record = None
+        key = record = None
         if name is not None:
             key, record, token = await self._atoken_record(kind)
             params = params.set(name, token)
@@ -358,12 +430,21 @@ class WorkSession(ClientSession):
         )
         try:
             return await async_send_with_retries(
-                self, method, url, handle_response, allow_retry=allow_retry, **options
+                self,
+                method,
+                url,
+                handle_response,
+                allow_retry=allow_retry and _can_retry(url),
+                **options,
             )
         except WorkAPIError as exc:
-            if record and (
-                exc.code in (40001, 40014, 42001)
-                or exc.code in TOKEN_ERRORS.get(kind, ())
+            if (
+                key is not None
+                and record
+                and (
+                    exc.code in (40001, 40014, 42001)
+                    or exc.code in TOKEN_ERRORS.get(kind, ())
+                )
             ):
                 self._discard_token(key, record)
             raise
@@ -389,11 +470,12 @@ class WorkSession(ClientSession):
             inject_access_token: 是否自动补充访问凭据。
             credential: 请求所用的凭据类型。
             token_param: 承载凭据的查询参数名。
-            unsupported: 无法处理的数据类型。
+            unsupported: 此接口明确不支持的应用身份。
 
         Returns:
             请求地址、凭据类型、查询参数和凭据参数名。
         """
+        self._ensure_open()
         url = (api or self.api_class)._url(path)
         if options.pop("follow_redirects", False):
             raise ValueError("WeChat API requests cannot follow redirects")
@@ -406,7 +488,13 @@ class WorkSession(ClientSession):
         if not raw:
             # Resource signatures represent omitted optional query fields as None.
             query = {k: v for k, v in (query or {}).items() if v is not None}
-            if set(TOKEN_PARAMS.values()).intersection(http_client.params.keys()):
+            tokens = set(TOKEN_PARAMS.values())
+            if tokens.intersection(http_client.params.keys()) or (
+                kind
+                and (
+                    tokens.intersection(query) or tokens.intersection(url.params.keys())
+                )
+            ):
                 raise ValueError(
                     "Configure WeCom credentials on the SDK client, not on the HTTP client"
                 )
@@ -420,8 +508,8 @@ class WorkSession(ClientSession):
             anonymous = (
                 raw
                 and self.role == "self-built"
-                and not self.app_id
-                and not self.token_store.get("access_token")
+                and not cast("WorkClient", self).app_id
+                and not self._tokens.get("access_token")
             )
             if not supplied and not anonymous:
                 token_name = name
@@ -478,6 +566,11 @@ class WorkSession(ClientSession):
         """
         data = self._decode_body(response, **options)
         if isinstance(data, dict):
+            code = data.get("errcode")
+            if code is not None and type(code) not in (str, int):
+                raise self.system_error(
+                    "Invalid WeCom error code", status_code=response.status_code
+                )
             self._check_errcode(data, response.status_code)
         if not response.is_success:
             raise_http_error(self, response.status_code)

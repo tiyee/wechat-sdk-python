@@ -22,10 +22,19 @@ class StatisticsAPI(WorkAPI):
         该接口用于获取会议发起记录。
 
         Args:
-            **fields (Unpack[GetStartListBody]): 必填参数为 type、begin_time、end_time。按 GetStartListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetStartListBody]): GetStartListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                type: 必填。查询会议记录，1 表示成功发起，2 表示因企业并发会议数达到上限而发起失败。
+                begin_time: 必填。查询范围起始时间戳，单位为秒。
+                end_time: 必填。查询范围结束时间戳，单位为秒。
+                limit: 每次拉取的数据量，默认值200，最大值1000。
+                cursor: 用于分页查询的游标，由上一次调用返回，首次调用可不填。
 
         Returns:
             GetStartListResponse: 包含 next_cursor、meeting_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99651

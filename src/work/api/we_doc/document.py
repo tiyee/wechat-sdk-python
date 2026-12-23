@@ -24,12 +24,23 @@ class DocumentAPI(WorkAPI):
 
         该接口用于编辑文档内容。
 
+        使用 version 指定所编辑的文档版本。
+
         Args:
             verison (Optional[int]): 兼容旧版 SDK 的文档版本参数，等同于 version。
-            **fields (Unpack[BatchUpdateBody]): 必填参数为 doc_id、requests。按 BatchUpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchUpdateBody]): BatchUpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                doc_id: 必填。文档的docid，协议字段 docid。
+                requests: 必填。按顺序执行的编辑操作，
+                    例如 [{"insert_text": {"location": {"index": 1}, "text": "你好"}}]。
+                version: 操作的文档版本, 该参数可以通过获取文档内容接口获得。操作后文档版本将更新一版。
+                    要更新的文档版本与最新文档版本相差不能超过100个。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97626
@@ -53,10 +64,15 @@ class DocumentAPI(WorkAPI):
         该接口用于获取文档数据。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 doc_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。
+                doc_id: 必填。文档的docid，协议字段 docid。
 
         Returns:
             GetResponse: 包含 version、document。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101161

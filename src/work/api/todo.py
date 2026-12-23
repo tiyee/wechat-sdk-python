@@ -17,10 +17,15 @@ class TodoAPI(WorkAPI):
         该接口用于获取待办详情。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 todo_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。
+                todo_id: 必填。待办ID。
 
         Returns:
             GetResponse: 包含 content、creator、status、create_time 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101524
@@ -38,10 +43,17 @@ class TodoAPI(WorkAPI):
         该接口用于更新待办状态。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 todo_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                todo_id: 必填。待办ID。
+                status: 待办整体状态。0 - 完成1 - 进行中。
+                attendees: 待办参与人列表，最多支持20个参与人。可不传或传空数组；不传或为空时不修改参与人列表。每项须含 userid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101534

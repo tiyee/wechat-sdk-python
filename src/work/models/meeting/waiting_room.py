@@ -12,9 +12,9 @@ class GetCurrentUserListBody(TypedDict, total=False):
     """获取实时等候室成员列表的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        limit: 每页返回数量上限。
-        cursor: 分页游标。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        limit: 分页大小，默认10，最大50。
+        cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
@@ -44,9 +44,9 @@ class GetUserListBody(TypedDict, total=False):
     """获取等候室成员记录的 JSON 业务字段.
 
     Attributes:
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        limit: 每页返回数量上限。
-        cursor: 分页游标。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        limit: 分页大小，默认20，最大50。
+        cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
     """
 
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]

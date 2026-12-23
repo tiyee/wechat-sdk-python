@@ -17,11 +17,21 @@ class AccountAPI(WorkAPI):
 
         该接口用于禁用/启用邮箱账号。
 
+        user_id 和 public_email_id 至少提供一项。
+
         Args:
-            **fields (Unpack[ActEmailBody]): 必填参数为 type。按 ActEmailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ActEmailBody]): ActEmailBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                type: 必填。1启用，2禁用。
+                user_id: 成员标识，协议字段 userid。
+                public_email_id: 业务邮箱ID,userid与publicemail_id至少应该传一项，同时传则只操作userid，
+                    协议字段 publicemail_id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95512

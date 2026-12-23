@@ -29,10 +29,17 @@ class JournalAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[DownloadWeDriveFileBody]): 必填参数为 journal_uuid、file_id。按 DownloadWeDriveFileBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DownloadWeDriveFileBody]): DownloadWeDriveFileBody 定义的关键字参数。
+                journal_uuid: 必填。汇报记录id，协议字段 journaluuid。
+                file_id: 必填。微盘fileid。返回的微盘附件fileid。
+                    必须是journaluuid对应的汇报关联的wedrive_files，协议字段 fileid。
 
         Returns:
             DownloadWeDriveFileResponse: 包含 download_url、cookie_name、cookie_value。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98021
@@ -57,10 +64,15 @@ class JournalAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetRecordDetailBody]): 必填参数为 journal_uuid。按 GetRecordDetailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetRecordDetailBody]): GetRecordDetailBody 定义的关键字参数。
+                journal_uuid: 必填。-不多于256字节，协议字段 journaluuid。
 
         Returns:
             GetRecordDetailResponse: 包含 info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93394
@@ -83,10 +95,19 @@ class JournalAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetRecordListBody]): 必填参数为 start_time、end_time、cursor、limit。按 GetRecordListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetRecordListBody]): GetRecordListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 必填。开始时间，协议字段 starttime。
+                end_time: 必填。结束时间,开始时间和结束时间间隔不能超过一个月，协议字段 endtime。
+                cursor: 必填。游标首次请求传0，非首次请求携带上一次请求返回的next_cursor。
+                limit: 必填。拉取条数。
+                filters: 过滤条件。每项须含 key、value。
 
         Returns:
             GetRecordListResponse: 包含 journal_uuid_list、next_cursor、end_flag。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93393
@@ -107,10 +128,17 @@ class JournalAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetStatListBody]): 必填参数为 template_id、start_time、end_time。按 GetStatListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetStatListBody]): GetStatListBody 定义的关键字参数。
+                template_id: 必填。汇报表单id,不多于256字节。
+                start_time: 必填。开始时间，协议字段 starttime。
+                end_time: 必填。结束时间，时间区间最大长度为一年，协议字段 endtime。
 
         Returns:
             GetStatListResponse: 包含 stat_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93395

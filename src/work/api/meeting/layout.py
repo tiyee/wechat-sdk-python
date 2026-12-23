@@ -30,10 +30,18 @@ class LayoutAPI(WorkAPI):
         该接口用于添加会议基础布局。
 
         Args:
-            **fields (Unpack[AddBody]): 必填参数为 meeting_id、layout_list。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBody]): AddBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                layout_list: 必填。布局对象列表。每项可传 layout_name、page_list。
+                default_layout_order: 布局列表中会议需要应用的布局序号，从1开始计数（首次添加时若该参数不送，
+                    则默认选中第一个布局作为会议应用的布局）。
 
         Returns:
             AddResponse: 包含 selected_layout_id、layout_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98845
@@ -53,10 +61,17 @@ class LayoutAPI(WorkAPI):
         该接口用于添加会议背景。
 
         Args:
-            **fields (Unpack[AddBackgroundBody]): 必填参数为 meeting_id、image_list。按 AddBackgroundBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBackgroundBody]): AddBackgroundBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                image_list: 必填。图片对象列表。每项可传 image_md5、image_url。
+                default_image_order: 图片列表中会议需要使用的背景图片序号，从1开始计数。不填默认为1。
 
         Returns:
             AddBackgroundResponse: 包含 selected_background_id、background_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98851
@@ -76,10 +91,16 @@ class LayoutAPI(WorkAPI):
         该接口用于批量删除会议背景。
 
         Args:
-            **fields (Unpack[BatchDeleteBackgroundBody]): 必填参数为 meeting_id、background_id_list。按 BatchDeleteBackgroundBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchDeleteBackgroundBody]): BatchDeleteBackgroundBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                background_id_list: 必填。背景 ID 列表。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98854
@@ -99,10 +120,16 @@ class LayoutAPI(WorkAPI):
         该接口用于删除会议背景。
 
         Args:
-            **fields (Unpack[DeleteBackgroundBody]): 必填参数为 meeting_id、background_id。按 DeleteBackgroundBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteBackgroundBody]): DeleteBackgroundBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                background_id: 必填。背景 ID。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98853
@@ -122,10 +149,15 @@ class LayoutAPI(WorkAPI):
         该接口用于获取会议背景列表。
 
         Args:
-            **fields (Unpack[ListBackgroundBody]): 必填参数为 meeting_id。按 ListBackgroundBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListBackgroundBody]): ListBackgroundBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
 
         Returns:
             ListBackgroundResponse: 包含 selected_background_id、background_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98856
@@ -145,6 +177,9 @@ class LayoutAPI(WorkAPI):
         Returns:
             ListTemplateResponse: 包含 layout_template_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/98844
         """
@@ -160,10 +195,16 @@ class LayoutAPI(WorkAPI):
         该接口用于设置会议默认布局。
 
         Args:
-            **fields (Unpack[SetDefaultBody]): 必填参数为 meeting_id、selected_layout_id。按 SetDefaultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetDefaultBody]): SetDefaultBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                selected_layout_id: 必填。会议应用的布局 ID（若送空""，表示恢复成会议自带的默认原始布局）。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98847
@@ -183,10 +224,16 @@ class LayoutAPI(WorkAPI):
         该接口用于设置会议默认背景。
 
         Args:
-            **fields (Unpack[SetDefaultBackgroundBody]): 必填参数为 meeting_id、selected_background_id。按 SetDefaultBackgroundBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetDefaultBackgroundBody]): SetDefaultBackgroundBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                selected_background_id: 必填。会议应用的背景 ID（若送空""，则表示恢复成会议默认的黑色背景）。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98852
@@ -204,10 +251,19 @@ class LayoutAPI(WorkAPI):
         该接口用于修改会议基础布局。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 meeting_id、layout_id、page_list。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                layout_id: 必填。布局 ID。
+                page_list: 必填。布局对象列表。
+                    每项可传 layout_template_id、user_seat_list、enable_polling 等。
+                enable_set_default: 是否设置为会议应用的布局，默认不设置。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98846

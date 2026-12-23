@@ -30,6 +30,10 @@ class DocDataAPI(WorkAPI):
         Returns:
             GetAuthInfoResponse: 包含 status、auth_scope、begin_time、end_time 等业务字段。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/101488
         """
@@ -49,10 +53,16 @@ class DocDataAPI(WorkAPI):
         该接口用于获取文件内容存档授权成员列表。
 
         Args:
-            **fields (Unpack[GetAuthUserListBody]): 按 GetAuthUserListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetAuthUserListBody]): GetAuthUserListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 上一次调用时返回的next_cursor，第一次拉取可以不填。
+                limit: 本次查询返回的最大条数。不超过1000，默认200条。
 
         Returns:
             GetAuthUserListResponse: 包含 auth_user_list、next_cursor、has_more。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101873

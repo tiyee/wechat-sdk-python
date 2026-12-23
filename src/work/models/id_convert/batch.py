@@ -12,8 +12,8 @@ class ExternalUserIdToPendingIdBody(TypedDict, total=False):
     """external_userid查询pending_id的 JSON 业务字段.
 
     Attributes:
-        chat_id: 会话 ID。
-        external_user_id: 外部联系人 ID。协议字段为 external_userid。
+        chat_id: 群id，如果有传入该参数，则只检查群主是否在可见范围，同时会忽略在该群以外的external_userid。如果不传入该参数，则只检查客户跟进人是否在可见范围内。
+        external_user_id: 该授权企业的外部联系人ID，协议字段 external_userid，必填。
     """
 
     chat_id: str
@@ -38,4 +38,6 @@ class ExternalUserIdToPendingIdResponse(StatusResponse):
 
 
 ExternalUseridToPendingIdBody = ExternalUserIdToPendingIdBody
+
+
 ExternalUseridToPendingIdResponse = ExternalUserIdToPendingIdResponse

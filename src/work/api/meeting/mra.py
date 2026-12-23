@@ -25,10 +25,16 @@ class MraAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[HangUpBody]): 必填参数为 meeting_id。按 HangUpBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[HangUpBody]): HangUpBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                mra: 会议终端的接入信息。须含 tmp_openid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98789
@@ -49,10 +55,16 @@ class MraAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[QueryStatusBody]): 必填参数为 meeting_id、tmp_open_id。按 QueryStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[QueryStatusBody]): QueryStatusBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                tmp_open_id: 必填。被查询成员临时身份 ID，协议字段 tmp_openid。
 
         Returns:
             QueryStatusResponse: 包含 tmp_open_id、instance_id、user_role、webinar_member_role 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98786
@@ -75,10 +87,19 @@ class MraAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SetDefaultLayoutBody]): 必填参数为 meeting_id、default_layout、default_no_video_user。按 SetDefaultLayoutBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetDefaultLayoutBody]): SetDefaultLayoutBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                default_layout: 必填。成员默认分屏布局，1 等分，2 全屏，3 为 1+N。
+                default_no_video_user: 必填。非视频参会者的显示方式，1 显示，2 隐藏，
+                    协议字段 default_novideo_user。
+                mra: 会议终端的接入信息。须含 tmp_openid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98787
@@ -99,10 +120,17 @@ class MraAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SetRaiseHandBody]): 必填参数为 meeting_id、raise_hand。按 SetRaiseHandBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetRaiseHandBody]): SetRaiseHandBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                raise_hand: 必填。传 True 让 MRA 设备举手，传 False 放下手。
+                mra: 会议终端的接入信息。须含 tmp_openid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98788

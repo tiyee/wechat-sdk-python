@@ -24,10 +24,15 @@ class ExternalContactAPI(WorkAPI):
         该接口用于设置迁移完成。
 
         Args:
-            **fields (Unpack[FinishExternalUserIdMigrationBody]): 必填参数为 corp_id。按 FinishExternalUserIdMigrationBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[FinishExternalUserIdMigrationBody]): FinishExternalUserIdMigrationBody 定义的关键字参数。
+                corp_id: 必填。待获取的企业ID，协议字段 corpid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96516
@@ -50,7 +55,10 @@ class ExternalContactAPI(WorkAPI):
         此方法为兼容入口，当前公开文档正文未列出此路由。
 
         Args:
-            **fields (Unpack[UnionIdToExternalUserId3rdBody]): 按 UnionIdToExternalUserId3rdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UnionIdToExternalUserId3rdBody]): UnionIdToExternalUserId3rdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                union_id: 微信开放平台用户标识。协议字段为 unionid。
+                open_id: 用户 OpenID。协议字段为 openid。
+                corp_id: 企业 ID。协议字段为 corpid。
 
         Returns:
             UnionIdToExternalUserId3rdResponse: 包含 corp_id、external_user_id。

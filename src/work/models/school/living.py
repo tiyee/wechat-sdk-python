@@ -22,8 +22,8 @@ class GetUnwatchStatBody(TypedDict, total=False):
     """获取未观看直播统计的 JSON 业务字段.
 
     Attributes:
-        living_id: 直播 ID。协议字段为 livingid。
-        next_key: 下一页查询键。
+        living_id: 直播id，协议字段 livingid，必填。
+        next_key: 上一次调用时返回的next_key，初次调用可以填"0"。
     """
 
     living_id: Required[Annotated[str, Field(alias="livingid")]]
@@ -51,8 +51,8 @@ class GetUnwatchStatV2Body(TypedDict, total=False):
     """获取未观看直播统计V2的 JSON 业务字段.
 
     Attributes:
-        living_id: 直播 ID。协议字段为 livingid。
-        next_cursor: 下一页游标。
+        living_id: 直播id，协议字段 livingid，必填。
+        next_cursor: 上一次调用时返回的next_cursor，初次调用可以填"0"。
     """
 
     living_id: Required[Annotated[str, Field(alias="livingid")]]
@@ -80,8 +80,8 @@ class GetWatchStatBody(TypedDict, total=False):
     """获取观看直播统计的 JSON 业务字段.
 
     Attributes:
-        living_id: 直播 ID。协议字段为 livingid。
-        next_key: 下一页查询键。
+        living_id: 直播的id，协议字段 livingid，必填。
+        next_key: 上一次调用时返回的next_key，初次调用可以填"0"。
     """
 
     living_id: Required[Annotated[str, Field(alias="livingid")]]
@@ -109,8 +109,8 @@ class GetWatchStatV2Body(TypedDict, total=False):
     """获取观看直播统计V2的 JSON 业务字段.
 
     Attributes:
-        living_id: 直播 ID。协议字段为 livingid。
-        next_cursor: 下一页游标。
+        living_id: 直播的id，协议字段 livingid，必填。
+        next_cursor: 上一次调用时返回的next_cursor，初次调用可以填"0"。
     """
 
     living_id: Required[Annotated[str, Field(alias="livingid")]]

@@ -11,7 +11,7 @@ class RegisterSnBody(TypedDict, total=False):
     """录入设备的 JSON 业务字段.
 
     Attributes:
-        device_sn: 设备序列号。
+        device_sn: 设备SN（全局唯一），必填。
     """
 
     device_sn: Required[str]
@@ -31,7 +31,7 @@ class UnregisterSnBody(TypedDict, total=False):
     """删除设备的 JSON 业务字段.
 
     Attributes:
-        device_sn: 设备序列号。
+        device_sn: 设备SN，必填。
     """
 
     device_sn: Required[str]

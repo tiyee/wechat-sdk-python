@@ -1,28 +1,52 @@
 """企业微信设备数据的数据模型."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject, JSONValue
+from ...core.models import IntOption, JSONValue, RequestFields
 from ...core.models import StatusResponse as StatusResponse
+
+
+class AccessUser(RequestFields, total=False):
+    """门禁规则中的用户.
+
+    Attributes:
+        open_userid: 设备用户标识。
+        user_type: 用户类型。
+    """
+
+    open_userid: str
+    user_type: int
+
+
+class AccessRule(RequestFields, total=False):
+    """门禁通行权限.
+
+    Attributes:
+        rule_list: 规则标识列表。
+        effect_open_userid_list: 规则生效的用户。
+    """
+
+    rule_list: list[str]
+    effect_open_userid_list: list[AccessUser]
 
 
 class AddAccessControlRuleBody(TypedDict, total=False):
     """写入门禁通行规则的 JSON 业务字段.
 
     Attributes:
-        device_sn_list: 设备序列号列表。
-        rule_name: 规则名称。
-        pass_rule: 通过规则。
-        remote_pass_rule: 远程通过规则。
+        device_sn_list: 设备SN列表，必填。
+        rule_name: 门禁规则名称，必填。
+        pass_rule: 门禁规则。
+        remote_pass_rule: 远程开门规则，远程开门规则列表，object内各字段含义与 pass_rule_list相同。
     """
 
     device_sn_list: Required[list[str]]
     rule_name: Required[str]
-    pass_rule: JSONObject
-    remote_pass_rule: JSONObject
+    pass_rule: AccessRule
+    remote_pass_rule: AccessRule
 
 
 class AddAccessControlRuleResponse(StatusResponse):
@@ -45,7 +69,7 @@ class DelAccessControlRuleBody(TypedDict, total=False):
     """删除门禁通行规则的 JSON 业务字段.
 
     Attributes:
-        rule_id: 规则 ID。
+        rule_id: 企业微信返回的rule_id，门禁规则的标识id，必填。
     """
 
     rule_id: Required[str]
@@ -55,21 +79,21 @@ class GetAccessControlDataBody(TypedDict, total=False):
     """获取门禁通行原始数据的 JSON 业务字段.
 
     Attributes:
-        user_type: 用户类型。
-        begin_time: 开始时间。
-        end_time: 结束时间。
-        data_filter_type: 数据过滤类型。
-        device_sn_list: 设备序列号列表。
-        open_user_id_list: 用户开放标识列表。协议字段为 open_userid_list。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
-        agent_id: 企业应用 ID。协议字段为 agentid。
+        user_type: 成员类型，0-企业成员，2-学生，必填。
+        begin_time: 表示设备上传记录的开始时间戳，必填。
+        end_time: 表示设备上传记录的结束时间戳，时间跨度不超过一个月，必填。
+        data_filter_type: 门禁通行数据筛选条件，1-按设备sn进行筛选，该条件下device_sn_list必填；2-按成员openuserid进行筛选，该条件下open_userid_list必填，必填。
+        device_sn_list: 门禁设备SN列表，最多传入100个。
+        open_user_id_list: 成员openuserid列表，最多传入100个，须在应用可见范围，否则忽略，协议字段 open_userid_list。
+        cursor: 分页查询游标，上一次调用时返回的next_cursor，初次调用可以不填。调用方需保证cursor的正确性。
+        limit: 分页查询限制，最多可返回limit条数据，不填默认200，最多500。
+        agent_id: 企业应用标识，协议字段 agentid。
     """
 
-    user_type: Required[int]
+    user_type: Required[IntOption[Literal[0, 2]]]
     begin_time: Required[int]
     end_time: Required[int]
-    data_filter_type: Required[int]
+    data_filter_type: Required[IntOption[Literal[1, 2]]]
     device_sn_list: list[str]
     open_user_id_list: Annotated[list[str], Field(alias="open_userid_list")]
     cursor: str
@@ -98,7 +122,7 @@ class GetAccessControlRuleBody(TypedDict, total=False):
     """读取门禁通行规则的 JSON 业务字段.
 
     Attributes:
-        device_sn: 设备序列号。
+        device_sn: 打卡设备SN，必填。
     """
 
     device_sn: Required[str]
@@ -122,7 +146,7 @@ class GetAuthInfoBody(TypedDict, total=False):
     """获取硬件授权结果的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
+        agent_id: 企业应用标识，协议字段 agentid。
     """
 
     agent_id: Annotated[int, Field(alias="agentid")]
@@ -142,20 +166,20 @@ class GetCheckInDataBody(TypedDict, total=False):
     """获取考勤打卡原始数据的 JSON 业务字段.
 
     Attributes:
-        user_type: 用户类型。
-        begin_time: 开始时间。
-        end_time: 结束时间。
-        data_filter_type: 数据过滤类型。
-        device_sn_list: 设备序列号列表。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
-        agent_id: 企业应用 ID。协议字段为 agentid。
+        user_type: 成员类型，0-企业成员，2-学生，必填。
+        begin_time: 表示设备上传记录的开始时间戳，必填。
+        end_time: 表示设备上传记录的结束时间戳，时间跨度不超过一个月，必填。
+        data_filter_type: 打卡数据筛选方式，1 按设备，2 按成员，必填。
+        device_sn_list: 打卡设备SN列表，最多传入100个。
+        cursor: 分页查询游标，上一次调用时返回的next_cursor，初次调用可以不填。调用方需保证cursor的正确性。
+        limit: 分页查询限制，最多可返回limit条数据，不填默认200，最多500。
+        agent_id: 企业应用标识，协议字段 agentid。
     """
 
-    user_type: Required[int]
+    user_type: Required[IntOption[Literal[0, 2]]]
     begin_time: Required[int]
     end_time: Required[int]
-    data_filter_type: Required[int]
+    data_filter_type: Required[IntOption[Literal[1, 2]]]
     device_sn_list: list[str]
     cursor: str
     limit: int
@@ -181,21 +205,21 @@ class GetTemperatureDataBody(TypedDict, total=False):
     """获取温度检测原始数据的 JSON 业务字段.
 
     Attributes:
-        user_type: 用户类型。
-        begin_time: 开始时间。
-        end_time: 结束时间。
-        data_filter_type: 数据过滤类型。
-        device_sn_list: 设备序列号列表。
-        open_user_id_list: 用户开放标识列表。协议字段为 open_userid_list。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
-        agent_id: 企业应用 ID。协议字段为 agentid。
+        user_type: 成员类型，0-企业成员，2-学生，必填。
+        begin_time: 表示设备上传记录的开始时间戳，必填。
+        end_time: 表示设备上传记录的结束时间戳，时间跨度不超过一个月，必填。
+        data_filter_type: 温度检测数据筛选条件，1-按设备sn进行筛选，该条件下device_sn_list必填；2-按成员openuserid进行筛选，该条件下open_userid_list必填，必填。
+        device_sn_list: 温度检测设备SN列表，最多传入100个。
+        open_user_id_list: 成员openuserid列表，最多传入100个，须在应用可见范围，否则忽略，协议字段 open_userid_list。
+        cursor: 分页查询游标，上一次调用时返回的next_cursor，初次调用可以不填。调用方需保证cursor的正确性。
+        limit: 分页查询限制，最多可返回limit条数据，不填默认200，最多500。
+        agent_id: 企业应用标识，协议字段 agentid。
     """
 
-    user_type: Required[int]
+    user_type: Required[IntOption[Literal[0, 2]]]
     begin_time: Required[int]
     end_time: Required[int]
-    data_filter_type: Required[int]
+    data_filter_type: Required[IntOption[Literal[1, 2]]]
     device_sn_list: list[str]
     open_user_id_list: Annotated[list[str], Field(alias="open_userid_list")]
     cursor: str
@@ -222,18 +246,18 @@ class ModAccessControlRuleBody(TypedDict, total=False):
     """修改门禁通行规则的 JSON 业务字段.
 
     Attributes:
-        rule_id: 规则 ID。
-        device_sn_list: 设备序列号列表。
-        rule_name: 规则名称。
-        pass_rule: 通过规则。
-        remote_pass_rule: 远程通过规则。
+        rule_id: 企业微信返回的rule_id，门禁规则的标识id，必填。
+        device_sn_list: 设备SN列表，必填。
+        rule_name: 门禁规则名称，必填。
+        pass_rule: 门禁规则。
+        remote_pass_rule: 远程开门规则，远程开门规则列表，object内各字段含义与 pass_rule_list相同。
     """
 
     rule_id: Required[str]
     device_sn_list: Required[list[str]]
     rule_name: Required[str]
-    pass_rule: JSONObject
-    remote_pass_rule: JSONObject
+    pass_rule: AccessRule
+    remote_pass_rule: AccessRule
 
 
 class ModAccessControlRuleResponse(StatusResponse):
@@ -249,13 +273,33 @@ class ModAccessControlRuleResponse(StatusResponse):
 
 
 AddAccesscontrolRuleBody = AddAccessControlRuleBody
+
+
 AddAccesscontrolRuleResponse = AddAccessControlRuleResponse
+
+
 DelAccesscontrolRuleBody = DelAccessControlRuleBody
+
+
 GetAccesscontrolDataBody = GetAccessControlDataBody
+
+
 GetAccesscontrolDataResponse = GetAccessControlDataResponse
+
+
 GetAccesscontrolRuleBody = GetAccessControlRuleBody
+
+
 GetAccesscontrolRuleResponse = GetAccessControlRuleResponse
+
+
 GetCheckinDataBody = GetCheckInDataBody
+
+
 GetCheckinDataResponse = GetCheckInDataResponse
+
+
 ModAccesscontrolRuleBody = ModAccessControlRuleBody
+
+
 ModAccesscontrolRuleResponse = ModAccessControlRuleResponse

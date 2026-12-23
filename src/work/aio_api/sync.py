@@ -15,11 +15,17 @@ class SyncAPI(WorkAPI):
 
         该接口用于设置通讯录同步完成。
 
+        传入注册时取得的通讯录同步临时凭据。
+
         Args:
             access_token (str): 查询新企业注册状态返回的 contact_sync.access_token。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90584

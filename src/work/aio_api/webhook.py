@@ -1,6 +1,8 @@
 # Generated from src/work/api/webhook.py by tools/generate_aio_api.py.
 """企业微信群机器人接口."""
 
+from typing import Literal
+
 from typing_extensions import Unpack
 
 from ...core.models import StatusResponse
@@ -20,12 +22,29 @@ class WebhookAPI(WorkAPI):
 
         该接口用于通过群机器人 Webhook 发送消息。
 
+        消息类型和对应内容对象必须同时提供。
+
         Args:
             key (str): Webhook 地址中的 key，用于标识目标群机器人。
-            **fields (Unpack[SendBody]): 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SendBody]): SendBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                msg_type: 必填。消息类型，例如 "text"、"image"，须同时提供对应内容，协议字段 msgtype。
+                text: msg_type 为 "text" 时必填。文本正文，例如 {"content": "你好"}。
+                markdown: msg_type 为 "markdown" 时必填。Markdown 正文，例如 {"content": "通知"}。
+                markdown_v2: msg_type 为 "markdown_v2" 时必填。Markdown V2 正文，不支持字体颜色和提醒成员语法。
+                    须含 content。
+                image: msg_type 为 "image" 时必填。图片编码和原始文件摘要。须含 base64、md5。
+                news: msg_type 为 "news" 时必填。图文列表。须含 articles。
+                file: msg_type 为 "file" 时必填。文件素材。须含 media_id。
+                voice: msg_type 为 "voice" 时必填。语音素材。须含 media_id。
+                template_card: msg_type 为 "template_card" 时必填。模板卡片。须含 card_type。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            ValidationError: 缺少必填参数或字段值不符合请求模型。
+            ValueError: 协议别名冲突或凭据不符合接口要求。
+            WorkAPIError: 企业微信拒绝本次操作。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99110
@@ -34,7 +53,7 @@ class WebhookAPI(WorkAPI):
             "POST",
             "/cgi-bin/webhook/send",
             params=WebhookKeyParams(key=key).to_payload(),
-            json=self._checked_body(SendBody, fields),
+            json=self._checked_body(SendBody, fields, content_key="msg_type"),
             credential=None,
             result_processor=response_parser(StatusResponse),
         )
@@ -42,7 +61,7 @@ class WebhookAPI(WorkAPI):
     @renamed_keywords(type="media_type")
     @validate_request
     async def upload_media(
-        self, *, key: str, media_type: str, media: Upload
+        self, *, key: str, media_type: Literal["voice", "file"], media: Upload
     ) -> MediaUploadResponse:
         """接口英文名：upload_media.
 
@@ -50,11 +69,16 @@ class WebhookAPI(WorkAPI):
 
         Args:
             key (str): Webhook 地址中的 key，用于标识目标群机器人。
-            media_type (str): 上传素材的类型，按此接口支持的微信素材类型填写。
+            media_type (Literal['voice', 'file']): 上传素材的类型，按此接口支持的微信素材类型填写。
             media (Upload): 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
 
         Returns:
             MediaUploadResponse: 保留微信返回的业务字段。
+
+        Raises:
+            ValidationError: 缺少必填参数或字段值不符合请求模型。
+            ValueError: 协议别名冲突或凭据不符合接口要求。
+            WorkAPIError: 企业微信拒绝本次操作。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99110

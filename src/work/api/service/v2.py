@@ -21,6 +21,9 @@ class V2API(WorkAPI):
         Returns:
             GetAuthInfoResponse: 包含 dealer_corp_info、auth_corp_info、auth_info。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/100779
         """
@@ -46,6 +49,10 @@ class V2API(WorkAPI):
 
         Returns:
             GetPermanentCodeResponse: 包含 permanent_code、auth_corp_info、auth_user_info、register_code_info 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100776

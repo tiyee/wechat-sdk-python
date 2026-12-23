@@ -16,10 +16,16 @@ class BookInfoAPI(WorkAPI):
         该接口用于根据会议室预定ID查询预定详情。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 meeting_room_id、booking_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。
+                meeting_room_id: 必填。会议室id，协议字段 meetingroom_id。
+                booking_id: 必填。会议室的预定id。
 
         Returns:
             GetResponse: 包含 meeting_room_id、schedule。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93620

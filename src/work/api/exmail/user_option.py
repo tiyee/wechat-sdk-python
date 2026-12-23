@@ -21,10 +21,16 @@ class UserOptionAPI(WorkAPI):
         该接口用于获取用户功能属性。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 user_id、type。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
+                type: 必填。功能设置属性类型 1: 强制启用安全登录 2: IMAP/SMTP服务 3: POP/SMTP服务 4: 是否启用安全登录。
 
         Returns:
             GetResponse: 包含 option。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95513
@@ -42,10 +48,16 @@ class UserOptionAPI(WorkAPI):
         该接口用于更改用户功能属性。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 user_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                option: 用户的邮箱设置。可传 list。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98008

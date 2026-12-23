@@ -13,9 +13,9 @@ class AddTagUsersBody(TypedDict, total=False):
     """增加标签成员的 JSON 业务字段.
 
     Attributes:
-        tag_id: 标签 ID。协议字段为 tagid。
-        user_list: 用户列表。协议字段为 userlist。
-        party_list: 部门列表。协议字段为 partylist。
+        tag_id: 标签ID，协议字段 tagid，必填。
+        user_list: 企业成员ID列表，注意：userlist、partylist不能同时为空，单次请求个数不超过1000，协议字段 userlist。
+        party_list: 企业部门ID列表，注意：userlist、partylist不能同时为空，单次请求个数不超过100，协议字段 partylist。
     """
 
     tag_id: Required[Annotated[int, Field(alias="tagid")]]
@@ -27,8 +27,8 @@ class CreateBody(TypedDict, total=False):
     """创建标签的 JSON 业务字段.
 
     Attributes:
-        tag_name: 标签名称。协议字段为 tagname。
-        tag_id: 标签 ID。协议字段为 tagid。
+        tag_name: 标签名称，长度限制为32个字以内（汉字或英文字母），标签名不可与其他标签重名，协议字段 tagname，必填。
+        tag_id: 标签id，非负整型，指定此参数时新增的标签会生成对应的标签id，不指定时则以目前最大的id自增，协议字段 tagid。
     """
 
     tag_name: Required[Annotated[str, Field(alias="tagname")]]
@@ -49,9 +49,9 @@ class DelTagUsersBody(TypedDict, total=False):
     """删除标签成员的 JSON 业务字段.
 
     Attributes:
-        tag_id: 标签 ID。协议字段为 tagid。
-        user_list: 用户列表。协议字段为 userlist。
-        party_list: 部门列表。协议字段为 partylist。
+        tag_id: 标签ID，协议字段 tagid，必填。
+        user_list: 企业成员ID列表，注意：userlist、partylist不能同时为空，单次请求长度不超过1000，协议字段 userlist。
+        party_list: 企业部门ID列表，注意：userlist、partylist不能同时为空，单次请求长度不超过100，协议字段 partylist。
     """
 
     tag_id: Required[Annotated[int, Field(alias="tagid")]]
@@ -91,8 +91,8 @@ class UpdateBody(TypedDict, total=False):
     """更新标签名字的 JSON 业务字段.
 
     Attributes:
-        tag_id: 标签 ID。协议字段为 tagid。
-        tag_name: 标签名称。协议字段为 tagname。
+        tag_id: 标签ID，协议字段 tagid，必填。
+        tag_name: 标签名称，长度限制为32个字（汉字或英文字母），标签不可与其他标签重名，协议字段 tagname，必填。
     """
 
     tag_id: Required[Annotated[int, Field(alias="tagid")]]
@@ -116,4 +116,6 @@ class TagUsersResponse(StatusResponse):
 
 
 AddtagusersBody = AddTagUsersBody
+
+
 DeltagusersBody = DelTagUsersBody

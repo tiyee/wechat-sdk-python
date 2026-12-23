@@ -21,10 +21,15 @@ class ModelAPI(WorkAPI):
         该接口用于录入设备。
 
         Args:
-            **fields (Unpack[RegisterSnBody]): 必填参数为 device_sn。按 RegisterSnBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[RegisterSnBody]): RegisterSnBody 定义的关键字参数。
+                device_sn: 必填。设备SN（全局唯一）。
 
         Returns:
             RegisterSnResponse: 包含 qr_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95980
@@ -43,10 +48,15 @@ class ModelAPI(WorkAPI):
         该接口用于删除设备。
 
         Args:
-            **fields (Unpack[UnregisterSnBody]): 必填参数为 device_sn。按 UnregisterSnBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UnregisterSnBody]): UnregisterSnBody 定义的关键字参数。
+                device_sn: 必填。设备SN。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95981

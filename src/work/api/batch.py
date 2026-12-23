@@ -39,6 +39,10 @@ class BatchAPI(WorkAPI):
         Returns:
             GetResultResponse: 包含 status、type、total、percentage 等业务字段。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90983
         """
@@ -55,10 +59,17 @@ class BatchAPI(WorkAPI):
         该接口用于邀请成员。
 
         Args:
-            **fields (Unpack[InviteBody]): 按 InviteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[InviteBody]): InviteBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user: 成员ID列表, 最多支持1000个。
+                party: 部门ID列表，最多支持100个。
+                tag: 标签ID列表，最多支持100个。
 
         Returns:
             InviteResponse: 包含 invalid_user、invalid_party、invalid_tag。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90975
@@ -78,10 +89,17 @@ class BatchAPI(WorkAPI):
         该接口用于将服务商或机器人的密文成员 ID 转为企业 userid。
 
         Args:
-            **fields (Unpack[OpenUserIdToUserIdBody]): 必填参数为 open_user_id_list。按 OpenUserIdToUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[OpenUserIdToUserIdBody]): OpenUserIdToUserIdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_user_id_list: 必填。open_userid列表，最多不超过1000个。
+                    必须是source_agentid对应的应用所获取，协议字段 open_userid_list。
+                source_agent_id: 企业授权的代开发自建应用或第三方应用的agentid，协议字段 source_agentid。
 
         Returns:
             OpenUserIdToUserIdResponse: 包含 user_id_list、invalid_open_user_id_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95884
@@ -100,10 +118,17 @@ class BatchAPI(WorkAPI):
         该接口用于全量覆盖部门。
 
         Args:
-            **fields (Unpack[ReplacePartyBody]): 必填参数为 media_id。按 ReplacePartyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReplacePartyBody]): ReplacePartyBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                media_id: 必填。上传的csv文件的media_id。
+                callback: 回调信息。如填写该项则任务完成后，通过callback推送事件给企业。具体请参考应用回调模式中的相应选项。
+                    可传 url、token、encodingaeskey。
 
         Returns:
             ReplacePartyResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90982
@@ -121,10 +146,19 @@ class BatchAPI(WorkAPI):
         该接口用于全量覆盖成员。
 
         Args:
-            **fields (Unpack[ReplaceUserBody]): 必填参数为 media_id。按 ReplaceUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReplaceUserBody]): ReplaceUserBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                media_id: 必填。上传的csv文件的media_id。
+                to_invite: 是否邀请新建的成员使用企业微信（将通过微信服务通知或短信或邮件下发邀请，每天自动下发一次，最多持续3个工作日），
+                    默认值为true。
+                callback: 回调信息。如填写该项则任务完成后，通过callback推送事件给企业。具体请参考应用回调模式中的相应选项。
+                    可传 url、token、encodingaeskey。
 
         Returns:
             ReplaceUserResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90981
@@ -142,10 +176,19 @@ class BatchAPI(WorkAPI):
         该接口用于增量更新成员。
 
         Args:
-            **fields (Unpack[SyncUserBody]): 必填参数为 media_id。按 SyncUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SyncUserBody]): SyncUserBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                media_id: 必填。上传的csv文件的media_id。
+                to_invite: 是否邀请新建的成员使用企业微信（将通过微信服务通知或短信或邮件下发邀请，每天自动下发一次，最多持续3个工作日），
+                    默认值为true。
+                callback: 回调信息。如填写该项则任务完成后，通过callback推送事件给企业。具体请参考应用回调模式中的相应选项。
+                    可传 url、token、encodingaeskey。
 
         Returns:
             SyncUserResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90980
@@ -165,10 +208,15 @@ class BatchAPI(WorkAPI):
         该接口用于将企业 userid 转为服务商的 open_userid。
 
         Args:
-            **fields (Unpack[UserIdToOpenUserIdBody]): 必填参数为 user_id_list。按 UserIdToOpenUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UserIdToOpenUserIdBody]): UserIdToOpenUserIdBody 定义的关键字参数。
+                user_id_list: 必填。获取到的成员ID列表，最多不超过1000个，协议字段 userid_list。
 
         Returns:
             UserIdToOpenUserIdResponse: 包含 open_user_id_list、invalid_user_id_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96516

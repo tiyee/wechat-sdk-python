@@ -5,39 +5,97 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue
+from ....core.models import BinaryFlag, JSONObject, JSONValue, RequestFields
 from ....core.models import StatusResponse as StatusResponse
+
+
+class TopicMember(RequestFields, total=False):
+    """频道中的成员或机器人.
+
+    Attributes:
+        type: 成员类型。
+        userid: 企业成员 UserID。
+        aibotid: 智能机器人标识。
+    """
+
+    type: int
+    userid: str
+    aibotid: str
+
+
+class InlineFile(RequestFields, total=False):
+    """帖子正文内嵌的文件.
+
+    Attributes:
+        placeholder: 正文中的占位名称。
+        media_id: 上传文件后取得的素材标识。
+    """
+
+    placeholder: str
+    media_id: str
+
+
+class InlineMention(RequestFields, total=False):
+    """帖子正文内提醒的成员.
+
+    Attributes:
+        placeholder: 正文中的占位名称。
+        member: 被提醒的成员。
+    """
+
+    placeholder: str
+    member: TopicMember
+
+
+class TopicImage(RequestFields, total=False):
+    """频道图片.
+
+    Attributes:
+        media_id: 上传图片后取得的素材标识。
+    """
+
+    media_id: str
+
+
+class TopicFeedback(RequestFields, total=False):
+    """频道消息反馈.
+
+    Attributes:
+        id: 用于关联反馈事件的标识。
+    """
+
+    id: str
 
 
 class EditBody(TypedDict, total=False):
     """编辑帖子/评论的 JSON 业务字段.
 
     Attributes:
-        topic_id: 主题 ID。
-        post_id: 岗位 ID。
-        reply_id: 回复 ID。
-        content: 正文内容。
-        inline_file_list: 内嵌文件列表。
-        inline_mention_list: 内嵌提及列表。
-        image_list: 图片列表。
+        topic_id: 频道ID，长度不超过 128 字节，必填。
+        post_id: 帖子ID，必填。
+        reply_id: 回复/评论ID。
+        content: markdown格式内容，可内嵌文件/@人。长度不超过 20480 字节，必填。
+        inline_file_list: content内嵌文件列表，不超过8个。
+        inline_mention_list: content内嵌@人列表，不超过8个。
+        image_list: 图片列表，不超过8个。
     """
 
     topic_id: Required[str]
     post_id: Required[str]
     reply_id: str
     content: Required[str]
-    inline_file_list: list[JSONObject]
-    inline_mention_list: list[JSONObject]
-    image_list: list[JSONObject]
+    inline_file_list: list[InlineFile]
+    inline_mention_list: list[InlineMention]
+    image_list: list[TopicImage]
 
 
 class GetChatRecordBody(TypedDict, total=False):
     """获取聊天记录内容的 JSON 业务字段.
 
     Attributes:
-        chat_record_id: 聊天记录 ID。
-        topic_id: 主题 ID。
-        post_id: 岗位 ID。
+        chat_record_id: 聊天记录ID，取自帖子详情中的 `inline_chat_record_list[].chat_record_id`，长度不超过 256 字节，必填。
+        topic_id: 聊天记录所在的频道ID，长度不超过 128 字节，必填。
+        post_id: 聊天记录所在的帖子ID，长度不超过 128 字节，必填。
     """
 
     chat_record_id: Required[str]
@@ -65,14 +123,14 @@ class GetPostListBody(TypedDict, total=False):
     """获取指定的帖子列表和内容的 JSON 业务字段.
 
     Attributes:
-        topic_id: 主题 ID。
-        post_id_list: 岗位 ID 列表。
-        begin_time: 开始时间。
+        topic_id: 频道ID，长度不超过 128 字节，必填。
+        post_id_list: 指定获取的帖子ID列表，不超过 50 个，单个ID长度不超过 128 字节。
+        begin_time: 查询起始时间，单位为秒。
         cursor: 分页游标。
-        end_time: 结束时间。
-        limit: 每页返回数量上限，最大值为 50。
-        sort_type: 排序类型。
-        type: 类型。
+        end_time: 查询截止时间，单位为秒。
+        limit: 每页记录数。
+        sort_type: 查询结果的排序方式。
+        type: 话题内容筛选类型。
     """
 
     topic_id: Required[str]
@@ -103,15 +161,15 @@ class GetReplyListBody(TypedDict, total=False):
     """获取指定的评论列表和内容的 JSON 业务字段.
 
     Attributes:
-        topic_id: 主题 ID。
-        post_id: 岗位 ID。
-        reply_id_list: 回复 ID 列表。
-        begin_time: 开始时间。
+        topic_id: 频道ID，长度不超过 128 字节，必填。
+        post_id: 帖子ID，长度不超过 128 字节，必填。
+        reply_id_list: 指定获取的评论ID列表，不超过 50 个，单个ID长度不超过 128 字节。
+        begin_time: 查询起始时间，单位为秒。
         cursor: 分页游标。
-        end_time: 结束时间。
-        limit: 每页返回数量上限，最大值为 50。
-        sort_type: 排序类型。
-        type: 类型。
+        end_time: 查询截止时间，单位为秒。
+        limit: 每页记录数。
+        sort_type: 查询结果的排序方式。
+        type: 话题内容筛选类型。
     """
 
     topic_id: Required[str]
@@ -143,10 +201,10 @@ class GetSearchResultBody(TypedDict, total=False):
     """获取搜索结果详情的 JSON 业务字段.
 
     Attributes:
-        job_id: 任务 ID。协议字段为 jobid。
-        topic_id: 主题 ID。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        job_id: 搜索任务 ID，获取搜索结果详情时需传入，协议字段 jobid，必填。
+        topic_id: 要拉取详情的频道 ID，长度不超过 128 字节（从「搜索频道列表」返回的 `topic_list` 中获取），必填。
+        cursor: 分页游标，首页为空，长度不超过 256 字节。
+        limit: 分页大小，默认 20，最大 50。
     """
 
     job_id: Required[Annotated[str, Field(alias="jobid")]]
@@ -173,16 +231,16 @@ class GetTopicListBody(TypedDict, total=False):
     """获取频道列表的 JSON 业务字段.
 
     Attributes:
-        type: 类型。
-        topic_id_list: 主题 ID 列表。
+        type: 获取类型：0-指定`topic_id_list`获取（默认）；1-分页获取机器人已加入的所有频道。
+        topic_id_list: 指定获取的频道ID列表，不超过100个，单个 ID 长度不超过 128 字节，`type`为 0 时有效。需为机器人已加入的频道，未加入的频道ID将被跳过。
         member_list: 成员列表。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        cursor: 分页游标，首页为空，长度不超过 256 字节，`type`为 1 时有效。
+        limit: 分页大小，默认20，最大100，`type`为 1 时有效。
     """
 
-    type: int
+    type: BinaryFlag
     topic_id_list: list[str]
-    member_list: list[JSONObject]
+    member_list: list[TopicMember]
     cursor: str
     limit: int
 
@@ -209,9 +267,9 @@ class GetTopicMemberListBody(TypedDict, total=False):
     """获取频道成员列表的 JSON 业务字段.
 
     Attributes:
-        topic_id: 主题 ID。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        topic_id: 频道 ID，长度不超过 128 字节，必填。
+        cursor: 分页游标，首页为空，长度不超过 256 字节，`type`为 1 时有效。
+        limit: 分页大小，默认20，最大100，`type`为 1 时有效。
     """
 
     topic_id: Required[str]
@@ -237,27 +295,27 @@ class PostEmojiBody(TypedDict, total=False):
     """贴表情/取消贴表情的 JSON 业务字段.
 
     Attributes:
-        topic_id: 主题 ID。
-        post_id: 岗位 ID。
-        reply_id: 回复 ID。
-        emoji_type: 表情类型。
-        action: 操作。
+        topic_id: 频道ID，长度不超过 128 字节，必填。
+        post_id: 帖子ID，长度不超过 128 字节，必填。
+        reply_id: 回复/评论ID。
+        emoji_type: 表情类型，必填。
+        action: 操作类型：0-取消贴表情 1-贴表情，必填。
     """
 
     topic_id: Required[str]
     post_id: Required[str]
     reply_id: str
     emoji_type: Required[int]
-    action: Required[int]
+    action: Required[BinaryFlag]
 
 
 class RecallBody(TypedDict, total=False):
     """撤回帖子/评论的 JSON 业务字段.
 
     Attributes:
-        topic_id: 主题 ID。
-        post_id: 岗位 ID。
-        reply_id: 回复 ID。
+        topic_id: 频道ID，长度不超过 128 字节，必填。
+        post_id: 帖子ID，必填。
+        reply_id: 回复/评论ID。
     """
 
     topic_id: Required[str]
@@ -269,27 +327,27 @@ class SearchBody(TypedDict, total=False):
     """搜索频道列表的 JSON 业务字段.
 
     Attributes:
-        keyword_list: 关键词列表。
-        topic_id_list: 主题 ID 列表。
-        topic_keyword_list: 主题关键词列表。
-        creator_list: 创建人列表。
-        member_list: 成员列表。
-        begin_time: 开始时间。
-        end_time: 结束时间。
-        permission: 权限。
-        public_range: 公开范围。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        keyword_list: 正文关键词，多个之间取「且」关系。最多不超过 8 个关键字，单个关键字长度不超过 32 字节，必填。
+        topic_id_list: 限定搜索范围的频道 ID 列表，多个之间「或」关系，最多不超过 8 个，单个 ID 长度不超过 128 字节。不传则搜索机器人已加入的全部频道。
+        topic_keyword_list: 频道名关键词，多个之间「且」关系，最多不超过 8 个关键字，单个关键字长度不超过 32 字节。用于按频道名称过滤搜索范围。
+        creator_list: 限定发帖人，多个之间「或」关系，精确匹配，最多不超过 8 个。不传则不限定。
+        member_list: 用于筛选的成员列表。
+        begin_time: 起始时间（秒级时间戳）。
+        end_time: 结束时间（秒级时间戳）。
+        permission: 按频道公开状态筛选：0-仅公开频道，1-仅私有频道。不传则不限定。
+        public_range: 按频道在「发现频道」中的公开范围筛选，传入时仅搜索公开频道。不可与 `permission` 为 1 同时传。
+        cursor: 分页游标，首页为空，长度不超过 256 字节。
+        limit: 分页大小，默认 20，最大 50。
     """
 
     keyword_list: Required[list[str]]
     topic_id_list: list[str]
     topic_keyword_list: list[str]
-    creator_list: list[JSONObject]
-    member_list: list[JSONObject]
+    creator_list: list[TopicMember]
+    member_list: list[TopicMember]
     begin_time: int
     end_time: int
-    permission: int
+    permission: BinaryFlag
     public_range: JSONObject
     cursor: str
     limit: int
@@ -317,20 +375,20 @@ class SendPostBody(TypedDict, total=False):
     """发送帖子的 JSON 业务字段.
 
     Attributes:
-        topic_id: 主题 ID。
-        content: 正文内容。
-        inline_file_list: 内嵌文件列表。
-        inline_mention_list: 内嵌提及列表。
-        image_list: 图片列表。
-        feedback: 反馈信息。
+        topic_id: 频道ID，长度不超过 128 字节，必填。
+        content: markdown格式内容，可内嵌文件/@人。长度不超过 20480 字节，必填。
+        inline_file_list: content内嵌文件列表，不超过8个。
+        inline_mention_list: content内嵌@人列表，不超过8个。
+        image_list: 图片列表，不超过8个。
+        feedback: 反馈配置。
     """
 
     topic_id: Required[str]
     content: Required[str]
-    inline_file_list: list[JSONObject]
-    inline_mention_list: list[JSONObject]
-    image_list: list[JSONObject]
-    feedback: JSONObject
+    inline_file_list: list[InlineFile]
+    inline_mention_list: list[InlineMention]
+    image_list: list[TopicImage]
+    feedback: TopicFeedback
 
 
 class SendPostResponse(StatusResponse):
@@ -347,24 +405,24 @@ class SendReplyBody(TypedDict, total=False):
     """发送评论的 JSON 业务字段.
 
     Attributes:
-        topic_id: 主题 ID。
-        post_id: 岗位 ID。
-        parent_reply_id: 父回复 ID。
-        content: 正文内容。
-        inline_file_list: 内嵌文件列表。
-        inline_mention_list: 内嵌提及列表。
-        image_list: 图片列表。
-        feedback: 反馈信息。
+        topic_id: 频道ID，长度不超过 128 字节，必填。
+        post_id: 帖子ID，长度不超过 128 字节，必填。
+        parent_reply_id: 回复某条评论ID，长度不超过 128 字节。空表示评论，非空则表示回复某条评论/回复。
+        content: markdown格式内容，可内嵌文件/@人。长度不超过 20480 字节，必填。
+        inline_file_list: content内嵌文件列表，不超过8个。
+        inline_mention_list: content内嵌@人列表，不超过8个。
+        image_list: 图片列表，不超过8个。
+        feedback: 反馈配置。
     """
 
     topic_id: Required[str]
     post_id: Required[str]
     parent_reply_id: str
     content: Required[str]
-    inline_file_list: list[JSONObject]
-    inline_mention_list: list[JSONObject]
-    image_list: list[JSONObject]
-    feedback: JSONObject
+    inline_file_list: list[InlineFile]
+    inline_mention_list: list[InlineMention]
+    image_list: list[TopicImage]
+    feedback: TopicFeedback
 
 
 class SendReplyResponse(StatusResponse):

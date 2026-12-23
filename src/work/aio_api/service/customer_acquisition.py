@@ -22,10 +22,19 @@ class CustomerAcquisitionAPI(WorkAPI):
         该接口用于获取代支付流水。
 
         Args:
-            **fields (Unpack[GetBillListBody]): 必填参数为 begin_time、end_time、auth_corp_id。按 GetBillListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBillListBody]): GetBillListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                begin_time: 必填。流水记录开始时间。
+                end_time: 必填。流水记录结束时间。
+                auth_corp_id: 必填。授权企业corpid，协议字段 auth_corpid。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，默认值100，最大不超过1000。
 
         Returns:
             GetBillListResponse: 包含 next_cursor、bill_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99602

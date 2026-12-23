@@ -2,15 +2,14 @@ import hashlib
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
-from inspect import Parameter, signature
+from inspect import signature
 from pathlib import Path
-from typing import get_args, get_origin, get_type_hints
+from typing import get_args, get_type_hints
 
 import httpx
 import pytest
 from account_contracts import bind_route
 from pydantic import ValidationError
-from typing_extensions import Required
 
 from wechat_sdk_python.core import MemoryTokenStore
 from wechat_sdk_python.work import (
@@ -106,69 +105,29 @@ def required_body_fields(params):
     return {}
 
 
-def route_arguments(entry, method):
-    params = signature(method).parameters
-    annotations = {
-        name: param.annotation
-        for name, param in params.items()
-        if param.kind == Parameter.KEYWORD_ONLY and param.default is Parameter.empty
-    }
-    annotations.update(required_body_fields(params))
+_ROUTE_ARGUMENTS = {
+    row["id"]: row["arguments"]
+    for row in map(
+        json.loads,
+        (Path(__file__).parent / "work/fixtures/routes.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines(),
+    )
+}
 
-    def example(typ):
-        origin = get_origin(typ)
-        if origin is Required:
-            return example(get_args(typ)[0])
-        if origin is list:
-            return [example(get_args(typ)[0])]
-        return {int: 1, bool: True, dict: {"key": "value"}}.get(origin or typ, "value")
 
-    args = {name: example(typ) for name, typ in annotations.items()}
-    if "access_token" in args:
-        args["access_token"] = "registration"
-    if "media" in args:
+def route_arguments(entry):
+    """按契约构造请求，避免从待测方法的签名生成期望值.
+
+    Args:
+        entry: 接口清单中的方法标识。
+
+    Returns:
+        dict: 可直接展开调用的参数。
+    """
+    args = _ROUTE_ARGUMENTS[entry].copy()
+    if args.get("media") == "@example":
         args["media"] = ("proof.png", b"\x89PNG\r\n\x1a\nexample", "image/png")
-    branches = {
-        "agent.replace_group": {"reset": True},
-        "exmail.account.act_email": {"user_id": "member"},
-        "hr.get_staff_info": {"get_all": True},
-        "hr.update_staff_info": {"remove_items": [{"group_type": 1, "sub_idx": 0}]},
-        "mini_app_pay.create_order": {
-            "amount": {"total": 100, "currency": "CNY"},
-            "payer": {"openid": "payer"},
-        },
-        "mini_app_pay.get_bill": {"bill_date": "2026-12-01"},
-        "mini_app_pay.refund": {
-            "amount": {"refund": 1, "total": 100, "currency": "CNY"}
-        },
-        "meeting.get_info": {"meeting_id": "meeting"},
-        "meeting.webinar.get": {"meeting_code": "123"},
-        "meeting.webinar.list_guest": {"meeting_code": "123"},
-        "external_contact.del_pending_subsciber": {
-            "pending_info": [{"student_name": "学生", "mobile": "13800000000"}]
-        },
-        "we_doc.smart_sheet.webhook": {"add_records": [{"values": {}}]},
-        "external_contact.del_corp_tag": {"tag_id": ["tag"]},
-        "external_contact.del_strategy_tag": {"tag_id": ["tag"]},
-        "external_contact.add_moment_task": {"text": {"content": "moment"}},
-        "external_contact.add_msg_template": {"text": {"content": "message"}},
-        "open_hw.device.report_printer_job_status": {"status": 2},
-        "message.send": {
-            "to_user": "member",
-            "msg_type": "text",
-            "text": {"content": "Hello"},
-        },
-        "message.update_template_card": {"button": {"replace_name": "Updated"}},
-        "kf.send_msg_on_event": {"msg_type": "text", "text": {"content": "Hello"}},
-        "oa.apply_event": {"use_template_approver": 1},
-        "pay_tool.mark_invoice_status": {"invoice_status": 1, "invoice_note": "posted"},
-        "we_doc.rename_doc": {"doc_id": "doc"},
-        "we_doc.del_doc": {"doc_id": "doc"},
-        "we_doc.doc_share": {"doc_id": "doc"},
-        "we_drive.file_download": {"file_id": "file"},
-        "we_drive.file_upload": {"selected_ticket": "ticket"},
-    }
-    args.update(branches.get(entry, {}))
     return args
 
 
@@ -234,7 +193,7 @@ def test_every_documented_route_dispatches_with_its_identity():
             if entry == "service.get_login_info":
                 expected = ("access_token", "provider")
             method = bind_route(client, entry)
-            args = route_arguments(entry, method)
+            args = route_arguments(entry)
             method(**args)
             req = sent[-1]
             assert (req.method, req.url.host, req.url.path) == (
@@ -575,7 +534,7 @@ def test_conditional_and_alternative_fields_follow_the_selected_request():
                 {
                     "creator_userid": "u",
                     "template_id": "t",
-                    "apply_data": {},
+                    "apply_data": {"contents": []},
                     "summary_list": [],
                     "use_template_approver": 1,
                 },
@@ -605,7 +564,7 @@ def test_conditional_and_alternative_fields_follow_the_selected_request():
                 {
                     "creator_userid": "u",
                     "template_id": "t",
-                    "apply_data": {},
+                    "apply_data": {"contents": []},
                     "summary_list": [],
                     "use_template_approver": 0,
                 },

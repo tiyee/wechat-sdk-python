@@ -33,10 +33,16 @@ class PatrolAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[CategoryStatisticBody]): 按 CategoryStatisticBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CategoryStatisticBody]): CategoryStatisticBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                category_id: 分类ID，不传此字段，能拉取到所有一级分类的数据，
+                    然后传一级分类的category_id能拉取到该一级分类下的所有二级分类的数据。
 
         Returns:
             CategoryStatisticResponse: 包含 dashboard_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93534
@@ -59,10 +65,15 @@ class PatrolAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetCorpStatusBody]): 按 GetCorpStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCorpStatusBody]): GetCorpStatusBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                grid_id: 网格id，不传的话获取整个企业的概况。
 
         Returns:
             GetCorpStatusResponse: 包含 processing、added_today、solved_today、total_case 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93532
@@ -85,6 +96,9 @@ class PatrolAPI(WorkAPI):
         Returns:
             GetGridInfoResponse: 包含 grid_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/93531
         """
@@ -105,10 +119,15 @@ class PatrolAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetOrderInfoBody]): 必填参数为 order_id。按 GetOrderInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetOrderInfoBody]): GetOrderInfoBody 定义的关键字参数。
+                order_id: 必填。工单id，支持通过工单id直接查询某工单，此参数不为空的话，其他参数无效。
 
         Returns:
             GetOrderInfoResponse: 包含 order_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93535
@@ -131,10 +150,18 @@ class PatrolAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetOrderListBody]): 按 GetOrderListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetOrderListBody]): GetOrderListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                begin_create_time: 时间戳，筛选返回begin_create_time之后新创建的上报。
+                begin_modify_time: 时间戳，筛选返回begin_modify_time之后新修改的上报。
+                cursor: 翻页参数，首次查询为空，如果查询条件有变更，需要将这个字段置空。
+                limit: 单页单数，如果不填，默认20条，最大50。
 
         Returns:
             GetOrderListResponse: 包含 next_cursor、order_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93536
@@ -157,10 +184,15 @@ class PatrolAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetUserStatusBody]): 必填参数为 user_id。按 GetUserStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserStatusBody]): GetUserStatusBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
 
         Returns:
             GetUserStatusResponse: 包含 processing、added_today、solved_today。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93533

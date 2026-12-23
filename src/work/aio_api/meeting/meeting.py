@@ -48,10 +48,16 @@ class MeetingAPI(WorkAPI):
         该接口用于取消预约会议。
 
         Args:
-            **fields (Unpack[CancelBody]): 必填参数为 meeting_id。按 CancelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CancelBody]): CancelBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议id，仅允许取消预约状态下的会议，协议字段 meetingid。
+                sub_meeting_id: 周期会议中的单次会议标识，协议字段 sub_meetingid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99048
@@ -73,10 +79,17 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[CheckDeviceInMeetingBody]): 必填参数为 user_id、meeting_id_list。按 CheckDeviceInMeetingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CheckDeviceInMeetingBody]): CheckDeviceInMeetingBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                meeting_id_list: 必填。会议 ID 列表。须为本企业创建的会议，协议字段 meetingid_list。
+                instance_id_list: 需要查询的设备实例标识列表。
 
         Returns:
             CheckDeviceInMeetingResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98165
@@ -94,11 +107,30 @@ class MeetingAPI(WorkAPI):
 
         该接口用于创建预约会议。
 
+        第三方应用须额外提供 cal_id。
+
         Args:
-            **fields (Unpack[CreateBody]): 必填参数为 admin_user_id、title。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateBody]): CreateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                admin_user_id: 必填。会议管理员userid，协议字段 admin_userid。
+                title: 必填。会议的标题，最多支持40个字节或者20个utf8字符。
+                meeting_start: 会议开始时间的unix时间戳。需大于当前时间。
+                meeting_duration: 会议持续时间（单位秒），最小300秒，最大86399秒。
+                description: 会议的描述，最多支持500个字节或者utf8字符。
+                location: 会议地点,最多128个字符。
+                agent_id: 企业应用标识，协议字段 agentid。
+                invitees: 被邀请参会的人员。可传 userid。
+                settings: 会议配置。
+                    可传 password、enable_waiting_room、allow_enter_before_host 等。
+                cal_id: 关联日历的标识，第三方应用必填。
+                reminders: 重复会议相关配置。可传 is_repeat、repeat_type、is_custom_repeat 等。
+                guests: 会议嘉宾列表。每项须含 area、phone_number。
 
         Returns:
             CreateResponse: 包含 meeting_id、excess_users、meeting_code、meeting_link。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99104
@@ -124,10 +156,16 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[CreateCustomerShortUrlBody]): 必填参数为 meeting_id、customer_data。按 CreateCustomerShortUrlBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateCustomerShortUrlBody]): CreateCustomerShortUrlBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                customer_data: 必填。用户专属字段。
 
         Returns:
             CreateCustomerShortUrlResponse: 包含 meeting_short_url_customer_data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98818
@@ -150,10 +188,22 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[GetAttendeeListBody]): 必填参数为 meeting_id。按 GetAttendeeListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetAttendeeListBody]): GetAttendeeListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议id，协议字段 meetingid。
+                sub_meeting_id: 周期性会议子会议 ID。
+                    说明：可通过查询成员的会议列表、查询会议接口获取返回的子会议 ID，即 current_sub_meeting_id。
+                    如果是周期性会议，此参数必传，协议字段 sub_meetingid。
+                start_time: 查询起始时间。
+                end_time: 截止时间。
+                cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+                limit: 拉取参会成员条数，目前每页支持最大100条。
 
         Returns:
             GetAttendeeListResponse: 包含 has_more、next_cursor、attendees。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98156
@@ -176,10 +226,15 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[GetCustomerShortUrlBody]): 必填参数为 meeting_id。按 GetCustomerShortUrlBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCustomerShortUrlBody]): GetCustomerShortUrlBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
 
         Returns:
             GetCustomerShortUrlResponse: 包含 meeting_short_url_customer_data_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98819
@@ -200,10 +255,15 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[GetGuestsBody]): 必填参数为 meeting_id。按 GetGuestsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetGuestsBody]): GetGuestsBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
 
         Returns:
             GetGuestsResponse: 包含 meeting_id、meeting_code、title、guests。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99039
@@ -221,11 +281,20 @@ class MeetingAPI(WorkAPI):
 
         该接口用于获取会议详情。
 
+        meeting_id 和 meeting_code 至少提供一项。
+
         Args:
-            **fields (Unpack[GetInfoBody]): 按 GetInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetInfoBody]): GetInfoBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 会议 ID，与 meeting_code 至少提供一项，协议字段 meetingid。
+                meeting_code: 会议号，与 meeting_id 至少提供一项。
+                sub_meeting_id: 周期会议中的单次会议标识，协议字段 sub_meetingid。
 
         Returns:
             GetInfoResponse: 包含 admin_user_id、title、meeting_start、meeting_duration 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99049
@@ -249,10 +318,16 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[GetInviteesBody]): 必填参数为 meeting_id。按 GetInviteesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetInviteesBody]): GetInviteesBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议id，协议字段 meetingid。
+                cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
 
         Returns:
             GetInviteesResponse: 包含 has_more、next_cursor、invitees。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98160
@@ -273,10 +348,20 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[GetQualityBody]): 必填参数为 meeting_id、start_time。按 GetQualityBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetQualityBody]): GetQualityBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                start_time: 必填。查询起始时间。
+                sub_meeting_id: 周期性子会议ID说明：可通过查询成员的会议列表、查询会议接口获取返回的子会议 ID，
+                    即 current_sub_meetingid；如果是周期性会议，此参数必传，协议字段 sub_meetingid。
+                cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+                limit: 分页大小，默认50，最大50。
 
         Returns:
             GetQualityResponse: 包含 quality、audio_quality、video_quality、screen_share_quality 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98821
@@ -299,14 +384,26 @@ class MeetingAPI(WorkAPI):
 
         该接口用于获取实时会中成员列表。
 
+        分页使用 cursor，填入上次响应的 next_cursor。
+
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
             cursort (Optional[str]): 兼容旧版 SDK 的分页游标参数，等同于 cursor。
-            **fields (Unpack[GetRealTimeAttendeeListBody]): 必填参数为 meeting_id。按 GetRealTimeAttendeeListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetRealTimeAttendeeListBody]): GetRealTimeAttendeeListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议id，协议字段 meetingid。
+                sub_meeting_id: 周期性会议子会议 ID。
+                    说明：可通过查询成员的会议列表、查询会议接口获取返回的子会议 ID，即 current_sub_meetingid。
+                    如果是周期性会议，此参数必传，协议字段 sub_meetingid。
+                cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+                limit: 单次查询返回的数量，最大50条。
 
         Returns:
             GetRealTimeAttendeeListResponse: 包含 status、has_more、next_cursor、attendees。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98157
@@ -331,10 +428,19 @@ class MeetingAPI(WorkAPI):
         该接口用于获取成员会议ID列表。
 
         Args:
-            **fields (Unpack[GetUserMeetingIdBody]): 必填参数为 user_id。按 GetUserMeetingIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserMeetingIdBody]): GetUserMeetingIdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                cursor: 上一次调用时返回的cursor，初次调用可以填"0"。
+                begin_time: 开始时间。
+                end_time: 结束时间，时间跨度不超过180天。如果begin_time和end_time都没填的话，默认end_time为当前时间。
+                limit: 每次拉取的数据量，默认值和最大值都为100。
 
         Returns:
             GetUserMeetingIdResponse: 包含 next_cursor、meeting_id_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99050
@@ -354,10 +460,16 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SetGuestsBody]): 必填参数为 meeting_id、guests。按 SetGuestsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetGuestsBody]): SetGuestsBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                guests: 必填。会议嘉宾列表。每项须含 area、phone_number。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99040
@@ -378,10 +490,16 @@ class MeetingAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SetInviteesBody]): 必填参数为 meeting_id。按 SetInviteesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetInviteesBody]): SetInviteesBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                invitees: 受邀成员列表。最大支持2000人。与企业所购在线会议室最大方数相关。每项须含 userid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98162
@@ -400,10 +518,25 @@ class MeetingAPI(WorkAPI):
         该接口用于修改预约会议。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 meeting_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议id，仅允许修改预约状态下的会议，协议字段 meetingid。
+                title: 会议的标题，最多支持40个字节或者20个utf8字符。
+                meeting_start: 会议开始时间的 Unix 时间戳。
+                meeting_duration: 会议持续时长，单位为秒。
+                description: 会议的描述，最多支持500个字节或者utf8字符。
+                location: 会议地点,最多128个字符。
+                invitees: 被邀请参会的人员。可传 userid。
+                settings: 会议配置。
+                    可传 password、enable_waiting_room、allow_enter_before_host 等。
+                cal_id: 关联的日历标识。
+                reminders: 重复会议相关配置。可传 is_repeat、repeat_type、is_custom_repeat 等。
 
         Returns:
             UpdateResponse: 包含 excess_users。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99047

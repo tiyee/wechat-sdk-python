@@ -36,6 +36,9 @@ class SchoolAPI(WorkAPI):
         Returns:
             GetChatCreateModeResponse: 包含 create_mode。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92430
         """
@@ -53,10 +56,15 @@ class SchoolAPI(WorkAPI):
         该接口用于获取学生付款结果。
 
         Args:
-            **fields (Unpack[GetPaymentResultBody]): 必填参数为 payment_id。按 GetPaymentResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetPaymentResultBody]): GetPaymentResultBody 定义的关键字参数。
+                payment_id: 必填。收款项目id，由jssdk的 或者小程序的返回。
 
         Returns:
             GetPaymentResultResponse: 包含 project_name、amount、payment_result。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94470
@@ -76,6 +84,9 @@ class SchoolAPI(WorkAPI):
         Returns:
             GetTeacherViewModeResponse: 包含 view_mode。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92652
         """
@@ -91,10 +102,16 @@ class SchoolAPI(WorkAPI):
         该接口用于获取订单详情。
 
         Args:
-            **fields (Unpack[GetTradeBody]): 必填参数为 payment_id、trade_no。按 GetTradeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetTradeBody]): GetTradeBody 定义的关键字参数。
+                payment_id: 必填。发起班级收款时返回的收款项目 ID。
+                trade_no: 必填。查询学生付款结果时返回的订单号。
 
         Returns:
             GetTradeResponse: 包含 transaction_id、pay_time。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94471
@@ -117,6 +134,10 @@ class SchoolAPI(WorkAPI):
         Returns:
             GetUserInfoResponse: 包含 device_id、parent_user_id、student_user_id。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95791
         """
@@ -136,10 +157,16 @@ class SchoolAPI(WorkAPI):
         该接口用于设置家校通讯录自动同步模式。
 
         Args:
-            **fields (Unpack[SetArchSyncModeBody]): 必填参数为 arch_sync_mode。按 SetArchSyncModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetArchSyncModeBody]): SetArchSyncModeBody 定义的关键字参数。
+                arch_sync_mode: 必填。家校通讯录同步模式：1-禁止将标签同步至家校通讯录，2-禁止将家校通讯录同步至标签，
+                    3-禁止家校通讯录和标签相互同步。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92345
@@ -159,10 +186,15 @@ class SchoolAPI(WorkAPI):
         该接口用于设置创建方式。
 
         Args:
-            **fields (Unpack[SetChatCreateModeBody]): 必填参数为 create_mode。按 SetChatCreateModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetChatCreateModeBody]): SetChatCreateModeBody 定义的关键字参数。
+                create_mode: 必填。班级群的创建方式。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92430
@@ -182,10 +214,18 @@ class SchoolAPI(WorkAPI):
         该接口用于设置家长可使用的应用。
 
         Args:
-            **fields (Unpack[SetParentVisibleAgentBody]): 必填参数为 agent_ids、parent_visible。按 SetParentVisibleAgentBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetParentVisibleAgentBody]): SetParentVisibleAgentBody 定义的关键字参数。
+                agent_ids: 必填。应用id列表，目前仅支持设置有家校沟通权限的第三方应用。
+                    包括小程序应用以及有设置主页的网页应用，协议字段 agentids。
+                parent_visible: 必填。true为设置为家长可见，false为取消设置可见。只将agentids列表中的应用加入或者移除可见范围。
+                    不在agentids列表中的应用保持原设置。
 
         Returns:
             SetParentVisibleAgentResponse: 包含 invalid_agent_ids。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92822
@@ -205,10 +245,15 @@ class SchoolAPI(WorkAPI):
         该接口用于设置「老师可查看班级」的模式。
 
         Args:
-            **fields (Unpack[SetTeacherViewModeBody]): 必填参数为 view_mode。按 SetTeacherViewModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetTeacherViewModeBody]): SetTeacherViewModeBody 定义的关键字参数。
+                view_mode: 必填。查看模式, 1-全部班级, 2-仅负责范围内的班级。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92652
@@ -228,10 +273,16 @@ class SchoolAPI(WorkAPI):
         该接口用于修改自动升年级的配置。
 
         Args:
-            **fields (Unpack[SetUpgradeInfoBody]): 按 SetUpgradeInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetUpgradeInfoBody]): SetUpgradeInfoBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                upgrade_time: 自动升年级的时间，该时间戳只有月和日有效，不传则默认为传0，代表的1月1号。
+                upgrade_switch: 开启或关闭自动升年级。0：表示关闭，1：表示开启，不传默认关闭，传所有非1的值也视为关闭。
 
         Returns:
             SetUpgradeInfoResponse: 包含 next_upgrade_time。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92949

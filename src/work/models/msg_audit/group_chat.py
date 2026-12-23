@@ -12,7 +12,7 @@ class GetBody(TypedDict, total=False):
     """获取会话内容存档内部群信息的 JSON 业务字段.
 
     Attributes:
-        room_id: 房间 ID。协议字段为 roomid。
+        room_id: 待查询的群id，协议字段 roomid，必填。
     """
 
     room_id: Required[Annotated[str, Field(alias="roomid")]]

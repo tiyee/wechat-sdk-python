@@ -29,6 +29,10 @@ class BatchAPI(WorkAPI):
         Returns:
             GetResultResponse: 包含 status、type、result。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/91882
         """
@@ -48,10 +52,16 @@ class BatchAPI(WorkAPI):
         该接口用于批量将成员 userid 转为服务商的 open_userid。
 
         Args:
-            **fields (Unpack[UserIdToOpenUserIdBody]): 必填参数为 open_user_id_list、source_bot_id。按 UserIdToOpenUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UserIdToOpenUserIdBody]): UserIdToOpenUserIdBody 定义的关键字参数。
+                open_user_id_list: 必填。该服务商主体下的密文userid，协议字段 open_userid_list。
+                source_bot_id: 必填。企业智能机器人ID，协议字段 source_botid。
 
         Returns:
             UserIdToOpenUserIdResponse: 包含 items、open_corp_id、invalid_open_user_id_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/97062

@@ -1,0 +1,177 @@
+"""Check the public surface without using docstrings for discovery."""
+
+import ast
+import inspect
+import json
+import re
+from importlib import import_module
+from pathlib import Path
+from typing import get_args, get_origin, get_type_hints
+
+import pytest
+from typing_extensions import Unpack
+
+from wechat_sdk_python.work.models.pay_tool import OrderIdBody
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "src/work"
+
+
+def discover(folder):
+    """Collect every public resource declaration, including overload signatures.
+
+    Args:
+        folder: Synchronous or asynchronous resource tree.
+
+    Returns:
+        Map of corresponding resource names to AST definitions.
+    """
+    result = {}
+    for path in sorted(folder.rglob("*.py")):
+        module = ".".join(path.relative_to(folder).with_suffix("").parts).removesuffix(
+            ".__init__"
+        )
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for cls in tree.body:
+            if not isinstance(cls, ast.ClassDef):
+                continue
+            for node in cls.body:
+                if isinstance(
+                    node, (ast.FunctionDef, ast.AsyncFunctionDef)
+                ) and not node.name.startswith("_"):
+                    key = f"api.{module}.{cls.name}.{node.name}"
+                    result.setdefault(key, []).append(node)
+    return result
+
+
+def check_header(doc, name):
+    """Enforce exact protocol spelling and the Chinese purpose line.
+
+    Args:
+        doc: Cleaned endpoint docstring.
+        name: Inventory protocol name.
+    """
+    assert doc and doc.startswith(f"接口英文名：{name}.\n\n该接口用于")
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "",
+        "接口英文名：get\n\n该接口用于测试。",
+        "接口英文名：GET.\n\n该接口用于测试。",
+        "接口英文名：get.\n\n用途。",
+    ],
+)
+def test_invalid_header(bad):
+    """Prove that malformed or missing headers fail.
+
+    Args:
+        bad: An intentionally invalid example.
+    """
+    with pytest.raises(AssertionError):
+        check_header(bad, "get")
+
+
+def check_fields(doc, model):
+    """Check the **fields entry independently of the documentation generator.
+
+    Args:
+        doc: Cleaned public method docstring.
+        model: TypedDict used in the Unpack annotation.
+
+    Raises:
+        AssertionError: A field is absent, duplicated, stale or marked incorrectly.
+    """
+    args = doc.partition("\nArgs:\n")[2].split("\n\n", 1)[0]
+    header, _, entries = args.partition(f"    **fields (Unpack[{model.__name__}]): ")[
+        2
+    ].partition("\n")
+    assert header.startswith(model.__name__ + " ")
+    items = re.findall(r"^        (\w+): (\S[^\n]*)", entries, re.M)
+    assert len(items) == len(dict(items))
+    assert set(dict(items)) == set(get_type_hints(model))
+    for name, text in items:
+        assert text.startswith("必填。") == (name in model.__required_keys__), name
+        assert text.removeprefix("必填。").strip(" 。"), name
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ("nonce_str: 随机串。", ""),
+        ("ts: 时间戳。", "ts: 时间戳。\n        ts: 重复。"),
+        ("ts: 时间戳。", "timestamp: 时间戳。"),
+        ("必填。订单号。", "订单号。"),
+        ("必填。订单号。", "必填。"),
+        ("ts: 时间戳。", "ts: 必填。时间戳。"),
+        ("OrderIdBody", "OtherBody"),
+    ],
+)
+def test_invalid_fields(before, after):
+    """Catch documentation drift including inherited optional arguments.
+
+    Args:
+        before: Original description.
+        after: Broken replacement.
+    """
+    doc = """Example.
+
+Args:
+    **fields (Unpack[OrderIdBody]): OrderIdBody 定义的关键字参数。
+        order_id: 必填。订单号。
+        nonce_str: 随机串。
+        ts: 时间戳。
+"""
+    check_fields(doc, OrderIdBody)
+    with pytest.raises(AssertionError):
+        check_fields(doc.replace(before, after), OrderIdBody)
+
+
+def test_resources():
+    """Verify complete API parity and public metadata independently of routing."""
+    sync = discover(SOURCE / "api")
+    aio = discover(SOURCE / "aio_api")
+    rows = [
+        json.loads(s)
+        for name in ("contracts.jsonl", "legacy_contracts.jsonl")
+        for s in (ROOT / "tests/work/fixtures" / name)
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ]
+    inventory = {r["resource"]: r for r in rows}
+    assert len(inventory) == len(rows) == 832
+    assert set(sync) == set(aio) == set(inventory)
+    for key, methods in sync.items():
+        row = inventory[key]
+        assert len(methods) == len(aio[key])
+        for left, right in zip(methods, aio[key]):
+            assert isinstance(left, ast.FunctionDef) and isinstance(
+                right, ast.AsyncFunctionDef
+            )
+            assert ast.dump(left.args) == ast.dump(right.args)
+            assert ast.dump(left.returns) == ast.dump(right.returns)
+            assert ast.get_docstring(left) == ast.get_docstring(right)
+            assert [ast.unparse(d) for d in left.decorator_list] == [
+                ast.unparse(d) for d in right.decorator_list
+            ]
+        doc = ast.get_docstring(methods[-1])
+        check_header(doc, row["official_name"])
+        assert row["source_url"] in doc
+        assert row["conditions"] in doc
+        assert ast.unparse(methods[-1].returns) == row["response"]
+        module, cls, method = key.rsplit(".", 2)
+        resource = getattr(import_module("wechat_sdk_python.work." + module), cls)
+        counterpart = getattr(
+            import_module("wechat_sdk_python.work.aio_" + module), cls
+        )
+        a = getattr(resource, method)
+        b = getattr(counterpart, method)
+        assert not inspect.iscoroutinefunction(a) and inspect.iscoroutinefunction(b)
+        assert inspect.signature(a) == inspect.signature(b)
+        assert inspect.getdoc(a) == inspect.getdoc(b) == doc
+        assert inspect.getdoc(resource) == inspect.getdoc(counterpart)
+        fields = inspect.signature(a).parameters.get("fields")
+        if fields and get_origin(fields.annotation) is Unpack:
+            (model,) = get_args(fields.annotation)
+            check_fields(doc, model)

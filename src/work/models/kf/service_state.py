@@ -12,8 +12,8 @@ class GetBody(TypedDict, total=False):
     """获取会话状态的 JSON 业务字段.
 
     Attributes:
-        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
-        external_user_id: 外部联系人 ID。协议字段为 external_userid。
+        open_kf_id: 客服账号ID，协议字段 open_kfid，必填。
+        external_user_id: 微信客户的external_userid，协议字段 external_userid，必填。
     """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
@@ -40,10 +40,10 @@ class TransBody(TypedDict, total=False):
     """变更会话状态的 JSON 业务字段.
 
     Attributes:
-        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
-        external_user_id: 外部联系人 ID。协议字段为 external_userid。
-        service_state: 服务状态。
-        servicer_user_id: 接待人员用户 ID。协议字段为 servicer_userid。
+        open_kf_id: 客服账号ID，协议字段 open_kfid，必填。
+        external_user_id: 微信客户的external_userid，协议字段 external_userid，必填。
+        service_state: 当前的会话状态，状态定义参考概述中的表格，必填。
+        servicer_user_id: 接待人员的userid。第三方应用为密文userid，即open_userid。仅当state=3时有效，协议字段 servicer_userid。
     """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]

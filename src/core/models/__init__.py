@@ -6,7 +6,7 @@ Attributes:
 """
 
 from datetime import date
-from typing import Annotated, Any, ClassVar, Optional, TypeVar, Union
+from typing import Annotated, Any, ClassVar, Literal, Optional, TypeVar, Union
 from unicodedata import east_asian_width
 
 from pydantic import (
@@ -18,11 +18,17 @@ from pydantic import (
     Field,
     JsonValue,
     PlainSerializer,
+    StrictInt,
     TypeAdapter,
     ValidationInfo,
     with_config,
 )
 from typing_extensions import TypedDict
+
+# Literal[0, 1] also accepts booleans and integral floats without a strict check.
+_Choice = TypeVar("_Choice", bound=int)
+IntOption = Annotated[_Choice, BeforeValidator(TypeAdapter(StrictInt).validate_python)]
+BinaryFlag = IntOption[Literal[0, 1]]
 
 JSONNumber = Union[int, float]
 JSONValue = JsonValue

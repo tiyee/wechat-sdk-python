@@ -1,8 +1,10 @@
 """企业微信支付工具接口."""
 
+from typing import Literal
+
 from typing_extensions import Unpack
 
-from ...core.models import JSONValue, StatusResponse
+from ...core.models import IntOption, JSONValue, StatusResponse
 from ...core.request import renamed_keywords, validate_request
 from ...core.responses import response_parser
 from .._field_names import wire_body
@@ -28,11 +30,20 @@ class PayToolAPI(WorkAPI):
 
         该接口用于取消收款订单。
 
+        须为服务商客户端配置 pay_key，签名由客户端计算。
+
         Args:
-            **fields (Unpack[OrderIdBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+            **fields (Unpack[OrderIdBody]): OrderIdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                order_id: 必填。订单号。
+                nonce_str: 订单签名随机串。
+                ts: 订单签名时间戳。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98046
@@ -53,11 +64,21 @@ class PayToolAPI(WorkAPI):
 
         该接口用于获取发票列表。
 
+        start_time 和 end_time 必须成对提供。
+
         Args:
-            **fields (Unpack[GetInvoiceListBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+            **fields (Unpack[GetInvoiceListBody]): GetInvoiceListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 开始时间, 申请时间。可不填。但是不能单独指定该字段，start_time跟end_time必须同时指定。
+                end_time: 结束时间, 申请时间。可不填。但是不能单独指定该字段，start_time跟end_time必须同时指定。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，整型，最大值100，默认值50。
 
         Returns:
             GetInvoiceListResponse: 包含 has_more、next_cursor、invoice_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99436
@@ -77,11 +98,20 @@ class PayToolAPI(WorkAPI):
 
         该接口用于获取收款订单详情。
 
+        须为服务商客户端配置 pay_key，签名由客户端计算。
+
         Args:
-            **fields (Unpack[OrderIdBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+            **fields (Unpack[OrderIdBody]): OrderIdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                order_id: 必填。订单号。
+                nonce_str: 订单签名随机串。
+                ts: 订单签名时间戳。
 
         Returns:
             GetOrderDetailResponse: 包含 pay_order。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98054
@@ -102,11 +132,24 @@ class PayToolAPI(WorkAPI):
 
         该接口用于获取收款订单列表。
 
+        须为服务商客户端配置 pay_key，签名由客户端计算。
+
         Args:
-            **fields (Unpack[GetOrderListBody]): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
+            **fields (Unpack[GetOrderListBody]): GetOrderListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                limit: 必填。分页，预期请求的数据量，取值范围 1 ~ 2000。
+                nonce_str: 订单签名随机串。
+                ts: 订单签名时间戳。
+                business_type: 订单业务类型。
+                start_time: 起始时间。
+                end_time: 结束时间。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用不填。
 
         Returns:
             GetOrderListResponse: 包含 next_cursor、has_more、pay_order_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98053
@@ -127,7 +170,7 @@ class PayToolAPI(WorkAPI):
         *,
         order_id: str,
         oper_user_id: str,
-        invoice_status: int,
+        invoice_status: IntOption[Literal[1, 2, 3]],
         invoice_note: str,
         **fields: JSONValue,
     ) -> StatusResponse:
@@ -138,12 +181,16 @@ class PayToolAPI(WorkAPI):
         Args:
             order_id (str): 订单号。
             oper_user_id (str): 有发票管理权限的操作人。
-            invoice_status (int): 1 表示已寄纸质发票，2 表示已发电子发票，3 表示取消开票。
+            invoice_status (IntOption[Literal[1, 2, 3]]): 1 表示已寄纸质发票，2 表示已发电子发票，3 表示取消开票。
             invoice_note (str): 开票备注。
             **fields (JSONValue): 按微信字段名传入 JSON 请求体，嵌套对象使用字典。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99437
@@ -170,11 +217,26 @@ class PayToolAPI(WorkAPI):
 
         该接口用于创建收款订单。
 
+        须为服务商客户端配置 pay_key，签名由客户端计算。
+
         Args:
-            **fields (Unpack[OpenOrderBody]): 收款订单的业务参数，商品明细字典使用微信协议字段名。
+            **fields (Unpack[OpenOrderBody]): OpenOrderBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                nonce_str: 订单签名随机串。
+                ts: 订单签名时间戳。
+                business_type: 订单业务类型。
+                custom_corp_id: 客户企业corpid。可以不指定不多于64字节，协议字段 custom_corpid。
+                pay_type: 支付方式取值范围：0-客户支付；1-服务商代支付；2-免支付。
+                bank_receipt_media_id: 银行回单的素材标识。
+                creator: 订单创建人的userid，设置的创建人需要有收银台收款的权限设置后，如果有「企业取消应用订单」、
+                    「应用订单确认失败提醒」的消息会推送给创建人，如果没有设置，则消息默认推送给服务商所有超管。
+                product_list: 具体购买商品。可传 third_app、customized_app、promotion_case。
 
         Returns:
             OpenOrderResponse: 包含 order_id、order_url、origin_price、paid_price。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98045

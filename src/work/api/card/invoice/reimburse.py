@@ -26,10 +26,16 @@ class ReimburseAPI(WorkAPI):
         该接口用于查询电子发票。
 
         Args:
-            **fields (Unpack[GetInvoiceInfoBody]): 必填参数为 card_id、encrypt_code。按 GetInvoiceInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetInvoiceInfoBody]): GetInvoiceInfoBody 定义的关键字参数。
+                card_id: 必填。发票id。
+                encrypt_code: 必填。加密code。
 
         Returns:
             GetInvoiceInfoResponse: 包含 card_id、begin_time、end_time、open_id 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90284
@@ -49,10 +55,15 @@ class ReimburseAPI(WorkAPI):
         该接口用于批量查询电子发票。
 
         Args:
-            **fields (Unpack[GetInvoiceInfoBatchBody]): 必填参数为 item_list。按 GetInvoiceInfoBatchBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetInvoiceInfoBatchBody]): GetInvoiceInfoBatchBody 定义的关键字参数。
+                item_list: 必填。发票列表。每项须含 card_id、encrypt_code。
 
         Returns:
             GetInvoiceInfoBatchResponse: 包含 item_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90287
@@ -72,10 +83,17 @@ class ReimburseAPI(WorkAPI):
         该接口用于更新发票状态。
 
         Args:
-            **fields (Unpack[UpdateInvoiceStatusBody]): 必填参数为 card_id、encrypt_code、reimburse_status。按 UpdateInvoiceStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateInvoiceStatusBody]): UpdateInvoiceStatusBody 定义的关键字参数。
+                card_id: 必填。发票id。
+                encrypt_code: 必填。加密code。
+                reimburse_status: 必填。发票报销状态。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90285
@@ -95,10 +113,17 @@ class ReimburseAPI(WorkAPI):
         该接口用于批量更新发票状态。
 
         Args:
-            **fields (Unpack[UpdateStatusBatchBody]): 必填参数为 open_id、reimburse_status、invoice_list。按 UpdateStatusBatchBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateStatusBatchBody]): UpdateStatusBatchBody 定义的关键字参数。
+                open_id: 必填。用户openid，可用获取，协议字段 openid。
+                reimburse_status: 必填。发票报销状态。
+                invoice_list: 必填。发票列表，必须全部属于同一个openid。每项须含 card_id、encrypt_code。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90286

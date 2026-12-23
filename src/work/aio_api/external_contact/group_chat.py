@@ -44,10 +44,25 @@ class GroupChatAPI(WorkAPI):
         该接口用于配置客户群进群方式。
 
         Args:
-            **fields (Unpack[AddJoinWayBody]): 必填参数为 scene、chat_id_list。按 AddJoinWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddJoinWayBody]): AddJoinWayBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                scene: 必填。场景。1 - 群的小程序插件2 - 群的二维码插件。
+                chat_id_list: 必填。使用此配置的客户群 ID 列表，最多 5 个。普通应用取当前群 ID，营销获客类应用通过选择客户群取得。
+                remark: 联系方式的备注信息，用于助记，超过30个字符将被截断。
+                auto_create_room: 当群满了后，是否自动新建群。0-否；1-是。 默认为1。
+                room_base_name: 自动建群的群名前缀，当auto_create_room为1时有效。最长40个utf8字符。
+                room_base_id: 自动建群的群起始序号，当auto_create_room为1时有效。
+                state: 企业自定义的state参数，用于区分不同的入群渠道。
+                    不超过30个UTF-8字符如果有设置此参数，在调用获取客户群详情接口时会返回每个群成员对应的该参数值，详见文末。
+                mark_source: 是否标记客户添加来源为该应用创建的「加入群聊」, 默认值为true; 仅对「营销获客」应用生效。
+                room_template_id: 群模版id，如配置了群模板id，则会忽略room_base_name/room_base_id这两个字段，
+                    以群模板配置为准。
 
         Returns:
             AddJoinWayResponse: 包含 config_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92229
@@ -65,10 +80,15 @@ class GroupChatAPI(WorkAPI):
         该接口用于删除客户群进群方式配置。
 
         Args:
-            **fields (Unpack[DelJoinWayBody]): 必填参数为 config_id。按 DelJoinWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelJoinWayBody]): DelJoinWayBody 定义的关键字参数。
+                config_id: 必填。配置id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92229
@@ -86,10 +106,16 @@ class GroupChatAPI(WorkAPI):
         该接口用于获取客户群详情。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 chat_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                chat_id: 必填。客户群ID。
+                need_name: 是否需要返回群成员的名字group_chat.member_list.name。0-不返回；1-返回。默认不返回。
 
         Returns:
             GetResponse: 包含 group_chat。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92122
@@ -109,10 +135,15 @@ class GroupChatAPI(WorkAPI):
         该接口用于获取客户群进群方式配置。
 
         Args:
-            **fields (Unpack[GetJoinWayBody]): 必填参数为 config_id。按 GetJoinWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetJoinWayBody]): GetJoinWayBody 定义的关键字参数。
+                config_id: 必填。配置id。
 
         Returns:
             GetJoinWayResponse: 包含 join_way。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92229
@@ -132,10 +163,17 @@ class GroupChatAPI(WorkAPI):
         该接口用于转换客户群成员external_userid。
 
         Args:
-            **fields (Unpack[GetNewExternalUserIdBody]): 必填参数为 chat_id、external_user_id_list。按 GetNewExternalUserIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetNewExternalUserIdBody]): GetNewExternalUserIdBody 定义的关键字参数。
+                chat_id: 必填。客户群ID。
+                external_user_id_list: 必填。旧外部联系人id列表，建议200个，最多不超过1000个，
+                    协议字段 external_userid_list。
 
         Returns:
             GetNewExternalUserIdResponse: 包含 external_user_id、new_external_user_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96516
@@ -156,10 +194,16 @@ class GroupChatAPI(WorkAPI):
         该接口用于获取群模板列表。
 
         Args:
-            **fields (Unpack[GetRoomTemplateListBody]): 按 GetRoomTemplateListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetRoomTemplateListBody]): GetRoomTemplateListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，整型，最大值100，默认值100。
 
         Returns:
             GetRoomTemplateListResponse: 包含 next_cursor、room_template_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92229
@@ -177,10 +221,18 @@ class GroupChatAPI(WorkAPI):
         该接口用于获取客户群列表。
 
         Args:
-            **fields (Unpack[ListBody]): 必填参数为 limit。按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListBody]): ListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                limit: 必填。分页，预期请求的数据量，取值范围 1 ~ 1000。
+                status_filter: 客户群跟进状态过滤。0 - 所有列表(即不过滤)1 - 离职待继承2 - 离职继承中3 - 离职继承完成默认为0。
+                owner_filter: 按客户群群主筛选的条件。可传 userid_list。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用不填。
 
         Returns:
             ListResponse: 包含 group_chat_list、next_cursor。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92120
@@ -200,10 +252,16 @@ class GroupChatAPI(WorkAPI):
         该接口用于分配在职成员的客户群。
 
         Args:
-            **fields (Unpack[OnJobTransferBody]): 必填参数为 chat_id_list、new_owner。按 OnJobTransferBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[OnJobTransferBody]): OnJobTransferBody 定义的关键字参数。
+                chat_id_list: 必填。需要转群主的客户群ID列表。取值范围： 1 ~ 100。
+                new_owner: 必填。新群主ID。
 
         Returns:
             OnJobTransferResponse: 包含 failed_chat_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95703
@@ -221,10 +279,24 @@ class GroupChatAPI(WorkAPI):
         该接口用于按群主聚合的方式。
 
         Args:
-            **fields (Unpack[StatisticBody]): 必填参数为 day_begin_time。按 StatisticBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[StatisticBody]): StatisticBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                day_begin_time: 必填。起始日期的时间戳，填当天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
+                day_end_time: 结束日期的时间戳，填当天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
+                    如果不填，默认同 day_begin_time（即默认取一天的数据）。
+                owner_filter: 群主过滤。
+                    如果不填，表示获取应用可见范围内全部群主的数据（但是不建议这么用，如果可见范围人数超过1000人，为了防止数据包过大，
+                    会报错 81017）。可传 userid_list。
+                order_by: 排序方式。1 - 新增群的数量2 - 群总数3 - 新增群人数4 - 群总人数默认为1。
+                order_asc: 是否升序。0-否；1-是。默认降序。
+                offset: 分页，偏移量, 默认为0。
+                limit: 分页，预期请求的数据量，默认为500，取值范围 1 ~ 1000。
 
         Returns:
             StatisticResponse: 包含 total、next_offset、items。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92133
@@ -244,10 +316,20 @@ class GroupChatAPI(WorkAPI):
         该接口用于按自然日聚合的方式。
 
         Args:
-            **fields (Unpack[StatisticGroupByDayBody]): 必填参数为 day_begin_time。按 StatisticGroupByDayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[StatisticGroupByDayBody]): StatisticGroupByDayBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                day_begin_time: 必填。起始日期的时间戳，填当天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
+                day_end_time: 结束日期的时间戳，填当天的0时0分0秒（否则系统自动处理为当天的0分0秒）。取值范围：昨天至前180天。
+                    如果不填，默认同 day_begin_time（即默认取一天的数据）。
+                owner_filter: 群主过滤。
+                    如果不填，表示获取应用可见范围内全部群主的数据（但是不建议这么用，如果可见范围人数超过1000人，为了防止数据包过大，
+                    会报错 81017）。可传 userid_list。
 
         Returns:
             StatisticGroupByDayResponse: 包含 items。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92133
@@ -265,10 +347,16 @@ class GroupChatAPI(WorkAPI):
         该接口用于分配离职成员的客户群。
 
         Args:
-            **fields (Unpack[TransferBody]): 必填参数为 chat_id_list、new_owner。按 TransferBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[TransferBody]): TransferBody 定义的关键字参数。
+                chat_id_list: 必填。需要转群主的客户群ID列表。取值范围： 1 ~ 100。
+                new_owner: 必填。新群主ID。
 
         Returns:
             TransferResponse: 包含 failed_chat_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92127
@@ -288,10 +376,26 @@ class GroupChatAPI(WorkAPI):
         该接口用于更新客户群进群方式配置。
 
         Args:
-            **fields (Unpack[UpdateJoinWayBody]): 必填参数为 config_id、scene、chat_id_list。按 UpdateJoinWayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateJoinWayBody]): UpdateJoinWayBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                config_id: 必填。配置id。
+                scene: 必填。场景。1 - 群的小程序插件2 - 群的二维码插件。
+                chat_id_list: 必填。使用此配置的客户群 ID 列表，最多 5 个。普通应用取当前群 ID，营销获客类应用通过选择客户群取得。
+                remark: 联系方式的备注信息，用于助记，超过30个字符将被截断。
+                auto_create_room: 当群满了后，是否自动新建群。0-否；1-是。 默认为1。
+                room_base_name: 自动建群的群名前缀，当auto_create_room为1时有效。最长40个utf8字符。
+                room_base_id: 自动建群的群起始序号，当auto_create_room为1时有效。
+                state: 企业自定义的state参数，用于区分不同的入群渠道。
+                    不超过30个UTF-8字符如果有设置此参数，在调用获取客户群详情接口时会返回每个群成员对应的该参数值，详见文末。
+                mark_source: 是否标记客户添加来源为该应用创建的「加入群聊」, 默认值为true; 仅对「营销获客」应用生效。
+                room_template_id: 群模版id，如配置了群模板id，则会忽略room_base_name/room_base_id这两个字段，
+                    以群模板配置为准。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92229

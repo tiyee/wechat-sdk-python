@@ -1,6 +1,8 @@
 # Generated from src/work/api/chat_data.py by tools/generate_aio_api.py.
 """企业微信会话内容接口."""
 
+from typing import Literal
+
 from typing_extensions import Unpack
 
 from ...core.models import JSONValue, StatusResponse, validate_json_object
@@ -46,10 +48,15 @@ class ChatDataAPI(WorkAPI):
         该接口用于获取专区程序任务结果。
 
         Args:
-            **fields (Unpack[AsyncProgramResultBody]): 必填参数为 job_id。按 AsyncProgramResultBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AsyncProgramResultBody]): AsyncProgramResultBody 定义的关键字参数。
+                job_id: 必填。任务id，协议字段 jobid。
 
         Returns:
             AsyncProgramResultResponse: 包含 response_err_code、response_data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99966
@@ -69,10 +76,17 @@ class ChatDataAPI(WorkAPI):
         该接口用于创建专区程序调用任务。
 
         Args:
-            **fields (Unpack[AsyncProgramTaskBody]): 必填参数为 program_id、ability_id、request_data。按 AsyncProgramTaskBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AsyncProgramTaskBody]): AsyncProgramTaskBody 定义的关键字参数。
+                program_id: 必填。应用关联的程序id。
+                ability_id: 必填。程序关联的能力id。
+                request_data: 必填。请求的输入JSON，要求与配置的格式匹配。
 
         Returns:
             AsyncProgramTaskResponse: 包含 job_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99966
@@ -92,10 +106,15 @@ class ChatDataAPI(WorkAPI):
         该接口用于获取专区调试模式状态。
 
         Args:
-            **fields (Unpack[CheckDebugModeBody]): 必填参数为 program_id。按 CheckDebugModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CheckDebugModeBody]): CheckDebugModeBody 定义的关键字参数。
+                program_id: 必填。应用关联的程序id。
 
         Returns:
             CheckDebugModeResponse: 包含 debug_mode_status。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100113
@@ -115,10 +134,15 @@ class ChatDataAPI(WorkAPI):
         该接口用于关闭专区调试模式。
 
         Args:
-            **fields (Unpack[CloseDebugModeBody]): 必填参数为 program_id。按 CloseDebugModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CloseDebugModeBody]): CloseDebugModeBody 定义的关键字参数。
+                program_id: 必填。应用关联的程序id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100088
@@ -138,10 +162,16 @@ class ChatDataAPI(WorkAPI):
         该接口用于获取会话存档授权成员列表。
 
         Args:
-            **fields (Unpack[GetAuthUserListBody]): 按 GetAuthUserListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetAuthUserListBody]): GetAuthUserListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                cursor: 上一次调用时返回的next_cursor，第一次拉取可以不填。
+                limit: 本次查询返回的最大条数。不超过1000，默认200条。
 
         Returns:
             GetAuthUserListResponse: 包含 auth_user_list、next_cursor、has_more。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99962
@@ -166,6 +196,10 @@ class ChatDataAPI(WorkAPI):
         Returns:
             GetCorpAuthInfoResponse: 包含 auth_edition_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/100244
         """
@@ -185,10 +219,15 @@ class ChatDataAPI(WorkAPI):
         该接口用于获取成员会话组件敏感信息隐藏配置。
 
         Args:
-            **fields (Unpack[GetHideSensitiveInfoConfigBody]): 必填参数为 user_id。按 GetHideSensitiveInfoConfigBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetHideSensitiveInfoConfigBody]): GetHideSensitiveInfoConfigBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
 
         Returns:
             GetHideSensitiveInfoConfigResponse: 包含 config。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100139
@@ -208,10 +247,15 @@ class ChatDataAPI(WorkAPI):
         该接口用于获取当前日志打印级别。
 
         Args:
-            **fields (Unpack[GetLogLevelBody]): 必填参数为 program_id。按 GetLogLevelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetLogLevelBody]): GetLogLevelBody 定义的关键字参数。
+                program_id: 必填。应用关联的程序id。
 
         Returns:
             GetLogLevelResponse: 包含 log_level。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100108
@@ -231,10 +275,16 @@ class ChatDataAPI(WorkAPI):
         该接口用于开启专区调试模式。
 
         Args:
-            **fields (Unpack[OpenDebugModeBody]): 必填参数为 program_id、debug_token。按 OpenDebugModeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[OpenDebugModeBody]): OpenDebugModeBody 定义的关键字参数。
+                program_id: 必填。应用关联的程序id。
+                debug_token: 必填。程序的调试凭证。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100087
@@ -254,10 +304,16 @@ class ChatDataAPI(WorkAPI):
         该接口用于设置成员会话组件敏感信息隐藏配置。
 
         Args:
-            **fields (Unpack[SetHideSensitiveInfoConfigBody]): 必填参数为 user_id、config。按 SetHideSensitiveInfoConfigBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetHideSensitiveInfoConfigBody]): SetHideSensitiveInfoConfigBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
+                config: 必填。敏感信息隐藏配置，详见Config结构说明。可传 hide_mobile、hide_idcard、hide_bankno。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100139
@@ -275,10 +331,16 @@ class ChatDataAPI(WorkAPI):
         该接口用于设置日志打印级别。
 
         Args:
-            **fields (Unpack[SetLogLevelBody]): 必填参数为 program_id、log_level。按 SetLogLevelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetLogLevelBody]): SetLogLevelBody 定义的关键字参数。
+                program_id: 必填。应用关联的程序id。
+                log_level: 必填。日志级别。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100108
@@ -298,10 +360,16 @@ class ChatDataAPI(WorkAPI):
         该接口用于设置公钥。
 
         Args:
-            **fields (Unpack[SetPublicKeyBody]): 必填参数为 public_key、public_key_ver。按 SetPublicKeyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetPublicKeyBody]): SetPublicKeyBody 定义的关键字参数。
+                public_key: 必填。开发者为该企业生成的公钥，可以参考下方使用openssl命令生成。
+                public_key_ver: 必填。公钥对应的版本号，当重复调用该接口更换公钥时要求比旧公钥版本号大。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99961
@@ -321,10 +389,16 @@ class ChatDataAPI(WorkAPI):
         该接口用于设置专区接收回调事件。
 
         Args:
-            **fields (Unpack[SetReceiveCallbackBody]): 必填参数为 program_id。按 SetReceiveCallbackBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetReceiveCallbackBody]): SetReceiveCallbackBody 定义的关键字参数。
+                program_id: 必填。应用关联的程序id，同一个应用只能设置一个程序接收。
+                    若先设置了程序A接收，再调用该接口设置程序B时，会更改为程序B接收。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99963
@@ -344,10 +418,19 @@ class ChatDataAPI(WorkAPI):
         该接口用于应用同步调用专区程序。
 
         Args:
-            **fields (Unpack[SyncCallProgramBody]): 必填参数为 program_id、ability_id、request_data。按 SyncCallProgramBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SyncCallProgramBody]): SyncCallProgramBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                program_id: 必填。应用关联的程序id。
+                ability_id: 必填。程序关联的能力id。
+                request_data: 必填。请求的输入JSON，要求与配置的输入协议格式匹配，如需使用，
+                    请留意Java版本demo的输入无需在request_data内包裹一层input对象。
+                notify_id: 专区通知应用时返回的通知 ID。
 
         Returns:
             SyncCallProgramResponse: 包含 response_data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99965
@@ -362,18 +445,22 @@ class ChatDataAPI(WorkAPI):
     @renamed_keywords(type="media_type")
     @validate_request
     async def upload_media(
-        self, *, media_type: str, media: Upload
+        self, *, media_type: Literal["file"], media: Upload
     ) -> MediaUploadResponse:
         """接口英文名：upload_media.
 
         该接口用于上传临时文件到专区。
 
         Args:
-            media_type (str): 上传素材的类型，按此接口支持的微信素材类型填写。
+            media_type (Literal['file']): 上传素材的类型，按此接口支持的微信素材类型填写。
             media (Upload): 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
 
         Returns:
             MediaUploadResponse: 保留微信返回的业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100174

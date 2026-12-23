@@ -12,7 +12,7 @@ class BatchAddBody(TypedDict, total=False):
     """分配高级功能账号的 JSON 业务字段.
 
     Attributes:
-        user_id_list: 用户 ID 列表。协议字段为 userid_list。
+        user_id_list: 要分配高级功能的企业成员userid列表，单次操作最大限制100个，协议字段 userid_list，必填。
     """
 
     user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
@@ -40,7 +40,7 @@ class BatchDelBody(TypedDict, total=False):
     """取消高级功能账号的 JSON 业务字段.
 
     Attributes:
-        user_id_list: 用户 ID 列表。协议字段为 userid_list。
+        user_id_list: 要撤销分配高级功能的企业成员userid列表，单次操作最多限制100个，协议字段 userid_list，必填。
     """
 
     user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
@@ -66,8 +66,8 @@ class ListBody(TypedDict, total=False):
     """获取高级功能账号列表的 JSON 业务字段.
 
     Attributes:
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+        limit: 每页记录数。
     """
 
     cursor: str

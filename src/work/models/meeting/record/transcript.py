@@ -12,10 +12,10 @@ class GetDetailBody(TypedDict, total=False):
     """获取录制转写详情的 JSON 业务字段.
 
     Attributes:
-        record_file_id: 录制文件 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        pid: 父级标识。
-        limit: 每页返回数量上限。
+        record_file_id: 录制文件 ID，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        pid: 查询的起始段落 ID。获取 pid 后（含）的段落，默认从0开始。示例："1111"。
+        limit: 查询的段落数，默认查询全量数据。
     """
 
     record_file_id: Required[str]
@@ -44,8 +44,8 @@ class GetParagraphListBody(TypedDict, total=False):
     """获取录制转写段落信息的 JSON 业务字段.
 
     Attributes:
-        record_file_id: 录制文件 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        record_file_id: 录制文件 ID，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
     """
 
     record_file_id: Required[str]
@@ -70,9 +70,9 @@ class SearchBody(TypedDict, total=False):
     """获取录制转写搜索结果的 JSON 业务字段.
 
     Attributes:
-        record_file_id: 录制文件 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        text: 文本内容。
+        record_file_id: 会议录制文件ID，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        text: 搜索的文本，必填。
     """
 
     record_file_id: Required[str]

@@ -29,10 +29,15 @@ class MsgAuditAPI(WorkAPI):
         该接口用于查询群聊中外部成员的会话存档同意情况。
 
         Args:
-            **fields (Unpack[CheckRoomAgreeBody]): 必填参数为 room_id。按 CheckRoomAgreeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CheckRoomAgreeBody]): CheckRoomAgreeBody 定义的关键字参数。
+                room_id: 必填。待查询的roomid，协议字段 roomid。
 
         Returns:
             CheckRoomAgreeResponse: 包含 agree_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91782
@@ -52,10 +57,15 @@ class MsgAuditAPI(WorkAPI):
         该接口用于查询单聊中外部成员的会话存档同意情况。
 
         Args:
-            **fields (Unpack[CheckSingleAgreeBody]): 必填参数为 info。按 CheckSingleAgreeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CheckSingleAgreeBody]): CheckSingleAgreeBody 定义的关键字参数。
+                info: 必填。待查询的会话信息，数组。每项须含 userid、exteranalopenid。
 
         Returns:
             CheckSingleAgreeResponse: 包含 agree_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91782
@@ -75,10 +85,15 @@ class MsgAuditAPI(WorkAPI):
         该接口用于获取会话内容存档开启成员列表。
 
         Args:
-            **fields (Unpack[GetPermitUserListBody]): 按 GetPermitUserListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetPermitUserListBody]): GetPermitUserListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                type: 拉取对应版本的开启成员列表。1表示办公版；2表示服务版；3表示企业版。非必填，不填写的时候返回全量成员列表。
 
         Returns:
             GetPermitUserListResponse: 包含 ids。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91614
@@ -100,6 +115,10 @@ class MsgAuditAPI(WorkAPI):
 
         Returns:
             GetRobotInfoResponse: 包含 data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91774

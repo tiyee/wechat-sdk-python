@@ -1,43 +1,156 @@
 """企业微信应用管理的数据模型."""
 
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 
-from pydantic import Field
+from pydantic import AfterValidator, Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject, JSONValue
+from ...core.models import BinaryFlag, JSONObject, JSONValue, RequestFields
 from ...core.models import StatusResponse as StatusResponse
+
+
+class WorkbenchLink(RequestFields, total=False):
+    """工作台内容的跳转目标.
+
+    Attributes:
+        jump_url: 应用主页为网页时使用的跳转地址。
+        pagepath: 应用主页为小程序时使用的页面路径。
+    """
+
+    jump_url: str
+    pagepath: str
+
+
+class WorkbenchItem(WorkbenchLink, total=False):
+    """工作台关键数据项.
+
+    Attributes:
+        key: 展示名称，最多 64 个字符。
+        data: 必填。展示值，最多 64 个字符。
+    """
+
+    key: str
+    data: Required[str]
+
+
+class WorkbenchData(RequestFields, total=False):
+    """关键数据型工作台内容.
+
+    Attributes:
+        items: 必填。最多展示四项关键数据。
+    """
+
+    items: Required[list[WorkbenchItem]]
+
+
+class WorkbenchImage(WorkbenchLink, total=False):
+    """图片型工作台内容.
+
+    Attributes:
+        url: 必填。图片地址。
+    """
+
+    url: Required[str]
+
+
+class WorkbenchRow(WorkbenchLink, total=False):
+    """工作台列表中的一行.
+
+    Attributes:
+        title: 必填。列表文字，最多 128 字节。
+    """
+
+    title: Required[str]
+
+
+class WorkbenchList(RequestFields, total=False):
+    """列表型工作台内容.
+
+    Attributes:
+        items: 必填。最多展示三行。
+    """
+
+    items: Required[list[WorkbenchRow]]
+
+
+class WorkbenchWebView(WorkbenchLink, total=False):
+    """网页型工作台内容.
+
+    Attributes:
+        url: 必填。要展示的网页地址。
+        enable_webview_click: 允许点击页面内的链接，开启后忽略 jump_url。
+    """
+
+    url: Required[str]
+    enable_webview_click: bool
+
+
+class Workbench(RequestFields, total=False):
+    """工作台展示数据，按 type 提供同名内容对象.
+
+    Attributes:
+        type: 必填。指定工作台的展示类型。
+        keydata: 关键数据模板内容。
+        image: 图片模板内容。
+        list: 列表模板内容。
+        webview: 网页模板内容。
+    """
+
+    type: Required[Literal["keydata", "image", "list", "webview"]]
+    keydata: WorkbenchData
+    image: WorkbenchImage
+    list: WorkbenchList
+    webview: WorkbenchWebView
 
 
 class MigrateCustomizedAppBody(TypedDict, total=False):
     """将自建应用迁至指定代开发模板时的业务凭据.
 
     Attributes:
-        suite_access_token: 应用访问凭据。
+        suite_access_token: 代开发应用模版接口调用凭证，获取方法与第三方应用凭证相同，必填。
     """
 
     suite_access_token: Required[str]
+
+
+def _check_workbench(data: Workbench) -> Workbench:
+    """核对批量设置工作台时的模板与内容.
+
+    Args:
+        data: 单个模板及其展示数据。
+
+    Returns:
+        可用于批量设置的原始数据。
+
+    Raises:
+        ValueError: 缺少与展示类型对应的内容。
+    """
+    if data["type"] not in data:
+        raise ValueError("Provide the workbench content selected by type")
+    return data
 
 
 class BatchSetWorkbenchDataBody(TypedDict, total=False):
     """批量设置应用在用户工作台展示的数据的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        user_id_list: 用户 ID 列表。协议字段为 userid_list。
-        data: 业务数据。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
+        user_id_list: 需要设置的用户userid列表，最多1000个，协议字段 userid_list，必填。
+        data: 工作台数据。须设置 type 和对应的同名内容对象，必填。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
-    user_id_list: Required[Annotated[list[str], Field(alias="userid_list")]]
-    data: Required[JSONObject]
+    user_id_list: Required[
+        Annotated[list[str], Field(alias="userid_list", max_length=1000)]
+    ]
+    data: Required[Annotated[Workbench, AfterValidator(_check_workbench)]]
 
 
 class DeleteBody(TypedDict, total=False):
     """删除应用的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
@@ -51,26 +164,6 @@ class GetAdminListResponse(StatusResponse):
     """
 
     admin: JSONValue = Field(None, description="应用的管理员列表（不包括外部管理员）")
-
-
-class GetAppMigrateFlagBody(TypedDict, total=False):
-    """读取历史已授权应用成员敏感信息迁移状态的 JSON 业务字段.
-
-    Attributes:
-        app_migrate_type: 应用迁移类型。
-    """
-
-    app_migrate_type: int
-
-
-class GetAppMigrateFlagResponse(StatusResponse):
-    """读取历史已授权应用成员敏感信息迁移状态的返回字段.
-
-    Attributes:
-        app_migrate_flag: 0-未迁移; 1-迁移完成。
-    """
-
-    app_migrate_flag: JSONValue = Field(None, description="0-未迁移; 1-迁移完成")
 
 
 class GetPermissionsResponse(StatusResponse):
@@ -139,8 +232,8 @@ class GetWorkbenchDataBody(TypedDict, total=False):
     """获取应用在用户工作台展示的数据的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        user_id: 用户 ID。协议字段为 userid。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
+        user_id: 成员标识，协议字段 userid，必填。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
@@ -151,7 +244,7 @@ class GetWorkbenchTemplateBody(TypedDict, total=False):
     """获取应用在工作台展示的模版的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
@@ -201,47 +294,37 @@ class ReplaceGroupBody(TypedDict, total=False):
     """批量设置分组的 JSON 业务字段.
 
     Attributes:
-        reset: 是否重置。
-        group_list: 分组列表。协议字段为 grouplist。
+        reset: 传 True 恢复默认分组排序，传 False 或省略时须提供 group_list。
+        group_list: 完整的应用分组列表。传空列表删除所有分组，协议字段 grouplist。
     """
 
     reset: bool
     group_list: Annotated[list[JSONObject], Field(alias="grouplist")]
 
 
-class SetAppMigrateFlagBody(TypedDict, total=False):
-    """设置历史已授权应用成员敏感信息迁移完成的 JSON 业务字段.
-
-    Attributes:
-        app_migrate_type: 应用迁移类型。
-    """
-
-    app_migrate_type: int
-
-
 class SetBody(TypedDict, total=False):
     """设置应用的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        report_location_flag: 位置上报标志。
-        logo_media_id: 标志图片素材 ID。协议字段为 logo_mediaid。
-        name: 名称。
-        description: 描述。
-        redirect_domain: 跳转域名。
-        is_report_enter: 是否上报进入事件。协议字段为 isreportenter。
-        home_url: 首页地址。
-        group_id: 分组 ID。协议字段为 groupid。
-        order: 顺序。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
+        report_location_flag: 0 不上报地理位置，1 在进入会话时上报。
+        logo_media_id: 企业应用头像的mediaid，通过接口上传图片获得mediaid，上传后会自动裁剪成方形和圆形两个头像，协议字段 logo_mediaid。
+        name: 企业应用名称，长度不超过32个utf8字符。
+        description: 企业应用详情，长度为4至120个utf8字符。
+        redirect_domain: 企业应用可信域名。注意：域名需通过所有权校验，否则jssdk功能将受限，此时返回。
+        is_report_enter: 是否上报用户进入应用事件。0：不接收；1：接收，协议字段 isreportenter。
+        home_url: 应用主页url。url必须以http或者https开头（为了提高安全性，建议使用https）。
+        group_id: 应用所在分组的标识，协议字段 groupid。
+        order: 应用在分组中的排序值。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
-    report_location_flag: int
+    report_location_flag: BinaryFlag
     logo_media_id: Annotated[str, Field(alias="logo_mediaid")]
     name: str
     description: str
     redirect_domain: str
-    is_report_enter: Annotated[int, Field(alias="isreportenter")]
+    is_report_enter: Annotated[BinaryFlag, Field(alias="isreportenter")]
     home_url: str
     group_id: Annotated[int, Field(alias="groupid")]
     order: int
@@ -251,10 +334,10 @@ class SetScopeBody(TypedDict, total=False):
     """设置授权应用可见范围的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        allow_user: 允许的用户。
-        allow_party: 允许的部门。
-        allow_tag: 允许的标签。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
+        allow_user: 应用可见范围（成员）若未填该字段，则清空可见范围中成员列表。
+        allow_party: 应用可见范围（部门）若未填该字段，则清空可见范围中部门列表。
+        allow_tag: 应用可见范围（标签）若未填该字段，则清空可见范围中标签列表。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
@@ -285,31 +368,43 @@ class SetWorkbenchDataBody(TypedDict, total=False):
     """设置应用在用户工作台展示的数据的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        user_id: 用户 ID。协议字段为 userid。
-        type: 类型。
-        key_data: 关键数据。协议字段为 keydata。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
+        user_id: 成员标识，协议字段 userid，必填。
+        type: 目前支持 "keydata"、 "image"、 "list" 、"webview"，必填。
+        key_data: type 为 "keydata" 时必填，协议字段 keydata。
+        image: type 为 "image" 时必填。展示图片及跳转目标。
+        list: type 为 "list" 时必填。展示列表及各行的跳转目标。
+        webview: type 为 "webview" 时必填。展示网页及点击行为。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
     user_id: Required[Annotated[str, Field(alias="userid")]]
-    type: Required[str]
-    key_data: Annotated[JSONObject, Field(alias="keydata")]
+    type: Required[Literal["keydata", "image", "list", "webview"]]
+    key_data: Annotated[WorkbenchData, Field(alias="keydata")]
+    image: WorkbenchImage
+    list: WorkbenchList
+    webview: WorkbenchWebView
 
 
 class SetWorkbenchTemplateBody(TypedDict, total=False):
     """设置应用在工作台展示的模版的 JSON 业务字段.
 
     Attributes:
-        agent_id: 企业应用 ID。协议字段为 agentid。
-        type: 类型。
-        image: 图片。
-        replace_user_data: 是否替换用户数据。
+        agent_id: 企业应用标识，协议字段 agentid，必填。
+        type: 模板类型。传 "normal" 恢复普通展示模式，必填。
+        key_data: type 为 "keydata" 时的默认关键数据，协议字段 keydata。
+        image: type 为 "image" 时的默认图片和跳转链接。
+        list: type 为 "list" 时的默认展示列表。
+        webview: type 为 "webview" 时的默认展示网页。
+        replace_user_data: 传 True 覆盖所有成员的工作台数据，默认 False。
     """
 
     agent_id: Required[Annotated[int, Field(alias="agentid")]]
-    type: Required[str]
-    image: JSONObject
+    type: Required[Literal["keydata", "image", "list", "webview", "normal"]]
+    key_data: Annotated[WorkbenchData, Field(alias="keydata")]
+    image: WorkbenchImage
+    list: WorkbenchList
+    webview: WorkbenchWebView
     replace_user_data: bool
 
 
@@ -321,3 +416,33 @@ class GetWorkbenchDataResponse(StatusResponse):
     """
 
     data: Optional[JSONObject] = Field(None, description="成员工作台展示的数据")
+
+
+class GetAppMigrateFlagBody(TypedDict, total=False):
+    """读取历史已授权应用成员敏感信息迁移状态的 JSON 业务字段.
+
+    Attributes:
+        app_migrate_type: 应用迁移类型。
+    """
+
+    app_migrate_type: int
+
+
+class GetAppMigrateFlagResponse(StatusResponse):
+    """读取历史已授权应用成员敏感信息迁移状态的返回字段.
+
+    Attributes:
+        app_migrate_flag: 0-未迁移; 1-迁移完成。
+    """
+
+    app_migrate_flag: JSONValue = Field(None, description="0-未迁移; 1-迁移完成")
+
+
+class SetAppMigrateFlagBody(TypedDict, total=False):
+    """设置历史已授权应用成员敏感信息迁移完成的 JSON 业务字段.
+
+    Attributes:
+        app_migrate_type: 应用迁移类型。
+    """
+
+    app_migrate_type: int

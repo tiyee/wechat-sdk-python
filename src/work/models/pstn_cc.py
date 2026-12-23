@@ -12,7 +12,7 @@ class CallBody(TypedDict, total=False):
     """发起语音电话的 JSON 业务字段.
 
     Attributes:
-        callee_user_id: 被叫用户 ID。协议字段为 callee_userid。
+        callee_user_id: 需要呼叫的列表，协议字段 callee_userid，必填。
     """
 
     callee_user_id: Required[Annotated[list[str], Field(alias="callee_userid")]]
@@ -32,8 +32,8 @@ class GetStatesBody(TypedDict, total=False):
     """获取接听状态的 JSON 业务字段.
 
     Attributes:
-        callee_user_id: 被叫用户 ID。协议字段为 callee_userid。
-        call_id: 通话 ID。协议字段为 callid。
+        callee_user_id: 用户id，协议字段 callee_userid，必填。
+        call_id: 发起自动语音来电callid，协议字段 callid，必填。
     """
 
     callee_user_id: Required[Annotated[str, Field(alias="callee_userid")]]
@@ -61,4 +61,6 @@ class GetStatesResponse(StatusResponse):
 
 
 GetstatesBody = GetStatesBody
+
+
 GetstatesResponse = GetStatesResponse

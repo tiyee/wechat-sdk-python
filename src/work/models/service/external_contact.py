@@ -13,7 +13,7 @@ class FinishExternalUserIdMigrationBody(TypedDict, total=False):
     """设置迁移完成的 JSON 业务字段.
 
     Attributes:
-        corp_id: 企业 ID。协议字段为 corpid。
+        corp_id: 待获取的企业ID，协议字段 corpid，必填。
     """
 
     corp_id: Required[Annotated[str, Field(alias="corpid")]]
@@ -48,5 +48,9 @@ class UnionIdToExternalUserId3rdResponse(StatusResponse):
 
 
 FinishExternalUseridMigrationBody = FinishExternalUserIdMigrationBody
+
+
 UnionidToExternalUserid3rdBody = UnionIdToExternalUserId3rdBody
+
+
 UnionidToExternalUserid3rdResponse = UnionIdToExternalUserId3rdResponse

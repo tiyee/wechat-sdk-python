@@ -21,6 +21,10 @@ class SchoolAPI(WorkAPI):
         Returns:
             GetUserInfo3rdResponse: 包含 parents、students、device_id。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/95790
         """

@@ -28,10 +28,16 @@ class AdvancedLayoutAPI(WorkAPI):
         该接口用于添加会议高级布局。
 
         Args:
-            **fields (Unpack[AddBody]): 必填参数为 meeting_id、layout_list。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBody]): AddBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                layout_list: 必填。布局对象列表。每项可传 layout_name、page_list。
 
         Returns:
             AddResponse: 包含 layout_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98861
@@ -49,10 +55,18 @@ class AdvancedLayoutAPI(WorkAPI):
         该接口用于设置高级布局。
 
         Args:
-            **fields (Unpack[ApplyBody]): 必填参数为 meeting_id、layout_id。按 ApplyBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ApplyBody]): ApplyBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                layout_id: 必填。会议画面布局标识。
+                user_list: 用户列表对象数组。如果该字段为空，为会议设置高级自定义布局；如果该字段携带用户，则只为指定用户设置个性布局。
+                    单次最多支持20个用户。每项须含 tmp_openid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98869
@@ -70,10 +84,16 @@ class AdvancedLayoutAPI(WorkAPI):
         该接口用于批量删除布局。
 
         Args:
-            **fields (Unpack[BatchDeleteBody]): 必填参数为 meeting_id、layout_id_list。按 BatchDeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchDeleteBody]): BatchDeleteBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                layout_id_list: 必填。布局 ID 列表，要删除的一个或多个布局 ID（最多支持20个）。当前正在应用的布局不能被删除。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98866
@@ -93,10 +113,17 @@ class AdvancedLayoutAPI(WorkAPI):
         该接口用于获取用户布局。
 
         Args:
-            **fields (Unpack[GetUserLayoutBody]): 必填参数为 meeting_id、tmp_open_id、instance_id。按 GetUserLayoutBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserLayoutBody]): GetUserLayoutBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                tmp_open_id: 必填。被操作用户临时身份 ID，协议字段 tmp_openid。
+                instance_id: 必填。参会设备实例标识。
 
         Returns:
             GetUserLayoutResponse: 包含 selected_layout_id、layout_name、layout_type、page_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98865
@@ -114,10 +141,15 @@ class AdvancedLayoutAPI(WorkAPI):
         该接口用于获取会议布局列表。
 
         Args:
-            **fields (Unpack[ListBody]): 必填参数为 meeting_id。按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListBody]): ListBody 定义的关键字参数。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
 
         Returns:
             ListResponse: 包含 selected_layout_id、layout_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98862
@@ -135,10 +167,19 @@ class AdvancedLayoutAPI(WorkAPI):
         该接口用于修改会议高级布局。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 meeting_id、layout_id、page_list。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                layout_id: 必填。布局 ID。
+                page_list: 必填。布局单页对象列表。
+                    每项可传 layout_template_id、user_seat_list、enable_polling 等。
+                layout_name: 布局名称。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98868

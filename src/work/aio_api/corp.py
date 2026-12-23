@@ -1,7 +1,7 @@
 # Generated from src/work/api/corp.py by tools/generate_aio_api.py.
 """企业微信企业管理接口."""
 
-from typing import Optional
+from typing import Literal, Optional
 
 from typing_extensions import Unpack
 
@@ -34,6 +34,9 @@ class CorpAPI(WorkAPI):
         Returns:
             ApplyMassCallTicketResponse: 包含 mass_call_ticket。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/96168
         """
@@ -45,17 +48,21 @@ class CorpAPI(WorkAPI):
         )
 
     async def get_join_qr_code(
-        self, *, size_type: Optional[int] = None
+        self, *, size_type: Optional[Literal[1, 2, 3, 4]] = None
     ) -> GetJoinQrCodeResponse:
         """接口英文名：get_join_qrcode.
 
         该接口用于获取加入企业二维码。
 
         Args:
-            size_type (Optional[int]): 加入企业二维码的尺寸档位。1、2、3、4 分别对应边长 171、399、741、2052 像素的正方形图片。
+            size_type (Optional[Literal[1, 2, 3, 4]]): 加入企业二维码的尺寸档位。1、2、3、4 分别对应边长 171、399、741、2052 像素的正方形图片。
 
         Returns:
             GetJoinQrCodeResponse: 包含 join_qr_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91714
@@ -80,6 +87,10 @@ class CorpAPI(WorkAPI):
         Returns:
             GetOpenIdMigrationResponse: 包含 migration_info。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/96518
         """
@@ -99,10 +110,17 @@ class CorpAPI(WorkAPI):
         该接口用于获取审批数据（旧）。
 
         Args:
-            **fields (Unpack[GetApprovalDataBody]): 必填参数为 start_time、end_time。按 GetApprovalDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetApprovalDataBody]): GetApprovalDataBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 必填。获取审批记录的开始时间。Unix时间戳，协议字段 starttime。
+                end_time: 必填。获取审批记录的结束时间。Unix时间戳，协议字段 endtime。
+                next_sp_num: 第一个拉取的审批单号，不填从该时间段的第一个审批单拉取，协议字段 next_spnum。
 
         Returns:
             GetApprovalDataResponse: 包含 count、total、next_sp_num、data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91530
@@ -122,10 +140,15 @@ class CorpAPI(WorkAPI):
         该接口用于查询应用审批单的当前状态。
 
         Args:
-            **fields (Unpack[GetOpenApprovalDataBody]): 必填参数为 third_no。按 GetOpenApprovalDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetOpenApprovalDataBody]): GetOpenApprovalDataBody 定义的关键字参数。
+                third_no: 必填。审批单号，由开发者自行定义，不可重复，协议字段 thirdNo。
 
         Returns:
             GetOpenApprovalDataResponse: 包含 data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90269
@@ -147,7 +170,9 @@ class CorpAPI(WorkAPI):
         此方法为兼容入口，当前公开文档正文未列出此路由。
 
         Args:
-            **fields (Unpack[OpenCorpIdToCorpIdBody]): 按 OpenCorpIdToCorpIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[OpenCorpIdToCorpIdBody]): OpenCorpIdToCorpIdBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_corp_id: 企业的开放标识。协议字段为 open_corpid。
+                source_agent_id: 来源应用 ID。协议字段为 source_agentid。
 
         Returns:
             OpenCorpIdToCorpIdResponse: 包含 corp_id。

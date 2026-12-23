@@ -6,14 +6,15 @@ from pydantic import Field
 from typing_extensions import Required, TypedDict
 
 from ....core.models import JSONObject, StatusResponse
+from .content import RecordFilter
 
 
 class DownloadWeDriveFileBody(TypedDict, total=False):
     """下载微盘文件的 JSON 业务字段.
 
     Attributes:
-        journal_uuid: 日志唯一标识。协议字段为 journaluuid。
-        file_id: 文件 ID。协议字段为 fileid。
+        journal_uuid: 汇报记录id，协议字段 journaluuid，必填。
+        file_id: 微盘fileid。返回的微盘附件fileid。必须是journaluuid对应的汇报关联的wedrive_files，协议字段 fileid，必填。
     """
 
     journal_uuid: Required[Annotated[str, Field(alias="journaluuid")]]
@@ -38,7 +39,7 @@ class GetRecordDetailBody(TypedDict, total=False):
     """获取汇报记录详情的 JSON 业务字段.
 
     Attributes:
-        journal_uuid: 日志唯一标识。协议字段为 journaluuid。
+        journal_uuid: -不多于256字节，协议字段 journaluuid，必填。
     """
 
     journal_uuid: Required[Annotated[str, Field(alias="journaluuid")]]
@@ -58,18 +59,18 @@ class GetRecordListBody(TypedDict, total=False):
     """批量获取汇报记录单号的 JSON 业务字段.
 
     Attributes:
-        start_time: 开始时间。协议字段为 starttime。
-        end_time: 结束时间。协议字段为 endtime。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
-        filters: 过滤器列表。
+        start_time: 开始时间，协议字段 starttime，必填。
+        end_time: 结束时间,开始时间和结束时间间隔不能超过一个月，协议字段 endtime，必填。
+        cursor: 游标首次请求传0，非首次请求携带上一次请求返回的next_cursor，必填。
+        limit: 拉取条数，必填。
+        filters: 过滤条件。
     """
 
     start_time: Required[Annotated[int, Field(alias="starttime")]]
     end_time: Required[Annotated[int, Field(alias="endtime")]]
     cursor: Required[int]
     limit: Required[int]
-    filters: list[JSONObject]
+    filters: list[RecordFilter]
 
 
 class GetRecordListResponse(StatusResponse):
@@ -94,9 +95,9 @@ class GetStatListBody(TypedDict, total=False):
     """获取汇报统计数据的 JSON 业务字段.
 
     Attributes:
-        template_id: 模板 ID。
-        start_time: 开始时间。协议字段为 starttime。
-        end_time: 结束时间。协议字段为 endtime。
+        template_id: 汇报表单id,不多于256字节，必填。
+        start_time: 开始时间，协议字段 starttime，必填。
+        end_time: 结束时间，时间区间最大长度为一年，协议字段 endtime，必填。
     """
 
     template_id: Required[str]
@@ -115,4 +116,6 @@ class GetStatListResponse(StatusResponse):
 
 
 DownloadWedriveFileBody = DownloadWeDriveFileBody
+
+
 DownloadWedriveFileResponse = DownloadWeDriveFileResponse

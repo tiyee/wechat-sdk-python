@@ -28,10 +28,15 @@ class AdvancedApiAPI(WorkAPI):
         该接口用于取消订单。
 
         Args:
-            **fields (Unpack[CancelOrderBody]): 必填参数为 order_id。按 CancelOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CancelOrderBody]): CancelOrderBody 定义的关键字参数。
+                order_id: 必填。订单id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100298
@@ -50,10 +55,22 @@ class AdvancedApiAPI(WorkAPI):
         该接口用于为企业下单购买高级接口。
 
         Args:
-            **fields (Unpack[CreateOrderBody]): 必填参数为 custom_corp_id、buyer_user_id。按 CreateOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateOrderBody]): CreateOrderBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                custom_corp_id: 必填。客户企业id，协议字段 custom_corpid。
+                buyer_user_id: 必填。下单人。服务商企业内成员的明文userid。
+                    必须为服务商企业内具有“购买高级接口”或者“高级接口管理”权限的成员。最终也支持由其他人支付，协议字段 buyer_userid。
+                advanced_api_type: 购买的高级接口类型。1：会话内容数据接口 2：文件内容存档接口。
+                order_type: 订单类型。0-新购、1-增购、2-续期、3-升级。企业未购买过，默认新购。文件内容存档接口暂不支持升级类型订单。
+                chat_archive_api: advanced_api_type 为 1 时必填。会话内容存档的购买配置。
+                    可传 edition、old_edition、purchase_count 等。
+                doc_archive_api: advanced_api_type 为 2 时必填。按文件内容存档订单协议填写，嵌套键保持原名。
 
         Returns:
             CreateOrderResponse: 包含 order_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100297
@@ -74,10 +91,16 @@ class AdvancedApiAPI(WorkAPI):
         该接口用于获取企业已购信息。
 
         Args:
-            **fields (Unpack[GetCorpBuyInfoBody]): 必填参数为 advanced_api_type、custom_corp_id。按 GetCorpBuyInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCorpBuyInfoBody]): GetCorpBuyInfoBody 定义的关键字参数。
+                advanced_api_type: 必填。购买的高级接口类型，1：会话内容数据接口，2：文件内容存档接口。
+                custom_corp_id: 必填。客户企业id，协议字段 custom_corpid。
 
         Returns:
             GetCorpBuyInfoResponse: 包含 chat_archive_api_buy_info、doc_acthive_api_buy_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100302
@@ -96,10 +119,15 @@ class AdvancedApiAPI(WorkAPI):
         该接口用于获取订单详情。
 
         Args:
-            **fields (Unpack[GetOrderBody]): 必填参数为 order_id。按 GetOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetOrderBody]): GetOrderBody 定义的关键字参数。
+                order_id: 必填。订单id。
 
         Returns:
             GetOrderResponse: 包含 order。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100301
@@ -118,10 +146,21 @@ class AdvancedApiAPI(WorkAPI):
         该接口用于获取订单列表。
 
         Args:
-            **fields (Unpack[ListOrderBody]): 必填参数为 advanced_api_type。按 ListOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListOrderBody]): ListOrderBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                advanced_api_type: 必填。购买的高级接口类型，1：会话内容数据接口，2：文件内容存档接口。
+                custom_corp_id: 客户企业id，协议字段 custom_corpid。
+                start_time: 开始时间,下单时间。可不填。但是不能单独指定该字段，start_time跟end_time必须同时指定。
+                end_time: 结束时间,下单时间。可不填。但是不能单独指定该字段，start_time跟end_time必须同时指定。
+                    查询出来的订单下单时间为[start_time, end_time)。
+                cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+                limit: 返回的最大记录数，整型，最大值1000，默认值500。
 
         Returns:
             ListOrderResponse: 包含 next_cursor、has_more、order_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100300
@@ -140,10 +179,17 @@ class AdvancedApiAPI(WorkAPI):
         该接口用于使用余额支付订单。
 
         Args:
-            **fields (Unpack[SubmitPayBody]): 必填参数为 payer_user_id、order_id。按 SubmitPayBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SubmitPayBody]): SubmitPayBody 定义的关键字参数。
+                payer_user_id: 必填。支付人，服务商企业内成员的明文userid，用于充值账户的流水记录。
+                    必须为服务商企业内具有“购买高级接口”或者“高级接口管理”权限的成员，协议字段 payer_userid。
+                order_id: 必填。要使用充值账户余额支付的订单id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/100299

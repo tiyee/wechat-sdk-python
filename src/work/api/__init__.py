@@ -1,6 +1,8 @@
 """Enterprise WeChat API resources."""
 
-from typing import Any, Callable
+from typing import Any, Callable, Optional
+
+import httpx
 
 from ...core.api import BaseWeChatAPI, trusted_download_url
 from ...core.responses import ResultT
@@ -31,7 +33,24 @@ class WorkAPI(BaseWeChatAPI):
         "meeting.qq.com",
     )
 
-    def _request(self, method, path, *, credential="corp", **options):
+    @classmethod
+    def _url(cls, path: str) -> httpx.URL:
+        """检查相对路径并限制凭据只能发送到企业微信 API 域名.
+
+        Args:
+            path (str): 以单个斜杠开头的相对路径。
+
+        Returns:
+            httpx.URL: 已校验的请求地址。
+        """
+        if not isinstance(path, str) or any(ord(c) < 32 or ord(c) == 127 for c in path):
+            raise ValueError("Invalid WeCom request path")
+        url = super()._url(path)
+        if url.copy_with(path="/", query=None) != httpx.URL(WorkAPI.BASE_URL):
+            raise ValueError("Unexpected WeCom request origin")
+        return url
+
+    def _request(self, method, path, *, credential: Optional[str] = "corp", **options):
         """向当前资源所属的微信接口发送请求.
 
         Args:

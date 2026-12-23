@@ -43,10 +43,16 @@ class CheckInAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[AddCheckInOptionBody]): 按 AddCheckInOptionBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddCheckInOptionBody]): AddCheckInOptionBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                effective_now: 是否立即生效, 默认为false。
+                group: 打卡规则详细定义。可传 groupid、grouptype、groupname 等。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98041
@@ -69,10 +75,15 @@ class CheckInAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[AddCheckInRecordBody]): 必填参数为 records。按 AddCheckInRecordBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddCheckInRecordBody]): AddCheckInRecordBody 定义的关键字参数。
+                records: 必填。打卡记录，一批最多200个。每项须含 userid、checkin_time。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99647
@@ -95,10 +106,16 @@ class CheckInAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[AddCheckInUserFaceBody]): 按 AddCheckInUserFaceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddCheckInUserFaceBody]): AddCheckInUserFaceBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 成员标识，协议字段 userid。
+                user_face: 需要录入的人脸图片数据，需要将图片数据base64处理后填入，对已录入的人脸会进行更新处理，协议字段 userface。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93378
@@ -121,10 +138,17 @@ class CheckInAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[ClearCheckInOptionArrayFieldBody]): 必填参数为 group_id、clear_field。按 ClearCheckInOptionArrayFieldBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ClearCheckInOptionArrayFieldBody]): ClearCheckInOptionArrayFieldBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                group_id: 必填。打卡规则id，协议字段 groupid。
+                clear_field: 必填。要清空的打卡规则字段。
+                effective_now: 是否立即生效, 默认为false。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98041
@@ -147,10 +171,16 @@ class CheckInAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[DelCheckInOptionBody]): 必填参数为 group_id。按 DelCheckInOptionBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelCheckInOptionBody]): DelCheckInOptionBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                group_id: 必填。打卡规则id，协议字段 groupid。
+                effective_now: 是否立即生效, 默认为false。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98041
@@ -171,10 +201,18 @@ class CheckInAPI(WorkAPI):
         该接口用于获取打卡日报数据。
 
         Args:
-            **fields (Unpack[GetCheckInDayDataBody]): 必填参数为 start_time、end_time、user_id_list。按 GetCheckInDayDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCheckInDayDataBody]): GetCheckInDayDataBody 定义的关键字参数。
+                start_time: 必填。获取日报的开始时间。0点Unix时间戳，协议字段 starttime。
+                end_time: 必填。获取日报的结束时间。0点Unix时间戳，协议字段 endtime。
+                user_id_list: 必填。获取日报的userid列表。
+                    单个userid不少于1字节，不多于64字节可填充个数：1 ~ 100，协议字段 useridlist。
 
         Returns:
             GetCheckInDayDataResponse: 包含 datas。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93374
@@ -194,10 +232,17 @@ class CheckInAPI(WorkAPI):
         该接口用于获取打卡月报数据。
 
         Args:
-            **fields (Unpack[GetCheckInMonthDataBody]): 必填参数为 start_time、end_time、user_id_list。按 GetCheckInMonthDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCheckInMonthDataBody]): GetCheckInMonthDataBody 定义的关键字参数。
+                start_time: 必填。获取月报的开始时间。0点Unix时间戳，协议字段 starttime。
+                end_time: 必填。获取月报的结束时间。0点Unix时间戳，协议字段 endtime。
+                user_id_list: 必填。-不少于1字节不多于64字节可填充个数：1 ~ 100，协议字段 useridlist。
 
         Returns:
             GetCheckInMonthDataResponse: 包含 datas。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93387
@@ -217,10 +262,19 @@ class CheckInAPI(WorkAPI):
         该接口用于获取打卡记录数据。
 
         Args:
-            **fields (Unpack[GetCheckInDataBody]): 必填参数为 open_check_in_data_type、start_time、end_time、user_id_list。按 GetCheckInDataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCheckInDataBody]): GetCheckInDataBody 定义的关键字参数。
+                open_check_in_data_type: 必填。打卡类型。
+                    1：上下班打卡；2：外出打卡；3：全部打卡，协议字段 opencheckindatatype。
+                start_time: 必填。获取打卡记录的开始时间。Unix时间戳，协议字段 starttime。
+                end_time: 必填。获取打卡记录的结束时间。Unix时间戳，协议字段 endtime。
+                user_id_list: 必填。需要获取打卡记录的用户列表，协议字段 useridlist。
 
         Returns:
             GetCheckInDataResponse: 包含 check_in_data。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90262
@@ -240,10 +294,16 @@ class CheckInAPI(WorkAPI):
         该接口用于获取员工打卡规则。
 
         Args:
-            **fields (Unpack[GetCheckInOptionBody]): 必填参数为 datetime、user_id_list。按 GetCheckInOptionBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCheckInOptionBody]): GetCheckInOptionBody 定义的关键字参数。
+                datetime: 必填。需要获取规则的日期当天0点的Unix时间戳。
+                user_id_list: 必填。需要获取打卡规则的用户列表，协议字段 useridlist。
 
         Returns:
             GetCheckInOptionResponse: 包含 info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90263
@@ -263,10 +323,17 @@ class CheckInAPI(WorkAPI):
         该接口用于获取打卡人员排班信息。
 
         Args:
-            **fields (Unpack[GetCheckInScheduleListBody]): 必填参数为 start_time、end_time、user_id_list。按 GetCheckInScheduleListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCheckInScheduleListBody]): GetCheckInScheduleListBody 定义的关键字参数。
+                start_time: 必填。获取排班信息的开始时间。Unix时间戳，协议字段 starttime。
+                end_time: 必填。获取排班信息的结束时间。Unix时间戳（与starttime跨度不超过一个月），协议字段 endtime。
+                user_id_list: 必填。需要获取排班信息的用户列表（不超过100个），协议字段 useridlist。
 
         Returns:
             GetCheckInScheduleListResponse: 包含 schedule_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93380
@@ -293,6 +360,10 @@ class CheckInAPI(WorkAPI):
         Returns:
             GetCorpCheckInOptionResponse: 包含 group。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/93384
         """
@@ -314,10 +385,20 @@ class CheckInAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[PunchCorrectionBody]): 必填参数为 user_id、schedule_date_time、check_in_time。按 PunchCorrectionBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[PunchCorrectionBody]): PunchCorrectionBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                user_id: 必填。成员标识，协议字段 userid。
+                schedule_date_time: 必填。应打卡日期，为当天0点的Unix时间戳。
+                check_in_time: 必填。实际打卡时间，Unix时间戳。
+                    相对于schedule_checkin_time的实际打卡时间，具体可以表现为正常/迟到/早退，协议字段 checkin_time。
+                schedule_check_in_time: 排班规定的打卡时间，协议字段 schedule_checkin_time。
+                remark: 备注信息不超过512字节。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95803
@@ -338,10 +419,18 @@ class CheckInAPI(WorkAPI):
         该接口用于为打卡人员排班。
 
         Args:
-            **fields (Unpack[SetCheckInScheduleListBody]): 必填参数为 group_id、items、year_month。按 SetCheckInScheduleListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetCheckInScheduleListBody]): SetCheckInScheduleListBody 定义的关键字参数。
+                group_id: 必填。打卡规则的规则id，可通过“获取打卡规则”、“获取打卡数据”、“获取打卡人员排班信息”等相关接口获取，
+                    协议字段 groupid。
+                items: 必填。排班表信息。每项须含 userid、day、schedule_id。
+                year_month: 必填。排班表月份，格式为年月，如202011，协议字段 yearmonth。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93385
@@ -363,10 +452,16 @@ class CheckInAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[UpdateCheckInOptionBody]): 按 UpdateCheckInOptionBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateCheckInOptionBody]): UpdateCheckInOptionBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                effective_now: 是否立即生效, 默认为false。
+                group: 打卡规则详细定义。可传 groupid、grouptype、groupname 等。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98041

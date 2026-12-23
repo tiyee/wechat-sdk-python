@@ -12,11 +12,11 @@ class GetBillListBody(TypedDict, total=False):
     """获取代支付流水的 JSON 业务字段.
 
     Attributes:
-        begin_time: 开始时间。
-        end_time: 结束时间。
-        auth_corp_id: 授权企业 ID。协议字段为 auth_corpid。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        begin_time: 流水记录开始时间，必填。
+        end_time: 流水记录结束时间，必填。
+        auth_corp_id: 授权企业corpid，协议字段 auth_corpid，必填。
+        cursor: 用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填。
+        limit: 返回的最大记录数，默认值100，最大不超过1000。
     """
 
     begin_time: Required[int]

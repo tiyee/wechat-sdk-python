@@ -12,7 +12,7 @@ class GetNewCountBody(TypedDict, total=False):
     """获取邮件未读数的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
+        user_id: 成员标识，协议字段 userid，必填。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
@@ -29,4 +29,6 @@ class GetNewCountResponse(StatusResponse):
 
 
 GetNewcountBody = GetNewCountBody
+
+
 GetNewcountResponse = GetNewCountResponse

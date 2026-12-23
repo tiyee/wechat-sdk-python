@@ -23,7 +23,7 @@ class GetUserVacationQuotaBody(TypedDict, total=False):
     """获取成员假期余额的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
+        user_id: 成员标识，协议字段 userid，必填。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
@@ -43,11 +43,11 @@ class SetOneUserQuotaBody(TypedDict, total=False):
     """修改成员假期余额的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
-        vacation_id: 假期 ID。
-        left_duration: 剩余时长。协议字段为 leftduration。
-        time_attr: 时间属性。
-        remarks: 备注说明。
+        user_id: 成员标识，协议字段 userid，必填。
+        vacation_id: 假期id，必填。
+        left_duration: 设置的假期余额,单位为秒不能大于1000天或24000小时，当假期时间刻度为按小时请假时，必须为360整倍数，即0.1小时整倍数，按天请假时，必须为8640整倍数，即0.1天整倍数，协议字段 leftduration，必填。
+        time_attr: 假期时间刻度：0-按天请假；1-按小时请假 主要用于校验，必须等于企业假期管理配置中设置的假期时间刻度类型，必填。
+        remarks: 修改备注，用于显示在假期余额的修改记录当中，可对修改行为作说明，不超过200字符。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
@@ -58,6 +58,12 @@ class SetOneUserQuotaBody(TypedDict, total=False):
 
 
 GetcorpconfResponse = GetCorpConfResponse
+
+
 GetuservacationquotaBody = GetUserVacationQuotaBody
+
+
 GetuservacationquotaResponse = GetUserVacationQuotaResponse
+
+
 SetoneuserquotaBody = SetOneUserQuotaBody

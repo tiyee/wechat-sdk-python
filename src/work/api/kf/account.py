@@ -25,10 +25,16 @@ class AccountAPI(WorkAPI):
         该接口用于添加客服账号。
 
         Args:
-            **fields (Unpack[AddBody]): 必填参数为 name、media_id。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBody]): AddBody 定义的关键字参数。
+                name: 必填。客服名称不多于16个字符。
+                media_id: 必填。客服头像临时素材。可以调用接口获取。不多于128个字节。
 
         Returns:
             AddResponse: 包含 open_kf_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94662
@@ -46,10 +52,15 @@ class AccountAPI(WorkAPI):
         该接口用于删除客服账号。
 
         Args:
-            **fields (Unpack[DelBody]): 必填参数为 open_kf_id。按 DelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelBody]): DelBody 定义的关键字参数。
+                open_kf_id: 必填。客服账号ID。不多于64字节，协议字段 open_kfid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94663
@@ -67,10 +78,16 @@ class AccountAPI(WorkAPI):
         该接口用于获取客服账号列表。
 
         Args:
-            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListBody]): ListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                offset: 分页，偏移量, 默认为0。
+                limit: 分页，预期请求的数据量，默认为100，取值范围 1 ~ 100。
 
         Returns:
             ListResponse: 包含 account_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94661
@@ -88,10 +105,17 @@ class AccountAPI(WorkAPI):
         该接口用于修改客服账号。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 open_kf_id。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_kf_id: 必填。要修改的客服账号ID。不多于64字节，协议字段 open_kfid。
+                name: 新的客服名称，如不需要修改可不填。不多于16个字符。
+                media_id: 新的客服头像临时素材，如不需要修改可不填。可以调用接口获取。不多于128个字节。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94664

@@ -27,6 +27,9 @@ class CgiBinAPI(WorkAPI):
         Returns:
             GetApiDomainIpResponse: 包含 ip_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92520
         """
@@ -43,6 +46,9 @@ class CgiBinAPI(WorkAPI):
 
         Returns:
             GetJsApiTicketResponse: 包含 ticket、expires_in。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90506
@@ -61,10 +67,16 @@ class CgiBinAPI(WorkAPI):
         该接口用于打开个人聊天窗口schema。
 
         Args:
-            **fields (Unpack[GetLaunchCodeBody]): 必填参数为 operator_user_id、single_chat。按 GetLaunchCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetLaunchCodeBody]): GetLaunchCodeBody 定义的关键字参数。
+                operator_user_id: 必填。当前操作者的userid，协议字段 operator_userid。
+                single_chat: 必填。参数数据结构体。须含 userid。
 
         Returns:
             GetLaunchCodeResponse: 包含 launch_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94345
@@ -84,6 +96,9 @@ class CgiBinAPI(WorkAPI):
         Returns:
             GetCallbackIpResponse: 包含 ip_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92521
         """
@@ -100,6 +115,9 @@ class CgiBinAPI(WorkAPI):
 
         Returns:
             AccessTokenResponse: 保留微信返回的业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91039

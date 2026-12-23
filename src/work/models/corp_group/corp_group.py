@@ -5,14 +5,46 @@ from typing import Annotated
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue, StatusResponse
+from ....core.models import JSONValue, RequestFields, StatusResponse
+
+
+class ChainMember(RequestFields, total=False):
+    """上下游联系人.
+
+    Attributes:
+        name: 姓名。
+        identity_type: 身份类型。
+        mobile: 手机号码。
+        user_custom_id: 自定义成员编号。
+    """
+
+    name: str
+    identity_type: int
+    mobile: str
+    user_custom_id: str
+
+
+class ChainContact(RequestFields, total=False):
+    """上下游企业和联系人.
+
+    Attributes:
+        corp_name: 企业名称。
+        group_path: 分组路径。
+        custom_id: 自定义企业编号。
+        contact_info_list: 该企业的联系人。
+    """
+
+    corp_name: str
+    group_path: str
+    custom_id: str
+    contact_info_list: list[ChainMember]
 
 
 class GetCorpSharedChainListBody(TypedDict, total=False):
     """获取下级企业加入的上下游的 JSON 业务字段.
 
     Attributes:
-        corp_id: 企业 ID。协议字段为 corpid。
+        corp_id: 已加入企业id，协议字段 corpid。
     """
 
     corp_id: Annotated[str, Field(alias="corpid")]
@@ -47,12 +79,12 @@ class ImportChainContactBody(TypedDict, total=False):
     """批量导入上下游联系人的 JSON 业务字段.
 
     Attributes:
-        chain_id: 上下游 ID。
-        contact_list: 联系人列表。
+        chain_id: 上下游id。文件中的联系人将会被导入此上下游中，必填。
+        contact_list: 上下游联系人列表。这些联系人将会被导入此上下游中，必填。
     """
 
     chain_id: Required[str]
-    contact_list: Required[list[JSONObject]]
+    contact_list: Required[list[ChainContact]]
 
 
 class ImportChainContactResponse(StatusResponse):
@@ -71,10 +103,10 @@ class UnionIdToExternalUserIdBody(TypedDict, total=False):
     """将 unionid 转换为上下游已添加客户的 external_userid的 JSON 业务字段.
 
     Attributes:
-        union_id: 微信开放平台用户标识。协议字段为 unionid。
-        open_id: 用户 OpenID。协议字段为 openid。
-        corp_id: 企业 ID。协议字段为 corpid。
-        mass_call_ticket: 群呼票据。
+        union_id: 微信客户的unionid，协议字段 unionid，必填。
+        open_id: 微信客户的openid，协议字段 openid，必填。
+        corp_id: 需要换取的企业corpid，不填则拉取所有企业，协议字段 corpid。
+        mass_call_ticket: 数据初始化时使用的大批量调用票据，受获取和使用次数限制。
     """
 
     union_id: Required[Annotated[str, Field(alias="unionid")]]
@@ -101,8 +133,8 @@ class UnionIdToPendingIdBody(TypedDict, total=False):
     """unionid查询pending_id的 JSON 业务字段.
 
     Attributes:
-        union_id: 微信开放平台用户标识。协议字段为 unionid。
-        open_id: 用户 OpenID。协议字段为 openid。
+        union_id: 微信客户的unionid，协议字段 unionid，必填。
+        open_id: 微信客户的openid，协议字段 openid，必填。
     """
 
     union_id: Required[Annotated[str, Field(alias="unionid")]]
@@ -120,7 +152,15 @@ class UnionIdToPendingIdResponse(StatusResponse):
 
 
 GetresultResponse = GetResultResponse
+
+
 UnionidToExternalUseridBody = UnionIdToExternalUserIdBody
+
+
 UnionidToExternalUseridResponse = UnionIdToExternalUserIdResponse
+
+
 UnionidToPendingIdBody = UnionIdToPendingIdBody
+
+
 UnionidToPendingIdResponse = UnionIdToPendingIdResponse

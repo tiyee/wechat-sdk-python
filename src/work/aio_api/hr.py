@@ -3,13 +3,16 @@
 
 from typing import Optional
 
-from ...core.models import JSONObject
 from ...core.request import fields, renamed_keywords, validate_request
 from ...core.responses import response_parser
 from ..models.hr import (
     GetStaffInfoBody,
     GetStaffInfoResponse,
+    InsertStaffGroup,
+    RemoveStaffGroup,
+    StaffFieldKey,
     StaffFieldsResponse,
+    StaffFieldUpdate,
     UpdateStaffInfoBody,
     UpdateStaffInfoResponse,
 )
@@ -29,6 +32,9 @@ class HrAPI(WorkAPI):
         Returns:
             StaffFieldsResponse: 包含 group_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/99131
         """
@@ -46,21 +52,27 @@ class HrAPI(WorkAPI):
         *,
         user_id: str,
         get_all: Optional[bool] = None,
-        field_ids: Optional[list[JSONObject]] = None,
+        field_ids: Optional[list[StaffFieldKey]] = None,
     ) -> GetStaffInfoResponse:
         """接口英文名：get_staff_info.
 
         该接口用于获取员工花名册信息。
+
+        未选择 get_all 时，需指定 field_ids。
 
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
             user_id (str): 企业通讯录中的成员 UserID。
             get_all (Optional[bool]): 取得全部字段时传 True，否则需提供 field_ids。
-            field_ids (Optional[list[JSONObject]]): 要读取的员工花名册字段标识列表，按接口的字段对象格式传入。
+            field_ids (Optional[list[StaffFieldKey]]): 要读取的员工花名册字段标识列表，按接口的字段对象格式传入。
 
         Returns:
             GetStaffInfoResponse: 包含 field_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99132
@@ -86,24 +98,30 @@ class HrAPI(WorkAPI):
         self,
         *,
         user_id: str,
-        update_items: Optional[list[JSONObject]] = None,
-        remove_items: Optional[list[JSONObject]] = None,
-        insert_items: Optional[list[JSONObject]] = None,
+        update_items: Optional[list[StaffFieldUpdate]] = None,
+        remove_items: Optional[list[RemoveStaffGroup]] = None,
+        insert_items: Optional[list[InsertStaffGroup]] = None,
     ) -> UpdateStaffInfoResponse:
         """接口英文名：update_staff_info.
 
         该接口用于更新员工花名册信息。
 
+        update_items、remove_items 和 insert_items 至少提供一项。
+
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
             user_id (str): 企业通讯录中的成员 UserID。
-            update_items (Optional[list[JSONObject]]): 要更新的员工花名册字段及其新值。
-            remove_items (Optional[list[JSONObject]]): 要从员工花名册中整组删除的可重复字段记录。
-            insert_items (Optional[list[JSONObject]]): 要在员工花名册的可重复字段组中新增的字段组及其值。
+            update_items (Optional[list[StaffFieldUpdate]]): 要更新的员工花名册字段及其新值。
+            remove_items (Optional[list[RemoveStaffGroup]]): 要从员工花名册中整组删除的可重复字段记录。
+            insert_items (Optional[list[InsertStaffGroup]]): 要在员工花名册的可重复字段组中新增的字段组及其值。
 
         Returns:
             UpdateStaffInfoResponse: 包含 update_results、remove_results、insert_result。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99133

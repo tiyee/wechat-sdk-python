@@ -1,8 +1,9 @@
 # Generated from src/work/api/service/media.py by tools/generate_aio_api.py.
 """企业微信服务商素材接口."""
 
-from typing import Optional
+from typing import Literal, Optional
 
+from ....core.models import IntOption
 from ....core.request import renamed_keywords, validate_request
 from ....core.responses import response_parser
 from ...models.multipart import MediaUploadResponse
@@ -16,19 +17,27 @@ class MediaAPI(WorkAPI):
     @renamed_keywords(type="media_type")
     @validate_request
     async def upload(
-        self, *, media_type: str, attachment_type: Optional[int] = None, media: Upload
+        self,
+        *,
+        media_type: Literal["image", "voice", "video", "file"],
+        attachment_type: Optional[IntOption[Literal[3]]] = None,
+        media: Upload,
     ) -> MediaUploadResponse:
         """接口英文名：upload.
 
         该接口用于服务商上传临时素材。
 
         Args:
-            media_type (str): 上传素材的类型，按此接口支持的微信素材类型填写。
-            attachment_type (Optional[int]): 收银台场景填 3，普通临时素材上传时省略。
+            media_type (Literal['image', 'voice', 'video', 'file']): 上传素材的类型，按此接口支持的微信素材类型填写。
+            attachment_type (Optional[IntOption[Literal[3]]]): 收银台场景填 3，普通临时素材上传时省略。
             media (Upload): 要上传的文件，可传字节、二进制文件对象或含文件名的元组。
 
         Returns:
             MediaUploadResponse: 保留微信返回的业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99310

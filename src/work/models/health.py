@@ -12,7 +12,7 @@ class GetHealthReportStatBody(TypedDict, total=False):
     """获取健康上报使用统计的 JSON 业务字段.
 
     Attributes:
-        date: 日期。
+        date: 具体某天的使用统计，最长支持获取30天前数据，必填。
     """
 
     date: Required[str]
@@ -34,10 +34,10 @@ class GetReportAnswerBody(TypedDict, total=False):
     """获取用户填写答案的 JSON 业务字段.
 
     Attributes:
-        job_id: 任务 ID。协议字段为 jobid。
-        date: 日期。
-        offset: 分页偏移量。
-        limit: 每页返回数量上限。
+        job_id: 任务ID，协议字段 jobid，必填。
+        date: 具体某天任务的填写答案，仅支持获取最近14天数据，必填。
+        offset: 数据偏移量。
+        limit: 拉取的数据量，最大值100。
     """
 
     job_id: Required[Annotated[str, Field(alias="jobid")]]
@@ -60,8 +60,8 @@ class GetReportJobInfoBody(TypedDict, total=False):
     """获取健康上报任务详情的 JSON 业务字段.
 
     Attributes:
-        job_id: 任务 ID。协议字段为 jobid。
-        date: 日期。
+        job_id: 任务ID，协议字段 jobid，必填。
+        date: 具体某天任务详情，仅支持获取最近14天数据，必填。
     """
 
     job_id: Required[Annotated[str, Field(alias="jobid")]]
@@ -82,8 +82,8 @@ class GetReportJobIdsBody(TypedDict, total=False):
     """获取健康上报任务ID列表的 JSON 业务字段.
 
     Attributes:
-        offset: 分页偏移量。
-        limit: 每页返回数量上限。
+        offset: 分页，偏移量, 默认为0。
+        limit: 分页，预期请求的数据量，默认为100，取值范围 1 ~ 100。
     """
 
     offset: int
@@ -103,4 +103,6 @@ class GetReportJobIdsResponse(StatusResponse):
 
 
 GetReportJobidsBody = GetReportJobIdsBody
+
+
 GetReportJobidsResponse = GetReportJobIdsResponse

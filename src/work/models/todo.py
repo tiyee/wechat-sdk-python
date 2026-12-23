@@ -5,15 +5,27 @@ from typing import Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ...core.models import JSONObject, JSONValue
+from ...core.models import BinaryFlag, JSONValue, RequestFields
 from ...core.models import StatusResponse as StatusResponse
+
+
+class TodoAttendee(RequestFields, total=False):
+    """待办参与人.
+
+    Attributes:
+        userid: 必填。成员 UserID。
+        status: 处理状态。
+    """
+
+    userid: Required[str]
+    status: int
 
 
 class GetBody(TypedDict, total=False):
     """获取待办详情的 JSON 业务字段.
 
     Attributes:
-        todo_id: 待办事项 ID。
+        todo_id: 待办ID，必填。
     """
 
     todo_id: Required[str]
@@ -45,11 +57,11 @@ class UpdateBody(TypedDict, total=False):
     """更新待办状态的 JSON 业务字段.
 
     Attributes:
-        todo_id: 待办事项 ID。
-        status: 状态。
-        attendees: 参会人。
+        todo_id: 待办ID，必填。
+        status: 待办整体状态。0 - 完成1 - 进行中。
+        attendees: 待办参与人列表，最多支持20个参与人。可不传或传空数组；不传或为空时不修改参与人列表。
     """
 
     todo_id: Required[str]
-    status: int
-    attendees: list[JSONObject]
+    status: BinaryFlag
+    attendees: list[TodoAttendee]

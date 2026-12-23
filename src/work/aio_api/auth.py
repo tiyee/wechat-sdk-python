@@ -28,10 +28,16 @@ class AuthAPI(WorkAPI):
         仅通讯录同步或自建应用可调用。
 
         Args:
-            **fields (Unpack[GetTfaInfoBody]): 必填参数为 code。按 GetTfaInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetTfaInfoBody]): GetTfaInfoBody 定义的关键字参数。
+                code: 必填。用户进入二次验证页面时，企业微信颁发的code`每次成员授权带上的code将不一样，code只能使用一次，
+                    5分钟未被使用自动过期`。
 
         Returns:
             GetTfaInfoResponse: 包含 user_id、tfa_code。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/99499
@@ -52,10 +58,15 @@ class AuthAPI(WorkAPI):
         该接口用于获取访问用户敏感信息。
 
         Args:
-            **fields (Unpack[GetUserDetailBody]): 必填参数为 user_ticket。按 GetUserDetailBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserDetailBody]): GetUserDetailBody 定义的关键字参数。
+                user_ticket: 必填。成员票据。
 
         Returns:
             GetUserDetailResponse: 包含 user_id、gender、avatar、qr_code 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95833
@@ -77,6 +88,10 @@ class AuthAPI(WorkAPI):
 
         Returns:
             GetUserInfoResponse: 包含 user_id、user_ticket、user_doc_ticket、open_id 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91023

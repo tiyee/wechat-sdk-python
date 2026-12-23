@@ -5,21 +5,35 @@ from typing import Annotated, Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject
+from ....core.models import BinaryFlag, JSONObject, RequestFields
 from ....core.models import StatusResponse as StatusResponse
+
+
+class PollQuestion(RequestFields, total=False):
+    """会议投票问题.
+
+    Attributes:
+        question_type: 必填。0 单选，1 多选。
+        question_desc: 必填。问题描述。
+        poll_option: 必填。选项内容列表。
+    """
+
+    question_type: Required[BinaryFlag]
+    question_desc: Required[str]
+    poll_option: Required[list[str]]
 
 
 class CreateThemeBody(TypedDict, total=False):
     """创建会议投票主题的 JSON 业务字段.
 
     Attributes:
-        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
-        instance_id: 实例 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        poll_topic: 投票主题。
-        poll_desc: 投票说明。
-        is_anony: 是否匿名。
-        poll_questions: 投票问题列表。
+        operator_user_id: 操作者的openid，协议字段 operator_userid，必填。
+        instance_id: 操作者入会所用的设备id，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        poll_topic: 投票主题，最多50个字符，必填。
+        poll_desc: 投票主题描述，最多100个字符，必填。
+        is_anony: 投票是否匿名，0 实名（默认），1 匿名。
+        poll_questions: 投票问题数组，每个投票支持添加10个问题，必填。
     """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
@@ -27,8 +41,8 @@ class CreateThemeBody(TypedDict, total=False):
     meeting_id: Required[Annotated[str, Field(alias="meetingid")]]
     poll_topic: Required[str]
     poll_desc: Required[str]
-    is_anony: int
-    poll_questions: Required[list[JSONObject]]
+    is_anony: BinaryFlag
+    poll_questions: Required[list[PollQuestion]]
 
 
 class CreateThemeResponse(StatusResponse):
@@ -45,11 +59,11 @@ class DeleteBody(TypedDict, total=False):
     """删除会议投票的 JSON 业务字段.
 
     Attributes:
-        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
-        instance_id: 实例 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        poll_theme_id: 投票主题 ID。
-        poll_id: 投票 ID。
+        operator_user_id: 操作者的openid，协议字段 operator_userid，必填。
+        instance_id: 操作者入会的设备id，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        poll_theme_id: 投票主题 ID，传入则代表删除投票主题，删除投票主题不影响投票实例。投票主题 ID 和投票 ID 二选一，如果都传入，会使用投票 ID。
+        poll_id: 投票 ID，传入则代表删除投票实例。当主题下所有主题实例被删，则投票主题也被删除。投票主题 ID 和投票 ID 二选一，如果都传入，会使用投票 ID。
     """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
@@ -63,11 +77,11 @@ class FinishBody(TypedDict, total=False):
     """结束会议投票的 JSON 业务字段.
 
     Attributes:
-        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
-        instance_id: 实例 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        poll_theme_id: 投票主题 ID。
-        poll_id: 投票 ID。
+        operator_user_id: 操作者openid，协议字段 operator_userid，必填。
+        instance_id: 操作者入会设备id，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        poll_theme_id: 投票主题ID，必填。
+        poll_id: 投票 ID，必填。
     """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
@@ -81,10 +95,10 @@ class GetPollDetailBody(TypedDict, total=False):
     """获取会议投票详情的 JSON 业务字段.
 
     Attributes:
-        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
-        instance_id: 实例 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        poll_id: 投票 ID。
+        operator_user_id: 操作者openid，协议字段 operator_userid，必填。
+        instance_id: 操作者入会设备对应的id，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        poll_id: 投票ID，必填。
     """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
@@ -123,9 +137,9 @@ class GetPollListBody(TypedDict, total=False):
     """获取会议投票列表的 JSON 业务字段.
 
     Attributes:
-        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
-        instance_id: 实例 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
+        operator_user_id: 操作者openid，协议字段 operator_userid，必填。
+        instance_id: 操作者入会设备对应的id，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
     """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
@@ -149,10 +163,10 @@ class GetThemeInfoBody(TypedDict, total=False):
     """获取会议投票主题信息的 JSON 业务字段.
 
     Attributes:
-        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
-        instance_id: 实例 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        poll_theme_id: 投票主题 ID。
+        operator_user_id: 操作者openid，协议字段 operator_userid，必填。
+        instance_id: 操作者入会设备对应的id，必填。
+        meeting_id: 会议ID，协议字段 meetingid。
+        poll_theme_id: 投票主题id，必填。
     """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
@@ -183,10 +197,10 @@ class StartBody(TypedDict, total=False):
     """发起会议投票的 JSON 业务字段.
 
     Attributes:
-        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
-        instance_id: 实例 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        poll_theme_id: 投票主题 ID。
+        operator_user_id: 操作者openid，协议字段 operator_userid，必填。
+        instance_id: 操作者入会的设备id，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        poll_theme_id: 投票主题 ID，必填。
     """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
@@ -209,14 +223,14 @@ class UpdateThemeBody(TypedDict, total=False):
     """修改会议投票主题的 JSON 业务字段.
 
     Attributes:
-        operator_user_id: 操作人用户 ID。协议字段为 operator_userid。
-        instance_id: 实例 ID。
-        meeting_id: 会议 ID。协议字段为 meetingid。
-        poll_theme_id: 投票主题 ID。
-        poll_topic: 投票主题。
-        poll_desc: 投票说明。
-        is_anony: 是否匿名。
-        poll_questions: 投票问题列表。
+        operator_user_id: 操作者openid，协议字段 operator_userid，必填。
+        instance_id: 操作者入会设备对应的id，必填。
+        meeting_id: 会议ID，协议字段 meetingid，必填。
+        poll_theme_id: 投票主题id，必填。
+        poll_topic: 投票主题，最多50个字符，必填。
+        poll_desc: 投票主题描述，最多100个字符，必填。
+        is_anony: 投票是否匿名，0 实名（默认），1 匿名。
+        poll_questions: 投票问题数组，每个投票支持添加10个问题，必填。
     """
 
     operator_user_id: Required[Annotated[str, Field(alias="operator_userid")]]
@@ -225,5 +239,5 @@ class UpdateThemeBody(TypedDict, total=False):
     poll_theme_id: Required[str]
     poll_topic: Required[str]
     poll_desc: Required[str]
-    is_anony: int
-    poll_questions: Required[list[JSONObject]]
+    is_anony: BinaryFlag
+    poll_questions: Required[list[PollQuestion]]

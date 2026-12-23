@@ -28,10 +28,19 @@ class TagAPI(WorkAPI):
         该接口用于增加标签成员。
 
         Args:
-            **fields (Unpack[AddTagUsersBody]): 必填参数为 tag_id。按 AddTagUsersBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddTagUsersBody]): AddTagUsersBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                tag_id: 必填。标签ID，协议字段 tagid。
+                user_list: 企业成员ID列表，注意：userlist、partylist不能同时为空，单次请求个数不超过1000，
+                    协议字段 userlist。
+                party_list: 企业部门ID列表，注意：userlist、partylist不能同时为空，单次请求个数不超过100，
+                    协议字段 partylist。
 
         Returns:
             TagUsersResponse: 包含 invalid_list、invalid_party。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90214
@@ -49,10 +58,16 @@ class TagAPI(WorkAPI):
         该接口用于创建标签。
 
         Args:
-            **fields (Unpack[CreateBody]): 必填参数为 tag_name。按 CreateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CreateBody]): CreateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                tag_name: 必填。标签名称，长度限制为32个字以内（汉字或英文字母），标签名不可与其他标签重名，协议字段 tagname。
+                tag_id: 标签id，非负整型，指定此参数时新增的标签会生成对应的标签id，不指定时则以目前最大的id自增，协议字段 tagid。
 
         Returns:
             CreateResponse: 包含 tag_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90210
@@ -76,6 +91,10 @@ class TagAPI(WorkAPI):
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90212
         """
@@ -93,10 +112,19 @@ class TagAPI(WorkAPI):
         该接口用于删除标签成员。
 
         Args:
-            **fields (Unpack[DelTagUsersBody]): 必填参数为 tag_id。按 DelTagUsersBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelTagUsersBody]): DelTagUsersBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                tag_id: 必填。标签ID，协议字段 tagid。
+                user_list: 企业成员ID列表，注意：userlist、partylist不能同时为空，单次请求长度不超过1000，
+                    协议字段 userlist。
+                party_list: 企业部门ID列表，注意：userlist、partylist不能同时为空，单次请求长度不超过100，
+                    协议字段 partylist。
 
         Returns:
             TagUsersResponse: 包含 invalid_list、invalid_party。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90215
@@ -120,6 +148,10 @@ class TagAPI(WorkAPI):
         Returns:
             GetResponse: 包含 tag_name、user_list、party_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90213
         """
@@ -138,6 +170,9 @@ class TagAPI(WorkAPI):
         Returns:
             ListResponse: 包含 tag_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90216
         """
@@ -151,10 +186,16 @@ class TagAPI(WorkAPI):
         该接口用于更新标签名字。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 tag_id、tag_name。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。
+                tag_id: 必填。标签ID，协议字段 tagid。
+                tag_name: 必填。标签名称，长度限制为32个字（汉字或英文字母），标签不可与其他标签重名，协议字段 tagname。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90211

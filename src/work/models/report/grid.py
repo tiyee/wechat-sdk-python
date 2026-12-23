@@ -13,10 +13,10 @@ class AddBody(TypedDict, total=False):
     """添加网格的 JSON 业务字段.
 
     Attributes:
-        grid_name: 网格名称。
-        grid_parent_id: 父网格 ID。
-        grid_admin: 网格管理员。
-        grid_member: 网格成员。
+        grid_name: 网格名称，不能超过30个字，同一个目标网格下，不能存在同名的同级子网格，必填。
+        grid_parent_id: 父节点的id，网格结构层级最多支持10层，必填。
+        grid_admin: 网格「负责人」userid列表，每个网格至少1个，最多20个负责人，必填。
+        grid_member: 该节点的成员userid列表，不能超过100个，同一个成员最多能成功10个网格的管理员。
     """
 
     grid_name: Required[str]
@@ -29,9 +29,9 @@ class AddCataBody(TypedDict, total=False):
     """添加事件类别的 JSON 业务字段.
 
     Attributes:
-        category_name: 类目名称。
-        level: 层级。
-        parent_category_id: 父类目 ID。
+        category_name: 分类名称，不能超过30个字,同一一级分类下的二级分类名字不能一样，必填。
+        level: 分类层级，这里只能传1或者2，必填。
+        parent_category_id: 所属的一级分类的id，level为2的话必传。
     """
 
     category_name: Required[str]
@@ -67,7 +67,7 @@ class DeleteBody(TypedDict, total=False):
     """删除网格的 JSON 业务字段.
 
     Attributes:
-        grid_id: 网格 ID。
+        grid_id: 网格id，根节点可以填空，必填。
     """
 
     grid_id: Required[str]
@@ -77,7 +77,7 @@ class DeleteCataBody(TypedDict, total=False):
     """删除事件类别的 JSON 业务字段.
 
     Attributes:
-        category_id: 类目 ID。
+        category_id: 分类id，必填。
     """
 
     category_id: Required[str]
@@ -87,7 +87,7 @@ class GetUserGridInfoBody(TypedDict, total=False):
     """获取用户负责及参与的网格列表的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
+        user_id: 成员标识，协议字段 userid，必填。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]
@@ -109,7 +109,7 @@ class ListBody(TypedDict, total=False):
     """获取网格列表的 JSON 业务字段.
 
     Attributes:
-        grid_id: 网格 ID。
+        grid_id: 网格id，不填则表示拉取根节点及其儿子节点。
     """
 
     grid_id: str
@@ -139,11 +139,11 @@ class UpdateBody(TypedDict, total=False):
     """编辑网格的 JSON 业务字段.
 
     Attributes:
-        grid_id: 网格 ID。
-        grid_name: 网格名称。
-        grid_parent_id: 父网格 ID。
-        grid_admin: 网格管理员。
-        grid_member: 网格成员。
+        grid_id: 网格id，必填。
+        grid_name: 网格名称，不能超过30个字，同一个目标网格下，不能存在同名的同级子网格，必填。
+        grid_parent_id: 父节点的id，网格结构层级最多支持10层，必填。
+        grid_admin: 网格「负责人」userid列表，每个网格至少1个，最多20个负责人，必填。
+        grid_member: 该节点的成员userid列表，不能超过100个，同一个成员最多能成功10个网格的管理员 ，为空则表示清空所有的成员。
     """
 
     grid_id: Required[str]
@@ -157,10 +157,10 @@ class UpdateCataBody(TypedDict, total=False):
     """修改事件类别的 JSON 业务字段.
 
     Attributes:
-        category_id: 类目 ID。
-        category_name: 类目名称。
-        level: 层级。
-        parent_category_id: 父类目 ID。
+        category_id: 分类id，必填。
+        category_name: 分类名称，不能超过30个字,同一一级分类下的二级分类名字不能一样，必填。
+        level: 分类层级，这里只能传1或者2，必填。
+        parent_category_id: 所属的一级分类的id，level为2的话必传。
     """
 
     category_id: Required[str]

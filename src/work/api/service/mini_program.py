@@ -20,6 +20,10 @@ class MiniProgramAPI(WorkAPI):
         Returns:
             JsCodeToSessionResponse: 包含 corp_id、user_id、session_key、open_user_id。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92423
         """

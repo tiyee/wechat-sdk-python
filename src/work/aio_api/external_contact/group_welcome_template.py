@@ -26,10 +26,22 @@ class GroupWelcomeTemplateAPI(WorkAPI):
         该接口用于添加入群欢迎语素材。
 
         Args:
-            **fields (Unpack[AddBody]): 按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBody]): AddBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                text: 文本消息内容。须含 content。
+                image: 图片消息内容。可传 media_id、pic_url。
+                link: 链接信息。可传 title、url、desc 等。
+                mini_program: 小程序消息内容，协议字段 miniprogram。可传 title、pic_media_id、appid 等。
+                file: 文件消息内容。须含 media_id。
+                video: 视频消息内容。须含 media_id。
+                agent_id: 企业应用标识，协议字段 agentid。
+                notify: 是否通知成员将这条入群欢迎语应用到客户群中，0-不通知，1-通知， 不填则通知。
 
         Returns:
             AddResponse: 包含 template_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92366
@@ -47,10 +59,16 @@ class GroupWelcomeTemplateAPI(WorkAPI):
         该接口用于删除入群欢迎语素材。
 
         Args:
-            **fields (Unpack[DelBody]): 必填参数为 template_id。按 DelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelBody]): DelBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                template_id: 必填。欢迎语素材id。
+                agent_id: 企业应用标识，协议字段 agentid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92366
@@ -68,10 +86,22 @@ class GroupWelcomeTemplateAPI(WorkAPI):
         该接口用于编辑入群欢迎语素材。
 
         Args:
-            **fields (Unpack[EditBody]): 必填参数为 template_id。按 EditBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[EditBody]): EditBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                template_id: 必填。欢迎语素材id。
+                text: 文本消息内容。须含 content。
+                image: 图片消息内容。可传 media_id、pic_url。
+                link: 链接信息。可传 title、url、desc 等。
+                mini_program: 小程序消息内容，协议字段 miniprogram。可传 title、pic_media_id、appid 等。
+                file: 文件消息内容。须含 media_id。
+                video: 视频消息内容。须含 media_id。
+                agent_id: 企业应用标识，协议字段 agentid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92366
@@ -89,10 +119,15 @@ class GroupWelcomeTemplateAPI(WorkAPI):
         该接口用于获取入群欢迎语素材。
 
         Args:
-            **fields (Unpack[GetBody]): 必填参数为 template_id。按 GetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBody]): GetBody 定义的关键字参数。
+                template_id: 必填。欢迎语素材id。
 
         Returns:
             GetResponse: 包含 text、image、link、mini_program 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92366

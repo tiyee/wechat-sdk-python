@@ -12,7 +12,7 @@ class CategoryStatisticBody(TypedDict, total=False):
     """获取上报事件分类统计的 JSON 业务字段.
 
     Attributes:
-        category_id: 类目 ID。
+        category_id: 分类ID，不传此字段，能拉取到所有一级分类的数据，然后传一级分类的category_id能拉取到该一级分类下的所有二级分类的数据。
     """
 
     category_id: str
@@ -32,7 +32,7 @@ class GetCorpStatusBody(TypedDict, total=False):
     """获取单位居民上报数据统计的 JSON 业务字段.
 
     Attributes:
-        grid_id: 网格 ID。
+        grid_id: 网格id，不传的话获取整个企业的概况。
     """
 
     grid_id: str
@@ -74,7 +74,7 @@ class GetOrderInfoBody(TypedDict, total=False):
     """获取居民上报的事件详情信息的 JSON 业务字段.
 
     Attributes:
-        order_id: 订单 ID。
+        order_id: 工单id，支持通过工单id直接查询某工单，此参数不为空的话，其他参数无效，必填。
     """
 
     order_id: Required[str]
@@ -94,10 +94,10 @@ class GetOrderListBody(TypedDict, total=False):
     """获取居民上报事件列表的 JSON 业务字段.
 
     Attributes:
-        begin_create_time: 创建时间下限。
-        begin_modify_time: 修改时间下限。
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
+        begin_create_time: 时间戳，筛选返回begin_create_time之后新创建的上报。
+        begin_modify_time: 时间戳，筛选返回begin_modify_time之后新修改的上报。
+        cursor: 翻页参数，首次查询为空，如果查询条件有变更，需要将这个字段置空。
+        limit: 单页单数，如果不填，默认20条，最大50。
     """
 
     begin_create_time: int
@@ -124,7 +124,7 @@ class GetUserStatusBody(TypedDict, total=False):
     """获取个人居民上报数据统计的 JSON 业务字段.
 
     Attributes:
-        user_id: 用户 ID。协议字段为 userid。
+        user_id: 成员标识，协议字段 userid，必填。
     """
 
     user_id: Required[Annotated[str, Field(alias="userid")]]

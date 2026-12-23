@@ -27,6 +27,10 @@ class MiniProgramAPI(WorkAPI):
         Returns:
             JsCodeToSessionResponse: 包含 corp_id、user_id、session_key。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/91507
         """
@@ -44,13 +48,21 @@ class MiniProgramAPI(WorkAPI):
 
         该接口用于将上游小程序会话转换为下级或下游企业的小程序会话。
 
+        先绑定目标下游应用，业务参数不能传入 access_token。
+
         通过上游 Client 的 for_downstream(corp_id=..., agent_id=...) 绑定目标应用后调用。
 
         Args:
-            **fields (Unpack[TransferSessionBody]): 必填参数为 user_id、session_key。按 TransferSessionBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[TransferSessionBody]): TransferSessionBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
+                session_key: 必填。用 code2Session 获取的上级或上游企业会话密钥，最多 64 字节。
 
         Returns:
             TransferSessionResponse: 包含 user_id、session_key。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93355

@@ -5,15 +5,79 @@ from typing import Optional
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject
+from ....core.models import JSONObject, RequestFields
 from ....core.models import StatusResponse as StatusResponse
+
+
+class KnowledgeText(RequestFields, total=False):
+    """知识库文本.
+
+    Attributes:
+        content: 必填。问题或回答的正文。
+    """
+
+    content: Required[str]
+
+
+class Question(RequestFields, total=False):
+    """知识库问法.
+
+    Attributes:
+        text: 必填。问题内容。
+    """
+
+    text: Required[KnowledgeText]
+
+
+class QuestionList(RequestFields, total=False):
+    """相似问法集合.
+
+    Attributes:
+        items: 其他表述相同意图的问题。
+    """
+
+    items: list[Question]
+
+
+class AnswerMedia(RequestFields, total=False):
+    """知识库图片素材.
+
+    Attributes:
+        media_id: 图片素材标识。
+    """
+
+    media_id: str
+
+
+class AnswerAttachment(RequestFields, total=False):
+    """知识库回答的附件.
+
+    Attributes:
+        msgtype: 附件类型。
+        image: 图片内容。
+    """
+
+    msgtype: str
+    image: AnswerMedia
+
+
+class Answer(RequestFields, total=False):
+    """知识库回答.
+
+    Attributes:
+        text: 回答正文。
+        attachments: 回答附带的素材。
+    """
+
+    text: KnowledgeText
+    attachments: list[AnswerAttachment]
 
 
 class AddGroupBody(TypedDict, total=False):
     """添加分组的 JSON 业务字段.
 
     Attributes:
-        name: 名称。
+        name: 分组名。不超过12个字，必填。
     """
 
     name: Required[str]
@@ -23,16 +87,16 @@ class AddIntentBody(TypedDict, total=False):
     """添加问答的 JSON 业务字段.
 
     Attributes:
-        group_id: 分组 ID。
-        question: 问题内容。
-        similar_questions: 相似问题列表。
-        answers: 答案列表。
+        group_id: 分组ID，必填。
+        question: 主问题，必填。
+        similar_questions: 相似问题。
+        answers: 回答列表。目前仅支持1个，必填。
     """
 
     group_id: Required[str]
-    question: Required[JSONObject]
-    similar_questions: JSONObject
-    answers: Required[list[JSONObject]]
+    question: Required[Question]
+    similar_questions: QuestionList
+    answers: Required[list[Answer]]
 
 
 class AddIntentResponse(StatusResponse):
@@ -49,7 +113,7 @@ class DelGroupBody(TypedDict, total=False):
     """删除分组的 JSON 业务字段.
 
     Attributes:
-        group_id: 分组 ID。
+        group_id: 分组ID，必填。
     """
 
     group_id: Required[str]
@@ -59,7 +123,7 @@ class DelIntentBody(TypedDict, total=False):
     """删除问答的 JSON 业务字段.
 
     Attributes:
-        intent_id: 意图 ID。
+        intent_id: 问答ID，必填。
     """
 
     intent_id: Required[str]
@@ -69,9 +133,9 @@ class ListGroupBody(TypedDict, total=False):
     """获取分组列表的 JSON 业务字段.
 
     Attributes:
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
-        group_id: 分组 ID。
+        cursor: 上一次调用时返回的`next_cursor`，第一次拉取可以不填。
+        limit: 每次拉取的数据量，默认值500，最大值为1000。
+        group_id: 分组ID。
     """
 
     cursor: str
@@ -97,10 +161,10 @@ class ListIntentBody(TypedDict, total=False):
     """获取问答列表的 JSON 业务字段.
 
     Attributes:
-        cursor: 分页游标。
-        limit: 每页返回数量上限。
-        group_id: 分组 ID。
-        intent_id: 意图 ID。
+        cursor: 上一次调用时返回的`next_cursor`，第一次拉取可以不填。
+        limit: 每次拉取的数据量，默认值500，最大值为1000。
+        group_id: 分组ID。
+        intent_id: 问答ID。
     """
 
     cursor: str
@@ -129,8 +193,8 @@ class ModGroupBody(TypedDict, total=False):
     """修改分组的 JSON 业务字段.
 
     Attributes:
-        group_id: 分组 ID。
-        name: 名称。
+        group_id: 分组ID，必填。
+        name: 分组名。不超过12个字，必填。
     """
 
     group_id: Required[str]
@@ -141,13 +205,13 @@ class ModIntentBody(TypedDict, total=False):
     """修改问答的 JSON 业务字段.
 
     Attributes:
-        intent_id: 意图 ID。
-        question: 问题内容。
-        similar_questions: 相似问题列表。
-        answers: 答案列表。
+        intent_id: 问答ID，必填。
+        question: 主问题。
+        similar_questions: 相似问题。
+        answers: 回答列表。目前仅支持1个。
     """
 
     intent_id: Required[str]
-    question: JSONObject
-    similar_questions: JSONObject
-    answers: list[JSONObject]
+    question: Question
+    similar_questions: QuestionList
+    answers: list[Answer]

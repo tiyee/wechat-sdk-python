@@ -43,10 +43,17 @@ class RoomsAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[BookBody]): 必填参数为 meeting_id、meeting_room_id_list。按 BookBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BookBody]): BookBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                meeting_room_id_list: 必填。Rooms会议室 ID 列表。
+                subject_visible: 是否显示会议主题。
 
         Returns:
             BookResponse: 包含 meeting_room_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98791
@@ -64,13 +71,22 @@ class RoomsAPI(WorkAPI):
 
         该接口用于呼叫Rooms会议室。
 
+        meeting_room_id 和 mra_address 必须且只能提供一项。
+
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[CallBody]): 必填参数为 meeting_id。按 CallBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CallBody]): CallBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                meeting_room_id: Rooms会议室 ID，与 mra_address 二选一。
+                mra_address: 硬件会议终端地址，与 meeting_room_id 二选一。须含 protocol、dial_string。
 
         Returns:
             CallResponse: 包含 invite_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98804
@@ -78,7 +94,9 @@ class RoomsAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/meeting/rooms/call",
-            json=self._checked_body(CallBody, fields),
+            json=self._checked_body(
+                CallBody, fields, one_of=("meeting_room_id", "mra_address")
+            ),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(CallResponse),
         )
@@ -88,11 +106,21 @@ class RoomsAPI(WorkAPI):
 
         该接口用于取消呼叫Rooms会议室。
 
+        meeting_room_id 和 mra_address 必须且只能提供一项。
+
         Args:
-            **fields (Unpack[CancelCallBody]): 必填参数为 meeting_id、invite_id。按 CancelCallBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CancelCallBody]): CancelCallBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                invite_id: 必填。呼叫 ID。
+                meeting_room_id: Rooms会议室 ID，与 mra_address 二选一。
+                mra_address: 硬件会议终端地址，与 meeting_room_id 二选一。须含 protocol、dial_string。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98805
@@ -100,7 +128,9 @@ class RoomsAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/meeting/rooms/cancel_call",
-            json=self._checked_body(CancelCallBody, fields),
+            json=self._checked_body(
+                CancelCallBody, fields, one_of=("meeting_room_id", "mra_address")
+            ),
             result_processor=response_parser(StatusResponse),
         )
 
@@ -110,10 +140,15 @@ class RoomsAPI(WorkAPI):
         该接口用于获取Rooms会议室配置项。
 
         Args:
-            **fields (Unpack[GetConfigBody]): 必填参数为 meeting_room_id。按 GetConfigBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetConfigBody]): GetConfigBody 定义的关键字参数。
+                meeting_room_id: 必填。Rooms会议室 ID。
 
         Returns:
             GetConfigResponse: 包含 meeting_settings、record_settings。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98802
@@ -133,10 +168,15 @@ class RoomsAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[GetInfoBody]): 必填参数为 meeting_room_id。按 GetInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetInfoBody]): GetInfoBody 定义的关键字参数。
+                meeting_room_id: 必填。Rooms会议室 ID。
 
         Returns:
             GetInfoResponse: 包含 basic_info、account_info、hardware_info、pmi_info 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98793
@@ -160,6 +200,10 @@ class RoomsAPI(WorkAPI):
         Returns:
             GetInventoryResponse: 包含 normal_count、special_count、normal_used_count、special_used_count 等业务字段。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/98809
         """
@@ -177,11 +221,20 @@ class RoomsAPI(WorkAPI):
 
         该接口用于获取Rooms会议室应答状态。
 
+        meeting_room_id 和 mra_address 必须且只能提供一项。
+
         Args:
-            **fields (Unpack[GetResponseStatusBody]): 必填参数为 meeting_id。按 GetResponseStatusBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetResponseStatusBody]): GetResponseStatusBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议 ID，协议字段 meetingid。
+                meeting_room_id: Rooms会议室 ID，与 mra_address 二选一。
+                mra_address: 硬件会议终端地址，与 meeting_room_id 二选一。须含 protocol、dial_string。
 
         Returns:
             GetResponseStatusResponse: 包含 status、response_time。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98806
@@ -189,7 +242,9 @@ class RoomsAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/meeting/rooms/get_response_status",
-            json=self._checked_body(GetResponseStatusBody, fields),
+            json=self._checked_body(
+                GetResponseStatusBody, fields, one_of=("meeting_room_id", "mra_address")
+            ),
             result_processor=response_parser(GetResponseStatusResponse),
         )
 
@@ -201,10 +256,17 @@ class RoomsAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListBody]): ListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_room_name: Rooms会议室名称（支持模糊匹配查找）。
+                cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+                limit: 分页大小，从1开始，最大50，默认20。
 
         Returns:
             ListResponse: 包含 has_more、next_cursor、meeting_room_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98795
@@ -227,10 +289,17 @@ class RoomsAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[ListControllersBody]): 按 ListControllersBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListControllersBody]): ListControllersBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                controller_name: 需要获取的控制器名称（支持模糊匹配查找）。
+                cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+                limit: 分页大小，从1开始，最大50，默认20。
 
         Returns:
             ListControllersResponse: 包含 has_more、next_cursor、controller_info_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98799
@@ -253,10 +322,17 @@ class RoomsAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[ListDevicesBody]): 按 ListDevicesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListDevicesBody]): ListDevicesBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_room_name: Rooms会议室名称（支持模糊匹配查找）。
+                cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+                limit: 分页大小，从1开始，最大50，默认20。
 
         Returns:
             ListDevicesResponse: 包含 has_more、next_cursor、device_info_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98798
@@ -276,13 +352,25 @@ class RoomsAPI(WorkAPI):
 
         该接口用于获取Rooms会议室下的会议列表。
 
+        meeting_room_id 和 rooms_id 必须且只能提供一项。
+
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[ListMeetingsBody]): 按 ListMeetingsBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListMeetingsBody]): ListMeetingsBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_room_id: Rooms会议室 ID，与rooms_id二者填其一。
+                rooms_id: rooms 设备 rooms_id。与meeting_room_id二者填其一。
+                start_time: Unix 时间戳。查询起始时间，时间区间不超过90天。
+                end_time: Unix 时间戳。查询结束时间，时间区间不超过90天。
+                cursor: 分页查询用，将上一个请求返回的next_cursor字段传入。第一次查询时可不传值。
+                limit: 分页大小，默认20条，最大20条。
 
         Returns:
             ListMeetingsResponse: 包含 has_more、next_cursor、meeting_info_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98796
@@ -290,7 +378,9 @@ class RoomsAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/meeting/rooms/list_meetings",
-            json=wire_body(ListMeetingsBody, fields),
+            json=wire_body(
+                ListMeetingsBody, fields, one_of=("meeting_room_id", "rooms_id")
+            ),
             unsupported=("customized", "third-party"),
             result_processor=response_parser(ListMeetingsResponse),
         )
@@ -303,10 +393,16 @@ class RoomsAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[ReleaseBody]): 必填参数为 meeting_id、meeting_room_id_list。按 ReleaseBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ReleaseBody]): ReleaseBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                meeting_room_id_list: 必填。Rooms会议室 ID 列表。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98792

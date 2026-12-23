@@ -35,9 +35,9 @@ class GetApprovalDataBody(TypedDict, total=False):
     """获取审批数据（旧）的 JSON 业务字段.
 
     Attributes:
-        start_time: 开始时间。协议字段为 starttime。
-        end_time: 结束时间。协议字段为 endtime。
-        next_sp_num: 下一个审批编号。协议字段为 next_spnum。
+        start_time: 获取审批记录的开始时间。Unix时间戳，协议字段 starttime，必填。
+        end_time: 获取审批记录的结束时间。Unix时间戳，协议字段 endtime，必填。
+        next_sp_num: 第一个拉取的审批单号，不填从该时间段的第一个审批单拉取，协议字段 next_spnum。
     """
 
     start_time: Required[Annotated[int, Field(alias="starttime")]]
@@ -70,7 +70,7 @@ class GetOpenApprovalDataBody(TypedDict, total=False):
     """查询应用审批单的当前状态的 JSON 业务字段.
 
     Attributes:
-        third_no: 第三方编号。协议字段为 thirdNo。
+        third_no: 审批单号，由开发者自行定义，不可重复，协议字段 thirdNo，必填。
     """
 
     third_no: Required[Annotated[str, Field(alias="thirdNo")]]
@@ -84,6 +84,16 @@ class GetOpenApprovalDataResponse(StatusResponse):
     """
 
     data: JSONValue = Field(None, description="data")
+
+
+class ApplyMassCallTicketResponse(StatusResponse):
+    """大批量调用凭据.
+
+    Attributes:
+        mass_call_ticket: 大批量调用凭据。
+    """
+
+    mass_call_ticket: Optional[str] = Field(None, description="大批量调用凭据")
 
 
 class OpenCorpIdToCorpIdBody(TypedDict, total=False):
@@ -108,21 +118,25 @@ class OpenCorpIdToCorpIdResponse(StatusResponse):
     corp_id: JSONValue = Field(None, alias="corpid", description="明文corpid")
 
 
-class ApplyMassCallTicketResponse(StatusResponse):
-    """大批量调用凭据.
-
-    Attributes:
-        mass_call_ticket: 大批量调用凭据。
-    """
-
-    mass_call_ticket: Optional[str] = Field(None, description="大批量调用凭据")
-
-
 GetJoinQrcodeResponse = GetJoinQrCodeResponse
+
+
 GetOpenidMigrationResponse = GetOpenIdMigrationResponse
+
+
 GetapprovaldataBody = GetApprovalDataBody
+
+
 GetapprovaldataResponse = GetApprovalDataResponse
+
+
 GetopenapprovaldataBody = GetOpenApprovalDataBody
+
+
 GetopenapprovaldataResponse = GetOpenApprovalDataResponse
+
+
 OpencorpidToCorpidBody = OpenCorpIdToCorpIdBody
+
+
 OpencorpidToCorpidResponse = OpenCorpIdToCorpIdResponse

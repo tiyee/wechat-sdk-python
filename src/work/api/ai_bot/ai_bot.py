@@ -30,6 +30,9 @@ class AiBotAPI(WorkAPI):
         Returns:
             GetCompatSyncResponse: 包含 stop_compat_from_channel。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/101948
         """
@@ -47,6 +50,9 @@ class AiBotAPI(WorkAPI):
 
         Returns:
             BotTokenResponse: 保留微信返回的业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101910
@@ -67,12 +73,22 @@ class AiBotAPI(WorkAPI):
 
         该接口用于使用响应码主动回复机器人消息。
 
+        须提供消息类型和对应内容。
+
         Args:
             response_code (str): 机器人收到消息时取得的响应码，用于回复该消息。
-            **fields (Unpack[ResponseBody]): 消息参数使用蛇形命名，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ResponseBody]): ResponseBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                msg_type: 必填。消息类型，须与消息内容字段相匹配，协议字段 msgtype。
+                markdown: msg_type 为 "markdown" 时必填。Markdown 正文。须含 content。
+                template_card: msg_type 为 "template_card" 时必填。模板卡片。须含 card_type。
+                to_ai_assistant: 仅智能助理场景传入。嵌套键按智能助理回复协议填写。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101138
@@ -81,7 +97,7 @@ class AiBotAPI(WorkAPI):
             "POST",
             "/cgi-bin/aibot/response",
             params=ResponseCodeParams(response_code=response_code).to_payload(),
-            json=self._checked_body(ResponseBody, fields),
+            json=self._checked_body(ResponseBody, fields, content_key="msg_type"),
             credential=None,
             result_processor=response_parser(StatusResponse),
         )
@@ -92,10 +108,15 @@ class AiBotAPI(WorkAPI):
         该接口用于修改群聊同步开关。
 
         Args:
-            **fields (Unpack[SetCompatSyncBody]): 必填参数为 stop_compat_from_channel。按 SetCompatSyncBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetCompatSyncBody]): SetCompatSyncBody 定义的关键字参数。
+                stop_compat_from_channel: 必填。`true`：停止「群聊通道」同步；`false`：恢复「群聊通道」同步。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101948
@@ -116,10 +137,17 @@ class AiBotAPI(WorkAPI):
         该接口用于上传分片。
 
         Args:
-            **fields (Unpack[UploadMediaChunkBody]): 必填参数为 upload_id、chunk_index、base64_data。按 UploadMediaChunkBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UploadMediaChunkBody]): UploadMediaChunkBody 定义的关键字参数。
+                upload_id: 必填。本次上传操作的 ID，用于后续分片上传和完成上传。
+                chunk_index: 必填。分片序号，从 0 开始。
+                base64_data: 必填。分片内容经过 Base64 编码后的数据，编码前单个分片不超过 512KB。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101917
@@ -140,10 +168,15 @@ class AiBotAPI(WorkAPI):
         该接口用于完成上传。
 
         Args:
-            **fields (Unpack[UploadMediaFinishBody]): 必填参数为 upload_id。按 UploadMediaFinishBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UploadMediaFinishBody]): UploadMediaFinishBody 定义的关键字参数。
+                upload_id: 必填。本次上传操作的 ID，用于后续分片上传和完成上传。
 
         Returns:
             UploadMediaFinishResponse: 包含 type、media_id、created_at。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101917
@@ -164,10 +197,19 @@ class AiBotAPI(WorkAPI):
         该接口用于上传初始化。
 
         Args:
-            **fields (Unpack[UploadMediaInitBody]): 必填参数为 type、file_name、total_size、total_chunks。按 UploadMediaInitBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UploadMediaInitBody]): UploadMediaInitBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                type: 必填。文件类型：`file`（普通文件）/ `image`（图片）/ `voice`（语音）/ `video`（视频）。
+                file_name: 必填。文件名，不超过 256 字节，协议字段 filename。
+                total_size: 必填。文件总大小（字节）。图片不超过 10MB，语音不超过 2MB，视频不超过 10MB，普通文件不超过 20MB。
+                total_chunks: 必填。分片数量，不超过 100 个。
+                md5: 文件 MD5，服务端合并后校验完整性。
 
         Returns:
             UploadMediaInitResponse: 包含 upload_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/101917

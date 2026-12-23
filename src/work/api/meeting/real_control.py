@@ -31,10 +31,16 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[CloseScreenShareBody]): 必填参数为 meeting_id、operated_user。按 CloseScreenShareBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CloseScreenShareBody]): CloseScreenShareBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                operated_user: 必填。被操作对象。须含 tmp_openid、instance_id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98185
@@ -55,10 +61,17 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[DismissBody]): 必填参数为 meeting_id。按 DismissBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DismissBody]): DismissBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                force_dismiss: 传 1 强制结束会议（默认），传 0 时若仍有参会者则无法结束。
+                retrieve_code: 是否回收会议号，0 保留，1 回收。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98187
@@ -79,10 +92,17 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[KickOutUsersBody]): 必填参数为 meeting_id、allow_rejoin、operated_users。按 KickOutUsersBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[KickOutUsersBody]): KickOutUsersBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                allow_rejoin: 必填。传 True 允许被移出的成员再次入会，传 False 禁止再次入会。
+                operated_users: 必填。被操作对象列表。每项须含 tmp_openid、instance_id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98181
@@ -105,10 +125,18 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[ManageWaitingRoomUsersBody]): 必填参数为 meeting_id、operate_type、operated_users。按 ManageWaitingRoomUsersBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ManageWaitingRoomUsersBody]): ManageWaitingRoomUsersBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                operate_type: 必填。1 将等候成员移入会议，2 将参会者移至等候室，3 将成员移出等候室。
+                operated_users: 必填。被操作成员列表。每项须含 tmp_openid、instance_id。
+                allow_rejoin: 仅 operate_type 为 3 时可设置。传 True 允许再次入会，对 MRA 设备无效。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98186
@@ -129,10 +157,17 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[MuteUserBody]): 必填参数为 meeting_id、option、operated_user。按 MuteUserBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[MuteUserBody]): MuteUserBody 定义的关键字参数。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                option: 必填。传 True 静音，传 False 解除静音。
+                operated_user: 必填。被操作对象列表。须含 tmp_openid、instance_id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98184
@@ -153,10 +188,25 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SetBody]): 必填参数为 meeting_id。按 SetBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetBody]): SetBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                mute_all: 是否开启全体静音，传 False 关闭。
+                allow_unmute_self: 是否允许成员自行解除静音。须同时提供 mute_all，且仅在其为 True 时生效。
+                enable_enter_mute: 入会静音，0 关闭，1 开启，2 参会人数超过 6 人后开启。
+                meeting_locked: 是否锁定会议，传 False 解除锁定。
+                hide_meeting_code_password: 是否隐藏会议号和密码。
+                allow_chat: 参会者聊天权限，0 自由聊天，1 仅公开聊天，2 仅可私聊主持人。
+                allow_share_screen: 是否允许参会者发起屏幕共享。
+                allow_external_user: 传 True 仅允许企业内部成员入会，传 False 不限制。
+                play_ivr_on_join: 成员入会时是否播放提示音。
+                enable_waiting_room: 是否启用等候室。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98175
@@ -177,10 +227,17 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SetCoHostBody]): 必填参数为 meeting_id、action。按 SetCoHostBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetCoHostBody]): SetCoHostBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                action: 必填。传 True 将成员设为联席主持人，传 False 撤销设置。
+                operated_user: 本次会中操作的目标成员。须含 tmp_openid、instance_id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98180
@@ -201,10 +258,16 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SetNicknamesBody]): 必填参数为 meeting_id。按 SetNicknamesBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetNicknamesBody]): SetNicknamesBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                operated_users: 批量修改昵称的目标成员列表。每项须含 tmp_openid、instance_id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98188
@@ -227,10 +290,17 @@ class RealControlAPI(WorkAPI):
         仅已配置在会议可调用列表中的自建应用可调用。
 
         Args:
-            **fields (Unpack[SwitchUserVideoBody]): 必填参数为 meeting_id、operated_user。按 SwitchUserVideoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SwitchUserVideoBody]): SwitchUserVideoBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_id: 必填。会议ID，协议字段 meetingid。
+                operated_user: 必填。被操作者。须含 tmp_openid、instance_id。
+                video: 默认 False，关闭视频。仅 MRA 设备支持传 True 开启视频。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98189

@@ -68,10 +68,16 @@ class ServiceAPI(WorkAPI):
         该接口用于添加设备实例。
 
         Args:
-            **fields (Unpack[AddDeviceBody]): 必填参数为 model_id、device_sn。按 AddDeviceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddDeviceBody]): AddDeviceBody 定义的关键字参数。
+                model_id: 必填。设备的型号id，在服务商管理端添加设备型号之后，可以查看型号id。
+                device_sn: 必填。硬件序列号，只能包含数字和大小写字母，长度最大为128字节，不可与之前已导入的相同。
 
         Returns:
             AddDeviceResponse: 包含 device_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90626
@@ -90,10 +96,15 @@ class ServiceAPI(WorkAPI):
         该接口用于安装第三方应用。
 
         Args:
-            **fields (Unpack[BatchAuthBody]): 必填参数为 auth_app。按 BatchAuthBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BatchAuthBody]): BatchAuthBody 定义的关键字参数。
+                auth_app: 必填。每项为一个待安装的第三方应用授权对象，嵌套键使用协议原名。
 
         Returns:
             BatchAuthResponse: 包含 result。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92823
@@ -113,10 +124,15 @@ class ServiceAPI(WorkAPI):
         该接口用于corpid转换。
 
         Args:
-            **fields (Unpack[CorpIdToOpenCorpIdBody]): 必填参数为 corp_id。按 CorpIdToOpenCorpIdBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CorpIdToOpenCorpIdBody]): CorpIdToOpenCorpIdBody 定义的关键字参数。
+                corp_id: 必填。待获取的企业ID，协议字段 corpid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96516
@@ -137,6 +153,9 @@ class ServiceAPI(WorkAPI):
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/92824
         """
@@ -153,10 +172,15 @@ class ServiceAPI(WorkAPI):
         该接口用于删除设备实例。
 
         Args:
-            **fields (Unpack[DelDeviceBody]): 必填参数为 device_sn。按 DelDeviceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelDeviceBody]): DelDeviceBody 定义的关键字参数。
+                device_sn: 必填。硬件序列号，只能包含数字和大小写字母，长度最大为128字节，不可与之前已导入的相同。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92770
@@ -177,10 +201,17 @@ class ServiceAPI(WorkAPI):
         该接口用于上传设备日志。
 
         Args:
-            **fields (Unpack[FetchDeviceLogBody]): 必填参数为 device_sn。按 FetchDeviceLogBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[FetchDeviceLogBody]): FetchDeviceLogBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                device_sn: 必填。硬件序列号，只能包含数字和大小写字母，长度最大为128字节。
+                hint: 提示参数，企业微信后台会将此参数透传给设备，设备可根据此参数来决定要上传哪部分日志，服务商可根据实际业务需求来使用此参数，
+                    最长为128字节。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91475
@@ -201,10 +232,18 @@ class ServiceAPI(WorkAPI):
         该接口用于代开发应用设置迁移完成。
 
         Args:
-            **fields (Unpack[FinishOpenIdMigrationBody]): 必填参数为 corp_id、open_id_type。按 FinishOpenIdMigrationBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[FinishOpenIdMigrationBody]): FinishOpenIdMigrationBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                corp_id: 必填。待获取的企业ID，协议字段 corpid。
+                open_id_type: 必填。id类型：1-userid与corpid; 3-external_userid及external_tagid，
+                    协议字段 openid_type。
+                agent_id: 企业应用标识，协议字段 agentid。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/96518
@@ -225,6 +264,9 @@ class ServiceAPI(WorkAPI):
         Returns:
             GetAccountBalanceResponse: 包含 balance。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/100137
         """
@@ -243,10 +285,16 @@ class ServiceAPI(WorkAPI):
         该接口用于获取应用的管理员列表。
 
         Args:
-            **fields (Unpack[GetAdminListBody]): 必填参数为 auth_corp_id、agent_id。按 GetAdminListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetAdminListBody]): GetAdminListBody 定义的关键字参数。
+                auth_corp_id: 必填。授权方corpid，协议字段 auth_corpid。
+                agent_id: 必填。企业应用标识，协议字段 agentid。
 
         Returns:
             GetAdminListResponse: 包含 admin。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90791
@@ -266,11 +314,22 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取应用二维码。
 
+        调用方须使用第三方客户端，suite_id 由客户端提供。
+
         Args:
-            **fields (Unpack[GetAppQrCodeBody]): 按 GetAppQrCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetAppQrCodeBody]): GetAppQrCodeBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                app_id: 第三方应用id，单应用不需要该参数，多应用旧套件才需要传该参数。若不传默认为1，协议字段 appid。
+                state: state值，用于区分不同的安装渠道，可以填写a-zA-Z0-9，长度不可超过32个字节，默认为空。
+                    扫应用带参二维码授权安装后，接口会返回该state值。
+                style: 应用二维码样式。
+                result_type: 结果返回方式，默认为返回二维码图片buffer。1：二维码图片buffer，2：二维码图片url。
 
         Returns:
             Union[bytes, StatusResponse]: 返回二维码图片字节或含图片地址的 StatusResponse。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/95430
@@ -301,6 +360,9 @@ class ServiceAPI(WorkAPI):
         Returns:
             GetAuthInfoResponse: 包含 dealer_corp_info、auth_corp_info、auth_info。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90604
         """
@@ -320,6 +382,9 @@ class ServiceAPI(WorkAPI):
 
         Returns:
             AccessTokenResponse: 保留微信返回的业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90605
@@ -341,10 +406,16 @@ class ServiceAPI(WorkAPI):
         该接口用于获取带参授权链接。
 
         Args:
-            **fields (Unpack[GetCustomizedAuthUrlBody]): 必填参数为 state、template_id_list。按 GetCustomizedAuthUrlBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetCustomizedAuthUrlBody]): GetCustomizedAuthUrlBody 定义的关键字参数。
+                state: 必填。state值，可以填写a-zA-Z0-9，长度不可超过32个字节。当扫带参二维码授权代开发模版时，接口会返回该state值。
+                template_id_list: 必填。代开发自建应用模版ID列表，数量不能超过9个，协议字段 templateid_list。
 
         Returns:
             GetCustomizedAuthUrlResponse: 包含 qr_code_url、expires_in。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/98744
@@ -365,10 +436,15 @@ class ServiceAPI(WorkAPI):
         该接口用于查询设备绑定信息。
 
         Args:
-            **fields (Unpack[GetDeviceAuthInfoBody]): 必填参数为 device_sn。按 GetDeviceAuthInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetDeviceAuthInfoBody]): GetDeviceAuthInfoBody 定义的关键字参数。
+                device_sn: 必填。硬件序列号。
 
         Returns:
             GetDeviceAuthInfoResponse: 包含 auth_corp_info、device_info。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90753
@@ -388,11 +464,18 @@ class ServiceAPI(WorkAPI):
 
         该接口用于获取登录服务商网站的用户信息。
 
+        使用服务商凭据，查询字段为 access_token。
+
         Args:
-            **fields (Unpack[GetLoginInfoBody]): 必填参数为 auth_code。按 GetLoginInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetLoginInfoBody]): GetLoginInfoBody 定义的关键字参数。
+                auth_code: 必填。oauth2.0授权企业微信管理员登录产生的code，最长为512字节。只能使用一次，5分钟未被使用自动过期。
 
         Returns:
             GetLoginInfoResponse: 包含 user_type、user_info、corp_info、agent 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91125
@@ -412,10 +495,15 @@ class ServiceAPI(WorkAPI):
         该接口用于获取订单详情。
 
         Args:
-            **fields (Unpack[GetOrderBody]): 必填参数为 order_id。按 GetOrderBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetOrderBody]): GetOrderBody 定义的关键字参数。
+                order_id: 必填。订单号，协议字段 orderid。
 
         Returns:
             GetOrderResponse: 包含 order_id、order_status、order_type、paid_corp_id 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91909
@@ -436,10 +524,17 @@ class ServiceAPI(WorkAPI):
         该接口用于获取订单列表。
 
         Args:
-            **fields (Unpack[GetOrderListBody]): 必填参数为 start_time、end_time。按 GetOrderListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetOrderListBody]): GetOrderListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                start_time: 必填。起始时间，UNIX时间戳。
+                end_time: 必填。终止时间，UNIX时间戳。
+                test_mode: 指定拉取正式或测试授权的订单。默认值为0，其中 0-正式授权，1-测试授权。
 
         Returns:
             GetOrderListResponse: 包含 order_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91910
@@ -466,6 +561,10 @@ class ServiceAPI(WorkAPI):
         Returns:
             GetPermanentCodeResponse: 包含 access_token、expires_in、permanent_code、dealer_corp_info 等业务字段。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90603
         """
@@ -487,6 +586,9 @@ class ServiceAPI(WorkAPI):
         Returns:
             GetPreAuthCodeResponse: 包含 pre_auth_code、expires_in。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90601
         """
@@ -505,6 +607,9 @@ class ServiceAPI(WorkAPI):
 
         Returns:
             ProviderTokenResponse: 保留微信返回的业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91200
@@ -529,10 +634,21 @@ class ServiceAPI(WorkAPI):
         该接口用于获取注册码。
 
         Args:
-            **fields (Unpack[GetRegisterCodeBody]): 必填参数为 template_id。按 GetRegisterCodeBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetRegisterCodeBody]): GetRegisterCodeBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                template_id: 必填。推广包ID，最长为128个字节。在“-应用管理-推广二维码”，创建的推广码详情可查看。
+                corp_name: 企业名称。
+                admin_name: 管理员姓名。
+                admin_mobile: 管理员手机号。
+                state: 用户自定义的状态值。只支持英文字母和数字，最长为128字节。若指定该参数， 接口 及 会相应返回该字段值。
+                follow_user: 跟进人的userid，必须是服务商所在企业的成员。
+                    若配置该值，则由该注册码创建的企业，在服务商管理后台，该企业的报备记录会自动标注跟进人员为指定成员。
 
         Returns:
             GetRegisterCodeResponse: 包含 register_code、expires_in。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90581
@@ -553,10 +669,16 @@ class ServiceAPI(WorkAPI):
         该接口用于查询注册状态。
 
         Args:
-            **fields (Unpack[GetRegisterInfoBody]): 必填参数为 register_code。按 GetRegisterInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetRegisterInfoBody]): GetRegisterInfoBody 定义的关键字参数。
+                register_code: 必填。查询的注册码，register_code生成后的查询有效期为24小时。
+                    仅支持 或者返回的register_code调用。
 
         Returns:
             GetRegisterInfoResponse: 包含 corp_id、contact_sync、auth_user_info、state 等业务字段。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90582
@@ -577,6 +699,9 @@ class ServiceAPI(WorkAPI):
         Returns:
             SuiteTokenResponse: 保留微信返回的业务字段。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/90600
         """
@@ -584,7 +709,7 @@ class ServiceAPI(WorkAPI):
         return await self._arequest(
             "POST",
             "/cgi-bin/service/get_suite_token",
-            json=self.client._suite_credentials(),
+            json=await self.client._asuite_credentials(),
             credential=None,
             result_processor=response_parser(SuiteTokenResponse),
         )
@@ -599,6 +724,10 @@ class ServiceAPI(WorkAPI):
 
         Returns:
             GetUserInfo3rdResponse: 包含 corp_id、user_id、device_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91711
@@ -618,10 +747,16 @@ class ServiceAPI(WorkAPI):
         该接口用于获取设备列表。
 
         Args:
-            **fields (Unpack[ListDeviceBody]): 按 ListDeviceBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListDeviceBody]): ListDeviceBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                offset: 用于分页拉取数据，表示偏移量。
+                limit: 用于分页拉取数据，表示请求的数据条数。
 
         Returns:
             ListDeviceResponse: 包含 device_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91346
@@ -640,10 +775,17 @@ class ServiceAPI(WorkAPI):
         该接口用于延长试用期。
 
         Args:
-            **fields (Unpack[ProlongTryBody]): 必填参数为 buyer_corp_id、prolong_days。按 ProlongTryBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ProlongTryBody]): ProlongTryBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                buyer_corp_id: 必填。购买方corpid，协议字段 buyer_corpid。
+                prolong_days: 必填。延长天数。
+                app_id: 仅旧套件需要填此参数，协议字段 appid。
 
         Returns:
             ProlongTryResponse: 包含 try_end_time。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/91913
@@ -664,10 +806,15 @@ class ServiceAPI(WorkAPI):
         该接口用于重置设备SecretNo。
 
         Args:
-            **fields (Unpack[ResetSecretNoBody]): 必填参数为 device_sn。按 ResetSecretNoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ResetSecretNoBody]): ResetSecretNoBody 定义的关键字参数。
+                device_sn: 必填。硬件序列号，只能包含数字和大小写字母，长度最大为128字节，不可与之前已导入的相同。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90631
@@ -688,10 +835,16 @@ class ServiceAPI(WorkAPI):
         该接口用于设置打印机支持状态。
 
         Args:
-            **fields (Unpack[SetPrinterSupportStateBody]): 必填参数为 device_sn、not_supported_printer。按 SetPrinterSupportStateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetPrinterSupportStateBody]): SetPrinterSupportStateBody 定义的关键字参数。
+                device_sn: 必填。硬件序列号，只能包含数字和大小写字母，长度最大为128字节，不可与之前已导入的相同。
+                not_supported_printer: 必填。是否支持打印机，1：不支持，0：支持。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92782
@@ -712,10 +865,20 @@ class ServiceAPI(WorkAPI):
         该接口用于设置企业相关配置。
 
         Args:
-            **fields (Unpack[SetSchoolConfigBody]): 按 SetSchoolConfigBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetSchoolConfigBody]): SetSchoolConfigBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                follow_type: 是否可以扫码填写资料加入 2：关闭 1：打开。
+                auto_subscribe: 家长是否静默关注，默认为false。
+                close_hongbao_invite: 是否关闭邀请红包，默认为false。
+                chat_create_mode: 班级群创建方式，目前支持“自动创建”或“手动创建”两种方式，取值范围： 0：自动创建，1：手动创建，
+                    默认为0。
+                manual_edit: 是否允许手工编辑通讯录，默认为false。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/92821
@@ -735,10 +898,16 @@ class ServiceAPI(WorkAPI):
         该接口用于设置授权配置。
 
         Args:
-            **fields (Unpack[SetSessionInfoBody]): 必填参数为 pre_auth_code、session_info。按 SetSessionInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[SetSessionInfoBody]): SetSessionInfoBody 定义的关键字参数。
+                pre_auth_code: 必填。预授权码。
+                session_info: 必填。本次授权过程中需要用到的会话信息。可传 appid、auth_type。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/90602

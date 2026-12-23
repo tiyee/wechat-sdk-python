@@ -12,8 +12,8 @@ class DepartmentBody(TypedDict, total=False):
     """导出部门的 JSON 业务字段.
 
     Attributes:
-        encoding_aes_key: 回调消息加密密钥。协议字段为 encoding_aeskey。
-        block_size: 分块大小。
+        encoding_aes_key: 保护通讯录导出文件的密钥，协议字段 encoding_aeskey，必填。
+        block_size: 每块数据的部门数，支持范围[10^4^,10^6^]，默认值为10^6^。
     """
 
     encoding_aes_key: Required[Annotated[str, Field(alias="encoding_aeskey")]]
@@ -50,8 +50,8 @@ class SimpleUserBody(TypedDict, total=False):
     """导出成员的 JSON 业务字段.
 
     Attributes:
-        encoding_aes_key: 回调消息加密密钥。协议字段为 encoding_aeskey。
-        block_size: 分块大小。
+        encoding_aes_key: 保护通讯录导出文件的密钥，协议字段 encoding_aeskey，必填。
+        block_size: 每块数据的人员数，支持范围[10^4^,10^6^]，默认值为10^6^。
     """
 
     encoding_aes_key: Required[Annotated[str, Field(alias="encoding_aeskey")]]
@@ -74,9 +74,9 @@ class TagUserBody(TypedDict, total=False):
     """导出标签成员的 JSON 业务字段.
 
     Attributes:
-        tag_id: 标签 ID。协议字段为 tagid。
-        encoding_aes_key: 回调消息加密密钥。协议字段为 encoding_aeskey。
-        block_size: 分块大小。
+        tag_id: 需要导出的标签，协议字段 tagid，必填。
+        encoding_aes_key: 保护通讯录导出文件的密钥，协议字段 encoding_aeskey，必填。
+        block_size: 每块数据的人员数和部门数之和，支持范围[10^4^,10^6^]，默认值为10^6^。
     """
 
     tag_id: Required[Annotated[int, Field(alias="tagid")]]
@@ -100,8 +100,8 @@ class UserBody(TypedDict, total=False):
     """导出成员详情的 JSON 业务字段.
 
     Attributes:
-        encoding_aes_key: 回调消息加密密钥。协议字段为 encoding_aeskey。
-        block_size: 分块大小。
+        encoding_aes_key: 保护通讯录导出文件的密钥，协议字段 encoding_aeskey，必填。
+        block_size: 每块数据的人员数，支持范围[10^4^,10^6^]，默认值为10^6^。
     """
 
     encoding_aes_key: Required[Annotated[str, Field(alias="encoding_aeskey")]]
@@ -121,4 +121,6 @@ class UserResponse(StatusResponse):
 
 
 TaguserBody = TagUserBody
+
+
 TaguserResponse = TagUserResponse

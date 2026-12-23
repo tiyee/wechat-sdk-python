@@ -12,9 +12,9 @@ class AddBody(TypedDict, total=False):
     """添加接待人员的 JSON 业务字段.
 
     Attributes:
-        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
-        user_id_list: 用户 ID 列表。协议字段为 userid_list。
-        department_id_list: 部门 ID 列表。
+        open_kf_id: 客服账号ID，协议字段 open_kfid，必填。
+        user_id_list: 接待人员userid列表。第三方应用填密文userid，即open_userid可填充个数：0 ~ 100。超过100个需分批调用，协议字段 userid_list。
+        department_id_list: 接待人员部门id列表可填充个数：0 ~ 20。
     """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]
@@ -36,9 +36,9 @@ class DelBody(TypedDict, total=False):
     """删除接待人员的 JSON 业务字段.
 
     Attributes:
-        open_kf_id: 客服账号 ID。协议字段为 open_kfid。
-        user_id_list: 用户 ID 列表。协议字段为 userid_list。
-        department_id_list: 部门 ID 列表。
+        open_kf_id: 客服账号ID，协议字段 open_kfid，必填。
+        user_id_list: 接待人员userid列表。第三方应用填密文userid，即open_userid可填充个数：0 ~ 100。超过100个需分批调用，协议字段 userid_list。
+        department_id_list: 接待人员部门id列表可填充个数：0 ~ 100。超过100个需分批调用。
     """
 
     open_kf_id: Required[Annotated[str, Field(alias="open_kfid")]]

@@ -24,10 +24,18 @@ class ServicerAPI(WorkAPI):
         该接口用于添加接待人员。
 
         Args:
-            **fields (Unpack[AddBody]): 必填参数为 open_kf_id。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBody]): AddBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_kf_id: 必填。客服账号ID，协议字段 open_kfid。
+                user_id_list: 接待人员userid列表。第三方应用填密文userid，即open_userid可填充个数：0 ~ 100。
+                    超过100个需分批调用，协议字段 userid_list。
+                department_id_list: 接待人员部门id列表可填充个数：0 ~ 20。
 
         Returns:
             AddResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94646
@@ -45,10 +53,18 @@ class ServicerAPI(WorkAPI):
         该接口用于删除接待人员。
 
         Args:
-            **fields (Unpack[DelBody]): 必填参数为 open_kf_id。按 DelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelBody]): DelBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                open_kf_id: 必填。客服账号ID，协议字段 open_kfid。
+                user_id_list: 接待人员userid列表。第三方应用填密文userid，即open_userid可填充个数：0 ~ 100。
+                    超过100个需分批调用，协议字段 userid_list。
+                department_id_list: 接待人员部门id列表可填充个数：0 ~ 100。超过100个需分批调用。
 
         Returns:
             DelResponse: 包含 result_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94647
@@ -71,6 +87,10 @@ class ServicerAPI(WorkAPI):
 
         Returns:
             ListResponse: 包含 servicer_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94645

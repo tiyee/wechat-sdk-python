@@ -34,10 +34,22 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于添加会议室。
 
         Args:
-            **fields (Unpack[AddBody]): 必填参数为 name、capacity。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBody]): AddBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                name: 必填。会议室名称，最多30个字符。
+                capacity: 必填。会议室所能容纳的人数。
+                city: 会议室所在城市。
+                building: 会议室所在楼宇。
+                floor: 会议室所在楼层。
+                equipment: 会议室设备的类型编号列表。
+                coordinate: 会议室地理坐标。可传 latitude、longitude。
+                range: 业务规则适用的成员或部门范围。可传 user_list、department_list。
 
         Returns:
             AddResponse: 包含 meeting_room_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93619
@@ -55,10 +67,20 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于预定会议室。
 
         Args:
-            **fields (Unpack[BookBody]): 必填参数为 meeting_room_id、start_time、end_time、booker。按 BookBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BookBody]): BookBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_room_id: 必填。会议室id，协议字段 meetingroom_id。
+                start_time: 必填。查询预定的起始时间，默认为当前时间。
+                end_time: 必填。查询预定的结束时间， 默认为明日0时。
+                booker: 必填。预定人的userid。
+                subject: 会议主题。
+                attendees: 参与人的userid列表。
 
         Returns:
             BookResponse: 包含 booking_id、schedule_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93620
@@ -78,10 +100,17 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于通过会议预定会议室。
 
         Args:
-            **fields (Unpack[BookByMeetingBody]): 必填参数为 meeting_room_id、meeting_id、booker。按 BookByMeetingBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BookByMeetingBody]): BookByMeetingBody 定义的关键字参数。
+                meeting_room_id: 必填。会议室id，协议字段 meetingroom_id。
+                meeting_id: 必填。会议id，仅可使用同应用创建的会议，协议字段 meetingid。
+                booker: 必填。预定人的userid。
 
         Returns:
             BookByMeetingResponse: 包含 booking_id、conflict_date。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93620
@@ -101,10 +130,17 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于通过日程预定会议室。
 
         Args:
-            **fields (Unpack[BookByScheduleBody]): 必填参数为 meeting_room_id、schedule_id、booker。按 BookByScheduleBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[BookByScheduleBody]): BookByScheduleBody 定义的关键字参数。
+                meeting_room_id: 必填。会议室id，协议字段 meetingroom_id。
+                schedule_id: 必填。会议关联日程的id。
+                booker: 必填。预定人的userid。
 
         Returns:
             BookByScheduleResponse: 包含 booking_id、conflict_date。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93620
@@ -122,10 +158,17 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于取消预定会议室。
 
         Args:
-            **fields (Unpack[CancelBookBody]): 必填参数为 booking_id。按 CancelBookBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[CancelBookBody]): CancelBookBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                booking_id: 必填。会议室的预定id。
+                keep_schedule: 是否保留日程，0-同步删除 1-保留，仅对非重复日程有效。
+                cancel_date: 对于重复日程，如果不填写此参数，表示取消所有重复预定；如果填写，则表示取消对应日期当天的会议室预定。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93620
@@ -143,10 +186,15 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于删除会议室。
 
         Args:
-            **fields (Unpack[DelBody]): 必填参数为 meeting_room_id。按 DelBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DelBody]): DelBody 定义的关键字参数。
+                meeting_room_id: 必填。会议室的id，协议字段 meetingroom_id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93619
@@ -164,10 +212,23 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于编辑会议室。
 
         Args:
-            **fields (Unpack[EditBody]): 必填参数为 meeting_room_id。按 EditBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[EditBody]): EditBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_room_id: 必填。会议室的id，协议字段 meetingroom_id。
+                name: 会议室名称，最多30个字符。
+                capacity: 会议室所能容纳的人数。
+                city: 会议室所在城市。
+                building: 会议室所在楼宇。
+                floor: 会议室所在楼层。
+                equipment: 会议室设备的类型编号列表。
+                coordinate: 会议室地理坐标。可传 latitude、longitude。
+                range: 业务规则适用的成员或部门范围。可传 user_list、department_list。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93619
@@ -187,10 +248,20 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于查询会议室的预定信息。
 
         Args:
-            **fields (Unpack[GetBookingInfoBody]): 按 GetBookingInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetBookingInfoBody]): GetBookingInfoBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                meeting_room_id: 会议室id，协议字段 meetingroom_id。
+                start_time: 查询预定的起始时间，默认为当前时间。
+                end_time: 查询预定的结束时间， 默认为明日0时。
+                city: 会议室所在城市。
+                building: 会议室所在楼宇。
+                floor: 会议室所在楼层。
 
         Returns:
             GetBookingInfoResponse: 包含 booking_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93620
@@ -208,10 +279,18 @@ class MeetingRoomAPI(WorkAPI):
         该接口用于查询会议室。
 
         Args:
-            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListBody]): ListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                city: 会议室所在城市。
+                building: 会议室所在楼宇。
+                floor: 会议室所在楼层。
+                equipment: 会议室设备的类型编号列表。
 
         Returns:
             ListResponse: 包含 meeting_room_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/93619

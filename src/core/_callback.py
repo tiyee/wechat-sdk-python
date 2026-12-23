@@ -25,6 +25,53 @@ _INVALID_XML_TEXT = re.compile(
 )
 
 
+def callback_signature(token: str, *values: str) -> str:
+    """按微信协议对回调字段排序并计算签名.
+
+    Args:
+        token (str): 回调签名令牌。
+        *values (str): 时间戳、随机串及加密模式下的原始密文。
+
+    Returns:
+        str: 小写十六进制签名。
+    """
+    return hashlib.sha1("".join(sorted((token, *values))).encode()).hexdigest()
+
+
+def decrypt_callback_frame(key: bytes, ciphertext: bytes) -> bytes:
+    """解密已验签的微信回调帧，交由调用方校验长度和接收身份.
+
+    Args:
+        key (bytes): 从 EncodingAESKey 解码的 32 字节密钥。
+        ciphertext (bytes): 经过 Base64 解码的密文。
+
+    Returns:
+        bytes: 去除填充后的帧，含随机前缀、长度、正文和接收方标识。
+    """
+    decryptor = Cipher(algorithms.AES(key), modes.CBC(key[:16])).decryptor()
+    padded = decryptor.update(ciphertext) + decryptor.finalize()
+    unpadder = padding.PKCS7(256).unpadder()
+    return unpadder.update(padded) + unpadder.finalize()
+
+
+def encrypt_callback_frame(key: bytes, body: bytes, receiver: bytes) -> str:
+    """封装并加密微信回调回复.
+
+    Args:
+        key (bytes): 从 EncodingAESKey 解码的 32 字节密钥。
+        body (bytes): 回复正文。
+        receiver (bytes): 当前回调协议指定的接收方标识。
+
+    Returns:
+        str: Base64 编码的密文。
+    """
+    plain = os.urandom(16) + len(body).to_bytes(4, "big") + body + receiver
+    padder = padding.PKCS7(256).padder()
+    padded = padder.update(plain) + padder.finalize()
+    encryptor = Cipher(algorithms.AES(key), modes.CBC(key[:16])).encryptor()
+    return base64.b64encode(encryptor.update(padded) + encryptor.finalize()).decode()
+
+
 class _CallbackTree(ET.TreeBuilder):
     """拒绝包含文档类型声明的回调XML文档."""
 
@@ -173,9 +220,7 @@ class CallbackProtocol:
         Returns:
             str: 回调签名字符串。
         """
-        return hashlib.sha1(
-            "".join(sorted((self._token, *values))).encode()
-        ).hexdigest()
+        return callback_signature(self._token, *values)
 
     def _check_timestamp(self, timestamp: str) -> None:
         """检查回调时间戳是否在允许偏差内.
@@ -224,15 +269,9 @@ class CallbackProtocol:
         ):
             raise ValueError("Invalid encrypted callback signature")
         self._check_timestamp(timestamp)
-        decryptor = Cipher(
-            algorithms.AES(self._key), modes.CBC(self._key[:16])
-        ).decryptor()
-        padded = (
-            decryptor.update(base64.b64decode(encrypted, validate=True))
-            + decryptor.finalize()
+        plain = decrypt_callback_frame(
+            self._key, base64.b64decode(encrypted, validate=True)
         )
-        unpadder = padding.PKCS7(256).unpadder()
-        plain = unpadder.update(padded) + unpadder.finalize()
         end = 20 + int.from_bytes(plain[16:20], "big")
         if len(plain) < 20 or plain[end:] != self._app_id:
             raise ValueError("Invalid encrypted callback recipient")
@@ -250,15 +289,7 @@ class CallbackProtocol:
         """
         if self._key is None:
             raise ValueError("Configure a callback encryption key")
-        plain = os.urandom(16) + len(body).to_bytes(4, "big") + body + self._app_id
-        padder = padding.PKCS7(256).padder()
-        padded = padder.update(plain) + padder.finalize()
-        encryptor = Cipher(
-            algorithms.AES(self._key), modes.CBC(self._key[:16])
-        ).encryptor()
-        encrypted = base64.b64encode(
-            encryptor.update(padded) + encryptor.finalize()
-        ).decode()
+        encrypted = encrypt_callback_frame(self._key, body, self._app_id)
         ts = int(time.time())
         return {
             "Encrypt": encrypted,

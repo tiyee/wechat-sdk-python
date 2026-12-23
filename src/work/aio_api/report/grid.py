@@ -36,10 +36,18 @@ class GridAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[AddBody]): 必填参数为 grid_name、grid_parent_id、grid_admin。按 AddBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddBody]): AddBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                grid_name: 必填。网格名称，不能超过30个字，同一个目标网格下，不能存在同名的同级子网格。
+                grid_parent_id: 必填。父节点的id，网格结构层级最多支持10层。
+                grid_admin: 必填。网格「负责人」userid列表，每个网格至少1个，最多20个负责人。
+                grid_member: 该节点的成员userid列表，不能超过100个，同一个成员最多能成功10个网格的管理员。
 
         Returns:
             AddResponse: 包含 grid_id、invalid_user_ids。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94478
@@ -60,10 +68,17 @@ class GridAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[AddCataBody]): 必填参数为 category_name、level。按 AddCataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[AddCataBody]): AddCataBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                category_name: 必填。分类名称，不能超过30个字,同一一级分类下的二级分类名字不能一样。
+                level: 必填。分类层级，这里只能传1或者2。
+                parent_category_id: 所属的一级分类的id，level为2的话必传。
 
         Returns:
             AddCataResponse: 包含 category_id。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94536
@@ -84,10 +99,15 @@ class GridAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[DeleteBody]): 必填参数为 grid_id。按 DeleteBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteBody]): DeleteBody 定义的关键字参数。
+                grid_id: 必填。网格id，根节点可以填空。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94480
@@ -108,10 +128,15 @@ class GridAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[DeleteCataBody]): 必填参数为 category_id。按 DeleteCataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[DeleteCataBody]): DeleteCataBody 定义的关键字参数。
+                category_id: 必填。分类id。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94538
@@ -134,10 +159,15 @@ class GridAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[GetUserGridInfoBody]): 必填参数为 user_id。按 GetUserGridInfoBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[GetUserGridInfoBody]): GetUserGridInfoBody 定义的关键字参数。
+                user_id: 必填。成员标识，协议字段 userid。
 
         Returns:
             GetUserGridInfoResponse: 包含 manage_grids、joined_grids。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94482
@@ -158,10 +188,15 @@ class GridAPI(WorkAPI):
         代开发应用、第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[ListBody]): 按 ListBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[ListBody]): ListBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                grid_id: 网格id，不填则表示拉取根节点及其儿子节点。
 
         Returns:
             ListResponse: 包含 grid_list。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94481
@@ -187,6 +222,10 @@ class GridAPI(WorkAPI):
         Returns:
             ListCataResponse: 包含 category_list。
 
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
+
         Notes:
             https://developer.work.weixin.qq.com/document/path/94540
         """
@@ -206,10 +245,19 @@ class GridAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[UpdateBody]): 必填参数为 grid_id、grid_name、grid_parent_id、grid_admin。按 UpdateBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateBody]): UpdateBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                grid_id: 必填。网格id。
+                grid_name: 必填。网格名称，不能超过30个字，同一个目标网格下，不能存在同名的同级子网格。
+                grid_parent_id: 必填。父节点的id，网格结构层级最多支持10层。
+                grid_admin: 必填。网格「负责人」userid列表，每个网格至少1个，最多20个负责人。
+                grid_member: 该节点的成员userid列表，不能超过100个，同一个成员最多能成功10个网格的管理员 ，为空则表示清空所有的成员。
 
         Returns:
             UpdateResponse: 包含 invalid_user_ids。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94479
@@ -230,10 +278,18 @@ class GridAPI(WorkAPI):
         第三方应用暂不支持此接口。
 
         Args:
-            **fields (Unpack[UpdateCataBody]): 必填参数为 category_id、category_name、level。按 UpdateCataBody 的 Python 字段名传参，嵌套字典使用微信协议字段名。
+            **fields (Unpack[UpdateCataBody]): UpdateCataBody 定义的关键字参数。除必填项和注明条件的字段外均可省略。
+                category_id: 必填。分类id。
+                category_name: 必填。分类名称，不能超过30个字,同一一级分类下的二级分类名字不能一样。
+                level: 必填。分类层级，这里只能传1或者2。
+                parent_category_id: 所属的一级分类的id，level为2的话必传。
 
         Returns:
             StatusResponse: 微信返回的操作状态，包含错误码和状态说明。
+
+        Raises:
+            WorkAPIError: 企业微信拒绝本次操作。
+            ValueError: 请求字段或凭据不符合接口要求。
 
         Notes:
             https://developer.work.weixin.qq.com/document/path/94537

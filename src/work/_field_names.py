@@ -1,7 +1,7 @@
 """Serialization of top-level WeCom TypedDict fields with explicit protocol aliases."""
 
 from functools import lru_cache
-from typing import Annotated, get_args, get_origin, get_type_hints
+from typing import Annotated, Mapping, get_args, get_origin, get_type_hints
 
 from pydantic import ConfigDict, TypeAdapter, ValidationError, with_config
 from pydantic.fields import FieldInfo
@@ -13,13 +13,13 @@ from ..core.models import JSONObject, validate_json_object
 
 @lru_cache(maxsize=None)
 def _wire_names(schema: type) -> dict[str, str]:
-    """读取 Python 字段名与企业微信协议名的映射.
+    """提取模型显式声明的协议别名.
 
     Args:
-        schema (type): 用于校验业务字段的类型。
+        schema: 声明业务字段及其协议别名的类型。
 
     Returns:
-        dict[str, str]: 从 Python 属性名到协议字段名的映射。
+        Python 字段名到协议别名的映射。
     """
     names = {}
     for name, annotation in get_type_hints(schema, include_extras=True).items():
@@ -36,41 +36,53 @@ def wire_key(schema: type, name: str) -> str:
     """Return the protocol spelling of a declared Python field.
 
     Args:
-        schema (type): 用于校验业务字段的类型。
-        name (str): 名称。
+        schema: 声明业务字段及其协议别名的类型。
+        name: 字段或凭据名称。
 
     Returns:
-        str: 对应的协议字段名。
+        协议字段名，未声明别名时保留原名。
     """
     return _wire_names(schema).get(name, name)
 
 
 @lru_cache(maxsize=None)
 def _body_adapter(schema: type) -> TypeAdapter:
-    """获取业务请求体的类型适配器.
+    """按请求结构缓存严格校验器.
 
     Args:
-        schema (type): 用于校验业务字段的类型。
+        schema: 声明业务字段及其协议别名的类型。
 
     Returns:
-        TypeAdapter: 用于校验请求体的适配器。
+        对应字段结构的 Pydantic 校验器。
     """
     return TypeAdapter(with_config(ConfigDict(hide_input_in_errors=True))(schema))
 
 
 def wire_body(
-    schema: type, fields: JSONObject, *, required=(), any_of=()
+    schema: type,
+    fields: Mapping[str, object],
+    *,
+    required=(),
+    any_of=(),
+    one_of=(),
+    content_key: str = "",
 ) -> JSONObject:
     """Translate declared top-level keys and keep extra fields and nested data intact.
 
     Args:
-        schema (type): 用于校验业务字段的类型。
-        fields (JSONObject): 业务字段及其取值。
-        required: 需要提供的字段。
-        any_of: 允许使用的候选字段。
+        schema: 声明业务字段及其协议别名的类型。
+        fields: 待校验的业务字段。
+        required: 当前分支额外要求的字段。
+        any_of: 必须至少提供一个值的候选字段。
+        one_of: 必须且只能提供一项的互斥字段。
+        content_key: 值为内容对象协议名的字段，例如 msg_type。
 
     Returns:
-        JSONObject: 按协议字段名导出的业务数据。
+        转换顶层别名并保留嵌套对象的 JSON 参数。
+
+    Raises:
+        ValidationError: 缺少必填项、类型错误或不满足字段组合限制。
+        ValueError: 同时提供了值不同的 Python 字段和协议别名。
     """
     body = {}
     aliases = _wire_names(schema)
@@ -79,6 +91,13 @@ def wire_body(
         if key in body and body[key] != value:
             raise ValueError(f"Values for {key} and its Python alias must match")
         body[key] = value
+    if content_key:
+        kind = body.get(wire_key(schema, content_key))
+        # Match only declared payload fields. Unknown types are rejected by Literal.
+        for name in schema.__annotations__:
+            if wire_key(schema, name) == kind:
+                required = (*required, name)
+                break
     errors = []
     for key in sorted(schema.__required_keys__.union(required)):
         wire_name = wire_key(schema, key)
@@ -89,6 +108,20 @@ def wire_body(
                 {
                     "type": PydanticCustomError("null_field", "Field cannot be null"),
                     "loc": (key,),
+                    "input": None,
+                }
+            )
+    if one_of:
+        provided = [key for key in one_of if wire_key(schema, key) in body]
+        if len(provided) != 1 or body[wire_key(schema, provided[0])] in (None, ""):
+            errors.append(
+                {
+                    "type": PydanticCustomError(
+                        "exclusive_fields",
+                        "Provide exactly one of {keys}",
+                        {"keys": ", ".join(one_of)},
+                    ),
+                    "loc": (),
                     "input": None,
                 }
             )

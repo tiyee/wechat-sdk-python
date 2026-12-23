@@ -1,18 +1,35 @@
 """企业微信会话内容存档的数据模型."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field
 from typing_extensions import Required, TypedDict
 
-from ....core.models import JSONObject, JSONValue, StatusResponse
+from ....core.models import (
+    IntOption,
+    JSONValue,
+    RequestFields,
+    StatusResponse,
+)
+
+
+class Conversation(RequestFields, total=False):
+    """需要确认存档同意状态的单聊.
+
+    Attributes:
+        userid: 必填。企业成员 UserID。
+        exteranalopenid: 必填。外部成员标识，保留该接口的协议拼写。
+    """
+
+    userid: Required[str]
+    exteranalopenid: Required[str]
 
 
 class CheckRoomAgreeBody(TypedDict, total=False):
     """查询群聊中外部成员的会话存档同意情况的 JSON 业务字段.
 
     Attributes:
-        room_id: 房间 ID。协议字段为 roomid。
+        room_id: 待查询的roomid，协议字段 roomid，必填。
     """
 
     room_id: Required[Annotated[str, Field(alias="roomid")]]
@@ -32,10 +49,10 @@ class CheckSingleAgreeBody(TypedDict, total=False):
     """查询单聊中外部成员的会话存档同意情况的 JSON 业务字段.
 
     Attributes:
-        info: 信息。
+        info: 待查询的会话信息，数组，必填。
     """
 
-    info: Required[list[JSONObject]]
+    info: Required[list[Conversation]]
 
 
 class CheckSingleAgreeResponse(StatusResponse):
@@ -52,10 +69,10 @@ class GetPermitUserListBody(TypedDict, total=False):
     """获取会话内容存档开启成员列表的 JSON 业务字段.
 
     Attributes:
-        type: 类型。
+        type: 拉取对应版本的开启成员列表。1表示办公版；2表示服务版；3表示企业版。非必填，不填写的时候返回全量成员列表。
     """
 
-    type: int
+    type: IntOption[Literal[1, 2, 3]]
 
 
 class GetPermitUserListResponse(StatusResponse):
